@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7701
-        versionName '0.69.701'
+        versionCode 7702
+        versionName '0.69.702'
     }
 
     signingConfigs {
@@ -1841,4 +1841,15 @@ tasks.register('auditTemporalForcesStage19ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTemporalForcesStage19ForApk')
+}
+
+
+// Temporal Forces Stage 20: Special Energy mechanics.
+tasks.register('auditTemporalForcesStage20ForApk', Exec) {
+    dependsOn tasks.named('auditTemporalForcesStage19ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07702-temporal-forces-stage20.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTemporalForcesStage20ForApk')
 }

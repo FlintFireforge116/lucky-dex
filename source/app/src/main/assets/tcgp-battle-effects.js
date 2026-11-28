@@ -211,9 +211,10 @@
   function fusionEnergyGuard(state,slot,cardById){return state?.format==='classic'&&!!cardById(slot?.cardId)?.fusionStrike&&activeSpecialEnergy(state,slot,cardById).some(r=>r.cardId==='swsh8-244');}
   // SV2 conditional Energy values are evaluated live, not cached on attachment.
   function sv2SpecialProvider(state,ref,slot,cardById){
-    if(!['sv2-191','sv2-192','sv4-266'].includes(ref?.cardId))return null;
+    if(!['sv2-191','sv2-192','sv4-266','sv5-162'].includes(ref?.cardId))return null;
     if(!specialEnergyTextActive(state,ref,cardById,slot))return {Colorless:1};
     if(!slot&&state?.sides)slot=Object.values(state.sides).flatMap(pokemonOn).find(p=>(p.specialEnergy||[]).some(r=>r===ref||r.uid===ref.uid));
+    if(ref.cardId==='sv5-162')return cardById(slot?.cardId)?.stage==='Stage 2'&&activeStadium(state,slot,cardById)?.cardId!=='ex14-75'?{Miracle:2}:{Colorless:1};
     if(ref.cardId==='sv2-191')return slot&&!(slot.specialEnergy||[]).some(r=>r!==ref&&r.uid!==ref.uid&&cardById(r.cardId)?.specialEnergy)?{Miracle:1}:{Colorless:1};
     const side=state?.sides&&['player','opponent'].find(w=>pokemonOn(state.sides[w]).includes(slot));
     const c=cardById(slot?.cardId);
@@ -32076,6 +32077,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return matchesAttacker(passive)?passive:null;
   }
   function attackEffectsPrevented(state,side,slot,attacker,cardById){
+    if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&activeSpecialEnergy(state,slot,cardById).some(r=>r.cardId==='sv5-161'))return true;
     if(state?.format==='classic'&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv5-24'&&!abilitiesSuppressed(state,side,p,cardById)))return true;
     if(state?.format==='classic'&&slot?.cardId==='swsh11-143'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!abilitiesSuppressed(state,side,slot,cardById))return true;
     if(attacker&&slot&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&totalEnergy(slot.energy)+(slot.specialEnergy||[]).length>0&&pokemonOn(state.sides[side]).some(p=>cardById(p.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh7SolarRevelation')&&!abilitiesSuppressed(state,side,p,cardById)))return true;
