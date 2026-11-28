@@ -30819,7 +30819,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(!ctx.isAttack&&r==='swsh1ReturnAttachments')return pokemonOn(foe).some(p=>totalEnergy(p.energy)>0||p.specialEnergy?.length)?[{}]:[];
       if(!ctx.isAttack&&r==='swsh7Zinnia')return ss.hand.filter(ref=>ref.uid!==ctx.action?.trainerRef?.uid&&ref.uid!==ctx.trainerRef?.uid).length>=2?[{}]:[];
       if(!ctx.isAttack&&r==='sv2Squawk')return ss.turnCount===1&&ss.sv2SquawkUsedTurn!==ss.turnCount?[{}]:[];
-      if(!ctx.isAttack&&r==='sm12HandAttach')return ss.hand.some(x=>ctx.cardById(x.cardId)?.kind==='energy'&&(!effect.energyCardName||ctx.cardById(x.cardId)?.name===effect.energyCardName)&&(!effect.basicOnly||ctx.cardById(x.cardId)?.basicEnergy)&&(!effect.energyType||ctx.cardById(x.cardId).subtype===effect.energyType)&&(!effect.energyTypes||effect.energyTypes.includes(ctx.cardById(x.cardId).subtype))&&(ctx.handEnergyTargets?.(x)||[]).some(p=>(!effect.benchOnly||ss.bench.includes(p))&&(!effect.targetType||effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes(effect.targetType))&&matchesFilter(ctx.cardById(p.cardId),effect.targetFilter,p)))?[{}]:[];
+      if(!ctx.isAttack&&r==='sm12HandAttach')return ss.hand.some(x=>ctx.cardById(x.cardId)?.kind==='energy'&&(!effect.energyCardName||ctx.cardById(x.cardId)?.name===effect.energyCardName)&&(!effect.basicOnly||ctx.cardById(x.cardId)?.basicEnergy)&&(!effect.energyType||ctx.cardById(x.cardId).subtype===effect.energyType)&&(!effect.energyTypes||effect.energyTypes.includes(ctx.cardById(x.cardId).subtype))&&(ctx.handEnergyTargets?.(x)||[]).some(p=>(!effect.sourceSelf||p===ctx.attacker)&&(!effect.benchOnly||ss.bench.includes(p))&&(!effect.targetType||effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes(effect.targetType))&&matchesFilter(ctx.cardById(p.cardId),effect.targetFilter,p)))?[{}]:[];
       if(!ctx.isAttack&&r==='sm12Whirlpool')return ss.bench.includes(ctx.attacker)&&foe.active&&foe.bench.length?[{}]:[];
       if(!ctx.isAttack&&r==='sm12Spiritborne')return ss.hand.length>=3&&ss.deck.some(x=>ctx.cardById(x.cardId)?.battleEnabled&&ctx.cardById(x.cardId)?.evolvesFrom===ctx.cardById(ctx.attacker.cardId)?.name)?[{}]:[];
       if(!ctx.isAttack&&r==='sm12MallowLana')return ss.active&&ss.bench.length?[{}]:[];
@@ -31859,7 +31859,24 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     const sm7Sunbeam=state.format==='classic'&&cardById(slot.cardId)?.name==='Lunatone'&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sm7-62'&&!abilitiesSuppressed(state,side,p,cardById));
     const swsh8Foe=side==='player'?'opponent':'player',swsh8Board=pokemonOn(state.sides[swsh8Foe]),swsh8Downer=state.format==='classic'&&cardById(slot.cardId)?.pokemonVMAX&&swsh8Board.every(p=>cardById(p.cardId)?.fusionStrike)?30*swsh8Board.filter(p=>['swsh8-108','swsh12pt5gg-GG09'].includes(p.cardId)&&!abilitiesSuppressed(state,swsh8Foe,p,cardById)).length:0;
     const extra=-swsh8Downer+xy3TrainingCenter+xy2FlowerVeil+bw9Shade+bw7Gym+bw7Wall+bw6Cape+hgss4Nidoking+hgss4Indigo+pl1Thankfulness+dp6Temple+majesticVeil+ex3LowPressure+rocketHideout+dp2Equip+(slot.cardId==='gym2-97'?10*Number(slot.energy?.Psychic||0):slot.cardId==='gym2-10'&&slot.gym2GiantGrowth&&state.sides[side].active===slot?40:0);return Math.max(1,(sm7Sunbeam?130:xy4Gourgantic?200:copyHp)+extra-gravitation+modifierAmount(state,side,slot,'maxHp',cardById));}
+  function sv6HasAbility(state,side,slot,cardById){
+    const c=cardById(slot?.cardId),foe=side==='player'?'opponent':'player';
+    if(!c?.abilities?.some(a=>!a.printedPowerType||a.printedPowerType==='ability'))return false;
+    const live=(who,p)=>p&&!abilitiesSuppressed(state,who,p,cardById);
+    // The following effects remove Abilities, rather than merely preventing their use.
+    if(c.stage==='Basic'&&c.pokemonV&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>['sv2-89','sv4pt5-158'].includes(p.cardId)&&live(w,p))))return false;
+    if(c.rapidStrike&&pokemonOn(state.sides[foe]).some(p=>p.cardId==='swsh8-67'&&live(foe,p)))return false;
+    if(c.pokemonGX&&Number(slot.damage||0)>0&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='sm12-97'&&live(w,p))))return false;
+    if(c.prismStar&&['player','opponent'].some(w=>state.sides[w].bench.some(p=>p.cardId==='sm8-93'&&live(w,p))))return false;
+    if(c.types?.includes('Fire')&&!matchesFilter(c,{isExOrGX:true})&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='sm7-61'&&live(w,p))&&pokemonOn(state.sides[w]).some(p=>cardById(p.cardId)?.name==='Solrock')))return false;
+    if(activeStadium(state,slot,cardById)?.cardId==='sm10-183'&&matchesFilter(c,{isExOrGX:true}))return false;
+    if(['swsh6-148','swsh10-213'].includes(activeStadium(state,slot,cardById)?.cardId)&&swsh5RuleBox(c))return false;
+    if(c.stage==='Basic'&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='sm1-58'&&live(w,p))))return false;
+    return true;
+  }
   function attackIsPrevented(state,side,slot,attacker,cardById){
+    if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-20','sv6-171'].includes(slot?.cardId)&&state.sides[side]?.bench?.includes(slot)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Storehouse Hideaway',effects:true};
+    if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-112','sv6-199','sv6-215'].includes(slot?.cardId)&&sv6HasAbility(state,side==='player'?'opponent':'player',attacker,cardById)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Cornerstone Stance',effects:false};
     if(state?.format==='classic'&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv5-24'&&!abilitiesSuppressed(state,side,p,cardById)))return {type:'preventDamage',reason:'Spherical Shield',effects:true};
     // Tera is a printed rule, not an Ability; protects either side's Bench from attack damage only.
     if(state?.format==='classic'&&attacker&&cardById(slot?.cardId)?.tera&&state.sides[side]?.bench?.includes(slot))return {type:'preventDamage',reason:'Tera',effects:false};
@@ -32082,6 +32099,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return matchesAttacker(passive)?passive:null;
   }
   function attackEffectsPrevented(state,side,slot,attacker,cardById){
+    if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-20','sv6-171'].includes(slot?.cardId)&&state.sides[side]?.bench?.includes(slot)&&!abilitiesSuppressed(state,side,slot,cardById))return true;
     if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&activeSpecialEnergy(state,slot,cardById).some(r=>r.cardId==='sv5-161'))return true;
     if(state?.format==='classic'&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv5-24'&&!abilitiesSuppressed(state,side,p,cardById)))return true;
     if(state?.format==='classic'&&slot?.cardId==='swsh11-143'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!abilitiesSuppressed(state,side,slot,cardById))return true;

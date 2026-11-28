@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7709
-        versionName '0.69.709'
+        versionCode 7710
+        versionName '0.69.710'
     }
 
     signingConfigs {
@@ -1929,4 +1929,15 @@ tasks.register('auditTwilightMasqueradeStage6ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage6ForApk')
+}
+
+
+// Twilight Masquerade Stage 7: Ogerpon and protection regressions.
+tasks.register('auditTwilightMasqueradeStage7ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage6ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07710-twilight-masquerade-stage7.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage7ForApk')
 }
