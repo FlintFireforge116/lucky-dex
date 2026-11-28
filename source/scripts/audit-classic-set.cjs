@@ -295,6 +295,9 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.name==='Saguaro')own.active.damage=60;
       if(card.name==='Superior Energy Retrieval'){own.hand.push({cardId:'sv2-1',uid:'audit-superior-pay1'},{cardId:'sv2-4',uid:'audit-superior-pay2'});own.discard.push({cardId:'base1-102',uid:'audit-superior-water'});}
     }
+    if(card.setId==='sv6'&&card.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
+    if(card.setId==='sv6'&&card.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
+    if(card.id==='sv6-72')s.sides[side].energyDiscard={Lightning:2};
     // Hassel and Unfair Stamp require a prior opponent-turn knockout.
     if(card.setId==='sv6'&&['Hassel','Unfair Stamp'].includes(card.name))s.sides[side].lastKnockoutTurn=s.turnNumber-1;
     if(card.setId==='sv5'&&card.name==='Salvatore'){const own=s.sides[side];own.active.cardId='sv5-3';own.active.stack=['sv5-3'];own.deck.unshift({cardId:'sv5-4',uid:'audit-salvatore-evolution'});}

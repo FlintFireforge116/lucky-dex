@@ -2337,6 +2337,45 @@
     "abilities": []
   },
   {
+    "id": "sv6-72",
+    "number": "72",
+    "name": "Morpeko",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/72.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/72_hires.png",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pick and Stick",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Attach up to 2 Basic Energy cards from your discard pile to your Pokémon in any way you like."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Snack Seek",
+        "text": "Once during your turn, you may look at the top card of your deck. You may discard that card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-73",
     "number": "73",
     "name": "Tadbulb",
@@ -5150,6 +5189,22 @@
     ]
   },
   {
+    "id": "sv6-156",
+    "number": "156",
+    "name": "Love Ball",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/156.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/156_hires.png",
+    "rules": [
+      "Search your deck for a Pokémon with the same name as 1 of your opponent's Pokémon in play, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv6-157",
     "number": "157",
     "name": "Lucian",
@@ -5180,6 +5235,22 @@
       "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), draw 2 cards.",
       "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
       "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+    ]
+  },
+  {
+    "id": "sv6-161",
+    "number": "161",
+    "name": "Raifort",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/161.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/161_hires.png",
+    "rules": [
+      "Look at the top 5 cards of your deck and discard any number of them. Put the other cards back in any order.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
