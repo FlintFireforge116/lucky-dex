@@ -295,6 +295,8 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.name==='Saguaro')own.active.damage=60;
       if(card.name==='Superior Energy Retrieval'){own.hand.push({cardId:'sv2-1',uid:'audit-superior-pay1'},{cardId:'sv2-4',uid:'audit-superior-pay2'});own.discard.push({cardId:'base1-102',uid:'audit-superior-water'});}
     }
+    if(card.id==='sv6-163')s.sides[side].hand.push(...[1,2,3].map(i=>({cardId:'sv6-1',uid:'audit-box-pay'+i})));
+    if(card.id==='sv6-10'&&ix===0){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;}
     if(card.setId==='sv6'&&card.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
     if(card.setId==='sv6'&&card.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
     if(card.setId==='sv6'&&card.name==='Perrin')s.sides[side].hand.push({cardId:'sv6-1',uid:'audit-perrin-pay'});

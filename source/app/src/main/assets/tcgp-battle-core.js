@@ -2124,6 +2124,8 @@
     if (s.active&&s.sv3GeetaTurn!==state.turnNumber&&!swsh7Slaking&&!sm8Shady&&!bw5Airhead&&(!conditions.paralysis||windupArm)&&Number(s.active.ex11AttackLockUntil||0)!==Number(state.turnNumber)){
       for(const entry of attackOptions(state,side)){
         const {cardId:attackCardId,attackIndex,attack}=entry;
+        if(state.format==='classic'&&attackCardId==='sv6-10'&&attack.name==='Slowing Perfume'&&(state.firstSide===side||s.turnCount!==1))continue;
+        if(state.format==='classic'&&attackCardId==='sv6-9'&&state.firstSide===side&&s.turnCount===1&&attack.name!=='Quick Sign')continue;
         if(state.format==='classic'&&['sv6-94','sv6-197'].includes(attackCardId)&&attack.name==='Scream'&&(state.firstSide===side||s.turnCount!==1))continue;
         if(state.format==='classic'&&['sv4-156','sv4-234'].includes(attackCardId)&&state.firstSide===side&&s.turnCount===1&&attack.name!=='Fast Carrier')continue;
         if(state.format==='classic'&&attackCardId==='swsh12-86'&&state.firstSide===side&&s.turnCount===1&&attack.name!=='Smart Service')continue;
@@ -2924,6 +2926,9 @@
       for(const {side,slot} of knocked){
         const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide],card=data.cardById(slot.cardId),source=slot.lastDamageSource;
         if(state.format==='classic'&&['sm8-112','swsh3-123'].includes(slot.cardId)&&cause==='attack'&&source?.turn===state.turnNumber&&source?.side===foeSide&&source?.attack&&Number(source.damage||0)>0&&Number(slot.damage||0)-Number(source.damage||0)<=0&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){slot.damage=maxHp(state,side,slot)-10;continue;}
+        if(state.format==='classic'&&cause==='attack'&&source?.side===foeSide&&source?.attack&&Number(source.turn)===Number(state.turnNumber)&&source.damageKo===true&&Number(slot.damage)===Number(source.damage)){
+          const brace=activeToolsOf(state,slot).find(r=>r.cardId==='sv6-164');if(brace){if(slot.tool?.uid===brace.uid)slot.tool=slot.extraTools?.shift()||null;else slot.extraTools=(slot.extraTools||[]).filter(r=>r.uid!==brace.uid);s.discard.push(brace);slot.damage=Math.max(0,maxHp(state,side,slot)-10);state.log.push({type:'sv6SurvivalBrace',side,targetUid:slot.uid});continue;}
+        }
         if(state.format==='classic'&&cause==='attack'&&source?.side===foeSide&&source?.attack&&
           Number(source.damage||0)>0&&Number(slot.damage||0)-Number(source.damage||0)<=0&&
           data.cardById(slot.cardId)?.types?.includes('Fighting')){

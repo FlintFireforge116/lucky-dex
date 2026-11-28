@@ -320,6 +320,90 @@
     "abilities": []
   },
   {
+    "id": "sv6-9",
+    "number": "9",
+    "name": "Volbeat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/9.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/9_hires.png",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Quick Sign",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Coordinated Strike",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If Illumise is on your Bench, this attack does 60 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6-10",
+    "number": "10",
+    "name": "Illumise",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/10.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/10_hires.png",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slowing Perfume",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "You can use this attack only if you go second, and only during your first turn. Shuffle 1 of your opponent's Benched Pokémon and all attached cards into their deck."
+      },
+      {
+        "name": "Glide",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6-11",
     "number": "11",
     "name": "Leafeon",
@@ -1799,6 +1883,47 @@
     "abilities": []
   },
   {
+    "id": "sv6-50",
+    "number": "50",
+    "name": "Milotic",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/50.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/50_hires.png",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Feebas",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hydro Splash",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mentally Calm",
+        "text": "Your opponent's Pokémon in play and all attached cards can't be put into your opponent's hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-51",
     "number": "51",
     "name": "Snorunt",
@@ -2942,6 +3067,47 @@
         ],
         "damage": "10+",
         "text": "This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6-82",
+    "number": "82",
+    "name": "Alakazam",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6/82.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/82_hires.png",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Kadabra",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Strange Hacking",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Confused. You may move any number of damage counters from your opponent's Pokémon to their other Pokémon in any way you like."
+      },
+      {
+        "name": "Psychic",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10+",
+        "text": "This attack does 50 more damage for each Energy attached to your opponent's Active Pokémon."
       }
     ],
     "abilities": []
@@ -5360,6 +5526,22 @@
     ]
   },
   {
+    "id": "sv6-142",
+    "number": "142",
+    "name": "Accompanying Flute",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/142.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/142_hires.png",
+    "rules": [
+      "Reveal the top 5 cards of your opponent's deck. You may choose any number of Basic Pokémon you find there and put those Pokémon onto their Bench. Your opponent shuffles the other cards back into their deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv6-143",
     "number": "143",
     "name": "Bug Catching Set",
@@ -5652,6 +5834,45 @@
       "You can't have more than 1 ACE SPEC card in your deck.",
       "Put 1 of your Pokémon and all attached cards into your hand.",
       "You may play any number of Item cards during your turn.",
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
+    ]
+  },
+  {
+    "id": "sv6-163",
+    "number": "163",
+    "name": "Secret Box",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv6/163.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/163_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "You can use this card only if you discard 3 other cards from your hand.    Search your deck for an Item card, a Pokémon Tool card, a Supporter card, and a Stadium card, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn.",
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
+    ]
+  },
+  {
+    "id": "sv6-164",
+    "number": "164",
+    "name": "Survival Brace",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv6/164.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/164_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "If the Pokémon this card is attached to has full HP and would be Knocked Out by damage from an attack from your opponent's Pokémon, it is not Knocked Out, and its remaining HP becomes 10. Then, discard this card.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+      "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached.",
       "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
     ]
   },
