@@ -297,6 +297,8 @@ function runSmokes(cards,{data,core,opponents}){
     }
     if(card.setId==='sv6'&&card.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
     if(card.setId==='sv6'&&card.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
+    if(card.setId==='sv6'&&card.name==='Perrin')s.sides[side].hand.push({cardId:'sv6-1',uid:'audit-perrin-pay'});
+    if(card.id==='sv6-95')s.sides[side].bench[0].damage=30;
     if(card.id==='sv6-72')s.sides[side].energyDiscard={Lightning:2};
     // Hassel and Unfair Stamp require a prior opponent-turn knockout.
     if(card.setId==='sv6'&&['Hassel','Unfair Stamp'].includes(card.name))s.sides[side].lastKnockoutTurn=s.turnNumber-1;

@@ -3189,6 +3189,46 @@
     ]
   },
   {
+    "id": "sv6-95",
+    "number": "95",
+    "name": "Munkidori",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6/95.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/95_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mind Bend",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adrena-Brain",
+        "text": "Once during your turn, if this Pokémon has any Darkness Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-96",
     "number": "96",
     "name": "Fezandipiti",
@@ -4677,6 +4717,45 @@
     ]
   },
   {
+    "id": "sv6-132",
+    "number": "132",
+    "name": "Farfetch'd",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/132.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/132_hires.png",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mach Cut",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Discard a Special Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Impromptu Carrier",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may search your deck for a Pokémon Tool card and attach it to this Pokémon. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-133",
     "number": "133",
     "name": "Chansey",
@@ -4895,6 +4974,47 @@
     "abilities": []
   },
   {
+    "id": "sv6-138",
+    "number": "138",
+    "name": "Ambipom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/138.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/138_hires.png",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Aipom",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wicked Tail",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may flip 2 coins. For each heads, choose a random card from your opponent's hand. Your opponent reveals those cards and shuffles them into their deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-139",
     "number": "139",
     "name": "Ducklett",
@@ -5042,6 +5162,22 @@
     ]
   },
   {
+    "id": "sv6-144",
+    "number": "144",
+    "name": "Caretaker",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/144.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/144_hires.png",
+    "rules": [
+      "Draw 2 cards. If you drew any cards in this way and if Community Center is in play, shuffle this Caretaker into your deck instead of discarding it.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv6-145",
     "number": "145",
     "name": "Carmine",
@@ -5055,6 +5191,23 @@
     "rules": [
       "If you go first, you may use this card during your first turn.    Discard your hand and draw 5 cards.",
       "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6-146",
+    "number": "146",
+    "name": "Community Center",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/146.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/146_hires.png",
+    "rules": [
+      "Once during each player's turn, if they played a Supporter card from their hand this turn, they may heal 10 damage from each of their Pokémon.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played.",
+      "You may play only 1 Stadium card during your turn. Put it into the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
     ]
   },
   {
@@ -5235,6 +5388,22 @@
       "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), draw 2 cards.",
       "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
       "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+    ]
+  },
+  {
+    "id": "sv6-160",
+    "number": "160",
+    "name": "Perrin",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/160.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/160_hires.png",
+    "rules": [
+      "Reveal up to 2 Pokémon in your hand and put them into your deck. If you do, search your deck for up to that many Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -6688,6 +6857,22 @@
     ]
   },
   {
+    "id": "sv6-203",
+    "number": "203",
+    "name": "Caretaker",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6/203.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/203_hires.png",
+    "rules": [
+      "Draw 2 cards. If you drew any cards in this way and if Community Center is in play, shuffle this Caretaker into your deck instead of discarding it.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv6-204",
     "number": "204",
     "name": "Carmine",
@@ -6764,6 +6949,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv6/208_hires.png",
     "rules": [
       "Each player shuffles their hand and puts it on the bottom of their deck. If either player put any cards on the bottom of their deck in this way, each player flips a coin. If heads, that player draws 6 cards. If tails, they draw 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6-209",
+    "number": "209",
+    "name": "Perrin",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6/209.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/209_hires.png",
+    "rules": [
+      "Reveal up to 2 Pokémon in your hand and put them into your deck. If you do, search your deck for up to that many Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
@@ -7107,6 +7308,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv6/219_hires.png",
     "rules": [
       "Put up to 3 in any combination of Pokémon that don't have a Rule Box and Basic Energy cards from your discard pile into your hand. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6-220",
+    "number": "220",
+    "name": "Perrin",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6/220.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/220_hires.png",
+    "rules": [
+      "Reveal up to 2 Pokémon in your hand and put them into your deck. If you do, search your deck for up to that many Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
