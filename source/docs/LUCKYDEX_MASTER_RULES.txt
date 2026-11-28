@@ -6619,3 +6619,5 @@ SV4PT5 STAGE 6 v0.69.679: 235/245 prints registered. United Thunder counts all U
 SV4PT5 STAGE 7 v0.69.680: 240/245 prints registered. Shine On, Attraction Wave, Slow-Acting Syncope, Quaking Demolition and Moonlit Hill. Standalone deck generation remains gated.
 
 SV4PT5 STAGE 8 v0.69.681: 243/245 prints registered. Cinder Cannon, Iron-Clad Roll, Lavish Hospitality and Scintillating Surfing. Mime Jr. remains gated pending opponent-controlled copied attack. Standalone deck generation remains gated.
+
+SV4PT5 STAGE 9 v0.69.682: 245/245 prints registered. Mimed Games uses a mandatory defending-player attack choice, then attacking-player effect choices. Mirror Mimed Games ends without effect as a loop guard. Standalone player and CPU generation unlocked. Cross-copy interactions with earlier copy attacks require further audit.

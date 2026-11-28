@@ -31094,6 +31094,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       });
     }
     if(effect.type==='copyAttack'){
+      if(effect.opponentChooses)return [{}];
       if(effect.source==='dragonDiscard'){
         const ss=own(ctx),out=[];
         for(const id of new Set((ss.discard||[]).map(r=>r.cardId))){

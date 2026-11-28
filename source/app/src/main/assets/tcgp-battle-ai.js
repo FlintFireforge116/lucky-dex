@@ -463,6 +463,10 @@
       return !(power?.oncePerTurn===false&&state.sides[side].abilityUsed?.[source.uid+':'+index]===state.sides[side].turnCount);
     });
     if(!legal.length)return null;
+    if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
+      const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
+      return legal.slice().sort((a,b)=>score(a)-score(b))[0];
+    }
     if(state.format==='classic'&&state.phase==='battle'){
       const ss=state.sides[side];
       const whisk=legal.find(a=>a.type==='attack'&&data.cardById(a.attackCardId||ss.active?.cardId)?.attacks?.[a.attackIndex]?.effect?.rule==='swsh35Whisk');

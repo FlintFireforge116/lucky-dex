@@ -3687,6 +3687,23 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if(matched.type==='effectChoice'){
       const pending=state.pendingChoice;if(!pending)throw new Error('No pending effect choice.');
+      if(pending.special==='sv4pt5MimedSource'||pending.special==='sv4pt5MimedEffects'){
+        const origin=pending.originSide,pick=pending.opts?.[matched.choiceOption],source=findSlotByUid(state,origin,pending.sourceUid);
+        if(!pick||!source)throw new Error('Mimed Games selection is no longer legal.');
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        if(pending.special==='sv4pt5MimedEffects')return finishMimedGames(state,origin,{...pending.attackAction,copiedEffectSelection:JSON.stringify(pick)});
+        const action={...pending.attackAction,...pick},chosen=data.cardById(pick.choiceCardId)?.attacks?.[pick.choiceAttackIndex];
+        state.log.push({type:'copyAttack',side:origin,chosenBy:side,fromCardId:pick.choiceCardId,attack:chosen?.name});
+        // A mirror copy would repeat the same mandatory choice indefinitely. End that branch with no effect.
+        if(!chosen||chosen.effect?.opponentChooses)return finishDeclaredAttack(state,origin,pending.attackAction);
+        const nested=effects.choicesForEffect(chosen.effect,{...effectContext(state,origin,{},source),isAttack:true,attack:chosen,choiceDepth:1});
+        if(nested.length>1){
+          const targetInfo=x=>{const zone=x.target||x.effectTarget||x.choiceTarget,idx=x.benchIndex??x.effectBenchIndex??x.choiceBenchIndex,enemy=String(zone||'').startsWith('opponent')||!x.target&&String(chosen.effect?.target||'').startsWith('opponent'),board=state.sides[enemy?(origin==='player'?'opponent':'player'):origin],bench=/bench/i.test(zone||''),slot=bench?slotForTarget(board,'bench',idx):/active/i.test(zone||'')?board.active:null;return {label:slot?(enemy?'Opposing ':'Your ')+(bench?'Bench '+(Number(idx)+1):'Active')+' — '+data.cardById(slot.cardId)?.name:null,cardId:slot?.cardId};};
+          const labels=nested.map((x,i)=>x.choiceLabel||[x.choiceSkip?'Skip':null,targetInfo(x).label,x.choiceCardId?data.cardById(x.choiceCardId)?.name:null,x.effectEnergyType,x.effectSpecialEnergyUid?'Special Energy':null,x.effectSelection||null].filter(Boolean).join(' · ')||'Option '+(i+1));
+          beginEffectChoice(state,origin,source,{kind:'option',side:'self',special:'sv4pt5MimedEffects',opts:nested,options:labels,optionCardIds:nested.map(x=>x.choiceCardId||targetInfo(x).cardId||null),attackAction:action,prompt:'Mimed Games — choose the copied attack’s effect'});return state;
+        }
+        return finishMimedGames(state,origin,{...action,copiedEffectSelection:JSON.stringify(nested[0]||{})});
+      }
       if(pending.special==='auroraNormalPayment'){
         const ss=state.sides[side],pay=ss.hand[matched.choiceHandIndex],energy=ss.hand.find(x=>x.uid===pending.auroraEnergyUid),target=findSlotByUid(state,side,pending.auroraTargetUid);
         if(!pay||!energy||pay.uid===energy.uid||!target||!physicalHandEnergyTargetLegal(state,side,data.cardById(energy.cardId),target))throw new Error('Aurora Energy payment is no longer legal.');
@@ -4441,6 +4458,11 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         state.log.push({type:'coin',side,reason:'Mini-Metronome',heads:matched.swsh4CopyHeads,results:[matched.swsh4CopyHeads]});
         if(!matched.swsh4CopyHeads)return finishDeclaredAttack(state,side,matched);
       }
+      if(attack.effect?.opponentChooses){
+        const opts=pokemonOn(foe).flatMap(slot=>(data.cardById(slot.cardId)?.attacks||[]).map((move,i)=>({choiceTarget:slot===foe.active?'active':'bench',choiceBenchIndex:slot.benchSlot,choiceCardId:slot.cardId,choiceAttackIndex:i})));
+        if(opts.length){beginEffectChoice(state,side,attacker,{kind:'option',side:'opponent',special:'sv4pt5MimedSource',opts,optionCardIds:opts.map(x=>x.choiceCardId),options:opts.map(x=>data.cardById(x.choiceCardId).name+' — '+data.cardById(x.choiceCardId).attacks[x.choiceAttackIndex].name+(x.choiceTarget==='bench'?' (Bench '+(Number(x.choiceBenchIndex)+1)+')':' (Active)')),attackAction:matched,prompt:'Mimed Games — choose an attack for Mime Jr. to use'});return state;}
+        return finishDeclaredAttack(state,side,matched);
+      }
       const copiedSource=attack.effect?.type==='copyAttack'&&(attack.name==='Nightcap'||attack.effect.det1Copy||attack.effect.sm12Copy)?slotForTarget(attack.effect.source==='selfBench'?s:foe,matched.choiceTarget,matched.choiceBenchIndex):null;
       const copiedAttack=attack.effect?.source==='dragonDiscard'&&s.discard.some(r=>r.cardId===matched.choiceCardId)?data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]:attack.effect?.source==='previousEvolution'&&(attacker.stack||[]).slice(0,-1).includes(matched.choiceCardId)?data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]:attack.effect?.type==='sm2Rule'&&attack.effect.rule==='copycat'&&foe.lastAttackTurn===state.turnNumber-1?data.cardById(foe.lastAttackCardId)?.attacks?.find(a=>a.name===foe.lastAttackName&&!a.name.endsWith('-GX')):copiedSource&&data.cardById(copiedSource.cardId)?.attacks?.[matched.choiceAttackIndex];
       if(attack.effect?.det1Copy)matched.det1CopiedCostPaid=!!copiedAttack&&effectContext(state,side).canPayCopiedCost(copiedAttack);
@@ -4499,6 +4521,15 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     else if(rule==='crushBurn'||rule==='swsh35Whisk'){if(!pokemonOn(ss).some(p=>Object.values(p.energy||{}).some(n=>Number(n)>0)||(p.specialEnergy||[]).length))return false;spec={kind:'energySource',includeSpecial:true};}
     else{allowedUids=allowedUids||foe.deck.slice(0,13).map(x=>x.uid);if(!foe.deck.some(x=>allowedUids.includes(x.uid)&&data.cardById(x.cardId)?.kind==='pokemon'))return false;spec={kind:'deckCard',selectionSide:foeSide,allowedUids,filter:{kind:'pokemon'}};}
     beginEffectChoice(state,side,ss.active,{...spec,side:'self',optional:true,special:'sm7BeforeAttack',rule,attackAction,count,prompt:rule==='sv4MagmaPurge'?'Discard up to 4 Energy from your Pokémon (60 damage each)':rule==='sv2Graffiti'?'Discard Basic Energy (40 damage per distinct type)':rule==='czPsyPurge'?'Discard up to 3 Psychic Energy from your Pokémon (90 damage per card)':rule==='swsh11ScrapShort'?'Put a Pokémon Tool from discard in the Lost Zone (+40 damage)':rule==='swsh11MaxFrost'?'Discard Water Energy from this Pokémon (+50 damage)':rule==='swsh11FloeReturn'?'Return Water Energy from your Pokémon (40 damage each)':rule==='swsh9DynamicSpark'?'Discard Lightning Energy from your Pokémon for 60 damage per card':rule==='swsh7ExtremeFreeze'?'Discard Water Energy from your Pokémon for 60 damage per card':['swsh7SpiralBurst','swsh7MaxBurst'].includes(rule)?'Discard basic Energy of ONE type (Fire or Lightning)':rule==='swsh6Tentacles'?'Reveal a Rapid Strike card and shuffle it into your deck for 40 damage':rule==='swsh6MaxLance'?'Discard up to 2 Energy from this Pokémon for 120 damage each':rule==='swsh6RepeatedStrike'?'Discard any Energy from your Pokémon for 30 damage each':rule==='swsh4FlyingFury'?'Discard any attached Tools for 40 damage per card':rule==='swsh35Whisk'?'Discard any attached Energy for 60 damage per card':rule==='swsh2MaxBeating'?'Discard up to 3 Grass Energy from the Active Pokémon':rule==='sm12FabledFlarebolts'?'Discard up to 3 Basic Fire or Lightning Energy from Bench':rule==='sm10Fireball'?'Discard Fire Energy from hand':rule==='sm10RocketSplash'?'Shuffle attached Water Energy into deck':rule==='sm9ElectromagneticBomb'?'Move Lightning Energy from your Bench':rule==='sm8LavaFlow'?'Discard Basic Energy for Lava Flow':rule==='sm8MindBlown'?'Put Fire Energy in the Lost Zone':rule==='sm75ExplosiveJet'?'Discard Fire Energy for Explosive Jet':rule==='crushBurn'?'Discard Energy for Crush and Burn-GX':'Choose Pokémon among the original top 13 cards'});return true;
+  }
+  function finishMimedGames(state,side,action){
+    const chosen=data.cardById(action.choiceCardId)?.attacks?.[action.choiceAttackIndex],board=state.sides[side];
+    if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||'')){if(board.gxAttackUsed||board.sm11GxLocked)return finishDeclaredAttack(state,side,{...action,choiceAttackIndex:undefined});board.gxAttackUsed=true;board.sm11LastGxTurn=state.turnNumber;state.sm10GXAttack={side,uid:board.active.uid,turn:state.turnNumber};}
+    if(chosen?.vstarPower){if(board.vstarPowerUsed)return finishDeclaredAttack(state,side,{...action,choiceAttackIndex:undefined});board.vstarPowerUsed=true;}
+    const sm7Rule=chosen?.effect?.type==='sm7Rule'?chosen.effect.rule:null,matched=action;
+    if(['sv2Graffiti','czPsyPurge','swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn','swsh9DynamicSpark','swsh7ExtremeFreeze','swsh7SpiralBurst','swsh7MaxBurst','swsh6Tentacles','sv4MagmaPurge','swsh6MaxLance','swsh6RepeatedStrike','swsh4FlyingFury','swsh35Whisk','swsh2MaxBeating','sm12FabledFlarebolts','sm10Fireball','sm10RocketSplash','crushBurn','sandyFear','sm75ExplosiveJet','sm8LavaFlow','sm8MindBlown','sm9ElectromagneticBomb'].includes(sm7Rule)&&sm7BeforeAttack(state,side,matched,sm7Rule,0))return state;
+    if(sm7Rule==='sandyFear')shuffle(state,state.sides[side==='player'?'opponent':'player'].deck);
+    return finishDeclaredAttack(state,side,action);
   }
   function finishDeclaredAttack(state,side,matched){
     const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide],attacker=attackSource(state,side,matched),attackerCard=data.cardById(attacker.cardId),attackSourceCard=data.cardById(matched.attackCardId||attacker.cardId),attack=attackSourceCard.attacks[matched.attackIndex];
