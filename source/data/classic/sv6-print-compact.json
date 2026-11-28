@@ -2274,6 +2274,86 @@
     "abilities": []
   },
   {
+    "id": "sv6-60",
+    "number": "60",
+    "name": "Palafin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/60.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/60_hires.png",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Finizen",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Zero to Hero",
+        "text": "Once during your turn, when this Pokémon moves from the Active Spot to the Bench, you may search your deck for a Palafin ex and switch it with this Pokémon. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon. If you switched a Pokémon in this way, put this card into your deck. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6-61",
+    "number": "61",
+    "name": "Palafin ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6/61.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/61_hires.png",
+    "hp": 340,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Finizen",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giga Impact",
+        "cost": [
+          "Water"
+        ],
+        "damage": "250",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hero's Spirit",
+        "text": "Put this Pokémon into play only with the effect of Palafin's Zero to Hero Ability.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-62",
     "number": "62",
     "name": "Iron Bundle",
@@ -5787,6 +5867,22 @@
     ]
   },
   {
+    "id": "sv6-159",
+    "number": "159",
+    "name": "Ogre's Mask",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/159.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/159_hires.png",
+    "rules": [
+      "Choose a Pokémon ex in your discard pile that has \"Ogerpon\" in its name, and switch it with 1 of your Pokémon ex in play that has \"Ogerpon\" in its name. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv6-160",
     "number": "160",
     "name": "Perrin",
@@ -6905,6 +7001,46 @@
       "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's).",
       "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
       "Tera: As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent's)."
+    ]
+  },
+  {
+    "id": "sv6-193",
+    "number": "193",
+    "name": "Palafin ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6/193.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/193_hires.png",
+    "hp": 340,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Finizen",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giga Impact",
+        "cost": [
+          "Water"
+        ],
+        "damage": "250",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hero's Spirit",
+        "text": "Put this Pokémon into play only with the effect of Palafin's Zero to Hero Ability.",
+        "type": "Ability"
+      }
     ]
   },
   {

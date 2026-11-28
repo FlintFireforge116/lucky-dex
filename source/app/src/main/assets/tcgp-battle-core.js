@@ -111,6 +111,7 @@
     return slots.every(p=>effects.effectiveTypes(state,side,p,data.cardById).includes('Darkness'));
   }
   function eternalZoneCanPlace(state,side,cardId,castOff=false){
+    if(['sv6-61','sv6-193'].includes(cardId))return false;
     if(cardId==='swsh4-66'&&!castOff)return false;
     if(!eternalZoneActive(state,side))return true;
     const card=data.cardById(cardId);
@@ -2541,6 +2542,7 @@
 
   function endTurn(state){
     if (state.phase !== 'battle') return;
+    if(sv6ZeroOffer(state,'endTurn',null))return;
     if(state.xy5BarragePending?.fluffy){const pending=state.xy5BarragePending;delete state.xy5BarragePending;const p=state.sides[pending.side]?.active;if(pending.side===state.activeSide&&pending.turn===state.turnNumber&&p?.uid===pending.sourceUid&&p.cardId===pending.sourceCardId&&!effects.abilitiesSuppressed(state,pending.side,p,data.cardById)){state.xy5BarrageSecond={...pending};state.log.push({type:'swsh7FluffyBarrage',side:pending.side,attackNumber:2});return;}}
     const blunder=state.sides[state.activeSide];if(blunder.swsh9Blunder?.turn===state.turnNumber){const n=blunder.swsh9Blunder.uids.length;delete blunder.swsh9Blunder;for(let i=0;i<n*3;i++)drawCard(blunder);state.log.push({type:'swsh9BlunderPolicy',side:state.activeSide,count:n});}
     const sm12Ending=state.sides[state.activeSide];if(sm12Ending.sm12FullForceTurn===state.turnNumber){delete sm12Ending.sm12FullForceTurn;if(sm12Ending.hand.length>2){beginEffectChoice(state,state.activeSide,sm12Ending.active||sm12Ending.bench[0],{kind:'handCard',side:'self',effect:{type:'sm7Rule',rule:'sm12FullForceTrim'},resume:'dp7ContinueEndTurn'});return;}}
@@ -2897,7 +2899,16 @@
     beginEffectChoice(state,side,slot,{kind:'option',side:'self',special:'sv5HeavyBaton',optional:true,prompt:'Heavy Baton: move up to '+left+' more Basic Energy',options:opts.map(x=>x.label),opts,left,koResume:resume||null,koCause:cause||null});
     return true;
   }
+  function sv6ZeroOffer(state,resume,cause){
+    while(state.phase==='battle'&&state.sv6ZeroQueue?.length){
+      const q=state.sv6ZeroQueue.shift(),p=findSlotByUid(state,q.side,q.uid),board=state.sides[q.side];
+      if(q.turn!==state.turnNumber||q.side!==state.activeSide||!p||!board.bench.includes(p)||p.cardId!=='sv6-60'||p.damage>=maxHp(state,q.side,p)||effects.abilitiesSuppressed(state,q.side,p,data.cardById)||eternalZoneActive(state,q.side))continue;
+      effects.applyEffect({type:'sm7Rule',rule:'sv6ZeroToHero'},{...effectContext(state,q.side,{},p),isAbility:true});
+      if(state.phase==='effectChoice'){Object.assign(state.pendingChoice,{resume:'knockout',koResume:resume||null,koCause:cause||null,isAbility:true});return true;}
+    }return false;
+  }
   function resolveKnockOut(state,resume,cause){
+    if(sv6ZeroOffer(state,resume,cause))return true;
     if(swsh7ToolOverflow(state,resume,cause))return true;
     while(state.phase==='battle'&&state.swsh10ResonantQueue?.length){
       const q=state.swsh10ResonantQueue.shift(),p=findSlotByUid(state,q.side,q.uid);
@@ -5163,6 +5174,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     neoSpikesAfterAction(state,before);sandstormToolLock(state);effects.sm11ReturnDiscarded(state,sm11Attachments);normalizePrismStarDiscard(state);
     if(state.sm11LazyEnd){const pending=state.sm11LazyEnd;if(state.turnNumber!==pending.turn||state.phase==='finished')delete state.sm11LazyEnd;else if(state.phase==='battle'&&state.activeSide===pending.side){delete state.sm11LazyEnd;endTurn(state);}}
+    if(state.phase==='battle')sv6ZeroOffer(state,null,null);
     enforceHandLimit(state);
     reconcileSkyField(state);return result;
   }
