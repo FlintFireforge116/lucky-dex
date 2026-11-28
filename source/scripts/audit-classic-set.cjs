@@ -311,6 +311,8 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv5'&&card.name==='Hand Trimmer'){const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];for(let i=0;i<7;i++){own.hand.push({cardId:'sv5-1',uid:'audit-trim-own-'+i});enemy.hand.push({cardId:'sv5-2',uid:'audit-trim-foe-'+i});}}
     if(card.setId==='sv5'&&card.name==='Reuniclus'&&ix===0)s.sides[side].deck.unshift({cardId:'sv5-4',uid:'audit-summon-evolution'});
     if(card.setId==='sv5'&&card.name==='Sableye'&&ix===1)s.sides[side==='player'?'opponent':'player'].bench[0].damage=20;
+    if(card.setId==='sv5'&&card.name==='Reboot Pod'){const own=s.sides[side];own.bench[0].cardId='sv5-61';own.bench[0].stack=['sv5-61'];own.energyDiscard={Lightning:1};}
+    if(card.setId==='sv5'&&card.name==='Shiftry'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.benchLimit=5;for(let i=1;i<4;i++)enemy.bench.push({...core.makePokemonSlot('sv5-2',1,'audit-tornado-'+i),benchSlot:i});}
     if(card.id==='sv4-74'&&ix===1)s.sides[side].active.energy={Psychic:3};
     // Erika requires an opposing hand card; supply a real eligible Basic for all artwork variants.
     if(card.setId==='sv3pt5'&&card.effect?.rule==='sv151Erika')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3pt5-1',uid:'audit-erika-basic'});

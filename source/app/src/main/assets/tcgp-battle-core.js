@@ -4090,7 +4090,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if(matched.type==='sm7FallingStar'){
       const [ref]=s.hand.splice(matched.handIndex,1),old=s.active,idx=emptyBenchSlots(s)[0];
-      effects.clearTemporaryEffects(state,old);placeOnBench(s,old,idx);effects.spikemuthSwitch(state,s,old);s.active=makePokemonSlot(ref.cardId,s.turnCount,ref.uid);s.active.movedToActiveTurn=state.turnNumber;
+      effects.clearTemporaryEffects(state,old);placeOnBench(s,old,idx);s.active=makePokemonSlot(ref.cardId,s.turnCount,ref.uid);s.active.movedToActiveTurn=state.turnNumber;effects.spikemuthSwitch(state,s,old);
       state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Falling Star',fromHand:true});resolveKnockOut(state,null);return state;
     }
     if(matched.type==='bw7Busybody'){
