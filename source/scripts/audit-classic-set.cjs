@@ -305,6 +305,8 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
     if(card.setId==='sv5'&&card.name==="Morty's Conviction")s.sides[side].hand.push({cardId:'sv5-1',uid:'audit-morty-payment'});
     if(card.setId==='sv5'&&card.name=="Bianca's Devotion"){const own=s.sides[side];own.active.damage=data.cardById(own.active.cardId).hp-20;}
+    if(card.setId==='sv5'&&card.name==='Eri'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv5-153',uid:'audit-eri-item'});}
+    if(card.setId==='sv5'&&card.name==='Boxed Order'){s.sides[side].deck.unshift({cardId:'sv5-153',uid:'audit-boxed-item'});}
     if(card.id==='sv4-74'&&ix===1)s.sides[side].active.energy={Psychic:3};
     // Erika requires an opposing hand card; supply a real eligible Basic for all artwork variants.
     if(card.setId==='sv3pt5'&&card.effect?.rule==='sv151Erika')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3pt5-1',uid:'audit-erika-basic'});

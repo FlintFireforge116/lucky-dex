@@ -20846,7 +20846,7 @@
           if(switcher&&effect.stage==='own')switchPokemon(ss,act.choiceBenchIndex,ctx.state);break;
         }
         if(r==='swsh8Sidney'){
-          const filter={anyOf:[{kind:'trainer',trainerType:'Tool'},{kind:'trainer',trainerType:'Stadium'},{kind:'energy',specialEnergy:true}]};let left=effect.left??2;
+          const filter=effect.filter||{anyOf:[{kind:'trainer',trainerType:'Tool'},{kind:'trainer',trainerType:'Stadium'},{kind:'energy',specialEnergy:true}]};let left=effect.left??2;
           if(!res)applyEffect({type:'revealHand',side:'opponent'},fresh);
           else{if(skip)break;const ref=foe.hand[act.choiceHandIndex];if(!ref||!matchesFilter(card(ref),filter))break;foe.discard.push(...foe.hand.splice(act.choiceHandIndex,1));left--;}
           if(left>0&&foe.hand.some(ref=>matchesFilter(card(ref),filter)))ask({kind:'opponentHandCard',filter,optional:true},{left});break;
@@ -23429,9 +23429,9 @@
             const i=Number(ctx.action?.choiceDeckIndex),ref=ss.deck[i];if(!ref)break;
             const chosen=[...(effect.chosen||[]),...ss.deck.splice(i,1)];
             if(chosen.length>=2||!ss.deck.length){ctx.shuffle?.(ctx.state,ss.deck);ss.deck.unshift(...chosen);}
-            else ask({kind:'deckCard',optional:true},{chosen,remaining:amount-1});break;
+            else ask({kind:'deckCard',optional:!effect.mandatory},{chosen,remaining:amount-1});break;
           }
-          if(ss.deck.length)ask({kind:'deckCard',optional:true},{remaining:amount});break;
+          if(ss.deck.length)ask({kind:'deckCard',optional:!effect.mandatory},{remaining:amount});break;
         }
         break;
       }
