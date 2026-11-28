@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7707
-        versionName '0.69.707'
+        versionCode 7708
+        versionName '0.69.708'
     }
 
     signingConfigs {
@@ -1907,4 +1907,15 @@ tasks.register('auditTwilightMasqueradeStage4ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage4ForApk')
+}
+
+
+// Twilight Masquerade Stage 5: attack and Ability regressions.
+tasks.register('auditTwilightMasqueradeStage5ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage4ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07708-twilight-masquerade-stage5.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage5ForApk')
 }
