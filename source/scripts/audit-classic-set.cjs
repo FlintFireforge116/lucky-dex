@@ -301,6 +301,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv4'&&card.name==='Mela'){const own=s.sides[side];own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
     if(card.setId==='sv4'&&card.name==='Tulip'){s.sides[side].energyDiscard={Psychic:2};s.sides[side].discard.push({cardId:'sv4-72',uid:'audit-tulip-psychic'});}
     if(card.setId==='sv4'&&card.effect?.rule==='sv4Sada'){const own=s.sides[side];own.bench[0].cardId='sv4-86';own.bench[0].stack=['sv4-86'];own.energyDiscard={Psychic:1};}
+    if(card.id==='sv5-77'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv5-96';own.bench[0].stack=['sv5-96'];own.bench[0].damage=100;}
     if(card.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
     if(card.id==='sv4-74'&&ix===1)s.sides[side].active.energy={Psychic:3};
     // Erika requires an opposing hand card; supply a real eligible Basic for all artwork variants.

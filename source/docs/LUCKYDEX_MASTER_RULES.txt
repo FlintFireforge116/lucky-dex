@@ -6625,3 +6625,5 @@ SV4PT5 STAGE 9 v0.69.682: 245/245 prints registered. Mimed Games uses a mandator
 SV5 STAGE 1 v0.69.683: Temporal Forces 65/218 verified prints registered. Partial catalogue uses only inspected canonical upstream records. Alternate artwork shares exact printed mechanics, not necessarily identity-dependent engine hooks; such hooks remain gated until audited. Standalone player/CPU generation remains gated until completion. New source files require git add -A source.
 
 SV5 STAGE 2 v0.69.684: 88/218 verified prints. First Ancient and Future Pokémon use existing tag-aware field, discard and top-deck damage effects. Standalone generation remains gated.
+
+SV5 STAGE 3 v0.69.685: 104/218 verified prints. Energy acceleration, Ancient/Future targeting, evolution lock, combined Special Conditions and damage modifiers. Standalone generation remains gated.
