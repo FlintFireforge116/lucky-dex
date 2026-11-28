@@ -6617,3 +6617,5 @@ SV4PT5 STAGE 5 v0.69.678: 224/245 prints registered. New Pokémon and Trainers r
 SV4PT5 STAGE 6 v0.69.679: 235/245 prints registered. United Thunder counts all United Wings prints; Clive, Atticus, Paldean Student and Crisis Punch implemented. Standalone deck generation remains gated.
 
 SV4PT5 STAGE 7 v0.69.680: 240/245 prints registered. Shine On, Attraction Wave, Slow-Acting Syncope, Quaking Demolition and Moonlit Hill. Standalone deck generation remains gated.
+
+SV4PT5 STAGE 8 v0.69.681: 243/245 prints registered. Cinder Cannon, Iron-Clad Roll, Lavish Hospitality and Scintillating Surfing. Mime Jr. remains gated pending opponent-controlled copied attack. Standalone deck generation remains gated.

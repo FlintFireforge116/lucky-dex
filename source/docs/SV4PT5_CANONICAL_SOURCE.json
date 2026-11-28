@@ -3,9 +3,9 @@
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/sv4pt5.json",
   "sourceBlobSha": "f0492413ef7751a8503a89a350569500ba180ccb",
   "sourcePrintCount": 245,
-  "registeredPrintCount": 240,
+  "registeredPrintCount": 243,
   "partial": true,
-  "compactSha256": "372b39c3956eafcbee9afdef2a21faa75ff000e13b0dcbd89f70df90fde2c67b",
+  "compactSha256": "b665eb3e435e17b62d6394c2109ea8a3de783fa14616cce3160227cc84caaf1f",
   "verifiedReprints": {
     "sv4pt5-2": "sv2-5",
     "sv4pt5-5": "sv3-22",
