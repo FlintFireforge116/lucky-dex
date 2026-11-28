@@ -32963,9 +32963,9 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   function isLocked(state,slot,action,attackName){if(action==='retreat'&&slot?.swsh1Octolock&&state.sides[slot.swsh1Octolock.sourceSide]?.active?.uid===slot.swsh1Octolock.sourceUid)return true;return (slot?.locks||[]).some(l=>l.action===action&&(l.expiresTurn==null||state.turnNumber<=l.expiresTurn)&&(!l.attackName||l.attackName===attackName));}
   // Evasion Jutsu is damage prevention, not attack-effect or counter prevention.
   function det1EvasionDamage(state,side,slot,amount,cardById,random){
-    if(state?.format!=='classic'||amount<=0)return amount;const afterimage=Number(slot?.sm10AfterimageUntil)===state.turnNumber; if(!afterimage&&(!['det1-9','swsh2-91','swsh45sv-SV062','sv4-151','sv6-96'].includes(slot?.cardId)||!findPassiveRule(state,side,slot,'coinDamageGuard',cardById)))return amount;
+    if(state?.format!=='classic'||amount<=0)return amount;const afterimage=Number(slot?.sm10AfterimageUntil)===state.turnNumber; if(!afterimage&&(!['det1-9','swsh2-91','swsh45sv-SV062','sv4-151','sv6-96','sv6pt5-73'].includes(slot?.cardId)||!findPassiveRule(state,side,slot,'coinDamageGuard',cardById)))return amount;
     const heads=coin({state,side,cardById,random,isAbility:true});
-    state.log.push({type:'coin',side,reason:afterimage?'Afterimage Strike':slot.cardId==='sv6-96'?'Adrena-Pheromone':slot.cardId==='sv4-151'?'Tangled Feet':['swsh2-91','swsh45sv-SV062'].includes(slot.cardId)?'Infiltrator':'Evasion Jutsu',heads:Number(heads),results:[heads]});
+    state.log.push({type:'coin',side,reason:afterimage?'Afterimage Strike':['sv6-96','sv6pt5-73'].includes(slot.cardId)?'Adrena-Pheromone':slot.cardId==='sv4-151'?'Tangled Feet':['swsh2-91','swsh45sv-SV062'].includes(slot.cardId)?'Infiltrator':'Evasion Jutsu',heads:Number(heads),results:[heads]});
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}

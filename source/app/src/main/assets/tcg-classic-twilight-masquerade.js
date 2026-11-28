@@ -196,11 +196,11 @@ function attackEffect(a){
  if(a.name==='Volt Cyclone')return {type:'sm7Rule',rule:'sv4TypedMove',left:1};
  return unsupported;
 }
-function makeCard(c){
- const common={id:c.id,setId:SET.id,number:c.number,name:c.name,rarity:c.rarity,source:'tcg',ancient:c.subtypes.includes('Ancient'),future:c.subtypes.includes('Future'),battleFormat:'classic',image:c.image,imageLarge:c.imageLarge,maxDeckCopies:4};
+function makeCard(c,set=SET,overrides={}){
+ const common={id:c.id,setId:set.id,number:c.number,name:c.name,rarity:c.rarity,source:'tcg',ancient:c.subtypes.includes('Ancient'),future:c.subtypes.includes('Future'),battleFormat:'classic',image:c.image,imageLarge:c.imageLarge,maxDeckCopies:4};
  const reasons=[];let result;
  if(c.kind==='pokemon'){
-  const attacks=c.attacks.map(a=>{const effect=attackEffect(a);if(effect.type==='unsupported')reasons.push('Unimplemented attack: '+a.name);return {name:a.name,cost:a.cost.map(t=>codes[t]).join(''),damage:a.damage.includes('×')?0:Number(a.damage.match(/\d+/)?.[0]||0),damageText:a.damage||null,text:a.text,effect};});
+  const attacks=c.attacks.map(a=>{const effect=overrides.attack?.(a,c)||attackEffect(a);if(effect.type==='unsupported')reasons.push('Unimplemented attack: '+a.name);return {name:a.name,cost:a.cost.map(t=>codes[t]).join(''),damage:a.damage.includes('×')?0:Number(a.damage.match(/\d+/)?.[0]||0),damageText:a.damage||null,text:a.text,effect};});
   const abilityEffects={
    'Festival Lead':{type:'passive',effect:noop},
    'Boom Boom Groove':{type:'activated',oncePerTurn:true,effect:{type:'searchChosen',source:'deck',amount:1,filter:{},optional:true,condition:{type:'sv6FestivalActive'}}},
@@ -264,14 +264,14 @@ function makeCard(c){
    'Buddy-Buddy Poffin':{type:'benchFromDeck',amount:2,filter:{kind:'pokemon',stage:'Basic',hpAtMost:70},choose:true,optional:true},
    'Rescue Board':{type:'sequence',effects:[{type:'modifier',stat:'retreatCost',amount:-1,scope:'self',duration:'whileInPlay'},{type:'modifier',stat:'retreatCost',amount:-999,scope:'self',filter:{remainingHpAtMost:30},duration:'whileInPlay'}]}
   };
-  const effect=effects[c.name]||unsupported;if(effect===unsupported)reasons.push('Unimplemented trainer');
+  const effect=overrides.trainer?.(c)||effects[c.name]||unsupported;if(effect===unsupported)reasons.push('Unimplemented trainer');
   result={...common,kind:'trainer',trainerType:c.subtypes.includes('Pokémon Tool')?'Tool':c.subtypes[0],text:c.rules[aceSpec?1:0],effect,aceSpec,maxDeckCopies:aceSpec?1:4,tags:aceSpec?['ace-spec']:[],attacks:[],abilities:[]};
  }else if(c.kind==='energy'&&['Luminous Energy','Boomerang Energy','Legacy Energy'].includes(c.name)){
   result={...common,kind:'energy',basicEnergy:false,specialEnergy:true,energyType:'Colorless',subtype:'Colorless',effect:{type:'specialEnergy',provides:c.name==='Legacy Energy'?{Miracle:1}:{Colorless:1}},aceSpec:c.name==='Legacy Energy',maxDeckCopies:c.name==='Legacy Energy'?1:4,tags:c.name==='Legacy Energy'?['ace-spec']:[],text:c.rules[c.name==='Legacy Energy'?1:0],attacks:[],abilities:[]};
  }else{reasons.push('Unimplemented non-Pokémon');result={...common,kind:c.kind,effect:unsupported};}
  return Object.freeze({...result,battleEnabled:!reasons.length,deckEligible:!reasons.length,support:{status:reasons.length?'PARTIAL':'FULL',reasons}});
 }
-const CARDS=Object.freeze(RAW.map(makeCard));
+const CARDS=Object.freeze(RAW.map(c=>makeCard(c)));
 const MAP=new Map(CARDS.map(c=>[c.id,c]));
-return {SET,CARDS,cardById:id=>MAP.get(String(id||'').toLowerCase())||null,coverage:()=>({total:SET.printedTotal,registered:CARDS.length,battleEnabled:CARDS.filter(c=>c.battleEnabled).length,disabled:CARDS.filter(c=>!c.battleEnabled).map(c=>c.id),unregistered:SET.printedTotal-CARDS.length,set:SET})};
+return {SET,CARDS,makeCard,cardById:id=>MAP.get(String(id||'').toLowerCase())||null,coverage:()=>({total:SET.printedTotal,registered:CARDS.length,battleEnabled:CARDS.filter(c=>c.battleEnabled).length,disabled:CARDS.filter(c=>!c.battleEnabled).map(c=>c.id),unregistered:SET.printedTotal-CARDS.length,set:SET})};
 });

@@ -301,13 +301,15 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv6'&&card.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
     if(card.setId==='sv6'&&card.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
     if(card.setId==='sv6'&&card.name==='Perrin')s.sides[side].hand.push({cardId:'sv6-1',uid:'audit-perrin-pay'});
+    if(card.id==='sv6pt5-61')s.sides[side].discard.push({cardId:'sv6pt5-1',uid:'audit-night-target'});
+    if(card.id==='sv6pt5-72')s.sides[side].bench[0].damage=30;
     if(card.id==='sv6-95')s.sides[side].bench[0].damage=30;
     if(card.id==='sv6-72')s.sides[side].energyDiscard={Lightning:2};
     // Hassel and Unfair Stamp require a prior opponent-turn knockout.
     if(card.setId==='sv6'&&['Hassel','Unfair Stamp'].includes(card.name))s.sides[side].lastKnockoutTurn=s.turnNumber-1;
     if(card.setId==='sv5'&&card.name==='Salvatore'){const own=s.sides[side];own.active.cardId='sv5-3';own.active.stack=['sv5-3'];own.deck.unshift({cardId:'sv5-4',uid:'audit-salvatore-evolution'});}
     if(card.setId==='sv4'&&card.name==='Counter Catcher'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,Math.max(0,s.sides[side].prizes.length-1));}
-    if(card.setId==='sv4'&&card.name==='Earthen Vessel'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-vessel-pay'});own.deck.unshift({cardId:'base1-98',uid:'audit-vessel-energy'});}
+    if(['sv4','sv6pt5'].includes(card.setId)&&card.name==='Earthen Vessel'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-vessel-pay'});own.deck.unshift({cardId:'base1-98',uid:'audit-vessel-energy'});}
     if(card.id==='sv4-180'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-radar-pay'});own.deck.unshift({cardId:'sv4-70',uid:'audit-radar-future'});}
     if(card.setId==='sv4'&&card.name==='Mela'){const own=s.sides[side];own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
     if(card.setId==='sv4'&&card.name==='Tulip'){s.sides[side].energyDiscard={Psychic:2};s.sides[side].discard.push({cardId:'sv4-72',uid:'audit-tulip-psychic'});}
