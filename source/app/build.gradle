@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7688
-        versionName '0.69.688'
+        versionCode 7689
+        versionName '0.69.689'
     }
 
     signingConfigs {
@@ -1699,4 +1699,14 @@ tasks.register('auditPokemon151ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPokemon151ForApk')
+}
+
+
+// Temporal Forces Stage 7: regression checks before Android asset packaging.
+tasks.register('auditTemporalForcesStage7ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07689-temporal-forces-stage7.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTemporalForcesStage7ForApk')
 }
