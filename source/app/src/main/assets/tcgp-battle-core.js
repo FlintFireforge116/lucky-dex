@@ -728,6 +728,7 @@
     }
     // Rugged Helmet queues the defending controller's choice before KO.
     if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource===ss.active&&meta.source?.side!==side&&meta.attacker){
+      for(const tool of activeToolsOf(state,onlySource).filter(r=>r.cardId==='sv6-150'))(state.swsh1SnapTrapQueue||(state.swsh1SnapTrapQueue=[])).push({owner:side,sourceUid:onlySource.uid,attackerSide:meta.source.side,attackerUid:meta.attacker.uid,kind:'sv6HandheldFan'});
       for(const tool of activeToolsOf(state,onlySource).filter(r=>data.cardById(r.cardId)?.effect?.rule==='swsh6RuggedHelmet')){
         (state.swsh1SnapTrapQueue||(state.swsh1SnapTrapQueue=[])).push({owner:side,sourceUid:onlySource.uid,attackerSide:meta.source.side,attackerUid:meta.attacker.uid,kind:'ruggedHelmet'});
       }
@@ -2792,6 +2793,8 @@
 
   function attackResultSnapshot(slot){return {damage:Number(slot?.damage||0),conditions:JSON.parse(JSON.stringify(slot?.conditions||{})),energyCards:Object.values(slot?.energy||{}).reduce((n,x)=>n+Number(x||0),0)+(slot?.specialEnergy||[]).length,attackGate:slot?.attackGate?JSON.parse(JSON.stringify(slot.attackGate)):null,locks:JSON.parse(JSON.stringify(slot?.locks||[])),weaknessOverride:slot?.weaknessOverride??null,resistanceOverride:slot?.resistanceOverride??null};}
   function finalizeAttackResult(state){
+    const boomerang=state.sv6BoomerangAttack;delete state.sv6BoomerangAttack;
+    if(boomerang&&boomerang.turn===state.turnNumber){const board=state.sides[boomerang.side],p=findSlotByUid(state,boomerang.side,boomerang.attackerUid);if(p)for(const uid of boomerang.cardUids){const i=board.discard.findIndex(r=>r.uid===uid&&r.cardId==='sv6-166');if(i<0||!effects.specialEnergyTextActive(state,board.discard[i],data.cardById,p))continue;(p.specialEnergy||(p.specialEnergy=[])).push(...board.discard.splice(i,1));state.log.push({type:'sv6BoomerangReturn',side:boomerang.side,targetUid:p.uid,energyUid:uid});}}
     const burning=state.xy8BurningAttack;delete state.xy8BurningAttack;
     if(burning&&burning.turn===state.turnNumber&&burning.cardUids?.length){
       const board=state.sides[burning.side],pokemon=pokemonOn(board).find(p=>p.uid===burning.attackerUid);
@@ -2921,6 +2924,13 @@
     // but still resolves before removing either knocked-out Pokémon.
     while(state.phase==='battle'&&state.swsh1SnapTrapQueue?.length){
       const q=state.swsh1SnapTrapQueue.shift(),p=findSlotByUid(state,q.attackerSide,q.attackerUid),source=findSlotByUid(state,q.owner,q.sourceUid);if(!p)continue;
+      if(q.kind==='sv6HandheldFan'){
+        const targets=state.sides[q.attackerSide].bench.filter(t=>t&&t!==p&&t.damage<maxHp(state,q.attackerSide,t)&&!t.gymEnergyLock&&Number(t.swsh7PrimevalUntil||0)!==state.turnNumber);
+        const energy=[...Object.entries(p.energy||{}).filter(([t,n])=>Number(n)>0).map(([type])=>({type,label:type+' Energy'})),...(p.specialEnergy||[]).map(r=>({uid:r.uid,label:data.cardById(r.cardId)?.name||'Special Energy'}))];
+        const opts=targets.flatMap(t=>energy.map(e=>({...e,targetUid:t.uid,label:e.label+' to '+data.cardById(t.cardId)?.name+' (Bench '+(Number(t.benchSlot)+1)+')'})));
+        if(!opts.length)continue;
+        beginEffectChoice(state,q.owner,source,{kind:'option',side:'self',special:'sv6HandheldFan',prompt:'Handheld Fan: move an Energy from the attacker to its Bench',options:opts.map(e=>e.label),opts,attackerUid:q.attackerUid,attackerSide:q.attackerSide,koResume:resume,koCause:cause});return true;
+      }
       if(q.kind==='spiritMask'){
         if(!state.sides[q.attackerSide].hand.length)continue;
         beginEffectChoice(state,q.owner,source,{kind:'handCard',side:'opponent',special:'swsh7SpiritMask',prompt:'Spirit Mask: discard a card from your hand',koResume:resume,koCause:cause});return true;
@@ -2964,6 +2974,7 @@
           if(koGuard.mode==='survive'){slot.damage=Math.max(0,maxHp(state,side,slot)-Number(koGuard.remainingHp||10));state.log.push({type:'koPrevented',side,cardId:card.id});continue;}
         }
         const eventSource=slot.dp2ForcedDiscard?null:cause==='attack'?source:null;
+        const legacyEligible=state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false&&effects.activeSpecialEnergy(state,slot,data.cardById).some(r=>r.cardId==='sv6-167');
         // Fusion Strike: only a fresh opposing attack-damage KO triggers these cards.
         if(state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false){
           // Heavy Baton: live retreat cost, Active attack-damage KO, basic units only.
@@ -3256,7 +3267,8 @@
           const sv5Pollen=awardsPrize&&slot.sv5PlentifulPollen?.side===foeSide&&slot.sv5PlentifulPollen.turn===state.turnNumber&&state.activeSide===foeSide&&resume!=='advanceTurn'?2:0;
           const criticalBite=awardsPrize&&swsh11AttackDamageKO&&eventSource.cardId==='swsh12-105'&&foe.lastAttackName==='Critical Bite'?2:0;
           const czStarOrder=awardsPrize&&sm10WasActive&&cause==='attack'&&source?.attack&&source.side===foeSide&&source.turn===state.turnNumber&&source.damage>0&&foe.czStarOrderTurn===state.turnNumber&&data.cardById(source.cardId)?.pokemonV&&data.cardById(source.cardId)?.stage==='Basic'&&(card?.pokemonVSTAR||card?.pokemonVMAX)?1:0;
-          const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv4CapePrize-sv4Evanescent):0;
+          const legacy=awardsPrize&&legacyEligible&&!s.sv6LegacyUsed?1:0;if(legacy){s.sv6LegacyUsed=true;state.log.push({type:'sv6LegacyEnergy',side,targetUid:slot.uid});}
+          const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-legacy-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv4CapePrize-sv4Evanescent):0;
           awarded=Math.min(prizeCount,Math.max(0,foe.prizes.length-(state.pendingPrizeClaims||[]).filter(q=>q.side===foeSide).reduce((n,q)=>n+q.remaining,0)));
           if(awarded){state.pendingPrizeClaims=state.pendingPrizeClaims||[];state.pendingPrizeClaims.push({side:foeSide,remaining:awarded,...(swsh3Smoke?{discardInstead:true}:{})});}
           state.log.push({type:'ko',side,cardId:card.id,turnNumber:state.turnNumber,prizesTaken:foe.prizesTaken,awarded});
@@ -3758,6 +3770,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(pending.special==='swsh7SpiritMask'){
         const board=state.sides[side],ref=board.hand[matched.choiceHandIndex];if(!ref)throw new Error('Choose a card from your hand.');board.hand.splice(matched.choiceHandIndex,1);const c=data.cardById(ref.cardId);if(c?.basicEnergy){const t=c.energyType||c.subtype;board.energyDiscard[t]=Number(board.energyDiscard[t]||0)+1;}else board.discard.push(ref);state.log.push({type:'swsh7SpiritMask',side,cardId:ref.cardId});state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
+      }
+      if(pending.special==='sv6HandheldFan'){
+        const p=findSlotByUid(state,pending.attackerSide,pending.attackerUid),pick=pending.opts?.[matched.choiceOption],dst=state.sides[pending.attackerSide].bench.find(t=>t.uid===pick?.targetUid);
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        if(p&&dst&&p!==dst&&pick){if(pick.uid){const i=(p.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i>=0)(dst.specialEnergy||(dst.specialEnergy=[])).push(...p.specialEnergy.splice(i,1));}else if(Number(p.energy?.[pick.type])>0){p.energy[pick.type]--;dst.energy[pick.type]=Number(dst.energy[pick.type]||0)+1;}state.log.push({type:'sv6HandheldFan',side,attackerUid:p.uid,targetUid:dst.uid,energy:pick.uid||pick.type});}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='swsh6RuggedHelmet'){
@@ -4501,6 +4519,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // XY8 Burning Energy: capture the specific physical card refs at attack
       // declaration. Only a discard caused by this Pokémon's own attack can
       // return them; ordinary discards and opponent attacks cannot.
+      if(state.format==='classic')state.sv6BoomerangAttack={side,attackerUid:attacker.uid,turn:state.turnNumber,cardUids:effects.activeSpecialEnergy(state,attacker,data.cardById).filter(r=>r.cardId==='sv6-166').map(r=>r.uid)};
       if(state.format==='classic')state.xy8BurningAttack={side,attackerUid:attacker.uid,turn:state.turnNumber,
         cardUids:(attacker.specialEnergy||[]).filter(r=>r.cardId==='xy8-151').map(r=>r.uid)};
       // A copied attack can require the same staged pre-damage payment as the original.

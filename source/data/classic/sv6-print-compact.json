@@ -5735,6 +5735,23 @@
     ]
   },
   {
+    "id": "sv6-150",
+    "number": "150",
+    "name": "Handheld Fan",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/150.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/150_hires.png",
+    "rules": [
+      "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), move an Energy from the Attacking Pokémon to 1 of your opponent's Benched Pokémon.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+      "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+    ]
+  },
+  {
     "id": "sv6-151",
     "number": "151",
     "name": "Hassel",
@@ -5988,6 +6005,39 @@
       "You can't have more than 1 ACE SPEC card in your deck.",
       "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.    Each player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 2 cards.",
       "You may play any number of Item cards during your turn.",
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
+    ]
+  },
+  {
+    "id": "sv6-166",
+    "number": "166",
+    "name": "Boomerang Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/166.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/166_hires.png",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy.    If this card is discarded by an effect of an attack used by the Pokémon this card is attached to, attach this card from your discard pile to that Pokémon after attacking."
+    ]
+  },
+  {
+    "id": "sv6-167",
+    "number": "167",
+    "name": "Legacy Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv6/167.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/167_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "As long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time.    If the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. This effect of your Legacy Energy can't be applied more than once per game.",
       "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
     ]
   },
