@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7710
-        versionName '0.69.710'
+        versionCode 7711
+        versionName '0.69.711'
     }
 
     signingConfigs {
@@ -1940,4 +1940,15 @@ tasks.register('auditTwilightMasqueradeStage7ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage7ForApk')
+}
+
+
+// Twilight Masquerade Stage 8: Energy movement and attack regressions.
+tasks.register('auditTwilightMasqueradeStage8ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage7ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07711-twilight-masquerade-stage8.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage8ForApk')
 }
