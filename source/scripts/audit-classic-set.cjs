@@ -307,6 +307,9 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='sv5-77'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv5-96';own.bench[0].stack=['sv5-96'];own.bench[0].damage=100;}
     if(card.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
     if(card.setId==='sv5'&&card.name==="Morty's Conviction")s.sides[side].hand.push({cardId:'sv5-1',uid:'audit-morty-payment'});
+    // Scream is legal only on the second player's opening turn.
+    if(card.setId==='sv6'&&card.attacks?.[ix]?.name==='Scream'){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;s.sides[s.firstSide].turnCount=1;}
+    if(card.setId==='sv6'&&card.attacks?.[ix]?.name==='Piercing Gaze')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-piercing-hand'});
     if(card.setId==='sv5'&&card.name=="Bianca's Devotion"){const own=s.sides[side];own.active.damage=data.cardById(own.active.cardId).hp-20;}
     if(card.setId==='sv5'&&card.name==='Eri'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv5-153',uid:'audit-eri-item'});}
     if(card.setId==='sv5'&&card.name==='Boxed Order'){s.sides[side].deck.unshift({cardId:'sv5-153',uid:'audit-boxed-item'});}

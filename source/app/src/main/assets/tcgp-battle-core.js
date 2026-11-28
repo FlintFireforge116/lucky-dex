@@ -2113,6 +2113,7 @@
     if (s.active&&s.sv3GeetaTurn!==state.turnNumber&&!swsh7Slaking&&!sm8Shady&&!bw5Airhead&&(!conditions.paralysis||windupArm)&&Number(s.active.ex11AttackLockUntil||0)!==Number(state.turnNumber)){
       for(const entry of attackOptions(state,side)){
         const {cardId:attackCardId,attackIndex,attack}=entry;
+        if(state.format==='classic'&&['sv6-94','sv6-197'].includes(attackCardId)&&attack.name==='Scream'&&(state.firstSide===side||s.turnCount!==1))continue;
         if(state.format==='classic'&&['sv4-156','sv4-234'].includes(attackCardId)&&state.firstSide===side&&s.turnCount===1&&attack.name!=='Fast Carrier')continue;
         if(state.format==='classic'&&attackCardId==='swsh12-86'&&state.firstSide===side&&s.turnCount===1&&attack.name!=='Smart Service')continue;
         if(state.format==='classic'&&['swsh9-45','swsh9-158'].includes(attackCardId)&&state.firstSide===side&&s.turnCount===1&&attack.name!=='Fast Charge')continue;
