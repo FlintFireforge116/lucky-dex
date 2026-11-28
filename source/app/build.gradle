@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7716
-        versionName '0.69.716'
+        versionCode 7717
+        versionName '0.69.717'
     }
 
     signingConfigs {
@@ -2005,4 +2005,14 @@ tasks.register('auditTwilightMasqueradeStage13ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage13ForApk')
+}
+
+// Twilight Masquerade Stage 14.
+tasks.register('auditTwilightMasqueradeStage14ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage13ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07717-twilight-masquerade-stage14.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage14ForApk')
 }
