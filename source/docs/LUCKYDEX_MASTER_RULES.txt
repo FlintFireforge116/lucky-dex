@@ -6633,3 +6633,4 @@ SV5 STAGE 4 v0.69.686: 119/218 verified prints. First Pokémon ex wave, field co
 SV5 STAGE 5 v0.69.687: 131/218 verified prints. Retaliation Abilities, Stadium search, Azure Seas damage bypass and Armor Tail Basic ex protection. Standalone generation remains gated.
 
 SV5 STAGE 6 v0.69.688: 140/218 verified prints. Dynamic HP, attack costs, Bench protection, previous evolution attacks, self counters and turn damage, Booster Capsule reprints. Standalone generation remains gated.
+SV5 STAGE 7 v0.69.689: 155/218 registered prints. Stage 7 repair synchronizes canonical metadata, legacy tests and release contracts, and supplies the mandatory discard cost for all Morty Conviction strict-smoke fixtures; standalone generation remains gated.
