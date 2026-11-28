@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7698
-        versionName '0.69.698'
+        versionCode 7699
+        versionName '0.69.699'
     }
 
     signingConfigs {
@@ -1808,4 +1808,15 @@ tasks.register('auditTemporalForcesStage16ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTemporalForcesStage16ForApk')
+}
+
+
+// Temporal Forces Stage 17: new regressions before Android asset packaging.
+tasks.register('auditTemporalForcesStage17ForApk', Exec) {
+    dependsOn tasks.named('auditTemporalForcesStage16ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07699-temporal-forces-stage17.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTemporalForcesStage17ForApk')
 }
