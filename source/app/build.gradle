@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7708
-        versionName '0.69.708'
+        versionCode 7709
+        versionName '0.69.709'
     }
 
     signingConfigs {
@@ -1918,4 +1918,15 @@ tasks.register('auditTwilightMasqueradeStage5ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage5ForApk')
+}
+
+
+// Twilight Masquerade Stage 6: recovery, Ability and Trainer regressions.
+tasks.register('auditTwilightMasqueradeStage6ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage5ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07709-twilight-masquerade-stage6.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage6ForApk')
 }

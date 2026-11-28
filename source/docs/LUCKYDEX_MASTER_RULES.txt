@@ -6653,3 +6653,4 @@ SV6 STAGE 2 v0.69.705: 72/226 registered prints; 52 new Pokémon prints using es
 SV6 STAGE 3 v0.69.706: 99/226 registered prints; 27 new Pokémon and Trainer prints, including Dragapult ex; standalone generation gated.
 SV6 STAGE 4 v0.69.707: 120/226 registered prints; 21 new Pokémon, Trainer and Energy prints; standalone generation gated.
 SV6 STAGE 5 v0.69.708: 130/226 registered prints; 10 new Pokémon prints; standalone generation gated.
+SV6 STAGE 6 v0.69.709: 140/226 registered prints; 10 new prints; standalone generation gated.
