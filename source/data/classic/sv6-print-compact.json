@@ -566,6 +566,46 @@
     "abilities": []
   },
   {
+    "id": "sv6-15",
+    "number": "15",
+    "name": "Thwackey",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/15.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/15_hires.png",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Grookey",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Boom Boom Groove",
+        "text": "Once during your turn, if your Active Pokémon has the Festival Lead Ability, you may search your deck for a card and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6-16",
     "number": "16",
     "name": "Rillaboom",
@@ -639,6 +679,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6-18",
+    "number": "18",
+    "name": "Dipplin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/18.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/18_hires.png",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Do the Wave",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6-19",
@@ -1685,6 +1764,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6-44",
+    "number": "44",
+    "name": "Goldeen",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/44.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/44_hires.png",
+    "hp": 50,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Whirlpool",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6-45",
@@ -3430,6 +3549,45 @@
       {
         "name": "Captivating Invitation",
         "text": "Once during your turn, you may flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot, and the new Active Pokémon is now Confused.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6-89",
+    "number": "89",
+    "name": "Swirlix",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/89_hires.png",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sneaky Placement",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Put 2 damage counters on 1 of your opponent's Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
         "type": "Ability"
       }
     ]
@@ -6126,6 +6284,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6-170",
+    "number": "170",
+    "name": "Dipplin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6/170.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/170_hires.png",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Do the Wave",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6-171",

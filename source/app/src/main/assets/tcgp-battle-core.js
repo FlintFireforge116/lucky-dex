@@ -61,6 +61,7 @@
   function toolsOf(slot){ return slot?[slot.tool,...(slot.extraTools||[])].filter(Boolean):[]; }
   function activeToolsOf(state,slot){return effects.activeToolsOf(state,slot,data.cardById);}
   effects.setNewMoonCardLookup(data.cardById);
+  function sv6FestivalLead(state,side,p){return !!p&&state.format==='classic'&&activeStadium(state,p)?.cardId==='sv6-149'&&data.cardById(p.cardId)?.abilities?.some(a=>a.name==='Festival Lead')&&!effects.abilitiesSuppressed(state,side,p,data.cardById);}
   function activeStadium(state,slot){return state?.format==='classic'&&(Number(state.xy11WickedWindUntil||0)>=Number(state.turnNumber||0)||effects.newMoonProtects(state,slot,data.cardById))?null:state?.stadium||null;}
 
 
@@ -2203,7 +2204,7 @@
     if(eternalZoneActive(state,side))for(let i=actions.length-1;i>=0;i--){const a=actions[i];if(['sm7FallingStar','sm11ElectricSwamp'].includes(a.type)||a.type==='abilityDiscard'&&a.cardId==='sm8-97'){if(!eternalZoneCanPlace(state,side,a.cardId))actions.splice(i,1);}}
     actions.push({type:'endTurn'});
     if(state.format==='classic'&&state.xy5BarrageSecond?.side===side&&Number(state.xy5BarrageSecond.turn)===Number(state.turnNumber))
-      return actions.filter(a=>a.type==='attack'||a.type==='endTurn');
+      return actions.filter(a=>a.type==='endTurn'||a.type==='attack'&&(!state.xy5BarrageSecond.festival||sv6FestivalLead(state,side,s.active)&&a.attackIndex===state.xy5BarrageSecond.attackIndex&&a.attackCardId===state.xy5BarrageSecond.attackCardId&&s.active?.uid===state.xy5BarrageSecond.sourceUid));
     if(state.format==='classic'&&Number(s.founjaNoHandUntil||0)>=Number(state.turnNumber))return actions.filter(a=>!['bench','evolve','trainer','attachSpecial','sm7FallingStar','sm11ElectricSwamp'].includes(a.type));
     return actions;
   }
@@ -2544,6 +2545,7 @@
   function endTurn(state){
     if (state.phase !== 'battle') return;
     if(sv6ZeroOffer(state,'endTurn',null))return;
+    if(state.xy5BarragePending?.festival){const pending=state.xy5BarragePending;delete state.xy5BarragePending;const p=state.sides[pending.side]?.active;if(pending.side===state.activeSide&&pending.turn===state.turnNumber&&p?.uid===pending.sourceUid&&p.cardId===pending.sourceCardId&&sv6FestivalLead(state,pending.side,p)){state.xy5BarrageSecond={...pending};state.log.push({type:'sv6FestivalLead',side:pending.side,attackNumber:2});return;}}
     if(state.xy5BarragePending?.fluffy){const pending=state.xy5BarragePending;delete state.xy5BarragePending;const p=state.sides[pending.side]?.active;if(pending.side===state.activeSide&&pending.turn===state.turnNumber&&p?.uid===pending.sourceUid&&p.cardId===pending.sourceCardId&&!effects.abilitiesSuppressed(state,pending.side,p,data.cardById)){state.xy5BarrageSecond={...pending};state.log.push({type:'swsh7FluffyBarrage',side:pending.side,attackNumber:2});return;}}
     const blunder=state.sides[state.activeSide];if(blunder.swsh9Blunder?.turn===state.turnNumber){const n=blunder.swsh9Blunder.uids.length;delete blunder.swsh9Blunder;for(let i=0;i<n*3;i++)drawCard(blunder);state.log.push({type:'swsh9BlunderPolicy',side:state.activeSide,count:n});}
     const sm12Ending=state.sides[state.activeSide];if(sm12Ending.sm12FullForceTurn===state.turnNumber){delete sm12Ending.sm12FullForceTurn;if(sm12Ending.hand.length>2){beginEffectChoice(state,state.activeSide,sm12Ending.active||sm12Ending.bench[0],{kind:'handCard',side:'self',effect:{type:'sm7Rule',rule:'sm12FullForceTrim'},resume:'dp7ContinueEndTurn'});return;}}
@@ -5006,6 +5008,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           state.log.push({type:'xy7DangerousEnergy',side:foeSide,targetUid:attacker.uid,counters:2*copies});}
       }
       if(damage>0){const eventData={attacker:attacker,damage,source:{side,attack:true,uid:attacker.uid,cardId:attacker.cardId}};triggerAbilities(state,'damagedByAttack',foeSide,defender,eventData);if(['dp3-73','dp3-101'].includes(defender.cardId))triggerAbilities(state,'damaged',foeSide,defender,eventData);triggerPersistent(state,'damagedByAttack',foeSide,defender,eventData);}
+      if(sv6FestivalLead(state,side,attacker)&&attacker===s.active&&!state.xy5BarrageSecond&&!state.xy5BarragePending)state.xy5BarragePending={side,turn:state.turnNumber,sourceUid:attacker.uid,sourceCardId:attacker.cardId,festival:true,attackIndex:matched.attackIndex,attackCardId:matched.attackCardId};
       if(state.format==='classic'&&(data.cardById(attacker.cardId)?.ancientTrait?.name==='Ω Barrage'||data.cardById(attacker.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh7FluffyBarrage')&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))&&
          !state.xy5BarrageSecond&&!state.xy5BarragePending)
         state.xy5BarragePending={side,turn:state.turnNumber,sourceUid:attacker.uid,...(data.cardById(attacker.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh7FluffyBarrage')?{fluffy:true,sourceCardId:attacker.cardId}:{})};

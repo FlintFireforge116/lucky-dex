@@ -5,15 +5,15 @@ const source=require('../docs/SV6_CANONICAL_SOURCE.json'),raw=require('../data/c
 const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
 test('SV6 canonical metadata, exact artwork, attack costs and support',()=>{
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(require.resolve('../data/classic/sv6-print-compact.json'))).digest('hex'),source.compactSha256);
- assert.equal(sv.CARDS.length,221);assert.equal(sv.coverage().total,226);assert.equal(sv.coverage().unregistered,5);assert.equal(sv.coverage().battleEnabled,221);assert.equal(sv.SET.complete,false);assert.equal(new Set(sv.CARDS.map(c=>c.id)).size,221);
+ assert.equal(sv.CARDS.length,226);assert.equal(sv.coverage().total,226);assert.equal(sv.coverage().unregistered,0);assert.equal(sv.coverage().battleEnabled,226);assert.equal(sv.SET.complete,true);assert.equal(new Set(sv.CARDS.map(c=>c.id)).size,226);
  for(const p of raw){const c=sv.cardById(p.id);assert.equal(data.cardById(p.id),c);assert.deepEqual([c.name,c.number,c.rarity,c.kind,c.image,c.imageLarge,c.hp,c.types,c.evolvesFrom,c.retreat,c.weakness,c.weaknessValue,c.resistance,c.resistanceValue],[p.name,p.number,p.rarity,p.kind,p.image,p.imageLarge,p.hp,p.types,p.evolvesFrom,p.retreat,p.weakness,p.weaknessValue,p.resistance,p.resistanceValue]);assert.ok(c.deckEligible);for(let i=0;i<(p.attacks||[]).length;i++){const a=c.attacks[i],b=p.attacks[i];assert.equal(a.name,b.name);assert.equal(a.cost,b.cost.map(t=>codes[t]).join(''));assert.equal(a.text,b.text);assert.equal(a.damage,b.damage.includes('×')?0:Number(b.damage.match(/\d+/)?.[0]||0));assert.ok(fx.supportsEffect(a.effect));}}
  for(const [a,b] of [[71,177],[121,184]])assert.deepEqual(sv.cardById('sv6-'+a).attacks,sv.cardById('sv6-'+b).attacks);
 });
-test('SV6 registry, owned artwork, mixed generation and standalone gate',()=>{
+test('SV6 registry, owned artwork, mixed generation and standalone availability',()=>{
  for(const ids of [builder.SET_IDS,opp.SETS]){assert.ok(ids.includes('sv6'));assert.match(picker.html({ids,selected:['sv6']}),/data-set-choice="sv6"/);}
  const owned=data.projectOwnedCards([{id:'library:sv6:001',quantity:2},{setId:'sv6',number:'1/167',quantity:1},{id:'sv6-177',quantity:4}]);assert.equal(owned.find(x=>x.gameplayId==='sv6-1').quantity,3);assert.ok(owned.some(x=>x.gameplayId==='sv6-177'));
  const rows=data.CARDS.filter(c=>['sv5','sv6'].includes(c.setId)&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));
- assert.equal(builder.buildDeck(rows,{sets:['sv6']}).ok,false);assert.equal(opp.generate({sets:['sv6'],type:'Water',seed:3}).ok,false);
+ assert.ok(builder.buildDeck(rows,{sets:['sv6'],types:['Grass'],randomSeed:7}).ok);assert.ok(opp.generate({sets:['sv6'],type:'Water',seed:3}).ok);
  const result=builder.buildDeck(rows,{sets:['sv5','sv6'],types:['Grass'],focusCardId:'sv6-1',randomSeed:7});assert.ok(result.ok,result.error);assert.ok(result.cards.includes('sv6-1'));
  const generated=opp.generate({sets:['sv5','sv6'],type:'Grass',seed:3});assert.ok(generated.ok,generated.error);
 });

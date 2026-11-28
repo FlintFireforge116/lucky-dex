@@ -3,7 +3,7 @@
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/sv6.json",
   "sourceBlobSha": "55966854905a0b111bed905278b3775bf08c83ae",
   "sourcePrintCount": 226,
-  "registeredPrintCount": 221,
+  "registeredPrintCount": 226,
   "partial": true,
-  "compactSha256": "0884e8bcdc944bb06b87b2f9c549cde016488cc422ea2bfe9899ac385728df62"
+  "compactSha256": "169f708543bb473b91b0b1b689b36eda64eff16a5ab155a5fb2eb9e73eed05fb"
 }
