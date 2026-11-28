@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7700
-        versionName '0.69.700'
+        versionCode 7701
+        versionName '0.69.701'
     }
 
     signingConfigs {
@@ -1830,4 +1830,15 @@ tasks.register('auditTemporalForcesStage18ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTemporalForcesStage18ForApk')
+}
+
+
+// Temporal Forces Stage 19 and Florio fixes.
+tasks.register('auditTemporalForcesStage19ForApk', Exec) {
+    dependsOn tasks.named('auditTemporalForcesStage18ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07701-temporal-forces-stage19.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTemporalForcesStage19ForApk')
 }

@@ -95,7 +95,7 @@ const FLORIO_EXTRA=Object.freeze({
   109:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'At the start of each player turn, flip a coin. On tails, that player’s Active Pokémon is Asleep.'},
   111:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'Each Basic Pokémon in play has its Retreat Cost reduced by 1.'},
   112:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'Prevent all attack damage dealt to Benched Pokémon, for both players.'},
-  113:{trainerType:'Stadium',effect:{type:'stadiumAction',effect:{type:'sequence',effects:[{type:'heal',target:'selfAll',filter:{subtype:'Grass'},amount:30},{type:'heal',target:'selfAll',filter:{subtype:'Psychic'},amount:30}]}},printedRules:'Once each turn, a player may heal 30 from each of their Grass and Psychic Pokémon.'},
+  113:{trainerType:'Stadium',effect:{type:'stadiumAction',effect:{type:'heal',target:'selfAll',filter:{subtype:['Grass','Psychic']},amount:30}},printedRules:'Once each turn, a player may heal 30 from each of their Grass and Psychic Pokémon.'},
   118:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'When all 8 normal Pokémon spaces are occupied, each player flips a coin at the start of their turn: heads places 1 damage counter on each opposing Benched Pokémon; tails places 1 on each of their own.'}
 });
 
@@ -161,7 +161,7 @@ const FLORIO_108=Object.freeze({
     {name:'Ramming Horn',cost:'GGC',damage:110}]},
   12:{type:'Grass',hp:240,retreat:2,weakness:'Fire',prizeCards:2,attacks:[
     {name:'Unhinge Horn',cost:'GC',damage:40,effect:{type:'lentalRule',rule:'unhingeHorn'}},
-    {name:'Hercules Glide',cost:'GGGC',damage:200,effect:{type:'lentalRule',rule:'herculesGlide'}}]},
+    {name:'Hercules Glide',cost:'GGCC',damage:200,effect:{type:'lentalRule',rule:'herculesGlide'}}]},
   15:{type:'Grass',hp:50,retreat:1,weakness:'Fire',attacks:[
     {name:'Call for Backup',cost:'C',damage:0,effect:{type:'lentalRule',rule:'grassBackup',amount:3}},
     {name:'Triple Thread',cost:'GC',damage:0,damageText:'10×',effect:{type:'coinDamage',coins:3,amount:10,mode:'replace'}}]},
