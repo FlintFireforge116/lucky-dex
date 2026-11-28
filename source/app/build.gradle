@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7702
-        versionName '0.69.702'
+        versionCode 7703
+        versionName '0.69.703'
     }
 
     signingConfigs {
@@ -1852,4 +1852,15 @@ tasks.register('auditTemporalForcesStage20ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTemporalForcesStage20ForApk')
+}
+
+
+// Temporal Forces Stage 21: final card and standalone generation.
+tasks.register('auditTemporalForcesStage21ForApk', Exec) {
+    dependsOn tasks.named('auditTemporalForcesStage20ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07703-temporal-forces-stage21.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTemporalForcesStage21ForApk')
 }

@@ -2873,6 +2873,15 @@
       if(toolsOf(p).length>effects.toolCapacity(state,side,p,data.cardById)){beginEffectChoice(state,side,p,{kind:'toolCard',side:'self',targetUid:p.uid,special:'swsh7ToolOverflow',prompt:(tune?'Tune-Up':boss?'Boss Pockets':'Rubbish Collecting')+': discard a Pokémon Tool',koResume:resume||null,koCause:cause||null});return true;}
     }return false;
   }
+  function sv5HeavyBatonChoice(state,side,slot,left,resume,cause){
+    if(!slot||left<=0)return false;
+    const board=state.sides[side],targets=board.bench.filter(p=>p&&p.damage<maxHp(state,side,p)&&!p.gymEnergyLock&&Number(p.swsh7PrimevalUntil||0)!==state.turnNumber);
+    const types=Object.keys(slot.energy||{}).filter(t=>Number(slot.energy[t])>0);
+    const opts=targets.flatMap(p=>types.map(type=>({uid:p.uid,type,label:'Move '+type+' Energy to '+data.cardById(p.cardId)?.name+' (Bench '+(Number(p.benchSlot)+1)+')'})));
+    if(!opts.length)return false;
+    beginEffectChoice(state,side,slot,{kind:'option',side:'self',special:'sv5HeavyBaton',optional:true,prompt:'Heavy Baton: move up to '+left+' more Basic Energy',options:opts.map(x=>x.label),opts,left,koResume:resume||null,koCause:cause||null});
+    return true;
+  }
   function resolveKnockOut(state,resume,cause){
     if(swsh7ToolOverflow(state,resume,cause))return true;
     while(state.phase==='battle'&&state.swsh10ResonantQueue?.length){
@@ -2928,6 +2937,11 @@
         const eventSource=slot.dp2ForcedDiscard?null:cause==='attack'?source:null;
         // Fusion Strike: only a fresh opposing attack-damage KO triggers these cards.
         if(state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false){
+          // Heavy Baton: live retreat cost, Active attack-damage KO, basic units only.
+          if(slot===s.active&&!slot._sv5HeavyBatonResolved&&retreatCost(state,side)===4&&activeToolsOf(state,slot).some(r=>r.cardId==='sv5-151')){
+            slot._sv5HeavyBatonResolved=true;
+            if(sv5HeavyBatonChoice(state,side,slot,3,resume,cause))return true;
+          }
           // A physical deck search must resolve before this Spiritomb is removed.
           if(slot.cardId==='swsh11-117'&&!slot.swsh11CursedMessageResolved&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
             slot.swsh11CursedMessageResolved=true;
@@ -3742,6 +3756,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(pending.special==='sm10HypnoPromote'){
         const board=state.sides[pending.victim],index=benchArrayIndex(board,matched.choiceBenchIndex),[incoming]=board.bench.splice(index,1);incoming.benchSlot=null;incoming.movedToActiveTurn=state.turnNumber;board.active=incoming;state.log.push({type:'promote',side:pending.victim,cardId:incoming.cardId,reason:'Hypnotic Pendulum'});state.pendingChoice=null;state.choiceSide=null;resumeAfterPromotion(state);return state;
+      }
+      if(pending.special==='sv5HeavyBaton'){
+        const src=findSlotByUid(state,side,pending.sourceUid),pick=pending.opts?.[matched.choiceOption],dst=state.sides[side].bench.find(p=>p.uid===pick?.uid);
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        if(!matched.choiceSkip&&src&&dst&&Number(src.energy?.[pick.type])>0){src.energy[pick.type]--;dst.energy[pick.type]=Number(dst.energy[pick.type]||0)+1;state.log.push({type:'sv5HeavyBaton',side,sourceUid:src.uid,targetUid:dst.uid,energyType:pick.type});if(sv5HeavyBatonChoice(state,side,src,pending.left-1,pending.koResume,pending.koCause))return state;}
+        const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='sv151ElectricalGrounding'){
         const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),unit=pending.units?.[matched.choiceOption];
