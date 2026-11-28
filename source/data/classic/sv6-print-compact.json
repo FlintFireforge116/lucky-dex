@@ -681,6 +681,93 @@
     "abilities": []
   },
   {
+    "id": "sv6-22",
+    "number": "22",
+    "name": "Sinistcha",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6/22.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/22_hires.png",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cursed Drop",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "Put 4 damage counters on your opponent's Pokémon in any way you like."
+      },
+      {
+        "name": "Spill the Tea",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "70×",
+        "text": "Discard up to 3 Grass Energy cards from your Pokémon. This attack does 70 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6-23",
+    "number": "23",
+    "name": "Sinistcha ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6/23.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/23_hires.png",
+    "hp": 240,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Re-Brew",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put 2 damage counters on 1 of your opponent's Pokémon for each Basic Grass Energy card in your discard pile. Then, shuffle those Energy cards into your deck."
+      },
+      {
+        "name": "Matcha Splash",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Heal 30 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
     "id": "sv6-24",
     "number": "24",
     "name": "Teal Mask Ogerpon",
@@ -1474,6 +1561,48 @@
     "abilities": []
   },
   {
+    "id": "sv6-43",
+    "number": "43",
+    "name": "Poliwrath",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6/43.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/43_hires.png",
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Poliwhirl",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hypnosis",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Asleep."
+      },
+      {
+        "name": "Jumping Uppercut",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "You may do 120 more damage. If you do, shuffle this Pokémon and all attached cards into your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6-45",
     "number": "45",
     "name": "Seaking",
@@ -1511,6 +1640,47 @@
           "Colorless"
         ],
         "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6-46",
+    "number": "46",
+    "name": "Jynx",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6/46.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/46_hires.png",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Inviting Kiss",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck. If you put any Pokémon onto your Bench in this way, move an Energy from this Pokémon to the new Benched Pokémon."
+      },
+      {
+        "name": "Icy Snow",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
         "text": ""
       }
     ],
@@ -2009,6 +2179,50 @@
         ],
         "damage": "60",
         "text": "Switch this Pokémon with 1 of your Benched Pokémon. If you do, switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6-63",
+    "number": "63",
+    "name": "Walking Wake",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6/63.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/63_hires.png",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aurora Gain",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20",
+        "text": "Heal 20 damage from this Pokémon."
+      },
+      {
+        "name": "Undulating Slice",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "Put up to 9 damage counters on this Pokémon. This attack does 20 damage for each damage counter you placed in this way."
       }
     ],
     "abilities": []
@@ -6276,6 +6490,52 @@
     "abilities": []
   },
   {
+    "id": "sv6-189",
+    "number": "189",
+    "name": "Sinistcha ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6/189.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/189_hires.png",
+    "hp": 240,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Re-Brew",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put 2 damage counters on 1 of your opponent's Pokémon for each Basic Grass Energy card in your discard pile. Then, shuffle those Energy cards into your deck."
+      },
+      {
+        "name": "Matcha Splash",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Heal 30 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
     "id": "sv6-190",
     "number": "190",
     "name": "Teal Mask Ogerpon ex",
@@ -6966,6 +7226,52 @@
     "rules": [
       "Reveal up to 2 Pokémon in your hand and put them into your deck. If you do, search your deck for up to that many Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6-210",
+    "number": "210",
+    "name": "Sinistcha ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6/210.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6/210_hires.png",
+    "hp": 240,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Re-Brew",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put 2 damage counters on 1 of your opponent's Pokémon for each Basic Grass Energy card in your discard pile. Then, shuffle those Energy cards into your deck."
+      },
+      {
+        "name": "Matcha Splash",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Heal 30 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
     ]
   },
   {
