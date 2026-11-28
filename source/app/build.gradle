@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7704
-        versionName '0.69.704'
+        versionCode 7705
+        versionName '0.69.705'
     }
 
     signingConfigs {
@@ -1874,4 +1874,15 @@ tasks.register('auditTwilightMasqueradeStage1ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage1ForApk')
+}
+
+
+// Twilight Masquerade Stage 2: expanded attack catalogue.
+tasks.register('auditTwilightMasqueradeStage2ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage1ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07705-twilight-masquerade-stage2.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage2ForApk')
 }

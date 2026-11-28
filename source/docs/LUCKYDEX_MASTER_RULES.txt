@@ -6649,3 +6649,4 @@ SV5 STAGE 19 v0.69.701: 215/218 registered prints; Mr. Mime and Ribombee. Florio
 SV5 STAGE 20 v0.69.702: 217/218 registered prints; Mist Energy and Neo Upper Energy with live conditional provision and global ACE SPEC limit. Standalone generation remains gated pending Heavy Baton.
 SV5 STAGE 21 v0.69.703: 218/218 registered prints; Heavy Baton moves up to three Basic Energy units from Active attack-damage KO with live retreat cost four, owner chooses destinations. Standalone deck generation enabled.
 SV6 STAGE 1 v0.69.704: 20/226 registered prints; canonical catalogue, supported basic attacks, recoil, healing, draw and conditions; registry and mixed generation; standalone generation gated.
+SV6 STAGE 2 v0.69.705: 72/226 registered prints; 52 new Pokémon prints using established attack mechanics; standalone generation gated.
