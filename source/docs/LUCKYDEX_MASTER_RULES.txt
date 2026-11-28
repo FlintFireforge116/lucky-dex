@@ -6639,3 +6639,4 @@ SV5 STAGE 9 v0.69.691: 173/218 registered prints; Boxed Order, Ciphermaniac, Eri
 SV5 STAGE 10 v0.69.692: 179/218 registered prints; Drilbur, Lickitung and illustration, Dudunsparce, Hand Trimmer and Perilous Jungle. Strict smoke prerequisites and release metadata updated. Standalone generation remains gated.
 SV5 STAGE 11 v0.69.693: 185/218 registered prints; Whimsicott, Reuniclus and illustration, Sableye, Metang and Iron Treads. Strict smoke prerequisites and release metadata updated. Standalone generation remains gated.
 SV5 STAGE 12 v0.69.694: 191/218 registered prints; Shiftry, Magcargo, Gengar ex, Reboot Pod and two alternate prints. Strict smoke prerequisites and release metadata updated. Standalone generation remains gated.
+SV5 STAGE 13 v0.69.695: 197/218 registered prints; Scizor ex, Raging Bolt ex and four alternate prints. Strict smoke prerequisites and release metadata updated. Standalone generation remains gated.
