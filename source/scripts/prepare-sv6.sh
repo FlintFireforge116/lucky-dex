@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-sv5.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-twilight-masquerade.js
+node --test tests/v07704-twilight-masquerade.test.cjs
+node scripts/audit-classic-set.cjs --set sv6 --no-cpu --strict-smoke --no-write
