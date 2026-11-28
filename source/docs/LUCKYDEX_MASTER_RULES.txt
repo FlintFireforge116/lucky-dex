@@ -6659,3 +6659,4 @@ SV6 STAGE 8 v0.69.711: 157/226 registered prints; 7 new prints; standalone gener
 SV6 STAGE 9 v0.69.712: 164/226 registered prints; 7 new prints; standalone generation gated.
 SV6 STAGE 10 v0.69.713: 172/226 registered prints; 8 new prints; standalone generation gated.
 SV6 STAGE 11 v0.69.714: 176/226 registered prints; Wellspring Mask Ogerpon ex (3) and Conkeldurr; standalone generation gated.
+SV6 STAGE 12 v0.69.715: 179/226 registered prints; Iron Thorns ex (2), Okidogi; standalone generation gated.
