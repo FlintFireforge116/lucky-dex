@@ -2245,6 +2245,7 @@
   }
 
   function checkup(state){
+    if(state.stadium?.cardId==='sv6-149')effects.applyContinuousRules(state,data.cardById);
     if(state.format==='classic')for(const side of ['player','opponent']){const foe=state.sides[side==='player'?'opponent':'player'];const n=pokemonOn(state.sides[side]).filter(p=>p.cardId==='sm9-7'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)).length;if(n)for(const p of pokemonOn(foe))if(p.conditions?.confusion&&!effects.metalGogglesActive(state,side==='player'?'opponent':'player',p,data.cardById))p.damage=Number(p.damage||0)+20*n;}
     if(state.format==='classic'&&['sm7-143','sma-SV90'].includes(activeStadium(state)?.cardId))for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who]))if(!effects.newMoonProtects(state,p,data.cardById)&&effects.matchesFilter(data.cardById(p.cardId),{isExOrGX:true}))p.damage=Number(p.damage||0)+10;
     if(state.format==='classic'){
@@ -5075,6 +5076,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     const turnOfAction=state.turnNumber;
     const sm11Attachments=effects.sm11ReturnSnapshot(state,data.cardById);
     const result=applyActionRaw(state,side,action);
+    if(state.stadium?.cardId==='sv6-149')effects.applyContinuousRules(state,data.cardById);
     if(sporesSource&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===sporesSource&&state.turnNumber===turnOfAction)state.pendingChoice.swsh12SporesSource=sporesSource;
     if(sporesHand.length&&sporesHand.some(r=>state.sides[sporesOwner].discard.some(d=>d.uid===r.uid)))
       state.swsh12SporesPending={source:sporesSource,owner:sporesOwner,turn:turnOfAction};
