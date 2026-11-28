@@ -646,6 +646,16 @@
   }
   function triggerAbilities(state,event,side,onlySource,eventData){
     const ss=state.sides[side],meta=eventData||{};
+    // Freezing Shroud: each unsuppressed Froslass adds one counter per checkup.
+    // Other Froslass, printed Powers/Bodies and Pokémon with no live Ability are exempt.
+    if(state.format==='classic'&&event==='checkup')for(const source of pokemonOn(ss)){
+      if(!['sv6-53','sv6-174'].includes(source.cardId)||effects.abilitiesSuppressed(state,side,source,data.cardById))continue;
+      for(const owner of ['player','opponent'])for(const target of pokemonOn(state.sides[owner])){
+        const card=data.cardById(target.cardId);
+        if(card?.name==='Froslass'||!card?.abilities?.some(ab=>ab.printedPowerType==='ability')||effects.abilitiesSuppressed(state,owner,target,data.cardById))continue;
+        effects.applyEffect({type:'placeDamageCounters',target:'eventPokemon',amount:10},{...effectContext(state,side,{},source),isAbility:true,eventData:{target}});
+      }
+    }
     if(state.format==='classic'&&event==='opponentEnergyAttached'&&meta.fromHand&&meta.target&&pokemonOn(ss).some(p=>data.cardById(p.cardId)?.name==='Plusle')){
       const source=pokemonOn(ss).find(p=>data.cardById(p.cardId)?.abilities?.some(a=>a.effect?.rule==='sv4BuddyPulse')&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
       if(source)effects.applyEffect({type:'placeDamageCounters',target:'eventPokemon',amount:20},{...effectContext(state,side,{},source),isAbility:true,eventData:{target:meta.target}});
