@@ -231,6 +231,14 @@
     if(zoneSpec)raw=effects.zoneSampleBounds(state,side,zoneSpec).expected;
     return effects.attackDamageWithState(state,side,slot,foeSide,target,Math.max(0,raw),data.cardById);
   }
+  function sv5TricolorEstimate(state,side,target,n){
+    const foe=foeOf(side),source=state.sides[side].active;if(!target||!source||n<=0||effects.attackIsPrevented(state,foe,target,source,data.cardById))return 0;
+    // Benched damage does not apply Weakness or Resistance. Use a copy for
+    // active damage estimates because certain defensive abilities roll coins.
+    const view=clone(state),attacker=view.sides[side].active,enemy=view.sides[foe],defender=target===state.sides[foe].active?enemy.active:enemy.bench.find(p=>p.uid===target.uid);
+    const raw=defender===enemy.active?effects.attackDamageWithState(view,side,attacker,foe,defender,60*n,data.cardById):60*n;
+    return Math.max(0,raw-effects.modifierAmount(view,foe,defender,'damageReduction',data.cardById,attacker));
+  }
   function benchAttackValue(state,side,slot){
     const card=data.cardById(slot?.cardId);if(!card)return 0;
     const energy=core.effectiveEnergy(state,side,slot);
@@ -302,6 +310,11 @@
       // discard amount rather than treating every option as a zero-damage hit.
       const fireCount=/^count:(\d+)$/.exec(String(action.effectSelection||''));
       let damage=attack?.effect?.rule==='xy5:explosiveJet'&&fireCount?Number(fireCount[1])*50:Number(attack?.damage||0);
+      if(attack?.effect?.rule==='sv5TricolorPump'){
+        const me=state.sides[side],enemy=state.sides[foeOf(side)],target=slotFor(enemy,action.target==='opponentBench'?'bench':'active',action.benchIndex),remaining=target?core.maxHp(state,foeOf(side),target)-Number(target.damage||0):Infinity;
+        const count=Math.min(3,me.hand.filter(r=>data.cardById(r.cardId)?.kind==='energy').length),hit=n=>sv5TricolorEstimate(state,side,target,n);
+        const scores=Array.from({length:count+1},(_,n)=>200+Math.min(hit(n),remaining)-3*n+(hit(n)>=remaining?100:0));return Math.max(...scores);
+      }
       if(attack?.effect?.rule==='swsh4GulpMissile'){
         const n=String(action.effectSelection||'').split(',').filter(Boolean).length,target=state.sides[foeOf(side)].active;
         const remaining=target?core.maxHp(state,foeOf(side),target)-Number(target.damage||0):Infinity;
@@ -793,6 +806,12 @@
       }
       if(pending.special==='sm7BeforeAttack'){
         const picks=legal.filter(a=>!a.choiceSkip),stop=legal.find(a=>a.choiceSkip);
+        if(pending.rule==='sv5TricolorPump'){
+          const me=state.sides[side],enemy=state.sides[foeOf(side)],action=pending.attackAction||{},nested=action.copiedEffectSelection?JSON.parse(action.copiedEffectSelection):action,target=slotFor(enemy,/bench/i.test(nested.choiceTarget||nested.target||'')?'bench':'active',nested.choiceBenchIndex??nested.benchIndex);
+          const count=Number(pending.count||0),hit=n=>sv5TricolorEstimate(state,side,target,n);
+          if(!target||hit(count)>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||hit(count+1)<=hit(count))return stop||picks[0]||legal[0];
+          return picks[0]||stop||legal[0];
+        }
         if(pending.rule==='sandyFear')return picks[0]||stop||legal[0];
         const me=state.sides[side],target=state.sides[foeOf(side)].active;
         const remaining=target?core.maxHp(state,foeOf(side),target)-Number(target.damage||0):0;

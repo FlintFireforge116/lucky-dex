@@ -6644,3 +6644,4 @@ SV5 STAGE 14 v0.69.696: 201/218 registered prints; Iron Crown ex and three alter
 SV5 STAGE 15 v0.69.697: 205/218 registered prints; Pidove and three Salvatore prints. Strict smoke prerequisites and release metadata updated. Standalone generation remains gated.
 SV5 STAGE 16 v0.69.698: 209/218 registered prints; Iron Leaves ex and three alternate prints. Strict smoke prerequisites and release metadata updated. Standalone generation remains gated.
 SV5 STAGE 17 v0.69.699: 211/218 registered prints; Raichu and Flutter Mane. Standalone generation remains gated.
+SV5 STAGE 18 v0.69.700: 213/218 registered prints; Wugtrio ex and its alternate print. Standalone generation remains gated.
