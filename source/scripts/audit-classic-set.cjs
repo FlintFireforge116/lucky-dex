@@ -295,6 +295,8 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.name==='Saguaro')own.active.damage=60;
       if(card.name==='Superior Energy Retrieval'){own.hand.push({cardId:'sv2-1',uid:'audit-superior-pay1'},{cardId:'sv2-4',uid:'audit-superior-pay2'});own.discard.push({cardId:'base1-102',uid:'audit-superior-water'});}
     }
+    // Hassel and Unfair Stamp require a prior opponent-turn knockout.
+    if(card.setId==='sv6'&&['Hassel','Unfair Stamp'].includes(card.name))s.sides[side].lastKnockoutTurn=s.turnNumber-1;
     if(card.setId==='sv5'&&card.name==='Salvatore'){const own=s.sides[side];own.active.cardId='sv5-3';own.active.stack=['sv5-3'];own.deck.unshift({cardId:'sv5-4',uid:'audit-salvatore-evolution'});}
     if(card.setId==='sv4'&&card.name==='Counter Catcher'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,Math.max(0,s.sides[side].prizes.length-1));}
     if(card.setId==='sv4'&&card.name==='Earthen Vessel'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-vessel-pay'});own.deck.unshift({cardId:'base1-98',uid:'audit-vessel-energy'});}

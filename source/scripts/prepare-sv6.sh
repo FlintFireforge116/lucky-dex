@@ -3,5 +3,5 @@ set -eu
 cd "$(dirname "$0")/.."
 sh scripts/prepare-sv5.sh
 node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-twilight-masquerade.js
-node --test tests/v07704-twilight-masquerade.test.cjs tests/v07705-twilight-masquerade-stage2.test.cjs tests/v07706-twilight-masquerade-stage3.test.cjs
+node --test tests/v07704-twilight-masquerade.test.cjs tests/v07705-twilight-masquerade-stage2.test.cjs tests/v07706-twilight-masquerade-stage3.test.cjs tests/v07707-twilight-masquerade-stage4.test.cjs
 node scripts/audit-classic-set.cjs --set sv6 --no-cpu --strict-smoke --no-write
