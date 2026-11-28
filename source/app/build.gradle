@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7711
-        versionName '0.69.711'
+        versionCode 7712
+        versionName '0.69.712'
     }
 
     signingConfigs {
@@ -1951,4 +1951,15 @@ tasks.register('auditTwilightMasqueradeStage8ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditTwilightMasqueradeStage8ForApk')
+}
+
+
+// Twilight Masquerade Stage 9: delayed attacks and choice effects.
+tasks.register('auditTwilightMasqueradeStage9ForApk', Exec) {
+    dependsOn tasks.named('auditTwilightMasqueradeStage8ForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07712-twilight-masquerade-stage9.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditTwilightMasqueradeStage9ForApk')
 }
