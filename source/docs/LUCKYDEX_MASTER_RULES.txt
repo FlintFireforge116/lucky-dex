@@ -6629,3 +6629,5 @@ SV5 STAGE 2 v0.69.684: 88/218 verified prints. First Ancient and Future Pokémon
 SV5 STAGE 3 v0.69.685: 104/218 verified prints. Energy acceleration, Ancient/Future targeting, evolution lock, combined Special Conditions and damage modifiers. Standalone generation remains gated.
 
 SV5 STAGE 4 v0.69.686: 119/218 verified prints. First Pokémon ex wave, field count damage, switch-cleared attack lock, retaliation counters and hand/deck disruption. Standalone generation remains gated.
+
+SV5 STAGE 5 v0.69.687: 131/218 verified prints. Retaliation Abilities, Stadium search, Azure Seas damage bypass and Armor Tail Basic ex protection. Standalone generation remains gated.
