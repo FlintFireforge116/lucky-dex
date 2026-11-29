@@ -18,6 +18,7 @@ const mixedOnlyCatalogues=new Set(['det1','swshp','sv6']);
 const shroudedFable=require('../app/src/main/assets/tcg-classic-shrouded-fable.js');
 if(!shroudedFable.SET.complete)mixedOnlyCatalogues.add('sv6pt5');
 if(!require('../app/src/main/assets/tcg-classic-stellar-crown.js').SET.complete)mixedOnlyCatalogues.add('sv7');
+if(!require('../app/src/main/assets/tcg-classic-surging-sparks.js').SET.complete)mixedOnlyCatalogues.add('sv8');
 function ownedFor(set){return classic.CARDS.filter(c=>c.setId===set&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));}
 function trainerCounts(ids){
  const byName=new Map();

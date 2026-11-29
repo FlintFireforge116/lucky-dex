@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "sv8-1",
+    "name": "Exeggcute",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-2",
+    "name": "Exeggcute",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-3",
+    "name": "Exeggutor",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-4",
+    "name": "Durant ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-5",
+    "name": "Scatterbug",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-6",
+    "name": "Spewpa",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-7",
+    "name": "Vivillon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-8",
+    "name": "Morelull",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-9",
+    "name": "Shiinotic",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-10",
+    "name": "Dhelmise",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-11",
+    "name": "Zarude",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-12",
+    "name": "Capsakid",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-13",
+    "name": "Rellor",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-14",
+    "name": "Rabsca",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-15",
+    "name": "Wo-Chien",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-16",
+    "name": "Vulpix",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-17",
+    "name": "Ninetales",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-18",
+    "name": "Paldean Tauros",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-19",
+    "name": "Ho-Oh",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-20",
+    "name": "Castform Sunny Form",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-21",
+    "name": "Victini",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-22",
+    "name": "Pansear",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-23",
+    "name": "Simisear",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-24",
+    "name": "Larvesta",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-25",
+    "name": "Volcarona",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-26",
+    "name": "Oricorio",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-27",
+    "name": "Sizzlipede",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-28",
+    "name": "Centiskorch",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-29",
+    "name": "Fuecoco",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-30",
+    "name": "Crocalor",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-31",
+    "name": "Skeledirge",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-32",
+    "name": "Charcadet",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-33",
+    "name": "Charcadet",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-34",
+    "name": "Armarouge",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-35",
+    "name": "Ceruledge",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-36",
+    "name": "Ceruledge ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-37",
+    "name": "Scovillain ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-38",
+    "name": "Gouging Fire",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-39",
+    "name": "Paldean Tauros",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-40",
+    "name": "Mantine",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-41",
+    "name": "Feebas",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-42",
+    "name": "Milotic ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-43",
+    "name": "Spheal",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-44",
+    "name": "Sealeo",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-45",
+    "name": "Walrein",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-46",
+    "name": "Shellos",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-47",
+    "name": "Cryogonal",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-48",
+    "name": "Black Kyurem ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-49",
+    "name": "Bruxish",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-50",
+    "name": "Quaxly",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-51",
+    "name": "Quaxwell",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-52",
+    "name": "Quaquaval",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-53",
+    "name": "Cetoddle",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-54",
+    "name": "Cetitan",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-55",
+    "name": "Iron Bundle",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-56",
+    "name": "Chien-Pao",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-57",
+    "name": "Pikachu ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-58",
+    "name": "Magnemite",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-59",
+    "name": "Magneton",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-60",
+    "name": "Magnezone",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-61",
+    "name": "Rotom",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-62",
+    "name": "Blitzle",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-63",
+    "name": "Zebstrika",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-64",
+    "name": "Stunfisk",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-65",
+    "name": "Tapu Koko",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-66",
+    "name": "Wattrel",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-67",
+    "name": "Kilowattrel",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-68",
+    "name": "Kilowattrel ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-69",
+    "name": "Miraidon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-70",
+    "name": "Togepi",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-71",
+    "name": "Togetic",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-72",
+    "name": "Togekiss",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-73",
+    "name": "Marill",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-74",
+    "name": "Azumarill",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-75",
+    "name": "Smoochum",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-76",
+    "name": "Latias ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-77",
+    "name": "Latios",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-78",
+    "name": "Uxie",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-79",
+    "name": "Mesprit",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-80",
+    "name": "Azelf",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-81",
+    "name": "Sigilyph",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-82",
+    "name": "Yamask",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-83",
+    "name": "Cofagrigus",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-84",
+    "name": "Espurr",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-85",
+    "name": "Meowstic",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-86",
+    "name": "Sylveon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-87",
+    "name": "Dedenne",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-88",
+    "name": "Xerneas",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-89",
+    "name": "Oricorio",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-90",
+    "name": "Sandygast",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-91",
+    "name": "Palossand ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-92",
+    "name": "Tapu Lele",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-93",
+    "name": "Indeedee",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-94",
+    "name": "Flittle",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-95",
+    "name": "Espathra",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-96",
+    "name": "Flutter Mane",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-97",
+    "name": "Gimmighoul",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-98",
+    "name": "Mankey",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-99",
+    "name": "Primeape",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-100",
+    "name": "Annihilape",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-101",
+    "name": "Paldean Tauros",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-102",
+    "name": "Phanpy",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-103",
+    "name": "Donphan",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-104",
+    "name": "Trapinch",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-105",
+    "name": "Vibrava",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-106",
+    "name": "Flygon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-107",
+    "name": "Gastrodon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-108",
+    "name": "Drilbur",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-109",
+    "name": "Excadrill",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-110",
+    "name": "Landorus",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-111",
+    "name": "Passimian",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-112",
+    "name": "Clobbopus",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-113",
+    "name": "Grapploct",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-114",
+    "name": "Glimmet",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-115",
+    "name": "Glimmora",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-116",
+    "name": "Koraidon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-117",
+    "name": "Deino",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-118",
+    "name": "Zweilous",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-119",
+    "name": "Hydreigon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-120",
+    "name": "Shroodle",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-121",
+    "name": "Grafaiai",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-122",
+    "name": "Alolan Diglett",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-123",
+    "name": "Alolan Dugtrio",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-124",
+    "name": "Skarmory",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-125",
+    "name": "Registeel",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-126",
+    "name": "Bronzor",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-127",
+    "name": "Bronzong",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-128",
+    "name": "Klefki",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-129",
+    "name": "Duraludon",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-130",
+    "name": "Archaludon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-131",
+    "name": "Gholdengo",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-132",
+    "name": "Iron Crown",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-133",
+    "name": "Alolan Exeggutor ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-134",
+    "name": "Altaria",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-135",
+    "name": "Dialga",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-136",
+    "name": "Palkia",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-137",
+    "name": "Turtonator",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-138",
+    "name": "Applin",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-139",
+    "name": "Flapple",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-140",
+    "name": "Appletun",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-141",
+    "name": "Eternatus",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-142",
+    "name": "Tatsugiri ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-143",
+    "name": "Eevee",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-144",
+    "name": "Snorlax",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-145",
+    "name": "Slakoth",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-146",
+    "name": "Vigoroth",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-147",
+    "name": "Slaking ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-148",
+    "name": "Swablu",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-149",
+    "name": "Zangoose",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-150",
+    "name": "Kecleon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-151",
+    "name": "Bouffalant",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-152",
+    "name": "Rufflet",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-153",
+    "name": "Braviary",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-154",
+    "name": "Helioptile",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-155",
+    "name": "Heliolisk",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-156",
+    "name": "Oranguru",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-157",
+    "name": "Tandemaus",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-158",
+    "name": "Maushold",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-159",
+    "name": "Cyclizar ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-160",
+    "name": "Flamigo ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-161",
+    "name": "Terapagos",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-162",
+    "name": "Amulet of Hope",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-163",
+    "name": "Babiri Berry",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-164",
+    "name": "Brilliant Blender",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-165",
+    "name": "Call Bell",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-166",
+    "name": "Chill Teaser Toy",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-167",
+    "name": "Clemont's Quick Wit",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-168",
+    "name": "Colbur Berry",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-169",
+    "name": "Counter Gain",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-170",
+    "name": "Cyrano",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-171",
+    "name": "Deduction Kit",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-172",
+    "name": "Dragon Elixir",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-173",
+    "name": "Drasna",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-174",
+    "name": "Drayton",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-175",
+    "name": "Dusk Ball",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-176",
+    "name": "Energy Search Pro",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-177",
+    "name": "Gravity Mountain",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-178",
+    "name": "Jasmine's Gaze",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-179",
+    "name": "Lisia's Appeal",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-180",
+    "name": "Lively Stadium",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-181",
+    "name": "Meddling Memo",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-182",
+    "name": "Megaton Blower",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-183",
+    "name": "Miracle Headset",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-184",
+    "name": "Passho Berry",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-185",
+    "name": "Precious Trolley",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-186",
+    "name": "Scramble Switch",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-187",
+    "name": "Surfer",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-188",
+    "name": "Technical Machine: Fluorite",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-189",
+    "name": "Tera Orb",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-190",
+    "name": "Tyme",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-191",
+    "name": "Enriching Energy",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-192",
+    "name": "Exeggcute",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-193",
+    "name": "Vivillon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-194",
+    "name": "Shiinotic",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-195",
+    "name": "Castform Sunny Form",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-196",
+    "name": "Larvesta",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-197",
+    "name": "Ceruledge",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-198",
+    "name": "Feebas",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-199",
+    "name": "Spheal",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-200",
+    "name": "Bruxish",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-201",
+    "name": "Cetitan",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-202",
+    "name": "Stunfisk",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-203",
+    "name": "Latios",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-204",
+    "name": "Mesprit",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-205",
+    "name": "Phanpy",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-206",
+    "name": "Vibrava",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-207",
+    "name": "Clobbopus",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-208",
+    "name": "Alolan Dugtrio",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-209",
+    "name": "Skarmory",
+    "status": "registered"
+  },
+  {
+    "id": "sv8-210",
+    "name": "Flapple",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-211",
+    "name": "Appletun",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-212",
+    "name": "Slakoth",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-213",
+    "name": "Kecleon",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-214",
+    "name": "Braviary",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-215",
+    "name": "Durant ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-216",
+    "name": "Scovillain ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-217",
+    "name": "Milotic ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-218",
+    "name": "Black Kyurem ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-219",
+    "name": "Pikachu ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-220",
+    "name": "Latias ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-221",
+    "name": "Palossand ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-222",
+    "name": "Flygon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-223",
+    "name": "Hydreigon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-224",
+    "name": "Archaludon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-225",
+    "name": "Alolan Exeggutor ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-226",
+    "name": "Tatsugiri ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-227",
+    "name": "Slaking ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-228",
+    "name": "Cyclizar ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-229",
+    "name": "Clemont's Quick Wit",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-230",
+    "name": "Cyrano",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-231",
+    "name": "Drasna",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-232",
+    "name": "Drayton",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-233",
+    "name": "Jasmine's Gaze",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-234",
+    "name": "Lisia's Appeal",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-235",
+    "name": "Surfer",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-236",
+    "name": "Durant ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-237",
+    "name": "Milotic ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-238",
+    "name": "Pikachu ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-239",
+    "name": "Latias ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-240",
+    "name": "Hydreigon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-241",
+    "name": "Archaludon ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-242",
+    "name": "Alolan Exeggutor ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-243",
+    "name": "Clemont's Quick Wit",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-244",
+    "name": "Drayton",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-245",
+    "name": "Jasmine's Gaze",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-246",
+    "name": "Lisia's Appeal",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-247",
+    "name": "Pikachu ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-248",
+    "name": "Alolan Exeggutor ex",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-249",
+    "name": "Counter Gain",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-250",
+    "name": "Gravity Mountain",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-251",
+    "name": "Night Stretcher",
+    "status": "pending source/effect review"
+  },
+  {
+    "id": "sv8-252",
+    "name": "Jet Energy",
+    "status": "pending source/effect review"
+  }
+]

@@ -1,0 +1,6287 @@
+{
+  "priorCards": 17224,
+  "priorSets": [
+    "base1",
+    "base2",
+    "base3",
+    "base5",
+    "gym1",
+    "gym2",
+    "neo1",
+    "neo2",
+    "neo3",
+    "neo4",
+    "base6",
+    "ecard1",
+    "ecard2",
+    "ecard3",
+    "ex1",
+    "ex2",
+    "ex3",
+    "ex4",
+    "ex5",
+    "ex6",
+    "ex7",
+    "ex8",
+    "ex9",
+    "ex10",
+    "ex11",
+    "ex12",
+    "ex13",
+    "ex14",
+    "ex15",
+    "ex16",
+    "dp1",
+    "dp2",
+    "dp3",
+    "dp4",
+    "dp5",
+    "dp6",
+    "dp7",
+    "pl1",
+    "pl2",
+    "pl3",
+    "pl4",
+    "hgss1",
+    "hgss2",
+    "hgss3",
+    "hgss4",
+    "col1",
+    "bw1",
+    "bw2",
+    "bw3",
+    "bw4",
+    "bw5",
+    "bw6",
+    "bw7",
+    "bw8",
+    "bw9",
+    "bw10",
+    "xy10",
+    "xy11",
+    "xy12",
+    "sm1",
+    "sm2",
+    "sm3",
+    "sm4",
+    "sm5",
+    "sm6",
+    "sm7",
+    "sm75",
+    "sm8",
+    "sm9",
+    "det1",
+    "sm10",
+    "sm11",
+    "sm115",
+    "sma",
+    "sm12",
+    "swsh1",
+    "swsh2",
+    "swsh3",
+    "swsh35",
+    "swsh4",
+    "swsh45",
+    "swsh45sv",
+    "swsh5",
+    "swsh6",
+    "swsh7",
+    "cel25",
+    "cel25c",
+    "swsh8",
+    "swsh9",
+    "swsh10",
+    "swsh11",
+    "swsh12",
+    "swsh12pt5",
+    "SNAPFLORIO",
+    "SNAPFOUNJA",
+    "sv1",
+    "sv2",
+    "sv3",
+    "sv3pt5",
+    "sv4",
+    "sv4pt5",
+    "sv5",
+    "sv6",
+    "sv6pt5",
+    "sv7",
+    "swsh9tg",
+    "swsh12pt5gg",
+    "swshp",
+    "A1",
+    "P-A",
+    "A4a",
+    "A3b",
+    "A2",
+    "A4",
+    "A1a",
+    "A2a",
+    "A2b",
+    "A3",
+    "A3a",
+    "B1",
+    "P-B",
+    "B1a",
+    "B2",
+    "B2a",
+    "B2b",
+    "B3",
+    "B3a",
+    "B3b",
+    "B4",
+    "B4a",
+    "C1",
+    "BASIC"
+  ],
+  "candidateEffects": 90,
+  "results": [
+    {
+      "id": "sv8-2",
+      "kind": "attack",
+      "name": "Absorb",
+      "exactTextCount": 45,
+      "exactText": [
+        {
+          "id": "A4a-038",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "P-B-028",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2a-007",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B4-006",
+          "name": "Blot",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "C1-001",
+          "name": "Leech Seed",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        }
+      ],
+      "sameNameCount": 29,
+      "sameName": [
+        {
+          "id": "sv4-16",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG32",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "A1-024",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "A4a-038",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2a-007",
+          "name": "Absorb",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-5",
+      "kind": "attack",
+      "name": "Call for Family",
+      "exactTextCount": 31,
+      "exactText": [
+        {
+          "id": "sv5-130",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true
+          }
+        },
+        {
+          "id": "sv6-36",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true
+          }
+        },
+        {
+          "id": "sv7-21",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true
+          }
+        },
+        {
+          "id": "sv7-66",
+          "name": "Pleasant Aroma",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true
+          }
+        },
+        {
+          "id": "sv7-113",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true
+          }
+        }
+      ],
+      "sameNameCount": 99,
+      "sameName": [
+        {
+          "id": "A2-017",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            }
+          }
+        },
+        {
+          "id": "A3-050",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Wishiwashi or Wishiwashi ex"
+            }
+          }
+        },
+        {
+          "id": "A4a-013",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Poliwag"
+            }
+          }
+        },
+        {
+          "id": "P-B-067",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            }
+          }
+        },
+        {
+          "id": "B1a-059",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Starly"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-6",
+      "kind": "attack",
+      "name": "Wander About",
+      "exactTextCount": 78,
+      "exactText": [
+        {
+          "id": "B3-098",
+          "name": "Spin Turn",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B3-120",
+          "name": "Night Slash",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4-096",
+          "name": "Night Slash",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4-101",
+          "name": "Run Around",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4a-042",
+          "name": "Reverse Thrust",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        }
+      ],
+      "sameNameCount": 0,
+      "sameName": []
+    },
+    {
+      "id": "sv8-6",
+      "kind": "attack",
+      "name": "Tackle",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 305,
+      "sameName": [
+        {
+          "id": "B4-095",
+          "name": "Tackle",
+          "effect": null
+        },
+        {
+          "id": "B4-143",
+          "name": "Tackle",
+          "effect": null
+        },
+        {
+          "id": "B4a-001",
+          "name": "Tackle",
+          "effect": null
+        },
+        {
+          "id": "B4a-034",
+          "name": "Tackle",
+          "effect": null
+        },
+        {
+          "id": "C1-109",
+          "name": "Tackle",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-8",
+      "kind": "attack",
+      "name": "Attach",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 5,
+      "sameName": [
+        {
+          "id": "xy11-41",
+          "name": "Attach",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "swsh1-5",
+          "name": "Attach",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv2-167",
+          "name": "Attach",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A1-027",
+          "name": "Attach",
+          "effect": null
+        },
+        {
+          "id": "B1-092",
+          "name": "Attach",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-12",
+      "kind": "attack",
+      "name": "Headbutt Bounce",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 34,
+      "sameName": [
+        {
+          "id": "B1-202",
+          "name": "Headbutt Bounce",
+          "effect": null
+        },
+        {
+          "id": "B2-088",
+          "name": "Headbutt Bounce",
+          "effect": null
+        },
+        {
+          "id": "B2-129",
+          "name": "Headbutt Bounce",
+          "effect": null
+        },
+        {
+          "id": "B4-114",
+          "name": "Headbutt Bounce",
+          "effect": null
+        },
+        {
+          "id": "C1-061",
+          "name": "Headbutt Bounce",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-13",
+      "kind": "attack",
+      "name": "Collect",
+      "exactTextCount": 112,
+      "exactText": [
+        {
+          "id": "P-B-046",
+          "name": "Spinning Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2-124",
+          "name": "Feelin' Fine",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B3b-054",
+          "name": "Hungrily Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B4a-033",
+          "name": "Punch and Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "C1-064",
+          "name": "Dust Gathering",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        }
+      ],
+      "sameNameCount": 90,
+      "sameName": [
+        {
+          "id": "sv6-70",
+          "name": "Collect",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv7-4",
+          "name": "Collect",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv7-46",
+          "name": "Collect",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "A3b-055",
+          "name": "Collect",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B1-201",
+          "name": "Collect",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-13",
+      "kind": "attack",
+      "name": "Rollout",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 95,
+      "sameName": [
+        {
+          "id": "B3a-059",
+          "name": "Rollout",
+          "effect": null
+        },
+        {
+          "id": "B4-038",
+          "name": "Rollout",
+          "effect": null
+        },
+        {
+          "id": "B4a-046",
+          "name": "Rollout",
+          "effect": null
+        },
+        {
+          "id": "C1-044",
+          "name": "Rollout",
+          "effect": null
+        },
+        {
+          "id": "C1-058",
+          "name": "Rollout",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-16",
+      "kind": "attack",
+      "name": "Take Down",
+      "exactTextCount": 57,
+      "exactText": [
+        {
+          "id": "B2-060",
+          "name": "Flip Over",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-033",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-036",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B3-101",
+          "name": "Gas Bomb",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B4-010",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ],
+      "sameNameCount": 60,
+      "sameName": [
+        {
+          "id": "sv6pt5-52",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "A4a-045",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "P-B-097",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-014",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 20
+          }
+        },
+        {
+          "id": "B2b-036",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-17",
+      "kind": "attack",
+      "name": "Fire Soul",
+      "exactTextCount": 30,
+      "exactText": [
+        {
+          "id": "sv4pt5-98",
+          "name": "Fluffy Breeze",
+          "effect": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 30
+          }
+        },
+        {
+          "id": "sv4pt5-124",
+          "name": "Jet Punch",
+          "effect": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 30
+          }
+        },
+        {
+          "id": "sv4pt5-225",
+          "name": "Jet Punch",
+          "effect": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 30
+          }
+        },
+        {
+          "id": "sv5-108",
+          "name": "Dirty Beam",
+          "effect": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 30
+          }
+        },
+        {
+          "id": "sv5-194",
+          "name": "Dirty Beam",
+          "effect": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 30
+          }
+        }
+      ],
+      "sameNameCount": 1,
+      "sameName": [
+        {
+          "id": "dp2-107",
+          "name": "Fire Soul",
+          "effect": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-22",
+      "kind": "attack",
+      "name": "Combustion",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 66,
+      "sameName": [
+        {
+          "id": "A3-025",
+          "name": "Combustion",
+          "effect": null
+        },
+        {
+          "id": "A3b-015",
+          "name": "Combustion",
+          "effect": null
+        },
+        {
+          "id": "A4-028",
+          "name": "Combustion",
+          "effect": null
+        },
+        {
+          "id": "A4a-008",
+          "name": "Combustion",
+          "effect": null
+        },
+        {
+          "id": "B1-030",
+          "name": "Combustion",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-23",
+      "kind": "attack",
+      "name": "Double Smash",
+      "exactTextCount": 5,
+      "exactText": [
+        {
+          "id": "swsh7-38",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 70,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "swsh11-104",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 70,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv3-158",
+          "name": "Dragon Tail",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 70,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv3pt5-140",
+          "name": "Double Scratch",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 70,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B3a-017",
+          "name": "Successive Slapping",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 70,
+            "mode": "replace"
+          }
+        }
+      ],
+      "sameNameCount": 9,
+      "sameName": [
+        {
+          "id": "swsh11-31",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 50,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "swsh11-104",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 70,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv7-79",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "P-A-102",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B3-030",
+          "name": "Double Smash",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 40,
+            "mode": "replace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-24",
+      "kind": "attack",
+      "name": "Ram",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 210,
+      "sameName": [
+        {
+          "id": "B3b-002",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "B3b-028",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "B4-066",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "C1-065",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "C1-096",
+          "name": "Ram",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-24",
+      "kind": "attack",
+      "name": "Steady Firebreathing",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 17,
+      "sameName": [
+        {
+          "id": "sv4pt5-9",
+          "name": "Steady Firebreathing",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv4pt5-109",
+          "name": "Steady Firebreathing",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A3-028",
+          "name": "Steady Firebreathing",
+          "effect": null
+        },
+        {
+          "id": "B1a-012",
+          "name": "Steady Firebreathing",
+          "effect": null
+        },
+        {
+          "id": "B3-031",
+          "name": "Steady Firebreathing",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-27",
+      "kind": "attack",
+      "name": "Live Coal",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 34,
+      "sameName": [
+        {
+          "id": "sv6-36",
+          "name": "Live Coal",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6-37",
+          "name": "Live Coal",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A4-025",
+          "name": "Live Coal",
+          "effect": null
+        },
+        {
+          "id": "B1-045",
+          "name": "Live Coal",
+          "effect": null
+        },
+        {
+          "id": "B4a-008",
+          "name": "Live Coal",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-27",
+      "kind": "attack",
+      "name": "Hook",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 28,
+      "sameName": [
+        {
+          "id": "A4-041",
+          "name": "Hook",
+          "effect": null
+        },
+        {
+          "id": "B1-120",
+          "name": "Hook",
+          "effect": null
+        },
+        {
+          "id": "B2a-004",
+          "name": "Hook",
+          "effect": null
+        },
+        {
+          "id": "B3b-001",
+          "name": "Hook",
+          "effect": null
+        },
+        {
+          "id": "C1-098",
+          "name": "Hook",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-29",
+      "kind": "attack",
+      "name": "Heat Burn",
+      "exactTextCount": 93,
+      "exactText": [
+        {
+          "id": "B2b-010",
+          "name": "Singe",
+          "effect": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B4-018",
+          "name": "Scald",
+          "effect": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B4-024",
+          "name": "Singe",
+          "effect": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B4-025",
+          "name": "Heat Wave",
+          "effect": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B4-123",
+          "name": "Searing Flame",
+          "effect": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        }
+      ],
+      "sameNameCount": 4,
+      "sameName": [
+        {
+          "id": "pl2-RT3",
+          "name": "Heat Burn",
+          "effect": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "bw8-74",
+          "name": "Heat Burn",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          }
+        },
+        {
+          "id": "swsh10-25",
+          "name": "Heat Burn",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          }
+        },
+        {
+          "id": "swsh10-165",
+          "name": "Heat Burn",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-30",
+      "kind": "attack",
+      "name": "Heat Breath",
+      "exactTextCount": 11,
+      "exactText": [
+        {
+          "id": "A3-128",
+          "name": "Rising Lunge",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 50,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "A4a-047",
+          "name": "Stone Edge",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 50,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B1-001",
+          "name": "X-Scissor",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 50,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B2a-047",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 50,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B3-007",
+          "name": "Leaf Blade",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 50,
+            "mode": "add"
+          }
+        }
+      ],
+      "sameNameCount": 2,
+      "sameName": [
+        {
+          "id": "swsh2-29",
+          "name": "Heat Breath",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "A2-030",
+          "name": "Heat Breath",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 30,
+            "mode": "add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-32",
+      "kind": "attack",
+      "name": "Will-O-Wisp",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 24,
+      "sameName": [
+        {
+          "id": "A3-074",
+          "name": "Will-O-Wisp",
+          "effect": null
+        },
+        {
+          "id": "A4a-032",
+          "name": "Will-O-Wisp",
+          "effect": null
+        },
+        {
+          "id": "B1-042",
+          "name": "Will-O-Wisp",
+          "effect": null
+        },
+        {
+          "id": "B1-104",
+          "name": "Will-O-Wisp",
+          "effect": null
+        },
+        {
+          "id": "C1-026",
+          "name": "Will-O-Wisp",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-33",
+      "kind": "attack",
+      "name": "Light Punch",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 30,
+      "sameName": [
+        {
+          "id": "sv4pt5-226",
+          "name": "Light Punch",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6pt5-23",
+          "name": "Light Punch",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A1a-043",
+          "name": "Light Punch",
+          "effect": null
+        },
+        {
+          "id": "A3a-040",
+          "name": "Light Punch",
+          "effect": null
+        },
+        {
+          "id": "B2a-073",
+          "name": "Light Punch",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-33",
+      "kind": "attack",
+      "name": "Flamethrower",
+      "exactTextCount": 84,
+      "exactText": [
+        {
+          "id": "sv6-108",
+          "name": "Rock Shot",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv6-173",
+          "name": "Scorching Fire",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv7-23",
+          "name": "Ember",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv7-24",
+          "name": "Flamethrower",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG51",
+          "name": "Shadow Slash",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        }
+      ],
+      "sameNameCount": 59,
+      "sameName": [
+        {
+          "id": "swsh11-23",
+          "name": "Flamethrower",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv7-24",
+          "name": "Flamethrower",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 1
+          }
+        },
+        {
+          "id": "A1-038",
+          "name": "Flamethrower",
+          "effect": {
+            "type": "discardEnergy",
+            "target": "self",
+            "energyType": "Fire",
+            "amount": 1
+          }
+        },
+        {
+          "id": "A1-045",
+          "name": "Flamethrower",
+          "effect": {
+            "type": "discardEnergy",
+            "target": "self",
+            "energyType": "Fire",
+            "amount": 1
+          }
+        },
+        {
+          "id": "A3b-010",
+          "name": "Flamethrower",
+          "effect": {
+            "type": "discardEnergy",
+            "target": "self",
+            "energyType": "Fire",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-40",
+      "kind": "attack",
+      "name": "Wave Splash",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 74,
+      "sameName": [
+        {
+          "id": "B1-076",
+          "name": "Wave Splash",
+          "effect": null
+        },
+        {
+          "id": "B3-037",
+          "name": "Wave Splash",
+          "effect": null
+        },
+        {
+          "id": "B4-036",
+          "name": "Wave Splash",
+          "effect": null
+        },
+        {
+          "id": "B4-046",
+          "name": "Wave Splash",
+          "effect": null
+        },
+        {
+          "id": "C1-041",
+          "name": "Wave Splash",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-40",
+      "kind": "attack",
+      "name": "Aqua Dive",
+      "exactTextCount": 19,
+      "exactText": [
+        {
+          "id": "cel25-1",
+          "name": "Sacred Fire",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "swsh12-29",
+          "name": "Quick Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "swsh12-40",
+          "name": "Water Arrow",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "sv2-79",
+          "name": "Jumping Press",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "sv2-237",
+          "name": "Jumping Press",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        }
+      ],
+      "sameNameCount": 2,
+      "sameName": [
+        {
+          "id": "sv2-41",
+          "name": "Aqua Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 60
+          }
+        },
+        {
+          "id": "sv4pt5-120",
+          "name": "Aqua Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-41",
+      "kind": "attack",
+      "name": "Leap Out",
+      "exactTextCount": 78,
+      "exactText": [
+        {
+          "id": "B3-098",
+          "name": "Spin Turn",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B3-120",
+          "name": "Night Slash",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4-096",
+          "name": "Night Slash",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4-101",
+          "name": "Run Around",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4a-042",
+          "name": "Reverse Thrust",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        }
+      ],
+      "sameNameCount": 4,
+      "sameName": [
+        {
+          "id": "ex8-64",
+          "name": "Leap Out",
+          "effect": {
+            "type": "neoRule",
+            "rule": "ex8:64:0"
+          }
+        },
+        {
+          "id": "swsh2-39",
+          "name": "Leap Out",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "A1a-017",
+          "name": "Leap Out",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "A4a-021",
+          "name": "Leap Out",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-43",
+      "kind": "attack",
+      "name": "Powder Snow",
+      "exactTextCount": 135,
+      "exactText": [
+        {
+          "id": "B3-011",
+          "name": "Spore",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3-142",
+          "name": "Fluffy Tail",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3a-020",
+          "name": "Hypnoblast",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3b-015",
+          "name": "Water Pulse",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3b-043",
+          "name": "Dark Slumber",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        }
+      ],
+      "sameNameCount": 17,
+      "sameName": [
+        {
+          "id": "sm11-41",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "swsh8-72",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "sv5-45",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "sv5-168",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "A1-093",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-44",
+      "kind": "attack",
+      "name": "Lunge Out",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 21,
+      "sameName": [
+        {
+          "id": "A1a-044",
+          "name": "Lunge Out",
+          "effect": null
+        },
+        {
+          "id": "A3a-049",
+          "name": "Lunge Out",
+          "effect": null
+        },
+        {
+          "id": "B1-126",
+          "name": "Lunge Out",
+          "effect": null
+        },
+        {
+          "id": "B4a-048",
+          "name": "Lunge Out",
+          "effect": null
+        },
+        {
+          "id": "C1-069",
+          "name": "Lunge Out",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-44",
+      "kind": "attack",
+      "name": "Ice Ball",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "hgss4-79",
+          "name": "Ice Ball",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "bw6-30",
+          "name": "Ice Ball",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sm2-19",
+          "name": "Ice Ball",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sm2-19a",
+          "name": "Ice Ball",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sm12-51",
+          "name": "Ice Ball",
+          "effect": {
+            "type": "noop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-46",
+      "kind": "attack",
+      "name": "Sprinkle Water",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 5,
+      "sameName": [
+        {
+          "id": "dp3-106",
+          "name": "Sprinkle Water",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv3pt5-118",
+          "name": "Sprinkle Water",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv4-33",
+          "name": "Sprinkle Water",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv7-35",
+          "name": "Sprinkle Water",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A3-054",
+          "name": "Sprinkle Water",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-50",
+      "kind": "attack",
+      "name": "Aerial Ace",
+      "exactTextCount": 94,
+      "exactText": [
+        {
+          "id": "B2b-064",
+          "name": "Quick Blow",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B3a-038",
+          "name": "Quick Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-027",
+          "name": "Sharp Claws",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-105",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4a-058",
+          "name": "Ambush",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        }
+      ],
+      "sameNameCount": 6,
+      "sameName": [
+        {
+          "id": "bw6-47",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "bw7-43",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 20
+            }
+          }
+        },
+        {
+          "id": "sm1-88",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "sm12-59",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "P-B-022",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 30,
+            "mode": "add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-51",
+      "kind": "attack",
+      "name": "Aqua Edge",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 9,
+      "sameName": [
+        {
+          "id": "A1-058",
+          "name": "Aqua Edge",
+          "effect": null
+        },
+        {
+          "id": "A4a-022",
+          "name": "Aqua Edge",
+          "effect": null
+        },
+        {
+          "id": "B1-073",
+          "name": "Aqua Edge",
+          "effect": null
+        },
+        {
+          "id": "B3-044",
+          "name": "Aqua Edge",
+          "effect": null
+        },
+        {
+          "id": "B3-050",
+          "name": "Aqua Edge",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-53",
+      "kind": "attack",
+      "name": "Draining Fin",
+      "exactTextCount": 53,
+      "exactText": [
+        {
+          "id": "P-B-052",
+          "name": "Cell Storm",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        },
+        {
+          "id": "B3b-003",
+          "name": "Sunny Wind",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        },
+        {
+          "id": "B3b-008",
+          "name": "Hold Still",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        },
+        {
+          "id": "C1-002",
+          "name": "Leaf Drain",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        },
+        {
+          "id": "C1-004",
+          "name": "Nap",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        }
+      ],
+      "sameNameCount": 0,
+      "sameName": []
+    },
+    {
+      "id": "sv8-58",
+      "kind": "attack",
+      "name": "Lightning Ball",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 23,
+      "sameName": [
+        {
+          "id": "sv4pt5-21",
+          "name": "Lightning Ball",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A1-097",
+          "name": "Lightning Ball",
+          "effect": null
+        },
+        {
+          "id": "A2-052",
+          "name": "Lightning Ball",
+          "effect": null
+        },
+        {
+          "id": "A2b-023",
+          "name": "Lightning Ball",
+          "effect": null
+        },
+        {
+          "id": "A4-064",
+          "name": "Lightning Ball",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-62",
+      "kind": "attack",
+      "name": "Add On",
+      "exactTextCount": 112,
+      "exactText": [
+        {
+          "id": "P-B-046",
+          "name": "Spinning Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2-124",
+          "name": "Feelin' Fine",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B3b-054",
+          "name": "Hungrily Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B4a-033",
+          "name": "Punch and Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "C1-064",
+          "name": "Dust Gathering",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        }
+      ],
+      "sameNameCount": 1,
+      "sameName": [
+        {
+          "id": "sv6pt5-3",
+          "name": "Add On",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-62",
+      "kind": "attack",
+      "name": "Static Shock",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 45,
+      "sameName": [
+        {
+          "id": "A4-067",
+          "name": "Static Shock",
+          "effect": null
+        },
+        {
+          "id": "A4a-029",
+          "name": "Static Shock",
+          "effect": null
+        },
+        {
+          "id": "B2-054",
+          "name": "Static Shock",
+          "effect": null
+        },
+        {
+          "id": "B2b-022",
+          "name": "Static Shock",
+          "effect": null
+        },
+        {
+          "id": "B4-051",
+          "name": "Static Shock",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-63",
+      "kind": "attack",
+      "name": "Kick",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 23,
+      "sameName": [
+        {
+          "id": "sv4-16",
+          "name": "Kick",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv5-82",
+          "name": "Kick",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A2a-043",
+          "name": "Kick",
+          "effect": null
+        },
+        {
+          "id": "A2b-040",
+          "name": "Kick",
+          "effect": null
+        },
+        {
+          "id": "B2-025",
+          "name": "Kick",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-63",
+      "kind": "attack",
+      "name": "Mach Bolt",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 14,
+      "sameName": [
+        {
+          "id": "P-A-084",
+          "name": "Mach Bolt",
+          "effect": null
+        },
+        {
+          "id": "B1-081",
+          "name": "Mach Bolt",
+          "effect": null
+        },
+        {
+          "id": "P-B-074",
+          "name": "Mach Bolt",
+          "effect": null
+        },
+        {
+          "id": "B1a-027",
+          "name": "Mach Bolt",
+          "effect": null
+        },
+        {
+          "id": "C1-050",
+          "name": "Mach Bolt",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-66",
+      "kind": "attack",
+      "name": "Aerial Ace",
+      "exactTextCount": 94,
+      "exactText": [
+        {
+          "id": "B2b-064",
+          "name": "Quick Blow",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B3a-038",
+          "name": "Quick Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-027",
+          "name": "Sharp Claws",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-105",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4a-058",
+          "name": "Ambush",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        }
+      ],
+      "sameNameCount": 6,
+      "sameName": [
+        {
+          "id": "bw6-47",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "bw7-43",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 20
+            }
+          }
+        },
+        {
+          "id": "sm1-88",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "sm12-59",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 30
+            }
+          }
+        },
+        {
+          "id": "P-B-022",
+          "name": "Aerial Ace",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 30,
+            "mode": "add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-70",
+      "kind": "attack",
+      "name": "Pound",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 84,
+      "sameName": [
+        {
+          "id": "A3b-062",
+          "name": "Pound",
+          "effect": null
+        },
+        {
+          "id": "B1-190",
+          "name": "Pound",
+          "effect": null
+        },
+        {
+          "id": "P-B-061",
+          "name": "Pound",
+          "effect": null
+        },
+        {
+          "id": "B2-096",
+          "name": "Pound",
+          "effect": null
+        },
+        {
+          "id": "C1-040",
+          "name": "Pound",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-71",
+      "kind": "attack",
+      "name": "Draining Kiss",
+      "exactTextCount": 100,
+      "exactText": [
+        {
+          "id": "A1-080",
+          "name": "Bubble Drain",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "P-A-088",
+          "name": "Shed Skin",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "A2-005",
+          "name": "Mega Drain",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "A2b-065",
+          "name": "Carefree Press",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "B1-118",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        }
+      ],
+      "sameNameCount": 10,
+      "sameName": [
+        {
+          "id": "swsh8-67",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "swsh12-84",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "heal",
+            "target": "self",
+            "amount": 30
+          }
+        },
+        {
+          "id": "swsh12pt5-67",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "heal",
+            "target": "self",
+            "amount": 20
+          }
+        },
+        {
+          "id": "B1-118",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "P-B-028",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "healSelf",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-73",
+      "kind": "attack",
+      "name": "Rolling Tackle",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 43,
+      "sameName": [
+        {
+          "id": "B1-166",
+          "name": "Rolling Tackle",
+          "effect": null
+        },
+        {
+          "id": "B2-122",
+          "name": "Rolling Tackle",
+          "effect": null
+        },
+        {
+          "id": "B3-092",
+          "name": "Rolling Tackle",
+          "effect": null
+        },
+        {
+          "id": "B3-128",
+          "name": "Rolling Tackle",
+          "effect": null
+        },
+        {
+          "id": "B4-125",
+          "name": "Rolling Tackle",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-77",
+      "kind": "attack",
+      "name": "Skill Dive",
+      "exactTextCount": 19,
+      "exactText": [
+        {
+          "id": "cel25-1",
+          "name": "Sacred Fire",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "swsh12-29",
+          "name": "Quick Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "swsh12-40",
+          "name": "Water Arrow",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "sv2-79",
+          "name": "Jumping Press",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "sv2-237",
+          "name": "Jumping Press",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        }
+      ],
+      "sameNameCount": 14,
+      "sameName": [
+        {
+          "id": "sv3pt5-42",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 40
+          }
+        },
+        {
+          "id": "A2-097",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "A3-010",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 10
+          }
+        },
+        {
+          "id": "A3a-004",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 20
+          }
+        },
+        {
+          "id": "B1-005",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-77",
+      "kind": "attack",
+      "name": "Jet Headbutt",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 13,
+      "sameName": [
+        {
+          "id": "sv5-43",
+          "name": "Jet Headbutt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6-130",
+          "name": "Jet Headbutt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6-200",
+          "name": "Jet Headbutt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "B1-189",
+          "name": "Jet Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B2-047",
+          "name": "Jet Headbutt",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-81",
+      "kind": "attack",
+      "name": "Double Draw",
+      "exactTextCount": 55,
+      "exactText": [
+        {
+          "id": "sv5-44",
+          "name": "Rapid Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv5-67",
+          "name": "Allure",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv6-39",
+          "name": "Allure",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv6-139",
+          "name": "Double Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG13",
+          "name": "Spike Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        }
+      ],
+      "sameNameCount": 19,
+      "sameName": [
+        {
+          "id": "swsh11-109",
+          "name": "Double Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh12pt5-61",
+          "name": "Double Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv2-46",
+          "name": "Double Draw",
+          "effect": {
+            "type": "draw",
+            "side": "self",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv4pt5-3",
+          "name": "Double Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv6-139",
+          "name": "Double Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-81",
+      "kind": "attack",
+      "name": "Psy Bolt",
+      "exactTextCount": 191,
+      "exactText": [
+        {
+          "id": "B3a-016",
+          "name": "Volt Wave",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "status": "paralysis",
+              "target": "opponentActive"
+            }
+          }
+        },
+        {
+          "id": "B3a-021",
+          "name": "Psy Bolt",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "status": "paralysis",
+              "target": "opponentActive"
+            }
+          }
+        },
+        {
+          "id": "B3b-019",
+          "name": "Bubble Beam",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "status": "paralysis",
+              "target": "opponentActive"
+            }
+          }
+        },
+        {
+          "id": "C1-029",
+          "name": "Bubble",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "status": "paralysis",
+              "target": "opponentActive"
+            }
+          }
+        },
+        {
+          "id": "C1-111",
+          "name": "Body Slam",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "status": "paralysis",
+              "target": "opponentActive"
+            }
+          }
+        }
+      ],
+      "sameNameCount": 22,
+      "sameName": [
+        {
+          "id": "sv2-154",
+          "name": "Psy Bolt",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv3-86",
+          "name": "Psy Bolt",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv4pt5-41",
+          "name": "Psy Bolt",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv4pt5-164",
+          "name": "Psy Bolt",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "B3a-021",
+          "name": "Psy Bolt",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "status": "paralysis",
+              "target": "opponentActive"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-82",
+      "kind": "attack",
+      "name": "Mumble",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 27,
+      "sameName": [
+        {
+          "id": "B1-110",
+          "name": "Mumble",
+          "effect": null
+        },
+        {
+          "id": "P-B-047",
+          "name": "Mumble",
+          "effect": null
+        },
+        {
+          "id": "B2-067",
+          "name": "Mumble",
+          "effect": null
+        },
+        {
+          "id": "B3-065",
+          "name": "Mumble",
+          "effect": null
+        },
+        {
+          "id": "B4a-027",
+          "name": "Mumble",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-82",
+      "kind": "attack",
+      "name": "Petty Grudge",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 3,
+      "sameName": [
+        {
+          "id": "sv6-128",
+          "name": "Petty Grudge",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "B2-068",
+          "name": "Petty Grudge",
+          "effect": null
+        },
+        {
+          "id": "B3-072",
+          "name": "Petty Grudge",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-88",
+      "kind": "attack",
+      "name": "Aurora Gain",
+      "exactTextCount": 100,
+      "exactText": [
+        {
+          "id": "A1-080",
+          "name": "Bubble Drain",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "P-A-088",
+          "name": "Shed Skin",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "A2-005",
+          "name": "Mega Drain",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "A2b-065",
+          "name": "Carefree Press",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        },
+        {
+          "id": "B1-118",
+          "name": "Draining Kiss",
+          "effect": {
+            "type": "healSelf",
+            "amount": 30
+          }
+        }
+      ],
+      "sameNameCount": 6,
+      "sameName": [
+        {
+          "id": "hgss2-93",
+          "name": "Aurora Gain",
+          "effect": {
+            "type": "heal",
+            "amount": 50,
+            "target": "self"
+          }
+        },
+        {
+          "id": "sm8-59",
+          "name": "Aurora Gain",
+          "effect": {
+            "type": "heal",
+            "amount": 30,
+            "target": "self"
+          }
+        },
+        {
+          "id": "sm11-87",
+          "name": "Aurora Gain",
+          "effect": {
+            "type": "heal",
+            "amount": 30,
+            "target": "self"
+          }
+        },
+        {
+          "id": "swsh4-78",
+          "name": "Aurora Gain",
+          "effect": {
+            "type": "heal",
+            "amount": 30,
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6-63",
+          "name": "Aurora Gain",
+          "effect": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-88",
+      "kind": "attack",
+      "name": "Giga Impact",
+      "exactTextCount": 110,
+      "exactText": [
+        {
+          "id": "B2-026",
+          "name": "Fireball Shot",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "B2a-032",
+          "name": "Giga Impact",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "B4-111",
+          "name": "Techno Blast",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "B4-141",
+          "name": "Jet Wing",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "C1-027",
+          "name": "Boundless Power",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        }
+      ],
+      "sameNameCount": 27,
+      "sameName": [
+        {
+          "id": "sv6-193",
+          "name": "Giga Impact",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG55",
+          "name": "Giga Impact",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "A3a-050",
+          "name": "Giga Impact",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "A3b-053",
+          "name": "Giga Impact",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        },
+        {
+          "id": "B2a-032",
+          "name": "Giga Impact",
+          "effect": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-90",
+      "kind": "attack",
+      "name": "Sand Spray",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 11,
+      "sameName": [
+        {
+          "id": "swsh9-164",
+          "name": "Sand Spray",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv5-85",
+          "name": "Sand Spray",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A4a-046",
+          "name": "Sand Spray",
+          "effect": null
+        },
+        {
+          "id": "B1-122",
+          "name": "Sand Spray",
+          "effect": null
+        },
+        {
+          "id": "B3b-039",
+          "name": "Sand Spray",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-94",
+      "kind": "attack",
+      "name": "Splashing Dodge",
+      "exactTextCount": 36,
+      "exactText": [
+        {
+          "id": "sv5-73",
+          "name": "Hide",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true,
+              "preventEffects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv5-128",
+          "name": "Dig",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true,
+              "preventEffects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv6pt5-1",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true,
+              "preventEffects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv7-117",
+          "name": "Nyan Roll",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true,
+              "preventEffects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "B2a-022",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true
+            }
+          }
+        }
+      ],
+      "sameNameCount": 8,
+      "sameName": [
+        {
+          "id": "sv2-1",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv4pt5-96",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true,
+              "preventEffects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv6pt5-1",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true,
+              "preventEffects": true
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "A4-044",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true
+            }
+          }
+        },
+        {
+          "id": "B2a-022",
+          "name": "Splashing Dodge",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "effects": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-98",
+      "kind": "attack",
+      "name": "Dual Chop",
+      "exactTextCount": 9,
+      "exactText": [
+        {
+          "id": "sv2-110",
+          "name": "Double Stab",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 10,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv3-175",
+          "name": "Stompy Stomp",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 10,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv3pt5-104",
+          "name": "Hit Twice",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 10,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv5-6",
+          "name": "Double Headbutt",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 10,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sv7-10",
+          "name": "Double Spin",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 10,
+            "mode": "replace"
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "bw3-88",
+          "name": "Dual Chop",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 50,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "xy12-57",
+          "name": "Dual Chop",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 20,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "sm2-62",
+          "name": "Dual Chop",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 30,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "swsh2-103",
+          "name": "Dual Chop",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 50,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "A4-105",
+          "name": "Dual Chop",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 30,
+            "mode": "replace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-99",
+      "kind": "attack",
+      "name": "Sweep the Leg",
+      "exactTextCount": 35,
+      "exactText": [
+        {
+          "id": "sv5-177",
+          "name": "Mysterious Beam",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "discardEnergyCard",
+              "target": "opponentActive",
+              "amount": 1
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv6-44",
+          "name": "Whirlpool",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "discardEnergyCard",
+              "target": "opponentActive",
+              "amount": 1
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv6pt5-35",
+          "name": "Destructive Beam",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "discardEnergyCard",
+              "target": "opponentActive",
+              "amount": 1
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv7-75",
+          "name": "Destructive Horn",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "discardEnergyCard",
+              "target": "opponentActive",
+              "amount": 1
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "sv7-112",
+          "name": "Destructive Horn",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "discardEnergyCard",
+              "target": "opponentActive",
+              "amount": 1
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        }
+      ],
+      "sameNameCount": 1,
+      "sameName": [
+        {
+          "id": "swsh9-81",
+          "name": "Sweep the Leg",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "discardEnergyCard",
+              "target": "opponentActive",
+              "amount": 1
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-99",
+      "kind": "attack",
+      "name": "Mega Punch",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 28,
+      "sameName": [
+        {
+          "id": "A1-146",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "A2a-021",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "A3-096",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "A3b-050",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "B3b-055",
+          "name": "Mega Punch",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-102",
+      "kind": "attack",
+      "name": "Headbutt",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 150,
+      "sameName": [
+        {
+          "id": "B3a-031",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B3b-016",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B4-057",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B4a-065",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "C1-023",
+          "name": "Headbutt",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-104",
+      "kind": "attack",
+      "name": "Call for Family",
+      "exactTextCount": 21,
+      "exactText": [
+        {
+          "id": "swsh12pt5-56",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 2,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true,
+            "optional": true
+          }
+        },
+        {
+          "id": "sv3-93",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 2,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true,
+            "optional": true
+          }
+        },
+        {
+          "id": "sv3pt5-16",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 2,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true,
+            "optional": true
+          }
+        },
+        {
+          "id": "sv4pt5-196",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 2,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true,
+            "optional": true
+          }
+        },
+        {
+          "id": "sv7-88",
+          "name": "Form Ranks",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 2,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            },
+            "choose": true,
+            "optional": true
+          }
+        }
+      ],
+      "sameNameCount": 99,
+      "sameName": [
+        {
+          "id": "A2-017",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            }
+          }
+        },
+        {
+          "id": "A3-050",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Wishiwashi or Wishiwashi ex"
+            }
+          }
+        },
+        {
+          "id": "A4a-013",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Poliwag"
+            }
+          }
+        },
+        {
+          "id": "P-B-067",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "stage": "Basic"
+            }
+          }
+        },
+        {
+          "id": "B1a-059",
+          "name": "Call for Family",
+          "effect": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Starly"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-104",
+      "kind": "attack",
+      "name": "Bite",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 226,
+      "sameName": [
+        {
+          "id": "B4-048",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "B4-094",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "B4a-017",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "C1-025",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "C1-075",
+          "name": "Bite",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-108",
+      "kind": "attack",
+      "name": "Burrow",
+      "exactTextCount": 41,
+      "exactText": [
+        {
+          "id": "B1-051",
+          "name": "Hammering Tail",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2a-065",
+          "name": "Muddy Hammer",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2-081",
+          "name": "Knocking Hammer",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B3b-058",
+          "name": "Hammer Arm",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "C1-092",
+          "name": "Roar of Time",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        }
+      ],
+      "sameNameCount": 3,
+      "sameName": [
+        {
+          "id": "ecard3-50",
+          "name": "Burrow",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "duration": "opponentTurn"
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "ecard3-52",
+          "name": "Burrow",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "duration": "opponentTurn"
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        },
+        {
+          "id": "swsh2-146",
+          "name": "Burrow",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-108",
+      "kind": "attack",
+      "name": "Mud-Slap",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 31,
+      "sameName": [
+        {
+          "id": "B1-063",
+          "name": "Mud-Slap",
+          "effect": null
+        },
+        {
+          "id": "B2-085",
+          "name": "Mud-Slap",
+          "effect": null
+        },
+        {
+          "id": "B3-076",
+          "name": "Mud-Slap",
+          "effect": null
+        },
+        {
+          "id": "B4-085",
+          "name": "Mud-Slap",
+          "effect": null
+        },
+        {
+          "id": "C1-073",
+          "name": "Mud-Slap",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-112",
+      "kind": "attack",
+      "name": "Slight Intrusion",
+      "exactTextCount": 57,
+      "exactText": [
+        {
+          "id": "B2-060",
+          "name": "Flip Over",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-033",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-036",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B3-101",
+          "name": "Gas Bomb",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B4-010",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "sv3-71",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "sv4pt5-140",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "sv5-23",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG33",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-033",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-114",
+      "kind": "attack",
+      "name": "Rock Hurl",
+      "exactTextCount": 90,
+      "exactText": [
+        {
+          "id": "sv3-25",
+          "name": "Spicy Headbutt",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "sv3pt5-76",
+          "name": "Rock Blaster",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "sv3pt5-189",
+          "name": "Rock Blaster",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "sv4pt5-51",
+          "name": "Feint",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "sv4pt5-107",
+          "name": "Spicy Headbutt",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        }
+      ],
+      "sameNameCount": 12,
+      "sameName": [
+        {
+          "id": "col1-42",
+          "name": "Rock Hurl",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "sm1-70",
+          "name": "Rock Hurl",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "sm5-70",
+          "name": "Rock Hurl",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "swsh2-104",
+          "name": "Rock Hurl",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        },
+        {
+          "id": "swsh3-97",
+          "name": "Rock Hurl",
+          "effect": {
+            "type": "damageRule",
+            "ignoreResistance": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-117",
+      "kind": "attack",
+      "name": "Stomp Off",
+      "exactTextCount": 41,
+      "exactText": [
+        {
+          "id": "B1-051",
+          "name": "Hammering Tail",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2a-065",
+          "name": "Muddy Hammer",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2-081",
+          "name": "Knocking Hammer",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B3b-058",
+          "name": "Hammer Arm",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "C1-092",
+          "name": "Roar of Time",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "sm12-27",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh1-97",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh3-100",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv4-107",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv4-203",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-117",
+      "kind": "attack",
+      "name": "Bite",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 226,
+      "sameName": [
+        {
+          "id": "B4-048",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "B4-094",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "B4a-017",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "C1-025",
+          "name": "Bite",
+          "effect": null
+        },
+        {
+          "id": "C1-075",
+          "name": "Bite",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-118",
+      "kind": "attack",
+      "name": "Stomp Off",
+      "exactTextCount": 16,
+      "exactText": [
+        {
+          "id": "sv2-259",
+          "name": "Jealously Singe",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv3pt5-68",
+          "name": "Mountain Chopping",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv4pt5-49",
+          "name": "Cragalanche",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv4pt5-241",
+          "name": "Jealously Singe",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv5-95",
+          "name": "Cragalanche",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "sm12-27",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh1-97",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh3-100",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv4-107",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        },
+        {
+          "id": "sv4-203",
+          "name": "Stomp Off",
+          "effect": {
+            "type": "discardTop",
+            "side": "opponent",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-118",
+      "kind": "attack",
+      "name": "Darkness Fang",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 25,
+      "sameName": [
+        {
+          "id": "A2-101",
+          "name": "Darkness Fang",
+          "effect": null
+        },
+        {
+          "id": "A2a-050",
+          "name": "Darkness Fang",
+          "effect": null
+        },
+        {
+          "id": "A4-112",
+          "name": "Darkness Fang",
+          "effect": null
+        },
+        {
+          "id": "B1-156",
+          "name": "Darkness Fang",
+          "effect": null
+        },
+        {
+          "id": "B4a-038",
+          "name": "Darkness Fang",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-120",
+      "kind": "attack",
+      "name": "Spray Fluid",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 8,
+      "sameName": [
+        {
+          "id": "sv3pt5-70",
+          "name": "Spray Fluid",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv4pt5-102",
+          "name": "Spray Fluid",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv7-12",
+          "name": "Spray Fluid",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "B2-101",
+          "name": "Spray Fluid",
+          "effect": null
+        },
+        {
+          "id": "B4-017",
+          "name": "Spray Fluid",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-122",
+      "kind": "attack",
+      "name": "Surprise Attack",
+      "exactTextCount": 185,
+      "exactText": [
+        {
+          "id": "B3a-065",
+          "name": "Claw",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B4-023",
+          "name": "Sky Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 150,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B4-075",
+          "name": "Air Cutter",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B4-129",
+          "name": "Surprise Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "C1-070",
+          "name": "Megahorn",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 100,
+            "mode": "replace"
+          }
+        }
+      ],
+      "sameNameCount": 56,
+      "sameName": [
+        {
+          "id": "A4a-060",
+          "name": "Surprise Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "P-B-002",
+          "name": "Surprise Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 30,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "P-B-026",
+          "name": "Surprise Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B2b-043",
+          "name": "Surprise Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B4-129",
+          "name": "Surprise Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 40,
+            "mode": "replace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-124",
+      "kind": "attack",
+      "name": "Steel Wing",
+      "exactTextCount": 65,
+      "exactText": [
+        {
+          "id": "sv5-3",
+          "name": "Rigidify",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6-30",
+          "name": "Ramming Shell",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6-172",
+          "name": "Ramming Shell",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6pt5-43",
+          "name": "Rigidify",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG35",
+          "name": "Leaf Guard",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "scope": "self",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        }
+      ],
+      "sameNameCount": 16,
+      "sameName": [
+        {
+          "id": "swsh8-182",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "scope": "self",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        },
+        {
+          "id": "swsh8-190",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "scope": "self",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        },
+        {
+          "id": "sv5-111",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 50,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv5-195",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 50,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "A4-124",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 20,
+            "duration": "opponentTurn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-125",
+      "kind": "attack",
+      "name": "Raging Hammer",
+      "exactTextCount": 30,
+      "exactText": [
+        {
+          "id": "sv4pt5-111",
+          "name": "Raging Horns",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv4pt5-120",
+          "name": "Raging Horns",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv4pt5-172",
+          "name": "Raging Horns",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv5-120",
+          "name": "Retribution Strike",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv7-106",
+          "name": "Raging Hammer",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "swsh1-104",
+          "name": "Raging Hammer",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "swsh4-115",
+          "name": "Raging Hammer",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "swsh4-176",
+          "name": "Raging Hammer",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv7-106",
+          "name": "Raging Hammer",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "A2-143",
+          "name": "Raging Hammer",
+          "effect": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1,
+            "mode": "add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-126",
+      "kind": "attack",
+      "name": "Shield Attack",
+      "exactTextCount": 94,
+      "exactText": [
+        {
+          "id": "B2b-064",
+          "name": "Quick Blow",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B3a-038",
+          "name": "Quick Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-027",
+          "name": "Sharp Claws",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-105",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4a-058",
+          "name": "Ambush",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        }
+      ],
+      "sameNameCount": 1,
+      "sameName": [
+        {
+          "id": "dp2-63",
+          "name": "Shield Attack",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "bonusDamage",
+              "amount": 20
+            },
+            "tails": {
+              "type": "noop"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-127",
+      "kind": "attack",
+      "name": "Spinning Attack",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 61,
+      "sameName": [
+        {
+          "id": "A4-015",
+          "name": "Spinning Attack",
+          "effect": null
+        },
+        {
+          "id": "A4-136",
+          "name": "Spinning Attack",
+          "effect": null
+        },
+        {
+          "id": "B3-111",
+          "name": "Spinning Attack",
+          "effect": null
+        },
+        {
+          "id": "B4-015",
+          "name": "Spinning Attack",
+          "effect": null
+        },
+        {
+          "id": "C1-030",
+          "name": "Spinning Attack",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-127",
+      "kind": "attack",
+      "name": "Double Impact",
+      "exactTextCount": 10,
+      "exactText": [
+        {
+          "id": "sv7-105",
+          "name": "Iron Swing",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 100,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "A1-136",
+          "name": "Double Lariat",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 100,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "A3b-013",
+          "name": "Darkest Lariat",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 100,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "P-B-053",
+          "name": "Land Laser",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 100,
+            "mode": "replace"
+          }
+        },
+        {
+          "id": "B3a-050",
+          "name": "Iron Swing",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 100,
+            "mode": "replace"
+          }
+        }
+      ],
+      "sameNameCount": 1,
+      "sameName": [
+        {
+          "id": "swsh1-106",
+          "name": "Double Impact",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 2,
+            "amount": 120,
+            "mode": "replace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-129",
+      "kind": "attack",
+      "name": "Confront",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 20,
+      "sameName": [
+        {
+          "id": "sv6pt5-41",
+          "name": "Confront",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6pt5-76",
+          "name": "Confront",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "B3b-057",
+          "name": "Confront",
+          "effect": null
+        },
+        {
+          "id": "B4-087",
+          "name": "Confront",
+          "effect": null
+        },
+        {
+          "id": "C1-097",
+          "name": "Confront",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-129",
+      "kind": "attack",
+      "name": "Duralubeam",
+      "exactTextCount": 63,
+      "exactText": [
+        {
+          "id": "sv6-30",
+          "name": "Fire Spin",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv6-172",
+          "name": "Fire Spin",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv6pt5-26",
+          "name": "Smashing Wing",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv7-96",
+          "name": "Knuckle Sandwich",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG42",
+          "name": "Max Fist",
+          "effect": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": 2
+          }
+        }
+      ],
+      "sameNameCount": 0,
+      "sameName": []
+    },
+    {
+      "id": "sv8-144",
+      "kind": "attack",
+      "name": "Spike Draw",
+      "exactTextCount": 112,
+      "exactText": [
+        {
+          "id": "P-B-046",
+          "name": "Spinning Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B2-124",
+          "name": "Feelin' Fine",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B3b-054",
+          "name": "Hungrily Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "B4a-033",
+          "name": "Punch and Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        },
+        {
+          "id": "C1-064",
+          "name": "Dust Gathering",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        }
+      ],
+      "sameNameCount": 9,
+      "sameName": [
+        {
+          "id": "swsh10-68",
+          "name": "Spike Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh12pt5-93",
+          "name": "Spike Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "sv3-165",
+          "name": "Spike Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG13",
+          "name": "Spike Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        {
+          "id": "A1a-033",
+          "name": "Spike Draw",
+          "effect": {
+            "type": "draw",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-144",
+      "kind": "attack",
+      "name": "Mega Punch",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 28,
+      "sameName": [
+        {
+          "id": "A1-146",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "A2a-021",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "A3-096",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "A3b-050",
+          "name": "Mega Punch",
+          "effect": null
+        },
+        {
+          "id": "B3b-055",
+          "name": "Mega Punch",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-146",
+      "kind": "attack",
+      "name": "Slashing Claw",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 23,
+      "sameName": [
+        {
+          "id": "sv6pt5-49",
+          "name": "Slashing Claw",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6pt5-78",
+          "name": "Slashing Claw",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A3b-046",
+          "name": "Slashing Claw",
+          "effect": null
+        },
+        {
+          "id": "B2-114",
+          "name": "Slashing Claw",
+          "effect": null
+        },
+        {
+          "id": "C1-080",
+          "name": "Slashing Claw",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-148",
+      "kind": "attack",
+      "name": "Disarming Voice",
+      "exactTextCount": 167,
+      "exactText": [
+        {
+          "id": "B3a-037",
+          "name": "Confuse Ray",
+          "effect": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3b-027",
+          "name": "Psybeam",
+          "effect": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B4-076",
+          "name": "Mind Bend",
+          "effect": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B4a-043",
+          "name": "Confusion Gas",
+          "effect": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "C1-013",
+          "name": "Signal Beam",
+          "effect": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "sm8-64",
+          "name": "Disarming Voice",
+          "effect": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "confusion"
+            }
+          }
+        },
+        {
+          "id": "sm8-140",
+          "name": "Disarming Voice",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        },
+        {
+          "id": "sv3-181",
+          "name": "Disarming Voice",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        },
+        {
+          "id": "sv6pt5-22",
+          "name": "Disarming Voice",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        },
+        {
+          "id": "B3-070",
+          "name": "Disarming Voice",
+          "effect": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-152",
+      "kind": "attack",
+      "name": "Flap",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 48,
+      "sameName": [
+        {
+          "id": "B2a-043",
+          "name": "Flap",
+          "effect": null
+        },
+        {
+          "id": "B3-109",
+          "name": "Flap",
+          "effect": null
+        },
+        {
+          "id": "B3a-066",
+          "name": "Flap",
+          "effect": null
+        },
+        {
+          "id": "C1-007",
+          "name": "Flap",
+          "effect": null
+        },
+        {
+          "id": "C1-105",
+          "name": "Flap",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-154",
+      "kind": "attack",
+      "name": "Tiny Bolt",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 3,
+      "sameName": [
+        {
+          "id": "swsh8-106",
+          "name": "Tiny Bolt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv3-67",
+          "name": "Tiny Bolt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A4a-026",
+          "name": "Tiny Bolt",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-154",
+      "kind": "attack",
+      "name": "Reckless Charge",
+      "exactTextCount": 57,
+      "exactText": [
+        {
+          "id": "B2-060",
+          "name": "Flip Over",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-033",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-036",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B3-101",
+          "name": "Gas Bomb",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B4-010",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ],
+      "sameNameCount": 54,
+      "sameName": [
+        {
+          "id": "A2a-005",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 30
+          }
+        },
+        {
+          "id": "A4-099",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B1-039",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "P-B-043",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B4-010",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-157",
+      "kind": "attack",
+      "name": "Play Rough",
+      "exactTextCount": 33,
+      "exactText": [
+        {
+          "id": "sv3-36",
+          "name": "Firebreathing",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 10,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv3-48",
+          "name": "Quick Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 10,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv3-111",
+          "name": "Rising Lunge",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 10,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv3-176",
+          "name": "Knock Away",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 10,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "sv7-26",
+          "name": "Quick Attack",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 10,
+            "mode": "add"
+          }
+        }
+      ],
+      "sameNameCount": 14,
+      "sameName": [
+        {
+          "id": "sv7-63",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B1-193",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 30,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B2a-047",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 50,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B2b-062",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        },
+        {
+          "id": "B4-105",
+          "name": "Play Rough",
+          "effect": {
+            "type": "coinDamage",
+            "coins": 1,
+            "amount": 20,
+            "mode": "add"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-196",
+      "kind": "attack",
+      "name": "Ram",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 210,
+      "sameName": [
+        {
+          "id": "B3b-002",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "B3b-028",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "B4-066",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "C1-065",
+          "name": "Ram",
+          "effect": null
+        },
+        {
+          "id": "C1-096",
+          "name": "Ram",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-196",
+      "kind": "attack",
+      "name": "Steady Firebreathing",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 17,
+      "sameName": [
+        {
+          "id": "sv4pt5-9",
+          "name": "Steady Firebreathing",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv4pt5-109",
+          "name": "Steady Firebreathing",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "A3-028",
+          "name": "Steady Firebreathing",
+          "effect": null
+        },
+        {
+          "id": "B1a-012",
+          "name": "Steady Firebreathing",
+          "effect": null
+        },
+        {
+          "id": "B3-031",
+          "name": "Steady Firebreathing",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-198",
+      "kind": "attack",
+      "name": "Leap Out",
+      "exactTextCount": 78,
+      "exactText": [
+        {
+          "id": "B3-098",
+          "name": "Spin Turn",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B3-120",
+          "name": "Night Slash",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4-096",
+          "name": "Night Slash",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4-101",
+          "name": "Run Around",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "B4a-042",
+          "name": "Reverse Thrust",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        }
+      ],
+      "sameNameCount": 4,
+      "sameName": [
+        {
+          "id": "ex8-64",
+          "name": "Leap Out",
+          "effect": {
+            "type": "neoRule",
+            "rule": "ex8:64:0"
+          }
+        },
+        {
+          "id": "swsh2-39",
+          "name": "Leap Out",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "A1a-017",
+          "name": "Leap Out",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        },
+        {
+          "id": "A4a-021",
+          "name": "Leap Out",
+          "effect": {
+            "type": "switch",
+            "side": "self"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-199",
+      "kind": "attack",
+      "name": "Powder Snow",
+      "exactTextCount": 135,
+      "exactText": [
+        {
+          "id": "B3-011",
+          "name": "Spore",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3-142",
+          "name": "Fluffy Tail",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3a-020",
+          "name": "Hypnoblast",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3b-015",
+          "name": "Water Pulse",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        {
+          "id": "B3b-043",
+          "name": "Dark Slumber",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        }
+      ],
+      "sameNameCount": 17,
+      "sameName": [
+        {
+          "id": "sm11-41",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "swsh8-72",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "sv5-45",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "sv5-168",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        {
+          "id": "A1-093",
+          "name": "Powder Snow",
+          "effect": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-203",
+      "kind": "attack",
+      "name": "Skill Dive",
+      "exactTextCount": 19,
+      "exactText": [
+        {
+          "id": "cel25-1",
+          "name": "Sacred Fire",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "swsh12-29",
+          "name": "Quick Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "swsh12-40",
+          "name": "Water Arrow",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "sv2-79",
+          "name": "Jumping Press",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "sv2-237",
+          "name": "Jumping Press",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        }
+      ],
+      "sameNameCount": 14,
+      "sameName": [
+        {
+          "id": "sv3pt5-42",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 40
+          }
+        },
+        {
+          "id": "A2-097",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        },
+        {
+          "id": "A3-010",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 10
+          }
+        },
+        {
+          "id": "A3a-004",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 20
+          }
+        },
+        {
+          "id": "B1-005",
+          "name": "Skill Dive",
+          "effect": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-203",
+      "kind": "attack",
+      "name": "Jet Headbutt",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 13,
+      "sameName": [
+        {
+          "id": "sv5-43",
+          "name": "Jet Headbutt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6-130",
+          "name": "Jet Headbutt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "sv6-200",
+          "name": "Jet Headbutt",
+          "effect": {
+            "type": "noop"
+          }
+        },
+        {
+          "id": "B1-189",
+          "name": "Jet Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B2-047",
+          "name": "Jet Headbutt",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-205",
+      "kind": "attack",
+      "name": "Headbutt",
+      "exactTextCount": 0,
+      "exactText": [],
+      "sameNameCount": 150,
+      "sameName": [
+        {
+          "id": "B3a-031",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B3b-016",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B4-057",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "B4a-065",
+          "name": "Headbutt",
+          "effect": null
+        },
+        {
+          "id": "C1-023",
+          "name": "Headbutt",
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "sv8-207",
+      "kind": "attack",
+      "name": "Slight Intrusion",
+      "exactTextCount": 57,
+      "exactText": [
+        {
+          "id": "B2-060",
+          "name": "Flip Over",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-033",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-036",
+          "name": "Take Down",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B3-101",
+          "name": "Gas Bomb",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B4-010",
+          "name": "Reckless Charge",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ],
+      "sameNameCount": 7,
+      "sameName": [
+        {
+          "id": "sv3-71",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "sv4pt5-140",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "sv5-23",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG33",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        {
+          "id": "B2b-033",
+          "name": "Slight Intrusion",
+          "effect": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "sv8-209",
+      "kind": "attack",
+      "name": "Steel Wing",
+      "exactTextCount": 65,
+      "exactText": [
+        {
+          "id": "sv5-3",
+          "name": "Rigidify",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6-30",
+          "name": "Ramming Shell",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6-172",
+          "name": "Ramming Shell",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv6pt5-43",
+          "name": "Rigidify",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "swsh12pt5gg-GG35",
+          "name": "Leaf Guard",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "scope": "self",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        }
+      ],
+      "sameNameCount": 16,
+      "sameName": [
+        {
+          "id": "swsh8-182",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "scope": "self",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        },
+        {
+          "id": "swsh8-190",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "scope": "self",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        },
+        {
+          "id": "sv5-111",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 50,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "sv5-195",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 50,
+            "duration": "opponentTurn",
+            "target": "self"
+          }
+        },
+        {
+          "id": "A4-124",
+          "name": "Steel Wing",
+          "effect": {
+            "type": "modifier",
+            "stat": "damageReduction",
+            "amount": 20,
+            "duration": "opponentTurn"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewNote": "Candidates only; no automatic adoption. Stage 1 uses the existing Twilight Masquerade shared makeCard/attackEffect implementation, no engine changes. Outcome tests: tests/v07753-surging-sparks.test.cjs; prior regression tests: tests/v07743-battle-regression.test.cjs, Stellar Crown suites and tests/v07333-classic-deck-quality.test.cjs. Remaining prints need complete rule metadata transfer and semantic review."
+}

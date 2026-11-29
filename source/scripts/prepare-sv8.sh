@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-sv7.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-surging-sparks.js
+node --test tests/v07753-surging-sparks.test.cjs tests/v07333-classic-deck-quality.test.cjs
+node scripts/audit-classic-set.cjs --set sv8 --no-cpu --strict-smoke --no-write

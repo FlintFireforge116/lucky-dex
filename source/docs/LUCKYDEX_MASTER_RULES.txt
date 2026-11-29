@@ -1,6 +1,6 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.79
+Document version: 2.80
 Compiled: 23 November 2026
 Current verified APK: v0.69.398 Evolutions independent audit (GitHub Actions run 693 succeeded on 22 November 2026). v0.69.400 SM1 completion has local tests only until its GitHub APK build is confirmed.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
@@ -19,6 +19,36 @@ Use these labels consistently:
   [CHECK]     Historical disagreement, unverified interpretation or unresolved issue.
   [PROPOSED] New recommendation; not agreed until user accepts it.
   [BUG]       Behaviour known to be wrong; do not memorialise as a rule.
+
+===============================================================================
+[LOCKED] v2.80 / 29 NOV 2026 — FULL-CATALOGUE REUSE-FIRST GATE
+===============================================================================
+User instruction: always look for existing mechanics before implementing any
+new card or engine feature. The card database is large; reinventing existing
+behaviour is unacceptable. The earlier mechanic-first/whole-expansion rules
+remain in force. Apply this at the start of EVERY expansion and every blocked
+mechanic, not only when a user identifies an older equivalent.
+  1. Search ALL prior catalogues, including Pocket and custom Pokémon Snap
+     (Florio/Founja), and shared engine handlers, UI, CPU and regression tests.
+     Search by behaviour and effect descriptors as well as printed card name
+     and wording. For example, Area Zero reused Florio Dam's dynamic Bench.
+  2. Record prior card IDs, descriptor/handler and the relevant existing tests
+     in a reuse ledger; run scripts/find-mechanic-reuse.cjs against candidate
+     compact print rows for exact text and name matches, then inspect source
+     for semantic equivalents and parameterised/composable actions.
+  3. Prefer the existing descriptor or shared handler; parameterise or compose
+     it if necessary. Do not duplicate a resolver just because a card belongs
+     to a new era. Check side, timing, filters, costs, LuckyDex adaptations,
+     target selection and card-specific ID checks before declaring equivalence.
+  4. Add a new shared primitive only after documenting why existing paths
+     cannot reproduce the rule; map all its applicable cards together. Reprints
+     retain distinct art/collection IDs but share verified gameplay.
+  5. Test actual outcome (player and CPU), including old users of the shared
+     mechanic. Validator acceptance alone is not proof. Keep truly unresolved
+     cards gated with the exact blocker, not vague claims of complexity.
+  6. Keep large batches where reuse permits. Before a small patch, record the
+     concrete reason other reusable cards cannot be included safely. Never
+     treat a set boundary as a reason to forget a working prior implementation.
 
 RULE PRECEDENCE AND CONFLICT MANAGEMENT
 ---------------------------------------
