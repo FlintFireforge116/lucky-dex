@@ -44,10 +44,10 @@ test('Super Boost Prism: four units only when three Stage 2 Pokemon are in play'
 test('Crystal Beach reduces boosted Super Boost to one Colorless as a physical Special Energy',()=>{const h=setup();try{const s=h.state,p=s.sides.player.active,card=plain('sm5-test-stage2','Stage Two',{stage:'Stage 2'});cards.set(card.id,card);p.cardId=card.id;s.sides.player.bench=[slot(card.id,'b1'),slot(card.id,'b2')];attach(s,'player','sm5-136','boost');s.stadium=ref('ex14-75','crystalbeach');const e=core.effectiveEnergy(s,'player',p);assert.equal(e.Colorless,1);assert.equal(e.Miracle||0,0);assert.equal(can(s,'player','G'),false);assert.equal(can(s,'player','CC'),false);}finally{cards.delete('sm5-test-stage2');h.restore();}});
 
 test('Prism Star deck constraint applies to alternate prints by NAME across 30 slots',()=>{
- const vm=require('node:vm'),fs=require('node:fs');
- const src=fs.readFileSync(path.join(root,'app/src/main/assets/tcg-classic-battle-data.js'),'utf8');
- const code=src.match(/function validateDeck\(ids,options\)\{[\s\S]*?(?=\nfunction coverage\(\))/)?.[0];
- assert.ok(code,'Extract the production deck validator, not an imitated one');
+ const vm=require('node:vm');
+ // Use the exported production function itself, independent of neighbouring declarations.
+ assert.equal(typeof data.validateDeck,'function','Production deck validator must be exported');
+ const code=Function.prototype.toString.call(data.validateDeck);
  const validate=vm.runInNewContext('('+code+')',{cardById:id=>cards.get(id)||data.cardById(id),classicCardName:n=>String(n||'').trim()});
  const first=energy('sm5-test-prism1','Test Star ◇',true),alt=energy('sm5-test-prism2','Test Star ◇',true);
  cards.set(first.id,first);cards.set(alt.id,alt);
