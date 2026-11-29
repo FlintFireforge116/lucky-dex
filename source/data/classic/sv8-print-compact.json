@@ -2494,6 +2494,52 @@
     "abilities": []
   },
   {
+    "id": "sv8-68",
+    "number": "68",
+    "name": "Kilowattrel ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/68.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/68_hires.png",
+    "hp": 260,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Wattrel",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Return Charge",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon. If you do, attach up to 2 Basic Lightning Energy cards from your hand to this Pokémon."
+      },
+      {
+        "name": "Thunder Lance",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each Lightning Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
     "id": "sv8-70",
     "number": "70",
     "name": "Togepi",
@@ -3029,6 +3075,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-85",
+    "number": "85",
+    "name": "Meowstic",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/85.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/85_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Espurr",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psyshot",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Beckoning Tail",
+        "text": "You must discard a Chill Teaser Toy card from your hand in order to use this Ability. Once during your turn, you may switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8-87",
@@ -3849,6 +3936,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-107",
+    "number": "107",
+    "name": "Gastrodon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/107.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/107_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Shellos",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mud Shot",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sticky Bind",
+        "text": "As long as this Pokémon is on your Bench, Benched Stage 2 Pokémon (both yours and your opponent's) have no Abilities.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8-108",
@@ -5173,6 +5301,56 @@
     "abilities": []
   },
   {
+    "id": "sv8-142",
+    "number": "142",
+    "name": "Tatsugiri ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/142.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/142_hires.png",
+    "hp": 160,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surprise Pump",
+        "cost": [
+          "Fire",
+          "Water"
+        ],
+        "damage": "100",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Cinnabar Lure",
+        "cost": [
+          "Fire",
+          "Water",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Look at the top 10 cards of your deck. You may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+      "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s)."
+    ]
+  },
+  {
     "id": "sv8-143",
     "number": "143",
     "name": "Eevee",
@@ -5881,6 +6059,49 @@
         ],
         "damage": "200",
         "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-161",
+    "number": "161",
+    "name": "Terapagos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/161.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/161_hires.png",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Prism Charge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Basic Energy cards of different types and attach them to your Tera Pokémon in any way you like. Then, shuffle your deck."
+      },
+      {
+        "name": "Hard Tackle",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
       }
     ],
     "abilities": []
@@ -7635,6 +7856,56 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-226",
+    "number": "226",
+    "name": "Tatsugiri ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/226.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/226_hires.png",
+    "hp": 160,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surprise Pump",
+        "cost": [
+          "Fire",
+          "Water"
+        ],
+        "damage": "100",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Cinnabar Lure",
+        "cost": [
+          "Fire",
+          "Water",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Look at the top 10 cards of your deck. You may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards.",
+      "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s)."
+    ]
   },
   {
     "id": "sv8-227",

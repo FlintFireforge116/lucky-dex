@@ -20060,7 +20060,7 @@
           if(!skip){const before=p.damage;applyEffect({type:'heal',target:'selfActive',amount:9999},fresh);if(p.damage<before)applyEffect({type:'discardEnergyCard',target:'selfActive',amount:'all'},fresh);}break;
         }
         if(r==='sv5SummoningGate'){
-          let n=effect.window??Math.min(8,ss.deck.length);const pool=()=>ss.bench.length<Number(ss.benchLimit??3)?ss.deck.slice(0,n).filter(ref=>card(ref)?.kind==='pokemon'&&card(ref)?.battleEnabled&&ctx.canPutInPlay?.(ss,ref)!==false):[];
+          let n=effect.window??Math.min(effect.count??8,ss.deck.length);const pool=()=>ss.bench.length<Number(ss.benchLimit??3)?ss.deck.slice(0,n).filter(ref=>card(ref)?.kind==='pokemon'&&card(ref)?.battleEnabled&&ctx.canPutInPlay?.(ss,ref)!==false):[];
           if(res&&!skip){const i=act.choiceDeckIndex,ref=ss.deck[i];if(pool().includes(ref)){ss.deck.splice(i,1);if(ctx.benchCard?.(ss,ref)==null)ss.deck.splice(i,0,ref);else n--;}}
           if(!skip&&pool().length)ask({kind:'topDeckCard',count:n,filter:{kind:'pokemon'},allowedUids:pool().map(x=>x.uid),optional:true},{window:n});else ctx.shuffle?.(ctx.state,ss.deck);break;
         }
@@ -31743,6 +31743,15 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
        ((cardById(slot.cardId)?.abilities||[]).some(a=>a.printedPowerType==='ability')||slot.swsh12StarCipher&&cardById(slot.cardId)?.name==='Unown VSTAR')){
       if(slot.abilitySuppressed&&(slot.abilitySuppressed.duration!=='whileActive'||state.sides[side]?.active===slot))return true;
       if(slot.locks?.some(x=>x.action==='ability'&&Number(x.expiresTurn)>=Number(state.turnNumber)))return true;
+      // Modern Bench-targeted suppression is evaluated before historic Power/Body rules.
+      if(zone==='play'&&state.sides[side].bench.includes(slot)&&cardById(slot.cardId)?.stage==='Stage 2')for(const sourceSide of ['player','opponent'])for(const source of state.sides[sourceSide].bench){
+        for(const ability of upgradeAbilities(source,cardById)){
+          const rule=scanEffect(ability.effect,'abilitySuppression',{state,side:sourceSide,foeSide:sourceSide==='player'?'opponent':'player',attacker:source,cardById});
+          if(ability.type!=='passive'||!ability.benchOnly||!rule?.targetBenchOnly||source===slot||!matchesFilter(cardById(slot.cardId),rule.filter,slot))continue;
+          if(rule.scope==='team'&&sourceSide!==side||rule.scope==='opponent'&&sourceSide===side||rule.scope==='self')continue;
+          if(!abilitiesSuppressed(state,sourceSide,source,cardById))return true;
+        }
+      }
       return false;
     }
     if(state?.format==='classic'&&slot&&Number(slot.pl2PowerBodyLockedUntil||-1)>=Number(state.turnNumber))return true;
@@ -31842,6 +31851,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         const rule=scanEffect(ability.effect,'abilitySuppression',ctx);if(!rule)continue;
         if(rule.type==='abilitySuppression'&&(card?.name==='Muk'||card?.id==='xy9-57')&&source===slot)continue;
         if(rule.scope==='self'&&source!==slot)continue;if(rule.scope==='team'&&sourceSide!==side)continue;if(rule.scope==='opponent'&&sourceSide===side)continue;
+        if(rule.targetBenchOnly)continue; // Modern bench-only suppression handled above.
         if(matchesFilter(cardById(slot.cardId),rule.filter,slot))return true;
       }
     }
