@@ -27,3 +27,5 @@ node --test tests/v07780-energy-denial-builder.test.cjs
 node --test tests/v07781-exhaustion-builder.test.cjs
 
 node --test tests/v07782-attack-copy-builder.test.cjs
+
+node --test tests/v07783-metadata-audit.test.cjs
