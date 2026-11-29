@@ -21419,7 +21419,7 @@
             if(skip){ctx.shuffle?.(ctx.state,ss.deck);break;}
             if(effect.stage==='card'&&res){const p=pool().find(x=>x.uid===effect.uid),ref=ss.deck[act.choiceDeckIndex];if(p&&evolutions(p).includes(ref)){ss.deck.splice(act.choiceDeckIndex,1);p.cardId=ref.cardId;p.stack.push(ref.cardId);clearTemporaryEffects(ctx.state,p);p.evolvedOnTurn=ctx.state.turnNumber;p.playedOnSideTurn=ss.turnCount;ctx.onEvolved?.(p);const next={...effect,stage:null,left:effect.left-1,...(effect.amazingBloom?{used:[...(effect.used||[]),p.uid]}:{})};if(ctx.state.phase==='effectChoice')ctx.state.pendingChoice.afterEffects.push(next);else applyEffect(next,fresh);}break;}
             if(effect.stage==='target'&&res){const p=selected(ctx,ss);if(pool().includes(p))ask({kind:'deckCard',allowedUids:evolutions(p).map(x=>x.uid)},{stage:'card',uid:p.uid});break;}
-            if(effect.left>0&&pool().length)ask({kind:'pokemon',allowedUids:pool().map(p=>p.uid),includeActive:!effect.amazingBloom,optional:true},{stage:'target'});else ctx.shuffle?.(ctx.state,ss.deck);break;
+            if(effect.left>0&&pool().length)ask({kind:'pokemon',allowedUids:pool().map(p=>p.uid),includeActive:!effect.amazingBloom,optional:!effect.mandatory},{stage:'target'});else ctx.shuffle?.(ctx.state,ss.deck);break;
           }
           if(k==='Rose'){
             const targets=pokemonOn(ss).filter(p=>card(p)?.pokemonVMAX),types=discardTypes();
@@ -22015,7 +22015,7 @@
           if(k==='Fog'){for(const p of foe.bench)applyEffect({type:'placeDamageCounters',target:'opponentPokemon',amount:10},{...fresh,action:{choiceTarget:'bench',choiceBenchIndex:p.benchSlot}});break;}
           if(k==='PsychicWeakness'){if(eligible(foe.active)){foe.active.weaknessOverride=effect.weakness||'Psychic';foe.active.weaknessOverrideExpiresTurn=ctx.state.turnNumber+2;}break;}
           if(k==='Evolution'){const pool=()=>ss.deck.filter(x=>ctx.canPutInPlay?.(ss,x)!==false&&card(x)?.battleEnabled&&card(x)?.evolvesFrom===card(a)?.name);
-            if(!res){if(pool().length)ask({kind:'deckCard',allowedUids:pool().map(x=>x.uid),optional:true});break;}
+            if(!res){if(pool().length)ask({kind:'deckCard',allowedUids:pool().map(x=>x.uid),optional:effect.optional!==false});else if(effect.optional===false)ctx.shuffle?.(ctx.state,ss.deck);break;}
             if(skip)break;const ref=ss.deck[act.choiceDeckIndex];if(pool().includes(ref)){ss.deck.splice(act.choiceDeckIndex,1);a.cardId=ref.cardId;a.stack.push(ref.cardId);clearTemporaryEffects(ctx.state,a);a.evolvedOnTurn=ctx.state.turnNumber;a.playedOnSideTurn=ss.turnCount;ctx.shuffle?.(ctx.state,ss.deck);ctx.onEvolved?.(a);}break;}
           if(k==='ResetHole'){if(ss.bench.includes(a)&&ctx.state.stadium){const ref=ctx.state.stadium;const board=ctx.state.sides[ref.ownerSide||ref.owner||ref.side||ctx.side]||ss; (card(ref)?.prismStar?board.lostZone:board.discard).push(ref);ctx.state.stadium=null;applyEffect({type:'discardSelf'},fresh);}break;}
           if(k==='Gloom'){const pool=()=>foe.hand.filter(x=>ctx.canPutInPlay?.(foe,x)!==false&&card(x)?.battleEnabled&&card(x)?.kind==='pokemon'&&card(x)?.stage==='Basic');if(!room(foe))break;

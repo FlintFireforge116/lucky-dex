@@ -1,5 +1,38 @@
 [
   {
+    "id": "sv8-1",
+    "number": "1",
+    "name": "Exeggcute",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/1.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/1_hires.png",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Precocious Evolution",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-2",
     "number": "2",
     "name": "Exeggcute",
@@ -175,6 +208,47 @@
           "Grass"
         ],
         "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-7",
+    "number": "7",
+    "name": "Vivillon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/7.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/7_hires.png",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Spewpa",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Evo-Powder",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+      },
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "90",
         "text": ""
       }
     ],
@@ -2662,6 +2736,48 @@
         ],
         "damage": "",
         "text": "Put 2 damage counters on each of your opponent's Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-79",
+    "number": "79",
+    "name": "Mesprit",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/79.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/79_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Full Heart",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Attach up to 2 Basic Psychic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Guardian Burst",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "160",
+        "text": "If you don't have Uxie and Azelf on your Bench, this attack does nothing."
       }
     ],
     "abilities": []
@@ -5383,6 +5499,49 @@
     "abilities": []
   },
   {
+    "id": "sv8-156",
+    "number": "156",
+    "name": "Oranguru",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/156.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/156_hires.png",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Now You're in My Power",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Until the end of your next turn, the Defending Pokémon's Weakness is now Colorless. (The amount of Weakness doesn't change.)"
+      },
+      {
+        "name": "Smack",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-157",
     "number": "157",
     "name": "Tandemaus",
@@ -5943,6 +6102,80 @@
     ]
   },
   {
+    "id": "sv8-192",
+    "number": "192",
+    "name": "Exeggcute",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/192.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/192_hires.png",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Precocious Evolution",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-193",
+    "number": "193",
+    "name": "Vivillon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/193.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/193_hires.png",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Spewpa",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Evo-Powder",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+      },
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-194",
     "number": "194",
     "name": "Shiinotic",
@@ -6328,6 +6561,48 @@
         ],
         "damage": "110",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-204",
+    "number": "204",
+    "name": "Mesprit",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/204.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/204_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Full Heart",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Attach up to 2 Basic Psychic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Guardian Burst",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "160",
+        "text": "If you don't have Uxie and Azelf on your Bench, this attack does nothing."
       }
     ],
     "abilities": []

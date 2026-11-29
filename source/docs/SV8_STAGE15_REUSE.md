@@ -1,0 +1,7 @@
+# Stage 15 reuse ledger — v0.69.767
+- Exeggcute (1, 192): shared sm10Evolution, mandatory physical deck choice when available; the existing Classic first-turn attack convention permits Precocious Evolution with its printed Energy cost. No global first-turn rules changed.
+- Vivillon (7, 193): swsh3Breeder amazingBloom mode, one evolution per distinct Bench UID, including Stage 1 and newly played Pokémon; mandatory target choice while eligible evolutions remain. Existing optional Breeder behaviour unchanged.
+- Mesprit (79, 204): sm12HandAttach, up to two physical Basic Psychic Energy cards from hand, selected recipients; no fresh Zone substitute. Guardian Burst uses pokemonPresentAll (Uxie and Azelf on the Bench), not a generic species count. Automatic deck partner selection was not changed in this release.
+- Oranguru (156): sm10PsychicWeakness with Colorless type, existing expiration and switch/evolution clearing.
+- Candidate discovery: scripts/find-mechanic-reuse.cjs against pinned SV8 compact records and direct comparison to existing shared engine branches.
+- 227/252 prints enabled, 25 remaining. 286/286 current regression tests and 459/459 earlier shared-mechanic outcome tests passed; 640/640 strict smoke (0 skips); 356 effect descriptors accepted; 12/12 release manifest unit tests passed. Full recursive historical preparation and Android APK compilation not run locally; CI gates retained. Manifest is package consistency only.
