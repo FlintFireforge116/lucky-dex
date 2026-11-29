@@ -155,6 +155,47 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-5",
+    "number": "5",
+    "name": "Decidueye",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/5.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/5_hires.png",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dartrix",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Stock Up on Feathers",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw cards until you have 7 cards in your hand."
+      },
+      {
+        "name": "Power Shot",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "170",
+        "text": "Discard a Basic Grass Energy card from your hand. If you can't, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-6",
     "number": "6",
     "name": "Tapu Bulu",
@@ -736,6 +777,49 @@
     ]
   },
   {
+    "id": "sv6pt5-21",
+    "number": "21",
+    "name": "Cresselia",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/21.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/21_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Healing Pirouette",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 20 damage from each of your Pokémon."
+      },
+      {
+        "name": "Crescent Purge",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "80+",
+        "text": "You may turn 1 of your face-down Prize cards face up. If you do, this attack does 80 more damage. (That Prize card remains face up for the rest of the game.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-22",
     "number": "22",
     "name": "Sylveon",
@@ -1034,6 +1118,46 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-29",
+    "number": "29",
+    "name": "Crobat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/29.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/29_hires.png",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Golbat",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Poison Fang",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 2 damage counters on that Pokémon instead of 1."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shadowy Envoy",
+        "text": "Once during your turn, if you played Janine's Secret Art from your hand this turn, you may draw cards until you have 8 cards in your hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-30",
     "number": "30",
     "name": "Absol",
@@ -1188,6 +1312,49 @@
           "Darkness"
         ],
         "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-34",
+    "number": "34",
+    "name": "Malamar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/34.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/34_hires.png",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Inkay",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Colluding Tentacles",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, this attack does 120 damage to the new Active Pokémon. If you didn't play Xerosic's Machinations from your hand during this turn, this attack does nothing."
+      },
+      {
+        "name": "Spinning Attack",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
         "text": ""
       }
     ],
@@ -1406,6 +1573,47 @@
     ]
   },
   {
+    "id": "sv6pt5-40",
+    "number": "40",
+    "name": "Genesect",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/40.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/40_hires.png",
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Magnetic Blast",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "ACE Nullifier",
+        "text": "If this Pokémon has a Pokémon Tool attached, your opponent can't play any ACE SPEC cards from their hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-41",
     "number": "41",
     "name": "Cufant",
@@ -1448,6 +1656,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6pt5-42",
+    "number": "42",
+    "name": "Copperajah",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/42.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/42_hires.png",
+    "hp": 200,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Cufant",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Nasal Lariat",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "You may do 100 more damage. If you do, during your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Massive Body",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent can't play any Stadium cards from their hand.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6pt5-43",
@@ -1532,6 +1782,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6pt5-45",
+    "number": "45",
+    "name": "Fraxure",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/45.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/45_hires.png",
+    "hp": 100,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Axew",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon Pulse",
+        "cost": [
+          "Fighting",
+          "Metal"
+        ],
+        "damage": "80",
+        "text": "Discard the top card of your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Unnerve",
+        "text": "Whenever your opponent plays an Item or Supporter card from their hand, prevent all effects of that card done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6pt5-46",
@@ -1654,6 +1944,48 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-50",
+    "number": "50",
+    "name": "Eevee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/50.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/50_hires.png",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Colorful Catch",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Basic Energy cards of different types, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-51",
     "number": "51",
     "name": "Furfrou",
@@ -1763,6 +2095,22 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-54",
+    "number": "54",
+    "name": "Academy at Night",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/54.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/54_hires.png",
+    "rules": [
+      "Once during each player's turn, that player may put a card from their hand on top of their deck.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
+  },
+  {
     "id": "sv6pt5-55",
     "number": "55",
     "name": "Binding Mochi",
@@ -1827,6 +2175,22 @@
       "You can't have more than 1 ACE SPEC card in your deck.",
       "Your opponent's Active Pokémon is now Burned and Confused.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-59",
+    "number": "59",
+    "name": "Janine's Secret Art",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/59.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/59_hires.png",
+    "rules": [
+      "Choose up to 2 of your Darkness Pokémon. For each of those Pokémon, search your deck for a Basic Darkness Energy card and attach it to that Pokémon. Then, shuffle your deck. If you attached Energy to your Active Pokémon in this way, it is now Poisoned.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -2107,6 +2471,49 @@
     ]
   },
   {
+    "id": "sv6pt5-71",
+    "number": "71",
+    "name": "Cresselia",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/71.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/71_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Healing Pirouette",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 20 damage from each of your Pokémon."
+      },
+      {
+        "name": "Crescent Purge",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "80+",
+        "text": "You may turn 1 of your face-down Prize cards face up. If you do, this attack does 80 more damage. (That Prize card remains face up for the rest of the game.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-72",
     "number": "72",
     "name": "Munkidori",
@@ -2310,6 +2717,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6pt5-77",
+    "number": "77",
+    "name": "Fraxure",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/77.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/77_hires.png",
+    "hp": 100,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Axew",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon Pulse",
+        "cost": [
+          "Fighting",
+          "Metal"
+        ],
+        "damage": "80",
+        "text": "Discard the top card of your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Unnerve",
+        "text": "Whenever your opponent plays an Item or Supporter card from their hand, prevent all effects of that card done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6pt5-78",
@@ -2688,6 +3135,22 @@
     ]
   },
   {
+    "id": "sv6pt5-88",
+    "number": "88",
+    "name": "Janine's Secret Art",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/88.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/88_hires.png",
+    "rules": [
+      "Choose up to 2 of your Darkness Pokémon. For each of those Pokémon, search your deck for a Basic Darkness Energy card and attach it to that Pokémon. Then, shuffle your deck. If you attached Energy to your Active Pokémon in this way, it is now Poisoned.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv6pt5-89",
     "number": "89",
     "name": "Xerosic's Machinations",
@@ -2944,6 +3407,36 @@
     "rules": [
       "You can use this card only if you discard another card from your hand.  Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-98",
+    "number": "98",
+    "name": "Basic Darkness Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/98.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/98_hires.png",
+    "types": [
+      "Darkness"
+    ]
+  },
+  {
+    "id": "sv6pt5-99",
+    "number": "99",
+    "name": "Basic Metal Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/99.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/99_hires.png",
+    "types": [
+      "Metal"
     ]
   }
 ]

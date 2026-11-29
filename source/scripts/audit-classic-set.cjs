@@ -301,6 +301,10 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv6'&&card.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
     if(card.setId==='sv6'&&card.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
     if(card.setId==='sv6'&&card.name==='Perrin')s.sides[side].hand.push({cardId:'sv6-1',uid:'audit-perrin-pay'});
+    if(card.id==='sv6pt5-5')s.sides[side].hand.push({cardId:'base1-99',uid:'audit-power-shot'});
+    if(card.id==='sv6pt5-29')s.sides[side].sm10SupporterTurns={"Janine's Secret Art":s.turnNumber};
+    if(card.id==='sv6pt5-34')s.sides[side].sm10SupporterTurns={"Xerosic's Machinations":s.turnNumber};
+    if(card.setId==='sv6pt5'&&card.name==="Janine's Secret Art"){const own=s.sides[side];own.active.cardId='sv6pt5-31';own.active.stack=['sv6pt5-31'];own.deck.unshift({cardId:'dp1-129',uid:'audit-janine-energy'});}
     if(card.setId==='sv6pt5'&&card.name==="Xerosic's Machinations")for(let i=0;i<6;i++)s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6pt5-1',uid:'audit-xerosic-'+i});
     if(card.setId==='sv6pt5'&&card.name==="Colress's Tenacity"){s.sides[side].deck.unshift({cardId:'sv6-149',uid:'audit-colress-stadium'},{cardId:'base1-98',uid:'audit-colress-energy'});}
     if(card.id==='sv6pt5-25')s.sides[side].hand.push({cardId:'base1-97',uid:'audit-ursaluna-energy'});
