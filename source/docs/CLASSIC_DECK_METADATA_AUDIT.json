@@ -8,13 +8,14 @@
     "pokemon": 12605,
     "trainer": 2134,
     "energy": 208,
-    "withRoutes": 1510,
+    "withRoutes": 1865,
     "withOwnerContract": 24,
     "withTargetContract": 200,
     "withBoardChecks": 307,
     "withTeamSupport": 15,
+    "withMobility": 376,
     "trainerWithoutRoles": 548,
-    "nontrivialWithoutRoutes": 12053
+    "nontrivialWithoutRoutes": 11721
   },
   "sets": {
     "base1": {
@@ -22,252 +23,252 @@
       "pokemon": 69,
       "trainer": 26,
       "energy": 1,
-      "withRoutes": 15,
+      "withRoutes": 20,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 70
+      "nontrivialWithoutRoutes": 67
     },
     "base2": {
       "eligible": 64,
       "pokemon": 63,
       "trainer": 1,
       "energy": 0,
-      "withRoutes": 3,
+      "withRoutes": 10,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 59
+      "nontrivialWithoutRoutes": 53
     },
     "base3": {
       "eligible": 59,
       "pokemon": 55,
       "trainer": 4,
       "energy": 0,
-      "withRoutes": 13,
+      "withRoutes": 19,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 46
+      "nontrivialWithoutRoutes": 40
     },
     "base5": {
       "eligible": 40,
       "pokemon": 35,
       "trainer": 3,
       "energy": 2,
-      "withRoutes": 3,
+      "withRoutes": 7,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 31
+      "nontrivialWithoutRoutes": 28
     },
     "base6": {
       "eligible": 110,
       "pokemon": 99,
       "trainer": 9,
       "energy": 2,
-      "withRoutes": 14,
+      "withRoutes": 23,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 87
+      "nontrivialWithoutRoutes": 79
     },
     "bw1": {
       "eligible": 107,
       "pokemon": 94,
       "trainer": 13,
       "energy": 0,
-      "withRoutes": 10,
+      "withRoutes": 11,
       "trainerWithoutRoles": 5,
-      "nontrivialWithoutRoutes": 80
+      "nontrivialWithoutRoutes": 79
     },
     "bw10": {
       "eligible": 76,
       "pokemon": 58,
       "trainer": 17,
       "energy": 1,
-      "withRoutes": 5,
+      "withRoutes": 6,
       "trainerWithoutRoles": 10,
-      "nontrivialWithoutRoutes": 63
+      "nontrivialWithoutRoutes": 62
     },
     "bw2": {
       "eligible": 98,
       "pokemon": 91,
       "trainer": 7,
       "energy": 0,
-      "withRoutes": 5,
+      "withRoutes": 8,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 83
+      "nontrivialWithoutRoutes": 80
     },
     "bw3": {
       "eligible": 102,
       "pokemon": 94,
       "trainer": 8,
       "energy": 0,
-      "withRoutes": 12,
+      "withRoutes": 16,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 79
+      "nontrivialWithoutRoutes": 76
     },
     "bw4": {
       "eligible": 101,
       "pokemon": 95,
       "trainer": 6,
       "energy": 0,
-      "withRoutes": 8,
+      "withRoutes": 9,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 84
+      "nontrivialWithoutRoutes": 83
     },
     "bw5": {
       "eligible": 111,
       "pokemon": 98,
       "trainer": 13,
       "energy": 0,
-      "withRoutes": 11,
+      "withRoutes": 12,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 89
+      "nontrivialWithoutRoutes": 88
     },
     "bw6": {
       "eligible": 128,
       "pokemon": 122,
       "trainer": 4,
       "energy": 2,
-      "withRoutes": 16,
+      "withRoutes": 18,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 99
+      "nontrivialWithoutRoutes": 97
     },
     "bw7": {
       "eligible": 153,
       "pokemon": 135,
       "trainer": 18,
       "energy": 0,
-      "withRoutes": 16,
+      "withRoutes": 19,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 116
+      "nontrivialWithoutRoutes": 113
     },
     "bw8": {
       "eligible": 137,
       "pokemon": 121,
       "trainer": 15,
       "energy": 1,
-      "withRoutes": 21,
+      "withRoutes": 23,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 103
+      "nontrivialWithoutRoutes": 101
     },
     "bw9": {
       "eligible": 119,
       "pokemon": 105,
       "trainer": 13,
       "energy": 1,
-      "withRoutes": 8,
+      "withRoutes": 9,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 101
+      "nontrivialWithoutRoutes": 100
     },
     "cel25": {
       "eligible": 25,
       "pokemon": 23,
       "trainer": 2,
       "energy": 0,
-      "withRoutes": 4,
+      "withRoutes": 5,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 20
+      "nontrivialWithoutRoutes": 19
     },
     "cel25c": {
       "eligible": 25,
       "pokemon": 22,
       "trainer": 3,
       "energy": 0,
-      "withRoutes": 4,
+      "withRoutes": 5,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 21
+      "nontrivialWithoutRoutes": 20
     },
     "col1": {
       "eligible": 98,
       "pokemon": 86,
       "trainer": 10,
       "energy": 2,
-      "withRoutes": 11,
+      "withRoutes": 18,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 79
+      "nontrivialWithoutRoutes": 72
     },
     "det1": {
       "eligible": 18,
       "pokemon": 18,
       "trainer": 0,
       "energy": 0,
-      "withRoutes": 2,
+      "withRoutes": 3,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 16
+      "nontrivialWithoutRoutes": 15
     },
     "dp1": {
       "eligible": 122,
       "pokemon": 107,
       "trainer": 15,
       "energy": 0,
-      "withRoutes": 19,
+      "withRoutes": 21,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 100
+      "nontrivialWithoutRoutes": 98
     },
     "dp2": {
       "eligible": 124,
       "pokemon": 111,
       "trainer": 10,
       "energy": 3,
-      "withRoutes": 8,
+      "withRoutes": 11,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 110
+      "nontrivialWithoutRoutes": 107
     },
     "dp3": {
       "eligible": 132,
       "pokemon": 120,
       "trainer": 10,
       "energy": 2,
-      "withRoutes": 8,
+      "withRoutes": 10,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 122
+      "nontrivialWithoutRoutes": 120
     },
     "dp4": {
       "eligible": 106,
       "pokemon": 100,
       "trainer": 6,
       "energy": 0,
-      "withRoutes": 6,
+      "withRoutes": 7,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 97
+      "nontrivialWithoutRoutes": 96
     },
     "dp5": {
       "eligible": 100,
       "pokemon": 82,
       "trainer": 13,
       "energy": 5,
-      "withRoutes": 12,
+      "withRoutes": 14,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 80
+      "nontrivialWithoutRoutes": 78
     },
     "dp6": {
       "eligible": 146,
       "pokemon": 135,
       "trainer": 11,
       "energy": 0,
-      "withRoutes": 20,
+      "withRoutes": 23,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 122
+      "nontrivialWithoutRoutes": 119
     },
     "dp7": {
       "eligible": 106,
       "pokemon": 92,
       "trainer": 12,
       "energy": 2,
-      "withRoutes": 9,
+      "withRoutes": 13,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 95
+      "nontrivialWithoutRoutes": 91
     },
     "ecard1": {
       "eligible": 159,
       "pokemon": 136,
       "trainer": 21,
       "energy": 2,
-      "withRoutes": 9,
+      "withRoutes": 13,
       "trainerWithoutRoles": 9,
-      "nontrivialWithoutRoutes": 141
+      "nontrivialWithoutRoutes": 137
     },
     "ecard2": {
       "eligible": 182,
       "pokemon": 152,
       "trainer": 24,
       "energy": 6,
-      "withRoutes": 13,
+      "withRoutes": 14,
       "trainerWithoutRoles": 8,
-      "nontrivialWithoutRoutes": 162
+      "nontrivialWithoutRoutes": 161
     },
     "ecard3": {
       "eligible": 182,
@@ -346,9 +347,9 @@
       "pokemon": 81,
       "trainer": 16,
       "energy": 5,
-      "withRoutes": 7,
+      "withRoutes": 8,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 84
+      "nontrivialWithoutRoutes": 83
     },
     "ex2": {
       "eligible": 100,
@@ -427,153 +428,153 @@
       "pokemon": 91,
       "trainer": 35,
       "energy": 0,
-      "withRoutes": 9,
+      "withRoutes": 20,
       "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 115
+      "nontrivialWithoutRoutes": 105
     },
     "gym2": {
       "eligible": 126,
       "pokemon": 95,
       "trainer": 31,
       "energy": 0,
-      "withRoutes": 3,
+      "withRoutes": 11,
       "trainerWithoutRoles": 12,
-      "nontrivialWithoutRoutes": 123
+      "nontrivialWithoutRoutes": 115
     },
     "hgss1": {
       "eligible": 116,
       "pokemon": 99,
       "trainer": 15,
       "energy": 2,
-      "withRoutes": 8,
+      "withRoutes": 15,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 97
+      "nontrivialWithoutRoutes": 90
     },
     "hgss2": {
       "eligible": 96,
       "pokemon": 82,
       "trainer": 14,
       "energy": 0,
-      "withRoutes": 12,
+      "withRoutes": 14,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 78
+      "nontrivialWithoutRoutes": 76
     },
     "hgss3": {
       "eligible": 91,
       "pokemon": 80,
       "trainer": 9,
       "energy": 2,
-      "withRoutes": 9,
+      "withRoutes": 11,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 73
+      "nontrivialWithoutRoutes": 71
     },
     "hgss4": {
       "eligible": 103,
       "pokemon": 96,
       "trainer": 6,
       "energy": 1,
-      "withRoutes": 9,
+      "withRoutes": 15,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 90
+      "nontrivialWithoutRoutes": 84
     },
     "neo1": {
       "eligible": 105,
       "pokemon": 81,
       "trainer": 21,
       "energy": 3,
-      "withRoutes": 1,
+      "withRoutes": 13,
       "trainerWithoutRoles": 15,
-      "nontrivialWithoutRoutes": 100
+      "nontrivialWithoutRoutes": 88
     },
     "neo2": {
       "eligible": 75,
       "pokemon": 71,
       "trainer": 4,
       "energy": 0,
-      "withRoutes": 0,
+      "withRoutes": 6,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 73
+      "nontrivialWithoutRoutes": 68
     },
     "neo3": {
       "eligible": 33,
       "pokemon": 30,
       "trainer": 3,
       "energy": 0,
-      "withRoutes": 2,
+      "withRoutes": 6,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 30
+      "nontrivialWithoutRoutes": 26
     },
     "neo4": {
       "eligible": 113,
       "pokemon": 98,
       "trainer": 14,
       "energy": 1,
-      "withRoutes": 3,
+      "withRoutes": 7,
       "trainerWithoutRoles": 7,
-      "nontrivialWithoutRoutes": 102
+      "nontrivialWithoutRoutes": 98
     },
     "pl1": {
       "eligible": 84,
       "pokemon": 73,
       "trainer": 10,
       "energy": 1,
-      "withRoutes": 17,
+      "withRoutes": 22,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 63
+      "nontrivialWithoutRoutes": 58
     },
     "pl2": {
       "eligible": 120,
       "pokemon": 104,
       "trainer": 12,
       "energy": 4,
-      "withRoutes": 17,
+      "withRoutes": 23,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 98
+      "nontrivialWithoutRoutes": 92
     },
     "pl3": {
       "eligible": 153,
       "pokemon": 146,
       "trainer": 7,
       "energy": 0,
-      "withRoutes": 16,
+      "withRoutes": 20,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 128
+      "nontrivialWithoutRoutes": 124
     },
     "pl4": {
       "eligible": 111,
       "pokemon": 99,
       "trainer": 12,
       "energy": 0,
-      "withRoutes": 10,
+      "withRoutes": 12,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 94
+      "nontrivialWithoutRoutes": 92
     },
     "sm1": {
       "eligible": 173,
       "pokemon": 130,
       "trainer": 30,
       "energy": 13,
-      "withRoutes": 23,
+      "withRoutes": 28,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 125
+      "nontrivialWithoutRoutes": 121
     },
     "sm10": {
       "eligible": 238,
       "pokemon": 196,
       "trainer": 40,
       "energy": 2,
-      "withRoutes": 23,
+      "withRoutes": 30,
       "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 200
+      "nontrivialWithoutRoutes": 193
     },
     "sm11": {
       "eligible": 261,
       "pokemon": 216,
       "trainer": 41,
       "energy": 4,
-      "withRoutes": 34,
+      "withRoutes": 44,
       "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 197
+      "nontrivialWithoutRoutes": 188
     },
     "sm115": {
       "eligible": 69,
@@ -589,180 +590,180 @@
       "pokemon": 229,
       "trainer": 41,
       "energy": 2,
-      "withRoutes": 33,
+      "withRoutes": 41,
       "trainerWithoutRoles": 16,
-      "nontrivialWithoutRoutes": 220
+      "nontrivialWithoutRoutes": 212
     },
     "sm2": {
       "eligible": 180,
       "pokemon": 148,
       "trainer": 28,
       "energy": 4,
-      "withRoutes": 32,
+      "withRoutes": 34,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 134
+      "nontrivialWithoutRoutes": 132
     },
     "sm3": {
       "eligible": 177,
       "pokemon": 142,
       "trainer": 32,
       "energy": 3,
-      "withRoutes": 22,
+      "withRoutes": 27,
       "trainerWithoutRoles": 13,
-      "nontrivialWithoutRoutes": 137
+      "nontrivialWithoutRoutes": 133
     },
     "sm4": {
       "eligible": 126,
       "pokemon": 108,
       "trainer": 14,
       "energy": 4,
-      "withRoutes": 15,
+      "withRoutes": 18,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 93
+      "nontrivialWithoutRoutes": 90
     },
     "sm5": {
       "eligible": 178,
       "pokemon": 137,
       "trainer": 36,
       "energy": 5,
-      "withRoutes": 22,
+      "withRoutes": 30,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 144
+      "nontrivialWithoutRoutes": 137
     },
     "sm6": {
       "eligible": 150,
       "pokemon": 120,
       "trainer": 27,
       "energy": 3,
-      "withRoutes": 24,
+      "withRoutes": 26,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 117
+      "nontrivialWithoutRoutes": 115
     },
     "sm7": {
       "eligible": 187,
       "pokemon": 142,
       "trainer": 43,
       "energy": 2,
-      "withRoutes": 11,
+      "withRoutes": 12,
       "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 167
+      "nontrivialWithoutRoutes": 166
     },
     "sm75": {
       "eligible": 80,
       "pokemon": 67,
       "trainer": 13,
       "energy": 0,
-      "withRoutes": 7,
+      "withRoutes": 11,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 71
+      "nontrivialWithoutRoutes": 67
     },
     "sm8": {
       "eligible": 240,
       "pokemon": 192,
       "trainer": 47,
       "energy": 1,
-      "withRoutes": 20,
+      "withRoutes": 24,
       "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 212
+      "nontrivialWithoutRoutes": 208
     },
     "sm9": {
       "eligible": 198,
       "pokemon": 155,
       "trainer": 43,
       "energy": 0,
-      "withRoutes": 14,
+      "withRoutes": 17,
       "trainerWithoutRoles": 15,
-      "nontrivialWithoutRoutes": 174
+      "nontrivialWithoutRoutes": 171
     },
     "sma": {
       "eligible": 94,
       "pokemon": 84,
       "trainer": 10,
       "energy": 0,
-      "withRoutes": 16,
+      "withRoutes": 19,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 73
+      "nontrivialWithoutRoutes": 70
     },
     "SNAPFLORIO": {
       "eligible": 123,
       "pokemon": 102,
       "trainer": 21,
       "energy": 0,
-      "withRoutes": 6,
+      "withRoutes": 8,
       "trainerWithoutRoles": 8,
-      "nontrivialWithoutRoutes": 99
+      "nontrivialWithoutRoutes": 97
     },
     "SNAPFOUNJA": {
       "eligible": 86,
       "pokemon": 73,
       "trainer": 13,
       "energy": 0,
-      "withRoutes": 7,
+      "withRoutes": 13,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 67
+      "nontrivialWithoutRoutes": 62
     },
     "sv1": {
       "eligible": 256,
       "pokemon": 209,
       "trainer": 47,
       "energy": 0,
-      "withRoutes": 28,
+      "withRoutes": 35,
       "trainerWithoutRoles": 8,
-      "nontrivialWithoutRoutes": 188
+      "nontrivialWithoutRoutes": 182
     },
     "sv2": {
       "eligible": 277,
       "pokemon": 238,
       "trainer": 35,
       "energy": 4,
-      "withRoutes": 43,
+      "withRoutes": 45,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 193
+      "nontrivialWithoutRoutes": 191
     },
     "sv3": {
       "eligible": 229,
       "pokemon": 210,
       "trainer": 19,
       "energy": 0,
-      "withRoutes": 31,
+      "withRoutes": 35,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 163
+      "nontrivialWithoutRoutes": 159
     },
     "sv3pt5": {
       "eligible": 206,
       "pokemon": 185,
       "trainer": 21,
       "energy": 0,
-      "withRoutes": 34,
+      "withRoutes": 41,
       "trainerWithoutRoles": 8,
-      "nontrivialWithoutRoutes": 156
+      "nontrivialWithoutRoutes": 149
     },
     "sv4": {
       "eligible": 266,
       "pokemon": 222,
       "trainer": 42,
       "energy": 2,
-      "withRoutes": 34,
+      "withRoutes": 41,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 214
+      "nontrivialWithoutRoutes": 208
     },
     "sv4pt5": {
       "eligible": 245,
       "pokemon": 219,
       "trainer": 26,
       "energy": 0,
-      "withRoutes": 24,
+      "withRoutes": 33,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 198
+      "nontrivialWithoutRoutes": 189
     },
     "sv5": {
       "eligible": 218,
       "pokemon": 185,
       "trainer": 31,
       "energy": 2,
-      "withRoutes": 20,
+      "withRoutes": 23,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 180
+      "nontrivialWithoutRoutes": 177
     },
     "sv6": {
       "eligible": 226,
@@ -787,63 +788,63 @@
       "pokemon": 153,
       "trainer": 22,
       "energy": 0,
-      "withRoutes": 18,
+      "withRoutes": 19,
       "trainerWithoutRoles": 3,
-      "nontrivialWithoutRoutes": 114
+      "nontrivialWithoutRoutes": 113
     },
     "sv8": {
       "eligible": 252,
       "pokemon": 207,
       "trainer": 43,
       "energy": 2,
-      "withRoutes": 36,
+      "withRoutes": 46,
       "trainerWithoutRoles": 11,
-      "nontrivialWithoutRoutes": 189
+      "nontrivialWithoutRoutes": 179
     },
     "swsh1": {
       "eligible": 216,
       "pokemon": 173,
       "trainer": 42,
       "energy": 1,
-      "withRoutes": 46,
+      "withRoutes": 50,
       "trainerWithoutRoles": 7,
-      "nontrivialWithoutRoutes": 137
+      "nontrivialWithoutRoutes": 133
     },
     "swsh10": {
       "eligible": 216,
       "pokemon": 167,
       "trainer": 48,
       "energy": 1,
-      "withRoutes": 19,
+      "withRoutes": 31,
       "trainerWithoutRoles": 12,
-      "nontrivialWithoutRoutes": 178
+      "nontrivialWithoutRoutes": 167
     },
     "swsh11": {
       "eligible": 217,
       "pokemon": 177,
       "trainer": 39,
       "energy": 1,
-      "withRoutes": 18,
+      "withRoutes": 20,
       "trainerWithoutRoles": 15,
-      "nontrivialWithoutRoutes": 171
+      "nontrivialWithoutRoutes": 169
     },
     "swsh12": {
       "eligible": 215,
       "pokemon": 177,
       "trainer": 35,
       "energy": 3,
-      "withRoutes": 22,
+      "withRoutes": 31,
       "trainerWithoutRoles": 12,
-      "nontrivialWithoutRoutes": 163
+      "nontrivialWithoutRoutes": 156
     },
     "swsh12pt5": {
       "eligible": 160,
       "pokemon": 123,
       "trainer": 29,
       "energy": 8,
-      "withRoutes": 16,
+      "withRoutes": 21,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 119
+      "nontrivialWithoutRoutes": 114
     },
     "swsh12pt5gg": {
       "eligible": 70,
@@ -859,18 +860,18 @@
       "pokemon": 176,
       "trainer": 28,
       "energy": 5,
-      "withRoutes": 39,
+      "withRoutes": 41,
       "trainerWithoutRoles": 5,
-      "nontrivialWithoutRoutes": 151
+      "nontrivialWithoutRoutes": 149
     },
     "swsh3": {
       "eligible": 201,
       "pokemon": 172,
       "trainer": 25,
       "energy": 4,
-      "withRoutes": 23,
+      "withRoutes": 27,
       "trainerWithoutRoles": 7,
-      "nontrivialWithoutRoutes": 146
+      "nontrivialWithoutRoutes": 142
     },
     "swsh35": {
       "eligible": 80,
@@ -886,70 +887,70 @@
       "pokemon": 166,
       "trainer": 33,
       "energy": 4,
-      "withRoutes": 31,
+      "withRoutes": 37,
       "trainerWithoutRoles": 9,
-      "nontrivialWithoutRoutes": 150
+      "nontrivialWithoutRoutes": 144
     },
     "swsh45": {
       "eligible": 73,
       "pokemon": 58,
       "trainer": 15,
       "energy": 0,
-      "withRoutes": 10,
+      "withRoutes": 13,
       "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 53
+      "nontrivialWithoutRoutes": 51
     },
     "swsh45sv": {
       "eligible": 122,
       "pokemon": 122,
       "trainer": 0,
       "energy": 0,
-      "withRoutes": 25,
+      "withRoutes": 26,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 83
+      "nontrivialWithoutRoutes": 82
     },
     "swsh5": {
       "eligible": 183,
       "pokemon": 146,
       "trainer": 33,
       "energy": 4,
-      "withRoutes": 17,
+      "withRoutes": 18,
       "trainerWithoutRoles": 6,
-      "nontrivialWithoutRoutes": 141
+      "nontrivialWithoutRoutes": 140
     },
     "swsh6": {
       "eligible": 233,
       "pokemon": 168,
       "trainer": 59,
       "energy": 6,
-      "withRoutes": 33,
+      "withRoutes": 37,
       "trainerWithoutRoles": 19,
-      "nontrivialWithoutRoutes": 176
+      "nontrivialWithoutRoutes": 172
     },
     "swsh7": {
       "eligible": 237,
       "pokemon": 193,
       "trainer": 40,
       "energy": 4,
-      "withRoutes": 30,
+      "withRoutes": 36,
       "trainerWithoutRoles": 10,
-      "nontrivialWithoutRoutes": 181
+      "nontrivialWithoutRoutes": 176
     },
     "swsh8": {
       "eligible": 284,
       "pokemon": 245,
       "trainer": 36,
       "energy": 3,
-      "withRoutes": 29,
+      "withRoutes": 33,
       "trainerWithoutRoles": 5,
-      "nontrivialWithoutRoutes": 192
+      "nontrivialWithoutRoutes": 188
     },
     "swsh9": {
       "eligible": 186,
       "pokemon": 151,
       "trainer": 34,
       "energy": 1,
-      "withRoutes": 11,
+      "withRoutes": 12,
       "trainerWithoutRoles": 8,
       "nontrivialWithoutRoutes": 148
     },
@@ -976,7 +977,7 @@
       "pokemon": 100,
       "trainer": 27,
       "energy": 2,
-      "withRoutes": 19,
+      "withRoutes": 20,
       "trainerWithoutRoles": 11,
       "nontrivialWithoutRoutes": 94
     },
@@ -985,7 +986,7 @@
       "pokemon": 105,
       "trainer": 11,
       "energy": 0,
-      "withRoutes": 14,
+      "withRoutes": 15,
       "trainerWithoutRoles": 7,
       "nontrivialWithoutRoutes": 91
     },
@@ -994,9 +995,9 @@
       "pokemon": 83,
       "trainer": 20,
       "energy": 10,
-      "withRoutes": 9,
+      "withRoutes": 13,
       "trainerWithoutRoles": 13,
-      "nontrivialWithoutRoutes": 85
+      "nontrivialWithoutRoutes": 81
     }
   },
   "handlers": {
@@ -1056,7 +1057,7 @@
     },
     "attachEnergyFromDiscard": {
       "prints": 80,
-      "printsWithAnyRoute": 7,
+      "printsWithAnyRoute": 11,
       "reviewExamples": [
         "gym1-6",
         "gym1-27",
@@ -1065,11 +1066,11 @@
     },
     "attackCoinGate": {
       "prints": 78,
-      "printsWithAnyRoute": 1,
+      "printsWithAnyRoute": 5,
       "reviewExamples": [
         "base1-62",
         "base3-39",
-        "base3-49"
+        "base5-38"
       ]
     },
     "attackDamageGate": {
@@ -1083,11 +1084,11 @@
     },
     "attackRequirement": {
       "prints": 73,
-      "printsWithAnyRoute": 5,
+      "printsWithAnyRoute": 12,
       "reviewExamples": [
         "base1-29",
         "gym2-76",
-        "gym2-93"
+        "ecard1-80"
       ]
     },
     "benchBasicsFromOpponentHand": {
@@ -1100,7 +1101,7 @@
     },
     "benchCountDamage": {
       "prints": 81,
-      "printsWithAnyRoute": 4,
+      "printsWithAnyRoute": 10,
       "reviewExamples": [
         "base2-16",
         "base2-32",
@@ -1118,7 +1119,7 @@
     },
     "benchFromDeck": {
       "prints": 166,
-      "printsWithAnyRoute": 4,
+      "printsWithAnyRoute": 9,
       "reviewExamples": [
         "base2-39",
         "base2-49",
@@ -1136,7 +1137,7 @@
     },
     "bonusDamage": {
       "prints": 1073,
-      "printsWithAnyRoute": 108,
+      "printsWithAnyRoute": 127,
       "reviewExamples": [
         "base1-11",
         "base1-20",
@@ -1181,7 +1182,7 @@
     },
     "chooseOption": {
       "prints": 173,
-      "printsWithAnyRoute": 25,
+      "printsWithAnyRoute": 30,
       "reviewExamples": [
         "gym1-45",
         "ecard2-25",
@@ -1190,7 +1191,7 @@
     },
     "chooseTarget": {
       "prints": 94,
-      "printsWithAnyRoute": 13,
+      "printsWithAnyRoute": 16,
       "reviewExamples": [
         "neo1-3",
         "ecard1-156",
@@ -1199,7 +1200,7 @@
     },
     "chooseTypeOverride": {
       "prints": 4,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 1,
       "reviewExamples": [
         "base1-39",
         "base2-13",
@@ -1215,7 +1216,7 @@
     },
     "coinAttackGate": {
       "prints": 204,
-      "printsWithAnyRoute": 17,
+      "printsWithAnyRoute": 24,
       "reviewExamples": [
         "base1-27",
         "base1-55",
@@ -1231,7 +1232,7 @@
     },
     "coinDamage": {
       "prints": 803,
-      "printsWithAnyRoute": 32,
+      "printsWithAnyRoute": 53,
       "reviewExamples": [
         "base1-17",
         "base1-37",
@@ -1240,20 +1241,20 @@
     },
     "coinDamageByEnergy": {
       "prints": 29,
-      "printsWithAnyRoute": 2,
+      "printsWithAnyRoute": 4,
       "reviewExamples": [
-        "base2-35",
         "base5-4",
-        "base5-21"
+        "base5-21",
+        "gym1-6"
       ]
     },
     "coinDamageByPokemon": {
       "prints": 7,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 2,
       "reviewExamples": [
         "gym1-58",
-        "neo1-25",
-        "neo3-46"
+        "ex1-103",
+        "dp6-74"
       ]
     },
     "coinDamageGuard": {
@@ -1276,7 +1277,7 @@
     },
     "coinFlip": {
       "prints": 1852,
-      "printsWithAnyRoute": 187,
+      "printsWithAnyRoute": 231,
       "reviewExamples": [
         "base1-1",
         "base1-3",
@@ -1330,7 +1331,7 @@
     },
     "copyAttack": {
       "prints": 43,
-      "printsWithAnyRoute": 5,
+      "printsWithAnyRoute": 12,
       "reviewExamples": [
         "base1-5",
         "base2-1",
@@ -1348,16 +1349,16 @@
     },
     "damageFromDamage": {
       "prints": 190,
-      "printsWithAnyRoute": 58,
+      "printsWithAnyRoute": 63,
       "reviewExamples": [
         "base1-35",
-        "base2-34",
-        "base2-47"
+        "base2-47",
+        "base2-50"
       ]
     },
     "damageRule": {
       "prints": 311,
-      "printsWithAnyRoute": 24,
+      "printsWithAnyRoute": 36,
       "reviewExamples": [
         "gym1-66",
         "gym1-90",
@@ -1366,10 +1367,8 @@
     },
     "destinyBond": {
       "prints": 2,
-      "printsWithAnyRoute": 1,
-      "reviewExamples": [
-        "base1-50"
-      ]
+      "printsWithAnyRoute": 2,
+      "reviewExamples": []
     },
     "devolutionSpray": {
       "prints": 2,
@@ -1406,7 +1405,7 @@
     },
     "discardCountDamage": {
       "prints": 63,
-      "printsWithAnyRoute": 5,
+      "printsWithAnyRoute": 10,
       "reviewExamples": [
         "pl1-32",
         "pl3-26",
@@ -1424,16 +1423,16 @@
     },
     "discardEnergyCard": {
       "prints": 745,
-      "printsWithAnyRoute": 233,
+      "printsWithAnyRoute": 249,
       "reviewExamples": [
         "base1-4",
         "base1-16",
-        "base1-50"
+        "base1-90"
       ]
     },
     "discardHand": {
       "prints": 89,
-      "printsWithAnyRoute": 64,
+      "printsWithAnyRoute": 66,
       "reviewExamples": [
         "sm8-82",
         "sm11-74",
@@ -1478,7 +1477,7 @@
     },
     "discardTop": {
       "prints": 157,
-      "printsWithAnyRoute": 103,
+      "printsWithAnyRoute": 104,
       "reviewExamples": [
         "neo1-32",
         "hgss2-2",
@@ -1521,7 +1520,7 @@
     },
     "drain": {
       "prints": 45,
-      "printsWithAnyRoute": 2,
+      "printsWithAnyRoute": 3,
       "reviewExamples": [
         "base1-44",
         "base2-33",
@@ -1530,7 +1529,7 @@
     },
     "draw": {
       "prints": 391,
-      "printsWithAnyRoute": 25,
+      "printsWithAnyRoute": 39,
       "reviewExamples": [
         "base1-83",
         "base1-91",
@@ -1539,7 +1538,7 @@
     },
     "drawToHandSize": {
       "prints": 78,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 10,
       "reviewExamples": [
         "neo4-105",
         "ecard2-28",
@@ -1548,11 +1547,11 @@
     },
     "endTurn": {
       "prints": 37,
-      "printsWithAnyRoute": 1,
+      "printsWithAnyRoute": 7,
       "reviewExamples": [
         "xy12-84",
-        "sm10-100",
-        "sm10-131"
+        "swsh1-181",
+        "swsh35-63"
       ]
     },
     "energyAttachStatusTrap": {
@@ -1564,7 +1563,7 @@
     },
     "energyDamage": {
       "prints": 343,
-      "printsWithAnyRoute": 38,
+      "printsWithAnyRoute": 50,
       "reviewExamples": [
         "base1-10",
         "base1-59",
@@ -1573,10 +1572,8 @@
     },
     "energyRetrieval": {
       "prints": 5,
-      "printsWithAnyRoute": 2,
+      "printsWithAnyRoute": 4,
       "reviewExamples": [
-        "base3-33",
-        "base6-76",
         "sv1-171"
       ]
     },
@@ -1632,7 +1629,7 @@
     },
     "fieldCountDamage": {
       "prints": 94,
-      "printsWithAnyRoute": 2,
+      "printsWithAnyRoute": 4,
       "reviewExamples": [
         "base2-7",
         "base2-23",
@@ -1659,7 +1656,7 @@
     },
     "forceOpponentSwitch": {
       "prints": 225,
-      "printsWithAnyRoute": 17,
+      "printsWithAnyRoute": 25,
       "reviewExamples": [
         "base1-22",
         "base1-57",
@@ -1976,10 +1973,8 @@
     },
     "gymRule:challenge:groupAttack": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "gym2-83"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "gymRule:challenge:growth": {
       "prints": 1,
@@ -2138,10 +2133,8 @@
     },
     "gymRule:challenge:pranks": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "gym2-63"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "gymRule:challenge:psychicControl": {
       "prints": 1,
@@ -2356,10 +2349,8 @@
     },
     "gymRule:energyLoop": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "gym1-91"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "gymRule:energyToHand": {
       "prints": 1,
@@ -2427,10 +2418,8 @@
     },
     "gymRule:jellyfishPod": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "gym1-32"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "gymRule:kindle": {
       "prints": 1,
@@ -2620,16 +2609,16 @@
     },
     "handShuffle": {
       "prints": 94,
-      "printsWithAnyRoute": 27,
+      "printsWithAnyRoute": 33,
       "reviewExamples": [
         "base3-60",
         "gym1-44",
-        "neo1-20"
+        "ecard1-138"
       ]
     },
     "heal": {
       "prints": 388,
-      "printsWithAnyRoute": 246,
+      "printsWithAnyRoute": 253,
       "reviewExamples": [
         "base1-90",
         "base2-15",
@@ -2647,7 +2636,7 @@
     },
     "healSelf": {
       "prints": 204,
-      "printsWithAnyRoute": 8,
+      "printsWithAnyRoute": 9,
       "reviewExamples": [
         "base1-32",
         "base1-64",
@@ -2893,10 +2882,8 @@
     },
     "lentalRule:founja:butterflySwoop": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "SNAPFOUNJA-060"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:founja:chargeSpin": {
       "prints": 1,
@@ -2977,10 +2964,8 @@
     },
     "lentalRule:founja:furiousPeck": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "SNAPFOUNJA-070"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:founja:gasp": {
       "prints": 1,
@@ -3143,10 +3128,8 @@
     },
     "lentalRule:founja:spiralScatter": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "SNAPFOUNJA-039"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:founja:sporeStorm": {
       "prints": 1,
@@ -3185,17 +3168,13 @@
     },
     "lentalRule:founja:swiftBeak": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "SNAPFOUNJA-071"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:founja:talonScrape": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "SNAPFOUNJA-071"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:founja:venomPunishment": {
       "prints": 1,
@@ -3232,10 +3211,8 @@
     },
     "lentalRule:founja:whirlwind": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "SNAPFOUNJA-060"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:friendsFireRecovery111": {
       "prints": 1,
@@ -3663,7 +3640,7 @@
     },
     "lentalRule:sv1:happyCyclone": {
       "prints": 5,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 2,
       "reviewExamples": [
         "sv1-145",
         "sv2-7",
@@ -3799,12 +3776,8 @@
     },
     "lentalRule:sv1:tripleLaser": {
       "prints": 3,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sv1-143",
-        "sv1-233",
-        "sv1-248"
-      ]
+      "printsWithAnyRoute": 3,
+      "reviewExamples": []
     },
     "lentalRule:sv1:wellBakedBody": {
       "prints": 3,
@@ -3915,7 +3888,7 @@
     },
     "lock": {
       "prints": 630,
-      "printsWithAnyRoute": 254,
+      "printsWithAnyRoute": 262,
       "reviewExamples": [
         "base1-27",
         "base2-14",
@@ -3924,16 +3897,16 @@
     },
     "mirrorLastAttackResult": {
       "prints": 6,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 2,
       "reviewExamples": [
         "base1-22",
-        "base2-62",
-        "base6-34"
+        "base6-34",
+        "xy12-64"
       ]
     },
     "modifier": {
       "prints": 673,
-      "printsWithAnyRoute": 149,
+      "printsWithAnyRoute": 179,
       "reviewExamples": [
         "base1-84",
         "base2-1",
@@ -3965,7 +3938,7 @@
     },
     "multiTargetDamage": {
       "prints": 192,
-      "printsWithAnyRoute": 9,
+      "printsWithAnyRoute": 14,
       "reviewExamples": [
         "base3-14",
         "base3-29",
@@ -4579,10 +4552,8 @@
     },
     "neoRule:bw1:featherDance": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw1-37"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:bw1:flameCharge": {
       "prints": 2,
@@ -4980,10 +4951,8 @@
     },
     "neoRule:bw2:encore": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw2-12"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:bw2:energyWheel": {
       "prints": 2,
@@ -6229,10 +6198,8 @@
     },
     "neoRule:bw6:karateChop": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw6-69"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:bw6:leafTornado": {
       "prints": 1,
@@ -6728,11 +6695,8 @@
     },
     "neoRule:bw7:timeRecall": {
       "prints": 2,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw7-9",
-        "bw7-141"
-      ]
+      "printsWithAnyRoute": 2,
+      "reviewExamples": []
     },
     "neoRule:bw7:townMap": {
       "prints": 1,
@@ -6854,10 +6818,8 @@
     },
     "neoRule:bw8:dualBrains": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw8-46"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:bw8:electribonus": {
       "prints": 1,
@@ -7210,10 +7172,8 @@
     },
     "neoRule:bw8:wreck": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw8-72"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:bw9:attackCommand": {
       "prints": 1,
@@ -7636,10 +7596,8 @@
     },
     "neoRule:bw9:seismicPunch": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "bw9-26"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:bw9:shadowTriad": {
       "prints": 1,
@@ -7851,10 +7809,8 @@
     },
     "neoRule:col1:47:sleepyLost": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "col1-47"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:col1:51:curePoison": {
       "prints": 1,
@@ -8787,10 +8743,8 @@
     },
     "neoRule:discovery:gaze": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo2-40"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:discovery:hatch": {
       "prints": 1,
@@ -8880,11 +8834,8 @@
     },
     "neoRule:discovery:shockwave": {
       "prints": 2,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo2-17",
-        "neo2-36"
-      ]
+      "printsWithAnyRoute": 2,
+      "reviewExamples": []
     },
     "neoRule:discovery:sketch": {
       "prints": 2,
@@ -9421,10 +9372,8 @@
     },
     "neoRule:dp1:88:rollout": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "dp1-88"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:dp1:96:toxicSpikes": {
       "prints": 1,
@@ -9611,10 +9560,8 @@
     },
     "neoRule:dp2:14:upperMaterial": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "dp2-14"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:dp2:15:electromagneticInduction": {
       "prints": 1,
@@ -11597,10 +11544,8 @@
     },
     "neoRule:dp5:49:quick": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "dp5-49"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:dp5:50:handTrick": {
       "prints": 1,
@@ -12243,7 +12188,7 @@
     },
     "neoRule:dp6:formChange:deoxys": {
       "prints": 4,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 1,
       "reviewExamples": [
         "dp6-1",
         "dp6-24",
@@ -12587,10 +12532,8 @@
     },
     "neoRule:dp7:62:pitchDark": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "dp7-62"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:dp7:65:seaSpray": {
       "prints": 1,
@@ -28631,11 +28574,8 @@
     },
     "neoRule:expedition:chaosMove": {
       "prints": 2,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "ecard1-13",
-        "ecard1-48"
-      ]
+      "printsWithAnyRoute": 2,
+      "reviewExamples": []
     },
     "neoRule:expedition:dogpile": {
       "prints": 1,
@@ -28918,10 +28858,8 @@
     },
     "neoRule:finSlap": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo1-62"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:fireBoost": {
       "prints": 1,
@@ -29113,10 +29051,8 @@
     },
     "neoRule:hgss1:28:playground": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "hgss1-28"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:hgss1:3:fairyPower": {
       "prints": 2,
@@ -29128,10 +29064,8 @@
     },
     "neoRule:hgss1:30:energyAntics": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "hgss1-30"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:hgss1:32:fireSpin": {
       "prints": 1,
@@ -29170,10 +29104,8 @@
     },
     "neoRule:hgss1:44:graffiti": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "hgss1-44"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:hgss1:49:flamethrower": {
       "prints": 4,
@@ -29731,10 +29663,8 @@
     },
     "neoRule:hgss3:68:beatUp": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "hgss3-68"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:hgss3:70:plead": {
       "prints": 1,
@@ -30311,17 +30241,13 @@
     },
     "neoRule:hgss4:97:lostLink": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "hgss4-97"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:hgss4:97:seeOff": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "hgss4-97"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:hgss4:98:insight": {
       "prints": 1,
@@ -30426,10 +30352,8 @@
     },
     "neoRule:meanLook": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo1-24"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:mindGames": {
       "prints": 1,
@@ -30462,10 +30386,8 @@
     },
     "neoRule:pilfer": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo1-26"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl1:ascension": {
       "prints": 2,
@@ -30484,10 +30406,8 @@
     },
     "neoRule:pl1:flashBite": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl1-47"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl1:galacticHQ": {
       "prints": 1,
@@ -30905,10 +30825,8 @@
     },
     "neoRule:pl2:47:pickupPower": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl2-47"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl2:49:crunch": {
       "prints": 1,
@@ -30975,10 +30893,8 @@
     },
     "neoRule:pl2:55:primalBreath": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl2-55"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl2:56:snapAttack": {
       "prints": 1,
@@ -31001,17 +30917,13 @@
     },
     "neoRule:pl2:7:detour": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl2-7"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl2:7:finalWish": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl2-7"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl2:78:harden": {
       "prints": 1,
@@ -31153,9 +31065,8 @@
     },
     "neoRule:pl2:rotomShift": {
       "prints": 5,
-      "printsWithAnyRoute": 2,
+      "printsWithAnyRoute": 3,
       "reviewExamples": [
-        "pl2-RT1",
         "pl2-RT3",
         "pl2-RT4"
       ]
@@ -31426,17 +31337,13 @@
     },
     "neoRule:pl3:32:gravityWave": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl3-32"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl3:32:marvelEyes": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "pl3-32"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:pl3:34:chakraPoints": {
       "prints": 1,
@@ -32044,10 +31951,8 @@
     },
     "neoRule:playfulPunch": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo1-22"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:poisonBite": {
       "prints": 2,
@@ -32103,10 +32008,8 @@
     },
     "neoRule:revelation:callMurkrow": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo3-46"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:revelation:dragonBond": {
       "prints": 2,
@@ -33048,10 +32951,8 @@
     },
     "neoRule:sputter": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo1-23"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:squaredance": {
       "prints": 1,
@@ -33147,23 +33048,21 @@
     },
     "neoRule:zzzap": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo1-12"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "nextAttackBonus": {
       "prints": 60,
-      "printsWithAnyRoute": 4,
+      "printsWithAnyRoute": 9,
       "reviewExamples": [
-        "base2-10",
-        "base2-26",
-        "gym1-82"
+        "gym1-82",
+        "ex2-52",
+        "ex10-36"
       ]
     },
     "noop": {
       "prints": 5396,
-      "printsWithAnyRoute": 388,
+      "printsWithAnyRoute": 465,
       "reviewExamples": [
         "base1-14",
         "base1-16",
@@ -33172,14 +33071,12 @@
     },
     "peek": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "base2-55"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "placeDamageCounters": {
       "prints": 77,
-      "printsWithAnyRoute": 31,
+      "printsWithAnyRoute": 32,
       "reviewExamples": [
         "sm6-95",
         "sm6-127",
@@ -33222,7 +33119,7 @@
     },
     "preventDamage": {
       "prints": 344,
-      "printsWithAnyRoute": 24,
+      "printsWithAnyRoute": 46,
       "reviewExamples": [
         "base1-3",
         "base1-10",
@@ -33275,7 +33172,7 @@
     },
     "redistributeEnergy": {
       "prints": 17,
-      "printsWithAnyRoute": 3,
+      "printsWithAnyRoute": 6,
       "reviewExamples": [
         "base1-15",
         "base6-18",
@@ -33320,7 +33217,7 @@
     },
     "retaliateDamage": {
       "prints": 21,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 2,
       "reviewExamples": [
         "dp6-99",
         "sm2-18",
@@ -33356,11 +33253,11 @@
     },
     "returnToHand": {
       "prints": 35,
-      "printsWithAnyRoute": 1,
+      "printsWithAnyRoute": 5,
       "reviewExamples": [
-        "base3-56",
         "gym2-92",
-        "gym2-96"
+        "ecard2-4",
+        "ecard2-H4"
       ]
     },
     "revealHand": {
@@ -33406,7 +33303,7 @@
     },
     "searchChosen": {
       "prints": 581,
-      "printsWithAnyRoute": 63,
+      "printsWithAnyRoute": 69,
       "reviewExamples": [
         "base2-64",
         "base3-55",
@@ -33415,11 +33312,11 @@
     },
     "selectedDamage": {
       "prints": 270,
-      "printsWithAnyRoute": 12,
+      "printsWithAnyRoute": 26,
       "reviewExamples": [
-        "base5-52",
         "base5-62",
-        "gym1-38"
+        "gym1-38",
+        "gym1-79"
       ]
     },
     "selectedEnergyDamage": {
@@ -33451,7 +33348,7 @@
     },
     "selfDamage": {
       "prints": 503,
-      "printsWithAnyRoute": 37,
+      "printsWithAnyRoute": 46,
       "reviewExamples": [
         "base1-3",
         "base1-11",
@@ -33467,11 +33364,11 @@
     },
     "selfDamagePenalty": {
       "prints": 27,
-      "printsWithAnyRoute": 9,
+      "printsWithAnyRoute": 10,
       "reviewExamples": [
         "base1-34",
-        "gym1-68",
-        "base6-51"
+        "base6-51",
+        "ecard2-29"
       ]
     },
     "selfKoAttachAsEnergy": {
@@ -33483,7 +33380,7 @@
     },
     "sequence": {
       "prints": 1138,
-      "printsWithAnyRoute": 251,
+      "printsWithAnyRoute": 302,
       "reviewExamples": [
         "base1-10",
         "base1-27",
@@ -33509,11 +33406,11 @@
     },
     "shuffleDeck": {
       "prints": 6,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 3,
       "reviewExamples": [
-        "base5-61",
-        "gym1-68",
-        "neo1-95"
+        "neo1-95",
+        "hgss2-TWO",
+        "sm12-72"
       ]
     },
     "shuffleHandMatching": {
@@ -33525,7 +33422,7 @@
     },
     "shuffleIntoDeck": {
       "prints": 35,
-      "printsWithAnyRoute": 1,
+      "printsWithAnyRoute": 4,
       "reviewExamples": [
         "base3-58",
         "gym1-1",
@@ -33812,12 +33709,8 @@
     },
     "sm1Rule:solBurst": {
       "prints": 3,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm1-89",
-        "sm1-143",
-        "sm1-155"
-      ]
+      "printsWithAnyRoute": 3,
+      "reviewExamples": []
     },
     "sm1Rule:strongCharge": {
       "prints": 1,
@@ -34103,10 +33996,8 @@
     },
     "sm2Rule:schooling": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm2-37"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm2Rule:scrutinize": {
       "prints": 1,
@@ -34978,10 +34869,8 @@
     },
     "sm5Rule:solBurstGX": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm5-173"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm5Rule:spatialControl": {
       "prints": 6,
@@ -35018,10 +34907,8 @@
     },
     "sm5Rule:turboDrive": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm5-116"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm5Rule:zeroVanishGX": {
       "prints": 6,
@@ -35470,10 +35357,8 @@
     },
     "sm7Rule:czHoroscope": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "swsh12pt5-65"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm7Rule:czLightningStorm": {
       "prints": 2,
@@ -35677,7 +35562,7 @@
     },
     "sm7Rule:fieldDamage": {
       "prints": 7,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 2,
       "reviewExamples": [
         "sm7-55",
         "sm7-75",
@@ -35898,17 +35783,13 @@
     },
     "sm7Rule:sm10BabyHeal": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm10-161"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm7Rule:sm10BabyKick": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm10-100"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm7Rule:sm10BaseNext": {
       "prints": 5,
@@ -35975,12 +35856,8 @@
     },
     "sm7Rule:sm10CatWalk": {
       "prints": 3,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm10-149",
-        "sm10-207",
-        "sm10-227"
-      ]
+      "printsWithAnyRoute": 3,
+      "reviewExamples": []
     },
     "sm7Rule:sm10ChipChip": {
       "prints": 1,
@@ -36120,9 +35997,8 @@
     },
     "sm7Rule:sm10FalseSwipe": {
       "prints": 2,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 1,
       "reviewExamples": [
-        "sm10-19",
         "sm12-79"
       ]
     },
@@ -36258,7 +36134,7 @@
     },
     "sm7Rule:sm10Pay": {
       "prints": 71,
-      "printsWithAnyRoute": 1,
+      "printsWithAnyRoute": 2,
       "reviewExamples": [
         "sm10-31",
         "sm10-129",
@@ -36530,12 +36406,8 @@
     },
     "sm7Rule:sm11ClearVision": {
       "prints": 3,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm11-78",
-        "sm11-223",
-        "sm11-243"
-      ]
+      "printsWithAnyRoute": 3,
+      "reviewExamples": []
     },
     "sm7Rule:sm11CrossDivision": {
       "prints": 1,
@@ -36775,10 +36647,8 @@
     },
     "sm7Rule:sm11SnackSearch": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm11-173"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm7Rule:sm11SpiritBurner": {
       "prints": 1,
@@ -37001,12 +36871,8 @@
     },
     "sm7Rule:sm12DanceTribute": {
       "prints": 3,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sm12-95",
-        "sm12-217",
-        "sm12-255"
-      ]
+      "printsWithAnyRoute": 3,
+      "reviewExamples": []
     },
     "sm7Rule:sm12DestructiveDrake": {
       "prints": 1,
@@ -37025,11 +36891,11 @@
     },
     "sm7Rule:sm12DiscardAttach": {
       "prints": 90,
-      "printsWithAnyRoute": 4,
+      "printsWithAnyRoute": 7,
       "reviewExamples": [
         "sm12-22",
         "sm12-86",
-        "sm12-146"
+        "sm12-163"
       ]
     },
     "sm7Rule:sm12DollSwap": {
@@ -37128,7 +36994,7 @@
     },
     "sm7Rule:sm12HandAttach": {
       "prints": 82,
-      "printsWithAnyRoute": 49,
+      "printsWithAnyRoute": 50,
       "reviewExamples": [
         "sm12-60",
         "swsh1-49",
@@ -38364,7 +38230,7 @@
     },
     "sm7Rule:sm9SearchAttach": {
       "prints": 114,
-      "printsWithAnyRoute": 4,
+      "printsWithAnyRoute": 9,
       "reviewExamples": [
         "sm9-64",
         "sm9-65",
@@ -40543,10 +40409,8 @@
     },
     "sm7Rule:swsh2ThreateningPattern": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "swsh2-11"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm7Rule:swsh2ToolScrapper": {
       "prints": 7,
@@ -41454,9 +41318,8 @@
     },
     "sm7Rule:swsh6HighPressure": {
       "prints": 2,
-      "printsWithAnyRoute": 0,
+      "printsWithAnyRoute": 1,
       "reviewExamples": [
-        "swsh6-22",
         "sv8-141"
       ]
     },
@@ -41632,12 +41495,8 @@
     },
     "sm7Rule:swsh6Weather": {
       "prints": 4,
-      "printsWithAnyRoute": 1,
-      "reviewExamples": [
-        "swsh6-22",
-        "swsh6-34",
-        "swsh6-121"
-      ]
+      "printsWithAnyRoute": 4,
+      "reviewExamples": []
     },
     "sm7Rule:swsh6WitchRondo": {
       "prints": 1,
@@ -41962,10 +41821,8 @@
     },
     "sm7Rule:swsh7ZapperKick": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "swsh7-82"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "sm7Rule:swsh7Zinnia": {
       "prints": 3,
@@ -42205,7 +42062,7 @@
     },
     "status": {
       "prints": 1976,
-      "printsWithAnyRoute": 139,
+      "printsWithAnyRoute": 188,
       "reviewExamples": [
         "base1-1",
         "base1-5",
@@ -42214,7 +42071,7 @@
     },
     "statusCountDamage": {
       "prints": 12,
-      "printsWithAnyRoute": 3,
+      "printsWithAnyRoute": 6,
       "reviewExamples": [
         "sm7-6",
         "sm9-83",
@@ -42232,7 +42089,7 @@
     },
     "switch": {
       "prints": 192,
-      "printsWithAnyRoute": 11,
+      "printsWithAnyRoute": 147,
       "reviewExamples": [
         "base1-12",
         "base1-93",
@@ -42900,10 +42757,8 @@
     },
     "xy12Rule:harmonize": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "xy12-112"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "xy12Rule:hereComesTeamRocket": {
       "prints": 1,

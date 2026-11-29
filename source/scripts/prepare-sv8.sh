@@ -37,3 +37,5 @@ node --test tests/v07785-trainer-recovery.test.cjs
 node --test tests/v07786-board-compatibility.test.cjs
 
 node --test tests/v07787-team-support.test.cjs
+
+node --test tests/v07788-mobility-builder.test.cjs

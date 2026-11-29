@@ -1434,6 +1434,24 @@ function buildDeck(rows,options={}){
      for(const h of unique)if(addLine(h.line,1))break;
    }
  }
+ // Complete a Bench-charging / hit-and-run engine with a compatible mobility family.
+ // Free-retreat Basics can promote after an attack and pivot without losing Energy.
+ const benchMobility=[...enginePackages,...discardPackages].some(p=>p.benchOnly);
+ if(theme==='any'&&focus?.kind==='pokemon'&&!existing.length&&pokemonCount()<=10&&cards.length<=18&&
+    (benchMobility||synergy.metadata(main).mobilityRoutes.some(r=>r.role==='hit-and-run'))){
+   const hasMobility=cards.some(id=>synergy.mobilitySupport(classic.cardById(id),main,benchMobility).length);
+   if(!hasMobility){
+    const helpers=pokemonPool.filter(c=>!cards.includes(c.id)&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
+      .map(c=>({c,routes:synergy.mobilitySupport(c,main,benchMobility)})).filter(h=>h.routes.length)
+      .map(h=>({...h,line:familyLine(h.c,evolutionPool)}))
+      .filter(h=>h.line.length&&h.line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(h.line).every(t=>plannedEnergy.includes(t))&&canFitEnergy(h.c));
+    const rank=h=>Math.max(...h.routes.map(r=>r.role==='team-switch'?80:r.role==='free-pivot'?65:r.role==='self-promotion'?75:40+Math.min(Number(main.retreat),r.amount)*18-(r.activated?8:0)))-12*(h.line.length-1);
+    helpers.sort((a,b)=>rank(b)-rank(a)||a.c.id.localeCompare(b.c.id));
+    const unique=helpers.filter((h,i)=>helpers.findIndex(x=>x.c.name===h.c.name)===i);
+    if(style==='random'&&unique.length){const i=Math.floor(random()*Math.min(4,unique.length));unique.unshift(...unique.splice(i,1));}
+    for(const h of unique)if(addLine(h.line,1))break;
+   }
+ }
  // Prioritise one audited proactive support family for a focused Balanced
  // deck. Maintain ordinary Energy compatibility and reserve Trainer space.
  if(theme==='any'&&focus?.kind==='pokemon'&&!existing.length&&pokemonCount()<=10&&cards.length<=18){
@@ -2288,6 +2306,7 @@ function buildDeck(rows,options={}){
  for(const pack of plan.resourceEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} accelerates on the Bench; switch the featured attacker into play after charging.`);}
  plan.discardEngines=discardPackages.filter(p=>cards.includes(p.anchor)&&cards.includes(p.accelerator)&&p.prerequisites.every(id=>cards.includes(id))&&p.sources.some(id=>cards.includes(id))&&p.outlets.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
  for(const pack of plan.discardEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} attaches from discard onto the Bench; charge the featured attacker there before switching.`);}
+ plan.mobilitySupport=[...new Set(cards)].map(classic.cardById).filter(c=>c?.kind==='pokemon').flatMap(c=>synergy.mobilitySupport(c,main,[...plan.resourceEngines,...plan.discardEngines].some(p=>p.benchOnly)).map(r=>({cardId:c.id,recipientId:main.id,...r})));
  const finalNames=new Set(cards.map(id=>classic.cardById(id)?.name));
  const unresolvedAuto=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'&&!existing.includes(c.id)&&missingNamed(c).length);
  if(unresolvedAuto.length)return fail(`Incomplete automatic engine: ${[...new Set(unresolvedAuto.map(c=>c.name+': '+missingNamed(c).join(', ')))].join('; ')}.`);
