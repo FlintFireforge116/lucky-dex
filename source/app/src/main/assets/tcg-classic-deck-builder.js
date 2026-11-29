@@ -177,11 +177,11 @@ function babyEvolutionTargets(card){
 // Index only private, immutable-for-this-build evolution pools. External callers
 // can pass mutable arrays to familyLine; those continue to use the uncached path.
 const indexedEvolutionPools=new WeakMap();
-function indexEvolutionPool(pool){
+function indexEvolutionPool(pool,rankOpeningParents=false){
  const byId=new Map(),parents=new Map();
  for(const c of pool){if(!byId.has(c.id))byId.set(c.id,c);if(c.kind!=='pokemon'&&!isEvolutionFossil(c))continue;
   for(const key of parentKeys(c.name)){let group=parents.get(key);if(!group)parents.set(key,group=[]);group.push(c);}}
- indexedEvolutionPools.set(pool,{byId,parents,lines:new Map()});
+ indexedEvolutionPools.set(pool,{byId,parents,lines:new Map(),rankOpeningParents});
 }
 function familyLine(card,pool){
  const index=indexedEvolutionPools.get(pool);
@@ -211,7 +211,15 @@ function computeFamilyLine(card,pool,index){
    return (playable?10:0)+(sameType?3:0)-off*15;
   };
   parents.sort((a,b)=>fit(b)-fit(a));
-  const prior=parents[0];if(seen.has(prior.id))return [];
+  const original=parents[0];
+  // Only re-rank equally Energy-compatible ordinary Basic prints. Keep
+  // specialized abilities, name variants, Fossils and non-Basic stages on
+  // their existing path until they have an explicit compatibility audit.
+  const alternatives=index?.rankOpeningParents&&openingBasic(original)&&!original.evolvesFrom&&openingParentSafe(original)?parents.filter(p=>
+    openingBasic(p)&&!p.evolvesFrom&&p.name===original.name&&fit(p)===fit(original)&&
+    [...(p.types||[])].sort().join() === [...(original.types||[])].sort().join()&&openingParentSafe(p)):[];
+  const prior=alternatives.length?alternatives.sort((a,b)=>openingParentScore(b,finalTypes)-openingParentScore(a,finalTypes))[0]:original;
+  if(seen.has(prior.id))return [];
   line.unshift(prior);seen.add(prior.id);cur=prior;
  }
  const restoredFossil={'bw10-3':'bw10-87','bw10-27':'bw10-79','bw10-53':'bw10-82','xy11-56':'xy11-100','xy11-69':'xy11-98'};
@@ -220,6 +228,30 @@ function computeFamilyLine(card,pool,index){
    if(!fossil)return [];line.unshift(fossil);
  }
  return line;
+}
+// A modest, auditable opening-stage score. Unknown attacks are not credited
+// as guaranteed utility; only recognized one-Energy setup/damage qualifies.
+function openingParentSafe(c){
+ const m=synergy.metadata(c);
+ return (c.abilities||[]).every(a=>a.effect?.rule==='ex5:power:28')&&
+   !m.requiredPartnerNames.length&&!m.requiredTrainerNames.length&&!m.requiredTeams.length&&
+   !m.requiresTools.length&&!m.specialEnergyPayoffs.length&&!m.specialEnergyConditions.length&&
+   !m.conditionalAttackEnergyTypes.length&&!m.activationEnergyTypes.length&&
+   !m.traits.some(t=>['rule-box','radiant','prism-star'].includes(t));
+}
+function openingParentScore(card,types){
+ const available=new Set(types),payable=a=>[...String(a.cost||'')].every(s=>s==='C'||!CODE_TO_TYPE[s]||available.has(CODE_TO_TYPE[s]));
+ const early=(card.attacks||[]).filter(a=>payable(a)&&String(a.cost||'').length<=1&&!a.gxAttack&&!a.vstarPower);
+ const utility=Math.max(0,...early.map(a=>{
+   const e=a.effect||{},f=e.filter||{};
+   if(e.type==='benchFromDeck'&&f.kind==='pokemon'&&(!f.stage||f.stage==='Basic'))return 18;
+   if(e.type==='searchChosen'&&f.kind==='pokemon'&&(!f.stage||f.stage==='Basic'))return 10;
+   if(e.type==='draw')return 8;
+   if(e.type==='noop')return Math.min(12,Math.max(0,Number(a.damage||0))*0.4);
+   return 0;
+ }));
+ const conditionalRetreat=(card.abilities||[]).some(a=>a.effect?.rule==='ex5:power:28')?5:0;
+ return Number(card.hp||0)*0.5-Number(card.retreat||0)*5+conditionalRetreat+(early.length?4:0)+utility;
 }
 // A visible Stage 1 is not a finished core when a Stage 2 exists but is
 // PARTIAL, unowned or excluded by the selected sets. Check the full catalogue
@@ -666,7 +698,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(scope.length===1&&scope[0]==='sv7'&&!classic.SETS.find(s=>s.id==='sv7')?.complete)return fail('Stellar Crown is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='sv8'&&!classic.SETS.find(s=>s.id==='sv8')?.complete)return fail('Surging Sparks is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
- indexEvolutionPool(evolutionPool);
+ indexEvolutionPool(evolutionPool,style==='competitive'&&theme==='any'&&scope.length>=20&&!options.focusCardId&&!options.cards?.length&&!basicOnly&&rarityFocus==='any');
  const strictCopy=theme==='attack-copy'&&!options.cards?.length;
  let copyAnchor=null;const copyDonorIds=new Set();
  const strictExhaustion=['mill','hand-disruption'].includes(theme)&&!options.cards?.length;
@@ -2573,5 +2605,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,selectionReport,openingBoardProfile,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,selectionReport,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

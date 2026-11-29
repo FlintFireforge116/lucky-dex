@@ -1,0 +1,3934 @@
+{
+  "schema": 1,
+  "scope": "Single matched Metagross vs Ditto pairing, three battle seeds and four correlated seat/start permutations per seed, identical Intermediate CPU; not a general win-rate estimate. Exact card lists sorted before shuffle, changing IDs changes realized opening cards.",
+  "beforeRelease": "0.69.796",
+  "afterRelease": "0.69.797",
+  "beforeLists": [
+    {
+      "case": {
+        "id": "all/any/competitive/17",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "style": "competitive",
+        "seed": 17
+      },
+      "generated": true,
+      "anchorId": "sv5-178",
+      "energy": [
+        "Metal"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 12,
+        "energy": 5,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 1.65,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ex13-95"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "col1-87"
+        }
+      ],
+      "selected": [
+        {
+          "id": "ex5-28",
+          "quantity": 4,
+          "name": "Beldum",
+          "key": "Beldum",
+          "set": "ex5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex5-21",
+          "quantity": 2,
+          "name": "Metang",
+          "key": "Metang",
+          "set": "ex5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv5-178",
+          "quantity": 2,
+          "name": "Metagross",
+          "key": "Metagross",
+          "set": "sv5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ecard2-52",
+          "quantity": 3,
+          "name": "Magnemite",
+          "key": "Magnemite",
+          "set": "ecard2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ecard2-22",
+          "quantity": 1,
+          "name": "Magneton",
+          "key": "Magneton",
+          "set": "ecard2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm5-83",
+          "quantity": 1,
+          "name": "Magnezone",
+          "key": "Magnezone",
+          "set": "sm5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 2,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw4-86",
+          "quantity": 1,
+          "name": "Cilan",
+          "key": "Cilan",
+          "set": "bw4",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-170",
+          "quantity": 2,
+          "name": "Metal Saucer",
+          "key": "Metal Saucer",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex13-95",
+          "quantity": 1,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "ex13",
+          "kind": "energy"
+        },
+        {
+          "id": "col1-87",
+          "quantity": 2,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "col1",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv5-144",
+          "quantity": 1,
+          "name": "Buddy-Buddy Poffin",
+          "key": "Buddy-Buddy Poffin",
+          "set": "sv5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 3,
+      "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"bw4-86\",\"col1-87\",\"col1-87\",\"ecard2-22\",\"ecard2-52\",\"ecard2-52\",\"ecard2-52\",\"ex13-95\",\"ex5-21\",\"ex5-21\",\"ex5-28\",\"ex5-28\",\"ex5-28\",\"ex5-28\",\"sm5-83\",\"sm6-109\",\"sm6-109\",\"sm7-148\",\"sv3-194\",\"sv5-144\",\"sv5-178\",\"sv5-178\",\"swsh1-163\",\"swsh1-170\",\"swsh1-170\"],[\"Metal\"]]",
+      "nameFingerprint": "[[\"Beldum\",\"Beldum\",\"Beldum\",\"Beldum\",\"Buddy-Buddy Poffin\",\"Cilan\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Lady\",\"Lady\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magnezone\",\"Metagross\",\"Metagross\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Saucer\",\"Metal Saucer\",\"Metang\",\"Metang\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Tate & Liza\"],[\"Metal\"]]"
+    },
+    {
+      "case": {
+        "id": "all/any/random/17",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "style": "random",
+        "seed": 17
+      },
+      "generated": true,
+      "anchorId": "swsh45-51",
+      "energy": [
+        "Fighting"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 14,
+        "energy": 3,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 3,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 6,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh3-144"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh12pt5-108"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "sm10-179"
+        }
+      ],
+      "selected": [
+        {
+          "id": "swsh45-50",
+          "quantity": 4,
+          "name": "Ditto V",
+          "key": "Ditto V",
+          "set": "swsh45",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh45-51",
+          "quantity": 3,
+          "name": "Ditto VMAX",
+          "key": "Ditto VMAX",
+          "set": "swsh45",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh3-143",
+          "quantity": 2,
+          "name": "Salamence V",
+          "key": "Salamence V",
+          "set": "swsh3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh3-144",
+          "quantity": 2,
+          "name": "Salamence VMAX",
+          "key": "Salamence VMAX",
+          "set": "swsh3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh12pt5-108",
+          "quantity": 2,
+          "name": "Eevee V",
+          "key": "Eevee V",
+          "set": "swsh12pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex11-104",
+          "quantity": 1,
+          "name": "Holon Energy FF",
+          "key": "Holon Energy FF",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "hgss1-97",
+          "quantity": 1,
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
+          "set": "hgss1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh12pt5-133",
+          "quantity": 1,
+          "name": "Hop",
+          "key": "Hop",
+          "set": "swsh12pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh3-159",
+          "quantity": 1,
+          "name": "Bird Keeper",
+          "key": "Bird Keeper",
+          "set": "swsh3",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm10-179",
+          "quantity": 2,
+          "name": "Martial Arts Dojo",
+          "key": "Martial Arts Dojo",
+          "set": "sm10",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh45-70",
+          "quantity": 1,
+          "name": "Pok\u00e9 Kid",
+          "key": "Pok\u00e9 Kid",
+          "set": "swsh45",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-91",
+          "quantity": 1,
+          "name": "Surprise! Time Machine",
+          "key": "Surprise! Time Machine",
+          "set": "ex7",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh12pt5-144",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "swsh12pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex6-101",
+          "quantity": 1,
+          "name": "Potion",
+          "key": "Potion",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-84",
+          "quantity": 1,
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
+          "set": "ex7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex8-86",
+          "quantity": 1,
+          "name": "Energy Charge",
+          "key": "Energy Charge",
+          "set": "ex8",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 6,
+      "fingerprint": "[[\"base1-91\",\"base1-96\",\"base1-96\",\"ex11-104\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"ex8-86\",\"hgss1-97\",\"sm10-179\",\"sm10-179\",\"sm7-148\",\"swsh1-163\",\"swsh12pt5-108\",\"swsh12pt5-108\",\"swsh12pt5-133\",\"swsh12pt5-144\",\"swsh3-143\",\"swsh3-143\",\"swsh3-144\",\"swsh3-144\",\"swsh3-159\",\"swsh45-50\",\"swsh45-50\",\"swsh45-50\",\"swsh45-50\",\"swsh45-51\",\"swsh45-51\",\"swsh45-51\",\"swsh45-70\"],[\"Fighting\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto VMAX\",\"Ditto VMAX\",\"Ditto VMAX\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Eevee V\",\"Eevee V\",\"Energy Charge\",\"Evolution Incense\",\"Holon Energy FF\",\"Hop\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pok\u00e9 Kid\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Salamence V\",\"Salamence V\",\"Salamence VMAX\",\"Salamence VMAX\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\"],[\"Fighting\"]]"
+    }
+  ],
+  "afterLists": [
+    {
+      "case": {
+        "id": "all/any/competitive/17",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "style": "competitive",
+        "seed": 17
+      },
+      "generated": true,
+      "anchorId": "sv5-178",
+      "energy": [
+        "Metal"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 12,
+        "energy": 5,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 1.65,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ex13-95"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "col1-87"
+        }
+      ],
+      "selected": [
+        {
+          "id": "swsh4-116",
+          "quantity": 4,
+          "name": "Beldum",
+          "key": "Beldum",
+          "set": "swsh4",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex5-21",
+          "quantity": 2,
+          "name": "Metang",
+          "key": "Metang",
+          "set": "ex5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv5-178",
+          "quantity": 2,
+          "name": "Metagross",
+          "key": "Metagross",
+          "set": "sv5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm5-80",
+          "quantity": 3,
+          "name": "Magnemite",
+          "key": "Magnemite",
+          "set": "sm5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ecard2-22",
+          "quantity": 1,
+          "name": "Magneton",
+          "key": "Magneton",
+          "set": "ecard2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm5-83",
+          "quantity": 1,
+          "name": "Magnezone",
+          "key": "Magnezone",
+          "set": "sm5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 2,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw4-86",
+          "quantity": 1,
+          "name": "Cilan",
+          "key": "Cilan",
+          "set": "bw4",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-170",
+          "quantity": 2,
+          "name": "Metal Saucer",
+          "key": "Metal Saucer",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex13-95",
+          "quantity": 1,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "ex13",
+          "kind": "energy"
+        },
+        {
+          "id": "col1-87",
+          "quantity": 2,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "col1",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv5-144",
+          "quantity": 1,
+          "name": "Buddy-Buddy Poffin",
+          "key": "Buddy-Buddy Poffin",
+          "set": "sv5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 3,
+      "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"bw4-86\",\"col1-87\",\"col1-87\",\"ecard2-22\",\"ex13-95\",\"ex5-21\",\"ex5-21\",\"sm5-80\",\"sm5-80\",\"sm5-80\",\"sm5-83\",\"sm6-109\",\"sm6-109\",\"sm7-148\",\"sv3-194\",\"sv5-144\",\"sv5-178\",\"sv5-178\",\"swsh1-163\",\"swsh1-170\",\"swsh1-170\",\"swsh4-116\",\"swsh4-116\",\"swsh4-116\",\"swsh4-116\"],[\"Metal\"]]",
+      "nameFingerprint": "[[\"Beldum\",\"Beldum\",\"Beldum\",\"Beldum\",\"Buddy-Buddy Poffin\",\"Cilan\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Lady\",\"Lady\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magnezone\",\"Metagross\",\"Metagross\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Saucer\",\"Metal Saucer\",\"Metang\",\"Metang\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Tate & Liza\"],[\"Metal\"]]"
+    },
+    {
+      "case": {
+        "id": "all/any/random/17",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "style": "random",
+        "seed": 17
+      },
+      "generated": true,
+      "anchorId": "swsh45-51",
+      "energy": [
+        "Fighting"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 14,
+        "energy": 3,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 3,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 6,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh3-144"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh12pt5-108"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "sm10-179"
+        }
+      ],
+      "selected": [
+        {
+          "id": "swsh45-50",
+          "quantity": 4,
+          "name": "Ditto V",
+          "key": "Ditto V",
+          "set": "swsh45",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh45-51",
+          "quantity": 3,
+          "name": "Ditto VMAX",
+          "key": "Ditto VMAX",
+          "set": "swsh45",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh3-143",
+          "quantity": 2,
+          "name": "Salamence V",
+          "key": "Salamence V",
+          "set": "swsh3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh3-144",
+          "quantity": 2,
+          "name": "Salamence VMAX",
+          "key": "Salamence VMAX",
+          "set": "swsh3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh12pt5-108",
+          "quantity": 2,
+          "name": "Eevee V",
+          "key": "Eevee V",
+          "set": "swsh12pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex11-104",
+          "quantity": 1,
+          "name": "Holon Energy FF",
+          "key": "Holon Energy FF",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "hgss1-97",
+          "quantity": 1,
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
+          "set": "hgss1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh12pt5-133",
+          "quantity": 1,
+          "name": "Hop",
+          "key": "Hop",
+          "set": "swsh12pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh3-159",
+          "quantity": 1,
+          "name": "Bird Keeper",
+          "key": "Bird Keeper",
+          "set": "swsh3",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm10-179",
+          "quantity": 2,
+          "name": "Martial Arts Dojo",
+          "key": "Martial Arts Dojo",
+          "set": "sm10",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh45-70",
+          "quantity": 1,
+          "name": "Pok\u00e9 Kid",
+          "key": "Pok\u00e9 Kid",
+          "set": "swsh45",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-91",
+          "quantity": 1,
+          "name": "Surprise! Time Machine",
+          "key": "Surprise! Time Machine",
+          "set": "ex7",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh12pt5-144",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "swsh12pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex6-101",
+          "quantity": 1,
+          "name": "Potion",
+          "key": "Potion",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-84",
+          "quantity": 1,
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
+          "set": "ex7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex8-86",
+          "quantity": 1,
+          "name": "Energy Charge",
+          "key": "Energy Charge",
+          "set": "ex8",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 6,
+      "fingerprint": "[[\"base1-91\",\"base1-96\",\"base1-96\",\"ex11-104\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"ex8-86\",\"hgss1-97\",\"sm10-179\",\"sm10-179\",\"sm7-148\",\"swsh1-163\",\"swsh12pt5-108\",\"swsh12pt5-108\",\"swsh12pt5-133\",\"swsh12pt5-144\",\"swsh3-143\",\"swsh3-143\",\"swsh3-144\",\"swsh3-144\",\"swsh3-159\",\"swsh45-50\",\"swsh45-50\",\"swsh45-50\",\"swsh45-50\",\"swsh45-51\",\"swsh45-51\",\"swsh45-51\",\"swsh45-70\"],[\"Fighting\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto VMAX\",\"Ditto VMAX\",\"Ditto VMAX\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Eevee V\",\"Eevee V\",\"Energy Charge\",\"Evolution Incense\",\"Holon Energy FF\",\"Hop\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pok\u00e9 Kid\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Salamence V\",\"Salamence V\",\"Salamence VMAX\",\"Salamence VMAX\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\"],[\"Fighting\"]]"
+    }
+  ],
+  "replays": {
+    "before": [
+      {
+        "schema": 1,
+        "scope": "Matched snapshot decks; both sides use identical CPU difficulty. Four seat/starting-side combinations per pair. Seeded engine randomness, canonical sorted decks. Readiness is first observed legal attack, not energy alone; anchor metrics use exact print and own turn (0 if present immediately after automatic setup and first-turn initialization). Opening board size is observed after automatic setup and first-turn initialization, including special setup effects. Observed board/hand snapshots may include provisional reroll states; final log counts use committed events. Trainer prints not played are not necessarily drawn or useless; seen in hand only means observed between actions. Finished-only timing summaries exclude unresolved games. Engine turn-limit outcomes are separately counted.",
+        "settings": {
+          "seed": 795,
+          "generationSeed": 17,
+          "difficulty": "Intermediate",
+          "prefix": "all/any/",
+          "maxActions": 1200,
+          "maxTurnActions": 100
+        },
+        "pairs": [
+          {
+            "id": "all/any/17",
+            "eligible": true,
+            "anchors": {
+              "competitive": "sv5-178",
+              "random": "swsh45-51"
+            }
+          }
+        ],
+        "summary": {
+          "attempted": 4,
+          "finished": 4,
+          "statusCounts": {
+            "finished": 4
+          },
+          "wins": {
+            "competitive": 0,
+            "random": 4,
+            "draw": 0
+          },
+          "byTheme": {
+            "any": {
+              "attempted": 4,
+              "finished": 4,
+              "competitive": 0,
+              "random": 4,
+              "draw": 0
+            }
+          },
+          "turnLimit": 0,
+          "actualFirstStyle": {
+            "competitive": 2,
+            "random": 2
+          },
+          "metrics": {
+            "competitive": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 1.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 0,
+                "denominator": 4,
+                "mean": null
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 0,
+                "denominator": 4,
+                "mean": null
+              }
+            },
+            "random": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 1.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 1,
+                "denominator": 4,
+                "mean": 4
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 1,
+                "denominator": 4,
+                "mean": 4
+              }
+            }
+          }
+        },
+        "games": [
+          {
+            "id": "all/any/17/795/player/player",
+            "competitiveSide": "player",
+            "firstSide": "player",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "competitive",
+            "actions": 18,
+            "turnNumber": 6,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 3,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm7-148",
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-170"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm7-148",
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-170"
+                ],
+                "turns": 3,
+                "prizesRemaining": 5
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 3,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159",
+                  "swsh12pt5-133"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159",
+                  "swsh12pt5-133"
+                ],
+                "turns": 3,
+                "prizesRemaining": 2
+              }
+            }
+          },
+          {
+            "id": "all/any/17/795/player/opponent",
+            "competitiveSide": "player",
+            "firstSide": "opponent",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "random",
+            "actions": 24,
+            "turnNumber": 7,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 3,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm7-148",
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-170"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm7-148",
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-170"
+                ],
+                "turns": 3,
+                "prizesRemaining": 5
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 4,
+                "firstAnchorAttackOwnTurn": 4,
+                "attacks": 4,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159",
+                  "swsh12pt5-133"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159",
+                  "swsh12pt5-133"
+                ],
+                "turns": 4,
+                "prizesRemaining": 2
+              }
+            }
+          },
+          {
+            "id": "all/any/17/795/opponent/player",
+            "competitiveSide": "opponent",
+            "firstSide": "player",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "random",
+            "actions": 15,
+            "turnNumber": 3,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "base1-91",
+                  "sm10-179",
+                  "swsh3-159",
+                  "swsh12pt5-144"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "hgss1-97",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "sm10-179",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "hgss1-97",
+                  "ex6-101"
+                ],
+                "turns": 2,
+                "prizesRemaining": 3
+              },
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 1,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "base1-76",
+                  "sm6-109"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "base1-76",
+                  "sm6-109"
+                ],
+                "turns": 1,
+                "prizesRemaining": 5
+              }
+            }
+          },
+          {
+            "id": "all/any/17/795/opponent/opponent",
+            "competitiveSide": "opponent",
+            "firstSide": "opponent",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "competitive",
+            "actions": 18,
+            "turnNumber": 4,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "base1-91",
+                  "sm10-179",
+                  "swsh3-159",
+                  "swsh12pt5-144"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "hgss1-97",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "sm10-179",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "hgss1-97",
+                  "ex6-101"
+                ],
+                "turns": 2,
+                "prizesRemaining": 3
+              },
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "base1-76",
+                  "sm6-109",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "base1-76",
+                  "sm6-109",
+                  "swsh1-163"
+                ],
+                "turns": 2,
+                "prizesRemaining": 5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "schema": 1,
+        "scope": "Matched snapshot decks; both sides use identical CPU difficulty. Four seat/starting-side combinations per pair. Seeded engine randomness, canonical sorted decks. Readiness is first observed legal attack, not energy alone; anchor metrics use exact print and own turn (0 if present immediately after automatic setup and first-turn initialization). Opening board size is observed after automatic setup and first-turn initialization, including special setup effects. Observed board/hand snapshots may include provisional reroll states; final log counts use committed events. Trainer prints not played are not necessarily drawn or useless; seen in hand only means observed between actions. Finished-only timing summaries exclude unresolved games. Engine turn-limit outcomes are separately counted.",
+        "settings": {
+          "seed": 796,
+          "generationSeed": 17,
+          "difficulty": "Intermediate",
+          "prefix": "all/any/",
+          "maxActions": 1200,
+          "maxTurnActions": 100
+        },
+        "pairs": [
+          {
+            "id": "all/any/17",
+            "eligible": true,
+            "anchors": {
+              "competitive": "sv5-178",
+              "random": "swsh45-51"
+            }
+          }
+        ],
+        "summary": {
+          "attempted": 4,
+          "finished": 4,
+          "statusCounts": {
+            "finished": 4
+          },
+          "wins": {
+            "competitive": 0,
+            "random": 4,
+            "draw": 0
+          },
+          "byTheme": {
+            "any": {
+              "attempted": 4,
+              "finished": 4,
+              "competitive": 0,
+              "random": 4,
+              "draw": 0
+            }
+          },
+          "turnLimit": 0,
+          "actualFirstStyle": {
+            "competitive": 2,
+            "random": 2
+          },
+          "metrics": {
+            "competitive": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 1.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 7
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 7
+              }
+            },
+            "random": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 2
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 2
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 5
+              }
+            }
+          }
+        },
+        "games": [
+          {
+            "id": "all/any/17/796/player/player",
+            "competitiveSide": "player",
+            "firstSide": "player",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "competitive",
+            "actions": 87,
+            "turnNumber": 24,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 7,
+                "firstAnchorAttackOwnTurn": 7,
+                "attacks": 12,
+                "trainerPlays": 1,
+                "trainerPrintsPlayed": [
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "bw4-86",
+                  "swsh1-170",
+                  "sm6-109",
+                  "base1-76",
+                  "base1-71"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "bw4-86",
+                  "swsh1-170",
+                  "sm6-109",
+                  "base1-71"
+                ],
+                "turns": 12,
+                "prizesRemaining": 2
+              },
+              "random": {
+                "openingBoardSize": 3,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 5,
+                "attacks": 8,
+                "trainerPlays": 12,
+                "trainerPrintsPlayed": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh12pt5-133",
+                  "hgss1-97",
+                  "ex7-84",
+                  "base1-91"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "sm10-179",
+                  "hgss1-97",
+                  "swsh12pt5-133",
+                  "ex7-84",
+                  "base1-91",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "ex6-101"
+                ],
+                "turns": 12,
+                "prizesRemaining": 0
+              }
+            }
+          },
+          {
+            "id": "all/any/17/796/player/opponent",
+            "competitiveSide": "player",
+            "firstSide": "opponent",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "random",
+            "actions": 86,
+            "turnNumber": 25,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 7,
+                "firstAnchorAttackOwnTurn": 7,
+                "attacks": 12,
+                "trainerPlays": 1,
+                "trainerPrintsPlayed": [
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "bw4-86",
+                  "swsh1-170",
+                  "sm6-109",
+                  "base1-76",
+                  "base1-71"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "bw4-86",
+                  "swsh1-170",
+                  "sm6-109",
+                  "base1-71"
+                ],
+                "turns": 12,
+                "prizesRemaining": 2
+              },
+              "random": {
+                "openingBoardSize": 3,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 5,
+                "attacks": 10,
+                "trainerPlays": 9,
+                "trainerPrintsPlayed": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh12pt5-133"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "base1-91",
+                  "ex6-101",
+                  "ex7-84"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "sm10-179",
+                  "hgss1-97",
+                  "swsh12pt5-133",
+                  "ex7-84",
+                  "base1-91",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "hgss1-97",
+                  "ex7-84",
+                  "base1-91",
+                  "ex6-101"
+                ],
+                "turns": 13,
+                "prizesRemaining": 0
+              }
+            }
+          },
+          {
+            "id": "all/any/17/796/opponent/player",
+            "competitiveSide": "opponent",
+            "firstSide": "player",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "random",
+            "actions": 16,
+            "turnNumber": 5,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 3,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91",
+                  "hgss1-97"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91",
+                  "hgss1-97"
+                ],
+                "turns": 3,
+                "prizesRemaining": 3
+              },
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sv5-144",
+                  "swsh1-170",
+                  "base1-76",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sv5-144",
+                  "swsh1-170",
+                  "base1-76",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "turns": 2,
+                "prizesRemaining": 5
+              }
+            }
+          },
+          {
+            "id": "all/any/17/796/opponent/opponent",
+            "competitiveSide": "opponent",
+            "firstSide": "opponent",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "competitive",
+            "actions": 25,
+            "turnNumber": 8,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 4,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91",
+                  "hgss1-97"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91",
+                  "hgss1-97"
+                ],
+                "turns": 4,
+                "prizesRemaining": 2
+              },
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 4,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sv5-144",
+                  "swsh1-170",
+                  "base1-76",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sv5-144",
+                  "swsh1-170",
+                  "base1-76",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "turns": 4,
+                "prizesRemaining": 5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "schema": 1,
+        "scope": "Matched snapshot decks; both sides use identical CPU difficulty. Four seat/starting-side combinations per pair. Seeded engine randomness, canonical sorted decks. Readiness is first observed legal attack, not energy alone; anchor metrics use exact print and own turn (0 if present immediately after automatic setup and first-turn initialization). Opening board size is observed after automatic setup and first-turn initialization, including special setup effects. Observed board/hand snapshots may include provisional reroll states; final log counts use committed events. Trainer prints not played are not necessarily drawn or useless; seen in hand only means observed between actions. Finished-only timing summaries exclude unresolved games. Engine turn-limit outcomes are separately counted.",
+        "settings": {
+          "seed": 797,
+          "generationSeed": 17,
+          "difficulty": "Intermediate",
+          "prefix": "all/any/",
+          "maxActions": 1200,
+          "maxTurnActions": 100
+        },
+        "pairs": [
+          {
+            "id": "all/any/17",
+            "eligible": true,
+            "anchors": {
+              "competitive": "sv5-178",
+              "random": "swsh45-51"
+            }
+          }
+        ],
+        "summary": {
+          "attempted": 4,
+          "finished": 4,
+          "statusCounts": {
+            "finished": 4
+          },
+          "wins": {
+            "competitive": 2,
+            "random": 2,
+            "draw": 0
+          },
+          "byTheme": {
+            "any": {
+              "attempted": 4,
+              "finished": 4,
+              "competitive": 2,
+              "random": 2,
+              "draw": 0
+            }
+          },
+          "turnLimit": 0,
+          "actualFirstStyle": {
+            "competitive": 2,
+            "random": 2
+          },
+          "metrics": {
+            "competitive": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 1.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 2
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 2
+              }
+            },
+            "random": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 2.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.5
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 3,
+                "denominator": 4,
+                "mean": 3
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 0,
+                "denominator": 4,
+                "mean": null
+              }
+            }
+          }
+        },
+        "games": [
+          {
+            "id": "all/any/17/797/player/player",
+            "competitiveSide": "player",
+            "firstSide": "player",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "competitive",
+            "actions": 51,
+            "turnNumber": 11,
+            "winner": "player",
+            "winnerStyle": "competitive",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 2,
+                "attacks": 6,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "sv3-194",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sv3-194",
+                  "sm7-148",
+                  "swsh1-170",
+                  "base1-76",
+                  "sm6-109",
+                  "swsh1-163",
+                  "bw4-86",
+                  "base1-71"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm7-148",
+                  "swsh1-170",
+                  "sm6-109",
+                  "swsh1-163",
+                  "bw4-86",
+                  "base1-71"
+                ],
+                "turns": 6,
+                "prizesRemaining": 0
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 5,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "swsh12pt5-133",
+                  "sm10-179"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "sm10-179",
+                  "ex6-101",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "ex6-101",
+                  "ex8-86"
+                ],
+                "turns": 5,
+                "prizesRemaining": 3
+              }
+            }
+          },
+          {
+            "id": "all/any/17/797/player/opponent",
+            "competitiveSide": "player",
+            "firstSide": "opponent",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "random",
+            "actions": 54,
+            "turnNumber": 12,
+            "winner": "player",
+            "winnerStyle": "competitive",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 2,
+                "attacks": 6,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "sv3-194",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sv3-194",
+                  "sm7-148",
+                  "swsh1-170",
+                  "base1-76",
+                  "sm6-109",
+                  "swsh1-163",
+                  "bw4-86",
+                  "base1-71"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm7-148",
+                  "swsh1-170",
+                  "sm6-109",
+                  "swsh1-163",
+                  "bw4-86",
+                  "base1-71"
+                ],
+                "turns": 6,
+                "prizesRemaining": 0
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 3,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 6,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "swsh12pt5-133",
+                  "sm10-179"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "sm10-179",
+                  "ex8-86",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "ex8-86",
+                  "ex6-101"
+                ],
+                "turns": 6,
+                "prizesRemaining": 3
+              }
+            }
+          },
+          {
+            "id": "all/any/17/797/opponent/player",
+            "competitiveSide": "opponent",
+            "firstSide": "player",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "random",
+            "actions": 52,
+            "turnNumber": 11,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 4,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 2,
+                "firstAnchorInPlayOwnTurn": 4,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 4,
+                "trainerPlays": 8,
+                "trainerPrintsPlayed": [
+                  "ex7-91",
+                  "sm7-148",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh12pt5-133",
+                  "ex6-101",
+                  "ex8-86",
+                  "swsh3-159"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "base1-91"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh45-70",
+                  "swsh12pt5-133",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "hgss1-97",
+                  "ex6-101",
+                  "ex8-86",
+                  "swsh1-163",
+                  "sm10-179"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh45-70",
+                  "hgss1-97",
+                  "swsh1-163",
+                  "sm10-179"
+                ],
+                "turns": 6,
+                "prizesRemaining": 2
+              },
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 5,
+                "trainerPlays": 1,
+                "trainerPrintsPlayed": [
+                  "sv3-194"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm6-109",
+                  "sv3-194",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm6-109",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "turns": 5,
+                "prizesRemaining": 5
+              }
+            }
+          },
+          {
+            "id": "all/any/17/797/opponent/opponent",
+            "competitiveSide": "opponent",
+            "firstSide": "opponent",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "competitive",
+            "actions": 45,
+            "turnNumber": 10,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 4,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 2,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 4,
+                "trainerPlays": 6,
+                "trainerPrintsPlayed": [
+                  "ex7-91",
+                  "sm7-148",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh12pt5-133",
+                  "swsh3-159"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "base1-91",
+                  "ex6-101",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh45-70",
+                  "swsh12pt5-133",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "hgss1-97",
+                  "ex6-101",
+                  "ex8-86",
+                  "sm10-179"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh45-70",
+                  "hgss1-97",
+                  "ex6-101",
+                  "ex8-86",
+                  "sm10-179"
+                ],
+                "turns": 5,
+                "prizesRemaining": 2
+              },
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 5,
+                "trainerPlays": 1,
+                "trainerPrintsPlayed": [
+                  "sv3-194"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm6-109",
+                  "sv3-194",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm6-109",
+                  "swsh1-163",
+                  "sm7-148"
+                ],
+                "turns": 5,
+                "prizesRemaining": 5
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "schema": 1,
+        "scope": "Matched snapshot decks; both sides use identical CPU difficulty. Four seat/starting-side combinations per pair. Seeded engine randomness, canonical sorted decks. Readiness is first observed legal attack, not energy alone; anchor metrics use exact print and own turn (0 if present immediately after automatic setup and first-turn initialization). Opening board size is observed after automatic setup and first-turn initialization, including special setup effects. Observed board/hand snapshots may include provisional reroll states; final log counts use committed events. Trainer prints not played are not necessarily drawn or useless; seen in hand only means observed between actions. Finished-only timing summaries exclude unresolved games. Engine turn-limit outcomes are separately counted.",
+        "settings": {
+          "seed": 795,
+          "generationSeed": 17,
+          "difficulty": "Intermediate",
+          "prefix": "all/any/",
+          "maxActions": 1200,
+          "maxTurnActions": 100
+        },
+        "pairs": [
+          {
+            "id": "all/any/17",
+            "eligible": true,
+            "anchors": {
+              "competitive": "sv5-178",
+              "random": "swsh45-51"
+            }
+          }
+        ],
+        "summary": {
+          "attempted": 4,
+          "finished": 4,
+          "statusCounts": {
+            "finished": 4
+          },
+          "wins": {
+            "competitive": 0,
+            "random": 4,
+            "draw": 0
+          },
+          "byTheme": {
+            "any": {
+              "attempted": 4,
+              "finished": 4,
+              "competitive": 0,
+              "random": 4,
+              "draw": 0
+            }
+          },
+          "turnLimit": 0,
+          "actualFirstStyle": {
+            "competitive": 2,
+            "random": 2
+          },
+          "metrics": {
+            "competitive": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 0,
+                "mean": 1
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 5.5
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 5.5
+              }
+            },
+            "random": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 1.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 1,
+                "denominator": 4,
+                "mean": 2
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 1,
+                "denominator": 4,
+                "mean": 5
+              }
+            }
+          }
+        },
+        "games": [
+          {
+            "id": "all/any/17/795/player/player",
+            "competitiveSide": "player",
+            "firstSide": "player",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "competitive",
+            "actions": 13,
+            "turnNumber": 4,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 2,
+                "attacks": 2,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "sv3-194",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm6-109",
+                  "sv3-194",
+                  "base1-71",
+                  "sv5-144",
+                  "base1-76"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm6-109",
+                  "base1-71",
+                  "sv5-144"
+                ],
+                "turns": 2,
+                "prizesRemaining": 5
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159"
+                ],
+                "turns": 2,
+                "prizesRemaining": 4
+              }
+            }
+          },
+          {
+            "id": "all/any/17/795/player/opponent",
+            "competitiveSide": "player",
+            "firstSide": "opponent",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "random",
+            "actions": 9,
+            "turnNumber": 3,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 1,
+                "trainerPlays": 1,
+                "trainerPrintsPlayed": [
+                  "sv3-194"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm6-109",
+                  "sv3-194",
+                  "base1-71",
+                  "sv5-144"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm6-109",
+                  "base1-71",
+                  "sv5-144"
+                ],
+                "turns": 1,
+                "prizesRemaining": 5
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex6-101",
+                  "hgss1-97",
+                  "swsh3-159"
+                ],
+                "turns": 2,
+                "prizesRemaining": 4
+              }
+            }
+          },
+          {
+            "id": "all/any/17/795/opponent/player",
+            "competitiveSide": "opponent",
+            "firstSide": "player",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "random",
+            "actions": 18,
+            "turnNumber": 3,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 2,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "base1-91",
+                  "sm10-179",
+                  "swsh3-159",
+                  "swsh12pt5-144"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "hgss1-97",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "sm10-179",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "hgss1-97",
+                  "ex6-101"
+                ],
+                "turns": 2,
+                "prizesRemaining": 4
+              },
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 1,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm7-148",
+                  "base1-76",
+                  "sv5-144"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm7-148",
+                  "base1-76",
+                  "sv5-144"
+                ],
+                "turns": 1,
+                "prizesRemaining": 5
+              }
+            }
+          },
+          {
+            "id": "all/any/17/795/opponent/opponent",
+            "competitiveSide": "opponent",
+            "firstSide": "opponent",
+            "seed": 795,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "competitive",
+            "actions": 117,
+            "turnNumber": 26,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 5,
+                "attacks": 10,
+                "trainerPlays": 8,
+                "trainerPrintsPlayed": [
+                  "base1-91",
+                  "sm10-179",
+                  "swsh3-159",
+                  "swsh12pt5-144",
+                  "hgss1-97",
+                  "swsh45-70",
+                  "swsh12pt5-133",
+                  "swsh1-163"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm7-148",
+                  "ex7-91",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "hgss1-97",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "sm10-179",
+                  "ex6-101",
+                  "swsh45-70",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "ex8-86",
+                  "sm7-148",
+                  "ex7-84",
+                  "ex7-91"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "ex6-101",
+                  "ex8-86",
+                  "sm7-148",
+                  "ex7-84",
+                  "ex7-91"
+                ],
+                "turns": 13,
+                "prizesRemaining": 0
+              },
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 2,
+                "firstAttackOwnTurn": 2,
+                "firstAnchorInPlayOwnTurn": 9,
+                "firstAnchorAttackOwnTurn": 9,
+                "attacks": 12,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "sm7-148",
+                  "sv5-144",
+                  "sv3-194",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sm7-148",
+                  "base1-76",
+                  "sv5-144",
+                  "sv3-194",
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-163",
+                  "bw4-86"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-163",
+                  "bw4-86"
+                ],
+                "turns": 13,
+                "prizesRemaining": 5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "schema": 1,
+        "scope": "Matched snapshot decks; both sides use identical CPU difficulty. Four seat/starting-side combinations per pair. Seeded engine randomness, canonical sorted decks. Readiness is first observed legal attack, not energy alone; anchor metrics use exact print and own turn (0 if present immediately after automatic setup and first-turn initialization). Opening board size is observed after automatic setup and first-turn initialization, including special setup effects. Observed board/hand snapshots may include provisional reroll states; final log counts use committed events. Trainer prints not played are not necessarily drawn or useless; seen in hand only means observed between actions. Finished-only timing summaries exclude unresolved games. Engine turn-limit outcomes are separately counted.",
+        "settings": {
+          "seed": 796,
+          "generationSeed": 17,
+          "difficulty": "Intermediate",
+          "prefix": "all/any/",
+          "maxActions": 1200,
+          "maxTurnActions": 100
+        },
+        "pairs": [
+          {
+            "id": "all/any/17",
+            "eligible": true,
+            "anchors": {
+              "competitive": "sv5-178",
+              "random": "swsh45-51"
+            }
+          }
+        ],
+        "summary": {
+          "attempted": 4,
+          "finished": 4,
+          "statusCounts": {
+            "finished": 4
+          },
+          "wins": {
+            "competitive": 2,
+            "random": 2,
+            "draw": 0
+          },
+          "byTheme": {
+            "any": {
+              "attempted": 4,
+              "finished": 4,
+              "competitive": 2,
+              "random": 2,
+              "draw": 0
+            }
+          },
+          "turnLimit": 0,
+          "actualFirstStyle": {
+            "competitive": 2,
+            "random": 2
+          },
+          "metrics": {
+            "competitive": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 4,
+                "mean": 2.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 3,
+                "denominator": 4,
+                "mean": 3.67
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 3,
+                "denominator": 4,
+                "mean": 3.67
+              }
+            },
+            "random": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 2
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 2
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 2,
+                "denominator": 4,
+                "mean": 3
+              }
+            }
+          }
+        },
+        "games": [
+          {
+            "id": "all/any/17/796/player/player",
+            "competitiveSide": "player",
+            "firstSide": "player",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "competitive",
+            "actions": 115,
+            "turnNumber": 30,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 3,
+                "firstReadyOwnTurn": 2,
+                "firstAttackOwnTurn": 2,
+                "firstAnchorInPlayOwnTurn": 7,
+                "firstAnchorAttackOwnTurn": 7,
+                "attacks": 14,
+                "trainerPlays": 3,
+                "trainerPrintsPlayed": [
+                  "bw4-86",
+                  "sv3-194",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "base1-71",
+                  "swsh1-170",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "bw4-86",
+                  "sm6-109",
+                  "sm7-148",
+                  "base1-76",
+                  "sv3-194",
+                  "sv5-144",
+                  "swsh1-170",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sm6-109",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-170",
+                  "swsh1-163"
+                ],
+                "turns": 15,
+                "prizesRemaining": 5
+              },
+              "random": {
+                "openingBoardSize": 3,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 2,
+                "attacks": 15,
+                "trainerPlays": 6,
+                "trainerPrintsPlayed": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "base1-91",
+                  "sm7-148",
+                  "sm10-179",
+                  "swsh12pt5-133"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "ex7-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "base1-91",
+                  "sm7-148",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh12pt5-144",
+                  "ex7-91",
+                  "ex7-84",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "swsh12pt5-144",
+                  "ex7-91",
+                  "ex7-84",
+                  "swsh1-163",
+                  "ex6-101"
+                ],
+                "turns": 15,
+                "prizesRemaining": 0
+              }
+            }
+          },
+          {
+            "id": "all/any/17/796/player/opponent",
+            "competitiveSide": "player",
+            "firstSide": "opponent",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "random",
+            "actions": 78,
+            "turnNumber": 17,
+            "winner": "opponent",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 3,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 8,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "bw4-86",
+                  "sm6-109",
+                  "sm7-148"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "bw4-86",
+                  "sm6-109",
+                  "sm7-148"
+                ],
+                "turns": 8,
+                "prizesRemaining": 5
+              },
+              "random": {
+                "openingBoardSize": 3,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 4,
+                "attacks": 7,
+                "trainerPlays": 8,
+                "trainerPrintsPlayed": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "ex7-91",
+                  "sm7-148",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh12pt5-133",
+                  "swsh12pt5-144"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "swsh3-159",
+                  "base1-91",
+                  "ex6-101",
+                  "ex7-84"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex8-86",
+                  "swsh45-70",
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh1-163",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh12pt5-133",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "ex6-101"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "ex7-84",
+                  "ex6-101"
+                ],
+                "turns": 9,
+                "prizesRemaining": 1
+              }
+            }
+          },
+          {
+            "id": "all/any/17/796/opponent/player",
+            "competitiveSide": "opponent",
+            "firstSide": "player",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "random",
+            "actions": 29,
+            "turnNumber": 8,
+            "winner": "opponent",
+            "winnerStyle": "competitive",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 4,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91"
+                ],
+                "turns": 4,
+                "prizesRemaining": 4
+              },
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 2,
+                "attacks": 4,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "sm6-109",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-170",
+                  "sm6-109",
+                  "base1-76",
+                  "sm7-148",
+                  "sv3-194"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-170",
+                  "sm7-148",
+                  "sv3-194"
+                ],
+                "turns": 4,
+                "prizesRemaining": 3
+              }
+            }
+          },
+          {
+            "id": "all/any/17/796/opponent/opponent",
+            "competitiveSide": "opponent",
+            "firstSide": "opponent",
+            "seed": 796,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "competitive",
+            "actions": 35,
+            "turnNumber": 9,
+            "winner": "opponent",
+            "winnerStyle": "competitive",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 4,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91",
+                  "hgss1-97"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-163",
+                  "sm10-179",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh45-70",
+                  "base1-91",
+                  "hgss1-97"
+                ],
+                "turns": 4,
+                "prizesRemaining": 3
+              },
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 2,
+                "attacks": 5,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "sm6-109",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-170",
+                  "sm6-109",
+                  "base1-76",
+                  "sm7-148",
+                  "sv3-194"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-170",
+                  "sm7-148",
+                  "sv3-194"
+                ],
+                "turns": 5,
+                "prizesRemaining": 3
+              }
+            }
+          }
+        ]
+      },
+      {
+        "schema": 1,
+        "scope": "Matched snapshot decks; both sides use identical CPU difficulty. Four seat/starting-side combinations per pair. Seeded engine randomness, canonical sorted decks. Readiness is first observed legal attack, not energy alone; anchor metrics use exact print and own turn (0 if present immediately after automatic setup and first-turn initialization). Opening board size is observed after automatic setup and first-turn initialization, including special setup effects. Observed board/hand snapshots may include provisional reroll states; final log counts use committed events. Trainer prints not played are not necessarily drawn or useless; seen in hand only means observed between actions. Finished-only timing summaries exclude unresolved games. Engine turn-limit outcomes are separately counted.",
+        "settings": {
+          "seed": 797,
+          "generationSeed": 17,
+          "difficulty": "Intermediate",
+          "prefix": "all/any/",
+          "maxActions": 1200,
+          "maxTurnActions": 100
+        },
+        "pairs": [
+          {
+            "id": "all/any/17",
+            "eligible": true,
+            "anchors": {
+              "competitive": "sv5-178",
+              "random": "swsh45-51"
+            }
+          }
+        ],
+        "summary": {
+          "attempted": 4,
+          "finished": 4,
+          "statusCounts": {
+            "finished": 4
+          },
+          "wins": {
+            "competitive": 2,
+            "random": 2,
+            "draw": 0
+          },
+          "byTheme": {
+            "any": {
+              "attempted": 4,
+              "finished": 4,
+              "competitive": 2,
+              "random": 2,
+              "draw": 0
+            }
+          },
+          "turnLimit": 0,
+          "actualFirstStyle": {
+            "competitive": 2,
+            "random": 2
+          },
+          "metrics": {
+            "competitive": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 1.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 3,
+                "denominator": 4,
+                "mean": 4.67
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 3,
+                "denominator": 4,
+                "mean": 4.67
+              }
+            },
+            "random": {
+              "openingBoard": {
+                "observed": 4,
+                "withBackup": 2,
+                "mean": 2.5
+              },
+              "firstReadyOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1
+              },
+              "firstAttackOwnTurn": {
+                "observed": 4,
+                "denominator": 4,
+                "mean": 1.25
+              },
+              "firstAnchorInPlayOwnTurn": {
+                "observed": 3,
+                "denominator": 4,
+                "mean": 2
+              },
+              "firstAnchorAttackOwnTurn": {
+                "observed": 1,
+                "denominator": 4,
+                "mean": 3
+              }
+            }
+          }
+        },
+        "games": [
+          {
+            "id": "all/any/17/797/player/player",
+            "competitiveSide": "player",
+            "firstSide": "player",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "competitive",
+            "actions": 89,
+            "turnNumber": 19,
+            "winner": "player",
+            "winnerStyle": "competitive",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 3,
+                "firstAnchorAttackOwnTurn": 3,
+                "attacks": 10,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "swsh1-163",
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "base1-71",
+                  "swsh1-170",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "swsh1-170",
+                  "sm6-109",
+                  "bw4-86",
+                  "sv5-144",
+                  "base1-76",
+                  "base1-71",
+                  "sv3-194"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-170",
+                  "sv5-144",
+                  "base1-71",
+                  "sv3-194"
+                ],
+                "turns": 10,
+                "prizesRemaining": 0
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 9,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "swsh12pt5-133",
+                  "sm10-179"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "sm10-179",
+                  "ex6-101",
+                  "ex8-86",
+                  "swsh45-70"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "ex6-101",
+                  "ex8-86",
+                  "swsh45-70"
+                ],
+                "turns": 9,
+                "prizesRemaining": 1
+              }
+            }
+          },
+          {
+            "id": "all/any/17/797/player/opponent",
+            "competitiveSide": "player",
+            "firstSide": "opponent",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "random",
+            "actions": 90,
+            "turnNumber": 20,
+            "winner": "player",
+            "winnerStyle": "competitive",
+            "reason": "prizes",
+            "phase": "finished",
+            "metrics": {
+              "competitive": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 8,
+                "firstAnchorAttackOwnTurn": 8,
+                "attacks": 10,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "swsh1-163",
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-76"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "base1-71",
+                  "swsh1-170",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh1-163",
+                  "swsh1-170",
+                  "sm6-109",
+                  "bw4-86",
+                  "sv5-144",
+                  "base1-76",
+                  "base1-71",
+                  "sv3-194"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-170",
+                  "sv5-144",
+                  "base1-71",
+                  "sv3-194"
+                ],
+                "turns": 10,
+                "prizesRemaining": 0
+              },
+              "random": {
+                "openingBoardSize": 1,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 10,
+                "trainerPlays": 2,
+                "trainerPrintsPlayed": [
+                  "swsh12pt5-133",
+                  "sm10-179"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "sm7-148",
+                  "swsh3-159",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex7-91",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex6-101",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "swsh3-159",
+                  "swsh12pt5-133",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "sm10-179",
+                  "ex6-101",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "swsh1-163",
+                  "hgss1-97",
+                  "ex6-101",
+                  "ex8-86"
+                ],
+                "turns": 10,
+                "prizesRemaining": 2
+              }
+            }
+          },
+          {
+            "id": "all/any/17/797/opponent/player",
+            "competitiveSide": "opponent",
+            "firstSide": "player",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "player",
+            "actualFirstStyle": "random",
+            "actions": 32,
+            "turnNumber": 7,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 4,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 2,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 3,
+                "trainerPlays": 4,
+                "trainerPrintsPlayed": [
+                  "ex7-91",
+                  "sm7-148",
+                  "ex7-84",
+                  "swsh12pt5-144"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "sm10-179",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "base1-91",
+                  "ex6-101",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh45-70",
+                  "swsh12pt5-133",
+                  "ex7-84",
+                  "swsh12pt5-144",
+                  "swsh3-159",
+                  "hgss1-97",
+                  "ex6-101",
+                  "sm10-179"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh45-70",
+                  "swsh12pt5-133",
+                  "swsh3-159",
+                  "hgss1-97",
+                  "ex6-101",
+                  "sm10-179"
+                ],
+                "turns": 4,
+                "prizesRemaining": 3
+              },
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": null,
+                "firstAnchorAttackOwnTurn": null,
+                "attacks": 3,
+                "trainerPlays": 0,
+                "trainerPrintsPlayed": [],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194",
+                  "sm7-148",
+                  "sv5-144",
+                  "swsh1-163"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sv5-144",
+                  "sm7-148",
+                  "swsh1-170"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "sv5-144",
+                  "sm7-148",
+                  "swsh1-170"
+                ],
+                "turns": 3,
+                "prizesRemaining": 5
+              }
+            }
+          },
+          {
+            "id": "all/any/17/797/opponent/opponent",
+            "competitiveSide": "opponent",
+            "firstSide": "opponent",
+            "seed": 797,
+            "pairId": "all/any/17",
+            "theme": "any",
+            "difficulty": "Intermediate",
+            "status": "finished",
+            "error": null,
+            "actualFirstSide": "opponent",
+            "actualFirstStyle": "competitive",
+            "actions": 107,
+            "turnNumber": 24,
+            "winner": "player",
+            "winnerStyle": "random",
+            "reason": "no-pokemon",
+            "phase": "finished",
+            "metrics": {
+              "random": {
+                "openingBoardSize": 4,
+                "firstReadyOwnTurn": 1,
+                "firstAttackOwnTurn": 1,
+                "firstAnchorInPlayOwnTurn": 2,
+                "firstAnchorAttackOwnTurn": 3,
+                "attacks": 10,
+                "trainerPlays": 7,
+                "trainerPrintsPlayed": [
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh1-163",
+                  "swsh45-70",
+                  "ex6-101",
+                  "swsh12pt5-133",
+                  "sm10-179"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "hgss1-97",
+                  "swsh3-159",
+                  "base1-91",
+                  "swsh12pt5-144",
+                  "ex7-84",
+                  "ex8-86"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "ex7-91",
+                  "sm7-148",
+                  "swsh45-70",
+                  "ex6-101",
+                  "swsh1-163",
+                  "swsh12pt5-133",
+                  "sm10-179",
+                  "swsh3-159",
+                  "hgss1-97",
+                  "ex8-86",
+                  "ex7-84",
+                  "base1-91"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh3-159",
+                  "hgss1-97",
+                  "ex8-86",
+                  "ex7-84",
+                  "base1-91"
+                ],
+                "turns": 12,
+                "prizesRemaining": 1
+              },
+              "competitive": {
+                "openingBoardSize": 2,
+                "firstReadyOwnTurn": 2,
+                "firstAttackOwnTurn": 2,
+                "firstAnchorInPlayOwnTurn": 3,
+                "firstAnchorAttackOwnTurn": 3,
+                "attacks": 11,
+                "trainerPlays": 3,
+                "trainerPrintsPlayed": [
+                  "sv5-144",
+                  "sm7-148",
+                  "swsh1-163"
+                ],
+                "trainerPrintsNotPlayed": [
+                  "sm6-109",
+                  "bw4-86",
+                  "base1-71",
+                  "swsh1-170",
+                  "base1-76",
+                  "sv3-194"
+                ],
+                "trainerPrintsSeenInHand": [
+                  "sv5-144",
+                  "sm7-148",
+                  "swsh1-163",
+                  "swsh1-170",
+                  "bw4-86",
+                  "sm6-109",
+                  "sv3-194"
+                ],
+                "trainerPrintsSeenButNotPlayed": [
+                  "swsh1-170",
+                  "bw4-86",
+                  "sm6-109",
+                  "sv3-194"
+                ],
+                "turns": 12,
+                "prizesRemaining": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
