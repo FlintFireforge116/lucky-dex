@@ -370,6 +370,49 @@
     "abilities": []
   },
   {
+    "id": "sv8-11",
+    "number": "11",
+    "name": "Zarude",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/11.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/11_hires.png",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Leaf Drain",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": "Heal 20 damage from this Pokémon."
+      },
+      {
+        "name": "Jungle Whip",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "80+",
+        "text": "You may put all Energy attached to this Pokémon into your hand to have this attack do 80 more damage."
+      }
+    ]
+  },
+  {
     "id": "sv8-12",
     "number": "12",
     "name": "Capsakid",
@@ -6230,6 +6273,22 @@
     ]
   },
   {
+    "id": "sv8-171",
+    "number": "171",
+    "name": "Deduction Kit",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/171.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/171_hires.png",
+    "rules": [
+      "Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv8-172",
     "number": "172",
     "name": "Dragon Elixir",
@@ -6485,6 +6544,33 @@
     ]
   },
   {
+    "id": "sv8-188",
+    "number": "188",
+    "name": "Technical Machine: Fluorite",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/188.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/188_hires.png",
+    "rules": [
+      "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn."
+    ],
+    "attacks": [
+      {
+        "name": "Fluorite",
+        "cost": [
+          "Grass",
+          "Water",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Discard all Energy from this Pokémon, and heal all damage from each of your Tera Pokémon."
+      }
+    ]
+  },
+  {
     "id": "sv8-189",
     "number": "189",
     "name": "Tera Orb",
@@ -6497,6 +6583,23 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/189_hires.png",
     "rules": [
       "Search your deck for a Tera Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-191",
+    "number": "191",
+    "name": "Enriching Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/191.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/191_hires.png",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy. When you attach this card from your hand to a Pokémon, draw 4 cards.",
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
     ]
   },
   {
