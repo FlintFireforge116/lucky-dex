@@ -30,18 +30,61 @@
    const difficulty=DECK_LEVELS.includes(level)?level:'Intermediate';
    return {difficulty,style:['Advanced','Expert'].includes(difficulty)?'competitive':'random',preferBasics:difficulty==='Beginner'};
  }
+ // Transparent, deliberately conservative composition estimate. This is not
+ // a simulated win probability. Count physical slots, not artwork variants.
+ const ENERGY_BY_CODE=Object.fromEntries(Object.entries(classic.ENERGY_CODE).map(([t,c])=>[c,t]));
+ function rosterStrength(ids,energyTypes){
+   const cards=ids.map(classic.cardById).filter(Boolean),mons=cards.filter(c=>c.kind==='pokemon');
+   const basic=mons.filter(c=>c.stage==='Basic'&&c.id!=='swsh4-66');
+   const available=new Set(energyTypes||[]);
+   const attacks=c=>(c.attacks||[]).filter(a=>!a.gxAttack&&!a.gx&&!a.vstarPower&&[...String(a.cost||'')].every(sym=>sym==='C'||available.has(ENERGY_BY_CODE[sym])));
+   // Printed ordinary damage is a lower-information proxy, not expected
+   // output. Variable/conditional damage is not credited as guaranteed.
+   const damage=a=>{
+     const e=a.effect||{},raw=Number(a.damage||0);
+     if(!Number.isFinite(raw)||raw<=0||e.type==='coinDamage'||e.type==='coinAttackGate'||/[×x?]/i.test(String(a.damageText||'')))return 0;
+     return e.type==='lock'&&e.target==='self'&&e.action==='attack'?raw*.5:raw;
+   };
+   const pressure=c=>Math.max(0,...attacks(c).map(a=>damage(a)/(1+0.65*Math.max(0,String(a.cost||'').length-1))));
+   const early=c=>Math.max(0,...attacks(c).filter(a=>String(a.cost||'').length<=2).map(a=>damage(a)/(1+0.65*Math.max(0,String(a.cost||'').length-1))));
+   const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0;
+   const opening=builder.openingBoardProfile(cards),setup=builder.deckSetupProfile(cards);
+   const earlyPressure=mean(basic.map(early)),basicHP=mean(basic.map(c=>Math.min(200,Number(c.hp||0)))),retreat=mean(basic.map(c=>Number(c.retreat||0)));
+   const peakPressure=Math.max(0,...mons.map(c=>pressure(c)/(c.stage==='Basic'?1:c.stage==='Stage 2'?2:1.5)*((c.abilities||[]).some(a=>a.name==="Hero's Spirit")?0.4:1)));
+   const readySlots=basic.filter(c=>early(c)>0).length;
+   const round=n=>+n.toFixed(2);
+   const score=earlyPressure*1.5+basicHP*.20-retreat*3+peakPressure*.45+opening.naturalTwoBasicChance*35+Math.min(8,readySlots)*2+Math.min(6,setup.reliableEarlySlots)*3;
+   return {score:round(score),basicSlots:basic.length,readySlots,earlyPressure:round(earlyPressure),basicHP:round(basicHP),retreat:round(retreat),peakPressure:round(peakPressure),naturalTwoBasicChance:round(opening.naturalTwoBasicChance),reliableEarlySlots:setup.reliableEarlySlots};
+ }
+ function preferRoster(first,alternative){
+   // Small margins are treated as ties, retaining the original seeded variety.
+   return alternative&&alternative.score>=first.score+5;
+ }
  function generate(options={}){
    const policy=deckPolicy(options.difficulty);
+   options={...options,seed:options.seed??Date.now()};
    // A preference, not a new hard user filter: restricted pools or themes
    // may need evolutions. Keep explicit Basic-only, type, rarity and sets.
    const preferred=policy.preferBasics&&!options.basicOnly;
    let result=generateWithPolicy({...options,policy,basicOnly:preferred||options.basicOnly===true,preferred});
    if(!result.ok&&preferred)result=generateWithPolicy({...options,policy,basicOnly:false,preferred:false});
    if(!result.ok)return result;
+   // Broad Expert pools only: one extra seeded legal build with the SAME
+   // selected type. Restricted pools and other tiers retain their old path.
+   // Neither the candidate pool nor the tactical policy is narrowed.
+   if(policy.difficulty==='Expert'&&result.sets.length>=20){
+     const first=rosterStrength(result.cards,result.energyTypes);
+     const alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:options.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
+     const second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes):null;
+     const accepted=preferRoster(first,second);
+     const initialAnchor=result.selectionReport?.anchorId??null;
+     if(accepted)result=alternative;
+     result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted}};
+   }
    return {...result,basicOnly:options.basicOnly===true,deckDifficulty:policy.difficulty,constructionStyle:policy.style,
      generatedBasicOnly:result.cards.every(id=>{const c=classic.cardById(id);return c?.kind!=='pokemon'||c.stage==='Basic';}),tacticalDifficulty:TACTICAL_LEVEL};
  }
- function generateWithPolicy({policy,preferred=false,seed=Date.now(),excludeTypes=[],excludeArchetypes=[],sets=SETS,type=null,includeColorless=false,rarityFocus='any',basicOnly=false,theme='any'}={}){
+ function generateWithPolicy({policy,preferred=false,comparison=false,seed=Date.now(),excludeTypes=[],excludeArchetypes=[],sets=SETS,type=null,includeColorless=false,rarityFocus='any',basicOnly=false,theme='any'}={}){
    // A shuffle-bag of Energy types: a new random opponent never repeats a type
    // until all available types have been encountered, then a new cycle begins.
    const availableTypes=includeColorless||type==='Colorless'?TYPES:decks.ENERGY_TYPES.slice();
@@ -57,7 +100,7 @@
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while
    // preserving the requested type, set filter and all legality checks.
-   const attempts=preferred?(candidates.length===1?3:candidates.length):allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])?candidates.length:(candidates.length===1?22:candidates.length);
+   const attempts=comparison?1:preferred?(candidates.length===1?3:candidates.length):allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])?candidates.length:(candidates.length===1?22:candidates.length);
    for(let step=0;step<attempts;step++){
      const type=candidates[(first+step)%candidates.length];
      const result=builder.buildDeck(ALL_PLAYABLE,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[type],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+step*2654435761)>>>0,excludeArchetypes});
@@ -129,5 +172,5 @@
    }
    return {ok:false,error:'No legal Classic CPU deck matches those rarity, evolution and set settings. Try another rarity or more sets.'};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL,rosterStrength,preferRoster};
 });

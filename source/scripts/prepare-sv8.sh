@@ -69,3 +69,5 @@ node --test tests/v07801-acceleration-ai.test.cjs
 node --test tests/v07802-tier-battles.test.cjs
 
 node --test tests/v07803-expanded-tier-battles.test.cjs
+
+node --test tests/v07804-roster-strength.test.cjs
