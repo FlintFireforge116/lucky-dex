@@ -45,3 +45,5 @@ node --test tests/v07789-knockout-builder.test.cjs
 node --test tests/v07790-selection-explanations.test.cjs
 
 node --test tests/v07791-generated-deck-audit.test.cjs
+
+node --test tests/v07792-special-energy-builder.test.cjs

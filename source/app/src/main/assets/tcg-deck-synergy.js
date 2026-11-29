@@ -509,6 +509,19 @@
   // Extra points reward actual matching Basic types rather than the card's name.
   return (payoff?150:0)+(search?50:0)+conditions.length*70+(eligible.length?10:0);
  }
+ // Double Colorless earns a slot for a payable repeatable attack that
+ // actually consumes both units. Classic's hand attachment is independent
+ // of the Zone; one Colorless is usable but does not exploit the double unit.
+ // Printed demand only: no speculative cost reductions or one-shot attacks.
+ function doubleColorlessRoutes(card,mon,energy=[]){
+  if(!card?.specialEnergy||card.name!=='Double Colorless Energy'||card.effect?.provides?.Colorless!==2||mon?.kind!=='pokemon')return [];
+  const zone=new Set(energy);
+  return (mon.attacks||[]).filter(a=>!a.gxAttack&&!a.vstarPower&&!a.oncePerGame&&a.implemented!==false&&a.effect?.type!=='unimplemented').map(a=>{
+   const symbols=Array.isArray(a.cost)?a.cost:[...String(a.cost||'')];
+   const colorless=symbols.filter(s=>s==='C'||s==='Colorless').length;
+   return {attack:a.name,colorless,typed:symbols.filter(s=>s!=='C'&&s!=='Colorless').map(s=>COST_TYPES[s]||s)};
+  }).filter(r=>r.colorless>=2&&r.typed.every(t=>zone.has(t)));
+ }
  // Audited unconditional attachment candidates for an any-Special-Energy
  // payoff. These are legal on ordinary ex as well as non-Rule-Box Pokemon.
  // Conditional bonus providers may supply Colorless, but are not preferred
@@ -1013,5 +1026,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':(theme==='attack-copy'?'Attack copying':theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });

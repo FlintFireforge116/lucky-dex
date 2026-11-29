@@ -545,6 +545,16 @@ function selectionReport(result,options={}){
      else if(m.roles.length)reason(c.id,'trainer-role','Recognised Trainer roles: '+m.roles.join(', ')+'. Potential support, not an activation guarantee.');
    }
    if(c.specialEnergy){const recipients=selected.filter(p=>p.kind==='pokemon'&&synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&Number.isFinite(synergy.generalSpecialEnergyScore(c,p)));if(recipients.length)reason(c.id,'special-energy-payoff','Compatible physical Special Energy for an audited payoff.',recipients.map(p=>p.id));}
+   if(c.specialEnergy){
+     const routes=synergy.doubleColorlessRoutes(c,anchor,energy);
+     if(routes.length)reason(c.id,'special-energy-acceleration','Supplies two Colorless units toward '+routes.map(r=>r.attack).join(' / ')+' on the featured attacker.',[anchor.id]);
+     if(synergy.specialEnergyScore(c,ctx)>0){
+       const m=synergy.metadata(c),recipients=ctx.pokemon.filter(p=>!p.pokemonEx&&!p.isEx);
+       const triggers=m.specialEnergyConditions.filter(t=>ctx.energy.has(t.basicEnergy));
+       const payoffs=recipients.filter(p=>synergy.metadata(p).specialEnergyPayoffs.includes('holon-energy')||synergy.metadata(p).specialEnergySearches.includes('holon-energy'));
+       if(triggers.length||payoffs.length)reason(c.id,'holon-energy-support','Audited Holon Energy relationship'+(triggers.length?' with '+triggers.map(t=>t.basicEnergy).join(' / ')+' Energy in the Zone':'')+'; actual attachment and conditions still required.',[...new Set([...payoffs,...(triggers.length?recipients:[])])].map(p=>p.id));
+     }
+   }
    if(!entry.reasons.length||entry.reasons.every(r=>r.role==='retained')){
      if(c.kind==='pokemon'&&(c.attacks||[]).some(a=>!a.gxAttack&&!a.vstarPower&&[...String(a.cost||'')].every(k=>k==='C'||energy.includes(CODE_TO_TYPE[k]))))reason(c.id,'compatible-attacker','At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.');
      else reason(c.id,'unclassified','No verified selection relationship recorded yet; review this card.');
@@ -1861,9 +1871,6 @@ function buildDeckInternal(rows,options={}){
    if(fighters.length&&selectedTypes.includes('Fighting')){
      const strong=classic.cardById('xy10-115');if(strong&&pool.includes(strong))add(strong,Math.min(2,room(strong)));
    }
-   const wideColorless=cards.map(classic.cardById).some(c=>c?.kind==='pokemon'&&
-     (c.attacks||[]).some(a=>{const cost=Array.isArray(a.cost)?a.cost:String(a.cost||'').split('');return cost.filter(t=>t==='C').length>=2;}));
-   if(wideColorless){const dce=classic.cardById('xy10-114');if(dce&&pool.includes(dce))add(dce,Math.min(1,room(dce)));}
  }
  // EX Legend Maker React Energy supplies Colorless, but printed React bonuses
  // belong in focused React archetypes, not generic Special Energy filler.
@@ -1962,8 +1969,14 @@ function buildDeckInternal(rows,options={}){
  // Stage 2 decks value Breeder; add it before generic staples when owned.
  if(cards.map(classic.cardById).some(c=>c?.stage==='Stage 2')){const breeder=classic.cardById('base1-76');if(breeder&&scope.includes(breeder.setId))add(breeder,Math.min(2,room(breeder)));}
  if(focus&&scope.includes(focus.setId)&&focus.kind!=='pokemon')add(focus,Math.min(2,room(focus)));
- // DCE is a real deck card and is especially useful when attacks contain Colorless requirements.
- const hasColorless=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon').some(c=>(c.attacks||[]).some(a=>String(a.cost||'').includes('C'))),dce=classic.cardById('base1-96');if(hasColorless&&dce&&scope.includes(dce.setId))add(dce,Math.min(2,room(dce)));
+ // Reserve DCE for the actual main attacker, not a stray pre-evolution,
+ // attack donor, or a single Colorless pip anywhere in the roster. Use all
+ // owned legal reprints, without requiring Base Set. Preserve explicit
+ // manual copies and earlier Special Energy payoff reservations.
+ const doubleColorless=pool.filter(c=>synergy.doubleColorlessRoutes(c,main,selectedTypes).length)
+   .sort((a,b)=>Number(b.setId===main.setId)-Number(a.setId===main.setId)||a.id.localeCompare(b.id));
+ let doubleNeed=Math.max(0,2-(nameCounts.get('Double Colorless Energy')||0));
+ for(const c of doubleColorless){if(!doubleNeed)break;doubleNeed-=add(c,Math.min(doubleNeed,room(c)));}
  // Contextual strategy support: select rule-relevant cards before the generic
  // consistency backbone. A Stadium may be taken only if its Pokémon/Energy
  // requirements are satisfied by the completed core; no random dead Stadiums.
