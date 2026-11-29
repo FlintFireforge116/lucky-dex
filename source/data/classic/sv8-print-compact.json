@@ -2232,6 +2232,37 @@
     "abilities": []
   },
   {
+    "id": "sv8-75",
+    "number": "75",
+    "name": "Smoochum",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/75.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/75_hires.png",
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Delightful Kiss",
+        "cost": [],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Psychic Energy cards and attach them to 1 of your Benched Pokémon. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-76",
     "number": "76",
     "name": "Latias ex",
@@ -3473,6 +3504,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-115",
+    "number": "115",
+    "name": "Glimmora",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/115.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/115_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Glimmet",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corrosive Shards",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Your opponent's Active Pokémon is now Poisoned. During your opponent's next turn, Energy cards can't be attached from your opponent's hand to that Pokémon."
+      },
+      {
+        "name": "Rock Throw",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-117",
     "number": "117",
     "name": "Deino",
@@ -3972,6 +4045,49 @@
     ]
   },
   {
+    "id": "sv8-131",
+    "number": "131",
+    "name": "Gholdengo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/131.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/131_hires.png",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Gimmighoul",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Strike It Rich",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon evolved from Gimmighoul during this turn, this attack does 90 more damage."
+      },
+      {
+        "name": "Surf Back",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "You may shuffle this Pokémon and all attached cards into your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-132",
     "number": "132",
     "name": "Iron Crown",
@@ -4370,6 +4486,46 @@
     "abilities": []
   },
   {
+    "id": "sv8-147",
+    "number": "147",
+    "name": "Slaking ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/147.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/147_hires.png",
+    "hp": 340,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Vigoroth",
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Great Swing",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "280",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Born to Slack",
+        "text": "If your opponent has no Pokémon ex or Pokémon V in play, this Pokémon can't attack."
+      }
+    ]
+  },
+  {
     "id": "sv8-148",
     "number": "148",
     "name": "Swablu",
@@ -4667,6 +4823,47 @@
         ],
         "damage": "10+",
         "text": "Flip a coin. If heads, this attack does 10 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-158",
+    "number": "158",
+    "name": "Maushold",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/158.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/158_hires.png",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Tandemaus",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Familial March",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 in any combination of Maushold and Maushold ex and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Incessant Incisors",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "Flip 4 coins. This attack does 30 damage for each heads."
       }
     ],
     "abilities": []
@@ -6188,6 +6385,46 @@
       {
         "name": "Assemble Alloy",
         "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may attach up to 2 Basic Metal Energy cards from your discard pile to your Metal Pokémon in any way you like."
+      }
+    ]
+  },
+  {
+    "id": "sv8-227",
+    "number": "227",
+    "name": "Slaking ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/227.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/227_hires.png",
+    "hp": 340,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Vigoroth",
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Great Swing",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "280",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Born to Slack",
+        "text": "If your opponent has no Pokémon ex or Pokémon V in play, this Pokémon can't attack."
       }
     ]
   },

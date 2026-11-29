@@ -235,6 +235,7 @@ function runSmokes(cards,{data,core,opponents}){
         if(fossil)s.sides[side].discard.push({cardId:fossil.id,uid:'auditor-fossil-target'});
       }
     }
+    if(card.setId==='sv8'&&card.name==='Slaking ex'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active=core.makePokemonSlot('sv8-42',3,'audit-ex');}
     if(card.setId==='sv8'&&['Call Bell','Chill Teaser Toy'].includes(card.name)){s.firstSide=side==='player'?'opponent':'player';s.sides[side].turnCount=1;s.turnNumber=2;if(card.name==='Call Bell')s.sides[side].deck.unshift({cardId:'sv8-173',uid:'audit-supporter'});}
     // Type-specific healing must have a damaged, matching target.
     if(card.setId==='sv8'&&["Clemont's Quick Wit",'Dragon Elixir'].includes(card.name)){
