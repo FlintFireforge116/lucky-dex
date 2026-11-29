@@ -1415,6 +1415,29 @@ function buildDeck(rows,options={}){
  // Trainers fill all 30 card slots. In the hybrid format the Basic Energy
  // triggers are fulfilled by the separately configured Energy Zone.
  const energySupportContext=()=>synergy.context(cards.map(classic.cardById).filter(Boolean),selectedTypes,theme,main);
+ // Passive HP payoffs need physical Special Energy, not Basic Zone Energy.
+ // Only use unrestricted, verified Energy names; conditional team/type Energy
+ // is not interchangeable with an unrestricted card on Wigglytuff ex.
+ const specialPayoffMons=selectedPokemon().filter(p=>synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy'));
+ const unrestrictedEnergyRank=new Map(['Mist Energy','Therapeutic Energy','Medical Energy','Jet Energy','Gift Energy','Lucky Energy','Double Colorless Energy','Luminous Energy','Legacy Energy','Double Turbo Energy','Reversal Energy','Neo Upper Energy','Boomerang Energy'].map((n,i)=>[n,100-i*5]));
+ const payoffEnergy=c=>c?.specialEnergy&&unrestrictedEnergyRank.has(c.name);
+ if(specialPayoffMons.length){
+   const target=Math.min(4,Math.max(2,specialPayoffMons.length+1));
+   let need=Math.max(0,target-cards.map(classic.cardById).filter(payoffEnergy).length);
+   const ranked=pool.filter(payoffEnergy).sort((a,b)=>unrestrictedEnergyRank.get(b.name)-unrestrictedEnergyRank.get(a.name)||a.id.localeCompare(b.id));
+   for(const c of ranked){if(!need)break;need-=add(c,Math.min(need,room(c)));}
+ }
+ // Friend Tackle and Community Center reward the same Supporter play.
+ // Reserve a compatible Stadium and a varied, useful Supporter package.
+ const supporterPayoff=selectedPokemon().some(p=>(p.attacks||[]).some(a=>a.name==='Friend Tackle'&&/If you played a Supporter card from your hand during this turn/i.test(a.text||'')));
+ if(supporterPayoff){
+   const center=pool.find(c=>c.name==='Community Center');
+   if(center&&!cards.some(id=>classic.cardById(id)?.trainerType==='Stadium'))add(center,1);
+   let need=Math.max(0,5-cards.filter(id=>classic.cardById(id)?.trainerType==='Supporter').length);
+   const candidates=pool.filter(c=>c.trainerType==='Supporter'&&trainerIsUseful(c)&&synergy.metadata(c).roles.some(r=>['draw','search','healing','retreat'].includes(r)))
+     .sort((a,b)=>cachedTrainerScore(b)-cachedTrainerScore(a)||a.id.localeCompare(b.id));
+   for(let pass=0;pass<2&&need;pass++)for(const c of candidates){if(!need)break;if((nameCounts.get(classicCardName(c.name))||0)>pass)continue;need-=add(c,1);}
+ }
  const rankedHolon=pool.filter(c=>c.specialEnergy&&/^Holon Energy (?:FF|GL|WP)$/.test(c.name||''))
    .map(card=>({card,score:synergy.specialEnergyScore(card,energySupportContext())}))
    .filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.card.id.localeCompare(b.card.id));
@@ -1883,6 +1906,7 @@ function buildDeck(rows,options={}){
  const label=specialist?`${specialist} · Basic Zone: ${zoneLabel}`:(requested.includes('Colorless')?`Colorless / ${zoneLabel}`:zoneLabel);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  const notes=plan.warnings.map(message=>({message}));
+ if(specialPayoffMons.length&&!cards.map(classic.cardById).some(payoffEnergy))notes.push({message:'This deck contains a Special Energy-dependent Ability but no compatible Special Energy was added. Select additional owned sets containing usable Special Energy to activate it.'});
  for(const [,type] of xy5HandEnergyNeeds){
    const sourceAvailable=cards.some(id=>{const c=classic.cardById(id);return c?.kind==='trainer'&&
      (['bw1:energySearch','bw4:cilan','ex1:basicSearch1','ex1:basicSearch2','expedition:energySearch','ex9:trainer:79','ex15:77:trainer'].includes(c.effect?.rule)||c.name==='Energy Search');});

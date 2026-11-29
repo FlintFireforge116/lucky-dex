@@ -99,6 +99,7 @@
    if(f.subtype&&TYPES.includes(f.subtype))energyTypes.add(f.subtype);
    if(f.energyType&&TYPES.includes(f.energyType))energyTypes.add(f.energyType);
    if(f.stage)stages.add(f.stage);
+   if(card.kind==='pokemon'&&f.hasSpecialEnergy===true&&e.type==='modifier')specialEnergyPayoffs.add('any-special-energy');
    if(e.energyType&&TYPES.includes(e.energyType)&&card.kind==='trainer')energyTypes.add(e.energyType);
    if(f.hasEnergyType&&TYPES.includes(f.hasEnergyType))energyTypes.add(f.hasEnergyType);
    if(f.energyTypeAtLeast?.type&&TYPES.includes(f.energyTypeAtLeast.type))energyTypes.add(f.energyTypeAtLeast.type);
@@ -325,6 +326,7 @@
   // Snowpoint Temple is stronger when multiple unevolved Basics are present.
   if(card.id==='dp6-133')score+=(ctx.pokemon.some(c=>['Stage 1','Stage 2','Level-Up'].includes(c.stage))?48:24);
   if(card.id==='dp6-134'&&ctx.pokemon.filter(c=>['Basic','Baby'].includes(c.stage)).length>=3)score+=62;
+  if(card.name==='Community Center'&&ctx.pokemon.some(p=>(p.attacks||[]).some(a=>a.effect?.condition?.type==='supporterPlayed'||/If you played a Supporter card from your hand during this turn/i.test(a.text||''))))score+=80;
   if(ctx.optionalPartnerNames?.has(normalize(card.name)))score+=100; // A named Stadium/Trainer payoff, not generic filler.
   // Attack conditional payoff: Machine Burst becomes Sleep + Burn only while
   // a legal Technical Machine is attached. Prefer compatible Tools in the deck.

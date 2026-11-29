@@ -22274,7 +22274,7 @@
           if(k==='SpellTag'){if(!res&&(!ctx.eventData?.source?.attack||Number(ctx.eventData.source.damage||0)<=0||ctx.eventData.source.turn!==ctx.state.turnNumber))break;let left=effect.left??4;if(res){const p=selected(ctx,foe);if(p){p.damage=Number(p.damage||0)+10;left--;}}if(left>0)choose(foe,pokemonOn(foe),{left});break;}
 
           if(k.startsWith('Unown')){if(a===ss.active&&sm8UnownReady(k,ss,foe,ctx.cardById)){ctx.state.phase='finished';ctx.state.winner=ctx.side;ctx.state.reason='Unown '+k.slice(5).toUpperCase();log({type:'finish',winner:ctx.side,reason:ctx.state.reason});}break;}
-          if(k==='EyeOpener'){log({type:'revealPrizes',revealedSide:ctx.side,cards:ss.prizes.map(x=>x.cardId),privateTo:ctx.side});break;}
+          if(k==='EyeOpener'){log({type:'revealPrizes',revealedSide:ctx.side,cards:ss.prizes.map(x=>x.cardId),privateTo:ctx.side,reason:card(ctx.trainerRef)?.name||'Eye Opener'});break;}
           if(k==='Burst'){
             if(!res){if(ss.prizes.length)ask({kind:'prizeCard',selectionSide:ctx.side});break;}
             if(effect.stage==='attach'){const p=selected(ctx,ss),i=ss.discard.findIndex(x=>x.uid===effect.refUid),ref=ss.discard[i];if(p&&i>=0){ss.discard.splice(i,1);const t=basicType(ref);if(t)attach(p,t);else p.specialEnergy.push({...ref,provides:card(ref)?.effect?.provides});}break;}
