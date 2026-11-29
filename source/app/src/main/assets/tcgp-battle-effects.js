@@ -667,6 +667,17 @@
     if(owner&&slot.gym2ShapeshiftRef)owner.discard.push(slot.gym2ShapeshiftRef);
     slot.cardId=slot.gym2ShapeshiftSource;delete slot.gym2ShapeshiftSource;delete slot.gym2ShapeshiftRef;
   }
+  function grandTreeCandidates(ctx,slot,second=false){
+    const ss=own(ctx),base=ctx.cardById(slot?.cardId);
+    if(!slot||!base||!pokemonOn(ss).includes(slot)||base.stage!==(second?'Stage 1':'Basic')||Number(ss.turnCount||0)<=1||(!second&&(Number(slot.playedOnSideTurn||0)>=Number(ss.turnCount)||Number(slot.evolvedOnTurn||0)===Number(ctx.state.turnNumber)))||['neoDestinyEvolutionLockUntil','pl2NoEvolveUntil','xy4NoEvolveUntil','swsh8NoEvolveUntil'].some(k=>Number(slot[k]||0)>=Number(ctx.state.turnNumber)))return [];
+    if(isActionLocked(ctx.state,ctx.side,'Evolution',ctx.cardById)||slot===ss.active&&isActionLocked(ctx.state,ctx.side,'EvolutionActive',ctx.cardById))return [];
+    const foes=pokemonOn(other(ctx)),foeActive=other(ctx).active,live=(p,side)=>!abilitiesSuppressed(ctx.state,side,p,ctx.cardById);
+    if(['player','opponent'].some(side=>pokemonOn(ctx.state.sides[side]).some(p=>p.cardId==='bw3-67'&&live(p,side))))return [];
+    if(slot===ss.active&&['ex4-90','ex16-10'].includes(foeActive?.cardId)&&live(foeActive,ctx.foeSide))return [];
+    if(slot!==ss.active&&['player','opponent'].some(side=>['ecard3-14','ecard3-H13'].includes(ctx.state.sides[side].active?.cardId)&&live(ctx.state.sides[side].active,side)))return [];
+    if(slot.conditions?.sleep&&foes.some(p=>p.cardId==='ex11-23'&&live(p,ctx.foeSide)))return [];
+    return ss.deck.filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.battleEnabled&&c.kind==='pokemon'&&c.stage===(second?'Stage 2':'Stage 1')&&c.evolvesFrom===base.name&&ctx.canPutInPlay?.(ss,ref)!==false;});
+  }
   function clearTemporaryEffects(state,slot){if(!slot)return;
     revertShapeshift(state,slot);
     // In Classic TCG, evolving or moving to the Bench clears attack effects on
@@ -26338,6 +26349,23 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         break;
       }
       case 'chooseEvolutionFromDeck':{
+        if(effect.grandTree){
+          const ss=own(ctx),second=!!effect.second;
+          const ask=(slot,next)=>ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'pokemon',stage:next?'Stage 2':'Stage 1',evolvesFrom:ctx.cardById(slot.cardId).name},optional:next,effect:{...effect,targetUid:slot.uid,second:next}});
+          if(!ctx.resolvingChoice){
+            if(second&&effect.targetUid){const slot=pokemonOn(ss).find(p=>p.uid===effect.targetUid);if(grandTreeCandidates(ctx,slot,true).length)ask(slot,true);return;}
+            const allowed=pokemonOn(ss).filter(p=>grandTreeCandidates(ctx,p).length).map(p=>p.uid);
+            if(allowed.length)ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:allowed,effect});return;
+          }
+          if(ctx.action?.choiceSkip)return;
+          if(!effect.targetUid){const slot=selected(ctx,ss);if(grandTreeCandidates(ctx,slot).length)ask(slot,false);return;}
+          const slot=pokemonOn(ss).find(p=>p.uid===effect.targetUid),idx=ctx.action?.choiceDeckIndex,ref=ss.deck[idx];
+          if(!ref||!grandTreeCandidates(ctx,slot,second).includes(ref))return;
+          ss.deck.splice(idx,1);slot.cardId=ref.cardId;slot.stack.push(ref.cardId);clearTemporaryEffects(ctx.state,slot);slot.evolvedOnTurn=ctx.state.turnNumber;slot.playedOnSideTurn=ss.turnCount;
+          ctx.shuffle?.(ctx.state,ss.deck);log({type:'evolve',side:ctx.side,cardId:ref.cardId,fromDeck:true,source:'Grand Tree'});ctx.onEvolved?.(slot);
+          if(!second&&grandTreeCandidates(ctx,slot,true).length){if(ctx.state.phase==='effectChoice'){const p=ctx.state.pendingChoice;p.afterEffects=[...(p.afterEffects||[]),{...effect,targetUid:slot.uid,second:true}];}else ask(slot,true);}
+          return;
+        }
         // Wally searches the *physical deck* for a chosen evolution of an
         // eligible in-play non-EX Pokémon. Unlike ordinary hand evolution,
         // this is legal on the first turn and on a newly played Pokémon.
@@ -31392,6 +31420,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(effect.type==='optionalDiscardBenchBonus'){const choices=targetChoices('selfBench',ctx).filter(action=>targets('selfBench',{...ctx,action}).some(slot=>matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot)));return [...choices,{choiceSkip:true}];}
     if(effect.type==='moveRandomEnergy'&&effect.source==='opponentBench')return targetChoices('opponentBench',ctx).filter(action=>targets('opponentBench',{...ctx,action}).some(slot=>totalEnergy(slot.energy)>0));
     if(effect.type==='chooseEvolutionFromDeck'){
+      if(effect.grandTree)return pokemonOn(own(ctx)).some(p=>grandTreeCandidates(ctx,p).length)?[{}]:[];
       const ss=own(ctx);return pokemonOn(ss).some(slot=>{
         const card=ctx.cardById(slot.cardId);if(!card||effect.excludeEx&&(card.pokemonEX||card.tags?.includes('pokemon-ex')||/[- ]EX$/i.test(card.name||'')))return false;
         return ss.deck.some(ref=>{const evo=ctx.cardById(ref.cardId);return evo?.battleEnabled&&evo.kind==='pokemon'&&evo.evolvesFrom===card.name;});
