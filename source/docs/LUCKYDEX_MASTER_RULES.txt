@@ -6692,3 +6692,5 @@ SV6 STAGE 9 v0.69.712: 164/226 registered prints; 7 new prints; standalone gener
 SV6 STAGE 10 v0.69.713: 172/226 registered prints; 8 new prints; standalone generation gated.
 SV6 STAGE 11 v0.69.714: 176/226 registered prints; Wellspring Mask Ogerpon ex (3) and Conkeldurr; standalone generation gated.
 SV6 STAGE 12 v0.69.715: 179/226 registered prints; Iron Thorns ex (2), Okidogi; standalone generation gated.
+
+v0.69.766 Surging Sparks stage 14: 220/252 playable; 32 not registered. Continue mechanic-first discovery before adding descriptors; see SV8_STAGE14_REUSE.md. Shared distinct-type Basic Energy search must offer explicit physical deck and eligible Zone sources, coin per Zone attempt, no duplicate types or Special Energy. Drayton searches only the original top seven and at most one of each kind. Koraidon checks another Ancient Pokémon's actual previous own-turn attack. 296/296 targeted, 616/616 strict smoke, 344 descriptors, 12/12 manifest unit tests. Full recursive history and Android build unverified; preserve CI gates and fast checksum preparation.

@@ -412,6 +412,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-15",
+    "number": "15",
+    "name": "Wo-Chien",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/15.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/15_hires.png",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hazardous Greed",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "If there are 3 or fewer cards in your deck, this attack also does 120 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Entangling Whip",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard the top 3 cards of your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-16",
     "number": "16",
     "name": "Vulpix",
@@ -1274,6 +1318,50 @@
         ],
         "damage": "100+",
         "text": "If your opponent has 4 or fewer Prize cards remaining, this attack does 70 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-39",
+    "number": "39",
+    "name": "Paldean Tauros",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/39.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/39_hires.png",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Upthrusting Horns",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "You may put 2 Energy attached to your opponent's Active Stage 2 Pokémon into their hand."
+      },
+      {
+        "name": "Jet Headbutt",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
       }
     ],
     "abilities": []
@@ -3871,6 +3959,51 @@
     "abilities": []
   },
   {
+    "id": "sv8-116",
+    "number": "116",
+    "name": "Koraidon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/116.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/116_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Unrelenting Onslaught",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If 1 of your other Ancient Pokémon used an attack during your last turn, this attack does 150 more damage."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-117",
     "number": "117",
     "name": "Deino",
@@ -5570,6 +5703,21 @@
     ]
   },
   {
+    "id": "sv8-174",
+    "number": "174",
+    "name": "Drayton",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/174.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/174_hires.png",
+    "rules": [
+      "Look at the top 7 cards of your deck. You may reveal a Pokémon and a Trainer card you find there and put them into your hand. Shuffle the other cards back into your deck."
+    ]
+  },
+  {
     "id": "sv8-175",
     "number": "175",
     "name": "Dusk Ball",
@@ -5582,6 +5730,24 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/175_hires.png",
     "rules": [
       "Look at the bottom 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8-176",
+    "number": "176",
+    "name": "Energy Search Pro",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/176.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/176_hires.png",
+    "rules": [
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck.",
+      "Search your deck for any number of Basic Energy cards of different types, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play any number of Item cards during your turn."
     ]
   },
@@ -7105,6 +7271,21 @@
     ]
   },
   {
+    "id": "sv8-232",
+    "number": "232",
+    "name": "Drayton",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/232.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/232_hires.png",
+    "rules": [
+      "Look at the top 7 cards of your deck. You may reveal a Pokémon and a Trainer card you find there and put them into your hand. Shuffle the other cards back into your deck."
+    ]
+  },
+  {
     "id": "sv8-233",
     "number": "233",
     "name": "Jasmine's Gaze",
@@ -7416,6 +7597,21 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/243_hires.png",
     "rules": [
       "Heal 60 damage from each of your Lightning Pokémon."
+    ]
+  },
+  {
+    "id": "sv8-244",
+    "number": "244",
+    "name": "Drayton",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/244.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/244_hires.png",
+    "rules": [
+      "Look at the top 7 cards of your deck. You may reveal a Pokémon and a Trainer card you find there and put them into your hand. Shuffle the other cards back into your deck."
     ]
   },
   {
