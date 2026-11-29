@@ -288,7 +288,7 @@
   if(card.kind==='pokemon')for(const t of card.types||[])sources.add(t);
   const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
   const traits=['ancient','future','tera','ruleBox','pokemonEx','pokemonGX','pokemonV','tagTeam','radiant','singleStrike','rapidStrike','fusionStrike','teamPlasma'].filter(t=>card[t]===true);
-  const result=Object.freeze({spreadRoutes:spreadRoutes(card),defensiveRoutes:defensiveRoutes(card),retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
+  const result=Object.freeze({denialRoutes:denialRoutes(card),spreadRoutes:spreadRoutes(card),defensiveRoutes:defensiveRoutes(card),retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
  // Audited Trainer engine contracts. Exact recipient, useful Energy type and
@@ -436,6 +436,7 @@
   if(p.inflicts.includes(ctx.theme))score+=70;
   if(p.payoffs.includes(ctx.theme))score+=70;
   if(statusPressureThemes.includes(ctx.theme)&&ctx.statusInflict.has(ctx.theme))score+=p.retreatPressure.some(r=>r.source==='trainer'&&!r.symmetric&&(!r.status||r.status===ctx.theme))?65:0;
+  if(ctx.theme==='energy-denial'&&p.denialRoutes.length)score+=Math.max(...p.denialRoutes.map(denialScore));
   if(ctx.theme==='spread'&&p.spreadRoutes.some(r=>r.role==='seed'))score+=60;
   if(ctx.theme==='healing'&&(p.roles.includes('healing')||p.roles.includes('stall')))score+=42;
   if(ctx.theme==='healing'&&p.defensiveRoutes.some(r=>r.source==='trainer')&&!p.defensiveRoutes.some(r=>r.source==='trainer'&&ctx.pokemon.some(mon=>defenseRecipient(r,mon,[...ctx.energy]))))return -Infinity;
@@ -561,10 +562,54 @@
   const routes=spreadEdges(cards,energy),seeds=routes.filter(r=>r.role==='seed');
   return {routes,links:routes.filter(r=>r.role!=='seed').flatMap(p=>seeds.filter(s=>spreadCompatible(s,p)).map(s=>({sourceId:s.cardId,payoffId:p.cardId,role:p.role}))),missing:routes.filter(p=>p.role!=='seed'&&!seeds.some(s=>spreadCompatible(s,p)))};
  }
+ // Energy denial is directional: never count self-discard, self-cost discounts,
+ // opponent Energy acceleration, or mere damage scaling as resource denial.
+ function denialRoutes(card){
+  const routes=[];
+  const visit=(e,source,a,risk=false)=>{
+   if(!e||e.condition||a?.gxAttack||a?.vstarPower)return;
+   const push=(role,target,amount=1,extra={})=>routes.push({role,target,amount,source,attack:source==='attack'?a.name:null,risk,...extra});
+   if(e.type==='discardEnergyCard'&&['opponentActive','opponentPokemon','opponentBench'].includes(e.target)&&!e.filter&&!e.useCost)push('remove',e.target,e.amount||1,{specialOnly:!!e.specialOnly,energyType:e.energyType||null});
+   if(e.type==='moveEnergy'&&e.source==='opponentActive'&&e.target==='opponentBench')push('displace','opponentActive',e.amount||1,{requiresBench:true});
+   if(e.type==='modifier'&&['attackCost','attackCostColorless'].includes(e.stat)&&e.amount>0&&['opponentActive','opponentTeam'].includes(e.target||e.scope))push('tax',e.target||e.scope,e.amount,{restricted:!!e.filter,activeOnly:e.duration==='whileActive'});
+   if(e.type==='actionLock'&&e.cardType==='EnergyActive')push('attachmentLock','opponentActive');
+   if(e.type==='multiEnergyRemoval')push('remove','opponentPokemon',2,{selfCost:true});
+   if(e.rule==='sv8FrigidFangs')push('thresholdLock','opponentTeam',2);
+   if(['sv151Giovanni','sv1:teamStarGrunt'].includes(e.rule))push('return','opponentActive');
+   if(['sv5TrickySteps','swsh7TrickySteps'].includes(e.rule))push('displace','opponentActive',1,{requiresBench:true});
+   if(e.rule==='swsh11LoseEnergy'&&e.source==='opponent')push('remove','opponentActive',e.amount||1);
+   if(e.rule==='sv2Giacomo')push('remove','opponentTeam',1,{specialOnly:true});
+   if(e.rule==='bw5:enhancedHammer')push('remove','opponentPokemon',1,{specialOnly:true});
+   if(['crushingHammer','bw2:crushingHammer','ex1:energyRemoval2'].includes(e.rule))push('remove','opponentPokemon',1,{risk:true});
+   if(e.rule==='hgss4:29:headwind')push('tax','opponentActive',2);
+   if(e.rule==='sm11StickyWeb')push('tax','opponentActive');
+   if(e.rule==='swsh1Octolock')push('tax','opponentActive',2,{activeOnly:true});
+   if(e.rule==='stickyMembrane')push('tax','opponentTeam',1,{activeOnly:true});
+   if(e.rule==='sm11PrimalWinds')push('tax','opponentTeam',1,{activeOnly:true,restricted:true});
+   if(e.rule==='sv65Daydream')push('attachmentLock','opponentActive',1,{endsTurn:true});
+   if(e.type==='sequence'){
+    const ownCost=e.effects.some(x=>['discardEnergy','discardEnergyCard'].includes(x.type)&&x.target==='self');
+    if(!ownCost)for(const x of e.effects)visit(x,source,a,risk);
+   }
+   if(e.type==='coinFlip')visit(e.heads,source,a,true);
+   if(e.type==='chooseTarget'&&['opponentPokemon','opponentActive','opponentBench'].includes(e.target)&&(!e.filter||Object.keys(e.filter).every(k=>k==='hasAnyEnergy')))visit(e.effect,source,a,risk);
+  };
+  for(const a of card.attacks||[])visit(a.effect,'attack',a);
+  for(const a of card.abilities||[])visit(a.effect,'ability',a);
+  if(card.kind==='trainer')visit(card.effect,'trainer',null);
+  return routes;
+ }
+ function denialScore(r){return ({remove:115,return:90,displace:65,tax:95,thresholdLock:150,attachmentLock:75}[r.role]||0)+Math.min(2,r.amount)*8-(r.risk?35:0)-(r.specialOnly||r.restricted?65:0)-(r.selfCost?35:0)-(r.energyType?25:0);}
+ function denialEdges(cards,energy){return [...new Set(cards.filter(Boolean))].flatMap(c=>metadata(c).denialRoutes.filter(r=>spreadAttackFits(c,r,energy)).map(r=>({cardId:c.id,...r})));}
+ function denialReport(cards,energy){
+  const routes=denialEdges(cards,energy),removers=routes.filter(r=>['remove','return','displace'].includes(r.role)&&!r.specialOnly&&!r.energyType),locks=routes.filter(r=>['tax','thresholdLock','attachmentLock'].includes(r.role)&&!r.restricted);
+  return {routes,links:locks.flatMap(l=>removers.filter(r=>r.cardId!==l.cardId&&(l.role!=='thresholdLock'||r.role!=='displace')).map(r=>({sourceId:r.cardId,lockId:l.cardId,role:l.role}))),reliableRemoval:removers.some(r=>r.role==='remove'&&!r.risk&&!r.selfCost)};
+ }
  function pokemonThemeScore(card,theme='any'){
   if(!card||card.kind!=='pokemon'||theme==='any')return 0;
   const p=metadata(card);
   if(['sleep','poison','burn','paralysis'].includes(theme)){const direct=(p.inflicts.includes(theme)?130:0)+(p.conditionalInflicts?.includes(theme)?90:0)+(p.payoffs.includes(theme)?145:0);return direct+(direct&&statusPressureThemes.includes(theme)&&p.retreatPressure.some(r=>!r.symmetric&&(!r.status||r.status===theme))?45:0);}
+  if(theme==='energy-denial')return p.denialRoutes.reduce((best,r)=>Math.max(best,denialScore(r)),0);
   if(theme==='spread')return p.spreadRoutes.reduce((best,r)=>Math.max(best,r.role==='seed'?r.target==='field'?145:100:r.role==='payoff'?r.target==='field'?145:65:85),0);
   if(theme==='healing')return (p.roles.includes('healing')?85:0)+(p.roles.includes('stall')?65:0);
   if(theme==='energy')return p.roles.includes('energy')?100:0;
@@ -576,6 +621,7 @@
   if(card.kind==='pokemon')return pokemonThemeScore(card,theme)>0;
   const p=metadata(card);
   if(['sleep','poison','burn','paralysis'].includes(theme))return p.inflicts.includes(theme)||p.conditionalInflicts?.includes(theme)||p.payoffs.includes(theme);
+  if(theme==='energy-denial')return p.denialRoutes.length>0;
   if(theme==='spread')return p.spreadRoutes.length>0;
   if(theme==='healing')return p.roles.includes('healing')||p.roles.includes('stall');
   if(theme==='energy')return p.roles.includes('energy');
@@ -608,7 +654,7 @@
    if(!payoffs.length)warnings.push('No '+theme+' payoff found; this deck relies on the condition itself.');
   }
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
-    summary:theme==='any'?'Balanced support':(theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
+    summary:theme==='any'?'Balanced support':(theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });

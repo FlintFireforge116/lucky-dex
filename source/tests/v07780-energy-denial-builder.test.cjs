@@ -1,0 +1,24 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const C=require('../app/src/main/assets/tcg-classic-battle-data.js'),B=require('../app/src/main/assets/tcg-classic-deck-builder.js'),D=require('../app/src/main/assets/tcg-classic-decks.js'),S=require('../app/src/main/assets/tcg-deck-synergy.js'),O=require('../app/src/main/assets/tcg-classic-opponents.js'),P=require('../app/src/main/assets/tcgp-battle-decks.js'),core=require('../app/src/main/assets/tcgp-battle-core.js'),fx=require('../app/src/main/assets/tcgp-battle-effects.js');
+const card=C.cardById,sets=['base1','sv8','sv1','sv3pt5','swsh5','swsh7','sv6'];
+const rows=C.CARDS.filter(c=>sets.includes(c.setId)&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));
+const opts={sets,focusCardId:'sv8-45',theme:'energy-denial',types:['Water'],style:'competitive',randomSeed:17};
+function build(inv=rows,options=opts){const r=B.buildDeck(inv,options);assert.ok(r.ok,r.errors?.join(';'));assert.ok(D.validateDraft(r.cards,inv,{requireFull:true}).ok);return r;}
+test('denial routes distinguish permanent loss, coin odds, special-only, displacement, tax and lock',()=>{
+ const route=id=>S.metadata(card(id)).denialRoutes;
+ assert.equal(route('base1-92')[0].role,'remove');assert.equal(route('sv1-168')[0].risk,true);assert.equal(route('sv6-148')[0].specialOnly,true);assert.equal(route('base1-79')[0].selfCost,true);
+ assert.equal(route('sv5-104')[0].role,'displace');assert.equal(route('sv5-104')[0].requiresBench,true);assert.equal(route('swsh5-18')[0].amount,2);assert.equal(route('swsh2-125')[0].activeOnly,true);assert.equal(route('swsh8-66')[0].restricted,true);assert.equal(route('sv8-45')[0].role,'thresholdLock');
+ assert.equal(route('sv8-121').length,0);assert.equal(route('base1-10').length,0);assert.equal(S.denialEdges([card('swsh5-18')],['Water']).length,0);
+ assert.equal(S.denialReport([card('sv8-45'),card('sv5-104')],['Water','Darkness']).links.length,0);
+ assert.equal(S.denialReport([card('sv8-45'),card('sv1-168')],['Water']).reliableRemoval,false);
+});
+test('competitive Walrein deck reserves Base Set removal and cross-era denial attackers',()=>{const r=build();assert.ok(r.cards.includes('sv8-45'));assert.ok(r.cards.includes('base1-92'));assert.ok(r.cards.includes('swsh7-29'));assert.deepEqual(r.energyTypes,['Water']);assert.ok(r.plan.denial.links.some(x=>x.sourceId==='base1-92'&&x.lockId==='sv8-45'));assert.ok(r.plan.denial.reliableRemoval);for(const id of r.cards.filter(id=>card(id).kind==='pokemon'))assert.ok(S.metadata(card(id)).denialRoutes.length||['Spheal','Sealeo','Gyarados V'].includes(card(id).name));});
+test('random and missing-removal inventory discover alternatives without changing anchor',()=>{const r=build(rows,{...opts,style:'random'});assert.ok(r.cards.includes('sv3pt5-161'));assert.ok(r.cards.includes('sv8-45'));const x=build(rows.filter(row=>row.gameplayId!=='base1-92'));assert.ok(x.plan.denial.links.some(l=>l.lockId==='sv8-45'&&l.sourceId!=='base1-92'));});
+test('non-denial focused inventory fails explicitly; Classic exposes theme without Pocket changes',()=>{assert.equal(B.buildDeck(rows,{...opts,focusCardId:'base1-10',types:['Psychic']}).ok,false);assert.ok(B.THEMES.some(x=>x.id==='energy-denial'));assert.ok(O.THEMES.some(x=>x.id==='energy-denial'));assert.ok(!P.THEMES.some(x=>x.id==='energy-denial'));const r=O.generate({sets,type:'Water',theme:'energy-denial',seed:17});assert.ok(r.ok,r.error);assert.ok(S.denialEdges(r.cards.map(card),r.energyTypes).some(x=>x.source==='attack'));});
+for(const side of ['player','opponent'])test(side+' Base Set Energy Removal moves a three-Energy opponent below Walrein attack threshold',()=>{
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:C.CLASSIC30_LOANER_DECK,opponentDeck:C.CLASSIC30_LOANER_DECK,seed:780,firstSide:side});s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ const us=s.sides[side],them=s.sides[foe];us.turnCount=4;them.turnCount=4;const slot=(id,uid,energy={})=>({...core.makePokemonSlot(id,1,uid),energy});us.active=slot('sv8-45','wal',{Water:1});us.bench=[{...slot('sv8-43','spheal'),benchSlot:0}];them.active=slot('sv8-133','target',{Grass:3});them.bench=[{...slot('sv8-69','other',{Lightning:3}),benchSlot:0}];us.hand=[{uid:'removal',cardId:'base1-92'}];
+ const a=core.legalActions(s,side).find(a=>a.type==='trainer'&&a.cardId==='base1-92'&&(a.effectTarget==='active'||a.target==='active'||a.effectEnergyType==='Grass'));assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);
+ assert.equal(them.active.energy.Grass,2);const attack=core.legalActions(s,side).find(a=>a.type==='attack'&&a.attackIndex===0);assert.ok(attack);core.applyAction(s,side,attack);assert.equal(fx.passiveAttackAllowed(s,foe,them.active,card),false);assert.equal(fx.passiveAttackAllowed(s,foe,them.bench[0],card),true);
+});
