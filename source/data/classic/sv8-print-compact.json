@@ -4007,6 +4007,36 @@
     ]
   },
   {
+    "id": "sv8-165",
+    "number": "165",
+    "name": "Call Bell",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/165.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/165_hires.png",
+    "rules": [
+      "You can use this card only if you go second, and only during your first turn.  Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-166",
+    "number": "166",
+    "name": "Chill Teaser Toy",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/166.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/166_hires.png",
+    "rules": [
+      "You can use this card only if you go second, and only during your first turn.  Put an Energy attached to 1 of your opponent's Pokémon into their hand."
+    ]
+  },
+  {
     "id": "sv8-167",
     "number": "167",
     "name": "Clemont's Quick Wit",
@@ -4082,6 +4112,21 @@
     ]
   },
   {
+    "id": "sv8-173",
+    "number": "173",
+    "name": "Drasna",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/173.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/173_hires.png",
+    "rules": [
+      "Shuffle your hand into your deck. Then, flip a coin. If heads, draw 8 cards. If tails, draw 3 cards."
+    ]
+  },
+  {
     "id": "sv8-177",
     "number": "177",
     "name": "Gravity Mountain",
@@ -4094,6 +4139,21 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/177_hires.png",
     "rules": [
       "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP."
+    ]
+  },
+  {
+    "id": "sv8-178",
+    "number": "178",
+    "name": "Jasmine's Gaze",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/178.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/178_hires.png",
+    "rules": [
+      "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
     ]
   },
   {
@@ -4175,6 +4235,21 @@
     "rules": [
       "You can't have more than 1 ACE SPEC card in your deck.",
       "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, you may move any amount of Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+    ]
+  },
+  {
+    "id": "sv8-187",
+    "number": "187",
+    "name": "Surfer",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/187.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/187_hires.png",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand."
     ]
   },
   {
@@ -4970,6 +5045,51 @@
     ]
   },
   {
+    "id": "sv8-231",
+    "number": "231",
+    "name": "Drasna",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/231.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/231_hires.png",
+    "rules": [
+      "Shuffle your hand into your deck. Then, flip a coin. If heads, draw 8 cards. If tails, draw 3 cards."
+    ]
+  },
+  {
+    "id": "sv8-233",
+    "number": "233",
+    "name": "Jasmine's Gaze",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/233.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/233_hires.png",
+    "rules": [
+      "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
+  },
+  {
+    "id": "sv8-235",
+    "number": "235",
+    "name": "Surfer",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/235.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/235_hires.png",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand."
+    ]
+  },
+  {
     "id": "sv8-240",
     "number": "240",
     "name": "Hydreigon ex",
@@ -5015,6 +5135,36 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-243",
+    "number": "243",
+    "name": "Clemont's Quick Wit",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/243.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/243_hires.png",
+    "rules": [
+      "Heal 60 damage from each of your Lightning Pokémon."
+    ]
+  },
+  {
+    "id": "sv8-245",
+    "number": "245",
+    "name": "Jasmine's Gaze",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/245.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/245_hires.png",
+    "rules": [
+      "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
   },
   {
     "id": "sv8-249",

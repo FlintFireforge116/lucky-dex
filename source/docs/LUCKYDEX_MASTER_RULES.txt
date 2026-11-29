@@ -23,6 +23,8 @@ Use these labels consistently:
 ===============================================================================
 [LOCKED] v2.80 / 29 NOV 2026 — FULL-CATALOGUE REUSE-FIRST GATE
 ===============================================================================
+[LOCKED] Fix regressions as encountered during integration: reproduce on the current and previous baseline where relevant, repair gameplay defects or obsolete test expectations with explicit justification, add focused regression coverage, and rerun affected older tests. Never weaken a test merely to make CI green; disclose unresolved failures.
+
 User instruction: always look for existing mechanics before implementing any
 new card or engine feature. The card database is large; reinventing existing
 behaviour is unacceptable. The earlier mechanic-first/whole-expansion rules
