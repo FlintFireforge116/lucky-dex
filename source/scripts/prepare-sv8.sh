@@ -35,3 +35,5 @@ node --test tests/v07784-trainer-targets.test.cjs
 node --test tests/v07785-trainer-recovery.test.cjs
 
 node --test tests/v07786-board-compatibility.test.cjs
+
+node --test tests/v07787-team-support.test.cjs

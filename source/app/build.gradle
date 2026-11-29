@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7786
-        versionName '0.69.786'
+        versionCode 7787
+        versionName '0.69.787'
     }
 
     signingConfigs {

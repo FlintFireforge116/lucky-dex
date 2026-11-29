@@ -1434,6 +1434,19 @@ function buildDeck(rows,options={}){
      for(const h of unique)if(addLine(h.line,1))break;
    }
  }
+ // Prioritise one audited proactive support family for a focused Balanced
+ // deck. Maintain ordinary Energy compatibility and reserve Trainer space.
+ if(theme==='any'&&focus?.kind==='pokemon'&&!existing.length&&pokemonCount()<=10&&cards.length<=18){
+   const helpers=pokemonPool.filter(c=>!cards.includes(c.id)&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
+     .map(c=>({c,routes:synergy.teamSupport(c,main,mainLine)})).filter(h=>h.routes.length)
+     .map(h=>({...h,line:familyLine(h.c,evolutionPool)}))
+     .filter(h=>h.line.length&&h.line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(h.line).every(t=>plannedEnergy.includes(t))&&canFitEnergy(h.c));
+   const rank=h=>Math.max(...h.routes.map(r=>r.role==='damage-amplification'?40+r.amount:r.role==='evolution-search'?mainLine.length===3?85:55:mainLine.length===3?72:45))-12*(h.line.length-1);
+   helpers.sort((a,b)=>rank(b)-rank(a)||a.c.id.localeCompare(b.c.id));
+   const distinct=helpers.filter((h,i)=>helpers.findIndex(x=>x.c.name===h.c.name)===i);
+   if(style==='random'&&distinct.length){const i=Math.floor(random()*Math.min(4,distinct.length));distinct.unshift(...distinct.splice(i,1));}
+   for(const h of distinct)if(addLine(h.line,1))break;
+ }
  // EX Dragon Frontiers' Stage-2-ex support is a *shared* synergy:
  // Xatu gives attack damage, Swellow gives free retreat, Altaria ex ramps
  // actual Basic Energy from hand, and Kingdra ex reduces incoming damage.
@@ -2268,6 +2281,7 @@ function buildDeck(rows,options={}){
    plan.spread=synergy.spreadReport(cards.map(classic.cardById).filter(Boolean),finalEnergy);
    if(strictSpread&&(!plan.spread.routes.some(r=>r.role==='seed')||plan.spread.missing.length||!plan.spread.routes.some(r=>r.cardId===main.id)))return fail('Cannot complete spread deck with a compatible final Energy plan.');
  }
+ plan.teamSupport=[...new Set(cards)].map(classic.cardById).filter(c=>c?.kind==='pokemon').flatMap(c=>synergy.teamSupport(c,main,mainLine).map(r=>({cardId:c.id,recipientId:main.id,...r})));
  if(defenseAnchor)plan.defensiveSupport=synergy.defensiveReport(cards.map(classic.cardById).filter(Boolean),defenseAnchor,finalEnergy);
  plan.trainerResourceEngines=[...new Set(cards)].map(classic.cardById).filter(c=>synergy.trainerResourceRequirement(c)).map(c=>synergy.trainerResourcePlan(c,finalContext)).filter(Boolean);
  plan.resourceEngines=enginePackages.filter(p=>cards.includes(p.accelerator)&&p.sources.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
