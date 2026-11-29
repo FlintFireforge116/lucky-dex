@@ -40,9 +40,9 @@
     const attackGain=Math.max(0,...(current?.attacks||[]).map(value));
     if(attackGain>0)return attackGain*50;
     // A speculative attachment is only worthwhile if a *real* evolution of
-    // this exact named Pokemon exists in the CPU's remaining cards. Do not
+    // this exact named Pokemon is visible in the CPU's hand. Do not
     // infer that Brock's Onix can evolve into Steelix.
-    const candidates=[...(ss.hand||[]),...(ss.deck||[])];
+    const candidates=state.format==='classic'?(ss.hand||[]):[...(ss.hand||[]),...(ss.deck||[])];
     const exactName=String(current?.name||'').replace(/[’]/g,"'").trim();
     const evolves=c=>String(c?.evolvesFrom||'').replace(/[’]/g,"'").trim()===exactName;
     if(candidates.some(r=>{const c=data.cardById(r.cardId);return c?.kind==='pokemon'&&evolves(c)&&
@@ -53,6 +53,42 @@
     return action.type==='attachSpecial'&&
       data.cardById(action.cardId)?.name==='Double Colorless Energy'&&
       doubleColorlessValue(state,side,action)<=0;
+  }
+  // Value each printed attack independently: an already payable cheap attack
+  // must not hide progress toward a stronger one. Exact payment is checked by
+  // the shared effects engine; partial typed deficits are a heuristic only.
+  function classicAttachmentProgress(attacks,before,after){
+    const readyPower=Math.max(0,...attacks.filter(a=>effects.canPayCost(before,a.cost)).map(a=>Number(a.damage)||0));
+    let best=0;
+    for(const a of attacks){
+      if(effects.canPayCost(before,a.cost))continue;
+      const ready=effects.canPayCost(after,a.cost);
+      const complex=Object.keys(before).concat(Object.keys(after)).some(k=>k.startsWith('__')||k==='Crystal');
+      const cost=Array.isArray(a.cost)?a.cost.join(''):a.cost;
+      const progress=ready?Math.max(1,missingForCost(cost,before)):complex?0:missingForCost(cost,before)-missingForCost(cost,after);
+      if(progress<=0)continue;
+      const power=Math.min(180,Math.max(0,Number(a.damage)||0));
+      // Keep utility attacks viable; an affordable damaging attack is not a
+      // prerequisite. Do not reward a weaker redundant printed attack as much.
+      const weight=readyPower>power&&readyPower>0?.55:1;
+      best=Math.max(best,(Math.min(2,progress)*36+(ready?20:0)+Math.max(0,power-readyPower)*.10)*weight);
+    }
+    return best;
+  }
+  function visibleEvolutionProgress(state,side,slot,after){
+    const current=data.cardById(slot.cardId),name=x=>String(x||'').replace(/[’]/g,"'").trim();
+    let best=0;
+    for(const ref of state.sides[side].hand||[]){
+      const evo=data.cardById(ref.cardId);
+      if(!evo?.battleEnabled||evo.kind!=='pokemon'||!['Stage 1','Stage 2'].includes(evo.stage)||evo.isLevelX||evo.breakEvolution||evo.pokemonVMAX||evo.pokemonVSTAR||!evo.evolvesFrom||name(evo.evolvesFrom)!==name(current?.name))continue;
+      if(current?.stage==='Basic'&&evo.stage!=='Stage 1'||current?.stage==='Stage 1'&&evo.stage!=='Stage 2'||!['Basic','Stage 1'].includes(current?.stage))continue;
+      // Forecast only one ordinary step from the known hand, not an assertion
+      // that evolution is legal now. Recalculate Energy on the prospective card.
+      const before=core.effectiveEnergy(state,side,{...slot,cardId:evo.id});
+      const next=core.effectiveEnergy(state,side,{...after,cardId:evo.id});
+      best=Math.max(best,Math.min(40,classicAttachmentProgress(evo.attacks||[],before,next)*.55));
+    }
+    return best;
   }
   // The Classic Energy Zone and an Energy card in hand are TWO independent
   // attachments. An AI that scores only `attach` can draw/recover Basic Energy
@@ -98,7 +134,8 @@
       const current=(slot.specialEnergy||[]).filter(r=>r.cardId==='ex12-82').length;
       synergyBonus+=eligible?105-Math.min(2,current)*35:-20;
     }
-    return gain*50+(active?15:5)-effects.totalEnergy(beforeEnergy)*2+(hasAttack?4:-10)+synergyBonus;
+    const progress=state.format==='classic'?Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(state,side,slot,after)):gain*50;
+    return progress+(active?15:5)-effects.totalEnergy(beforeEnergy)*2+(hasAttack?4:-10)+synergyBonus;
   }
   // Classic trainers with no legal benefit should stay in the CPU hand. The
   // generic battle action list intentionally lets human players experiment;
@@ -441,7 +478,7 @@
   }
   function actionBonus(action,position,side,level){
     let bonus=benchSetupAttackBonus(action,position,side);
-    if(action.type==='attach'||action.type==='attachSpecial')bonus+=attachScore(action,position,side)*.12;
+    if(action.type==='attach'||action.type==='attachSpecial')bonus+=attachScore(action,position,side)*(position.format==='classic'?.30:.12);
     if(action.type==='evolve')bonus+=4;
     if(action.type==='trainer'){
       const card=data.cardById(action.cardId);
@@ -1149,5 +1186,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus}};
+  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress}};
 });
