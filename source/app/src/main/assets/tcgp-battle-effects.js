@@ -689,6 +689,7 @@
   function swsh2EnergyGuard(state,side,slot,cardById,id){return state?.format==='classic'&&slot&&(totalEnergy(slot.energy)+(slot.specialEnergy||[]).length)>0&&pokemonOn(state.sides[side]).some(p=>p.cardId===id&&!abilitiesSuppressed(state,side,p,cardById));}
   function protectedFromEffects(slot,ctx,damageOnly=false){
     if(ctx.isStadium&&newMoonProtects(ctx.state,slot,ctx.cardById))return true;
+    if(!damageOnly&&ctx?.isAttack&&ctx.state?.format==='classic'&&slot?.cardId==='sv7-129'&&pokemonOn(other(ctx)).includes(slot)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(!damageOnly&&ctx?.isAttack&&ctx.state?.format==='classic'&&slot?.cardId==='swsh11-143'&&pokemonOn(other(ctx)).includes(slot)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(!damageOnly&&ctx?.isAttack&&pokemonOn(other(ctx)).includes(slot)&&other(ctx).active&&activeToolsOf(ctx.state,other(ctx).active,ctx.cardById).some(r=>['swsh3-157','swsh3-199'].includes(r.cardId)))return true;
     if(!damageOnly&&ctx?.isAttack&&pokemonOn(other(ctx)).includes(slot)&&swsh4TypedEnergy(ctx.state,ctx.foeSide,slot,ctx.cardById,'swsh4-165','Water'))return true;

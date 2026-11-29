@@ -1026,7 +1026,7 @@
     cost=Array.isArray(cost)?cost.join(''):String(cost);
     if(state.format==='classic'&&slot?.sm11StickyUntil===state.turnNumber)cost+='C';
     const sm11FoeSide=side==='player'?'opponent':'player',sm11Foe=state.sides[sm11FoeSide].active;
-    if(state.format==='classic'&&['sm11-106','sm11-224','sm11-244'].includes(sm11Foe?.cardId)&&data.cardById(slot?.cardId)?.stage==='Basic'&&!effects.abilitiesSuppressed(state,sm11FoeSide,sm11Foe,data.cardById))cost+='C';
+    if(state.format==='classic'&&['sv7-130','sm11-106','sm11-224','sm11-244'].includes(sm11Foe?.cardId)&&data.cardById(slot?.cardId)?.stage==='Basic'&&!effects.abilitiesSuppressed(state,sm11FoeSide,sm11Foe,data.cardById))cost+='C';
     if(state.format==='classic'&&state.sides[side].prizes.length>state.sides[sm11FoeSide].prizes.length&&activeToolsOf(state,slot).some(t=>['sm11-201','sm11-252'].includes(t.cardId)))cost=cost.replace('F','');
     if(state.format==='classic'&&slot?.cardId==='sm3-48'&&attack?.name==='Unarmed'&&!state.sides[side].hand.length)cost='';
     if(state.format==='classic'&&['Poliwag','Poliwhirl','Poliwrath'].includes(data.cardById(slot?.cardId)?.name)&&

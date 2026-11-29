@@ -2,7 +2,7 @@
   "setId": "sv7",
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/sv7.json",
   "sourcePrintCount": 175,
-  "registeredPrintCount": 160,
+  "registeredPrintCount": 165,
   "partial": true,
-  "compactSha256": "9db298ea5fbcca5f04d70bb9a8d3ef2972becd340a7bd08b3ddb67a75c93ce0c"
+  "compactSha256": "99fb30138d53d9d34be308dcb4106abfd47ebef1ed7a3b6a8751397317cfe8a2"
 }

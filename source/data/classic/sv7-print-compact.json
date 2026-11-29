@@ -157,6 +157,39 @@
     "abilities": []
   },
   {
+    "id": "sv7-5",
+    "number": "5",
+    "name": "Lileep",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/5.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/5_hires.png",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Antique Root Fossil",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bind Down",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-6",
     "number": "6",
     "name": "Cradily",
@@ -1330,6 +1363,40 @@
         ],
         "damage": "70",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-37",
+    "number": "37",
+    "name": "Tirtouga",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/37.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/37_hires.png",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Antique Cover Fossil",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Splashing Turn",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "70",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon."
       }
     ],
     "abilities": []
@@ -4678,6 +4745,52 @@
     "abilities": []
   },
   {
+    "id": "sv7-129",
+    "number": "129",
+    "name": "Antique Cover Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/129.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/129_hires.png",
+    "hp": 60,
+    "abilities": [
+      {
+        "name": "Protective Cover",
+        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)"
+      }
+    ],
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat. At any time during your turn, you may discard this card from play.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv7-130",
+    "number": "130",
+    "name": "Antique Root Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/130.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/130_hires.png",
+    "hp": 60,
+    "abilities": [
+      {
+        "name": "Primal Root",
+        "text": "As long as this Pokémon is in the Active Spot, attacks used by your opponent's Basic Pokémon cost Colorless more."
+      }
+    ],
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat. At any time during your turn, you may discard this card from play.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv7-132",
     "number": "132",
     "name": "Briar",
@@ -4864,6 +4977,39 @@
         "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon that has 90 HP or less remaining to the Active Spot."
       }
     ]
+  },
+  {
+    "id": "sv7-145",
+    "number": "145",
+    "name": "Lileep",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/145.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/145_hires.png",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Antique Root Fossil",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bind Down",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv7-146",
