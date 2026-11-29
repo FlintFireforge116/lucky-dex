@@ -1225,6 +1225,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-34",
+    "number": "34",
+    "name": "Armarouge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/34.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/34_hires.png",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Crimson Blaster",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard all Fire Energy from this Pokémon, and this attack does 180 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-35",
     "number": "35",
     "name": "Ceruledge",
@@ -3354,6 +3398,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-96",
+    "number": "96",
+    "name": "Flutter Mane",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/96.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/96_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Perplexing Transfer",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Move all damage counters from 1 of your Benched Ancient Pokémon to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Moonblast",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "70",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-97",
     "number": "97",
     "name": "Gimmighoul",
@@ -4707,6 +4795,52 @@
     "abilities": []
   },
   {
+    "id": "sv8-133",
+    "number": "133",
+    "name": "Alolan Exeggutor ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/133.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/133_hires.png",
+    "hp": 300,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tropical Frenzy",
+        "cost": [
+          "Grass",
+          "Water"
+        ],
+        "damage": "150",
+        "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Swinging Sphene",
+        "cost": [
+          "Grass",
+          "Water",
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, Knock Out your opponent's Active Basic Pokémon. If tails, Knock Out 1 of your opponent's Benched Basic Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-134",
     "number": "134",
     "name": "Altaria",
@@ -4744,6 +4878,49 @@
         ],
         "damage": "100",
         "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-135",
+    "number": "135",
+    "name": "Dialga",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/135.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/135_hires.png",
+    "hp": 130,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Time Manipulation",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for 2 cards, shuffle your deck, then put those cards on top of it in any order."
+      },
+      {
+        "name": "Buster Tail",
+        "cost": [
+          "Psychic",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
       }
     ],
     "abilities": []
@@ -7414,6 +7591,52 @@
     ]
   },
   {
+    "id": "sv8-225",
+    "number": "225",
+    "name": "Alolan Exeggutor ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/225.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/225_hires.png",
+    "hp": 300,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tropical Frenzy",
+        "cost": [
+          "Grass",
+          "Water"
+        ],
+        "damage": "150",
+        "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Swinging Sphene",
+        "cost": [
+          "Grass",
+          "Water",
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, Knock Out your opponent's Active Basic Pokémon. If tails, Knock Out 1 of your opponent's Benched Basic Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-227",
     "number": "227",
     "name": "Slaking ex",
@@ -7860,6 +8083,52 @@
     ]
   },
   {
+    "id": "sv8-242",
+    "number": "242",
+    "name": "Alolan Exeggutor ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/242.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/242_hires.png",
+    "hp": 300,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tropical Frenzy",
+        "cost": [
+          "Grass",
+          "Water"
+        ],
+        "damage": "150",
+        "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Swinging Sphene",
+        "cost": [
+          "Grass",
+          "Water",
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, Knock Out your opponent's Active Basic Pokémon. If tails, Knock Out 1 of your opponent's Benched Basic Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-243",
     "number": "243",
     "name": "Clemont's Quick Wit",
@@ -7961,6 +8230,52 @@
         "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10."
       }
     ]
+  },
+  {
+    "id": "sv8-248",
+    "number": "248",
+    "name": "Alolan Exeggutor ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8/248.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/248_hires.png",
+    "hp": 300,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tropical Frenzy",
+        "cost": [
+          "Grass",
+          "Water"
+        ],
+        "damage": "150",
+        "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Swinging Sphene",
+        "cost": [
+          "Grass",
+          "Water",
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, Knock Out your opponent's Active Basic Pokémon. If tails, Knock Out 1 of your opponent's Benched Basic Pokémon."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8-249",

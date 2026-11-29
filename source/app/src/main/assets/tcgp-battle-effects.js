@@ -25684,7 +25684,7 @@ if(limit>1&&available().length)ask({kind:'option',options:available().map(x=>x.l
       case 'retreatRetaliation':for(const target of affected())target.retreatRetaliation={amount:Number(effect.amount||0),expiresTurn:ctx.state.turnNumber+1};break;
       case 'abilitySuppression':for(const target of affected())target.abilitySuppressed={duration:effect.duration||'whileActive',...(ctx.isAbility&&pokemonOn(other(ctx)).includes(target)?{sm10OpposingAbility:true}:{})};break;
       case 'healingBlock':for(const target of affected())target.healingBlockedUntil=Math.max(Number(target.healingBlockedUntil||0),ctx.state.turnNumber+(effect.duration==='opponentTurn'?1:0));break;
-      case 'knockOut':for(const target of affected()){const which=pokemonOn(own(ctx)).includes(target)?ctx.side:ctx.foeSide,targetMax=ctx.maxHp?ctx.maxHp(which,target):Number(ctx.cardById(target.cardId)?.hp||0);target.damage=Math.max(Number(target.damage||0),targetMax);}break;
+      case 'knockOut':for(const target of affected()){const which=pokemonOn(own(ctx)).includes(target)?ctx.side:ctx.foeSide;if(effect.respectAttackEffects&&ctx.isAttack&&which===ctx.foeSide&&attackEffectsPrevented(ctx.state,which,target,ctx.attacker,ctx.cardById))continue;const targetMax=ctx.maxHp?ctx.maxHp(which,target):Number(ctx.cardById(target.cardId)?.hp||0);target.damage=Math.max(Number(target.damage||0),targetMax);}break;
       case 'discardPokemon':for(const target of affected()){const ss=pokemonOn(own(ctx)).includes(target)?own(ctx):other(ctx);for(const cardId of target.stack||[target.cardId])ss.discard.push({uid:`${target.uid}-discard-${cardId}`,cardId});for(const tool of [...toolsOf(target),...temporaryTrainersOf(target),...(target.specialEnergy||[])])ss.discard.push(tool);for(const [type,n] of Object.entries(target.energy||{}))recordDiscardedEnergy(ss,type,Number(n||0));if(ss.active===target)ss.active=null;else{const i=ss.bench.indexOf(target);if(i>=0)ss.bench.splice(i,1);}log({type:'discardPokemon',cardId:target.cardId});}break;
       case 'koPointBonus':{const ss=own(ctx);ss.koPointBonuses=ss.koPointBonuses||[];ss.koPointBonuses.push({...effect,expiresTurn:ctx.state.turnNumber});break;}
       case 'randomAttackLock':for(const target of affected()){const attacks=ctx.cardById(target.cardId)?.attacks||[];if(!attacks.length)continue;const attack=attacks[Math.floor(ctx.random(ctx.state)*attacks.length)];target.locks=target.locks||[];target.locks.push({action:'attack',attackName:attack.name,duration:effect.duration,expiresTurn:ctx.state.turnNumber+(effect.duration==='opponentTurn'?1:2)});}break;
@@ -26200,7 +26200,7 @@ if(limit>1&&available().length)ask({kind:'option',options:available().map(x=>x.l
           }
           applyEffect(effect.effect,ctx);break;
         }
-        if(typeof ctx.requestChoice==='function'){const opponent=effect.target.startsWith('opponent'),bench=effect.target.endsWith('Bench');ctx.requestChoice({kind:'pokemon',side:effect.chooser==='owner'?'self':opponent?'opponent':'self',selectionSide:opponent?ctx.foeSide:ctx.side,includeActive:!bench,filter:effect.filter,effect,optional:!!effect.optional});}break;
+        if(typeof ctx.requestChoice==='function'){const opponent=effect.target.startsWith('opponent'),bench=effect.target.endsWith('Bench');if(effect.afterCoin){const pool=(bench?(opponent?other(ctx):own(ctx)).bench:pokemonOn(opponent?other(ctx):own(ctx))).filter(p=>matchesFilter(ctx.cardById(p.cardId),effect.filter,p));if(!pool.length)break;}ctx.requestChoice({kind:'pokemon',side:effect.chooser==='owner'?'self':opponent?'opponent':'self',selectionSide:opponent?ctx.foeSide:ctx.side,includeActive:!bench,filter:effect.filter,effect,optional:!!effect.optional});}break;
       }
       case 'ex16EnergyCardPick':{
         if(!ctx.resolvingChoice)break;
@@ -31520,6 +31520,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     }
     if(effect.type==='scoopUp'||effect.type==='devolutionSpray'){const selector=effect.target||'selfPokemon';return targetChoices(selector,ctx).filter(action=>targets(selector,{...ctx,action}).some(slot=>!returnBlocked(ctx,slot)&&(effect.type==='devolutionSpray'?(slot.stack||[]).length>1:true)));}
     if(effect.type==='chooseTarget'){
+      if(effect.afterCoin&&ctx.isAttack)return [{}];
       return targetChoices(effect.target,ctx).filter(action=>targets(effect.target,{...ctx,action}).some(slot=>matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot,ctx.state,ctx.cardById)&&(!ctx.standSentryView||effect.effect?.type!=='discardEnergyCard'||totalEnergy(slot.energy)||(slot.specialEnergy||[]).length)));
     }
     if(effect.type==='discardChosenHand'||effect.type==='shuffleChosenHand'){const ss=effect.side==='opponent'?other(ctx):own(ctx),needed=Math.max(1,Number(effect.amount||1)),count=ss.hand.filter(r=>!effect.filter||matchesFilter(ctx.cardById(r.cardId),effect.filter,r)).length;return count>=needed||ctx.isAttack&&effect.allowEmptyAttack?[{}]:[];}

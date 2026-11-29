@@ -235,6 +235,7 @@ function runSmokes(cards,{data,core,opponents}){
         if(fossil)s.sides[side].discard.push({cardId:fossil.id,uid:'auditor-fossil-target'});
       }
     }
+    if(card.id==='sv8-96'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv8-116';own.bench[0].stack=['sv8-116'];own.bench[0].damage=30;}
     if(card.id==='sv8-67'&&ix===1){s.sides[side].active.energy={Lightning:2,Colorless:1};}
     if(card.setId==='sv8'&&card.name==='Slaking ex'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active=core.makePokemonSlot('sv8-42',3,'audit-ex');}
     if(card.setId==='sv8'&&['Call Bell','Chill Teaser Toy'].includes(card.name)){s.firstSide=side==='player'?'opponent':'player';s.sides[side].turnCount=1;s.turnNumber=2;if(card.name==='Call Bell')s.sides[side].deck.unshift({cardId:'sv8-173',uid:'audit-supporter'});}
