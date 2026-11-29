@@ -168,6 +168,10 @@
   'bw2:greatBall':{filter:{kind:'pokemon'},roles:['search']},
   'bw4:heavyBall':{filter:{retreatAtLeast:3},roles:['search']},
   'bw4:levelBall':{filter:{hpAtMost:90},roles:['search']},
+  // Swoop replaces an in-play non-ex Basic with a Basic from the deck;
+  // unlike a draw/search staple, it needs two eligible Basic names to offer
+  // a meaningful replacement. Match the legacy ex7 handler's pokemonEx flag.
+  'ex7:trainer:92':{basicReplacement:true,roles:['search']},
   swsh2ScoopNet:{excludeVAndGX:true,roles:['recovery','retreat']}
  });
  // Recovery contracts describe potential own-deck targets, not a promise
@@ -259,6 +263,7 @@
   const mons=ctx.pokemon;
   if(req.zoneAlternative&&ctx.energy.has(req.zoneAlternative))return true;
   if(req.excludeVAndGX)return mons.some(c=>!c.pokemonV&&!c.pokemonGX);
+  if(req.basicReplacement)return new Set(mons.filter(c=>c.stage==='Basic'&&!c.pokemonEx).map(c=>normalize(c.name))).size>=2;
   if(req.evolution){
    const matches=(a,b)=>String(a||'').replace(/[’]/g,"'").replace(/\s*δ\s*$/u,'').trim()===String(b||'').replace(/[’]/g,"'").replace(/\s*δ\s*$/u,'').trim();
    return mons.some(mid=>mid.stage==='Stage 1'&&mons.some(base=>base.stage==='Basic'&&matches(mid.evolvesFrom,base.name))&&(req.evolution==='stage1-or-stage2'||mons.some(top=>top.stage==='Stage 2'&&matches(top.evolvesFrom,mid.name))));
