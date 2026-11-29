@@ -1091,6 +1091,7 @@ function buildDeck(rows,options={}){
  // for real draw/search and Pokémon lines. Explicit player copies still win.
  const xy10SituationalCaps={'xy10-94':1,'xy10-95':1,'xy10-97':1,'xy10-98':1,'xy10-101':2};
  function room(card){
+   if(card?.specialEnergy&&!existing.includes(card.id)&&supportContext().selectedTrainers.some(t=>synergy.boardRequirement(t)?.blocks==='specialEnergy'))return 0;
    if(strictCopy&&copyDonorIds.has(card?.id)&&synergy.copyRoutes(copyAnchor).some(r=>r.source==='discard')&&(counts.get(card.id)||0)>=1)return 0;
    const arceusUnlimited=card.setId==='pl4'&&(/^AR[1-9]$/.test(String(card.number))||['94','95','96'].includes(String(card.number)));
    const name=classicCardName(card.name);
@@ -2232,7 +2233,7 @@ function buildDeck(rows,options={}){
  const zoneLabel=finalEnergy.join(' / ');
  const label=specialist?`${specialist} · Basic Zone: ${zoneLabel}`:(requested.includes('Colorless')?`Colorless / ${zoneLabel}`:zoneLabel);
  const finalContext=synergy.context(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme,main);
- const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).ownerRequirement||synergy.metadata(c).trainerTargetRequirement||synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
+ const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).boardRequirement||synergy.metadata(c).ownerRequirement||synergy.metadata(c).trainerTargetRequirement||synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  plan.energyDemand=anchorDemand;

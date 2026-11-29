@@ -11,6 +11,7 @@
     "withRoutes": 1496,
     "withOwnerContract": 24,
     "withTargetContract": 200,
+    "withBoardChecks": 307,
     "trainerWithoutRoles": 548,
     "nontrivialWithoutRoutes": 12067
   },
