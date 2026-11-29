@@ -19,7 +19,7 @@ function cases(seeds=[17,93]){
  return out;
 }
 function auditOne(spec,result,rows){
- const base={case:spec,generated:!!result?.ok};
+ const base={case:spec,generated:!!result?.ok,...(result?.generationRecovery?{generationRecovery:result.generationRecovery}:{})};
  if(!result?.ok)return {...base,errors:[...(result?.errors||[result?.error||'No successful build'])]};
  const cards=result.cards||[],energy=result.energyTypes||[],report=result.selectionReport,counts=new Map(),issues=[],flags=[];
  const add=(code,detail,cardId)=>issues.push({code,detail,...(cardId?{cardId}:{})});

@@ -4,16 +4,16 @@
   "inventoryPrints": 14947,
   "summary": {
     "attempts": 76,
-    "generated": 75,
-    "failed": 1,
+    "generated": 76,
+    "failed": 0,
     "hardIssueDecks": 0,
     "reviewDecks": 64,
-    "reviewSlots": 219,
-    "totalSlots": 2250,
-    "uniquePrintDecks": 75,
-    "uniqueNameDecks": 74,
-    "uniquePrints": 500,
-    "uniqueNames": 450,
+    "reviewSlots": 218,
+    "totalSlots": 2280,
+    "uniquePrintDecks": 76,
+    "uniqueNameDecks": 75,
+    "uniquePrints": 506,
+    "uniqueNames": 454,
     "setsRepresented": 93,
     "groups": {
       "player/competitive/any": {
@@ -171,12 +171,12 @@
       },
       "player/random/spread": {
         "attempts": 3,
-        "generated": 2,
+        "generated": 3,
         "reviewSlots": 6,
         "hardIssues": 0,
-        "prints": 2,
-        "names": 2,
-        "anchors": 2
+        "prints": 3,
+        "names": 3,
+        "anchors": 3
       },
       "player/competitive/energy-denial": {
         "attempts": 3,
@@ -271,7 +271,7 @@
       "cpu/random/spread": {
         "attempts": 1,
         "generated": 1,
-        "reviewSlots": 2,
+        "reviewSlots": 1,
         "hardIssues": 0,
         "prints": 1,
         "names": 1,
@@ -309,8 +309,8 @@
       {
         "name": "Evolution Incense",
         "kind": "trainer",
-        "quantity": 53,
-        "decks": 53
+        "quantity": 55,
+        "decks": 55
       },
       {
         "name": "Professor Oak",
@@ -327,14 +327,14 @@
       {
         "name": "Tate & Liza",
         "kind": "trainer",
-        "quantity": 34,
-        "decks": 34
+        "quantity": 35,
+        "decks": 35
       },
       {
         "name": "Lady",
         "kind": "trainer",
-        "quantity": 33,
-        "decks": 30
+        "quantity": 34,
+        "decks": 31
       },
       {
         "name": "Computer Search",
@@ -343,28 +343,28 @@
         "decks": 25
       },
       {
+        "name": "Unfair Stamp",
+        "kind": "trainer",
+        "quantity": 23,
+        "decks": 23
+      },
+      {
+        "name": "Surprise! Time Machine",
+        "kind": "trainer",
+        "quantity": 22,
+        "decks": 22
+      },
+      {
         "name": "Pokémon Retriever",
         "kind": "trainer",
         "quantity": 21,
         "decks": 21
       },
       {
-        "name": "Unfair Stamp",
+        "name": "Celio's Network",
         "kind": "trainer",
-        "quantity": 21,
-        "decks": 21
-      },
-      {
-        "name": "Surprise! Time Machine",
-        "kind": "trainer",
-        "quantity": 20,
-        "decks": 20
-      },
-      {
-        "name": "Pokémon Breeder",
-        "kind": "trainer",
-        "quantity": 36,
-        "decks": 18
+        "quantity": 19,
+        "decks": 19
       },
       {
         "name": "Potion",
@@ -379,9 +379,9 @@
         "decks": 18
       },
       {
-        "name": "Celio's Network",
+        "name": "Pokémon Breeder",
         "kind": "trainer",
-        "quantity": 17,
+        "quantity": 34,
         "decks": 17
       },
       {
@@ -391,19 +391,13 @@
         "decks": 16
       },
       {
-        "name": "Bill",
+        "name": "Suspicious Food Tin",
         "kind": "trainer",
-        "quantity": 16,
-        "decks": 16
-      },
-      {
-        "name": "Fog Crystal",
-        "kind": "trainer",
-        "quantity": 21,
+        "quantity": 22,
         "decks": 15
       },
       {
-        "name": "Suspicious Food Tin",
+        "name": "Fog Crystal",
         "kind": "trainer",
         "quantity": 21,
         "decks": 15
@@ -415,6 +409,12 @@
         "decks": 15
       },
       {
+        "name": "Bill",
+        "kind": "trainer",
+        "quantity": 15,
+        "decks": 15
+      },
+      {
         "name": "Aqua Patch",
         "kind": "trainer",
         "quantity": 28,
@@ -422,6 +422,18 @@
       },
       {
         "name": "Net Ball",
+        "kind": "trainer",
+        "quantity": 14,
+        "decks": 14
+      },
+      {
+        "name": "Switch",
+        "kind": "trainer",
+        "quantity": 14,
+        "decks": 14
+      },
+      {
+        "name": "Multi Switch",
         "kind": "trainer",
         "quantity": 13,
         "decks": 13
@@ -445,25 +457,19 @@
         "decks": 12
       },
       {
-        "name": "Multi Switch",
+        "name": "Prof. Oak's Research",
         "kind": "trainer",
         "quantity": 12,
         "decks": 12
       },
       {
-        "name": "Switch",
+        "name": "Gardenia's Vigor",
         "kind": "trainer",
-        "quantity": 12,
-        "decks": 12
-      },
-      {
-        "name": "Buddy-Buddy Poffin",
-        "kind": "trainer",
-        "quantity": 11,
+        "quantity": 22,
         "decks": 11
       },
       {
-        "name": "Prof. Oak's Research",
+        "name": "Buddy-Buddy Poffin",
         "kind": "trainer",
         "quantity": 11,
         "decks": 11
@@ -473,12 +479,6 @@
         "kind": "trainer",
         "quantity": 11,
         "decks": 11
-      },
-      {
-        "name": "Gardenia's Vigor",
-        "kind": "trainer",
-        "quantity": 20,
-        "decks": 10
       },
       {
         "name": "Martial Arts Dojo",
@@ -491,8 +491,8 @@
       {
         "name": "Double Colorless Energy",
         "kind": "energy",
-        "quantity": 66,
-        "decks": 33
+        "quantity": 70,
+        "decks": 35
       },
       {
         "name": "Holon Energy WP",
@@ -515,8 +515,8 @@
       {
         "name": "Holon Energy GL",
         "kind": "energy",
-        "quantity": 13,
-        "decks": 13
+        "quantity": 14,
+        "decks": 14
       },
       {
         "name": "Darkness Energy",
@@ -546,12 +546,12 @@
     "topPrints": [
       {
         "id": "swsh1-163",
-        "quantity": 53,
+        "quantity": 55,
         "name": "Evolution Incense",
         "key": "Evolution Incense",
         "set": "swsh1",
         "kind": "trainer",
-        "decks": 53
+        "decks": 55
       },
       {
         "id": "base1-88",
@@ -573,30 +573,30 @@
       },
       {
         "id": "sm7-148",
-        "quantity": 34,
+        "quantity": 35,
         "name": "Tate & Liza",
         "key": "Tate & Liza",
         "set": "sm7",
         "kind": "trainer",
-        "decks": 34
+        "decks": 35
       },
       {
         "id": "base1-96",
-        "quantity": 64,
+        "quantity": 68,
         "name": "Double Colorless Energy",
         "key": "Double Colorless Energy",
         "set": "base1",
         "kind": "energy",
-        "decks": 32
+        "decks": 34
       },
       {
         "id": "sm6-109",
-        "quantity": 33,
+        "quantity": 34,
         "name": "Lady",
         "key": "Lady",
         "set": "sm6",
         "kind": "trainer",
-        "decks": 30
+        "decks": 31
       },
       {
         "id": "ex11-106",
@@ -617,20 +617,29 @@
         "decks": 25
       },
       {
+        "id": "sv6-165",
+        "quantity": 23,
+        "name": "Unfair Stamp",
+        "key": "Unfair Stamp",
+        "set": "sv6",
+        "kind": "trainer",
+        "decks": 23
+      },
+      {
+        "id": "ex7-91",
+        "quantity": 22,
+        "name": "Surprise! Time Machine",
+        "key": "Surprise! Time Machine",
+        "set": "ex7",
+        "kind": "trainer",
+        "decks": 22
+      },
+      {
         "id": "ex7-84",
         "quantity": 21,
         "name": "Pokémon Retriever",
         "key": "Pokémon Retriever",
         "set": "ex7",
-        "kind": "trainer",
-        "decks": 21
-      },
-      {
-        "id": "sv6-165",
-        "quantity": 21,
-        "name": "Unfair Stamp",
-        "key": "Unfair Stamp",
-        "set": "sv6",
         "kind": "trainer",
         "decks": 21
       },
@@ -644,24 +653,6 @@
         "decks": 20
       },
       {
-        "id": "ex7-91",
-        "quantity": 20,
-        "name": "Surprise! Time Machine",
-        "key": "Surprise! Time Machine",
-        "set": "ex7",
-        "kind": "trainer",
-        "decks": 20
-      },
-      {
-        "id": "base1-76",
-        "quantity": 36,
-        "name": "Pokémon Breeder",
-        "key": "Pokémon Breeder",
-        "set": "base1",
-        "kind": "trainer",
-        "decks": 18
-      },
-      {
         "id": "ex2-89",
         "quantity": 18,
         "name": "Wally's Training",
@@ -669,6 +660,24 @@
         "set": "ex2",
         "kind": "trainer",
         "decks": 18
+      },
+      {
+        "id": "base1-76",
+        "quantity": 34,
+        "name": "Pokémon Breeder",
+        "key": "Pokémon Breeder",
+        "set": "base1",
+        "kind": "trainer",
+        "decks": 17
+      },
+      {
+        "id": "ex14-73",
+        "quantity": 17,
+        "name": "Celio's Network",
+        "key": "Celio's Network",
+        "set": "ex14",
+        "kind": "trainer",
+        "decks": 17
       },
       {
         "id": "sm75-62",
@@ -680,17 +689,8 @@
         "decks": 16
       },
       {
-        "id": "base1-91",
-        "quantity": 16,
-        "name": "Bill",
-        "key": "Bill",
-        "set": "base1",
-        "kind": "trainer",
-        "decks": 16
-      },
-      {
         "id": "swsh35-66",
-        "quantity": 21,
+        "quantity": 22,
         "name": "Suspicious Food Tin",
         "key": "Suspicious Food Tin",
         "set": "swsh35",
@@ -716,11 +716,11 @@
         "decks": 15
       },
       {
-        "id": "ex14-73",
+        "id": "base1-91",
         "quantity": 15,
-        "name": "Celio's Network",
-        "key": "Celio's Network",
-        "set": "ex14",
+        "name": "Bill",
+        "key": "Bill",
+        "set": "base1",
         "kind": "trainer",
         "decks": 15
       },
@@ -753,21 +753,21 @@
       },
       {
         "id": "ex11-105",
-        "quantity": 13,
+        "quantity": 14,
         "name": "Holon Energy GL",
         "key": "Holon Energy GL",
         "set": "ex11",
         "kind": "energy",
-        "decks": 13
+        "decks": 14
       },
       {
         "id": "sm8-187",
-        "quantity": 13,
+        "quantity": 14,
         "name": "Net Ball",
         "key": "Net Ball",
         "set": "sm8",
         "kind": "trainer",
-        "decks": 13
+        "decks": 14
       },
       {
         "id": "sv8-185",
@@ -777,6 +777,15 @@
         "set": "sv8",
         "kind": "trainer",
         "decks": 13
+      },
+      {
+        "id": "ex6-98",
+        "quantity": 12,
+        "name": "Prof. Oak's Research",
+        "key": "Prof. Oak's Research",
+        "set": "ex6",
+        "kind": "trainer",
+        "decks": 12
       },
       {
         "id": "sm2-129",
@@ -804,15 +813,6 @@
         "set": "swsh6",
         "kind": "trainer",
         "decks": 12
-      },
-      {
-        "id": "ex6-98",
-        "quantity": 11,
-        "name": "Prof. Oak's Research",
-        "key": "Prof. Oak's Research",
-        "set": "ex6",
-        "kind": "trainer",
-        "decks": 11
       }
     ],
     "reviewQueue": [
@@ -1034,14 +1034,6 @@
       },
       {
         "code": "unclassified",
-        "cardId": "xy10-90",
-        "name": "Alakazam Spirit Link",
-        "decks": 1,
-        "exampleCase": "cpu/spread/Psychic",
-        "detail": "No verified selection relationship recorded yet; review this card."
-      },
-      {
-        "code": "unclassified",
         "cardId": "ex15-90",
         "name": "Altaria ex δ",
         "decks": 1,
@@ -1063,6 +1055,14 @@
         "decks": 1,
         "exampleCase": "modern/competitive",
         "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified."
+      },
+      {
+        "code": "unclassified",
+        "cardId": "sm3-162",
+        "name": "Choice Band",
+        "decks": 1,
+        "exampleCase": "cpu/spread/Psychic",
+        "detail": "No verified selection relationship recorded yet; review this card."
       },
       {
         "code": "compatible-attacker",
@@ -1332,7 +1332,7 @@
     "setCoverage": [
       {
         "set": "base1",
-        "slots": 273,
+        "slots": 274,
         "prints": 24
       },
       {
@@ -1342,13 +1342,18 @@
       },
       {
         "set": "swsh1",
-        "slots": 97,
+        "slots": 99,
         "prints": 16
       },
       {
         "set": "ex11",
-        "slots": 83,
+        "slots": 84,
         "prints": 9
+      },
+      {
+        "set": "swsh10",
+        "slots": 61,
+        "prints": 7
       },
       {
         "set": "swsh3",
@@ -1356,9 +1361,9 @@
         "prints": 7
       },
       {
-        "set": "swsh10",
-        "slots": 56,
-        "prints": 6
+        "set": "sm8",
+        "slots": 52,
+        "prints": 11
       },
       {
         "set": "sm2",
@@ -1366,13 +1371,8 @@
         "prints": 6
       },
       {
-        "set": "sm8",
-        "slots": 51,
-        "prints": 12
-      },
-      {
         "set": "sm6",
-        "slots": 49,
+        "slots": 50,
         "prints": 5
       },
       {
@@ -1381,28 +1381,28 @@
         "prints": 2
       },
       {
+        "set": "ex7",
+        "slots": 47,
+        "prints": 4
+      },
+      {
         "set": "sm10",
         "slots": 47,
         "prints": 7
       },
       {
         "set": "sm7",
-        "slots": 46,
+        "slots": 47,
         "prints": 6
       },
       {
-        "set": "ex7",
-        "slots": 45,
-        "prints": 4
-      },
-      {
         "set": "sv6",
-        "slots": 43,
+        "slots": 45,
         "prints": 8
       },
       {
         "set": "ex6",
-        "slots": 39,
+        "slots": 40,
         "prints": 7
       },
       {
@@ -1412,13 +1412,13 @@
       },
       {
         "set": "sm5",
-        "slots": 36,
+        "slots": 37,
         "prints": 9
       },
       {
-        "set": "swsh12",
-        "slots": 36,
-        "prints": 8
+        "set": "dp1",
+        "slots": 35,
+        "prints": 14
       },
       {
         "set": "SNAPFOUNJA",
@@ -1426,14 +1426,14 @@
         "prints": 5
       },
       {
-        "set": "xy10",
-        "slots": 32,
-        "prints": 6
+        "set": "swsh12",
+        "slots": 34,
+        "prints": 8
       },
       {
-        "set": "dp1",
+        "set": "ex14",
         "slots": 30,
-        "prints": 13
+        "prints": 5
       },
       {
         "set": "ex3",
@@ -1444,6 +1444,11 @@
         "set": "ex5",
         "slots": 29,
         "prints": 6
+      },
+      {
+        "set": "sm3",
+        "slots": 29,
+        "prints": 7
       },
       {
         "set": "sm9",
@@ -1459,11 +1464,6 @@
         "set": "dp7",
         "slots": 28,
         "prints": 8
-      },
-      {
-        "set": "ex14",
-        "slots": 28,
-        "prints": 5
       },
       {
         "set": "gym1",
@@ -1487,7 +1487,7 @@
       },
       {
         "set": "swsh35",
-        "slots": 27,
+        "slots": 28,
         "prints": 4
       },
       {
@@ -1501,19 +1501,24 @@
         "prints": 6
       },
       {
+        "set": "swsh2",
+        "slots": 26,
+        "prints": 10
+      },
+      {
         "set": "swsh7",
         "slots": 26,
         "prints": 10
       },
       {
-        "set": "sm3",
-        "slots": 24,
-        "prints": 4
-      },
-      {
         "set": "ex2",
         "slots": 23,
         "prints": 3
+      },
+      {
+        "set": "SNAPFLORIO",
+        "slots": 23,
+        "prints": 5
       },
       {
         "set": "sv4",
@@ -1531,14 +1536,9 @@
         "prints": 7
       },
       {
-        "set": "swsh2",
+        "set": "xy10",
         "slots": 22,
-        "prints": 8
-      },
-      {
-        "set": "SNAPFLORIO",
-        "slots": 21,
-        "prints": 4
+        "prints": 2
       },
       {
         "set": "swsh8",
@@ -1553,7 +1553,7 @@
       {
         "set": "swsh11",
         "slots": 18,
-        "prints": 6
+        "prints": 7
       },
       {
         "set": "swsh9",
@@ -1596,6 +1596,11 @@
         "prints": 4
       },
       {
+        "set": "bw1",
+        "slots": 12,
+        "prints": 5
+      },
+      {
         "set": "neo1",
         "slots": 12,
         "prints": 5
@@ -1631,11 +1636,6 @@
         "prints": 4
       },
       {
-        "set": "ex16",
-        "slots": 9,
-        "prints": 1
-      },
-      {
         "set": "ex4",
         "slots": 9,
         "prints": 6
@@ -1646,14 +1646,14 @@
         "prints": 6
       },
       {
-        "set": "bw1",
-        "slots": 8,
-        "prints": 3
-      },
-      {
         "set": "ex15",
         "slots": 8,
         "prints": 8
+      },
+      {
+        "set": "ex16",
+        "slots": 8,
+        "prints": 1
       },
       {
         "set": "swsh4",
@@ -1666,6 +1666,11 @@
         "prints": 3
       },
       {
+        "set": "dp6",
+        "slots": 7,
+        "prints": 2
+      },
+      {
         "set": "ecard2",
         "slots": 7,
         "prints": 4
@@ -1674,11 +1679,6 @@
         "set": "ex10",
         "slots": 7,
         "prints": 5
-      },
-      {
-        "set": "neo3",
-        "slots": 7,
-        "prints": 2
       },
       {
         "set": "sv3pt5",
@@ -1706,6 +1706,11 @@
         "prints": 3
       },
       {
+        "set": "neo3",
+        "slots": 5,
+        "prints": 2
+      },
+      {
         "set": "xy12",
         "slots": 5,
         "prints": 2
@@ -1731,11 +1736,6 @@
         "prints": 2
       },
       {
-        "set": "hgss1",
-        "slots": 4,
-        "prints": 1
-      },
-      {
         "set": "sm115",
         "slots": 4,
         "prints": 2
@@ -1746,7 +1746,12 @@
         "prints": 1
       },
       {
-        "set": "dp6",
+        "set": "ecard3",
+        "slots": 3,
+        "prints": 1
+      },
+      {
+        "set": "hgss1",
         "slots": 3,
         "prints": 1
       },
@@ -1759,11 +1764,6 @@
         "set": "bw10",
         "slots": 2,
         "prints": 1
-      },
-      {
-        "set": "bw3",
-        "slots": 2,
-        "prints": 2
       },
       {
         "set": "ex12",
@@ -8824,10 +8824,192 @@
         "style": "random",
         "seed": 93
       },
-      "generated": false,
-      "errors": [
-        "Cannot assemble the full Forretress core under the selected constraints."
-      ]
+      "generated": true,
+      "anchorId": "ecard3-56",
+      "energy": [
+        "Grass"
+      ],
+      "profile": {
+        "pokemon": 12,
+        "trainer": 15,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "issues": [],
+      "flags": [],
+      "selected": [
+        {
+          "id": "dp6-113",
+          "quantity": 4,
+          "name": "Pineco",
+          "key": "Pineco",
+          "set": "dp6",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ecard3-56",
+          "quantity": 3,
+          "name": "Forretress",
+          "key": "Forretress",
+          "set": "ecard3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "SNAPFLORIO-094",
+          "quantity": 1,
+          "name": "Illumina Vespiquen V",
+          "key": "Illumina Vespiquen V",
+          "set": "SNAPFLORIO",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw1-9",
+          "quantity": 2,
+          "name": "Petilil",
+          "key": "Petilil",
+          "set": "bw1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh10-16",
+          "quantity": 2,
+          "name": "Hisuian Lilligant",
+          "key": "Hisuian Lilligant",
+          "set": "swsh10",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-143",
+          "quantity": 2,
+          "name": "Gardenia's Vigor",
+          "key": "Gardenia's Vigor",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex11-105",
+          "quantity": 1,
+          "name": "Holon Energy GL",
+          "key": "Holon Energy GL",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "sm8-187",
+          "quantity": 1,
+          "name": "Net Ball",
+          "key": "Net Ball",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-73",
+          "quantity": 1,
+          "name": "Celio's Network",
+          "key": "Celio's Network",
+          "set": "ex14",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-180",
+          "quantity": 1,
+          "name": "Life Forest ◇",
+          "key": "Life Forest ◇",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw1-99",
+          "quantity": 1,
+          "name": "Pokémon Communication",
+          "key": "Pokémon Communication",
+          "set": "bw1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv6-165",
+          "quantity": 1,
+          "name": "Unfair Stamp",
+          "key": "Unfair Stamp",
+          "set": "sv6",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm5-124",
+          "quantity": 1,
+          "name": "Gardenia",
+          "key": "Gardenia",
+          "set": "sm5",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw1-104",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "bw1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-91",
+          "quantity": 1,
+          "name": "Surprise! Time Machine",
+          "key": "Surprise! Time Machine",
+          "set": "ex7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-84",
+          "quantity": 1,
+          "name": "Pokémon Retriever",
+          "key": "Pokémon Retriever",
+          "set": "ex7",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 0,
+      "fingerprint": "[[\"SNAPFLORIO-094\",\"base1-96\",\"base1-96\",\"bw1-104\",\"bw1-9\",\"bw1-9\",\"bw1-99\",\"dp6-113\",\"dp6-113\",\"dp6-113\",\"dp6-113\",\"ecard3-56\",\"ecard3-56\",\"ecard3-56\",\"ex11-105\",\"ex14-73\",\"ex7-84\",\"ex7-91\",\"sm5-124\",\"sm6-109\",\"sm7-148\",\"sm8-180\",\"sm8-187\",\"sv6-165\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh10-16\",\"swsh10-16\"],[\"Grass\"]]",
+      "nameFingerprint": "[[\"Celio's Network\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Forretress\",\"Forretress\",\"Forretress\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Hisuian Lilligant\",\"Hisuian Lilligant\",\"Holon Energy GL\",\"Illumina Vespiquen V\",\"Lady\",\"Life Forest ◇\",\"Net Ball\",\"Petilil\",\"Petilil\",\"Pineco\",\"Pineco\",\"Pineco\",\"Pineco\",\"Pokémon Communication\",\"Pokémon Retriever\",\"Surprise! Time Machine\",\"Switch\",\"Switch Cart\",\"Tate & Liza\",\"Unfair Stamp\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -15265,14 +15447,14 @@
         "seed": 93
       },
       "generated": true,
-      "anchorId": "xy10-26",
+      "anchorId": "sm3-52",
       "energy": [
         "Psychic"
       ],
       "profile": {
-        "pokemon": 14,
+        "pokemon": 12,
         "trainer": 15,
-        "energy": 1,
+        "energy": 3,
         "basicPokemon": 7
       },
       "issues": [],
@@ -15280,73 +15462,49 @@
         {
           "code": "unclassified",
           "detail": "No verified selection relationship recorded yet; review this card.",
-          "cardId": "xy10-90"
+          "cardId": "sm3-162"
         }
       ],
       "selected": [
         {
-          "id": "xy10-25",
+          "id": "dp1-80",
           "quantity": 4,
-          "name": "Alakazam-EX",
-          "key": "Alakazam-EX",
-          "set": "xy10",
+          "name": "Duskull",
+          "key": "Duskull",
+          "set": "dp1",
           "kind": "pokemon"
         },
         {
-          "id": "xy10-26",
+          "id": "sm3-52",
           "quantity": 3,
-          "name": "M Alakazam-EX",
-          "key": "M Alakazam-EX",
-          "set": "xy10",
+          "name": "Dusclops",
+          "key": "Dusclops",
+          "set": "sm3",
           "kind": "pokemon"
         },
         {
-          "id": "bw3-57",
+          "id": "swsh11-80",
           "quantity": 1,
-          "name": "Litwick",
-          "key": "Litwick",
-          "set": "bw3",
+          "name": "Mimikyu",
+          "key": "Mimikyu",
+          "set": "swsh11",
           "kind": "pokemon"
         },
         {
-          "id": "bw3-59",
-          "quantity": 1,
-          "name": "Lampent",
-          "key": "Lampent",
-          "set": "bw3",
-          "kind": "pokemon"
-        },
-        {
-          "id": "sm8-103",
-          "quantity": 1,
-          "name": "Chandelure",
-          "key": "Chandelure",
-          "set": "sm8",
-          "kind": "pokemon"
-        },
-        {
-          "id": "neo3-11",
+          "id": "swsh2-92",
           "quantity": 2,
-          "name": "Misdreavus",
-          "key": "Misdreavus",
-          "set": "neo3",
+          "name": "Dragapult V",
+          "key": "Dragapult V",
+          "set": "swsh2",
           "kind": "pokemon"
         },
         {
-          "id": "swsh12-64",
+          "id": "swsh2-197",
           "quantity": 2,
-          "name": "Mismagius",
-          "key": "Mismagius",
-          "set": "swsh12",
+          "name": "Dragapult VMAX",
+          "key": "Dragapult VMAX",
+          "set": "swsh2",
           "kind": "pokemon"
-        },
-        {
-          "id": "xy10-90",
-          "quantity": 2,
-          "name": "Alakazam Spirit Link",
-          "key": "Alakazam Spirit Link",
-          "set": "xy10",
-          "kind": "trainer"
         },
         {
           "id": "ex11-106",
@@ -15357,12 +15515,12 @@
           "kind": "energy"
         },
         {
-          "id": "base1-76",
+          "id": "base1-96",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
           "set": "base1",
-          "kind": "trainer"
+          "kind": "energy"
         },
         {
           "id": "sm7-148",
@@ -15370,22 +15528,6 @@
           "name": "Tate & Liza",
           "key": "Tate & Liza",
           "set": "sm7",
-          "kind": "trainer"
-        },
-        {
-          "id": "hgss1-98",
-          "quantity": 1,
-          "name": "Pokémon Communication",
-          "key": "Pokémon Communication",
-          "set": "hgss1",
-          "kind": "trainer"
-        },
-        {
-          "id": "ex16-79",
-          "quantity": 1,
-          "name": "Phoebe's Stadium",
-          "key": "Phoebe's Stadium",
-          "set": "ex16",
           "kind": "trainer"
         },
         {
@@ -15397,27 +15539,27 @@
           "kind": "trainer"
         },
         {
-          "id": "xy10-111",
-          "quantity": 1,
-          "name": "Shauna",
-          "key": "Shauna",
-          "set": "xy10",
+          "id": "swsh35-66",
+          "quantity": 2,
+          "name": "Suspicious Food Tin",
+          "key": "Suspicious Food Tin",
+          "set": "swsh35",
           "kind": "trainer"
         },
         {
-          "id": "base1-91",
+          "id": "ex14-73",
           "quantity": 1,
-          "name": "Bill",
-          "key": "Bill",
-          "set": "base1",
+          "name": "Celio's Network",
+          "key": "Celio's Network",
+          "set": "ex14",
           "kind": "trainer"
         },
         {
-          "id": "ex2-89",
+          "id": "SNAPFLORIO-113",
           "quantity": 1,
-          "name": "Wally's Training",
-          "key": "Wally's Training",
-          "set": "ex2",
+          "name": "Flower Garden",
+          "key": "Flower Garden",
+          "set": "SNAPFLORIO",
           "kind": "trainer"
         },
         {
@@ -15429,33 +15571,73 @@
           "kind": "trainer"
         },
         {
-          "id": "swsh35-66",
+          "id": "ex2-89",
           "quantity": 1,
-          "name": "Suspicious Food Tin",
-          "key": "Suspicious Food Tin",
-          "set": "swsh35",
+          "name": "Wally's Training",
+          "key": "Wally's Training",
+          "set": "ex2",
           "kind": "trainer"
         },
         {
-          "id": "swsh11-153",
+          "id": "swsh1-163",
           "quantity": 1,
-          "name": "Arezu",
-          "key": "Arezu",
-          "set": "swsh11",
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
           "kind": "trainer"
         },
         {
-          "id": "ex7-84",
+          "id": "ex6-98",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Prof. Oak's Research",
+          "key": "Prof. Oak's Research",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv6-165",
+          "quantity": 1,
+          "name": "Unfair Stamp",
+          "key": "Unfair Stamp",
+          "set": "sv6",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm3-164",
+          "quantity": 1,
+          "name": "Multi Switch",
+          "key": "Multi Switch",
+          "set": "sm3",
+          "kind": "trainer"
+        },
+        {
+          "id": "dp1-119",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "dp1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex7-91",
+          "quantity": 1,
+          "name": "Surprise! Time Machine",
+          "key": "Surprise! Time Machine",
           "set": "ex7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm3-162",
+          "quantity": 1,
+          "name": "Choice Band",
+          "key": "Choice Band",
+          "set": "sm3",
           "kind": "trainer"
         }
       ],
-      "reviewSlots": 2,
-      "fingerprint": "[[\"base1-76\",\"base1-76\",\"base1-91\",\"bw3-57\",\"bw3-59\",\"ex11-106\",\"ex16-79\",\"ex2-89\",\"ex7-84\",\"hgss1-98\",\"neo3-11\",\"neo3-11\",\"sm7-148\",\"sm8-103\",\"swsh11-153\",\"swsh12-64\",\"swsh12-64\",\"swsh3-159\",\"swsh35-66\",\"swsh6-140\",\"xy10-111\",\"xy10-25\",\"xy10-25\",\"xy10-25\",\"xy10-25\",\"xy10-26\",\"xy10-26\",\"xy10-26\",\"xy10-90\",\"xy10-90\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Alakazam Spirit Link\",\"Alakazam Spirit Link\",\"Alakazam-EX\",\"Alakazam-EX\",\"Alakazam-EX\",\"Alakazam-EX\",\"Arezu\",\"Bill\",\"Bird Keeper\",\"Chandelure\",\"Fog Crystal\",\"Holon Energy WP\",\"Lampent\",\"Litwick\",\"M Alakazam-EX\",\"M Alakazam-EX\",\"M Alakazam-EX\",\"Misdreavus\",\"Misdreavus\",\"Mismagius\",\"Mismagius\",\"Phoebe's Stadium\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Pokémon Communication\",\"Pokémon Retriever\",\"Shauna\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Wally's Training\"],[\"Psychic\"]]"
+      "reviewSlots": 1,
+      "fingerprint": "[[\"SNAPFLORIO-113\",\"base1-96\",\"base1-96\",\"dp1-119\",\"dp1-80\",\"dp1-80\",\"dp1-80\",\"dp1-80\",\"ex11-106\",\"ex14-73\",\"ex2-89\",\"ex6-98\",\"ex7-91\",\"sm3-162\",\"sm3-164\",\"sm3-52\",\"sm3-52\",\"sm3-52\",\"sm7-148\",\"sv6-165\",\"swsh1-163\",\"swsh11-80\",\"swsh2-197\",\"swsh2-197\",\"swsh2-92\",\"swsh2-92\",\"swsh3-159\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\"],[\"Psychic\"]]",
+      "nameFingerprint": "[[\"Bird Keeper\",\"Celio's Network\",\"Choice Band\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dragapult V\",\"Dragapult V\",\"Dragapult VMAX\",\"Dragapult VMAX\",\"Dusclops\",\"Dusclops\",\"Dusclops\",\"Duskull\",\"Duskull\",\"Duskull\",\"Duskull\",\"Evolution Incense\",\"Flower Garden\",\"Fog Crystal\",\"Holon Energy WP\",\"Mimikyu\",\"Multi Switch\",\"Prof. Oak's Research\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Switch\",\"Tate & Liza\",\"Unfair Stamp\",\"Wally's Training\"],[\"Psychic\"]]"
     },
     {
       "case": {

@@ -563,12 +563,38 @@ function selectionReport(result,options={}){
  const entries=[...byId.values()];
  return {schema:1,kind:'final-deck-evidence',anchorId:anchor?.id||null,theme,energyTypes:energy.slice(),entries,reviewIds:entries.filter(e=>e.reasons.some(r=>['unsupported','missing-dependency','unclassified','compatible-attacker'].includes(r.role))).map(e=>e.cardId)};
 }
+// Retry only fresh automatic decks. Preserve all user filters and the
+// original failure; a failed core is excluded from subsequent core choices,
+// never from the support/evolution pool. Nested legacy rescues cannot start
+// another outer retry loop.
 function buildDeck(rows,options={}){
- const result=buildDeckInternal(rows,options);
- if(result?.ok&&!result.selectionReport)result.selectionReport=selectionReport(result,options);
+ const automatic=!options.focusCardId&&!options.cards?.length&&!options._coreRecoveryChild;
+ const failures=[],failedKeys=new Set();
+ const limit=automatic?4:1;
+ let result,attemptCount=0;
+ for(let i=0;i<limit;i++){
+   attemptCount++;
+   const attempt={};
+   const opts={...options,_coreRecoveryChild:true,_failedCoreKeys:[...(options._failedCoreKeys||[]),...failedKeys]};
+   if(i&&options.randomSeed!=null)opts.randomSeed=(Number(options.randomSeed)+9973*i)>>>0;
+   result=buildDeckInternal(rows,opts,attempt);
+   if(result?.ok){
+     if(failures.length)result.generationRecovery={attempts:i+1,failedCores:failures};
+     if(!result.selectionReport)result.selectionReport=selectionReport(result,options);
+     return result;
+   }
+   if(!automatic||!attempt.featuredId)break;
+   const keys=[attempt.featuredId,attempt.anchorId].filter(Boolean).map(id=>archetypeKey(classic.cardById(id)));
+   if(keys.every(key=>failedKeys.has(key)))break;
+   keys.forEach(key=>failedKeys.add(key));
+   failures.push({featuredId:attempt.featuredId,anchorId:attempt.anchorId,errors:[...(result.errors||[])]});
+ }
+ if(automatic&&failures.length){
+   result={...result,errors:[...new Set([...failures[0].errors,...(result.errors||[])])],generationRecovery:{attempts:attemptCount,failedCores:failures}};
+ }
  return result;
 }
-function buildDeckInternal(rows,options={}){
+function buildDeckInternal(rows,options={},attempt={}){
  const rarityFocus=RARITY_FOCUS.some(r=>r.id===options.rarityFocus)?options.rarityFocus:'any',basicOnly=options.basicOnly===true,theme=CLASSIC_THEMES.some(t=>t.id===options.theme)?options.theme:'any';
  const style=options.style==='random'?'random':'competitive',owned=ownedMap(rows),allowedSets=(options.sets||SET_IDS).filter(s=>SET_IDS.includes(s)),scope=allowedSets.length?allowedSets:SET_IDS,pool=classic.CARDS.filter(c=>allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&c.id!=='swsh4-66'&&Number(owned.get(c.id)||0)>0),pokemonPool=pool.filter(c=>c.kind==='pokemon'),evolutionPool=pool.filter(c=>c.kind==='pokemon'||isEvolutionFossil(c));
  if(scope.length===1&&scope[0]==='sv7'&&!classic.SETS.find(s=>s.id==='sv7')?.complete)return fail('Stellar Crown is partially implemented. Select another set alongside it.');
@@ -704,6 +730,8 @@ function buildDeckInternal(rows,options={}){
    else return fail(`Cannot build around ${focus.name} with the selected Energy types, owned cards and sets.`);
  }
  // Type selection applies to the featured family, not its Colorless supports.
+ const failedCoreKeys=new Set(options._failedCoreKeys||[]),freshCore=c=>!failedCoreKeys.has(archetypeKey(c));
+ if(!focus)candidates=candidates.filter(freshCore);
  const coreScores=new Map();
  const computeCoreScore=c=>pokemonScore(c,evolutionPool)+synergy.pokemonThemeScore(c,theme)*4+
    (requested.length?effectiveTypes(c).includes(requested[0])?240:effectiveTypes(c).some(type=>requested.includes(type))?120:conditionalAttackTypes(c).some(type=>requested.includes(type))?100:0:0);
@@ -714,13 +742,13 @@ function buildDeckInternal(rows,options={}){
  if(theme!=='any'&&!focus)candidates=candidates.filter(c=>synergy.pokemonThemeScore(c,theme)>0);
  let featured=null,main=candidates[0],mainLine=[];
  if(style==='random'&&!focus){
-   let roster=pokemonPool.filter(c=>isEligible(c)&&matchesRarity(c,rarityFocus,basicOnly)&&(basicOnly||canFinishInPool(c))&&(theme==='any'||synergy.pokemonThemeScore(c,theme)>0));
+   let roster=pokemonPool.filter(c=>freshCore(c)&&isEligible(c)&&matchesRarity(c,rarityFocus,basicOnly)&&(basicOnly||canFinishInPool(c))&&(theme==='any'||synergy.pokemonThemeScore(c,theme)>0));
    // Exclusions only affect the *next main Pokémon*, never its legal support.
    const fresh=roster.filter(c=>!excluded.has(archetypeKey(c)));
    if(fresh.length)roster=fresh;
    if(!roster.length)return fail('No owned, playable Pokémon matches the selected Classic Energy types.');
    featured=roster[Math.floor(random()*roster.length)];
-   mainLine=completeLineFor(featured,candidates,evolutionPool,(strictStatus||strictDenial||strictExhaustion||strictCopy)?directTheme:undefined);
+   mainLine=completeLineFor(featured,candidates,evolutionPool,c=>freshCore(c)&&(!(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)||directTheme(c)));
    main=mainLine[mainLine.length-1]||featured;
  }else{
    let selectable=candidates.filter(c=>!excluded.has(archetypeKey(c)));
@@ -764,6 +792,7 @@ function buildDeckInternal(rows,options={}){
  // the player filters by the final Pokémon's single displayed type (e.g.
  // Neo Scyther Grass -> Scizor Metal, Pupitar Fighting -> Tyranitar Darkness).
  // Never grant that second type to an unrelated support attacker.
+ attempt.featuredId=(featured||main).id;attempt.anchorId=main.id;
  const mainRoot=familyRoot(main,evolutionPool),lineEnergy=familyEssentialTypes(mainLine),selectedTypes=[...new Set([...requestedEnergy,...lineEnergy])];
  // Conditional attack payoffs require actual attached Basic Energy. Typhlosion
  // δ has a Psychic attack cost, but Burning Ball only Burns with two Fire.
@@ -2228,7 +2257,7 @@ function buildDeckInternal(rows,options={}){
        }
      }
    }
-   if(!strictExhaustion&&!strictCopy){
+   if(!(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)){
    const xy1Recovery=rescueXY1Deck(rows,{...options,sets:scope});
    if(xy1Recovery?.ok)return xy1Recovery;
    const xy2Recovery=rescueXY2Deck(rows,{...options,sets:scope});
@@ -2242,7 +2271,7 @@ function buildDeckInternal(rows,options={}){
    // compatible fillers. Retry distinct archetypes rather than handing back an
    // incomplete deck when other owned families could form a legal deck.
    const depth=Number(options._retryDepth||0);
-   if(!focus&&depth<6){
+   if(!focus&&depth<6&&!(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)){
      const next=buildDeck(rows,{...options,_retryDepth:depth+1,randomSeed:Number(options.randomSeed||1)+9973*(depth+1),excludeArchetypes:[...excluded,archetypeKey(featured||main)]});
      if(next.ok)return next;
    }
