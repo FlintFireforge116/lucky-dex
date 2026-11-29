@@ -339,6 +339,47 @@
     "abilities": []
   },
   {
+    "id": "sv7-11",
+    "number": "11",
+    "name": "Eldegoss",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/11.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/11_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Gossifleur",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Breezy Gift",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put this Pokémon and all attached cards into your deck. If you do, search your deck for up to 3 cards and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Leafage",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-12",
     "number": "12",
     "name": "Applin",
@@ -2106,6 +2147,48 @@
     "abilities": []
   },
   {
+    "id": "sv7-65",
+    "number": "65",
+    "name": "Alcremie",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/65.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/65_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Milcery",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Colorful Confection",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 5 Pokémon that are the same type as any Basic Energy attached to this Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Magical Shot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-66",
     "number": "66",
     "name": "Fidough",
@@ -2145,6 +2228,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-67",
+    "number": "67",
+    "name": "Dachsbun ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv7/67.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/67_hires.png",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Fidough",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wonder Shine",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Time to Chow Down",
+        "type": "Ability",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may heal all damage from each of your Evolution Pokémon. If you healed any damage in this way, discard all Energy from those Pokémon."
+      }
+    ]
   },
   {
     "id": "sv7-68",
@@ -3470,6 +3594,50 @@
         ],
         "damage": "30",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-104",
+    "number": "104",
+    "name": "Melmetal",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/104.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/104_hires.png",
+    "hp": 160,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Meltan",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Wrack Down",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Reforged Axe",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "250",
+        "text": "Before doing damage, discard all Pokémon Tools from this Pokémon. If you can't discard any, this attack does nothing."
       }
     ],
     "abilities": []
@@ -5065,6 +5233,47 @@
     "abilities": []
   },
   {
+    "id": "sv7-160",
+    "number": "160",
+    "name": "Dachsbun ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/160.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/160_hires.png",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Fidough",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wonder Shine",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Time to Chow Down",
+        "type": "Ability",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may heal all damage from each of your Evolution Pokémon. If you healed any damage in this way, discard all Energy from those Pokémon."
+      }
+    ]
+  },
+  {
     "id": "sv7-161",
     "number": "161",
     "name": "Medicham ex",
@@ -5270,6 +5479,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-169",
+    "number": "169",
+    "name": "Dachsbun ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/169.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/169_hires.png",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Fidough",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wonder Shine",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Time to Chow Down",
+        "type": "Ability",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may heal all damage from each of your Evolution Pokémon. If you healed any damage in this way, discard all Energy from those Pokémon."
+      }
+    ]
   },
   {
     "id": "sv7-170",
