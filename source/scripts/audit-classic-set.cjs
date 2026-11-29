@@ -327,6 +327,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv4'&&card.effect?.rule==='sv4Sada'){const own=s.sides[side];own.bench[0].cardId='sv4-86';own.bench[0].stack=['sv4-86'];own.energyDiscard={Psychic:1};}
     if(card.id==='sv5-77'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv5-96';own.bench[0].stack=['sv5-96'];own.bench[0].damage=100;}
     if(card.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
+    if(card.setId==='sv7'&&card.name==='Kofu')s.sides[side].hand.push({cardId:'sv7-2',uid:'audit-kofu-1'},{cardId:'sv7-4',uid:'audit-kofu-2'});
     if(card.setId==='sv5'&&card.name==="Morty's Conviction")s.sides[side].hand.push({cardId:'sv5-1',uid:'audit-morty-payment'});
     // Scream is legal only on the second player's opening turn.
     if(card.setId==='sv6'&&card.attacks?.[ix]?.name==='Scream'){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;s.sides[s.firstSide].turnCount=1;}

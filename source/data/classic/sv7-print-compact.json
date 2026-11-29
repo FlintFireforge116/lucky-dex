@@ -117,6 +117,88 @@
     "abilities": []
   },
   {
+    "id": "sv7-6",
+    "number": "6",
+    "name": "Cradily",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/6.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/6_hires.png",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Lileep",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Miasma Wind",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "100×",
+        "text": "This attack does 100 damage for each Special Condition affecting your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Selective Slime",
+        "type": "Ability",
+        "text": "Once during your turn, you may flip a coin. If heads, choose Burned, Confused, or Poisoned. Your opponent's Active Pokémon is now affected by that Special Condition."
+      }
+    ]
+  },
+  {
+    "id": "sv7-7",
+    "number": "7",
+    "name": "Carnivine",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/7.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/7_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Nosh",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Heal 40 damage from this Pokémon."
+      },
+      {
+        "name": "Loom Over",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130-",
+        "text": "This attack does 10 less damage for each damage counter on this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-9",
     "number": "9",
     "name": "Grubbin",
@@ -248,6 +330,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-14",
+    "number": "14",
+    "name": "Hydrapple ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv7/14.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/14_hires.png",
+    "hp": 330,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dipplin",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Syrup Storm",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "This attack does 30 more damage for each Grass Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ripening Charge",
+        "type": "Ability",
+        "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon."
+      }
+    ]
   },
   {
     "id": "sv7-15",
@@ -1223,6 +1346,39 @@
     "abilities": []
   },
   {
+    "id": "sv7-54",
+    "number": "54",
+    "name": "Togedemaru",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/54.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/54_hires.png",
+    "hp": 80,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electrifying Chance",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "30",
+        "text": "If you have exactly 1 Prize card remaining, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-55",
     "number": "55",
     "name": "Zeraora",
@@ -1659,6 +1815,41 @@
     "abilities": []
   },
   {
+    "id": "sv7-71",
+    "number": "71",
+    "name": "Iron Boulder",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/71.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/71_hires.png",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Adjusted Horn",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": "If you don't have the same number of cards in your hand as your opponent, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-72",
     "number": "72",
     "name": "Cubone",
@@ -1870,6 +2061,51 @@
     "abilities": []
   },
   {
+    "id": "sv7-80",
+    "number": "80",
+    "name": "Medicham ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv7/80.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/80_hires.png",
+    "hp": 260,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Meditite",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Chi-Atsu",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put damage counters on your opponent's Active Pokémon until its remaining HP is 50."
+      },
+      {
+        "name": "Yoga Kick",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "190",
+        "text": "This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-81",
     "number": "81",
     "name": "Riolu",
@@ -1982,6 +2218,39 @@
     "abilities": []
   },
   {
+    "id": "sv7-84",
+    "number": "84",
+    "name": "Mienshao",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/84.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/84_hires.png",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Mienfoo",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Roundhouse",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "30+",
+        "text": "If your opponent has 5 or fewer cards in their hand, this attack does 60 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-85",
     "number": "85",
     "name": "Pancham",
@@ -2068,6 +2337,90 @@
     "abilities": []
   },
   {
+    "id": "sv7-88",
+    "number": "88",
+    "name": "Falinks",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/88.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/88_hires.png",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Form Ranks",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "All-Out Attack",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon used Form Ranks during your last turn, this attack does 90 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-89",
+    "number": "89",
+    "name": "Garganacl ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv7/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/89_hires.png",
+    "hp": 340,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Naclstack",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Block Hammer",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": "During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Salty Body",
+        "type": "Ability",
+        "text": "This Pokémon can't be affected by any Special Conditions."
+      }
+    ]
+  },
+  {
     "id": "sv7-90",
     "number": "90",
     "name": "Koraidon",
@@ -2139,6 +2492,49 @@
           "Colorless"
         ],
         "damage": "30",
+        "text": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-92",
+    "number": "92",
+    "name": "Swalot",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/92.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/92_hires.png",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Gulpin",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Devouring Mouth",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10+",
+        "text": "If this Pokémon has more Energy attached than your opponent's Active Pokémon, this attack does 160 more damage."
+      },
+      {
+        "name": "Venomous Hit",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
         "text": "Your opponent's Active Pokémon is now Poisoned."
       }
     ],
@@ -2590,6 +2986,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-107",
+    "number": "107",
+    "name": "Archaludon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/107.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/107_hires.png",
+    "hp": 180,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Duraludon",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Iron Blaster",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Metal Bridge",
+        "type": "Ability",
+        "text": "All of your Pokémon that have Metal Energy attached have no Retreat Cost."
+      }
+    ]
   },
   {
     "id": "sv7-108",
@@ -3098,6 +3535,22 @@
     "abilities": []
   },
   {
+    "id": "sv7-138",
+    "number": "138",
+    "name": "Kofu",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/138.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/138_hires.png",
+    "rules": [
+      "Put 2 cards from your hand on the bottom of your deck in any order. If you put 2 cards on the bottom of your deck in this way, draw 4 cards. (If you can't put 2 cards from your hand on the bottom of your deck, you can't use this card.)",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv7-139",
     "number": "139",
     "name": "Lacey",
@@ -3432,6 +3885,88 @@
     "abilities": []
   },
   {
+    "id": "sv7-155",
+    "number": "155",
+    "name": "Archaludon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/155.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/155_hires.png",
+    "hp": 180,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Duraludon",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Iron Blaster",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Metal Bridge",
+        "type": "Ability",
+        "text": "All of your Pokémon that have Metal Energy attached have no Retreat Cost."
+      }
+    ]
+  },
+  {
+    "id": "sv7-156",
+    "number": "156",
+    "name": "Hydrapple ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/156.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/156_hires.png",
+    "hp": 330,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dipplin",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Syrup Storm",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "This attack does 30 more damage for each Grass Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ripening Charge",
+        "type": "Ability",
+        "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon."
+      }
+    ]
+  },
+  {
     "id": "sv7-157",
     "number": "157",
     "name": "Cinderace ex",
@@ -3479,6 +4014,67 @@
     "abilities": []
   },
   {
+    "id": "sv7-161",
+    "number": "161",
+    "name": "Medicham ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/161.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/161_hires.png",
+    "hp": 260,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Meditite",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Chi-Atsu",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put damage counters on your opponent's Active Pokémon until its remaining HP is 50."
+      },
+      {
+        "name": "Yoga Kick",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "190",
+        "text": "This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-165",
+    "number": "165",
+    "name": "Kofu",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/165.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/165_hires.png",
+    "rules": [
+      "Put 2 cards from your hand on the bottom of your deck in any order. If you put 2 cards on the bottom of your deck in this way, draw 4 cards. (If you can't put 2 cards from your hand on the bottom of your deck, you can't use this card.)",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv7-166",
     "number": "166",
     "name": "Lacey",
@@ -3492,6 +4088,47 @@
     "rules": [
       "Shuffle your hand into your deck. Then, draw 4 cards. If your opponent has 3 or fewer Prize cards remaining, draw 8 cards instead.",
       "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv7-167",
+    "number": "167",
+    "name": "Hydrapple ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/167.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/167_hires.png",
+    "hp": 330,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dipplin",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Syrup Storm",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "This attack does 30 more damage for each Grass Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ripening Charge",
+        "type": "Ability",
+        "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon."
+      }
     ]
   },
   {
