@@ -72,7 +72,7 @@
      if(!legal.ok||(dpOnly?!everyPokemonPlayable:profile.missingEnergyTypes.length>0)||!matchesChosenType)continue;
      if(result.cards.some(id=>!builder.allowedInSetPool(classic.cardById(id),allowed)))continue;
      const archetype=String(result.strategy.match(/· ([^·]+) core/)?.[1]||'Classic TCG').trim();
-     return {ok:true,type,rarityFocus,basicOnly,theme,cards:result.cards.slice(),energyTypes:energy.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${type} · ${archetype}`};
+     return {ok:true,type,rarityFocus,basicOnly,theme,cards:result.cards.slice(),selectionReport:result.selectionReport,energyTypes:energy.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${type} · ${archetype}`};
    }
    // Celebrations has only 25 prints. Preserve the primary type and
    // use a second type in this exact set-local pool when necessary.
@@ -87,7 +87,7 @@
          if(!result.ok||!classic.validateDeck(result.cards).ok||decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes.length)continue;
          if(!result.cards.some(id=>classic.cardById(id)?.types?.includes(primary))||result.cards.some(id=>!builder.allowedInSetPool(classic.cardById(id),allowed)))continue;
          const archetype=allowed[0]==='sv3'?'Obsidian Flames mixed core':allowed[0]==='sv2'?'Paldea Evolved mixed core':allowed[0]==='swsh12pt5gg'?'Galarian Gallery mixed core':'Celebrations mixed core';
-         return {ok:true,type:primary,rarityFocus,basicOnly,theme,cards:result.cards.slice(),energyTypes:result.energyTypes.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${primary} · ${archetype}`};
+         return {ok:true,type:primary,rarityFocus,basicOnly,theme,cards:result.cards.slice(),selectionReport:result.selectionReport,energyTypes:result.energyTypes.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${primary} · ${archetype}`};
        }
      }
    }
@@ -101,7 +101,7 @@
      const rescued=rescue?.(ALL_PLAYABLE,{sets:allowed,types:[type],rarityFocus,basicOnly,theme});
      if(rescued?.ok&&classic.validateDeck(rescued.cards).ok&&
         !decks.analyzeDeck(rescued.cards,rescued.energyTypes).missingEnergyTypes.length){
-       return {ok:true,type,rarityFocus,basicOnly,theme,cards:rescued.cards.slice(),
+       return {ok:true,type,rarityFocus,basicOnly,theme,cards:rescued.cards.slice(),selectionReport:builder.selectionReport(rescued),
          energyTypes:rescued.energyTypes.slice(),sets:allowed.slice(),
          archetype:allowed[0]==='bw11'?'Legendary Treasures complete family':'Plasma Blast complete family',
          archetypeKey:rescued.archetypeKey,

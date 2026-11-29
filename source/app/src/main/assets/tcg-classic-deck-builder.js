@@ -488,7 +488,77 @@ function rescueBW10Deck(rows,options={}){
   focusCardId:core[0][0],strategy:'BW10 verified '+type+' complete-family recovery'};
 }
 const CLASSIC_THEMES=Object.freeze([...synergy.THEMES,{id:'spread',label:'Spread / damage counters'},{id:'energy-denial',label:'Energy denial'},{id:'mill',label:'Mill / deck depletion'},{id:'hand-disruption',label:'Hand disruption'},{id:'attack-copy',label:'Attack copying'}]);
+// Explain the final selected list, not speculative candidate scores. This is
+// an evidence report, not a causal trace of the greedy search or a win rate.
+function selectionReport(result,options={}){
+ const counts=new Map(),retained=new Map();
+ for(const id of result.cards||[])counts.set(id,(counts.get(id)||0)+1);
+ for(const id of Array.isArray(options.cards)?options.cards:[])retained.set(id,(retained.get(id)||0)+1);
+ const selected=[...counts.keys()].map(classic.cardById).filter(Boolean),energy=result.energyTypes||[],plan=result.plan||{},theme=plan.theme||'any';
+ const anchor=classic.cardById(plan.anchorId||result.focusCardId),ctx=synergy.context((result.cards||[]).map(classic.cardById).filter(Boolean),energy,theme,anchor);
+ const byId=new Map(selected.map(c=>[c.id,{cardId:c.id,name:c.name,quantity:counts.get(c.id),retainedQuantity:Math.min(counts.get(c.id),retained.get(c.id)||0),reasons:[]}]));
+ function reason(id,role,detail,related=[]){const entry=byId.get(id);if(!entry)return;const relatedIds=[...new Set(related)].filter(x=>x!==id&&byId.has(x));if(!entry.reasons.some(r=>r.role===role&&r.detail===detail&&r.relatedIds.join('|')===relatedIds.join('|')))entry.reasons.push({role,detail,relatedIds});}
+ const name=id=>classic.cardById(id)?.name||id;
+ if(anchor)reason(anchor.id,'anchor',plan.anchorId?'Main Pokémon of this generated strategy.':'Featured Pokémon reported by the fallback builder.');
+ if(result.focusCardId&&result.focusCardId!==anchor?.id)reason(result.focusCardId,'featured','Featured card requested or reported by the builder.',[anchor?.id]);
+ for(const c of selected.filter(c=>c.kind==='pokemon')){
+   const line=familyLine(c,selected);if(line.length>1)for(const p of line.slice(0,-1))reason(p.id,'evolution','Selected evolution prerequisite for '+c.name+'.',[c.id]);
+   for(const p of selected.filter(p=>p.kind==='pokemon'&&babyEvolutionTargets(c).includes(classicCardName(p.name))))reason(p.id,'baby-partner','Compatible Baby Evolution target for '+c.name+'.',[c.id]);
+   const m=synergy.metadata(c);
+   for(const n of [...m.requiredPartnerNames,...m.requiredTrainerNames]){
+     const ids=selected.filter(p=>p.name===n).map(p=>p.id);
+     for(const id of ids)reason(id,'named-dependency','Named requirement of '+c.name+'.',[c.id]);
+     if(!ids.length)reason(c.id,'missing-dependency','Missing named requirement: '+n+'.');
+   }
+   if(['sleep','poison','burn','paralysis'].includes(theme)){
+     if(m.inflicts.includes(theme))reason(c.id,'status-source','Audited '+theme+' infliction route.');
+     if(m.payoffs.includes(theme))reason(c.id,'status-payoff','Audited '+theme+' payoff route.');
+     if(m.conditionalInflicts.includes(theme))reason(c.id,'conditional-status','Conditional '+theme+' infliction route; activation is not guaranteed.');
+   }
+ }
+ for(const p of [...(plan.resourceEngines||[]),...(plan.discardEngines||[])]){
+   if(!byId.has(p.anchor)||!byId.has(p.accelerator)||!p.prerequisites.every(id=>byId.has(id))||!p.sources.some(id=>byId.has(id)))continue;
+   reason(p.accelerator,'energy-accelerator',p.type+' Energy acceleration'+(p.benchOnly?' onto the Bench':'')+' for '+name(p.anchor)+'.',[p.anchor,...p.sources,...(p.outlets||[])]);
+   for(const id of p.sources)reason(id,'energy-supply','Provides '+p.type+' Energy to the acceleration engine.',[p.accelerator,p.anchor]);
+   for(const id of p.outlets||[])reason(id,'discard-outlet','Feeds the '+p.type+' discard engine.',[p.accelerator,p.anchor]);
+   for(const id of p.prerequisites)reason(id,'engine-prerequisite','Evolution prerequisite of the Energy accelerator.',[p.accelerator]);
+ }
+ for(const p of plan.trainerResourceEngines||[]){
+   reason(p.cardId,'trainer-engine',p.type+' Energy from '+p.source+'; compatible resource package identified.',[...p.sources,...p.outlets]);
+   for(const id of p.sources)reason(id,'energy-supply','Supplies '+p.type+' Energy for '+name(p.cardId)+'.',[p.cardId]);
+   for(const id of p.outlets)reason(id,'discard-outlet','Feeds '+name(p.cardId)+"'s discard engine.",[p.cardId]);
+ }
+ for(const [key,role,label] of [['teamSupport','team-support','Team support'],['mobilitySupport','mobility','Mobility support'],['knockoutSupport','revenge-support','Knockout/revenge support'],['defensiveSupport','defensive-support','Defensive support'],['complementaryRoles','retreat-control','Complementary retreat control']]){
+   for(const p of plan[key]||[])reason(p.cardId,role,label+' ('+(p.role||p.benefit||'audited route')+').',[p.recipientId||anchor?.id]);
+ }
+ for(const [key,label] of [['spread','Spread'],['denial','Energy denial'],['exhaustion','Resource disruption']]){
+   for(const p of plan[key]?.routes||[])reason(p.cardId,key+'-'+p.role,label+' route: '+p.role+(p.attack?' · '+p.attack:'')+'.');
+   for(const p of plan[key]?.links||[]){const target=p.payoffId||p.lockId;reason(p.sourceId,key+'-enabler','Supports '+name(target)+' via '+p.role+'.',[target]);reason(target,key+'-payoff','Benefits from '+name(p.sourceId)+'.',[p.sourceId]);}
+ }
+ for(const p of plan.attackCopy?.routes||[])reason(p.cardId,'attack-donor','Copyable attack: '+p.attack+' ('+p.damage+' damage, '+p.route.source+' donor).',[plan.attackCopy.anchor]);
+ for(const id of plan.attackCopy?.outlets||[])if(plan.attackCopy.routes.some(r=>r.route.source==='discard'))reason(id,'copy-outlet','Discard outlet for attack donors.',plan.attackCopy.routes.filter(r=>r.route.source==='discard').map(r=>r.cardId));
+ for(const c of selected){
+   const entry=byId.get(c.id),m=synergy.metadata(c);
+   if(entry.retainedQuantity)reason(c.id,'retained',entry.retainedQuantity+' copy/copies matched the existing draft; not necessarily newly chosen.');
+   if(c.kind==='trainer'&&!isEvolutionFossil(c)){
+     if(synergy.trainerScore(c,ctx)===-Infinity)reason(c.id,'unsupported','Shared final-deck scoring rejects this Trainer; review its requirements.');
+     else if(m.roles.length)reason(c.id,'trainer-role','Recognised Trainer roles: '+m.roles.join(', ')+'. Potential support, not an activation guarantee.');
+   }
+   if(c.specialEnergy){const recipients=selected.filter(p=>p.kind==='pokemon'&&synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&Number.isFinite(synergy.generalSpecialEnergyScore(c,p)));if(recipients.length)reason(c.id,'special-energy-payoff','Compatible physical Special Energy for an audited payoff.',recipients.map(p=>p.id));}
+   if(!entry.reasons.length||entry.reasons.every(r=>r.role==='retained')){
+     if(c.kind==='pokemon'&&(c.attacks||[]).some(a=>!a.gxAttack&&!a.vstarPower&&[...String(a.cost||'')].every(k=>k==='C'||energy.includes(CODE_TO_TYPE[k]))))reason(c.id,'compatible-attacker','At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.');
+     else reason(c.id,'unclassified','No verified selection relationship recorded yet; review this card.');
+   }
+ }
+ const entries=[...byId.values()];
+ return {schema:1,kind:'final-deck-evidence',anchorId:anchor?.id||null,theme,energyTypes:energy.slice(),entries,reviewIds:entries.filter(e=>e.reasons.some(r=>['unsupported','missing-dependency','unclassified','compatible-attacker'].includes(r.role))).map(e=>e.cardId)};
+}
 function buildDeck(rows,options={}){
+ const result=buildDeckInternal(rows,options);
+ if(result?.ok&&!result.selectionReport)result.selectionReport=selectionReport(result,options);
+ return result;
+}
+function buildDeckInternal(rows,options={}){
  const rarityFocus=RARITY_FOCUS.some(r=>r.id===options.rarityFocus)?options.rarityFocus:'any',basicOnly=options.basicOnly===true,theme=CLASSIC_THEMES.some(t=>t.id===options.theme)?options.theme:'any';
  const style=options.style==='random'?'random':'competitive',owned=ownedMap(rows),allowedSets=(options.sets||SET_IDS).filter(s=>SET_IDS.includes(s)),scope=allowedSets.length?allowedSets:SET_IDS,pool=classic.CARDS.filter(c=>allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&c.id!=='swsh4-66'&&Number(owned.get(c.id)||0)>0),pokemonPool=pool.filter(c=>c.kind==='pokemon'),evolutionPool=pool.filter(c=>c.kind==='pokemon'||isEvolutionFossil(c));
  if(scope.length===1&&scope[0]==='sv7'&&!classic.SETS.find(s=>s.id==='sv7')?.complete)return fail('Stellar Crown is partially implemented. Select another set alongside it.');
@@ -2283,6 +2353,7 @@ function buildDeck(rows,options={}){
  const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).boardRequirement||synergy.metadata(c).ownerRequirement||synergy.metadata(c).trainerTargetRequirement||synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
+ plan.anchorId=main.id;
  plan.energyDemand=anchorDemand;
  if(theme==='attack-copy'){
    plan.attackCopy=synergy.copyReport(cards.map(classic.cardById),main,finalEnergy);
@@ -2350,5 +2421,5 @@ function buildDeck(rows,options={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,selectionReport,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
