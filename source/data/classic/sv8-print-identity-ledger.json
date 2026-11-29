@@ -67,7 +67,7 @@
   {
     "id": "sv8-14",
     "name": "Rabsca",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-15",
@@ -122,12 +122,12 @@
   {
     "id": "sv8-25",
     "name": "Volcarona",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-26",
     "name": "Oricorio",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-27",
@@ -137,7 +137,7 @@
   {
     "id": "sv8-28",
     "name": "Centiskorch",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-29",
@@ -232,7 +232,7 @@
   {
     "id": "sv8-47",
     "name": "Cryogonal",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-48",
@@ -417,7 +417,7 @@
   {
     "id": "sv8-84",
     "name": "Espurr",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-85",
@@ -432,7 +432,7 @@
   {
     "id": "sv8-87",
     "name": "Dedenne",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-88",
@@ -442,7 +442,7 @@
   {
     "id": "sv8-89",
     "name": "Oricorio",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-90",
@@ -482,7 +482,7 @@
   {
     "id": "sv8-97",
     "name": "Gimmighoul",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-98",
@@ -522,7 +522,7 @@
   {
     "id": "sv8-105",
     "name": "Vibrava",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-106",
@@ -552,7 +552,7 @@
   {
     "id": "sv8-111",
     "name": "Passimian",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-112",
@@ -637,7 +637,7 @@
   {
     "id": "sv8-128",
     "name": "Klefki",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-129",
@@ -687,17 +687,17 @@
   {
     "id": "sv8-138",
     "name": "Applin",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-139",
     "name": "Flapple",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-140",
     "name": "Appletun",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-141",
@@ -762,7 +762,7 @@
   {
     "id": "sv8-153",
     "name": "Braviary",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-154",
@@ -772,7 +772,7 @@
   {
     "id": "sv8-155",
     "name": "Heliolisk",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-156",
@@ -792,7 +792,7 @@
   {
     "id": "sv8-159",
     "name": "Cyclizar ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-160",
@@ -1027,7 +1027,7 @@
   {
     "id": "sv8-206",
     "name": "Vibrava",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-207",
@@ -1047,12 +1047,12 @@
   {
     "id": "sv8-210",
     "name": "Flapple",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-211",
     "name": "Appletun",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-212",
@@ -1067,7 +1067,7 @@
   {
     "id": "sv8-214",
     "name": "Braviary",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-215",
@@ -1137,7 +1137,7 @@
   {
     "id": "sv8-228",
     "name": "Cyclizar ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-229",
@@ -1252,7 +1252,7 @@
   {
     "id": "sv8-251",
     "name": "Night Stretcher",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-252",

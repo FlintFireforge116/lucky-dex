@@ -215,6 +215,47 @@
     "abilities": []
   },
   {
+    "id": "sv8-14",
+    "number": "14",
+    "name": "Rabsca",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/14.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/14_hires.png",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Rellor",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Triple Draw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw 3 cards."
+      },
+      {
+        "name": "Counterturn",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "40+",
+        "text": "If there are 3 or fewer cards in your deck, this attack does 200 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-16",
     "number": "16",
     "name": "Vulpix",
@@ -389,6 +430,90 @@
     "abilities": []
   },
   {
+    "id": "sv8-25",
+    "number": "25",
+    "name": "Volcarona",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/25.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/25_hires.png",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Larvesta",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Leech Life",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Turbulent Wings",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "This Pokémon also does 50 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-26",
+    "number": "26",
+    "name": "Oricorio",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/26.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/26_hires.png",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energy Assist",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Attach up to 2 Basic Energy cards from your discard pile to 1 of your Benched Pokémon."
+      },
+      {
+        "name": "Fireworks",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-27",
     "number": "27",
     "name": "Sizzlipede",
@@ -426,6 +551,49 @@
           "Colorless"
         ],
         "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-28",
+    "number": "28",
+    "name": "Centiskorch",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/28.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/28_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Sizzlipede",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Billowing Heat Wave",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "130",
+        "text": "This attack also does 30 damage to each of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Heat Blast",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
         "text": ""
       }
     ],
@@ -755,6 +923,47 @@
         ],
         "damage": "30",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-47",
+    "number": "47",
+    "name": "Cryogonal",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/47.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/47_hires.png",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call Sign",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Ice Beam",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
       }
     ],
     "abilities": []
@@ -1241,6 +1450,89 @@
     "abilities": []
   },
   {
+    "id": "sv8-84",
+    "number": "84",
+    "name": "Espurr",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/84.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/84_hires.png",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "See Through",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Your opponent reveals their hand."
+      },
+      {
+        "name": "Psyshot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-87",
+    "number": "87",
+    "name": "Dedenne",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/87.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/87_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electromagnetic Sonar",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put a Trainer card from your discard pile into your hand."
+      },
+      {
+        "name": "Gnaw",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-88",
     "number": "88",
     "name": "Xerneas",
@@ -1280,6 +1572,48 @@
         ],
         "damage": "130",
         "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-89",
+    "number": "89",
+    "name": "Oricorio",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/89_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Energy Assist",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Attach up to 2 Basic Energy cards from your discard pile to 1 of your Benched Pokémon."
+      },
+      {
+        "name": "Dazzle Dance",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Your opponent's Active Pokémon is now Confused."
       }
     ],
     "abilities": []
@@ -1348,6 +1682,49 @@
         ],
         "damage": "10",
         "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-97",
+    "number": "97",
+    "name": "Gimmighoul",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/97.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/97_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Minor Errand-Running",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Tackle",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
       }
     ],
     "abilities": []
@@ -1503,6 +1880,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-105",
+    "number": "105",
+    "name": "Vibrava",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/105.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/105_hires.png",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Trapinch",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Screech",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "During your next turn, the Defending Pokémon takes 50 more damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-108",
     "number": "108",
     "name": "Drilbur",
@@ -1539,6 +1958,40 @@
         ],
         "damage": "10",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-111",
+    "number": "111",
+    "name": "Passimian",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/111.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/111_hires.png",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Coordinated Throwing",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each of your Basic Pokémon in play."
       }
     ],
     "abilities": []
@@ -1905,6 +2358,47 @@
     "abilities": []
   },
   {
+    "id": "sv8-128",
+    "number": "128",
+    "name": "Klefki",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/128.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/128_hires.png",
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Stick 'n' Draw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a card from your hand. If you do, draw 2 cards."
+      },
+      {
+        "name": "Hook",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-129",
     "number": "129",
     "name": "Duraludon",
@@ -1944,6 +2438,133 @@
         ],
         "damage": "130",
         "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-138",
+    "number": "138",
+    "name": "Applin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/138.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/138_hires.png",
+    "hp": 40,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Nutrients",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Heal 30 damage from 1 of your Pokémon."
+      },
+      {
+        "name": "Trip Over",
+        "cost": [
+          "Grass",
+          "Fire"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-139",
+    "number": "139",
+    "name": "Flapple",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/139.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/139_hires.png",
+    "hp": 80,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Acidic Spit",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Speed Dive",
+        "cost": [
+          "Grass",
+          "Fire"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-140",
+    "number": "140",
+    "name": "Appletun",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/140.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/140_hires.png",
+    "hp": 90,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Melting Sweetness",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "During your opponent's next turn, the Defending Pokémon can't attack."
+      },
+      {
+        "name": "Wild Tackle",
+        "cost": [
+          "Grass",
+          "Fire"
+        ],
+        "damage": "130",
+        "text": "This Pokémon also does 20 damage to itself."
       }
     ],
     "abilities": []
@@ -2093,6 +2714,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-153",
+    "number": "153",
+    "name": "Braviary",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/153.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/153_hires.png",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Rufflet",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Drag Off",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 40 damage to the new Active Pokémon."
+      },
+      {
+        "name": "Blasting Wind",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-154",
     "number": "154",
     "name": "Helioptile",
@@ -2136,6 +2801,49 @@
     "abilities": []
   },
   {
+    "id": "sv8-155",
+    "number": "155",
+    "name": "Heliolisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/155.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/155_hires.png",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Helioptile",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Parabolic Charge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 4 Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Electroslug",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-157",
     "number": "157",
     "name": "Tandemaus",
@@ -2164,6 +2872,53 @@
         ],
         "damage": "10+",
         "text": "Flip a coin. If heads, this attack does 10 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-159",
+    "number": "159",
+    "name": "Cyclizar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/159.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/159_hires.png",
+    "hp": 210,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Break Through",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Zircon Road",
+        "cost": [
+          "Grass",
+          "Fire",
+          "Psychic"
+        ],
+        "damage": "180",
+        "text": "You may draw 5 cards."
       }
     ],
     "abilities": []
@@ -2354,6 +3109,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-206",
+    "number": "206",
+    "name": "Vibrava",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/206.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/206_hires.png",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Trapinch",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Screech",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "During your next turn, the Defending Pokémon takes 50 more damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-207",
     "number": "207",
     "name": "Clobbopus",
@@ -2419,5 +3216,197 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-210",
+    "number": "210",
+    "name": "Flapple",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/210.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/210_hires.png",
+    "hp": 80,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Acidic Spit",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Speed Dive",
+        "cost": [
+          "Grass",
+          "Fire"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-211",
+    "number": "211",
+    "name": "Appletun",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/211.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/211_hires.png",
+    "hp": 90,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Melting Sweetness",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "During your opponent's next turn, the Defending Pokémon can't attack."
+      },
+      {
+        "name": "Wild Tackle",
+        "cost": [
+          "Grass",
+          "Fire"
+        ],
+        "damage": "130",
+        "text": "This Pokémon also does 20 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-214",
+    "number": "214",
+    "name": "Braviary",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/214.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/214_hires.png",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Rufflet",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Drag Off",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 40 damage to the new Active Pokémon."
+      },
+      {
+        "name": "Blasting Wind",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-228",
+    "number": "228",
+    "name": "Cyclizar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/228.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/228_hires.png",
+    "hp": 210,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Break Through",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Zircon Road",
+        "cost": [
+          "Grass",
+          "Fire",
+          "Psychic"
+        ],
+        "damage": "180",
+        "text": "You may draw 5 cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-251",
+    "number": "251",
+    "name": "Night Stretcher",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8/251.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/251_hires.png",
+    "rules": [
+      "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
+      "You may play any number of Item cards during your turn."
+    ]
   }
 ]

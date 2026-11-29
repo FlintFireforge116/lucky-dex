@@ -1,0 +1,16 @@
+# Surging Sparks stage 2 — reuse ledger
+- Energy Assist: swsh4-134 (sm12DiscardAttach, two, same target, optional).
+- Call Sign: swsh12-123 (searchChosen).
+- See Through: sv6-66 (revealHand).
+- Electromagnetic Sonar: swsh10-51 (discard searchChosen).
+- Minor Errand-Running: sv4pt5-36 (basic Energy search).
+- Screech: sm7-71 (damageTaken modifier; 50 instead of 20).
+- Coordinated Throwing: sm8-49 (fieldCountDamage, Basic).
+- Stick n Draw: swsh12pt5-112 (sm10Pay then draw).
+- Acidic Spit: sv6-52 (damageFromDamage, replace).
+- Drag Off: swsh12pt5-16 (sm9DragOff, 40 instead of 20).
+- Parabolic Charge: generic searchChosen (Energy, four optional).
+- Zircon Road: shared chooseOption + draw (optional five).
+- Night Stretcher: sv6pt5-61 exact reprint.
+- Other attacks: shared Twilight Masquerade card compiler (draw, bonus, recoil, drain, benchDamage, lock, heal, coinDamage).
+- No new engine handlers. Jet Energy deferred because existing activation is ID-specific; berries likewise need existing handler widened. Remaining cards require full text and semantic review.
