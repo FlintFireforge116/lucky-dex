@@ -1082,7 +1082,12 @@
     if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='SNAPFLORIO-120'&&data.cardById(slot.cardId)?.types?.some(t=>t==='Grass'||t==='Colorless')){
       const i=cost.lastIndexOf('C');if(i>=0)cost=cost.slice(0,i)+cost.slice(i+1);
     }
-    const typed={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',Y:'Fairy',C:'Colorless'};for(const [symbol,name] of Object.entries(typed)){const typedAmount=Math.floor(effects.modifierAmount(state,side,slot,'attackCost'+name,data.cardById));if(typedAmount>0)cost+=symbol.repeat(typedAmount);let remove=Math.max(0,-typedAmount);for(let i=cost.length-1;i>=0&&remove;i--)if(cost[i]===symbol){cost=cost.slice(0,i)+cost.slice(i+1);remove--;}}const amount=effects.modifierAmount(state,side,slot,'attackCost',data.cardById);if(amount>=0)return cost+'C'.repeat(Math.floor(amount));let remove=-Math.floor(amount);for(let i=cost.length-1;i>=0&&remove;i--)if(cost[i]==='C'){cost=cost.slice(0,i)+cost.slice(i+1);remove--;}return cost;}
+    const typed={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',Y:'Fairy',C:'Colorless'};for(const [symbol,name] of Object.entries(typed)){const typedAmount=Math.floor(effects.modifierAmount(state,side,slot,'attackCost'+name,data.cardById));if(typedAmount>0)cost+=symbol.repeat(typedAmount);let remove=Math.max(0,-typedAmount);for(let i=cost.length-1;i>=0&&remove;i--)if(cost[i]===symbol){cost=cost.slice(0,i)+cost.slice(i+1);remove--;}}const amount=effects.modifierAmount(state,side,slot,'attackCost',data.cardById);if(amount>=0)cost+='C'.repeat(Math.floor(amount));else {let remove=-Math.floor(amount);for(let i=cost.length-1;i>=0&&remove;i--)if(cost[i]==='C'){cost=cost.slice(0,i)+cost.slice(i+1);remove--;}}
+    if(state.format==='classic'&&cost.length&&data.cardById(slot?.cardId)?.tera&&activeToolsOf(state,slot).some(r=>r.cardId==='sv7-142')){
+      const options=[...new Set([...cost].map((_,i)=>cost.slice(0,i)+cost.slice(i+1)))],en=effectiveEnergy(state,side,slot);
+      const preferred=cost.includes('C')?cost.replace('C',''):options[0];
+      return (effects.canPayCost(en,preferred)?preferred:options.find(c=>effects.canPayCost(en,c)))??preferred;
+    }return cost;}
   function energyValues(state,side,slot){const values={};for(const type of Object.keys(slot?.energy||{})){
     const mult=effects.modifierAmount(state,side,slot,'energyMultiplier',data.cardById);
     const meg=state.format==='classic'&&type==='Grass'&&data.cardById(slot?.cardId)?.types?.includes('Grass')&&pokemonOn(state.sides[side]).some(p=>p.cardId==='neo1-11'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)&&!p.conditions?.sleep&&!p.conditions?.confusion&&!p.conditions?.paralysis)?2:1;
@@ -2509,6 +2514,7 @@
       state.log.push({type:'pl4HardenPrevent',side:foeSide,prevented:damage});damage=0;
     }
     if(!result.damageRules?.ignoreEffects)damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
+    damage=effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById);
     defender.damage=Number(defender.damage||0)+damage;
     if(state.format==='classic'&&damage>0)for(const ref of activeToolsOf(state,defender))if(ref.cardId==='dp6-129')ref.dp6BubbleCoatDamagedTurn=state.turnNumber;if(damage>0)effects.florioReactToAttackDamage?.(state,foeSide,defender,side,attacker,damage,data.cardById,random);
     if(state.format==='classic'&&damage>0&&defender.cardId==='dp2-61'&&Number(defender.dp2SpikeArmorUntil||0)>=state.turnNumber){attacker.damage=Number(attacker.damage||0)+40;state.log.push({type:'dp2SpikeArmor',side:foeSide,target:attacker.cardId,amount:40});}if(damage>0)defender.lastDamageSource={side,uid:attacker.uid,cardId:attacker.cardId,attack:true,turn:state.turnNumber,damage,damageKo:Number(defender.damage)>=maxHp(state,foeSide,defender)};
@@ -4919,6 +4925,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if(!kartenvoy&&state.format==='classic'&&defender.cardId==='pl4-69'&&damage>0&&damage<=30&&Number(defender.pl4HardenUntil||0)>=Number(state.turnNumber))damage=0;
     if(!result.damageRules?.ignoreEffects)damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
+    if(!result.damageRules?.ignoreEffects)damage=effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById);
     defender.damage=Number(defender.damage||0)+damage;
     // Bastiodon Counter Head returns exactly the actual attack damage as
     // damage counters, even when Bastiodon is knocked out by that hit.
