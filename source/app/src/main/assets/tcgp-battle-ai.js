@@ -137,6 +137,48 @@
     const progress=state.format==='classic'?Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(state,side,slot,after)):gain*50;
     return progress+(active?15:5)-effects.totalEnergy(beforeEnergy)*2+(hasAttack?4:-10)+synergyBonus;
   }
+  // Audited fixed-type, one-unit acceleration. Unlike a manual attachment,
+  // this spends the source specified by the ability, not the Energy Zone.
+  function accelerationSpec(e){
+    if(!e?.energyType&&e?.type!=='chooseTarget')return null;
+    if(e.type==='sm7Rule'&&e.rule==='sm12HandAttach'&&e.basicOnly&&e.left===1&&!e.energyCardName)return {...e,from:'hand'};
+    if((e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===1)||(e.type==='sm6Rule'&&e.rule==='discardAttach'&&!e.fromHand))return {...e,from:'discard'};
+    if(e.type==='attachEnergyFromDiscard'&&e.amount===1&&['selfBench','selfPokemon','selfActive','self'].includes(e.target))return {...e,from:'discard'};
+    if(e.type==='chooseTarget'&&e.target==='selfPokemon'&&e.effect?.type==='attachEnergy'&&e.effect.source==='hand'&&e.effect.amount===1&&e.effect.energyType)return {...e.effect,from:'hand'};
+    return null;
+  }
+  function accelerationTargetScore(state,side,p,type){
+    if(!p||!type)return -Infinity;
+    const card=data.cardById(p.cardId),after={...p,energy:{...p.energy,[type]:Number(p.energy?.[type]||0)+1}};
+    const before=core.effectiveEnergy(state,side,p),next=core.effectiveEnergy(state,side,after);
+    const progress=Math.max(classicAttachmentProgress(card?.attacks||[],before,next),visibleEvolutionProgress(state,side,p,after));
+    return progress;
+  }
+  function accelerationRecipients(state,side,action,spec){
+    const b=state.sides[side],source=slotFor(b,action.target,action.benchIndex);
+    let pool=action.effectTarget? [slotFor(b,action.effectTarget,action.effectBenchIndex)]:slots(b);
+    return pool.filter(p=>p&&!p.gymEnergyLock&&(!spec.benchOnly&&spec.target!=='selfBench'||p!==b.active)&&(!spec.sourceSelf&&spec.target!=='self'||p===source)&&(spec.target!=='selfActive'||p===b.active)&&(!spec.targetType||effects.effectiveTypes(state,side,p,data.cardById).includes(spec.targetType))&&effects.matchesFilter(data.cardById(p.cardId),spec.targetFilter||spec.filter,p,state,data.cardById));
+  }
+  function accelerationValue(state,side,action,spec){
+    if(!spec)return 0;
+    const b=state.sides[side];
+    if(spec.from==='hand'&&!b.hand.some(r=>{const c=data.cardById(r.cardId);return c?.basicEnergy&&c.subtype===spec.energyType;}))return 0;
+    return Math.max(0,...accelerationRecipients(state,side,action,spec).map(p=>accelerationTargetScore(state,side,p,spec.energyType)));
+  }
+  function accelerationChoice(state,side,legal){
+    const p=state.pendingChoice,e=p?.effect,spec=accelerationSpec(e);
+    if(!spec||p.originSide!==side||p.resume!=='ability'||!['sm12HandAttach','sm12DiscardAttach','discardAttach'].includes(e.rule))return null;
+    const picks=legal.filter(a=>a.type==='effectChoice'&&!a.choiceSkip);
+    if(!picks.length)return null;
+    if(p.kind==='pokemon'){
+      const b=state.sides[side],type=e.energyTypeChosen||spec.energyType;
+      const score=a=>{const target=slotFor(b,a.choiceTarget,a.choiceBenchIndex);return accelerationTargetScore(state,side,target,type)+(target===b.active?5:0)-effects.totalEnergy(core.effectiveEnergy(state,side,target))*2+Math.min(Number(e.heal||0),Number(target.damage||0));};
+      return picks.sort((a,b)=>score(b)-score(a))[0];
+    }
+    if(p.kind==='handCard'&&spec.from==='hand')return picks.find(a=>{const c=data.cardById(a.choiceCardId);return c?.basicEnergy&&c.subtype===spec.energyType;})||null;
+    if(p.kind==='option'&&spec.from==='discard'&&e.stage==='source')return picks.find(a=>e.types?.[a.choiceOption]===spec.energyType)||null;
+    return null;
+  }
   // Classic trainers with no legal benefit should stay in the CPU hand. The
   // generic battle action list intentionally lets human players experiment;
   // CPU utility must not interpret every legal Trainer as useful.
@@ -525,9 +567,15 @@
         if(!board.bench.some(p=>Number(p.energy?.Metal)>0||(p.specialEnergy||[]).some(x=>effects.attachedSpecialProvidesType(x,'Metal',p,data.cardById,state))))return false;
       }
       if(power?.effect?.rule==='swsh2AppleDrop'&&source===state.sides[side].active&&!state.sides[side].bench.length)return false;
-      return !(power?.oncePerTurn===false&&state.sides[side].abilityUsed?.[source.uid+':'+index]===state.sides[side].turnCount);
+      if(power?.oncePerTurn===false&&state.sides[side].abilityUsed?.[source.uid+':'+index]===state.sides[side].turnCount){
+        const spec=accelerationSpec(power.effect);
+        // Repeat only finite, real hand attachments that advance a payable attack.
+        return spec?.from==='hand'&&accelerationValue(state,side,action,spec)>0;
+      }
+      return true;
     });
     if(!legal.length)return null;
+    if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal);if(choice)return choice;}
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
       return legal.slice().sort((a,b)=>score(a)-score(b))[0];
@@ -1162,6 +1210,13 @@
         options.sort((a,b)=>attachScore(b,state,side)-attachScore(a,state,side));
         return options[0];
       }
+    }
+    // The projected result of a multi-step ability may stop at its menu.
+    // Give a simple, useful acceleration a chance before ending the turn;
+    // rank direct target variants by the same recipient heuristic.
+    if(state.format==='classic'&&state.phase==='battle'&&['attack','endTurn','retreat','ability'].includes(selected.type)){
+      const candidates=legal.filter(a=>a.type==='ability'&&(selected.type!=='ability'||a.cardId===selected.cardId&&a.target===selected.target&&a.benchIndex===selected.benchIndex&&a.abilityIndex===selected.abilityIndex)).map(a=>({a,spec:accelerationSpec(abilityEffect(data.cardById(a.cardId),a.abilityIndex))})).filter(x=>x.spec&&!x.spec.heal&&!x.spec.drawAfter&&!x.spec.condition).map(x=>({...x,value:accelerationValue(state,side,x.a,x.spec)})).sort((a,b)=>b.value-a.value);
+      if(candidates[0]?.value>0)return candidates[0].a;
     }
     // Expert's two-ply simulation can sometimes pick a legal Holon attachment
     // solely for its Colorless supply and overlook a printed Body payoff on
