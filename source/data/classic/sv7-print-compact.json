@@ -1235,6 +1235,49 @@
     "abilities": []
   },
   {
+    "id": "sv7-42",
+    "number": "42",
+    "name": "Crabominable",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/42.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/42_hires.png",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Crabrawler",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Haymaker",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "250",
+        "text": "During your next turn, this Pokémon can't use Haymaker."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Food Prep",
+        "type": "Ability",
+        "text": "Attacks used by this Pokémon cost Colorless less for each Kofu card in your discard pile."
+      }
+    ]
+  },
+  {
     "id": "sv7-43",
     "number": "43",
     "name": "Chewtle",
@@ -1268,6 +1311,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-45",
+    "number": "45",
+    "name": "Veluza",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/45.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/45_hires.png",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sonic Edge",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Food Prep",
+        "type": "Ability",
+        "text": "Attacks used by this Pokémon cost Colorless less for each Kofu card in your discard pile."
+      }
+    ]
   },
   {
     "id": "sv7-46",
@@ -1341,6 +1426,85 @@
         ],
         "damage": "20×",
         "text": "Flip 2 coins. This attack does 20 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-51",
+    "number": "51",
+    "name": "Galvantula ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv7/51.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/51_hires.png",
+    "hp": 260,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Joltik",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Charged Web",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "110+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 110 more damage."
+      },
+      {
+        "name": "Fulgurite",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Fighting"
+        ],
+        "damage": "180",
+        "text": "Discard all Energy from this Pokémon. During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-52",
+    "number": "52",
+    "name": "Charjabug",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/52.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/52_hires.png",
+    "hp": 80,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Grubbin",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Parallel Placement",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Charjabug and put them onto your Bench. Then, shuffle your deck."
       }
     ],
     "abilities": []
@@ -1883,6 +2047,48 @@
     "abilities": []
   },
   {
+    "id": "sv7-73",
+    "number": "73",
+    "name": "Marowak",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/73.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/73_hires.png",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cubone",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 40 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Bone Vengeance",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If any of your Benched Cubone have any damage counters on them, this attack does 120 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-74",
     "number": "74",
     "name": "Rhyhorn",
@@ -2287,6 +2493,48 @@
           "Colorless"
         ],
         "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-86",
+    "number": "86",
+    "name": "Diancie",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/86.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/86_hires.png",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Diffuse Reflection",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Special Energy attached to all of your opponent's Pokémon."
+      },
+      {
+        "name": "Power Gem",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "60",
         "text": ""
       }
     ],
@@ -3386,6 +3634,40 @@
     "abilities": []
   },
   {
+    "id": "sv7-123",
+    "number": "123",
+    "name": "Talonflame",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/123.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/123_hires.png",
+    "hp": 140,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Fletchinder",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Aero Chase",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110+",
+        "text": "If the Retreat Cost of your opponent's Active Pokémon is ColorlessColorless or more, this attack does 110 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-124",
     "number": "124",
     "name": "Wooloo",
@@ -3732,6 +4014,49 @@
     "abilities": []
   },
   {
+    "id": "sv7-149",
+    "number": "149",
+    "name": "Crabominable",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/149.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/149_hires.png",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Crabrawler",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Haymaker",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "250",
+        "text": "During your next turn, this Pokémon can't use Haymaker."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Food Prep",
+        "type": "Ability",
+        "text": "Attacks used by this Pokémon cost Colorless less for each Kofu card in your discard pile."
+      }
+    ]
+  },
+  {
     "id": "sv7-151",
     "number": "151",
     "name": "Zeraora",
@@ -4014,6 +4339,52 @@
     "abilities": []
   },
   {
+    "id": "sv7-159",
+    "number": "159",
+    "name": "Galvantula ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/159.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/159_hires.png",
+    "hp": 260,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Joltik",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Charged Web",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "110+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 110 more damage."
+      },
+      {
+        "name": "Fulgurite",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Fighting"
+        ],
+        "damage": "180",
+        "text": "Discard all Energy from this Pokémon. During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-161",
     "number": "161",
     "name": "Medicham ex",
@@ -4130,6 +4501,52 @@
         "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon."
       }
     ]
+  },
+  {
+    "id": "sv7-168",
+    "number": "168",
+    "name": "Galvantula ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/168.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/168_hires.png",
+    "hp": 260,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Joltik",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Charged Web",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "110+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 110 more damage."
+      },
+      {
+        "name": "Fulgurite",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Fighting"
+        ],
+        "damage": "180",
+        "text": "Discard all Energy from this Pokémon. During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv7-172",
