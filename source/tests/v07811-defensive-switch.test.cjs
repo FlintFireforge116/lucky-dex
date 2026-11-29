@@ -1,0 +1,22 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const C=require('../app/src/main/assets/tcg-classic-battle-data.js'),core=require('../app/src/main/assets/tcgp-battle-core.js'),ai=require('../app/src/main/assets/tcgp-battle-ai.js');
+const t=ai._test,foeOf=s=>s==='player'?'opponent':'player';
+function fixture(side='player'){
+ const s=core.createBattle({format:'classic',playerDeck:C.CLASSIC30_LOANER_DECK,opponentDeck:C.CLASSIC30_LOANER_DECK,seed:811,firstSide:side});s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ const p=s.sides[side],f=s.sides[foeOf(side)];p.turnCount=f.turnCount=4;p.active=core.makePokemonSlot('base1-24',1,'a');p.active.energy={Fire:3};p.active.damage=60;p.active.stack=['base1-46','base1-24'];p.bench=[{...core.makePokemonSlot('base1-58',1,'cheap'),benchSlot:0},{...core.makePokemonSlot('sv3pt5-115',1,'tank'),benchSlot:1}];p.hand=[];p.energyTypes=['Fire'];p.energyType='Fire';p.energyAvailable=false;p.energyUsed=true;p.handEnergyUsed=true;
+ f.active=core.makePokemonSlot('base1-2',1,'f');f.active.energy={Water:3};f.bench=[{...core.makePokemonSlot('base1-46',1,'backup'),benchSlot:0}];f.hand=[];f.energyTypes=['Water'];f.energySupply=['Water','Water'];return s;
+}
+function guard(s,side,type='attack'){const legal=core.legalActions(s,side),a=legal.find(x=>x.type===type);assert.ok(a,type);return t.classicDefensiveSwitch(s,side,legal,a,3);}
+for(const side of ['player','opponent']){
+ test(side+' retreats a threatened attacker into a surviving bench rather than a cheap KO',()=>{const s=fixture(side),p=s.sides[side];assert.equal(t.visibleReplyRisk(t.defensivePosition(s,side),side,3),1);core.legalActions(s,side);const before=JSON.stringify(s),a=guard(s,side);assert.equal(JSON.stringify(s),before);assert.equal(a?.type,'retreat');assert.equal(a.benchIndex,1);core.applyAction(s,side,a);assert.equal(p.active.uid,'tank');assert.equal(p.bench.find(x=>x.uid==='a').energy.Fire,2);});
+ test(side+' prefers Switch to spending attached energy when it is available',()=>{const s=fixture(side),p=s.sides[side];p.hand=[{cardId:'base1-95',uid:'switch'}];const a=guard(s,side);assert.equal(a?.type,'trainer');core.applyAction(s,side,a);if(s.phase==='effectChoice'){const choice=ai.chooseAction(s,side,'Expert',0);assert.equal(choice.choiceBenchIndex,1);core.applyAction(s,side,choice);}assert.equal(p.active.uid,'tank');assert.equal(p.bench.find(x=>x.uid==='a').energy.Fire,3);});
+ test(side+' does not override an immediate KO',()=>{const s=fixture(side);s.sides[foeOf(side)].active.damage=90;assert.equal(guard(s,side),null);});
+ test(side+' permits a low investment single-Prize sacrifice when it preserves the developed attacker',()=>{const s=fixture(side),p=s.sides[side];p.bench=p.bench.slice(0,1);const a=guard(s,side);assert.equal(a?.type,'retreat');assert.equal(a.benchIndex,0);});
+ test(side+' does not sacrifice the last Prize when every route is lethal',()=>{const s=fixture(side),p=s.sides[side],f=s.sides[foeOf(side)];p.bench=p.bench.slice(0,1);f.prizes=f.prizes.slice(0,1);assert.equal(guard(s,side),null);});
+}
+test('does not flee merely because HP is low when opposing attack is unpaid',()=>{const s=fixture();s.sides.opponent.active.energy={};assert.equal(guard(s,'player'),null);});
+test('retains attachment ordering and Pocket behaviour',()=>{const s=fixture(),p=s.sides.player;p.energyAvailable=true;p.energyUsed=false;assert.equal(guard(s,'player'),null);p.energyAvailable=false;p.energyUsed=true;s.format='pocket';assert.equal(guard(s,'player'),null);});
+test('forecast ignores hidden opposing hand, deck identity and original RNG',()=>{const s=fixture(),a=guard(s,'player');s.sides.opponent.hand=[{cardId:'base1-95',uid:'h'}];s.sides.opponent.deck=s.sides.opponent.deck.map(r=>({...r,cardId:'base1-4'}));s.rngState=42;assert.deepEqual(guard(s,'player'),a);});
+test('an exposed multi-Prize pivot cannot replace an equally threatened single-Prize attacker',()=>{const s=fixture(),p=s.sides.player;p.bench=p.bench.slice(1);p.bench[0].damage=220;assert.equal(guard(s,'player'),null);});
+for(const side of ['player','opponent'])test(side+' real Expert decision uses defensive retreat or Switch',()=>{const s=fixture(side),p=s.sides[side];p.hand=[{cardId:'base1-95',uid:'switch'}];const a=ai.chooseAction(s,side,'Expert',0);assert.ok(['retreat','trainer'].includes(a.type),JSON.stringify(a));core.applyAction(s,side,a);if(s.phase==='effectChoice')core.applyAction(s,side,ai.chooseAction(s,side,'Expert',1));assert.equal(p.active.uid,'tank');});

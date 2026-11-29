@@ -661,6 +661,102 @@
     }else if(best?.ko>stayKo)return best.a;
     return null;
   }
+  // Stage 40: forecast only already payable opposing attacks after a real,
+  // deterministic turn transition. Unknown draws, attachments and choices are
+  // not assumed; a zero result means no demonstrated KO, not immunity.
+  function defensivePosition(state,side){
+    const view=publicPosition(state,side);
+    for(const who of ['player','opponent'])view.sides[who].prizes=(view.sides[who].prizes||[]).map(r=>r.faceUp?r:{...r,cardId:'BASIC-POKE-BALL'});
+    return view;
+  }
+  function deterministicStep(view,next){
+    return !!next&&next.rngState===view.rngState&&!(next.log||[]).slice(view.log.length).some(e=>e.type==='coin'||e.type==='ko');
+  }
+  function visibleReplyRisk(view,side,level,protectedUid){
+    const foe=foeOf(side);let next=view;
+    if(view.phase!=='battle')return null;
+    if(view.activeSide===side){
+      const end=core.legalActions(view,side).find(a=>a.type==='endTurn');
+      if(!end)return null;
+      next=evaluate(view,end,side,level).next;
+      if(!deterministicStep(view,next))return null;
+    }
+    if(next.phase!=='battle'||next.activeSide!==foe)return null;
+    let risk=0;
+    for(const a of core.legalActions(next,foe).filter(a=>a.type==='attack')){
+      const ko=projectedKnockout(next,foe,a,level);
+      if(ko>0&&protectedUid){
+        const reply=evaluate(next,a,foe,level).next;
+        // A spread/snipe KO of the retreated attacker is not a successful pivot.
+        if(!reply||!slots(reply.sides[side]).some(p=>p.uid===protectedUid))return null;
+      }
+      risk=Math.max(risk,ko);
+    }
+    return risk;
+  }
+  const plainSwitch=e=>e?.type==='switch'&&e.side!=='opponent'&&!e.source&&!e.afterSuccess;
+  const ownSwitchMenu=(s,side)=>s.phase==='effectChoice'&&s.pendingChoice?.originSide===side&&(!s.pendingChoice.selectionSide||s.pendingChoice.selectionSide===side)&&s.pendingChoice.kind==='switchBench'&&!s.pendingChoice.special&&plainSwitch(s.pendingChoice.effect);
+  function investment(slot){
+    return attachedCount(slot)+Math.max(0,(slot?.stack?.length||1)-1)*2+(slot?.tool?1:0)+(slot?.extraTools?.length||0)+Math.max(0,data.CLASSIC.prizeValue(data.cardById(slot?.cardId))-1)*2;
+  }
+  function defensiveSwitchOutcome(view,side,next,baseline,level){
+    if(!deterministicStep(view,next)||next.phase!=='battle'||next.activeSide!==side)return null;
+    const old=view.sides[side].active,board=next.sides[side],saved=board.bench.find(p=>p?.uid===old?.uid),incoming=board.active;
+    if(!saved||!incoming||incoming.uid===old.uid)return null;
+    const risk=visibleReplyRisk(next,side,level,saved.uid);
+    if(risk==null||risk===1000||risk>baseline)return null;
+    const spent=Math.max(0,attachedCount(old)-attachedCount(saved));
+    // A sacrificial pivot must preserve significantly more investment AND
+    // never offer extra Prizes; do not throw away a developed backup.
+    if(risk>0&&(investment(saved)<investment(incoming)+2||risk===baseline&&spent>1))return null;
+    if(risk===baseline&&risk===0)return null;
+    if(risk===baseline&&investment(saved)<=investment(incoming)+1)return null;
+    return {risk,score:(baseline===1000?10000:baseline*100)-risk*100+Math.min(20,investment(saved)-investment(incoming))-spent*3};
+  }
+  function classicDefensiveSwitch(state,side,legal,selected,level){
+    if(state.format!=='classic'||state.phase!=='battle'||!['attack','endTurn','retreat','trainer'].includes(selected.type))return null;
+    if(selected.type==='trainer'&&!plainSwitch(data.cardById(selected.cardId)?.effect))return null;
+    if(legal.some(a=>a.type==='attach'||a.type==='attachSpecial'))return null;
+    const candidates=legal.filter(a=>a.type==='retreat'||a.type==='trainer'&&plainSwitch(data.cardById(a.cardId)?.effect));
+    if(!candidates.length||!state.sides[side].active||!state.sides[side].bench.some(Boolean))return null;
+    const view=defensivePosition(state,side),baseline=visibleReplyRisk(view,side,level);
+    if(!baseline)return null;
+    // Preserve any certain immediate KO, and do not override an attack that
+    // demonstrably reduces the threat (e.g. healing or paralysis).
+    if(legal.some(a=>a.type==='attack'&&projectedKnockout(view,side,a,level)>0))return null;
+    if(selected.type==='attack'){
+      const after=evaluate(view,selected,side,level).next;
+      if(!deterministicStep(view,after)||after.activeSide!==foeOf(side))return null;
+      const risk=visibleReplyRisk(after,side,level);
+      if(risk==null||risk<baseline)return null;
+    }
+    const routes=[];
+    for(const a of candidates){
+      const next=evaluate(view,a,side,level).next;
+      if(!deterministicStep(view,next))continue;
+      const outcomes=ownSwitchMenu(next,side)?core.legalActions(next,side).filter(x=>!x.choiceSkip&&x.choiceTarget==='bench').map(x=>evaluate(next,x,side,level).next):[next];
+      for(const n of outcomes){const r=defensiveSwitchOutcome(view,side,n,baseline,level);if(r)routes.push({a,...r,score:r.score-(a.type==='trainer'?2:0)});}
+    }
+    return routes.sort((a,b)=>b.score-a.score)[0]?.a||null;
+  }
+  function classicDefensiveSwitchChoice(state,side,legal,level){
+    if(state.format!=='classic'||!ownSwitchMenu(state,side)||state.pendingChoice.resume!=='trainer')return null;
+    const view=defensivePosition(state,side),outcomes=[];
+    // The Trainer is already paid. Resolve the actual legal menu and prefer
+    // an immediate KO first, then survival/low Prize exposure. Do not infer
+    // a legal retreat or invent a target from card text.
+    for(const a of legal.filter(x=>!x.choiceSkip&&x.choiceTarget==='bench')){
+      const next=evaluate(view,a,side,level).next;
+      if(!deterministicStep(view,next)||next.phase!=='battle'||next.activeSide!==side)continue;
+      const ko=Math.max(0,...core.legalActions(next,side).filter(x=>x.type==='attack').map(x=>projectedKnockout(next,side,x,level)));
+      const risk=visibleReplyRisk(next,side,level);
+      if(risk==null)continue;
+      const incoming=next.sides[side].active;
+      outcomes.push({a,ko,risk,score:ko*10000-risk*100-Math.min(20,investment(incoming))});
+    }
+    if(!outcomes.length||!outcomes.some(x=>x.ko>0||x.risk>0))return null;
+    return outcomes.sort((a,b)=>b.score-a.score)[0].a;
+  }
   function classicSequenceBefore(state,side,legal,selected,position,level){
     if(state.format!=='classic'||state.phase!=='battle')return null;
     const board=state.sides[side];
@@ -722,7 +818,7 @@
       return true;
     });
     if(!legal.length)return null;
-    if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal);if(choice)return choice;}
+    if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
       return legal.slice().sort((a,b)=>score(a)-score(b))[0];
@@ -1349,7 +1445,8 @@
     const sequenced=classicSequenceBefore(state,side,legal,ranked[0].action,position,level)||ranked[0].action;
     const koSelected=preserveClassicKnockout(state,side,legal,sequenced,position,level)||sequenced;
     const retreatSelected=classicRetreatKnockout(state,side,legal,koSelected,position,level)||koSelected;
-    const selected=retreatSelected.type==='retreat'&&retreatSelected!==koSelected?(classicSequenceBefore(state,side,legal,retreatSelected,position,level)||retreatSelected):retreatSelected;
+    const defensiveSelected=classicDefensiveSwitch(state,side,legal,retreatSelected,level)||retreatSelected;
+    const selected=defensiveSelected.type==='retreat'&&defensiveSelected!==koSelected?(classicSequenceBefore(state,side,legal,defensiveSelected,position,level)||defensiveSelected):defensiveSelected;
     // The Classic Basic Energy Zone grants one attachment per turn. There is
     // no reason to throw that opportunity away while a legal target exists.
     // Finish draws/evolutions/Trainers first if the search wants them, but
@@ -1391,5 +1488,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout}};
+  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });

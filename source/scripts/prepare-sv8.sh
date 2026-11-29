@@ -83,3 +83,5 @@ node --test tests/v07808-tactical-sequence.test.cjs
 node --test tests/v07809-recovery-ko.test.cjs
 
 node --test tests/v07810-retreat-search.test.cjs
+
+node --test tests/v07811-defensive-switch.test.cjs

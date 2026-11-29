@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7810
-        versionName '0.69.810'
+        versionCode 7811
+        versionName '0.69.811'
     }
 
     signingConfigs {
@@ -2025,4 +2025,14 @@ tasks.register('auditRecentClassicForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditRecentClassicForApk')
+}
+
+// v0.69.811: shared Classic tactical regression gate, including defensive pivots.
+tasks.register('auditClassicTacticsForApk', Exec) {
+    dependsOn tasks.named('auditRecentClassicForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07808-tactical-sequence.test.cjs', 'tests/v07809-recovery-ko.test.cjs', 'tests/v07810-retreat-search.test.cjs', 'tests/v07811-defensive-switch.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditClassicTacticsForApk')
 }
