@@ -1719,6 +1719,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-45",
+    "number": "45",
+    "name": "Walrein",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/45.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/45_hires.png",
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Sealeo",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Frigid Fangs",
+        "cost": [
+          "Water"
+        ],
+        "damage": "60",
+        "text": "During your opponent's next turn, Pokémon that have 2 or less Energy attached can't attack. (This includes new Pokémon that come into play.)"
+      },
+      {
+        "name": "Megaton Fall",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "170",
+        "text": "This Pokémon also does 50 damage to itself."
+      }
+    ]
+  },
+  {
     "id": "sv8-46",
     "number": "46",
     "name": "Shellos",
@@ -2211,6 +2253,46 @@
     "abilities": []
   },
   {
+    "id": "sv8-59",
+    "number": "59",
+    "name": "Magneton",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/59.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/59_hires.png",
+    "hp": 100,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Magnemite",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [
+      {
+        "name": "Overvolt Discharge",
+        "text": "Once during your turn, you may attach up to 3 Basic Energy cards from your discard pile to your Lightning Pokémon in any way you like. If you use this Ability, this Pokémon is Knocked Out.",
+        "type": "Ability"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Electric Ball",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ]
+  },
+  {
     "id": "sv8-60",
     "number": "60",
     "name": "Magnezone",
@@ -2583,6 +2665,51 @@
     ]
   },
   {
+    "id": "sv8-69",
+    "number": "69",
+    "name": "Miraidon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/69.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/69_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "C.O.D.E.: Protect",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": "During your opponent's next turn, prevent all damage done to each of your Future Pokémon by attacks from Pokémon ex. If this Pokémon is no longer your Active Pokémon, this effect ends."
+      },
+      {
+        "name": "Thunder Claws",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ]
+  },
+  {
     "id": "sv8-70",
     "number": "70",
     "name": "Togepi",
@@ -2649,6 +2776,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-72",
+    "number": "72",
+    "name": "Togekiss",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/72.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/72_hires.png",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Togetic",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [
+      {
+        "name": "Wonder Kiss",
+        "text": "When your opponent's Active Pokémon is Knocked Out, flip a coin. If heads, take 1 more Prize card. The effect of Wonder Kiss doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Speed Wing",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": ""
+      }
+    ]
   },
   {
     "id": "sv8-73",
@@ -3157,6 +3325,53 @@
         "name": "Beckoning Tail",
         "text": "You must discard a Chill Teaser Toy card from your hand in order to use this Ability. Once during your turn, you may switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
         "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8-86",
+    "number": "86",
+    "name": "Sylveon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex",
+      "Tera"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/86.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/86_hires.png",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Magical Charm",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 100 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Angelite",
+        "cost": [
+          "Water",
+          "Lightning",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Choose 2 of your opponent's Benched Pokémon. Shuffle those Pokémon and all attached cards into your opponent's deck. If 1 of your Pokémon used Angelite during your last turn, this attack can't be used."
       }
     ]
   },
@@ -4542,6 +4757,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-121",
+    "number": "121",
+    "name": "Grafaiai",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/121.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/121_hires.png",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Shroodle",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Mischievous Painting",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Attach up to 3 Energy cards from your opponent's discard pile to their Pokémon in any way you like."
+      },
+      {
+        "name": "Energized Graffiti",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Energy attached to all of your opponent's Pokémon."
+      }
+    ]
   },
   {
     "id": "sv8-122",
@@ -6150,6 +6407,23 @@
     "abilities": []
   },
   {
+    "id": "sv8-162",
+    "number": "162",
+    "name": "Amulet of Hope",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/162.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/162_hires.png",
+    "rules": [
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck.",
+      "If the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, search your deck for up to 3 cards and put them into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
     "id": "sv8-163",
     "number": "163",
     "name": "Babiri Berry",
@@ -6583,6 +6857,21 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/189_hires.png",
     "rules": [
       "Search your deck for a Tera Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-190",
+    "number": "190",
+    "name": "Tyme",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/190.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/190_hires.png",
+    "rules": [
+      "Tell your opponent the name of a Pokémon in your hand and put that Pokémon face down in front of you. Your opponent guesses that Pokémon's HP, and then you reveal it. If your opponent guessed right, they draw 4 cards. If they guessed wrong, you draw 4 cards. Then, return the Pokémon to your hand."
     ]
   },
   {

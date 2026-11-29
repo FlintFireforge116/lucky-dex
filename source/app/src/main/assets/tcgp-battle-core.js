@@ -1753,6 +1753,7 @@
       if(card.id==='dp1-112'&&s.hand.length<=1)return;
       // Quiz cards must have a separate eligible card after playing the Trainer.
       if(card.id==='gym2-111'&&s.hand.length<=1)return;
+      if(card.id==='sv8-190'&&!s.hand.some((r,i)=>i!==handIndex&&data.cardById(r.cardId)?.kind==='pokemon'))return;
       if(card.id==='gym2-112'&&!s.hand.some((r,i)=>i!==handIndex&&data.cardById(r.cardId)?.kind==='pokemon'&&(data.cardById(r.cardId)?.attacks||[]).length))return;
       if(card.id==='ex16-83'&&s.hand.length>=7)return; // Steven's Advice counts the Supporter itself.
       // Ace Trainer is playable only while *behind* in unclaimed Prize cards.
@@ -2177,6 +2178,7 @@
            (side===state.firstSide||Number(s.turnCount)!==1))continue;
         if(state.format==='classic'&&attackCardId==='xy11-88'&&attack.name==='Stall'&&
            (state.turnNumber!==2||side===state.firstSide||s.turnCount!==1))continue;
+        if(state.format==='classic'&&attack.name==='Angelite'&&s.lastAttackName==='Angelite'&&s.lastAttackOwnTurn===s.turnCount-1)continue;
         if(state.format==='classic'&&['pl3-145','cel25c-145_A'].includes(s.active.cardId)&&attack.name==='Dragon Rush'&&Number(s.active.pl3DragonRushUsedTurn||-100)===Number(state.turnNumber)-2)continue;
         if(state.format==='classic'&&foe.active?.cardId==='sm3-6'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)&&data.cardById(s.active.cardId)?.stage==='Basic')continue;
         if(attack.vstarPower&&s.vstarPowerUsed)continue;
@@ -3313,7 +3315,8 @@
           const czStarOrder=awardsPrize&&sm10WasActive&&cause==='attack'&&source?.attack&&source.side===foeSide&&source.turn===state.turnNumber&&source.damage>0&&foe.czStarOrderTurn===state.turnNumber&&data.cardById(source.cardId)?.pokemonV&&data.cardById(source.cardId)?.stage==='Basic'&&(card?.pokemonVSTAR||card?.pokemonVMAX)?1:0;
           const legacy=awardsPrize&&legacyEligible&&!s.sv6LegacyUsed?1:0;if(legacy){s.sv6LegacyUsed=true;state.log.push({type:'sv6LegacyEnergy',side,targetUid:slot.uid});}
           const sv65OhNo=swsh11AttackDamageKO&&card.setId==='sv6pt5'&&card.name==='Munkidori ex'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.name==='Pecharunt ex')?1:0;
-          const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-sv65OhNo-legacy-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv7Briar+sv4CapePrize-sv4Evanescent):0;
+          let sv8WonderKiss=0;if(awardsPrize&&state.format==='classic'&&sm10WasActive&&countsAsKnockout&&pokemonOn(foe).some(p=>p.cardId==='sv8-72'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){const heads=flipTurnCoin(state,foeSide);sv8WonderKiss=heads?1:0;state.log.push({type:'coin',side:foeSide,reason:'Wonder Kiss',heads,results:[heads]});}
+          const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-sv65OhNo-legacy-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv7Briar+sv4CapePrize-sv4Evanescent+sv8WonderKiss):0;
           awarded=Math.min(prizeCount,Math.max(0,foe.prizes.length-(state.pendingPrizeClaims||[]).filter(q=>q.side===foeSide).reduce((n,q)=>n+q.remaining,0)));
           if(awarded){state.pendingPrizeClaims=state.pendingPrizeClaims||[];state.pendingPrizeClaims.push({side:foeSide,remaining:awarded,...(swsh3Smoke?{discardInstead:true}:{})});}
           state.log.push({type:'ko',side,cardId:card.id,turnNumber:state.turnNumber,prizesTaken:foe.prizesTaken,awarded});

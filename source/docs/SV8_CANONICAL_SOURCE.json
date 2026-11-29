@@ -2,9 +2,9 @@
   "setId": "sv8",
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/sv8.json",
   "sourcePrintCount": 252,
-  "registeredPrintCount": 244,
-  "partial": true,
-  "compactSha256": "c697c5f782aeb033864bf72c48bf1b79b122cd01dc714bbb01fcaef931b4e65a",
-  "identityLedgerSha256": "254cc67ad7e709ca9eb85a7c73173c07e081438071fe70ac2a51c9b2f396d240",
-  "sourceTransferNote": "Full identity ledger recorded; detailed metadata materialized for 244 registered prints. Stage 18 individually checked against Limitless card pages; pinned raw source not directly downloadable in this environment. Remaining 8 require review."
+  "registeredPrintCount": 252,
+  "partial": false,
+  "compactSha256": "156fc07512e6055dd061953c5b33b0568835441d680f305a352075bd1994f616",
+  "identityLedgerSha256": "f43ab9160f94019670356a7bd6f0f6b200de519a0cff47211cfe8c9365e303b8",
+  "sourceTransferNote": "All 252 identity rows registered; final eight metadata individually verified against Limitless card pages. Pinned raw source not directly downloadable."
 }
