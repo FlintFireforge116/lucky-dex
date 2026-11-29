@@ -235,6 +235,11 @@ function runSmokes(cards,{data,core,opponents}){
         if(fossil)s.sides[side].discard.push({cardId:fossil.id,uid:'auditor-fossil-target'});
       }
     }
+    // Type-specific healing must have a damaged, matching target.
+    if(card.setId==='sv8'&&["Clemont's Quick Wit",'Dragon Elixir'].includes(card.name)){
+      const own=s.sides[side],id=card.name==='Dragon Elixir'?'sv8-136':'sv8-58';
+      own.active.cardId=id;own.active.stack=[id];own.active.damage=20;
+    }
     // Scramble Switch can move arbitrarily many Energy; use a finite realistic fixture.
     if(card.name==='Scramble Switch')s.sides[side].active.energy={Fire:2,Water:1};
     // Lost Origin smoke fixtures supply the actual prerequisites instead of

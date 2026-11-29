@@ -82,17 +82,22 @@ test('All 111 cards keep original art, card-identity, rules and active set regis
  assert.equal(new Set(set.CARDS.map(c=>c.id)).size,111);assert.ok(set.CARDS.every(c=>c.image?.includes('images.pokemontcg.io/ex13/')));
  assert.ok(set.CARDS.every(c=>c.deckMeta&&Array.isArray(c.deckMeta.roles)&&Array.isArray(c.deckMeta.energyTypes)));
 });
-test('Aerodactyl Primal Light selects one specific Basic Energy from the Energy Zone',()=>{
- const s=cp('ex13-35'),p=s.sides.player;p.energySupply=['Water','Fire'];const action=core.legalActions(s,'player').find(a=>a.type==='ability'&&a.cardId==='ex13-35');assert.ok(action);core.applyAction(s,'player',action);
- assert.ok(actions(s).some(a=>String(a.choiceLabel).includes('Fire')));
- choose(s,a=>String(a.choiceLabel).includes('Fire'));
- assert.deepEqual(p.energySupply,['Water']);assert.ok(p.hand.some(ref=>data.cardById(ref.cardId)?.subtype==='Fire'));
+// Classic hybrid deck searches have one independent coin per attempted new Zone Energy.
+// Seed the next xorshift roll explicitly, without changing production RNG or bypassing its coin gate.
+const seedCoin=(s,heads)=>{s.rngState=heads?1:0x80000000;};
+for(const heads of [true,false])test('Aerodactyl Primal Light selects Fire and respects '+(heads?'heads':'tails'),()=>{
+ const s=cp('ex13-35'),p=s.sides.player;p.hand=[];p.energySupply=['Water','Fire'];const action=core.legalActions(s,'player').find(a=>a.type==='ability'&&a.cardId==='ex13-35');assert.ok(action);core.applyAction(s,'player',action);
+ assert.ok(actions(s).some(a=>String(a.choiceLabel).includes('Fire')));seedCoin(s,heads);choose(s,a=>String(a.choiceLabel).includes('Fire'));
+ assert.deepEqual(p.energySupply,heads?['Water']:['Water','Fire']);assert.equal(p.hand.some(ref=>data.cardById(ref.cardId)?.subtype==='Fire'),heads);
+ const coins=s.log.filter(x=>x.type==='coin'&&x.reason==='Hybrid Basic Energy deck search');assert.equal(coins.length,1);assert.equal(coins[0].heads,heads);
 });
-test('Mr. Stone Project offers independent Basic Energy selections',()=>{
+for(const [first,second] of [[true,true],[true,false],[false,true],[false,false]])test('Mr. Stone Project independent Zone attempts '+first+'/'+second,()=>{
  const s=cp('ex13-58'),p=s.sides.player;p.hand=[{uid:'st',cardId:'ex13-88'}];p.energySupply=['Water','Fire','Water'];
  const action=core.legalActions(s,'player').find(a=>a.type==='trainer'&&a.cardId==='ex13-88');assert.ok(action);core.applyAction(s,'player',action);
- choose(s,a=>a.choiceOption===0);choose(s,a=>String(a.choiceLabel).includes('Fire'));choose(s,a=>String(a.choiceLabel).includes('Water'));
- assert.deepEqual(p.energySupply,['Water']);assert.deepEqual(p.hand.filter(ref=>data.cardById(ref.cardId)?.basicEnergy).map(ref=>data.cardById(ref.cardId).subtype).sort(),['Fire','Water']);
+ choose(s,a=>a.choiceOption===0);seedCoin(s,first);choose(s,a=>String(a.choiceLabel).includes('Fire'));seedCoin(s,second);choose(s,a=>String(a.choiceLabel).includes('Water'));
+ assert.deepEqual(p.energySupply,[...(!second?['Water']:[]),...(!first?['Fire']:[]),'Water']); // Water removal is first matching; identical copies interchangeable.
+ assert.deepEqual(p.hand.filter(ref=>data.cardById(ref.cardId)?.basicEnergy).map(ref=>data.cardById(ref.cardId).subtype).sort(),[...(first?['Fire']:[]),...(second?['Water']:[])]);
+ const coins=s.log.filter(x=>x.type==='coin'&&x.reason==='Hybrid Basic Energy deck search');assert.deepEqual(coins.map(x=>x.heads),[first,second]);
 });
 test('Mew Super Psywave places damage counters without doubling for Weakness',()=>{
  const s=cp('ex13-111','ex13-27'),foe=s.sides.opponent.active;foe.energy={Water:1};foe.specialEnergy=[{uid:'h',cardId:'ex13-98'}];

@@ -409,6 +409,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-20",
+    "number": "20",
+    "name": "Castform Sunny Form",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/20.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/20_hires.png",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Burned."
+      },
+      {
+        "name": "Sunny Assist",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Move all Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-22",
     "number": "22",
     "name": "Pansear",
@@ -826,6 +868,94 @@
         ],
         "damage": "70",
         "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-35",
+    "number": "35",
+    "name": "Ceruledge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/35.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/35_hires.png",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cursed Edge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard all Special Energy from all of your opponent's Pokémon."
+      },
+      {
+        "name": "Black Blaze Slash",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-36",
+    "number": "36",
+    "name": "Ceruledge ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/36.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/36_hires.png",
+    "hp": 270,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Abyssal Flames",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30+",
+        "text": "This attack does 20 more damage for each Energy card in your discard pile."
+      },
+      {
+        "name": "Raging Amethyst",
+        "cost": [
+          "Fire",
+          "Psychic",
+          "Metal"
+        ],
+        "damage": "280",
+        "text": "Discard all Energy from this Pokémon."
       }
     ],
     "abilities": []
@@ -2099,6 +2229,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-95",
+    "number": "95",
+    "name": "Espathra",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/95.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/95_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Flittle",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mystical Eyes",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Devolve 1 of your opponent's evolved Pokémon by putting the highest Stage Evolution card on it into your opponent's hand."
+      },
+      {
+        "name": "Spiral Drain",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-97",
     "number": "97",
     "name": "Gimmighoul",
@@ -2212,6 +2384,48 @@
         ],
         "damage": "70",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-100",
+    "number": "100",
+    "name": "Annihilape",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/100.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/100_hires.png",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Primeape",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tantrum",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "130",
+        "text": "This Pokémon is now Confused."
+      },
+      {
+        "name": "Destined Fight",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Both Active Pokémon are Knocked Out."
       }
     ],
     "abilities": []
@@ -3793,6 +4007,21 @@
     ]
   },
   {
+    "id": "sv8-167",
+    "number": "167",
+    "name": "Clemont's Quick Wit",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/167.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/167_hires.png",
+    "rules": [
+      "Heal 60 damage from each of your Lightning Pokémon."
+    ]
+  },
+  {
     "id": "sv8-168",
     "number": "168",
     "name": "Colbur Berry",
@@ -3835,6 +4064,21 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/170_hires.png",
     "rules": [
       "Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-172",
+    "number": "172",
+    "name": "Dragon Elixir",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/172.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/172_hires.png",
+    "rules": [
+      "Heal 60 damage from your Active Dragon Pokémon."
     ]
   },
   {
@@ -3949,6 +4193,48 @@
     ]
   },
   {
+    "id": "sv8-195",
+    "number": "195",
+    "name": "Castform Sunny Form",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/195.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/195_hires.png",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Burned."
+      },
+      {
+        "name": "Sunny Assist",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Move all Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-196",
     "number": "196",
     "name": "Larvesta",
@@ -3986,6 +4272,49 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-197",
+    "number": "197",
+    "name": "Ceruledge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/197.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/197_hires.png",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cursed Edge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard all Special Energy from all of your opponent's Pokémon."
+      },
+      {
+        "name": "Black Blaze Slash",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't attack."
       }
     ],
     "abilities": []
@@ -4609,6 +4938,21 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-229",
+    "number": "229",
+    "name": "Clemont's Quick Wit",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/229.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/229_hires.png",
+    "rules": [
+      "Heal 60 damage from each of your Lightning Pokémon."
+    ]
   },
   {
     "id": "sv8-230",
