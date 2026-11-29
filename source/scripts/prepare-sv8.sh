@@ -71,3 +71,15 @@ node --test tests/v07802-tier-battles.test.cjs
 node --test tests/v07803-expanded-tier-battles.test.cjs
 
 node --test tests/v07804-roster-strength.test.cjs
+
+node --test tests/v07805-synergy-prize-roster.test.cjs
+
+node --test tests/v07806-lower-tier-roster.test.cjs
+
+node --test tests/v07807-intermediate-replay.test.cjs
+
+node --test tests/v07808-tactical-sequence.test.cjs
+
+node --test tests/v07809-recovery-ko.test.cjs
+
+node --test tests/v07810-retreat-search.test.cjs

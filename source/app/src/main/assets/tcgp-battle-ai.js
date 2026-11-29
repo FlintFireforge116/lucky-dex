@@ -546,6 +546,153 @@
       return {action,score:value(position,side,level)+actionBonus(action,position,side,level),next:null,projectionUnavailable:true};
     }
   }
+  // Sequence only known, legal actions. A pure draw power may disappear on
+  // evolution (or after retreat if Active-only). A whole-hand reset can lose
+  // an immediately useful evolution or physical Energy attachment. Do not
+  // draw extra cards into a reset or force costly/turn-ending evolutions.
+  function resetsOwnHand(e){
+    if(!e)return false;
+    if(e.type==='sequence')return (e.effects||[]).some(resetsOwnHand);
+    return e.type==='handShuffle'&&e.side!=='opponent'&&e.draw!=='same'||
+      e.type==='discardHand'&&e.side==='self'&&!e.filter&&Number(e.amount)>=999||
+      e.type==='neoRule'&&e.rule==='bw3:n';
+  }
+  // Preserve an immediate deterministic KO when an ordinary Active evolution
+  // would lose it. Use the same masked engine projection as the search, not
+  // printed damage alone or a lucky simulated coin outcome. A pending prize
+  // menu still counts; an unresolved attack target menu does not.
+  function projectedKnockout(position,side,action,level){
+    // Mask unrevealed Prize identities for this local projection, too.
+    const masked=clone(position);
+    for(const who of ['player','opponent'])masked.sides[who].prizes=(masked.sides[who].prizes||[]).map(r=>r.faceUp?r:{...r,cardId:'BASIC-POKE-BALL'});
+    const r=evaluate(masked,action,side,level),next=r.next;
+    if(!next)return 0;
+    const log=(next.log||[]).slice((position.log||[]).length);
+    if(log.some(e=>e.type==='coin'||e.type==='ko'&&e.side===side)||next.winner===foeOf(side))return 0;
+    // The CPU auto-selects Prize positions with one RNG call each. Allow
+    // precisely those calls, but not randomness in the actual attack.
+    const rng={rngState:position.rngState};
+    for(const e of log)if(e.type==='prize'&&e.side==='opponent')core.random(rng);
+    if(next.rngState!==rng.rngState)return 0;
+    const kos=log.filter(e=>e.type==='ko'&&e.side===foeOf(side));
+    if(!kos.length)return 0;
+    const awarded=kos.reduce((n,e)=>n+Math.max(0,Number(e.awarded)||0),0),enemy=next.sides[foeOf(side)];
+    return next.winner===side||(!enemy.active&&!enemy.bench.some(Boolean))||awarded>0&&awarded>=position.sides[side].prizes.length?1000:awarded;
+  }
+  function preserveClassicKnockout(state,side,legal,selected,position,level){
+    if(state.format!=='classic'||state.phase!=='battle'||selected.type!=='evolve'||selected.target!=='active')return null;
+    const c=data.cardById(selected.cardId);
+    if(!['Stage 1','Stage 2'].includes(c?.stage)||c.isLevelX||c.breakEvolution||c.pokemonVMAX||c.pokemonVSTAR||c.pokemonMega||c.megaEvolution)return null;
+    const attacks=legal.filter(a=>a.type==='attack').map(a=>({a,ko:projectedKnockout(position,side,a,level)})).filter(x=>x.ko>0).sort((a,b)=>b.ko-a.ko);
+    if(!attacks.length)return null;
+    const next=evaluate(position,selected,side,level).next;
+    if(!next||next.phase!=='battle'||next.activeSide!==side||next.rngState!==position.rngState)return null;
+    const after=Math.max(0,...core.legalActions(next,side).filter(a=>a.type==='attack').map(a=>projectedKnockout(next,side,a,level)));
+    return attacks[0].ko>after?attacks[0].a:null;
+  }
+  // A search menu authorizes the listed cards, not hidden opponent cards or
+  // future draws. Rank only ordinary Pokemon retrieval/bench placement.
+  function ordinaryParent(parent,evo){
+    const name=x=>String(x||'').replace(/[’]/g,"'").trim();
+    return !!parent&&!!evo&&evo.battleEnabled&&evo.kind==='pokemon'&&
+      !evo.isLevelX&&!evo.breakEvolution&&!evo.pokemonVMAX&&!evo.pokemonVSTAR&&!evo.pokemonMega&&!evo.megaEvolution&&
+      !!evo.evolvesFrom&&name(evo.evolvesFrom)===name(parent.name)&&
+      (parent.stage==='Basic'&&evo.stage==='Stage 1'||parent.stage==='Stage 1'&&evo.stage==='Stage 2');
+  }
+  function classicPokemonSearch(state,side,legal){
+    const p=state.pendingChoice,e=p?.effect,board=state.sides[side];
+    if(state.format!=='classic'||state.phase!=='effectChoice'||p?.originSide!==side||p.selectionSide&&p.selectionSide!==side||p.kind!=='deckCard'||p.special||
+       !['searchChosen','benchFromDeck'].includes(e?.type)||e.source&&e.source!=='deck'||e.filter?.kind!=='pokemon')return null;
+    const bench=e.type==='benchFromDeck',choices=legal.filter(a=>!a.choiceSkip&&Number.isInteger(a.choiceDeckIndex));
+    if(!choices.length||choices.some(a=>data.cardById(a.choiceCardId)?.kind!=='pokemon'))return null;
+    const hand=board.hand.map(r=>data.cardById(r.cardId)),field=slots(board),backups=board.bench.filter(Boolean).length;
+    const name=c=>String(c?.name||'').replace(/[’]/g,"'").trim();
+    const supply=new Set([board.energyType,...(board.energySupply||[]),...(board.energyTypes||[]),...hand.filter(c=>c?.basicEnergy).map(c=>c.subtype)]);
+    const attackPotential=c=>Math.max(0,...(c.attacks||[]).map(a=>{
+      const cost=Array.isArray(a.cost)?a.cost.join(''):String(a.cost||'');
+      return [...cost].every(k=>k==='C'||supply.has(effects.ENERGY_CODE[k]))?Math.max(0,Math.min(100,Number(a.damage)||0)*.22+16-cost.length*5):0;
+    }));
+    const score=a=>{
+      const c=data.cardById(a.choiceCardId),basic=c.stage==='Basic',copies=hand.filter(h=>name(h)===name(c)).length;
+      let n=Math.min(25,Number(c.hp||0)*.12)+attackPotential(c)-copies*22;
+      if(basic){
+        n+=backups===0?65:backups===1?25:8;
+        if(!bench&&hand.some(h=>h?.stage==='Basic'))n-=35;
+        if(hand.some(h=>ordinaryParent(c,h)))n+=45;
+        if(field.some(slot=>name(data.cardById(slot.cardId))===name(c)))n-=12;
+      }else if(!bench){
+        let best=-45;
+        for(const slot of field){
+          if(!ordinaryParent(data.cardById(slot.cardId),c))continue;
+          const already=hand.some(h=>ordinaryParent(data.cardById(slot.cardId),h));
+          const energy=core.effectiveEnergy(state,side,{...slot,cardId:c.id});
+          const ready=(c.attacks||[]).some(at=>effects.canPayCost(energy,at.cost));
+          best=Math.max(best,(already?5:75)+(ready?20:0)+(slot===board.active?5:0));
+        }
+        if(best<0&&hand.some(h=>ordinaryParent(h,c)))best=12;
+        n+=best;
+      }
+      return n;
+    };
+    return choices.map(a=>({a,score:score(a)})).sort((a,b)=>b.score-a.score)[0].a;
+  }
+  // Use the actual engine to compare deterministic KO opportunities after a
+  // legal paid retreat. Do not speculate through random retreats or menus.
+  function classicRetreatKnockout(state,side,legal,selected,position,level){
+    if(state.format!=='classic'||state.phase!=='battle'||!['retreat','attack','endTurn'].includes(selected.type))return null;
+    const retreats=legal.filter(a=>a.type==='retreat');if(!retreats.length)return null;
+    // Let the existing attachment policy finish charging before we abandon
+    // an Active that may gain a better attack this turn.
+    if(selected.type!=='retreat'&&legal.some(a=>a.type==='attach'||a.type==='attachSpecial'))return null;
+    const bestAttack=view=>core.legalActions(view,side).filter(a=>a.type==='attack').map(a=>({a,ko:projectedKnockout(view,side,a,level)})).sort((a,b)=>b.ko-a.ko)[0];
+    const stay=bestAttack(position),stayKo=stay?.ko||0;
+    if(stayKo===1000)return selected.type==='retreat'?stay.a:null;
+    const outcomes=[];
+    for(const a of retreats){
+      const next=evaluate(position,a,side,level).next;
+      if(!next||next.phase!=='battle'||next.activeSide!==side||next.rngState!==position.rngState||next.log.some(e=>e.type==='coin'||e.type==='ko')||next.sides[side].active?.uid!==slotFor(position.sides[side],'bench',a.benchIndex)?.uid)continue;
+      outcomes.push({a,ko:bestAttack(next)?.ko||0});
+    }
+    const best=outcomes.sort((a,b)=>b.ko-a.ko)[0];
+    if(selected.type==='retreat'){
+      const current=outcomes.find(x=>sameAction(x.a,selected));if(!current)return null;
+      if(stayKo>current.ko&&stayKo>=(best?.ko||0))return stay.a;
+      if(best?.ko>Math.max(stayKo,current.ko))return best.a;
+    }else if(best?.ko>stayKo)return best.a;
+    return null;
+  }
+  function classicSequenceBefore(state,side,legal,selected,position,level){
+    if(state.format!=='classic'||state.phase!=='battle')return null;
+    const board=state.sides[side];
+    if(['evolve','retreat'].includes(selected.type)&&board.deck.length){
+      const source=selected.type==='retreat'?board.active:slotFor(board,selected.target,selected.benchIndex);
+      const before=legal.filter(a=>a.type==='ability'&&slotFor(board,a.target,a.benchIndex)===source).filter(a=>{
+        const c=data.cardById(source?.cardId),power=(c?.abilities||[])[Number(a.abilityIndex||0)],e=abilityEffect(c,a.abilityIndex);
+        return power?.oncePerTurn===true&&e?.type==='draw'&&e.side!=='opponent'&&Number(e.amount)>0&&Number(e.amount)<=board.deck.length&&
+          (selected.type==='evolve'||power.activeOnly===true);
+      });
+      if(before.length)return before.sort((a,b)=>Number(abilityEffect(data.cardById(b.cardId),b.abilityIndex)?.amount||0)-Number(abilityEffect(data.cardById(a.cardId),a.abilityIndex)?.amount||0))[0];
+    }
+    if(selected.type!=='trainer'||selected.swsh4Substitution||!resetsOwnHand(data.cardById(selected.cardId)?.effect))return null;
+    const base=value(position,side,level),hadAttack=legal.some(a=>a.type==='attack');
+    const candidates=[];
+    for(const a of legal){
+      if(a.type==='evolve'){
+        const c=data.cardById(a.cardId);
+        // Restrict this guard to ordinary evolutions, not level-ups, Mega,
+        // BREAK or special branches which may have extra costs/end the turn.
+        if(!['Stage 1','Stage 2'].includes(c?.stage)||c.isLevelX||c.breakEvolution||c.pokemonVMAX||c.pokemonVSTAR||c.pokemonMega||c.megaEvolution)continue;
+      }else if(a.type==='attachSpecial'){
+        if(!data.cardById(a.cardId)?.basicEnergy||attachScore(a,state,side)<50)continue;
+      }else continue;
+      const r=evaluate(position,a,side,level),next=r.next;
+      if(!next||next.phase!=='battle'||next.activeSide!==side||value(next,side,level)<=base)continue;
+      // Never sacrifice a presently available attack merely to save a card.
+      if(a.type==='evolve'&&a.target==='active'&&hadAttack&&!core.legalActions(next,side).some(x=>x.type==='attack'))continue;
+      candidates.push(r);
+    }
+    return candidates.sort((a,b)=>b.score-a.score)[0]?.action||null;
+  }
   function chooseAction(state,side,difficulty,actionCount){
     const level=DIFFICULTIES.indexOf(String(difficulty||'Beginner'));if(level<0)throw new Error('Unknown AI difficulty: '+difficulty);
     const legal=core.legalActions(state,side).filter(action=>{
@@ -575,7 +722,7 @@
       return true;
     });
     if(!legal.length)return null;
-    if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal);if(choice)return choice;}
+    if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal);if(choice)return choice;}
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
       return legal.slice().sort((a,b)=>score(a)-score(b))[0];
@@ -1199,7 +1346,10 @@
       }
       ranked.sort((a,b)=>b.score-a.score);
     }
-    const selected=ranked[0].action;
+    const sequenced=classicSequenceBefore(state,side,legal,ranked[0].action,position,level)||ranked[0].action;
+    const koSelected=preserveClassicKnockout(state,side,legal,sequenced,position,level)||sequenced;
+    const retreatSelected=classicRetreatKnockout(state,side,legal,koSelected,position,level)||koSelected;
+    const selected=retreatSelected.type==='retreat'&&retreatSelected!==koSelected?(classicSequenceBefore(state,side,legal,retreatSelected,position,level)||retreatSelected):retreatSelected;
     // The Classic Basic Energy Zone grants one attachment per turn. There is
     // no reason to throw that opportunity away while a legal target exists.
     // Finish draws/evolutions/Trainers first if the search wants them, but
@@ -1241,5 +1391,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress}};
+  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout}};
 });

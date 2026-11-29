@@ -2853,14 +2853,7 @@
     }
     const pending=state.pendingAttackResult;if(!pending)return;delete state.pendingAttackResult;const ss=state.sides[pending.defenderSide],slot=[ss.active,...ss.bench].find(x=>x&&x.uid===pending.defenderUid);if(!slot)return;const after=attackResultSnapshot(slot),before=pending.before,changedConditions={};for(const [key,value] of Object.entries(after.conditions||{}))if(JSON.stringify(value)!==JSON.stringify(before.conditions?.[key]))changedConditions[key]=value;const beforeLocks=before.locks||[],afterLocks=after.locks||[];slot.lastAttackResult={turn:pending.turn,damage:Math.max(0,after.damage-before.damage),conditions:changedConditions,energyCardsDiscarded:Math.max(0,Number(before.energyCards||0)-Number(after.energyCards||0)),attackGate:JSON.stringify(after.attackGate)!==JSON.stringify(before.attackGate)?after.attackGate:null,locks:afterLocks.slice(beforeLocks.length),weaknessOverride:after.weaknessOverride!==before.weaknessOverride?after.weaknessOverride:null,resistanceOverride:after.resistanceOverride!==before.resistanceOverride?after.resistanceOverride:null};}
 
-  function prizeValue(card){
-    if(card?.stage==='LEGEND')return 2;
-    const explicit=Number(card?.prizeCards||card?.prizeValue||0);
-    if(Number.isFinite(explicit)&&explicit>=1)return Math.max(1,Math.min(3,Math.floor(explicit)));
-    if(/\b(?:TAG TEAM|VMAX)\b/i.test(card?.name||''))return 3;
-    if(/\b(?:VSTAR|GX|V|ex)\b/i.test(card?.name||''))return 2;
-    return 1;
-  }
+  function prizeValue(card){return data.CLASSIC.prizeValue(card);}
   function discardKnockedOut(state,s, slot, options){
     if(slot.pl1LostZoneOnKO){
       s.lostZone=s.lostZone||[];

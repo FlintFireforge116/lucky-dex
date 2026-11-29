@@ -33,7 +33,24 @@
  // Transparent, deliberately conservative composition estimate. This is not
  // a simulated win probability. Count physical slots, not artwork variants.
  const ENERGY_BY_CODE=Object.fromEntries(Object.entries(classic.ENERGY_CODE).map(([t,c])=>[c,t]));
- function rosterStrength(ids,energyTypes){
+ // Count only linked final-deck relationships, not generic role labels.
+ function synergyPayoff(ids,report){
+   const present=new Set(ids),groups=new Map();
+   const invalid=new Set((report?.entries||[]).filter(e=>e.reasons?.some(r=>['unsupported','missing-dependency'].includes(r.role))).map(e=>e.cardId));
+   const roleGroups={'energy-accelerator':'energy','trainer-engine':'energy','attack-donor':'copy','team-support':'team','mobility':'mobility','revenge-support':'revenge','defensive-support':'defense','retreat-control':'control','spread-enabler':'spread','denial-enabler':'denial','exhaustion-enabler':'exhaustion','special-energy-payoff':'special-energy','named-dependency':'named'};
+   for(const entry of report?.entries||[]){
+     if(!present.has(entry.cardId)||invalid.has(entry.cardId))continue;
+     const card=classic.cardById(entry.cardId);if(!card)continue;
+     for(const r of entry.reasons||[]){
+       const group=roleGroups[r.role];if(!group||!r.relatedIds?.length||!r.relatedIds.every(id=>present.has(id)&&!invalid.has(id))||!r.relatedIds.some(id=>id!==entry.cardId))continue;
+       if(!groups.has(group))groups.set(group,new Set());
+       groups.get(group).add(card.name);
+     }
+   }
+   const routes=Object.fromEntries([...groups].sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,v.size]));
+   return {routes,bonus:Math.min(12,Object.values(routes).reduce((sum,n)=>sum+Math.min(n,2)*2,0))};
+ }
+ function rosterStrength(ids,energyTypes,report){
    const cards=ids.map(classic.cardById).filter(Boolean),mons=cards.filter(c=>c.kind==='pokemon');
    const basic=mons.filter(c=>c.stage==='Basic'&&c.id!=='swsh4-66');
    const available=new Set(energyTypes||[]);
@@ -50,15 +67,30 @@
    const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0;
    const opening=builder.openingBoardProfile(cards),setup=builder.deckSetupProfile(cards);
    const earlyPressure=mean(basic.map(early)),basicHP=mean(basic.map(c=>Math.min(200,Number(c.hp||0)))),retreat=mean(basic.map(c=>Number(c.retreat||0)));
-   const peakPressure=Math.max(0,...mons.map(c=>pressure(c)/(c.stage==='Basic'?1:c.stage==='Stage 2'?2:1.5)*((c.abilities||[]).some(a=>a.name==="Hero's Spirit")?0.4:1)));
+   const stagePressure=c=>pressure(c)/(c.stage==='Basic'?1:c.stage==='Stage 2'?2:1.5)*((c.abilities||[]).some(a=>a.name==="Hero's Spirit")?0.4:1);
+   const peakPressure=Math.max(0,...mons.map(stagePressure));
+   // Five-Prize Classic: additional exposure, offset by HP and attack quality.
+   const openingPrizeRisk=mean(basic.map(c=>(classic.prizeValue(c)-1)*Math.min(1,120/Math.max(1,Number(c.hp)||1))));
+   const prizeAdjustedPeakPressure=Math.max(0,...mons.map(c=>stagePressure(c)/Math.sqrt(classic.prizeValue(c))));
+   const prizePenalty=openingPrizeRisk*8+(peakPressure-prizeAdjustedPeakPressure)*.25;
+   const payoff=synergyPayoff(ids,report);
    const readySlots=basic.filter(c=>early(c)>0).length;
    const round=n=>+n.toFixed(2);
-   const score=earlyPressure*1.5+basicHP*.20-retreat*3+peakPressure*.45+opening.naturalTwoBasicChance*35+Math.min(8,readySlots)*2+Math.min(6,setup.reliableEarlySlots)*3;
-   return {score:round(score),basicSlots:basic.length,readySlots,earlyPressure:round(earlyPressure),basicHP:round(basicHP),retreat:round(retreat),peakPressure:round(peakPressure),naturalTwoBasicChance:round(opening.naturalTwoBasicChance),reliableEarlySlots:setup.reliableEarlySlots};
+   const score=earlyPressure*1.5+basicHP*.20-retreat*3+peakPressure*.45+opening.naturalTwoBasicChance*35+Math.min(8,readySlots)*2+Math.min(6,setup.reliableEarlySlots)*3-prizePenalty+payoff.bonus;
+   return {score:round(score),basicSlots:basic.length,readySlots,earlyPressure:round(earlyPressure),basicHP:round(basicHP),retreat:round(retreat),peakPressure:round(peakPressure),naturalTwoBasicChance:round(opening.naturalTwoBasicChance),reliableEarlySlots:setup.reliableEarlySlots,openingPrizeRisk:round(openingPrizeRisk),prizeAdjustedPeakPressure:round(prizeAdjustedPeakPressure),prizePenalty:round(prizePenalty),synergyBonus:payoff.bonus,synergyRoutes:payoff.routes};
  }
  function preferRoster(first,alternative){
    // Small margins are treated as ties, retaining the original seeded variety.
    return alternative&&alternative.score>=first.score+5;
+ }
+ // Lower tiers compare legal whole rosters, not rarity or names.
+ function preferTierRoster(level,first,alternative){
+   if(!alternative)return false;
+   if(level==='Expert')return preferRoster(first,alternative);
+   if(!['Beginner','Intermediate'].includes(level))return false;
+   if(alternative.readySlots<Math.min(first.readySlots,2)||alternative.naturalTwoBasicChance<first.naturalTwoBasicChance-.12)return false;
+   if(level==='Beginner')return alternative.score<=first.score-5&&alternative.peakPressure<=first.peakPressure;
+   return preferRoster(first,alternative);
  }
  function generate(options={}){
    const policy=deckPolicy(options.difficulty);
@@ -69,14 +101,14 @@
    let result=generateWithPolicy({...options,policy,basicOnly:preferred||options.basicOnly===true,preferred});
    if(!result.ok&&preferred)result=generateWithPolicy({...options,policy,basicOnly:false,preferred:false});
    if(!result.ok)return result;
-   // Broad Expert pools only: one extra seeded legal build with the SAME
-   // selected type. Restricted pools and other tiers retain their old path.
-   // Neither the candidate pool nor the tactical policy is narrowed.
-   if(policy.difficulty==='Expert'&&result.sets.length>=20){
-     const first=rosterStrength(result.cards,result.energyTypes);
-     const alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:options.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
-     const second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes):null;
-     const accepted=preferRoster(first,second);
+   // One extra seeded legal build with the SAME selected type and filters.
+   // Preserve the Beginner Basic-only preference or its existing fallback.
+   // Advanced and restricted pools retain their old path.
+   if(policy.difficulty!=='Advanced'&&result.sets.length>=20){
+     const first=rosterStrength(result.cards,result.energyTypes,result.selectionReport);
+     const alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
+     const second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
+     const accepted=preferTierRoster(policy.difficulty,first,second);
      const initialAnchor=result.selectionReport?.anchorId??null;
      if(accepted)result=alternative;
      result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted}};
@@ -100,7 +132,7 @@
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while
    // preserving the requested type, set filter and all legality checks.
-   const attempts=comparison?1:preferred?(candidates.length===1?3:candidates.length):allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])?candidates.length:(candidates.length===1?22:candidates.length);
+   const attempts=comparison?1:allowed.length===1&&allowed[0]==='neo3'&&candidates.length===1?3:preferred?(candidates.length===1?3:candidates.length):allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])?candidates.length:(candidates.length===1?22:candidates.length);
    for(let step=0;step<attempts;step++){
      const type=candidates[(first+step)%candidates.length];
      const result=builder.buildDeck(ALL_PLAYABLE,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[type],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+step*2654435761)>>>0,excludeArchetypes});
@@ -136,9 +168,9 @@
      const archetype=String(result.strategy.match(/· ([^·]+) core/)?.[1]||'Classic TCG').trim();
      return {ok:true,type,rarityFocus,basicOnly,theme,cards:result.cards.slice(),selectionReport:result.selectionReport,energyTypes:energy.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${type} · ${archetype}`};
    }
-   // Celebrations has only 25 prints. Preserve the primary type and
+   // Sparse single expansions (including Neo Revelation). Preserve the primary type and
    // use a second type in this exact set-local pool when necessary.
-   if(allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])){
+   if(allowed.length===1&&['neo3','cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])){
      for(let i=0;i<candidates.length;i++){
        const primary=candidates[(first+i)%candidates.length];
        const secondary=decks.ENERGY_TYPES.filter(t=>t!==primary);
@@ -148,7 +180,7 @@
          const result=builder.buildDeck(ALL_PLAYABLE,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[primary,other],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+j*2654435761)>>>0,excludeArchetypes,...(focusCardId?{focusCardId,allowMixedEnergy:true}:{})});
          if(!result.ok||basicOnly&&result.cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&c.stage!=='Basic';})||!classic.validateDeck(result.cards).ok||decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes.length)continue;
          if(!result.cards.some(id=>classic.cardById(id)?.types?.includes(primary))||result.cards.some(id=>!builder.allowedInSetPool(classic.cardById(id),allowed)))continue;
-         const archetype=allowed[0]==='sv3'?'Obsidian Flames mixed core':allowed[0]==='sv2'?'Paldea Evolved mixed core':allowed[0]==='swsh12pt5gg'?'Galarian Gallery mixed core':'Celebrations mixed core';
+         const archetype=allowed[0]==='neo3'?'Neo Revelation mixed core':allowed[0]==='sv3'?'Obsidian Flames mixed core':allowed[0]==='sv2'?'Paldea Evolved mixed core':allowed[0]==='swsh12pt5gg'?'Galarian Gallery mixed core':'Celebrations mixed core';
          return {ok:true,type:primary,rarityFocus,basicOnly,theme,cards:result.cards.slice(),selectionReport:result.selectionReport,energyTypes:result.energyTypes.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${primary} · ${archetype}`};
        }
      }
@@ -172,5 +204,5 @@
    }
    return {ok:false,error:'No legal Classic CPU deck matches those rarity, evolution and set settings. Try another rarity or more sets.'};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL,rosterStrength,preferRoster};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster};
 });

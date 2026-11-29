@@ -1,0 +1,21 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const C=require('../app/src/main/assets/tcg-classic-battle-data.js'),core=require('../app/src/main/assets/tcgp-battle-core.js'),ai=require('../app/src/main/assets/tcgp-battle-ai.js');
+const ref=(cardId,uid=cardId)=>({cardId,uid});
+function fixture(side='player',active='base1-46',bench='SNAPFOUNJA-029'){
+ const s=core.createBattle({format:'classic',playerDeck:C.CLASSIC30_LOANER_DECK,opponentDeck:C.CLASSIC30_LOANER_DECK,seed:808,firstSide:side});s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ const p=s.sides[side],f=s.sides[side==='player'?'opponent':'player'];p.turnCount=4;p.active=core.makePokemonSlot(active,1,'a');p.bench=[{...core.makePokemonSlot(bench,1,'b'),benchSlot:0}];p.active.energy={Fire:1};p.bench[0].energy={Water:2};p.hand=[];p.deck=Array.from({length:10},(_,i)=>ref('base1-33','d'+i));p.energyAvailable=false;p.energyUsed=true;p.handEnergyUsed=true;f.active=core.makePokemonSlot('base1-4',1,'f');f.bench=[];f.hand=[];return s;
+}
+function legal(s,side,type,filter=()=>true){const a=core.legalActions(s,side).find(x=>x.type===type&&filter(x));assert.ok(a,`missing ${type}`);return a;}
+function before(s,side,a){return ai._test.classicSequenceBefore(s,side,core.legalActions(s,side),a,ai._test.publicPosition(s,side),3);}
+function step(s,side){const a=ai.chooseAction(s,side,'Expert',0);assert.ok(core.legalActions(s,side).some(x=>ai.sameAction(x,a)));core.applyAction(s,side,a);return a;}
+for(const side of ['player','opponent'])test(side+' uses River Rider before evolving Wooper, then can evolve',()=>{
+ const s=fixture(side),p=s.sides[side];p.hand=[ref('SNAPFOUNJA-030')];const evo=legal(s,side,'evolve');assert.equal(before(s,side,evo)?.type,'ability');const a=step(s,side);assert.equal(a.type,'ability');assert.equal(p.hand.length,2);assert.equal(before(s,side,legal(s,side,'evolve')),null);assert.equal(step(s,side).type,'evolve');assert.equal(p.bench[0].cardId,'SNAPFOUNJA-030');
+});
+test('empty draw pile does not force a draw before evolving',()=>{const s=fixture(),p=s.sides.player;p.hand=[ref('SNAPFOUNJA-030')];p.deck=[];assert.equal(before(s,'player',legal(s,'player','evolve')),null);});
+test('before retreat, Active-only Fleet-Footed is preserved',()=>{const s=fixture('player','swsh7-31'),p=s.sides.player;p.active.energy={Water:2};assert.equal(before(s,'player',legal(s,'player','retreat'))?.type,'ability');});
+test('before Oak reset, use a useful legal Bench evolution',()=>{const s=fixture(),p=s.sides.player;p.hand=[ref('base1-88'),ref('SNAPFOUNJA-030')];const oak=legal(s,'player','trainer');assert.equal(before(s,'player',oak)?.type,'evolve');const a=step(s,'player');assert.ok(['evolve','ability'].includes(a.type),JSON.stringify(a));if(a.type==='ability')assert.equal(step(s,'player').type,'evolve');assert.equal(p.bench[0].cardId,'SNAPFOUNJA-030');});
+test('before hand reset do not sacrifice the Active’s only usable attack',()=>{const s=fixture(),p=s.sides.player;p.hand=[ref('base1-88'),ref('base1-24')];assert.ok(legal(s,'player','attack'));assert.ok(legal(s,'player','evolve'));assert.equal(before(s,'player',legal(s,'player','trainer')),null);});
+test('before reset use useful physical Energy, not wrong-type or surplus Energy',()=>{const s=fixture(),p=s.sides.player;p.handEnergyUsed=false;const fire=C.CARDS.find(c=>c.basicEnergy&&c.subtype==='Fire'&&c.battleEnabled);p.hand=[ref('base1-88'),ref(fire.id)];assert.equal(before(s,'player',legal(s,'player','trainer'))?.type,'attachSpecial');p.active.energy={Fire:2};assert.equal(before(s,'player',legal(s,'player','trainer')),null);});
+test('reset classifier does not conflate opponent-only or partial discard with full own hand reset',()=>{const f=ai._test.resetsOwnHand;assert.ok(f({type:'handShuffle',side:'both',draw:4}));assert.ok(f({type:'sequence',effects:[{type:'discardHand',side:'self',amount:999},{type:'draw',amount:7}]}));assert.ok(!f({type:'handShuffle',side:'opponent',draw:4}));assert.ok(!f({type:'discardHand',side:'self',amount:1}));assert.ok(!f({type:'discardHand',side:'self',amount:999,filter:{kind:'energy'}}));});
+test('Pocket policy does not use the Classic sequencing guard',()=>{const s=fixture(),p=s.sides.player;p.hand=[ref('SNAPFOUNJA-030')];const a=legal(s,'player','evolve');s.format='pocket';assert.equal(before(s,'player',a),null);});
