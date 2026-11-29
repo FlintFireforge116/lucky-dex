@@ -496,9 +496,10 @@ function buildDeck(rows,options={}){
  indexEvolutionPool(evolutionPool);
  const strictStatus=['sleep','poison','burn','paralysis'].includes(theme);
  const directTheme=c=>synergy.pokemonThemeScore(c,theme)>0&&synergy.metadata(c).requiredTrainerNames.every(name=>pool.some(t=>t.kind==='trainer'&&t.name===name));
- let complementaryEndpoint=null;
+ let complementaryEndpoint=null,defenseAnchor=null;
+ const defensiveTheme=c=>!!defenseAnchor&&(synergy.defensiveAnchor(c,selectedTypes)||synergy.defensiveSupport(c,defenseAnchor,selectedTypes).length>0);
  const complementaryTheme=c=>c?.id===complementaryEndpoint&&synergy.complementaryStatusScore(c,theme)>0&&synergy.statusPressureSource(cards.map(classic.cardById),theme);
- const themeLineAllowed=line=>!strictStatus||directTheme(line[line.length-1])||complementaryTheme(line[line.length-1]);
+ const themeLineAllowed=line=>defenseAnchor?defensiveTheme(line[line.length-1]):!strictStatus||directTheme(line[line.length-1])||complementaryTheme(line[line.length-1]);
 
  if([...pool].reduce((sum,c)=>sum+Math.min(c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4,owned.get(c.id)||0),0)<30)return fail('Not enough owned battle-ready Classic card copies to build a 30-card deck.');
  if(!pokemonPool.some(c=>c.stage==='Basic'))return fail('No owned battle-ready Basic Pokémon are available.');
@@ -647,7 +648,7 @@ function buildDeck(rows,options={}){
      const shortlist=viable.length?viable:selectable;
      main=shortlist[Math.min(shortlist.length-1,Math.floor(Math.pow(random(),1.6)*shortlist.length))];
    }else main=(focus&&selectable.find(c=>c.id===focus.id))||selectable[0];
-   mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool,strictStatus?directTheme:undefined):familyLine(main,evolutionPool);
+   mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool,strictStatus?directTheme:theme==='healing'&&synergy.defensiveAnchor(focus,requestedEnergy)?c=>synergy.defensiveAnchor(c,requestedEnergy):undefined):familyLine(main,evolutionPool);
    main=mainLine[mainLine.length-1]||main;
  }
  // Basic-only is an explicit player constraint.  The focused-core path
@@ -701,6 +702,7 @@ function buildDeck(rows,options={}){
  if(allowMixedEnergy&&requestedEnergy.length===2&&lineEnergy.every(t=>requestedEnergy.includes(t))){selectedTypes.splice(0,selectedTypes.length,...requestedEnergy);} 
  if(!selectedTypes.length){const ownType=requestedEnergy[0]||(main.deckMeta?.preferredEnergyTypes||[]).find(t=>decks.ENERGY_TYPES.includes(t))||(main.types||[]).find(t=>decks.ENERGY_TYPES.includes(t));if(ownType)selectedTypes.push(ownType);}
  if(!selectedTypes.length)selectedTypes.push('Fighting');
+ if(theme==='healing'&&focus&&!existing.length&&synergy.defensiveAnchor(main,selectedTypes))defenseAnchor=main;
  const cards=[],counts=new Map(),nameCounts=new Map();
  const ownedTrainerPool=pool.filter(c=>c.kind==='trainer'&&!isEvolutionFossil(c));
  const adaptiveSupport=new Set(ownedTrainerPool.map(c=>c.setId)).size>=4&&new Set(ownedTrainerPool.map(c=>classicCardName(c.name))).size>=24;
@@ -826,6 +828,7 @@ function buildDeck(rows,options={}){
    // Cross-era printed restrictions, evaluated against this particular deck.
    // Being battle-enabled does not mean the Trainer has a useful target.
    if(!manuallyKept){
+     if(defenseAnchor&&synergy.metadata(card).defensiveRoutes.length&&!Number.isFinite(cachedTrainerScore(card)))return false;
      const pokemon=selectedPokemon();
      if(adaptiveSupport){
        // Holon Lass examines physical deck Energy, not the virtual Zone.
@@ -1141,6 +1144,7 @@ function buildDeck(rows,options={}){
  function add(card,n=1,fromEvolutionLine=false){
    if(card?.kind==='pokemon'&&!dependencyTransaction&&!mainLine.some(p=>p.id===card.id)&&!existing.includes(card.id)&& (missingNamed(card).length||(specialRequired(card)&&!hasSpecialFor(card))))return 0;
 
+   if(defenseAnchor&&card?.kind==='pokemon'&&!fromEvolutionLine&&!defensiveTheme(card)&&!cards.some(id=>defensiveTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
    if(strictStatus&&card?.kind==='pokemon'&&!fromEvolutionLine&&!existing.includes(card.id)&&!directTheme(card)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
 
    if(card?.id==='bw3-15'&&!hasFiveBenchRoute)return 0;
@@ -1346,6 +1350,20 @@ function buildDeck(rows,options={}){
    const distinct=helpers.filter((h,i)=>helpers.findIndex(x=>x.c.name===h.c.name)===i);
    if(style==='random'&&distinct.length){const i=Math.floor(random()*Math.min(4,distinct.length));distinct.unshift(...distinct.splice(i,1));}
    for(const h of distinct){complementaryEndpoint=h.c.id;if(canFitEnergy(h.c)&&addLine(h.line,1))break;complementaryEndpoint=null;}
+ }
+ // Reserve complementary healing and mitigation before ordinary partners.
+ // No off-type Bench exceptions or assumed activation of matchup-only shields.
+ if(defenseAnchor&&!basicOnly){
+   for(const role of ['healing','mitigation']){
+     if(pokemonCount()>11)break;
+     const candidates=endpointCards(pokemonPool).filter(c=>familyRoot(c,evolutionPool)!==mainRoot&&!cards.includes(c.id)&&matchesRarity(c,rarityFocus,basicOnly))
+      .map(c=>({c,line:familyLine(c,evolutionPool),routes:synergy.defensiveSupport(c,defenseAnchor,plannedEnergy).filter(r=>r.role===role)}))
+      .filter(h=>h.routes.length&&h.line.length&&h.line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(h.line).every(t=>plannedEnergy.includes(t))&&canFitEnergy(h.c))
+      .sort((a,b)=>(Math.max(...b.routes.map(r=>r.amount))-12*(b.line.length-1))-(Math.max(...a.routes.map(r=>r.amount))-12*(a.line.length-1))||a.c.id.localeCompare(b.c.id));
+     const unique=candidates.filter((h,i)=>candidates.findIndex(x=>x.c.name===h.c.name)===i);
+     if(style==='random'&&unique.length){const i=Math.floor(random()*Math.min(4,unique.length));unique.unshift(...unique.splice(i,1));}
+     for(const h of unique)if(addLine(h.line,1))break;
+   }
  }
  // EX Dragon Frontiers' Stage-2-ex support is a *shared* synergy:
  // Xatu gives attack damage, Swellow gives free retreat, Altaria ex ramps
@@ -1917,6 +1935,7 @@ function buildDeck(rows,options={}){
  }
  fillTrainerSlots();
  const cohesiveBasic=c=>{
+  if(defenseAnchor&&!defensiveTheme(c)&&!cards.some(id=>defensiveTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===c.id)))return false;
   if(strictStatus&&!directTheme(c)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===c.id)))return false;
   if(options._allowSecondType===true&&!requestedEnergy.length)return true;
   return effectiveTypes(c).some(t=>t==='Colorless'||effectiveTypes(main).includes(t)||selectedTypes.includes(t));
@@ -2079,6 +2098,11 @@ function buildDeck(rows,options={}){
    const missing=thematic.flatMap(c=>synergy.metadata(c).requiredTrainerNames.filter(name=>!names.has(name)));
    if(missing.length)return fail(`Missing ${theme} engine support: ${[...new Set(missing)].join(', ')}.`);
  }
+ if(defenseAnchor){
+   const mons=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'),parents=new Set(mons.filter(defensiveTheme).flatMap(c=>familyLine(c,evolutionPool).slice(0,-1).map(p=>classicCardName(p.name)+'@'+p.stage)));
+   const unrelated=mons.filter(c=>!defensiveTheme(c)&&!parents.has(classicCardName(c.name)+'@'+c.stage));
+   if(unrelated.length)return fail(`Cannot complete coherent defensive deck: ${[...new Set(unrelated.map(c=>c.name))].join(', ')}.`);
+ }
  const legal=decks.validateDraft(cards,rows,{requireFull:true});if(!legal.ok)return {ok:false,cards,energyTypes:selectedTypes,errors:legal.errors,warnings:[],strategy:''};
  // If the normal core consumed too much room, rebuild it once with fewer
  // repeat Pokémon/partner copies. Re-run ALL dependency and eligibility
@@ -2130,6 +2154,7 @@ function buildDeck(rows,options={}){
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  plan.energyDemand=anchorDemand;
+ if(defenseAnchor)plan.defensiveSupport=synergy.defensiveReport(cards.map(classic.cardById).filter(Boolean),defenseAnchor,finalEnergy);
  plan.trainerResourceEngines=[...new Set(cards)].map(classic.cardById).filter(c=>synergy.trainerResourceRequirement(c)).map(c=>synergy.trainerResourcePlan(c,finalContext)).filter(Boolean);
  plan.resourceEngines=enginePackages.filter(p=>cards.includes(p.accelerator)&&p.sources.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
  for(const pack of plan.resourceEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} accelerates on the Bench; switch the featured attacker into play after charging.`);}
