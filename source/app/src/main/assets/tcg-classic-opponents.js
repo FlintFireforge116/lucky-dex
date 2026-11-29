@@ -110,5 +110,5 @@
    }
    return {ok:false,error:'No legal Classic CPU deck matches those rarity, evolution and set settings. Try another rarity or more sets.'};
  }
- return {generate,pickType,TYPES,SETS};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES};
 });

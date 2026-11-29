@@ -19,3 +19,5 @@ node --test tests/v07776-trainer-resource-builder.test.cjs
 node --test tests/v07777-complementary-status-builder.test.cjs
 
 node --test tests/v07778-defensive-builder.test.cjs
+
+node --test tests/v07779-spread-builder.test.cjs

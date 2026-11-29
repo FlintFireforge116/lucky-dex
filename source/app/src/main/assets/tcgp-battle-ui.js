@@ -57,14 +57,14 @@
   function classicOpponentConfig(){
     const cfg=workingState()?.tcgClassicBattle||{};
     const sets=Array.isArray(cfg.opponentSets)?CLASSIC_SETS.filter(s=>cfg.opponentSets.includes(s)):CLASSIC_SETS.slice();
-    return {sets,type:CLASSIC_TYPES.includes(cfg.opponentType)?cfg.opponentType:'random',difficulty:AI_LEVELS.includes(cfg.opponentDifficulty)?cfg.opponentDifficulty:'Beginner',rarityFocus:classicOpponents&&['any','common','uncommon','rare','ultra'].includes(cfg.opponentRarityFocus)?cfg.opponentRarityFocus:'any',basicOnly:cfg.opponentBasicOnly===true,theme:decks.THEMES.some(t=>t.id===cfg.opponentTheme)?cfg.opponentTheme:'any'};
+    return {sets,type:CLASSIC_TYPES.includes(cfg.opponentType)?cfg.opponentType:'random',difficulty:AI_LEVELS.includes(cfg.opponentDifficulty)?cfg.opponentDifficulty:'Beginner',rarityFocus:classicOpponents&&['any','common','uncommon','rare','ultra'].includes(cfg.opponentRarityFocus)?cfg.opponentRarityFocus:'any',basicOnly:cfg.opponentBasicOnly===true,theme:classicOpponents.THEMES.some(t=>t.id===cfg.opponentTheme)?cfg.opponentTheme:'any'};
   }
   function classicOpponentPickerHtml(){
     const cfg=classicOpponentConfig();
     const pools=setPicker.html({ids:CLASSIC_SETS,selected:cfg.sets,mode:'opponent',title:'Allowed opponent expansions',state:opponentSetUI});
     const types=CLASSIC_TYPES.map(t=>`<button type="button" data-tcgp-action="classic-opponent-type" data-id="${t}" aria-pressed="${cfg.type===t}">${t==='random'?'🎲 Random':t}</button>`).join('');
     const rarities=[['any','Any'],['common','Common'],['uncommon','Uncommon'],['rare','Rare / Holo'],['ultra','Ultra · V/ex/VMAX']].map(([id,label])=>`<button type="button" data-tcgp-action="classic-opponent-rarity" data-id="${id}" aria-pressed="${cfg.rarityFocus===id}">${label}</button>`).join('');
-    const themes=decks.THEMES.map(t=>`<button type="button" data-tcgp-action="classic-opponent-theme" data-id="${t.id}" aria-pressed="${cfg.theme===t.id}">${t.label}</button>`).join('');
+    const themes=classicOpponents.THEMES.map(t=>`<button type="button" data-tcgp-action="classic-opponent-theme" data-id="${t.id}" aria-pressed="${cfg.theme===t.id}">${t.label}</button>`).join('');
     const basicOnly=`<button type="button" data-tcgp-action="classic-opponent-basic" aria-pressed="${cfg.basicOnly}">Basic Pokémon only</button>`;
     const levels=AI_LEVELS.map(level=>`<button type="button" data-tcgp-action="classic-opponent-difficulty" data-id="${level}" aria-pressed="${cfg.difficulty===level}">${level}</button>`).join('');
     return `<section class="tcgp-classic-match-settings" aria-label="Random opponent settings"><h3>Random opponent decks</h3><p>Choose which sets the CPU can build from and its Pokémon archetype. Select multiple sets for mixed decks.</p>${pools}<div class="tcgp-classic-choice-label">Opponent archetype</div><div class="tcgp-classic-match-chips">${types}</div><div class="tcgp-classic-choice-label">CPU Pokémon rarity focus</div><div class="tcgp-classic-match-chips">${rarities}${basicOnly}</div><small>Prefers the chosen rarity; pre-evolutions and Trainer support are allowed when needed. Basic-only produces unevolved opponents.</small><div class="tcgp-classic-choice-label">CPU deck strategy</div><div class="tcgp-classic-match-chips">${themes}</div><div class="tcgp-classic-choice-label">CPU difficulty · same AI levels as Pocket</div><div class="tcgp-classic-match-chips">${levels}</div></section>`;
@@ -1535,7 +1535,7 @@
       else if(action==='classic-opponent-difficulty'&&AI_LEVELS.includes(id))cfg.opponentDifficulty=id;
       else if(action==='classic-opponent-rarity'&&['any','common','uncommon','rare','ultra'].includes(id))cfg.opponentRarityFocus=id;
       else if(action==='classic-opponent-basic')cfg.opponentBasicOnly=!current.basicOnly;
-      else if(action==='classic-opponent-theme'&&decks.THEMES.some(t=>t.id===id))cfg.opponentTheme=id;
+      else if(action==='classic-opponent-theme'&&classicOpponents.THEMES.some(t=>t.id===id))cfg.opponentTheme=id;
       else return;
       recentClassicOpponentTypes.length=0;saveNow();refreshOpponentControls();return;
     }
