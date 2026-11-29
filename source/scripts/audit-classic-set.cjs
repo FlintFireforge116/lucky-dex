@@ -328,6 +328,8 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='sv5-77'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv5-96';own.bench[0].stack=['sv5-96'];own.bench[0].damage=100;}
     if(card.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
     if(card.id==='sv7-24'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv7-2',uid:'audit-scorching-target'});}
+    if(card.setId==='sv7'&&card.name==='Briar'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,2);}
+    if(card.id==='sv7-135'){const own=s.sides[side];own.active.cardId='sv7-128';own.active.stack=['sv7-128'];own.bench[0].cardId='sv7-113';own.bench[0].stack=['sv7-113'];own.energyDiscard={Water:2};}
     if(card.setId==='sv7'&&card.name==='Kofu')s.sides[side].hand.push({cardId:'sv7-2',uid:'audit-kofu-1'},{cardId:'sv7-4',uid:'audit-kofu-2'});
     if(card.setId==='sv5'&&card.name==="Morty's Conviction")s.sides[side].hand.push({cardId:'sv5-1',uid:'audit-morty-payment'});
     // Scream is legal only on the second player's opening turn.
