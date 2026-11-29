@@ -2,9 +2,9 @@
   "setId": "sv8",
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/sv8.json",
   "sourcePrintCount": 252,
-  "registeredPrintCount": 164,
+  "registeredPrintCount": 179,
   "partial": true,
-  "compactSha256": "e1b990d154cf15721e6b1979812cbdf93e997209800f2f9fa05c55e2e7dbbb8b",
-  "identityLedgerSha256": "512f171e64ce94cb826cae3cbe2b7c9b08d4a532f469700b9a5a0768ee2a0f8d",
-  "sourceTransferNote": "Full identity ledger recorded; detailed metadata materialized for 164 registered prints. Remaining 88 require review."
+  "compactSha256": "d7a0b7255938b77ea3a616d9f277102da48b17db44187c0d1efbc77a7b2687f0",
+  "identityLedgerSha256": "86374ab03c7ee447ba462ba914a95992957398efac88e02a824a6f0a2ce66b0b",
+  "sourceTransferNote": "Full identity ledger recorded; detailed metadata materialized for 179 registered prints. Remaining 73 require review."
 }

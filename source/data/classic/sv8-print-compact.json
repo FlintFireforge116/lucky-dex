@@ -33,6 +33,47 @@
     "abilities": []
   },
   {
+    "id": "sv8-4",
+    "number": "4",
+    "name": "Durant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/4.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/4_hires.png",
+    "hp": 190,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vengeful Crush",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "This attack does 30 more damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sudden Shearing",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may discard the top card of your opponent's deck."
+      }
+    ]
+  },
+  {
     "id": "sv8-5",
     "number": "5",
     "name": "Scatterbug",
@@ -531,6 +572,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-21",
+    "number": "21",
+    "name": "Victini",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/21.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/21_hires.png",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flare",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Victory Cheer",
+        "text": "Attacks used by your Evolution Fire Pokémon do 10 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+      }
+    ]
   },
   {
     "id": "sv8-22",
@@ -1614,6 +1694,88 @@
     "abilities": []
   },
   {
+    "id": "sv8-56",
+    "number": "56",
+    "name": "Chien-Pao",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/56.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/56_hires.png",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Icicle Loop",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Put an Energy attached to this Pokémon into your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Snow Sink",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may discard a Stadium in play."
+      }
+    ]
+  },
+  {
+    "id": "sv8-57",
+    "number": "57",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/57.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/57_hires.png",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10."
+      }
+    ]
+  },
+  {
     "id": "sv8-58",
     "number": "58",
     "name": "Magnemite",
@@ -2430,6 +2592,53 @@
     "abilities": []
   },
   {
+    "id": "sv8-91",
+    "number": "91",
+    "name": "Palossand ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/91.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/91_hires.png",
+    "hp": 280,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Sandygast",
+    "retreat": 4,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sand Tomb",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      },
+      {
+        "name": "Barite Jail",
+        "cost": [
+          "Water",
+          "Psychic",
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Put damage counters on each of your opponent's Benched Pokémon until its remaining HP is 100."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-92",
     "number": "92",
     "name": "Tapu Lele",
@@ -3102,6 +3311,49 @@
         ],
         "damage": "30",
         "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-113",
+    "number": "113",
+    "name": "Grapploct",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/113.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/113_hires.png",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Clobbopus",
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Chop",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Raging Tentacles",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "If this Pokémon has any damage counters on it, this attack can be used for Fighting."
       }
     ],
     "abilities": []
@@ -3804,6 +4056,49 @@
     "abilities": []
   },
   {
+    "id": "sv8-141",
+    "number": "141",
+    "name": "Eternatus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/141.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/141_hires.png",
+    "hp": 150,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dyna-Blast",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 80 more damage."
+      },
+      {
+        "name": "World Ender",
+        "cost": [
+          "Fire",
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "230",
+        "text": "Discard a Stadium in play. If you can't, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-144",
     "number": "144",
     "name": "Snorlax",
@@ -3978,6 +4273,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-150",
+    "number": "150",
+    "name": "Kecleon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/150.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/150_hires.png",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lick Whip",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Expert Hider",
+        "text": "If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage."
+      }
+    ]
   },
   {
     "id": "sv8-152",
@@ -5227,6 +5561,45 @@
     "abilities": []
   },
   {
+    "id": "sv8-213",
+    "number": "213",
+    "name": "Kecleon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/213.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/213_hires.png",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lick Whip",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Expert Hider",
+        "text": "If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage."
+      }
+    ]
+  },
+  {
     "id": "sv8-214",
     "number": "214",
     "name": "Braviary",
@@ -5269,6 +5642,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-215",
+    "number": "215",
+    "name": "Durant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/215.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/215_hires.png",
+    "hp": 190,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vengeful Crush",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "This attack does 30 more damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sudden Shearing",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may discard the top card of your opponent's deck."
+      }
+    ]
   },
   {
     "id": "sv8-218",
@@ -5318,6 +5732,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-219",
+    "number": "219",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/219.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/219_hires.png",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10."
+      }
+    ]
+  },
+  {
     "id": "sv8-220",
     "number": "220",
     "name": "Latias ex",
@@ -5357,6 +5813,53 @@
         "text": "Your Basic Pokémon in play have no Retreat Cost."
       }
     ]
+  },
+  {
+    "id": "sv8-221",
+    "number": "221",
+    "name": "Palossand ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/221.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/221_hires.png",
+    "hp": 280,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Sandygast",
+    "retreat": 4,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sand Tomb",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      },
+      {
+        "name": "Barite Jail",
+        "cost": [
+          "Water",
+          "Psychic",
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Put damage counters on each of your opponent's Benched Pokémon until its remaining HP is 100."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8-223",
@@ -5528,6 +6031,89 @@
     ]
   },
   {
+    "id": "sv8-236",
+    "number": "236",
+    "name": "Durant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/236.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/236_hires.png",
+    "hp": 190,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vengeful Crush",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "This attack does 30 more damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sudden Shearing",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may discard the top card of your opponent's deck."
+      }
+    ]
+  },
+  {
+    "id": "sv8-238",
+    "number": "238",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/238.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/238_hires.png",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10."
+      }
+    ]
+  },
+  {
     "id": "sv8-239",
     "number": "239",
     "name": "Latias ex",
@@ -5643,6 +6229,48 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/245_hires.png",
     "rules": [
       "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
+  },
+  {
+    "id": "sv8-247",
+    "number": "247",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8/247.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/247_hires.png",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10."
+      }
     ]
   },
   {
