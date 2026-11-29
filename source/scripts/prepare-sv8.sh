@@ -15,3 +15,5 @@ node --test tests/v07774-discard-engine-builder.test.cjs
 node --test tests/v07775-dependency-builder.test.cjs
 
 node --test tests/v07776-trainer-resource-builder.test.cjs
+
+node --test tests/v07777-complementary-status-builder.test.cjs

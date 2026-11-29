@@ -496,7 +496,9 @@ function buildDeck(rows,options={}){
  indexEvolutionPool(evolutionPool);
  const strictStatus=['sleep','poison','burn','paralysis'].includes(theme);
  const directTheme=c=>synergy.pokemonThemeScore(c,theme)>0&&synergy.metadata(c).requiredTrainerNames.every(name=>pool.some(t=>t.kind==='trainer'&&t.name===name));
- const themeLineAllowed=line=>!strictStatus||line.some(directTheme)&&directTheme(line[line.length-1]);
+ let complementaryEndpoint=null;
+ const complementaryTheme=c=>c?.id===complementaryEndpoint&&synergy.complementaryStatusScore(c,theme)>0&&synergy.statusPressureSource(cards.map(classic.cardById),theme);
+ const themeLineAllowed=line=>!strictStatus||directTheme(line[line.length-1])||complementaryTheme(line[line.length-1]);
 
  if([...pool].reduce((sum,c)=>sum+Math.min(c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4,owned.get(c.id)||0),0)<30)return fail('Not enough owned battle-ready Classic card copies to build a 30-card deck.');
  if(!pokemonPool.some(c=>c.stage==='Basic'))return fail('No owned battle-ready Basic Pokémon are available.');
@@ -1334,6 +1336,17 @@ function buildDeck(rows,options={}){
    }
    return candidates[0];
  };
+ // One independently useful Bench retreat-control package, only after a
+ // genuine status source is present. Preserve primary anchor and evolution
+ // prerequisites; do not dilute the Energy plan for an optional support.
+ if(strictStatus&&['poison','burn'].includes(theme)&&synergy.statusPressureSource(cards.map(classic.cardById),theme)&&pokemonCount()<=9){
+   const helpers=endpointCards(pokemonPool).filter(c=>!directTheme(c)&&synergy.complementaryStatusScore(c,theme)>0&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
+     .map(c=>({c,line:familyLine(c,evolutionPool)})).filter(({line})=>line.length&&line.length<=2&&line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(line).every(t=>plannedEnergy.includes(t)))
+     .sort((a,b)=>(synergy.complementaryStatusScore(b.c,theme)-b.line.length*15)-(synergy.complementaryStatusScore(a.c,theme)-a.line.length*15)||a.c.id.localeCompare(b.c.id));
+   const distinct=helpers.filter((h,i)=>helpers.findIndex(x=>x.c.name===h.c.name)===i);
+   if(style==='random'&&distinct.length){const i=Math.floor(random()*Math.min(4,distinct.length));distinct.unshift(...distinct.splice(i,1));}
+   for(const h of distinct){complementaryEndpoint=h.c.id;if(canFitEnergy(h.c)&&addLine(h.line,1))break;complementaryEndpoint=null;}
+ }
  // EX Dragon Frontiers' Stage-2-ex support is a *shared* synergy:
  // Xatu gives attack damage, Swellow gives free retreat, Altaria ex ramps
  // actual Basic Energy from hand, and Kingdra ex reduces incoming damage.
@@ -2059,9 +2072,10 @@ function buildDeck(rows,options={}){
  }
  if(strictStatus){
    const mons=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'),names=new Set(cards.map(id=>classic.cardById(id)?.name));
-   const thematic=mons.filter(directTheme),parents=new Set(thematic.flatMap(c=>familyLine(c,evolutionPool).slice(0,-1).map(p=>classicCardName(p.name)+'@'+p.stage)));
-   const unrelated=mons.filter(c=>!directTheme(c)&&!parents.has(classicCardName(c.name)+'@'+c.stage));
+   const thematic=mons.filter(c=>directTheme(c)||complementaryTheme(c)),parents=new Set(thematic.flatMap(c=>familyLine(c,evolutionPool).slice(0,-1).map(p=>classicCardName(p.name)+'@'+p.stage)));
+   const unrelated=mons.filter(c=>!directTheme(c)&&!complementaryTheme(c)&&!parents.has(classicCardName(c.name)+'@'+c.stage));
    if(unrelated.length)return fail(`Cannot complete a coherent ${theme} deck: unrelated Pokémon ${[...new Set(unrelated.map(c=>c.name))].join(', ')}.`);
+   if(mons.some(complementaryTheme)&&!synergy.statusPressureSource(cards.map(classic.cardById),theme))return fail(`Missing actual ${theme} source for retreat-control support.`);
    const missing=thematic.flatMap(c=>synergy.metadata(c).requiredTrainerNames.filter(name=>!names.has(name)));
    if(missing.length)return fail(`Missing ${theme} engine support: ${[...new Set(missing)].join(', ')}.`);
  }

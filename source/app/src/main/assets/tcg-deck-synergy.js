@@ -288,7 +288,7 @@
   if(card.kind==='pokemon')for(const t of card.types||[])sources.add(t);
   const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
   const traits=['ancient','future','tera','ruleBox','pokemonEx','pokemonGX','pokemonV','tagTeam','radiant','singleStrike','rapidStrike','fusionStrike','teamPlasma'].filter(t=>card[t]===true);
-  const result=Object.freeze({resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
+  const result=Object.freeze({retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
  // Audited Trainer engine contracts. Exact recipient, useful Energy type and
@@ -435,6 +435,7 @@
   for(const role of p.roles)score+=value[role]||0;
   if(p.inflicts.includes(ctx.theme))score+=70;
   if(p.payoffs.includes(ctx.theme))score+=70;
+  if(statusPressureThemes.includes(ctx.theme)&&ctx.statusInflict.has(ctx.theme))score+=p.retreatPressure.some(r=>r.source==='trainer'&&!r.symmetric&&(!r.status||r.status===ctx.theme))?65:0;
   if(ctx.theme==='healing'&&(p.roles.includes('healing')||p.roles.includes('stall')))score+=42;
   if(ctx.theme==='energy'&&p.roles.includes('energy'))score+=42;
   if(ctx.theme==='disruption'&&p.roles.includes('disruption'))score+=42;
@@ -453,10 +454,43 @@
      ['ecard1-144','ex5-84','ex5-85','ex5-86'].includes(card.id))score+=95;
   return score;
  }
+ // Complementary status pressure: only executable opponent retreat effects.
+ // An ordinary attack lock is not a persistent Bench engine. Exact legacy
+ // rules below are audited exceptions; do not infer from generic retreat text.
+ const statusPressureThemes=['poison','burn'];
+ function retreatPressure(card){
+  const result=[];
+  const visit=(e,source,owner,conditional=false)=>{
+   if(!e||typeof e!=='object')return;
+   const gate=e.condition, status=gate?.type==='opponentStatus'?getStatus(gate.status):null;
+   if(!conditional&&(!gate||status)){
+    if(e.type==='modifier'&&e.stat==='retreatCost'&&e.amount>0&&['opponentActive','opponent','both','active'].includes(e.scope||e.target)){
+     const symmetric=['both','active'].includes(e.scope);
+     result.push({source,mode:'tax',amount:e.amount,status:status||null,filter:e.filter||null,symmetric,bench:owner==='bench'&&e.duration==='whileInPlay'&&!symmetric});
+    }
+    if(e.type==='lock'&&e.action==='retreat'&&e.target==='opponentActive')result.push({source,mode:'lock',status:status||null,bench:false,symmetric:false});
+    if(owner==='bench'&&['bw7:stickiness','tanglingHair','sm12SwayingStrangle'].includes(e.rule))result.push({source,mode:e.rule==='sm12SwayingStrangle'?'lock':'tax',amount:1,status:null,bench:true,symmetric:false,specialConditionsOnly:e.rule==='sm12SwayingStrangle'});
+    if(source==='attack'&&['ex4:93:1','ex12:11:0','ex16:7:poisonRing'].includes(e.rule))result.push({source,mode:'lock',status:'poison',bench:false,symmetric:false});
+   }
+   for(const child of (Array.isArray(e.effects)?e.effects:[]))visit(child,source,owner,conditional||!!gate);
+  };
+  for(const a of card.abilities||[])if(a.type==='passive')visit(a.effect,'ability',a.activeOnly||/as long as [^.]*active (?:pok[eé]mon|spot)/i.test(a.text||'')?'active':'bench');
+  for(const a of card.attacks||[])visit(a.effect,'attack','active');
+  if(card.kind==='trainer')visit(card.effect,'trainer','trainer');
+  return result;
+ }
+ function complementaryStatusScore(card,theme){
+  if(!statusPressureThemes.includes(theme)||card?.kind!=='pokemon')return 0;
+  return metadata(card).retreatPressure.filter(r=>r.bench&&(!r.status||r.status===theme)).reduce((best,r)=>Math.max(best,r.mode==='lock'?95:r.filter?55:75),0);
+ }
+ function statusPressureSource(cards,theme){
+  const names=new Set(cards.map(c=>c?.name));
+  return cards.some(c=>c?.kind==='pokemon'&&metadata(c).inflicts.includes(theme)&&metadata(c).requiredTrainerNames.every(n=>names.has(n))&&metadata(c).requiredPartnerNames.every(n=>names.has(n)));
+ }
  function pokemonThemeScore(card,theme='any'){
   if(!card||card.kind!=='pokemon'||theme==='any')return 0;
   const p=metadata(card);
-  if(['sleep','poison','burn','paralysis'].includes(theme))return (p.inflicts.includes(theme)?130:0)+(p.conditionalInflicts?.includes(theme)?90:0)+(p.payoffs.includes(theme)?145:0);
+  if(['sleep','poison','burn','paralysis'].includes(theme)){const direct=(p.inflicts.includes(theme)?130:0)+(p.conditionalInflicts?.includes(theme)?90:0)+(p.payoffs.includes(theme)?145:0);return direct+(direct&&statusPressureThemes.includes(theme)&&p.retreatPressure.some(r=>!r.symmetric&&(!r.status||r.status===theme))?45:0);}
   if(theme==='healing')return (p.roles.includes('healing')?85:0)+(p.roles.includes('stall')?65:0);
   if(theme==='energy')return p.roles.includes('energy')?100:0;
   if(theme==='disruption')return p.roles.includes('disruption')?100:0;
@@ -497,8 +531,8 @@
    if(!enablers.length)warnings.push('No '+theme+' inflicter in this deck.');
    if(!payoffs.length)warnings.push('No '+theme+' payoff found; this deck relies on the condition itself.');
   }
-  return {theme,enablers,payoffs,support,dead,warnings,
+  return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':THEMES.find(t=>t.id===theme)?.label+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,matchesTheme,report};
 });
