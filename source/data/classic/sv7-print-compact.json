@@ -1640,6 +1640,48 @@
     "abilities": []
   },
   {
+    "id": "sv7-47",
+    "number": "47",
+    "name": "Electivire",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/47.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/47_hires.png",
+    "hp": 150,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Electabuzz",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electroslug",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Unleash Lightning",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "220",
+        "text": "During your next turn, your Pokémon can't attack. (This includes new Pokémon that come into play.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-48",
     "number": "48",
     "name": "Chinchou",
@@ -2079,6 +2121,39 @@
         ],
         "damage": "10",
         "text": "During your opponent's next turn, this Pokémon takes 10 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-61",
+    "number": "61",
+    "name": "Drifblim",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/61.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/61_hires.png",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Drifloon",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Everyone Explode Now",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each of your Drifloon and Drifblim in play. This attack also does 30 damage to each of your Drifloon and Drifblim. (Don't apply Weakness and Resistance for Benched Pokémon.)"
       }
     ],
     "abilities": []
@@ -4619,6 +4694,22 @@
     ]
   },
   {
+    "id": "sv7-133",
+    "number": "133",
+    "name": "Crispin",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/133.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/133_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv7-134",
     "number": "134",
     "name": "Deluxe Bomb",
@@ -5496,6 +5587,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv7/163_hires.png",
     "rules": [
       "You can use this card only if your opponent has exactly 2 Prize cards remaining.    During this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your Tera Pokémon, take 1 more Prize card.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv7-164",
+    "number": "164",
+    "name": "Crispin",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/164.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/164_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
