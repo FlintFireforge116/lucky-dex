@@ -487,7 +487,7 @@ function rescueBW10Deck(rows,options={}){
   archetypeKey:'bw10-'+type.toLowerCase()+'-fallback',
   focusCardId:core[0][0],strategy:'BW10 verified '+type+' complete-family recovery'};
 }
-const CLASSIC_THEMES=Object.freeze([...synergy.THEMES,{id:'spread',label:'Spread / damage counters'},{id:'energy-denial',label:'Energy denial'}]);
+const CLASSIC_THEMES=Object.freeze([...synergy.THEMES,{id:'spread',label:'Spread / damage counters'},{id:'energy-denial',label:'Energy denial'},{id:'mill',label:'Mill / deck depletion'},{id:'hand-disruption',label:'Hand disruption'}]);
 function buildDeck(rows,options={}){
  const rarityFocus=RARITY_FOCUS.some(r=>r.id===options.rarityFocus)?options.rarityFocus:'any',basicOnly=options.basicOnly===true,theme=CLASSIC_THEMES.some(t=>t.id===options.theme)?options.theme:'any';
  const style=options.style==='random'?'random':'competitive',owned=ownedMap(rows),allowedSets=(options.sets||SET_IDS).filter(s=>SET_IDS.includes(s)),scope=allowedSets.length?allowedSets:SET_IDS,pool=classic.CARDS.filter(c=>allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&c.id!=='swsh4-66'&&Number(owned.get(c.id)||0)>0),pokemonPool=pool.filter(c=>c.kind==='pokemon'),evolutionPool=pool.filter(c=>c.kind==='pokemon'||isEvolutionFossil(c));
@@ -495,6 +495,7 @@ function buildDeck(rows,options={}){
  if(scope.length===1&&scope[0]==='sv8'&&!classic.SETS.find(s=>s.id==='sv8')?.complete)return fail('Surging Sparks is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
  indexEvolutionPool(evolutionPool);
+ const strictExhaustion=['mill','hand-disruption'].includes(theme)&&!options.cards?.length;
  const strictDenial=theme==='energy-denial'&&!options.cards?.length;
  const strictSpread=theme==='spread'&&!options.cards?.length;
  const strictStatus=['sleep','poison','burn','paralysis'].includes(theme);
@@ -502,7 +503,7 @@ function buildDeck(rows,options={}){
  let complementaryEndpoint=null,defenseAnchor=null;
  const defensiveTheme=c=>!!defenseAnchor&&(synergy.defensiveAnchor(c,selectedTypes)||synergy.defensiveSupport(c,defenseAnchor,selectedTypes).length>0);
  const complementaryTheme=c=>c?.id===complementaryEndpoint&&synergy.complementaryStatusScore(c,theme)>0&&synergy.statusPressureSource(cards.map(classic.cardById),theme);
- const themeLineAllowed=line=>defenseAnchor?defensiveTheme(line[line.length-1]):!(strictStatus||strictSpread||strictDenial)||directTheme(line[line.length-1])||complementaryTheme(line[line.length-1]);
+ const themeLineAllowed=line=>defenseAnchor?defensiveTheme(line[line.length-1]):!(strictStatus||strictSpread||strictDenial||strictExhaustion)||directTheme(line[line.length-1])||complementaryTheme(line[line.length-1]);
 
  if([...pool].reduce((sum,c)=>sum+Math.min(c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4,owned.get(c.id)||0),0)<30)return fail('Not enough owned battle-ready Classic card copies to build a 30-card deck.');
  if(!pokemonPool.some(c=>c.stage==='Basic'))return fail('No owned battle-ready Basic Pokémon are available.');
@@ -576,7 +577,7 @@ function buildDeck(rows,options={}){
  const isEligible=c=>{
   if(c.id==='bw3-15'&&!hasFiveBenchRoute)return false;
   const line=familyLine(c,evolutionPool),required=familyEssentialTypes(line),special=specialCosts(line);
-  if((strictStatus||strictSpread||strictDenial)&&!directTheme(c))return false;
+  if((strictStatus||strictSpread||strictDenial||strictExhaustion)&&!directTheme(c))return false;
   if(!focus&&line.some(p=>synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&!pool.some(e=>Number.isFinite(synergy.generalSpecialEnergyScore(e,p)))))return false;
   if(!focus&&line.some(p=>{const m=synergy.metadata(p);return m.requiredPartnerNames.some(name=>!pokemonPool.some(mon=>mon.name===name&&mon.stage==='Basic'&&(!strictStatus||directTheme(mon))))||m.requiredTrainerNames.some(name=>!pool.some(t=>t.kind==='trainer'&&t.name===name));}))return false;
   if(isStage2OnlySupport(c)&&!hasEligibleBeneficiary(c))return false;
@@ -637,7 +638,7 @@ function buildDeck(rows,options={}){
    if(fresh.length)roster=fresh;
    if(!roster.length)return fail('No owned, playable Pokémon matches the selected Classic Energy types.');
    featured=roster[Math.floor(random()*roster.length)];
-   mainLine=completeLineFor(featured,candidates,evolutionPool,(strictStatus||strictDenial)?directTheme:undefined);
+   mainLine=completeLineFor(featured,candidates,evolutionPool,(strictStatus||strictDenial||strictExhaustion)?directTheme:undefined);
    main=mainLine[mainLine.length-1]||featured;
  }else{
    let selectable=candidates.filter(c=>!excluded.has(archetypeKey(c)));
@@ -651,7 +652,7 @@ function buildDeck(rows,options={}){
      const shortlist=viable.length?viable:selectable;
      main=shortlist[Math.min(shortlist.length-1,Math.floor(Math.pow(random(),1.6)*shortlist.length))];
    }else main=(focus&&selectable.find(c=>c.id===focus.id))||selectable[0];
-   mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool,(strictStatus||strictSpread||strictDenial)?directTheme:theme==='healing'&&synergy.defensiveAnchor(focus,requestedEnergy)?c=>synergy.defensiveAnchor(c,requestedEnergy):undefined):familyLine(main,evolutionPool);
+   mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool,(strictStatus||strictSpread||strictDenial||strictExhaustion)?directTheme:theme==='healing'&&synergy.defensiveAnchor(focus,requestedEnergy)?c=>synergy.defensiveAnchor(c,requestedEnergy):undefined):familyLine(main,evolutionPool);
    main=mainLine[mainLine.length-1]||main;
  }
  // Basic-only is an explicit player constraint.  The focused-core path
@@ -810,6 +811,7 @@ function buildDeck(rows,options={}){
  const cachedTrainerScore=card=>{refreshDraftCache();if(!draftScores.has(card))draftScores.set(card,synergy.trainerScore(card,supportContext()));return draftScores.get(card);};
  function trainerIsUseful(card){refreshDraftCache();if(!draftUseful.has(card))draftUseful.set(card,computeTrainerUseful(card));return draftUseful.get(card);}
  function computeTrainerUseful(card){
+   if(strictExhaustion&&synergy.metadata(card).exhaustionRoutes.some(r=>r.role==='resetHand'||theme==='mill'&&r.role==='recycleHand'))return false;
    // Stormfront's specialist search/transfer cards must have real targets.
    // A Premier Ball is dead without a LV.X and Conductive Quarry is dead
    // without Lightning or Metal in the actual selected Energy Zone.
@@ -1148,7 +1150,7 @@ function buildDeck(rows,options={}){
    if(card?.kind==='pokemon'&&!dependencyTransaction&&!mainLine.some(p=>p.id===card.id)&&!existing.includes(card.id)&& (missingNamed(card).length||(specialRequired(card)&&!hasSpecialFor(card))))return 0;
 
    if(defenseAnchor&&card?.kind==='pokemon'&&!fromEvolutionLine&&!defensiveTheme(card)&&!cards.some(id=>defensiveTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
-   if((strictStatus||strictSpread||strictDenial)&&card?.kind==='pokemon'&&!fromEvolutionLine&&!existing.includes(card.id)&&!directTheme(card)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
+   if((strictStatus||strictSpread||strictDenial||strictExhaustion)&&card?.kind==='pokemon'&&!fromEvolutionLine&&!existing.includes(card.id)&&!directTheme(card)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
 
    if(card?.id==='bw3-15'&&!hasFiveBenchRoute)return 0;
    // Don't solve a weak Trainer plan by padding twenty-five irrelevant Basics.
@@ -1198,7 +1200,7 @@ function buildDeck(rows,options={}){
    if(isEvolutionFossil(c)&&fossilEvolutionInDeck(c,cards))add(c,1);
    if(isFossilSupport(c)&&anyFossilEvolutionInDeck(cards))add(c,1);
  }
- const mainCopies=(mainLine.length>=2?3:4)-(compactTrainerCore?1:0);if(!addLine(mainLine,mainCopies)&&(strictStatus||strictSpread||strictDenial))return fail(`Cannot assemble the full ${main.name} core under the selected constraints.`);
+ const mainCopies=(mainLine.length>=2?3:4)-(compactTrainerCore?1:0);if(!addLine(mainLine,mainCopies)&&(strictStatus||strictSpread||strictDenial||strictExhaustion))return fail(`Cannot assemble the full ${main.name} core under the selected constraints.`);
  // Exact rule-derived named dependencies are reserved before generic support.
  for(const name of new Set(mainLine.flatMap(c=>synergy.metadata(c).requiredPartnerNames||[]))){
    const candidates=pokemonPool.filter(c=>c.name===name&&c.stage==='Basic'&&attackTypes(c).every(t=>selectedTypes.includes(t))).sort((a,b)=>standaloneScore(b)-standaloneScore(a));
@@ -1371,6 +1373,14 @@ function buildDeck(rows,options={}){
      if(style==='random'&&distinct.length){const i=Math.floor(random()*Math.min(4,distinct.length));distinct.unshift(...distinct.splice(i,1));}
      for(const h of distinct)if(addLine(h.line,1))break;
    }
+ }
+ // Reserve a theme-specific resource-loss Trainer before general support.
+ if(strictExhaustion){
+   const candidates=pool.filter(c=>c.kind==='trainer'&&room(c)>0&&trainerIsUseful(c)&&synergy.metadata(c).exhaustionRoutes.some(r=>synergy.exhaustionEligible(r,theme)))
+     .sort((a,b)=>Math.max(...synergy.metadata(b).exhaustionRoutes.filter(r=>synergy.exhaustionEligible(r,theme)).map(synergy.exhaustionScore))-Math.max(...synergy.metadata(a).exhaustionRoutes.filter(r=>synergy.exhaustionEligible(r,theme)).map(synergy.exhaustionScore))||a.id.localeCompare(b.id));
+   const unique=candidates.filter((c,i)=>candidates.findIndex(x=>x.name===c.name)===i);
+   if(style==='random'&&unique.length){const i=Math.floor(random()*Math.min(3,unique.length));unique.unshift(...unique.splice(i,1));}
+   if(unique.length)add(unique[0],Math.min(2,room(unique[0])));
  }
  // Reserve a denial Trainer before generic filler, prioritising permanent,
  // unrestricted removal; the normal trainer legality and quantity checks apply.
@@ -1966,7 +1976,7 @@ function buildDeck(rows,options={}){
  fillTrainerSlots();
  const cohesiveBasic=c=>{
   if(defenseAnchor&&!defensiveTheme(c)&&!cards.some(id=>defensiveTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===c.id)))return false;
-  if((strictStatus||strictDenial)&&!directTheme(c)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===c.id)))return false;
+  if((strictStatus||strictDenial||strictExhaustion)&&!directTheme(c)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===c.id)))return false;
   if(options._allowSecondType===true&&!requestedEnergy.length)return true;
   return effectiveTypes(c).some(t=>t==='Colorless'||effectiveTypes(main).includes(t)||selectedTypes.includes(t));
  };
@@ -2059,6 +2069,7 @@ function buildDeck(rows,options={}){
        }
      }
    }
+   if(!strictExhaustion){
    const xy1Recovery=rescueXY1Deck(rows,{...options,sets:scope});
    if(xy1Recovery?.ok)return xy1Recovery;
    const xy2Recovery=rescueXY2Deck(rows,{...options,sets:scope});
@@ -2067,6 +2078,7 @@ function buildDeck(rows,options={}){
    if(bw11Recovery?.ok)return bw11Recovery;
    const bw10Recovery=rescueBW10Deck(rows,{...options,sets:scope});
    if(bw10Recovery)return bw10Recovery;
+   }
    // Sparse themed pools can choose an awkward first core that leaves too few
    // compatible fillers. Retry distinct archetypes rather than handing back an
    // incomplete deck when other owned families could form a legal deck.
@@ -2196,6 +2208,18 @@ function buildDeck(rows,options={}){
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  plan.energyDemand=anchorDemand;
+ if(['mill','hand-disruption'].includes(theme)){
+   plan.exhaustion=synergy.exhaustionReport(cards.map(classic.cardById),finalEnergy,theme);
+   if(strictExhaustion){
+     const mons=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'),eligible=mons.filter(c=>plan.exhaustion.routes.some(r=>r.cardId===c.id)),parents=new Set(eligible.flatMap(c=>familyLine(c,evolutionPool).slice(0,-1).map(p=>classicCardName(p.name)+'@'+p.stage)));
+     const refills=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&synergy.metadata(c).exhaustionRoutes.some(r=>r.role==='resetHand'||theme==='mill'&&r.role==='recycleHand'));
+     if(refills.length)return fail(`Cannot complete ${theme} deck without opposing hand refills.`);
+     // Classic uses no-deck-out rules. Require at least one payable, printed
+     // damaging attack; mill-only Pokémon cannot by themselves win by prizes.
+     if(theme==='mill'&&!mons.some(c=>(c.attacks||[]).some(a=>Number(a.damage)>0&&!a.gxAttack&&!a.vstarPower&&[...String(a.cost||'')].every(k=>k==='C'||finalEnergy.includes(CODE_TO_TYPE[k])))))return fail('Mill requires a compatible damaging attack because Classic has no deck-out victory.');
+     if(!eligible.some(c=>c.id===main.id)||!plan.exhaustion.attackRoutes.length||mons.some(c=>!eligible.includes(c)&&!parents.has(classicCardName(c.name)+'@'+c.stage)))return fail(`Cannot complete coherent ${theme} deck with compatible final Energy and recurring attack pressure.`);
+   }
+ }
  if(theme==='energy-denial'){
    plan.denial=synergy.denialReport(cards.map(classic.cardById),finalEnergy);
    if(strictDenial){

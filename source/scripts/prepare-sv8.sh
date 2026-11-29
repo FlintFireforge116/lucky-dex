@@ -23,3 +23,5 @@ node --test tests/v07778-defensive-builder.test.cjs
 node --test tests/v07779-spread-builder.test.cjs
 
 node --test tests/v07780-energy-denial-builder.test.cjs
+
+node --test tests/v07781-exhaustion-builder.test.cjs

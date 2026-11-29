@@ -288,7 +288,7 @@
   if(card.kind==='pokemon')for(const t of card.types||[])sources.add(t);
   const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
   const traits=['ancient','future','tera','ruleBox','pokemonEx','pokemonGX','pokemonV','tagTeam','radiant','singleStrike','rapidStrike','fusionStrike','teamPlasma'].filter(t=>card[t]===true);
-  const result=Object.freeze({denialRoutes:denialRoutes(card),spreadRoutes:spreadRoutes(card),defensiveRoutes:defensiveRoutes(card),retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
+  const result=Object.freeze({exhaustionRoutes:exhaustionRoutes(card),denialRoutes:denialRoutes(card),spreadRoutes:spreadRoutes(card),defensiveRoutes:defensiveRoutes(card),retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
  // Audited Trainer engine contracts. Exact recipient, useful Energy type and
@@ -332,7 +332,7 @@
   return {pokemon:mons,primaryPokemon,resourceCards:pokemon.filter(c=>c?.kind==='trainer'&&metadata(c).resourceRoutes.length),physicalBasicEnergy:pokemon.filter(c=>c?.basicEnergy),energy:new Set(energy),types,stages,teams,statusInflict,payoffs,toolPayoffs:new Set(profile.flatMap(p=>p.requiresTools||[])),
    specialEnergyPayoffs:new Set(profile.flatMap(p=>p.specialEnergyPayoffs||[])),
    specialEnergySearches:new Set(profile.flatMap(p=>p.specialEnergySearches||[])),optionalPartnerNames:new Set(profile.flatMap(p=>(p.optionalPartners||[]).map(x=>normalize(x.name)))),
-   theme:THEMES.some(t=>t.id===theme)?theme:'any'};
+   theme:THEMES.some(t=>t.id===theme)||['mill','hand-disruption'].includes(theme)?theme:'any'};
  }
  // Score Special Energy separately from Trainers. Basic Energy triggers only
  // count if the shared Basic Energy Zone supplies that type; this prevents a
@@ -378,6 +378,7 @@
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;
   if(!card||card.kind!=='trainer')return -Infinity;
   const p=metadata(card);
+  if(['mill','hand-disruption'].includes(ctx.theme)&&p.exhaustionRoutes.some(r=>r.role==='resetHand'||ctx.theme==='mill'&&r.role==='recycleHand'))return -Infinity;
   if(trainerResourceRequirement(card)&&!trainerResourcePlan(card,ctx))return -Infinity;
   if(p.requiredRecipientTraits.some(t=>!ctx.pokemon.some(mon=>mon[t]===true)))return -Infinity;
   if(p.requiredZoneTypes.some(t=>!ctx.energy.has(t)||!ctx.pokemon.some(mon=>mon.types?.includes(t)||metadata(mon).attackCosts.some(a=>a.units[t]>0))))return -Infinity;
@@ -436,6 +437,7 @@
   if(p.inflicts.includes(ctx.theme))score+=70;
   if(p.payoffs.includes(ctx.theme))score+=70;
   if(statusPressureThemes.includes(ctx.theme)&&ctx.statusInflict.has(ctx.theme))score+=p.retreatPressure.some(r=>r.source==='trainer'&&!r.symmetric&&(!r.status||r.status===ctx.theme))?65:0;
+  if(['mill','hand-disruption'].includes(ctx.theme)&&p.exhaustionRoutes.some(r=>exhaustionEligible(r,ctx.theme)))score+=Math.max(...p.exhaustionRoutes.filter(r=>exhaustionEligible(r,ctx.theme)).map(exhaustionScore));
   if(ctx.theme==='energy-denial'&&p.denialRoutes.length)score+=Math.max(...p.denialRoutes.map(denialScore));
   if(ctx.theme==='spread'&&p.spreadRoutes.some(r=>r.role==='seed'))score+=60;
   if(ctx.theme==='healing'&&(p.roles.includes('healing')||p.roles.includes('stall')))score+=42;
@@ -605,10 +607,58 @@
   const routes=denialEdges(cards,energy),removers=routes.filter(r=>['remove','return','displace'].includes(r.role)&&!r.specialOnly&&!r.energyType),locks=routes.filter(r=>['tax','thresholdLock','attachmentLock'].includes(r.role)&&!r.restricted);
   return {routes,links:locks.flatMap(l=>removers.filter(r=>r.cardId!==l.cardId&&(l.role!=='thresholdLock'||r.role!=='displace')).map(r=>({sourceId:r.cardId,lockId:l.cardId,role:l.role}))),reliableRemoval:removers.some(r=>r.role==='remove'&&!r.risk&&!r.selfCost)};
  }
+ // Opponent deck-out and hand depletion are different objectives. Only
+ // audited executable effects count; hand recycling is not permanent loss.
+ function exhaustionRoutes(card){
+  const routes=[];
+  const visit=(e,source,a,flags={})=>{
+   if(!e||a?.gxAttack||a?.vstarPower)return;
+   // Reset effects are recorded even when conditional: they can refill a depleted opponent.
+   if(e.type==='handShuffle'&&['opponent','both'].includes(e.side)||['bw3:n','swsh1BottomHands','sm11ResetStamp'].includes(e.rule)){routes.push({role:'resetHand',amount:0,source,attack:source==='attack'?a.name:null,conditional:!!e.condition});return;}
+   if(e.condition)return;
+   const push=(role,amount,extra={})=>routes.push({role,amount,source,attack:source==='attack'?a.name:null,...flags,...extra});
+   if(e.type==='discardTop'&&e.side==='opponent'&&Number.isInteger(e.amount)&&e.amount>0)push('mill',e.amount);
+   if(['discardHand','discardChosenHand'].includes(e.type)&&e.side==='opponent'&&Number.isInteger(e.amount)&&e.amount>0)push('hand',e.amount,{filtered:!!e.filter,selection:e.type==='discardChosenHand'?(e.selectBy==='attacker'?'chosen':'opponent'):'random'});
+   if(e.type==='trimHand'&&e.side==='opponent')push('trim',0,{maxSize:e.maxSize});
+   if(e.rule==='sm9HandDiscard'){if(e.trim!=null)push('trim',0,{maxSize:e.trim});else if(e.amount>0)push('hand',e.amount,{selection:e.opponentChooses?'opponent':'chosen'});}
+   if(e.type==='shuffleRandomHandCard'&&e.side==='opponent'||['xy10HandToDeckBottom','shuffleChosenHand','shuffleHandMatching'].includes(e.type)&&e.side==='opponent')push('recycleHand',1);
+   if(e.type==='topDeckDiscardBonus'&&e.side==='opponent')push('mill',1);
+   if(e.rule==='swsh1FireMill')push('mill',1,{scalesWith:'Fire'});
+   if(e.rule==='sv3RagingRocking')push('mill',1,{scalesWith:'Fighting'});
+   if(e.rule==='swsh5Devour')push('mill',1,{scalesWith:'Durant'});
+   if(e.type==='fossilWildfire'||e.rule==='sm9TopBurner')push('mill',1,{scalesWith:'Fire',selfCost:true});
+   if(e.rule==='sm10TopDown')push('mill',1,{risk:true});
+   if(e.type==='sequence'){
+    const selfMill=e.effects.some(x=>x.type==='discardTop'&&x.side!=='opponent');
+    const selfHand=e.effects.some(x=>['discardHand','trimHand'].includes(x.type)&&x.side!=='opponent');
+    for(const x of e.effects)visit(x,source,a,{...flags,...(selfMill?{selfMill:true}:{}),...(selfHand?{selfHand:true}:{})});
+   }
+   if(e.type==='coinFlip')visit(e.heads,source,a,{...flags,risk:true,selfMill:!!flags.selfMill||e.tails?.type==='discardTop'&&e.tails?.side!=='opponent'});
+   if(e.type==='coinUntilTails'||e.type==='coinRepeatEffect')visit(e.effect,source,a,{...flags,risk:true,coins:e.coins||null});
+   if(e.type==='chooseOption'&&e.options?.length===2&&e.options.some(x=>x.effect?.type==='noop'))for(const x of e.options)visit(x.effect,source,a,flags);
+   if(e.type==='triggeredEffect'&&e.event==='knockedOut'&&e.opponentAttackOnly)visit(e.effect,source,a,{...flags,event:'knockedOut'});
+  };
+  for(const a of card.attacks||[])visit(a.effect,'attack',a);
+  for(const a of card.abilities||[])if(a.type==='activated'||a.type==='triggered'&&['benched','evolved','knockedOut','knockedOutByAttack'].includes(a.event))visit(a.effect,'ability',a,{event:a.type==='triggered'?a.event:null});
+  if(card.kind==='trainer')visit(card.effect,'trainer',null);
+  return routes;
+ }
+ function exhaustionEligible(r,theme){return theme==='mill'?r.role==='mill'&&!r.selfMill:theme==='hand-disruption'?['hand','trim'].includes(r.role)&&!r.filtered&&!r.selfHand:false;}
+ function exhaustionScore(r){
+  const n=r.role==='trim'?Math.max(0,6-r.maxSize):Math.min(4,r.amount||0);
+  return 85+n*16+(r.selection==='chosen'?18:0)-(r.risk?26:0)-(r.selfCost?30:0)-(r.event==='knockedOut'||r.event==='knockedOutByAttack'?24:0)-(r.event==='evolved'?10:0)-(r.role==='trim'?25:0);
+ }
+ function exhaustionEdges(cards,energy,theme){return [...new Set(cards.filter(Boolean))].flatMap(c=>metadata(c).exhaustionRoutes.filter(r=>exhaustionEligible(r,theme)&&spreadAttackFits(c,r,energy)&&(!r.scalesWith||r.scalesWith==='Durant'||energy.includes(r.scalesWith))).map(r=>({cardId:c.id,...r})));}
+ function exhaustionReport(cards,energy,theme){
+  const routes=exhaustionEdges(cards,energy,theme);
+  const reliable=routes.filter(r=>!r.risk&&!r.selfCost&&!r.event&&r.role!=='trim');
+  return {routes,reliable:reliable.map(r=>r.cardId),attackRoutes:routes.filter(r=>r.source==='attack'),triggeredRoutes:routes.filter(r=>r.event),trainerRoutes:routes.filter(r=>r.source==='trainer')};
+ }
  function pokemonThemeScore(card,theme='any'){
   if(!card||card.kind!=='pokemon'||theme==='any')return 0;
   const p=metadata(card);
   if(['sleep','poison','burn','paralysis'].includes(theme)){const direct=(p.inflicts.includes(theme)?130:0)+(p.conditionalInflicts?.includes(theme)?90:0)+(p.payoffs.includes(theme)?145:0);return direct+(direct&&statusPressureThemes.includes(theme)&&p.retreatPressure.some(r=>!r.symmetric&&(!r.status||r.status===theme))?45:0);}
+  if(['mill','hand-disruption'].includes(theme))return p.exhaustionRoutes.filter(r=>exhaustionEligible(r,theme)).reduce((best,r)=>Math.max(best,exhaustionScore(r)),0);
   if(theme==='energy-denial')return p.denialRoutes.reduce((best,r)=>Math.max(best,denialScore(r)),0);
   if(theme==='spread')return p.spreadRoutes.reduce((best,r)=>Math.max(best,r.role==='seed'?r.target==='field'?145:100:r.role==='payoff'?r.target==='field'?145:65:85),0);
   if(theme==='healing')return (p.roles.includes('healing')?85:0)+(p.roles.includes('stall')?65:0);
@@ -621,6 +671,7 @@
   if(card.kind==='pokemon')return pokemonThemeScore(card,theme)>0;
   const p=metadata(card);
   if(['sleep','poison','burn','paralysis'].includes(theme))return p.inflicts.includes(theme)||p.conditionalInflicts?.includes(theme)||p.payoffs.includes(theme);
+  if(['mill','hand-disruption'].includes(theme))return p.exhaustionRoutes.some(r=>exhaustionEligible(r,theme));
   if(theme==='energy-denial')return p.denialRoutes.length>0;
   if(theme==='spread')return p.spreadRoutes.length>0;
   if(theme==='healing')return p.roles.includes('healing')||p.roles.includes('stall');
@@ -654,7 +705,7 @@
    if(!payoffs.length)warnings.push('No '+theme+' payoff found; this deck relies on the condition itself.');
   }
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
-    summary:theme==='any'?'Balanced support':(theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
+    summary:theme==='any'?'Balanced support':(theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });
