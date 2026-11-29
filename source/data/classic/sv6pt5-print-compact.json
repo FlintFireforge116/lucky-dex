@@ -654,6 +654,40 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-17",
+    "number": "17",
+    "name": "Hypno",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/17.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/17_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Drowzee",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Daydream",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": "During your opponent's next turn, if they attach an Energy card from their hand to the Defending Pokémon, their turn ends."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-18",
     "number": "18",
     "name": "Duskull",
@@ -1866,6 +1900,49 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-47",
+    "number": "47",
+    "name": "Kyurem",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/47.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/47_hires.png",
+    "hp": 130,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Trifrost",
+        "cost": [
+          "Water",
+          "Water",
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard all Energy from this Pokémon. This attack does 110 damage to 3 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Plasma Bane",
+        "text": "If your opponent has any cards in their discard pile that have \"Colress\" in the name, this Pokémon can use the Trifrost attack for Colorless.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-48",
     "number": "48",
     "name": "Meowth",
@@ -2207,6 +2284,22 @@
     "rules": [
       "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-63",
+    "number": "63",
+    "name": "Powerglass",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/63.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/63_hires.png",
+    "rules": [
+      "At the end of your turn (after your attack), if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
     ]
   },
   {
@@ -3407,6 +3500,22 @@
     "rules": [
       "You can use this card only if you discard another card from your hand.  Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-97",
+    "number": "97",
+    "name": "Powerglass",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/97.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/97_hires.png",
+    "rules": [
+      "At the end of your turn (after your attack), if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
     ]
   },
   {

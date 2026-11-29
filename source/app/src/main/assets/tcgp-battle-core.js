@@ -535,7 +535,7 @@
     const options=[answer];for(const pool of [matching,names]){const rest=pool.filter(n=>!options.includes(n));while(rest.length&&options.length<8)options.push(rest.splice(Math.floor(random(state)*rest.length),1)[0]);}shuffle(state,options);return options;
   }
   function sm11LightningCards(board,state){return pokemonOn(board).reduce((n,p)=>n+Number(p.energy?.Lightning||0)+(p.specialEnergy||[]).filter(r=>effects.attachedSpecialProvidesType(r,'Lightning',p,data.cardById,state)).length,0);}
-  function sm11MarkLazyHowl(state,side,target){if(state.format==='classic'&&state.activeSide===side&&target?.sm11LazyHowlUntil===state.turnNumber)state.sm11LazyEnd={side,turn:state.turnNumber};}
+  function sm11MarkLazyHowl(state,side,target){if(state.format==='classic'&&state.activeSide===side&&(target?.sm11LazyHowlUntil===state.turnNumber||target?.sv65DaydreamUntil===state.turnNumber))state.sm11LazyEnd={side,turn:state.turnNumber};}
   function effectContext(state,side,action,attacker){
     const foeSide=side==='player'?'opponent':'player';
     return {state,side,foeSide,attacker:attacker||state.sides[side].active,defender:state.sides[foeSide].active,action:action||{},cardById:data.cardById,handEnergyTargets:ref=>ref?.cardId==='swsh1-186'&&!state.sides[side].hand.some(x=>x.uid!==ref.uid&&x.uid!==action?.trainerRef?.uid)?[]:pokemonOn(state.sides[side]).filter(p=>physicalHandEnergyTargetLegal(state,side,data.cardById(ref?.cardId),p,true)),attachPhysicalEnergy:(ref,target,paid=false)=>{const ss=state.sides[side],i=ss.hand.findIndex(x=>x.uid===ref?.uid);if(i<0||!pokemonOn(ss).includes(target)||!physicalHandEnergyTargetLegal(state,side,data.cardById(ref.cardId),target,true,paid))return false;attachPhysicalHandEnergy(state,side,{handIndex:i,target:target===ss.active?'active':'bench',benchIndex:target.benchSlot},true);return !ss.hand.includes(ref)&&!ss.discard.includes(ref);},quizNames:(hint,answer)=>sm11QuizNames(state,hint,answer),rareCandyMatches,random,shuffle,drawCard:(who)=>{const ref=drawCard(who);if(ref&&state.format==='classic'){const from=who===state.sides.player?'player':'opponent',otherSide=from==='player'?'opponent':'player';if(state.sides[otherSide].active?.cardId==='SNAPFOUNJA-033'){
@@ -2673,6 +2673,14 @@
       const source=pokemonOn(board).find(p=>p.cardId==='sv3-85'&&p.sv3PreciousGiftTurn!==state.turnNumber&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
       if(source&&board.lastAttackTurn===state.turnNumber&&board.hand.length<8&&board.deck.length){source.sv3PreciousGiftTurn=state.turnNumber;beginEffectChoice(state,owner,source,{kind:'option',side:'self',options:['Draw until 8 cards','Skip Precious Gift'],effect:{type:'sm7Rule',rule:'sv3PreciousGift'},resume:'dp7ContinueEndTurn'});return;}
     }
+    if(state.format==='classic'){
+      const owner=state.activeSide,board=state.sides[owner],active=board.active;
+      if(active&&board.lastAttackTurn===state.turnNumber&&active.sv65PowerglassTurn!==state.turnNumber&&activeToolsOf(state,active).some(ref=>['sv6pt5-63','sv6pt5-97'].includes(ref.cardId))&&(board.discard.some(ref=>data.cardById(ref.cardId)?.basicEnergy)||Object.values(board.energyDiscard||{}).some(n=>Number(n)>0))){
+        active.sv65PowerglassTurn=state.turnNumber;
+        effects.applyEffect({type:'sm7Rule',rule:'sm12DiscardAttach',left:1,basicOnly:true,sourceSelf:true,optional:true},effectContext(state,owner,{},active));
+        if(state.phase==='effectChoice'){state.pendingChoice.resume='dp7ContinueEndTurn';return;}
+      }
+    }
     triggerAbilities(state,'endTurn','player');triggerAbilities(state,'endTurn','opponent');
     triggerPersistent(state,'endTurn','player');triggerPersistent(state,'endTurn','opponent');
     effects.resolveDelayedEffects?.(state,state.activeSide,data.cardById,(side,source)=>effectContext(state,side,{},source));
@@ -3613,6 +3621,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       s.hand.splice(matched.handIndex,0,ref);
       if(!effects.slimyRoomAllows(effectContext(state,side,matched),s,ref))return state;
       s.hand.splice(matched.handIndex,1);
+      sm11MarkLazyHowl(state,side,target);
       const energyTextActive=effects.specialEnergyTextActive(state,ref,data.cardById,target);
       let provides={};if(card.basicEnergy){const t=card.energyType||card.subtype;target.energy[t]=Number(target.energy[t]||0)+1;provides={[t]:1};}else{
         // Attached Holon Pokémon remain Pokémon cards in every other zone.
