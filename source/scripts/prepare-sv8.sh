@@ -11,3 +11,5 @@ node --test tests/v07772-anchor-deck-builder.test.cjs tests/v069135-synergy-buil
 node --test tests/v07773-resource-engine-builder.test.cjs
 
 node --test tests/v07774-discard-engine-builder.test.cjs
+
+node --test tests/v07775-dependency-builder.test.cjs

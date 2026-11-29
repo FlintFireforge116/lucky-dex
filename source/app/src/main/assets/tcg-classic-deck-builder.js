@@ -571,6 +571,8 @@ function buildDeck(rows,options={}){
   if(c.id==='bw3-15'&&!hasFiveBenchRoute)return false;
   const line=familyLine(c,evolutionPool),required=familyEssentialTypes(line),special=specialCosts(line);
   if(strictStatus&&!directTheme(c))return false;
+  if(!focus&&line.some(p=>synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&!pool.some(e=>Number.isFinite(synergy.generalSpecialEnergyScore(e,p)))))return false;
+  if(!focus&&line.some(p=>{const m=synergy.metadata(p);return m.requiredPartnerNames.some(name=>!pokemonPool.some(mon=>mon.name===name&&mon.stage==='Basic'&&(!strictStatus||directTheme(mon))))||m.requiredTrainerNames.some(name=>!pool.some(t=>t.kind==='trainer'&&t.name===name));}))return false;
   if(isStage2OnlySupport(c)&&!hasEligibleBeneficiary(c))return false;
   if(babyEvolutionTargets(c).length&&!playableBabyTargets(c,requestedEnergy.length?requestedEnergy:required).length)return false;
   const dual=decks.dualArmorProfile(c),all=[...new Set([...requestedEnergy,...required])];
@@ -1099,7 +1101,44 @@ function buildDeck(rows,options={}){
    const names=babyEvolutionTargets(card);
    return !names.length||cards.some(id=>names.includes(classicCardName(classic.cardById(id)?.name)));
  }
+ // Automatically selected support must have its audited named requirements
+ // satisfied. Core reservation retains its explicit failure messages; saved
+ // drafts keep their existing manual semantics. Complete support lines may
+ // reserve missing partners atomically rather than leave orphan stages.
+ let dependencyTransaction=false;
+ const hasNamed=name=>cards.some(id=>classic.cardById(id)?.name===name);
+ const missingNamed=c=>{const m=synergy.metadata(c);return [...m.requiredPartnerNames,...m.requiredTrainerNames].filter(n=>!hasNamed(n));};
+ const specialRequired=c=>synergy.metadata(c).specialEnergyPayoffs.includes('any-special-energy');
+ const hasSpecialFor=c=>cards.some(id=>Number.isFinite(synergy.generalSpecialEnergyScore(classic.cardById(id),c)));
+ const supportSpecialAvailable=c=>!specialRequired(c)||pool.some(e=>Number.isFinite(synergy.generalSpecialEnergyScore(e,c))&&(cards.includes(e.id)||room(e)>0));
+ function reserveSpecial(line){
+   for(const c of line.filter(p=>p.kind==='pokemon'&&specialRequired(p)&&!mainLine.some(m=>m.id===p.id)&&!existing.includes(p.id))){
+     if(hasSpecialFor(c))continue;
+     const ranked=pool.filter(e=>room(e)>0&&Number.isFinite(synergy.generalSpecialEnergyScore(e,c))).sort((a,b)=>synergy.generalSpecialEnergyScore(b,c)-synergy.generalSpecialEnergyScore(a,c)||a.id.localeCompare(b.id));
+     let need=2;for(const e of ranked){if(!need)break;need-=add(e,Math.min(need,room(e)));}
+     if(!hasSpecialFor(c))return false;
+   }
+   return true;
+ }
+ function reserveNamed(line){
+   for(const c of line.filter(p=>p.kind==='pokemon')){
+     const m=synergy.metadata(c);
+     for(const name of m.requiredPartnerNames){
+       if(hasNamed(name))continue;
+       const candidates=pokemonPool.filter(p=>p.name===name&&p.stage==='Basic'&&(!strictStatus||directTheme(p))&&attackTypes(p).every(t=>selectedTypes.includes(t))&&room(p)>0&&missingNamed(p).length===0).sort((a,b)=>standaloneScore(b)-standaloneScore(a));
+       if(!candidates.length||!add(candidates[0],Math.min(2,room(candidates[0])),true))return false;
+     }
+     for(const name of m.requiredTrainerNames){
+       if(hasNamed(name))continue;
+       const trainer=pool.find(t=>t.kind==='trainer'&&t.name===name&&room(t)>0);
+       if(!trainer||!add(trainer,Math.min(2,room(trainer))))return false;
+     }
+   }
+   return true;
+ }
  function add(card,n=1,fromEvolutionLine=false){
+   if(card?.kind==='pokemon'&&!dependencyTransaction&&!mainLine.some(p=>p.id===card.id)&&!existing.includes(card.id)&& (missingNamed(card).length||(specialRequired(card)&&!hasSpecialFor(card))))return 0;
+
    if(strictStatus&&card?.kind==='pokemon'&&!fromEvolutionLine&&!existing.includes(card.id)&&!directTheme(card)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
 
    if(card?.id==='bw3-15'&&!hasFiveBenchRoute)return 0;
@@ -1114,7 +1153,22 @@ function buildDeck(rows,options={}){
      n=Math.max(n,2);
    }
    if(!fromEvolutionLine&&isEvolutionFossil(card)&&!fossilEvolutionInDeck(card,cards))return 0;if(!fromEvolutionLine&&!hasBabyPartner(card))return 0;if(card?.kind==='trainer'&&!fromEvolutionLine&&!trainerIsUseful(card))return 0;if(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=1&&!cards.includes(card.id))return 0;let added=0;while(added<n&&cards.length<30&&room(card)>0&&(!['dp6-129','dp6-136','dp6-137'].includes(card?.id)||fromEvolutionLine||cards.filter(id=>id===card.id).length<Math.max(2,existing.filter(id=>id===card.id).length))&&!(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=2)){cards.push(card.id);counts.set(card.id,(counts.get(card.id)||0)+1);const name=classicCardName(card.name);nameCounts.set(name,(nameCounts.get(name)||0)+1);added++;}return added;}
- function addLine(line,copies){if(!themeLineAllowed(line)||!line.length||line.some(c=>Number(owned.get(c.id)||0)<1))return false;for(let copy=0;copy<copies;copy++){if(line.some(c=>room(c)<1)||cards.length+line.length>30)break;for(const c of line)add(c,1,true);}return line.every(c=>(counts.get(c.id)||0)>0);}
+ function addLine(line,copies){
+   if(!themeLineAllowed(line)||!line.length||line.some(c=>Number(owned.get(c.id)||0)<1))return false;
+   const support=line.some(c=>!mainLine.some(p=>p.id===c.id)&&!existing.includes(c.id)&&c.kind==='pokemon'&&(missingNamed(c).length||(specialRequired(c)&&!hasSpecialFor(c))));
+   if(support&&line.some(c=>c.kind==='pokemon'&&!supportSpecialAvailable(c)))return false;
+   const before=cards.length,prior=dependencyTransaction;
+   if(support)dependencyTransaction=true;
+   let success=false;
+   try{
+     for(let copy=0;copy<copies;copy++){if(line.some(c=>room(c)<1)||cards.length+line.length>30)break;for(const c of line)add(c,1,true);}
+     success=line.every(c=>(counts.get(c.id)||0)>0)&&(!support||(reserveNamed(line)&&reserveSpecial(line)));
+     return success;
+   }finally{
+     dependencyTransaction=prior;
+     if(support&&!success){while(cards.length>before){const id=cards.pop(),c=classic.cardById(id),name=classicCardName(c.name);counts.set(id,counts.get(id)-1);nameCounts.set(name,nameCounts.get(name)-1);}draftCacheSize=-1;supportCoreKey='';}
+   }
+ }
  // Preserve legal existing cards first for Fill / repair, but never exceed ownership/copy limits.
  for(const id of existing){const c=classic.cardById(id);if(c&&allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&!babyEvolutionTargets(c).length&&!isEvolutionFossil(c)&&!isFossilSupport(c))add(c,1);}
  // Existing draft cards are preserved where coherent. For a manually
@@ -1513,12 +1567,12 @@ function buildDeck(rows,options={}){
  // Only use unrestricted, verified Energy names; conditional team/type Energy
  // is not interchangeable with an unrestricted card on Wigglytuff ex.
  const specialPayoffMons=selectedPokemon().filter(p=>synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy'));
- const unrestrictedEnergyRank=new Map(['Mist Energy','Therapeutic Energy','Medical Energy','Jet Energy','Gift Energy','Lucky Energy','Double Colorless Energy','Luminous Energy','Legacy Energy','Double Turbo Energy','Reversal Energy','Neo Upper Energy','Boomerang Energy'].map((n,i)=>[n,100-i*5]));
- const payoffEnergy=c=>c?.specialEnergy&&unrestrictedEnergyRank.has(c.name);
+ const payoffRank=c=>Math.max(-Infinity,...specialPayoffMons.map(mon=>synergy.generalSpecialEnergyScore(c,mon)));
+ const payoffEnergy=c=>Number.isFinite(payoffRank(c));
  if(specialPayoffMons.length){
    const target=Math.min(4,Math.max(2,specialPayoffMons.length+1));
    let need=Math.max(0,target-cards.map(classic.cardById).filter(payoffEnergy).length);
-   const ranked=pool.filter(payoffEnergy).sort((a,b)=>unrestrictedEnergyRank.get(b.name)-unrestrictedEnergyRank.get(a.name)||a.id.localeCompare(b.id));
+   const ranked=pool.filter(payoffEnergy).sort((a,b)=>payoffRank(b)-payoffRank(a)||a.id.localeCompare(b.id));
    for(const c of ranked){if(!need)break;need-=add(c,Math.min(need,room(c)));}
  }
  // Friend Tackle and Community Center reward the same Supporter play.
@@ -2034,6 +2088,12 @@ function buildDeck(rows,options={}){
  plan.discardEngines=discardPackages.filter(p=>cards.includes(p.anchor)&&cards.includes(p.accelerator)&&p.prerequisites.every(id=>cards.includes(id))&&p.sources.some(id=>cards.includes(id))&&p.outlets.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
  for(const pack of plan.discardEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} attaches from discard onto the Bench; charge the featured attacker there before switching.`);}
  const finalNames=new Set(cards.map(id=>classic.cardById(id)?.name));
+ const unresolvedAuto=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'&&!existing.includes(c.id)&&missingNamed(c).length);
+ if(unresolvedAuto.length)return fail(`Incomplete automatic engine: ${[...new Set(unresolvedAuto.map(c=>c.name+': '+missingNamed(c).join(', ')))].join('; ')}.`);
+ const orphanSpecial=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'&&!mainLine.some(p=>p.id===c.id)&&!existing.includes(c.id)&&specialRequired(c)&&!hasSpecialFor(c));
+ if(orphanSpecial.length)return fail(`Missing compatible physical Special Energy for ${[...new Set(orphanSpecial.map(c=>c.name))].join(', ')}.`);
+ plan.namedDependencies=Array.from(new Set(cards)).map(classic.cardById).filter(c=>c?.kind==='pokemon').flatMap(c=>{const m=synergy.metadata(c);return [...m.requiredPartnerNames,...m.requiredTrainerNames].map(name=>({cardId:c.id,name,ids:[...new Set(cards.filter(id=>classic.cardById(id)?.name===name))]}));});
+
  for(const id of new Set(cards)){const c=classic.cardById(id);if(c?.kind!=='pokemon')continue;const m=synergy.metadata(c);const missing=[...m.requiredPartnerNames,...m.requiredTrainerNames].filter(n=>!finalNames.has(n));if(missing.length)plan.warnings.push(`${c.name}: missing engine dependency ${missing.join(', ')}.`);}
 
  const notes=plan.warnings.map(message=>({message}));

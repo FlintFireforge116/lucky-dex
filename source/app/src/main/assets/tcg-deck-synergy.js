@@ -317,6 +317,19 @@
   // Extra points reward actual matching Basic types rather than the card's name.
   return (payoff?150:0)+(search?50:0)+conditions.length*70+(eligible.length?10:0);
  }
+ // Audited unconditional attachment candidates for an any-Special-Energy
+ // payoff. These are legal on ordinary ex as well as non-Rule-Box Pokemon.
+ // Conditional bonus providers may supply Colorless, but are not preferred
+ // over useful unconditional effects. Unknown/restricted prints stay out.
+ const generalSpecialNames=new Map(['Mist Energy','Therapeutic Energy','Medical Energy','Jet Energy','Gift Energy','Lucky Energy','Draw Energy','Capture Energy','Weakness Guard Energy','Full Heal Energy','Potion Energy','Recycle Energy','Rescue Energy','Double Colorless Energy','Luminous Energy','Boomerang Energy','Enriching Energy','Legacy Energy','Double Turbo Energy','Reversal Energy','Neo Upper Energy'].map((n,i)=>[n,100-i*3]));
+ function generalSpecialEnergyScore(card,mon){
+  if(!card?.specialEnergy||!generalSpecialNames.has(card.name)||!mon)return -Infinity;
+  const demand=energyDemand(mon),provides=card.effect?.provides||{};
+  if(!(demand.units.Colorless>0)&&!provides.Miracle&&card.name!=='Luminous Energy')return -Infinity;
+  // Do not prefer damage penalties or consume an ACE SPEC slot merely for
+  // a passive payoff; the final fallback may still use these legal cards.
+  return generalSpecialNames.get(card.name)-(card.aceSpec?30:0)-(card.name==='Double Turbo Energy'?20:0);
+ }
  // Exact recipients are a hard prerequisite, not a type-synergy bonus.
  // Match printed full names, just as the battle handler does: a TAG TEAM
  // containing Magikarp is not named Magikarp, and Golem-GX is not Golem.
@@ -450,5 +463,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,
     summary:theme==='any'?'Balanced support':THEMES.find(t=>t.id===theme)?.label+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
 });
