@@ -3354,6 +3354,8 @@
     if(state?.format!=='classic'||!state.sides)return false;
     const active=activeStadium(state)?.cardId==='xy6-89';
     const parallel=activeStadium(state)?.cardId==='xy8-145';
+    const area=['sv7-131','sv7-174'].includes(activeStadium(state)?.cardId);
+    if(area)state.sv7AreaOwner=state.stadium.ownerSide||'player';
     const collapsed=['swsh9-137','swsh11-215'].includes(activeStadium(state)?.cardId);
     const limitedSide=parallel?state.stadium.xy8BenchSide:null;
     if(active){
@@ -3375,8 +3377,14 @@
       const zone=eternalZoneActive(state,who);
       if(zone){s.swsh3EternalZoneActive=true;s.swsh3EternalZoneFiveAfter=true;}
       else if(s.swsh3EternalZoneActive){delete s.swsh3EternalZoneActive;s.swsh3EternalZoneTrim=true;state.log.push({type:'swsh3EternalZoneEnded',side:who});}
+      // Area Zero uses Florio Dam's five-slot layout but only for the
+      // qualifying player. Tera is a printed trait, not an Ability.
+      const areaEligible=area&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.tera);
+      if(areaEligible){s.sv7AreaActive=true;delete s.sv7AreaTrim;}
+      else if(s.sv7AreaActive){delete s.sv7AreaActive;s.sv7AreaTrim=true;}
       const cap=active?8:parallel&&limitedSide===who?3:activeStadium(state)?.cardId==='gym1-124'?2:
         activeStadium(state)?.cardId==='SNAPFLORIO-108'?5:
+        areaEligible?Math.max(5,zone?8:3):
         zone?8:state.xy6SkyFieldFiveAfter||s.swsh3EternalZoneFiveAfter?5:3;
       // Preserve the unrelated Ditto expanded Bench until its own rule ends.
       const foe=state.sides[who==='player'?'opponent':'player'];
@@ -3392,16 +3400,19 @@
     const dustOverflow=['player','opponent'].some(w=>dust(w)&&state.sides[w].bench.length>state.sides[w].benchLimit);
     const roadblockOverflow=['player','opponent'].some(w=>roadblock(w)&&state.sides[w].bench.length>state.sides[w].benchLimit);
     const zoneTrim=['player','opponent'].some(w=>{const s=state.sides[w];if(s.swsh3EternalZoneTrim&&s.bench.length<=s.benchLimit)delete s.swsh3EternalZoneTrim;return !!s.swsh3EternalZoneTrim;});
-    if(!collapsed&&!dustOverflow&&!roadblockOverflow&&!zoneTrim&&(active||(!state.xy6SkyFieldTrim&&!parallel)))return false;
+    const areaTrim=['player','opponent'].some(w=>!!state.sides[w].sv7AreaTrim&&state.sides[w].bench.length>state.sides[w].benchLimit);
+    // Do not short-circuit cleanup of the other player (Array.some would).
+    for(const who of ['player','opponent'])if(state.sides[who].sv7AreaTrim&&state.sides[who].bench.length<=state.sides[who].benchLimit)delete state.sides[who].sv7AreaTrim;
+    if(!collapsed&&!dustOverflow&&!roadblockOverflow&&!zoneTrim&&!areaTrim&&(active||(!state.xy6SkyFieldTrim&&!parallel)))return false;
     if(state.phase!=='battle'||state.pendingChoice)return false;
-    const first=collapsed?(state.stadium.ownerSide||state.activeSide):parallel?(limitedSide||state.stadium.ownerSide||'player'):zoneTrim&&!state.xy6SkyFieldTrim?(state.activeSide||'player'):(state.xy6SkyFieldOwner||'player');
+    const first=areaTrim?(state.sv7AreaOwner||state.activeSide):collapsed?(state.stadium.ownerSide||state.activeSide):parallel?(limitedSide||state.stadium.ownerSide||'player'):zoneTrim&&!state.xy6SkyFieldTrim?(state.activeSide||'player'):(state.xy6SkyFieldOwner||'player');
     const other=first==='player'?'opponent':'player';
-    const cap=who=>dust(who)||collapsed||roadblock(who)||parallel||active||state.sides[who].swsh3EternalZoneTrim||state.sides[who].swsh3EternalZoneActive?Math.max(0,Number(state.sides[who]?.benchLimit??3)):5;
-    const owner=[first,other].find(w=>(!zoneTrim||state.xy6SkyFieldTrim||parallel||collapsed||dust(w)||roadblock(w)||state.sides[w].swsh3EternalZoneTrim)&&state.sides[w].bench.length>cap(w));
+    const cap=who=>state.sides[who].sv7AreaTrim||dust(who)||collapsed||roadblock(who)||parallel||active||state.sides[who].swsh3EternalZoneTrim||state.sides[who].swsh3EternalZoneActive?Math.max(0,Number(state.sides[who]?.benchLimit??3)):5;
+    const owner=[first,other].find(w=>(!areaTrim||state.sides[w].sv7AreaTrim||dust(w)||roadblock(w)||collapsed||parallel||state.xy6SkyFieldTrim||state.sides[w].swsh3EternalZoneTrim)&&(!zoneTrim||state.xy6SkyFieldTrim||parallel||collapsed||dust(w)||roadblock(w)||state.sides[w].swsh3EternalZoneTrim||state.sides[w].sv7AreaTrim)&&state.sides[w].bench.length>cap(w));
     if(!owner){delete state.xy6SkyFieldTrim;return false;}
     const keep=cap(owner);
     state.pendingChoice={kind:'skyFieldBenchTrim',special:'skyFieldBenchTrim',side:owner,originSide:first,
-      prompt:(dust(owner)?'Dust Field limits this player’s Bench. ':collapsed?'Collapsed Stadium limits this player’s Bench. ':state.sides[owner].swsh3EternalZoneTrim?'Eternal Zone stopped working. ':roadblock(owner)?'Roadblock limits this player’s Bench. ':parallel&&owner===limitedSide?'Parallel City limits this player to three Benched Pokémon. ':'Sky Field left play. ')+
+      prompt:(state.sides[owner].sv7AreaTrim?'Area Zero Underdepths no longer expands this Bench. ':dust(owner)?'Dust Field limits this player’s Bench. ':collapsed?'Collapsed Stadium limits this player’s Bench. ':state.sides[owner].swsh3EternalZoneTrim?'Eternal Zone stopped working. ':roadblock(owner)?'Roadblock limits this player’s Bench. ':parallel&&owner===limitedSide?'Parallel City limits this player to three Benched Pokémon. ':'Sky Field left play. ')+
         `Choose a Benched Pokémon to discard with all attachments; keep ${keep}.`};
     state.phase='effectChoice';state.choiceSide=owner;
     return true;
@@ -3412,7 +3423,7 @@
     const [pokemon]=board.bench.splice(index,1);
     // Stadium removal is not a Knock Out: no Prize and no damage/KO triggers.
     discardKnockedOut(state,board,pokemon);
-    state.log.push({type:board.swsh3EternalZoneTrim?'swsh3EternalZoneBenchDiscard':'xy6SkyFieldBenchDiscard',side,cardId:pokemon.cardId,uid:pokemon.uid,benchIndex});
+    state.log.push({type:board.sv7AreaTrim?'sv7AreaBenchDiscard':board.swsh3EternalZoneTrim?'swsh3EternalZoneBenchDiscard':'xy6SkyFieldBenchDiscard',side,cardId:pokemon.cardId,uid:pokemon.uid,benchIndex});
     // Compact high physical slots to ensure every remaining card is visible,
     // including on a normal five-slot Bench with old slot 7 occupied.
     board.bench.sort((a,b)=>Number(a.benchSlot)-Number(b.benchSlot));
