@@ -291,9 +291,45 @@
   const result=Object.freeze({resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
+ // Audited Trainer engine contracts. Exact recipient, useful Energy type and
+ // actual supply are separate from generic roles. Do not infer restrictions
+ // from a Trainer's name fragment or the mere presence of an Energy Zone.
+ const trainerResourceContracts=Object.freeze({
+  "Professor Sada's Vitality":{source:'discard',trait:'ancient'},
+  'Melony':{source:'discard',type:'Water',trait:'pokemonV'},
+  'Dark Patch':{source:'discard',type:'Darkness',recipientType:'Darkness'},
+  'Aqua Patch':{source:'discard',type:'Water',recipientType:'Water'},
+  'Metal Saucer':{source:'discard',type:'Metal',recipientType:'Metal'},
+  'Welder':{source:'hand',type:'Fire'},
+  "Gardenia's Vigor":{source:'hand',type:'Grass'}
+ });
+ function trainerResourceRequirement(card){return card?.kind==='trainer'?trainerResourceContracts[card.name]||null:null;}
+ function trainerResourceTypes(card,ctx){
+  const req=trainerResourceRequirement(card);if(!req)return [];
+  const recipients=ctx.pokemon.filter(p=>(!req.trait||(req.trait==='pokemonV'?(p.pokemonV===true):p[req.trait]===true))&&(!req.recipientType||p.types?.includes(req.recipientType)));
+  return [...ctx.energy].filter(type=>(!req.type||type===req.type)&&recipients.some(p=>{const d=energyDemand(p);return d.units[type]>0||d.units.Colorless>0;}));
+ }
+ // Recovering Energy cannot by itself create a discard pile: a legacy
+ // Energy Retrieval discard payment is not a reliable initial outlet.
+ function trainerEngineOutlet(card,type){return card?.kind==='trainer'&&card.name!=='Energy Retrieval'&&metadata(card).resourceRoutes.some(r=>seedsDiscard(r,type));}
+ function trainerEngineSupply(card,type){return card?.kind==='trainer'&&metadata(card).resourceRoutes.some(r=>supplies(r,type));}
+ function trainerResourcePlan(card,ctx){
+  const req=trainerResourceRequirement(card);if(!req)return null;
+  for(const type of trainerResourceTypes(card,ctx)){
+   const sources=ctx.resourceCards.filter(c=>c.name!==card.name&&trainerEngineSupply(c,type));
+   // Physical Basic Energy can also be drawn naturally in legacy/manual decks.
+   const physical=ctx.physicalBasicEnergy.some(c=>c.types?.includes(type)||c.energyType===type||c.name===type+' Energy');
+   if(!sources.length&&!physical)continue;
+   const outlets=req.source==='discard'?ctx.resourceCards.filter(c=>c.name!==card.name&&trainerEngineOutlet(c,type)):[];
+   if(req.source==='discard'&&!outlets.length)continue;
+   if(req.source==='discard'&&!physical&&!sources.some(s=>outlets.some(o=>o.name!==s.name)))continue;
+   return {cardId:card.id,type,source:req.source,sources:[...new Set(sources.map(c=>c.id))],outlets:[...new Set(outlets.map(c=>c.id))],physical};
+  }
+  return null;
+ }
  function context(pokemon=[],energy=[],theme='any',primaryPokemon=null){
   const mons=pokemon.filter(x=>x?.kind==='pokemon'),profile=mons.map(metadata),technicalMachinePresent=pokemon.some(x=>x?.technicalMachine),teams=new Set(mons.flatMap(c=>{const team=c.deckMeta?.team||(c.name?.startsWith("Team Aqua's")?'aqua':c.name?.startsWith("Team Magma's")?'magma':/^(?:Dark |Rocket's )/.test(c.name||'')?'rocket':null);return team?[team]:[];})),statusInflict=new Set(profile.flatMap(p=>[...p.inflicts,...(technicalMachinePresent?p.conditionalInflicts||[]:[])])),payoffs=new Set(profile.flatMap(p=>p.payoffs)),types=new Set([...energy,...mons.flatMap(c=>c.types||[]),...profile.flatMap(m=>m.conditionalTypes.filter(x=>energy.includes(x.requiresEnergy)).map(x=>x.type))]),stages=new Set(mons.map(c=>c.stage));
-  return {pokemon:mons,primaryPokemon,energy:new Set(energy),types,stages,teams,statusInflict,payoffs,toolPayoffs:new Set(profile.flatMap(p=>p.requiresTools||[])),
+  return {pokemon:mons,primaryPokemon,resourceCards:pokemon.filter(c=>c?.kind==='trainer'&&metadata(c).resourceRoutes.length),physicalBasicEnergy:pokemon.filter(c=>c?.basicEnergy),energy:new Set(energy),types,stages,teams,statusInflict,payoffs,toolPayoffs:new Set(profile.flatMap(p=>p.requiresTools||[])),
    specialEnergyPayoffs:new Set(profile.flatMap(p=>p.specialEnergyPayoffs||[])),
    specialEnergySearches:new Set(profile.flatMap(p=>p.specialEnergySearches||[])),optionalPartnerNames:new Set(profile.flatMap(p=>(p.optionalPartners||[]).map(x=>normalize(x.name)))),
    theme:THEMES.some(t=>t.id===theme)?theme:'any'};
@@ -342,6 +378,7 @@
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;
   if(!card||card.kind!=='trainer')return -Infinity;
   const p=metadata(card);
+  if(trainerResourceRequirement(card)&&!trainerResourcePlan(card,ctx))return -Infinity;
   if(p.requiredRecipientTraits.some(t=>!ctx.pokemon.some(mon=>mon[t]===true)))return -Infinity;
   if(p.requiredZoneTypes.some(t=>!ctx.energy.has(t)||!ctx.pokemon.some(mon=>mon.types?.includes(t)||metadata(mon).attackCosts.some(a=>a.units[t]>0))))return -Infinity;
   // An Archie/Magma Belt/Team-specific TM with no matching Team Pokemon is
@@ -463,5 +500,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,
     summary:theme==='any'?'Balanced support':THEMES.find(t=>t.id===theme)?.label+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
 });

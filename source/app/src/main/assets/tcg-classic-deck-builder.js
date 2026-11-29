@@ -795,7 +795,7 @@ function buildDeck(rows,options={}){
   draftCacheSize=cards.length;draftCacheEnergy=key;draftCards=cards.map(classic.cardById).filter(Boolean);draftPokemon=draftCards.filter(c=>c.kind==='pokemon');draftUseful=new Map();
   // Pure synergy scores depend on the Pokemon core, Energy and TM presence;
   // eligibility/role saturation still re-evaluate each physical draft.
-  const nextKey=key+'|'+draftPokemon.map(c=>c.id).join(',')+'|'+Number(draftCards.some(c=>c.technicalMachine));
+  const nextKey=key+'|'+draftPokemon.map(c=>c.id).join(',')+'|'+Number(draftCards.some(c=>c.technicalMachine))+'|'+[...new Set(draftCards.filter(c=>c.basicEnergy||(c.kind==='trainer'&&synergy.metadata(c).resourceRoutes.length)).map(c=>c.id))].sort().join(',');
   if(!adaptiveSupport||supportCoreKey!==nextKey){supportCoreKey=nextKey;draftContext=null;draftScores=new Map();adaptiveScores=new Map();}
  }
  const selectedPokemon=()=>{refreshDraftCache();return draftPokemon;};
@@ -1575,6 +1575,39 @@ function buildDeck(rows,options={}){
    const ranked=pool.filter(payoffEnergy).sort((a,b)=>payoffRank(b)-payoffRank(a)||a.id.localeCompare(b.id));
    for(const c of ranked){if(!need)break;need-=add(c,Math.min(need,room(c)));}
  }
+ // Reserve one audited Trainer-led resource package for the featured
+ // attacker before ordinary filler. All other audited acceleration Trainers
+ // are eligible only if the actual selected cards already support them.
+ // Do not invent a new resource engine in a strict status-themed deck unless
+ // the chosen anchor itself can use it. The same rules apply to both styles.
+ if(cards.length<=26){
+   const anchorCtx=synergy.context([main],selectedTypes,theme,main);
+   const candidates=pool.filter(c=>synergy.trainerResourceRequirement(c)&&room(c)>0&&synergy.trainerResourceTypes(c,anchorCtx).length&&
+     (main.ancient?c.name==="Professor Sada's Vitality":synergy.energyDemand(main).peak>=2));
+   const rank=c=>(c.name==="Professor Sada's Vitality"?100:0)+(c.trainerType==='Item'?20:0)+(synergy.trainerResourceRequirement(c).source==='hand'?10:0);
+   candidates.sort((a,b)=>rank(b)-rank(a)||a.id.localeCompare(b.id));
+   const unique=candidates.filter((c,i)=>candidates.findIndex(t=>t.name===c.name)===i);
+   for(const c of unique){
+     const req=synergy.trainerResourceRequirement(c);
+     let completed=false;
+     for(const type of synergy.trainerResourceTypes(c,anchorCtx)){
+       const sourceRank=t=>Math.max(...synergy.metadata(t).resourceRoutes.filter(r=>synergy.supplies(r,type)).map(r=>(r.amount||1)*15+(t.trainerType==='Item'?18:0)));
+       const outletRank=t=>(t.trainerType==='Item'?30:0)+(synergy.metadata(t).roles.includes('search')?10:0);
+       const sources=pool.filter(t=>t.name!==c.name&&synergy.trainerEngineSupply(t,type)&&(cards.includes(t.id)||room(t)>0)).sort((a,b)=>Number(cards.includes(b.id))-Number(cards.includes(a.id))||sourceRank(b)-sourceRank(a)||a.id.localeCompare(b.id));
+       const outlets=req.source==='discard'?pool.filter(t=>t.name!==c.name&&synergy.trainerEngineOutlet(t,type)&&(cards.includes(t.id)||room(t)>0)).sort((a,b)=>Number(cards.includes(b.id))-Number(cards.includes(a.id))||outletRank(b)-outletRank(a)||a.id.localeCompare(b.id)):[];
+       const source=sources.find(t=>req.source==='hand'||outlets.some(o=>o.name!==t.name));
+       const outlet=outlets.find(t=>t.name!==source?.name);
+       if(!source||(req.source==='discard'&&!outlet))continue;
+       const before=cards.length;
+       const reserve=t=>!t||cards.includes(t.id)||add(t,1)>0;
+       completed=reserve(source)&&reserve(outlet)&&!!add(c,Math.min(2,room(c)));
+       if(completed)break;
+       while(cards.length>before){const id=cards.pop(),member=classic.cardById(id),name=classicCardName(member.name);counts.set(id,counts.get(id)-1);nameCounts.set(name,nameCounts.get(name)-1);}
+       draftCacheSize=-1;supportCoreKey='';
+     }
+     if(completed)break;
+   }
+ }
  // Friend Tackle and Community Center reward the same Supporter play.
  // Reserve a compatible Stadium and a varied, useful Supporter package.
  const supporterPayoff=selectedPokemon().some(p=>(p.attacks||[]).some(a=>a.name==='Friend Tackle'&&/If you played a Supporter card from your hand during this turn/i.test(a.text||'')));
@@ -2079,10 +2112,11 @@ function buildDeck(rows,options={}){
  const zoneLabel=finalEnergy.join(' / ');
  const label=specialist?`${specialist} · Basic Zone: ${zoneLabel}`:(requested.includes('Colorless')?`Colorless / ${zoneLabel}`:zoneLabel);
  const finalContext=synergy.context(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme,main);
- const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length)&&synergy.trainerScore(c,finalContext)===-Infinity);
+ const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  plan.energyDemand=anchorDemand;
+ plan.trainerResourceEngines=[...new Set(cards)].map(classic.cardById).filter(c=>synergy.trainerResourceRequirement(c)).map(c=>synergy.trainerResourcePlan(c,finalContext)).filter(Boolean);
  plan.resourceEngines=enginePackages.filter(p=>cards.includes(p.accelerator)&&p.sources.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
  for(const pack of plan.resourceEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} accelerates on the Bench; switch the featured attacker into play after charging.`);}
  plan.discardEngines=discardPackages.filter(p=>cards.includes(p.anchor)&&cards.includes(p.accelerator)&&p.prerequisites.every(id=>cards.includes(id))&&p.sources.some(id=>cards.includes(id))&&p.outlets.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));

@@ -13,3 +13,5 @@ node --test tests/v07773-resource-engine-builder.test.cjs
 node --test tests/v07774-discard-engine-builder.test.cjs
 
 node --test tests/v07775-dependency-builder.test.cjs
+
+node --test tests/v07776-trainer-resource-builder.test.cjs
