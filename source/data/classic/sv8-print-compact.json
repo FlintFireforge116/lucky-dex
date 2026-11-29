@@ -1936,6 +1936,47 @@
     "abilities": []
   },
   {
+    "id": "sv8-61",
+    "number": "61",
+    "name": "Rotom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/61.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/61_hires.png",
+    "hp": 80,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crushing Pulse",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Your opponent reveals their hand. Discard all Item cards and Pokémon Tool cards you find there."
+      },
+      {
+        "name": "Energy Short",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-62",
     "number": "62",
     "name": "Blitzle",
@@ -2232,6 +2273,47 @@
     "abilities": []
   },
   {
+    "id": "sv8-74",
+    "number": "74",
+    "name": "Azumarill",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/74.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/74_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Marill",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double-Edge",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "230",
+        "text": "This Pokémon also does 50 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Glistening Bubbles",
+        "text": "If you have any Tera Pokémon in play, this Pokémon can use the Double-Edge attack for Psychic."
+      }
+    ]
+  },
+  {
     "id": "sv8-75",
     "number": "75",
     "name": "Smoochum",
@@ -2494,6 +2576,49 @@
           "Colorless"
         ],
         "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-83",
+    "number": "83",
+    "name": "Cofagrigus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/83.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/83_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Yamask",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Law of the Underworld",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Put 6 damage counters on each Pokémon that has an Ability (both yours and your opponent's)."
+      },
+      {
+        "name": "Spooky Shot",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
         "text": ""
       }
     ],
@@ -4133,6 +4258,48 @@
     "abilities": []
   },
   {
+    "id": "sv8-134",
+    "number": "134",
+    "name": "Altaria",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/134.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/134_hires.png",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Swablu",
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Humming Charge",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+      },
+      {
+        "name": "Cotton Wings",
+        "cost": [
+          "Water",
+          "Metal"
+        ],
+        "damage": "100",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-136",
     "number": "136",
     "name": "Palkia",
@@ -4162,6 +4329,49 @@
         ],
         "damage": "40×",
         "text": "This attack does 40 damage for each Basic Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-137",
+    "number": "137",
+    "name": "Turtonator",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/137.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/137_hires.png",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fully Singe",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Discard an Energy from your opponent's Active Pokémon ex."
+      },
+      {
+        "name": "Steaming Stomp",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
       }
     ],
     "abilities": []
@@ -4974,6 +5184,24 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/163_hires.png",
     "rules": [
       "If the Pokémon this card is attached to is damaged by an attack from your opponent's Metal Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card."
+    ]
+  },
+  {
+    "id": "sv8-164",
+    "number": "164",
+    "name": "Brilliant Blender",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/164.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/164_hires.png",
+    "rules": [
+      "Search your deck for up to 5 cards and discard them. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn.",
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
     ]
   },
   {
