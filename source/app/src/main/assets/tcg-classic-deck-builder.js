@@ -1434,6 +1434,22 @@ function buildDeck(rows,options={}){
      for(const h of unique)if(addLine(h.line,1))break;
    }
  }
+ // A revenge attacker can benefit from an independently useful, one-point
+ // opening partner. Never reserve own-turn sacrifice as a last-turn KO source.
+ if(theme==='any'&&focus?.kind==='pokemon'&&!existing.length&&pokemonCount()<=10&&cards.length<=18&&
+    synergy.metadata(main).knockoutRoutes.some(r=>r.role==='revenge-payoff'&&r.source==='attack'&&r.benefit==='bonusDamage')){
+   const helpers=pokemonPool.filter(c=>!cards.includes(c.id)&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
+     .map(c=>({c,routes:synergy.knockoutSupport(c,main)})).filter(h=>h.routes.length)
+     .map(h=>({...h,line:familyLine(h.c,evolutionPool)}))
+     .filter(h=>h.line.length&&h.line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(h.line).every(t=>plannedEnergy.includes(t))&&canFitEnergy(h.c));
+   const rank=h=>Math.max(...h.routes.map(r=>r.benefit==='search'?90:r.benefit==='status'?72:65))-15*(h.line.length-1);
+   helpers.sort((a,b)=>rank(b)-rank(a)||a.c.id.localeCompare(b.c.id));
+   const distinct=helpers.filter((h,i)=>helpers.findIndex(x=>x.c.name===h.c.name)===i);
+   if(!cards.some(id=>synergy.knockoutSupport(classic.cardById(id),main).length)){
+    if(style==='random'&&distinct.length){const i=Math.floor(random()*Math.min(4,distinct.length));distinct.unshift(...distinct.splice(i,1));}
+    for(const h of distinct)if(addLine(h.line,1))break;
+   }
+ }
  // Complete a Bench-charging / hit-and-run engine with a compatible mobility family.
  // Free-retreat Basics can promote after an attack and pivot without losing Energy.
  const benchMobility=[...enginePackages,...discardPackages].some(p=>p.benchOnly);
@@ -2299,6 +2315,8 @@ function buildDeck(rows,options={}){
    plan.spread=synergy.spreadReport(cards.map(classic.cardById).filter(Boolean),finalEnergy);
    if(strictSpread&&(!plan.spread.routes.some(r=>r.role==='seed')||plan.spread.missing.length||!plan.spread.routes.some(r=>r.cardId===main.id)))return fail('Cannot complete spread deck with a compatible final Energy plan.');
  }
+ plan.knockoutSupport=[...new Set(cards)].map(classic.cardById).filter(Boolean).flatMap(c=>synergy.knockoutSupport(c,main).map(r=>({cardId:c.id,recipientId:main.id,...r})));
+ plan.knockoutRoutes=[...new Set(cards)].map(classic.cardById).filter(Boolean).flatMap(c=>synergy.metadata(c).knockoutRoutes.map(r=>({cardId:c.id,...r})));
  plan.teamSupport=[...new Set(cards)].map(classic.cardById).filter(c=>c?.kind==='pokemon').flatMap(c=>synergy.teamSupport(c,main,mainLine).map(r=>({cardId:c.id,recipientId:main.id,...r})));
  if(defenseAnchor)plan.defensiveSupport=synergy.defensiveReport(cards.map(classic.cardById).filter(Boolean),defenseAnchor,finalEnergy);
  plan.trainerResourceEngines=[...new Set(cards)].map(classic.cardById).filter(c=>synergy.trainerResourceRequirement(c)).map(c=>synergy.trainerResourcePlan(c,finalContext)).filter(Boolean);
