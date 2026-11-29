@@ -2924,6 +2924,177 @@
     "abilities": []
   },
   {
+    "id": "sv8-163",
+    "number": "163",
+    "name": "Babiri Berry",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/163.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/163_hires.png",
+    "rules": [
+      "If the Pokémon this card is attached to is damaged by an attack from your opponent's Metal Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card."
+    ]
+  },
+  {
+    "id": "sv8-168",
+    "number": "168",
+    "name": "Colbur Berry",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/168.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/168_hires.png",
+    "rules": [
+      "If the Pokémon this card is attached to is damaged by an attack from your opponent's Darkness Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card."
+    ]
+  },
+  {
+    "id": "sv8-169",
+    "number": "169",
+    "name": "Counter Gain",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/169.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/169_hires.png",
+    "rules": [
+      "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost Colorless less."
+    ]
+  },
+  {
+    "id": "sv8-170",
+    "number": "170",
+    "name": "Cyrano",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/170.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/170_hires.png",
+    "rules": [
+      "Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-177",
+    "number": "177",
+    "name": "Gravity Mountain",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/177.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/177_hires.png",
+    "rules": [
+      "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP."
+    ]
+  },
+  {
+    "id": "sv8-180",
+    "number": "180",
+    "name": "Lively Stadium",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/180.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/180_hires.png",
+    "rules": [
+      "Each Basic Pokémon in play (both yours and your opponent's) gets +30 HP."
+    ]
+  },
+  {
+    "id": "sv8-183",
+    "number": "183",
+    "name": "Miracle Headset",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/183.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/183_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Put up to 2 Supporter cards from your discard pile into your hand."
+    ]
+  },
+  {
+    "id": "sv8-184",
+    "number": "184",
+    "name": "Passho Berry",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/184.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/184_hires.png",
+    "rules": [
+      "If the Pokémon this card is attached to is damaged by an attack from your opponent's Water Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card."
+    ]
+  },
+  {
+    "id": "sv8-185",
+    "number": "185",
+    "name": "Precious Trolley",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/185.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/185_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Search your deck for any number of Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-186",
+    "number": "186",
+    "name": "Scramble Switch",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/186.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/186_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, you may move any amount of Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+    ]
+  },
+  {
+    "id": "sv8-189",
+    "number": "189",
+    "name": "Tera Orb",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/189.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/189_hires.png",
+    "rules": [
+      "Search your deck for a Tera Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
     "id": "sv8-196",
     "number": "196",
     "name": "Larvesta",
@@ -3394,6 +3565,51 @@
     "abilities": []
   },
   {
+    "id": "sv8-230",
+    "number": "230",
+    "name": "Cyrano",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/230.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/230_hires.png",
+    "rules": [
+      "Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck."
+    ]
+  },
+  {
+    "id": "sv8-249",
+    "number": "249",
+    "name": "Counter Gain",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8/249.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/249_hires.png",
+    "rules": [
+      "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost Colorless less."
+    ]
+  },
+  {
+    "id": "sv8-250",
+    "number": "250",
+    "name": "Gravity Mountain",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8/250.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/250_hires.png",
+    "rules": [
+      "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP."
+    ]
+  },
+  {
     "id": "sv8-251",
     "number": "251",
     "name": "Night Stretcher",
@@ -3407,6 +3623,21 @@
     "rules": [
       "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8-252",
+    "number": "252",
+    "name": "Jet Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8/252.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/252_hires.png",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy. When you attach this card from your hand to 1 of your Benched Pokémon, switch that Pokémon with your Active Pokémon."
     ]
   }
 ]

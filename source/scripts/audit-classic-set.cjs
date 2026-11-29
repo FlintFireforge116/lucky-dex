@@ -235,6 +235,8 @@ function runSmokes(cards,{data,core,opponents}){
         if(fossil)s.sides[side].discard.push({cardId:fossil.id,uid:'auditor-fossil-target'});
       }
     }
+    // Scramble Switch can move arbitrarily many Energy; use a finite realistic fixture.
+    if(card.name==='Scramble Switch')s.sides[side].active.energy={Fire:2,Water:1};
     // Lost Origin smoke fixtures supply the actual prerequisites instead of
     // interpreting an unavailable action on a blank board as missing support.
     if(card.setId==='swsh11'){

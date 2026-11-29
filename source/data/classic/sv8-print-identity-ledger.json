@@ -812,7 +812,7 @@
   {
     "id": "sv8-163",
     "name": "Babiri Berry",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-164",
@@ -837,17 +837,17 @@
   {
     "id": "sv8-168",
     "name": "Colbur Berry",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-169",
     "name": "Counter Gain",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-170",
     "name": "Cyrano",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-171",
@@ -882,7 +882,7 @@
   {
     "id": "sv8-177",
     "name": "Gravity Mountain",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-178",
@@ -897,7 +897,7 @@
   {
     "id": "sv8-180",
     "name": "Lively Stadium",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-181",
@@ -912,22 +912,22 @@
   {
     "id": "sv8-183",
     "name": "Miracle Headset",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-184",
     "name": "Passho Berry",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-185",
     "name": "Precious Trolley",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-186",
     "name": "Scramble Switch",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-187",
@@ -942,7 +942,7 @@
   {
     "id": "sv8-189",
     "name": "Tera Orb",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-190",
@@ -1147,7 +1147,7 @@
   {
     "id": "sv8-230",
     "name": "Cyrano",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-231",
@@ -1242,12 +1242,12 @@
   {
     "id": "sv8-249",
     "name": "Counter Gain",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-250",
     "name": "Gravity Mountain",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-251",
@@ -1257,6 +1257,6 @@
   {
     "id": "sv8-252",
     "name": "Jet Energy",
-    "status": "pending source/effect review"
+    "status": "registered"
   }
 ]
