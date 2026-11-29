@@ -806,7 +806,7 @@ function buildDeck(rows,options={}){
   draftCacheSize=cards.length;draftCacheEnergy=key;draftCards=cards.map(classic.cardById).filter(Boolean);draftPokemon=draftCards.filter(c=>c.kind==='pokemon');draftUseful=new Map();
   // Pure synergy scores depend on the Pokemon core, Energy and TM presence;
   // eligibility/role saturation still re-evaluate each physical draft.
-  const nextKey=key+'|'+draftPokemon.map(c=>c.id).join(',')+'|'+Number(draftCards.some(c=>c.technicalMachine))+'|'+[...new Set(draftCards.filter(c=>c.basicEnergy||(c.kind==='trainer'&&synergy.metadata(c).resourceRoutes.length)).map(c=>c.id))].sort().join(',');
+  const nextKey=key+'|'+draftPokemon.map(c=>c.id).join(',')+'|'+Number(draftCards.some(c=>c.technicalMachine))+'|'+[...new Set(draftCards.filter(c=>c.kind==='energy'||c.kind==='trainer').map(c=>c.id))].sort().join(',');
   if(!adaptiveSupport||supportCoreKey!==nextKey){supportCoreKey=nextKey;draftContext=null;draftScores=new Map();adaptiveScores=new Map();}
  }
  const selectedPokemon=()=>{refreshDraftCache();return draftPokemon;};

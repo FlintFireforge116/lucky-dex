@@ -170,6 +170,30 @@
   'bw4:levelBall':{filter:{hpAtMost:90},roles:['search']},
   swsh2ScoopNet:{excludeVAndGX:true,roles:['recovery','retreat']}
  });
+ // Recovery contracts describe potential own-deck targets, not a promise
+ // that the discard pile already contains them. Keep mixed alternatives ORed.
+ const recoveryStaticKeys=new Set([...staticSearchKeys,'trainerType','basicEnergy','specialEnergy','classicRecoverable']);
+ const staticRecoveryFilter=f=>!!f&&typeof f==='object'&&Object.keys(f).length>0&&Object.entries(f).every(([k,v])=>k==='anyOf'?Array.isArray(v)&&v.length>0&&v.every(staticRecoveryFilter):recoveryStaticKeys.has(k));
+ const basicRecovery={kind:'energy',basicEnergy:true},pokemonRecovery={kind:'pokemon'},supporterRecovery={kind:'trainer',trainerType:'Supporter'};
+ const recoveryRules=Object.freeze({
+  superRod:pokemonRecovery,'bw1:revive':{kind:'pokemon',stage:'Basic'},sm2RescueStretcher:pokemonRecovery,
+  energyRecycler:basicRecovery,energyRecycle:basicRecovery,sv2SuperiorRetrieval:basicRecovery,
+  'bw1:energyRetrieval':basicRecovery,'bw10:energyRetrieval':basicRecovery,'bw9:superiorEnergyRetrieval':basicRecovery,
+  superEnergyRetrieval:basicRecovery,'hgss2:74:energyReturner':basicRecovery,
+  swsh1OrdinaryRod:{classicRecoverable:true},'bw3:superRod':{classicRecoverable:true},
+  palPad:supporterRecovery,'sv1:palPad':supporterRecovery,specialCharge:{kind:'energy',specialEnergy:true}
+ });
+ function recoveryContract(action){
+  let f=null,source=action.rule||action.type,zone=true;
+  if(action.type==='searchChosen'&&action.source==='discard'&&staticRecoveryFilter(action.filter))f=action.filter;
+  else if(action.type==='benchFromDiscard'&&action.side==='self'&&staticRecoveryFilter(action.filter))f=action.filter;
+  else if(action.type==='energyRetrieval'&&action.energyCardIds)f={...basicRecovery,subtype:Object.keys(action.energyCardIds)};
+  else if(action.rule==='sm9Recycle'&&staticRecoveryFilter(action.filter))f=action.filter;
+  else if(recoveryRules[action.rule||action.type])f=recoveryRules[action.rule||action.type];
+  if(!f)return null;
+  const energyOnly=f.kind==='energy'||f.basicEnergy===true;
+  return {recoveryFilter:f,roles:energyOnly?['energy-recovery']:['recovery'],source,zone};
+ }
  function trainerTargetRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect;if(!e)return null;
@@ -182,13 +206,18 @@
   let action=e;
   if(e.type==='sequence'&&e.effects?.length===2&&['discardHand','discardChosenHand'].includes(e.effects[0].type)&&e.effects[0].side==='self')action=e.effects[1];
   else if(e.rule==='sm10Pay'&&e.after)action=e.after;
+  // Preserve prior single Pokémon-target contracts; other recovery targets
+  // use the actual selected cards and the Zone, not printed Pokémon typing.
+  const recovery=recoveryContract(action);
+  if(recovery&&!(action.type==='searchChosen'&&action.filter?.kind==='pokemon'&&Object.keys(action.filter).every(k=>staticSearchKeys.has(k))))return recovery;
+  if(action.type==='returnToHand'&&action.target==='selfPokemon'&&staticRecoveryFilter(action.filter))return {filter:action.filter,roles:['recovery','retreat'],source:action.type};
   if(!searchActions.has(action.type)||!action.filter)return null;
   const f=action.filter,keys=Object.keys(f);
   const pokemonOnly=f.kind==='pokemon'||(f.kind==null&&(f.stage==='Basic'||f.pokemonGX===true));
   if(!pokemonOnly||!keys.every(k=>staticSearchKeys.has(k)))return null;
   return {filter:f,roles:[action.source==='discard'?'recovery':'search'],source:action.type};
  }
- function targetRequirementMet(req,ctx){
+ function targetRequirementMet(req,ctx,card){
   const mons=ctx.pokemon;
   if(req.zoneAlternative&&ctx.energy.has(req.zoneAlternative))return true;
   if(req.excludeVAndGX)return mons.some(c=>!c.pokemonV&&!c.pokemonGX);
@@ -197,6 +226,14 @@
    return mons.some(mid=>mid.stage==='Stage 1'&&mons.some(base=>base.stage==='Basic'&&matches(mid.evolvesFrom,base.name))&&(req.evolution==='stage1-or-stage2'||mons.some(top=>top.stage==='Stage 2'&&matches(top.evolvesFrom,mid.name))));
   }
   const fx=root?.LuckyDexTCGPBattleEffects||(typeof module==='object'&&module.exports?require('./tcgp-battle-effects.js'):null);
+  if(req.recoveryFilter){
+   if(!fx?.matchesFilter)return false;
+   const candidates=[...mons,...(ctx.selectedTrainers||[]).filter(c=>c.name!==card?.name),...(ctx.selectedEnergy||[])];
+   // Basic Energy in the Zone can eventually enter the discard ledger. This
+   // is potential eligibility, not immediate availability or acceleration.
+   if(req.zone)candidates.push(...[...ctx.energy].map(subtype=>({kind:'energy',basicEnergy:true,subtype})));
+   return candidates.some(c=>fx.matchesFilter(c,req.recoveryFilter));
+  }
   // Missing engine matcher is not a licence to approve a restricted search.
   return !!fx?.matchesFilter&&mons.some(c=>fx.matchesFilter(c,req.filter));
  }
@@ -405,7 +442,7 @@
  }
  function context(pokemon=[],energy=[],theme='any',primaryPokemon=null){
   const mons=pokemon.filter(x=>x?.kind==='pokemon'),profile=mons.map(metadata),technicalMachinePresent=pokemon.some(x=>x?.technicalMachine),teams=new Set(mons.flatMap(c=>{const team=c.deckMeta?.team||(c.name?.startsWith("Team Aqua's")?'aqua':c.name?.startsWith("Team Magma's")?'magma':/^(?:Dark |Rocket's )/.test(c.name||'')?'rocket':null);return team?[team]:[];})),statusInflict=new Set(profile.flatMap(p=>[...p.inflicts,...(technicalMachinePresent?p.conditionalInflicts||[]:[])])),payoffs=new Set(profile.flatMap(p=>p.payoffs)),types=new Set([...energy,...mons.flatMap(c=>c.types||[]),...profile.flatMap(m=>m.conditionalTypes.filter(x=>energy.includes(x.requiresEnergy)).map(x=>x.type))]),stages=new Set(mons.map(c=>c.stage));
-  return {pokemon:mons,primaryPokemon,resourceCards:pokemon.filter(c=>c?.kind==='trainer'&&metadata(c).resourceRoutes.length),physicalBasicEnergy:pokemon.filter(c=>c?.basicEnergy),energy:new Set(energy),types,stages,teams,statusInflict,payoffs,toolPayoffs:new Set(profile.flatMap(p=>p.requiresTools||[])),
+  return {pokemon:mons,primaryPokemon,selectedTrainers:pokemon.filter(c=>c?.kind==='trainer'),selectedEnergy:pokemon.filter(c=>c?.kind==='energy'),resourceCards:pokemon.filter(c=>c?.kind==='trainer'&&metadata(c).resourceRoutes.length),physicalBasicEnergy:pokemon.filter(c=>c?.basicEnergy),energy:new Set(energy),types,stages,teams,statusInflict,payoffs,toolPayoffs:new Set(profile.flatMap(p=>p.requiresTools||[])),
    specialEnergyPayoffs:new Set(profile.flatMap(p=>p.specialEnergyPayoffs||[])),
    specialEnergySearches:new Set(profile.flatMap(p=>p.specialEnergySearches||[])),optionalPartnerNames:new Set(profile.flatMap(p=>(p.optionalPartners||[]).map(x=>normalize(x.name)))),
    theme:THEMES.some(t=>t.id===theme)||['spread','energy-denial','mill','hand-disruption','attack-copy'].includes(theme)?theme:'any'};
@@ -456,7 +493,7 @@
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;
   if(!card||card.kind!=='trainer')return -Infinity;
   const p=metadata(card);
-  if(p.trainerTargetRequirement&&!targetRequirementMet(p.trainerTargetRequirement,ctx))return -Infinity;
+  if(p.trainerTargetRequirement&&!targetRequirementMet(p.trainerTargetRequirement,ctx,card))return -Infinity;
   if(['mill','hand-disruption'].includes(ctx.theme)&&p.exhaustionRoutes.some(r=>r.role==='resetHand'||ctx.theme==='mill'&&r.role==='recycleHand'))return -Infinity;
   if(trainerResourceRequirement(card)&&!trainerResourcePlan(card,ctx))return -Infinity;
   if(p.requiredRecipientTraits.some(t=>!ctx.pokemon.some(mon=>mon[t]===true)))return -Infinity;
