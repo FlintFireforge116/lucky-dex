@@ -569,7 +569,7 @@
       if(!target)return 0;
       let damage=Number(result.damage||0);
       if(damage>0&&target===opponent.active){
-        if(!result.damageRules?.ignoreWeakness)damage=effects.attackDamageWithState(state,side,source,foeSide,target,damage,data.cardById);
+        if(!result.damageRules?.ignoreWeakness)damage=effects.attackDamageWithState(state,side,source,foeSide,target,damage,data.cardById,false,true,!!result.damageRules?.ignoreResistance);
         else damage=effects.outgoingAttackDamage(state,side,source,foeSide,damage+effects.swsh3ActiveDamageBonus(state,side,source,foeSide,target,data.cardById),data.cardById);
       }else if(damage>0)damage=effects.outgoingAttackDamage(state,side,source,foeSide,damage,data.cardById);
       if(damage>0){target.damage=Number(target.damage||0)+damage;
@@ -890,6 +890,9 @@
     const opponent=side==='player'?'opponent':'player';
     const tangling=state.format==='classic'?pokemonOn(state.sides[opponent]).filter(p=>p.cardId==='sm1-87'&&!effects.abilitiesSuppressed(state,opponent,p,data.cardById)).length:0;
     const printedRetreat=Number((previous||top)?.retreat||0)+tangling;
+    // Rescue Board's low-HP rule is a zero cost, not a finite reduction.
+    // Check before legacy early-return retreat modifiers; legality still checks locks.
+    if(state.format==='classic'&&slot&&activeToolsOf(state,slot).some(r=>data.cardById(r.cardId)?.name==='Rescue Board')&&maxHp(state,side,slot)-Number(slot.damage||0)<=30)return 0;
     if(state.format==='classic'&&top?.pokemonV&&/Leafeon|Glaceon/.test(top.name)&&activeToolsOf(state,slot).some(r=>r.cardId==='swsh7-159'))return 0;
     // Fairy Garden (XY 117): all Pokemon with Fairy-providing attached Energy
     // have free retreat, including opposing Pokemon and flexible Rainbow.
@@ -3366,7 +3369,7 @@
       const foe=state.sides[who==='player'?'opponent':'player'];
       const ditto=activeStadium(state)?.cardId!=='gym1-124'&&!active&&
         pokemonOn(foe).some(p=>p.cardId==='hgss4-17'&&!effects.abilitiesSuppressed(state,foe.id,p,data.cardById));
-      s.benchLimit=Math.min(ditto?Math.max(cap,4):cap,roadblock(who)||collapsed?4:8,dust(who)?3:8);
+      s.benchLimit=Math.min(ditto?Math.max(cap,4):cap,roadblock(who)||collapsed?4:8,dust(who)?2:8);
       normalizeBenchSlots(s);
     }
     // Parallel City can follow Sky Field, leaving up to eight Benched
@@ -4744,7 +4747,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(result.damageRules?.ignoreWeakness&&damage>0){if(s.sm12AlteredCreation)damage+=30;damage+=effects.swsh3ActiveDamageBonus(state,side,attacker,foeSide,defender,data.cardById);damage=effects.outgoingAttackDamage(state,side,attacker,foeSide,damage,data.cardById);}
         if(!result.damageRules?.ignoreWeakness){
           const beforeMatchup=damage,defCard=data.cardById(defender.cardId),resistance=defender.resistanceOverride||defCard?.resistance;
-          if(state.format==='classic'&&activeStadium(state,defender)?.cardId!=='hgss3-76'&&beforeMatchup>0&&resistance&&effects.effectiveTypes(state,side,attacker,data.cardById).includes(resistance)){
+          if(!result.damageRules?.ignoreResistance&&state.format==='classic'&&activeStadium(state,defender)?.cardId!=='hgss3-76'&&beforeMatchup>0&&resistance&&effects.effectiveTypes(state,side,attacker,data.cardById).includes(resistance)){
             resistanceReason=`${resistance} resistance (${defCard?.resistanceValue||'-30'})`;
           }
           if(activeStadium(state,defender)?.cardId==='gym2-113'&&attackerCard.types?.includes('Water')&&data.cardById(defender.cardId)?.name?.startsWith("Blaine's"))result.damageRules={...result.damageRules,ignoreWeakness:true};
@@ -4762,7 +4765,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
               (Object.values(defender.energy||{}).some(n=>Number(n)>0)||(defender.specialEnergy||[]).length>0)||activeStadium(state,defender)?.cardId==='bw8-124'&&effects.activeSpecialEnergy(state,defender,data.cardById).some(r=>['bw8-127','bw9-106','bw10-91'].includes(r.cardId))||Number(defender.bw9NoWeaknessUntil||0)>=Number(state.turnNumber));
           const oldWeakness=defender.weaknessOverride;
           if(noPlasmaWeakness)defender.weaknessOverride='__bw8_no_weakness__';
-          try{damage=effects.attackDamageWithState(state,side,attacker,foeSide,defender,damage,data.cardById,kartenvoy);}finally{if(noPlasmaWeakness)defender.weaknessOverride=oldWeakness;}
+          try{damage=effects.attackDamageWithState(state,side,attacker,foeSide,defender,damage,data.cardById,kartenvoy,true,!!result.damageRules?.ignoreResistance);}finally{if(noPlasmaWeakness)defender.weaknessOverride=oldWeakness;}
           if(!kartenvoy&&state.format==='classic'&&damage>0&&Number(defender.sm3ScreechUntil||0)>=Number(state.turnNumber)&&
              defender.sm3ScreechSource===side)damage+=60; // AFTER Weakness and Resistance
           if(!kartenvoy&&state.format==='classic'&&Number(defender.xy11LockOn?.turn)===Number(state.turnNumber)&&
@@ -4773,7 +4776,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
             if(defender.cardId==='dp2-45'&&defender.conditions?.sleep)damage=Math.max(0,damage-40);
             if(defender.cardId==='dp2-25'&&isActive&&attackerCard.stage==='Stage 2')damage=Math.max(0,damage-20);
           }
-          if(activeStadium(state,defender)?.cardId==='gym2-109'&&defender.resistanceOverride!==null&&data.cardById(defender.cardId)?.resistance&&attackerCard.types?.includes(data.cardById(defender.cardId).resistance))damage+=20;if(result.damageRules?.ignoreResistance&&damage>0){const card=data.cardById(defender.cardId),res=defender.resistanceOverride||card?.resistance;if(res&&effects.effectiveTypes(state,side,attacker,data.cardById).includes(res))damage+=30;}if(state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-115'&&attackerCard.name?.startsWith("Brock's")&&damage>0){const defenderRes=data.cardById(defender.cardId)?.resistance;if(defenderRes&&attackerCard.types?.includes(defenderRes))damage+=30;}if(state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-120'&&attackerCard.name?.startsWith("Lt. Surge's")){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Vermilion City Gym',heads,results:[heads]});if(heads&&damage>0)damage+=10;else if(!heads)attacker.damage=Number(attacker.damage||0)+10;}
+          if(!result.damageRules?.ignoreResistance&&activeStadium(state,defender)?.cardId==='gym2-109'&&defender.resistanceOverride!==null&&data.cardById(defender.cardId)?.resistance&&attackerCard.types?.includes(data.cardById(defender.cardId).resistance))damage+=20;if(!result.damageRules?.ignoreResistance&&state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-115'&&attackerCard.name?.startsWith("Brock's")&&damage>0){const defenderRes=data.cardById(defender.cardId)?.resistance;if(defenderRes&&attackerCard.types?.includes(defenderRes))damage+=30;}if(state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-120'&&attackerCard.name?.startsWith("Lt. Surge's")){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Vermilion City Gym',heads,results:[heads]});if(heads&&damage>0)damage+=10;else if(!heads)attacker.damage=Number(attacker.damage||0)+10;}
         }
         if(state.format==='classic'&&damage>0){
           const rainbowCount=effects.activeSpecialEnergy(state,attacker,data.cardById).filter(ref=>ref.cardId==='ex4-88').length;damage=Math.max(0,damage-10*rainbowCount);
