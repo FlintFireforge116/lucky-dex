@@ -59,3 +59,5 @@ node --test tests/v07796-opening-board.test.cjs
 node --test tests/v07797-opening-parent.test.cjs
 
 node --test tests/v07798-setup-attack-ai.test.cjs
+
+node --test tests/v07799-opponent-deck-difficulty.test.cjs

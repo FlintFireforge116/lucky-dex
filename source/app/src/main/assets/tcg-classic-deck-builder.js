@@ -842,6 +842,12 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(style==='random'&&!focus){
    let roster=pokemonPool.filter(c=>freshCore(c)&&isEligible(c)&&matchesRarity(c,rarityFocus,basicOnly)&&(basicOnly||canFinishInPool(c))&&(theme==='any'||synergy.pokemonThemeScore(c,theme)>0));
    // Exclusions only affect the *next main Pokémon*, never its legal support.
+   // Beginner prefers accessible early attacks on ordinary Basics, but
+   // retains a chance to discover other legal cards; no rarity restriction.
+   if(options.opponentDeckDifficulty==='Beginner'&&basicOnly){
+     const simple=roster.filter(c=>c.stage==='Basic'&&(c.attacks||[]).some(a=>a.cost?.length<=2&&Number(a.damage||0)>0));
+     if(simple.length&&random()<0.8)roster=simple;
+   }
    const fresh=roster.filter(c=>!excluded.has(archetypeKey(c)));
    if(fresh.length)roster=fresh;
    if(!roster.length)return fail('No owned, playable Pokémon matches the selected Classic Energy types.');
@@ -856,9 +862,10 @@ function buildDeckInternal(rows,options={},attempt={}){
      // lower printed HP/damage compete. Only the *UI* supplies this seed;
      // deterministic calls without one keep the strongest default.
      const highest=coreScore(selectable[0]);
-     const viable=selectable.filter(c=>coreScore(c)>=Math.max(145,highest*(strictStatus?0.85:0.42)));
+     const expertOpponent=options.opponentDeckDifficulty==='Expert';
+     const viable=selectable.filter(c=>coreScore(c)>=Math.max(145,highest*(strictStatus?0.85:expertOpponent?0.72:0.42)));
      const shortlist=viable.length?viable:selectable;
-     main=shortlist[Math.min(shortlist.length-1,Math.floor(Math.pow(random(),1.6)*shortlist.length))];
+     main=shortlist[Math.min(shortlist.length-1,Math.floor(Math.pow(random(),expertOpponent?2.2:1.6)*shortlist.length))];
    }else main=(focus&&selectable.find(c=>c.id===focus.id))||selectable[0];
    mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool,(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)?directTheme:theme==='healing'&&synergy.defensiveAnchor(focus,requestedEnergy)?c=>synergy.defensiveAnchor(c,requestedEnergy):undefined):familyLine(main,evolutionPool);
    main=mainLine[mainLine.length-1]||main;

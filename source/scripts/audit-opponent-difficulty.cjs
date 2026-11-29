@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+'use strict';
+const O=require('../app/src/main/assets/tcg-classic-opponents.js'),C=require('../app/src/main/assets/tcg-classic-battle-data.js'),B=require('../app/src/main/assets/tcg-classic-deck-builder.js'),D=require('../app/src/main/assets/tcg-classic-decks.js');
+const cases=[{type:'Water',theme:'any',seed:17},{type:'Psychic',theme:'poison',seed:29}];
+const results=[];
+for(const options of cases)for(const difficulty of O.DECK_LEVELS){const r=O.generate({...options,difficulty}),ps=(r.cards||[]).map(C.cardById).filter(c=>c?.kind==='pokemon');const issues=[];if(!r.ok)issues.push(r.error);else{if(!C.validateDeck(r.cards).ok)issues.push('invalid deck');if(D.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes.length)issues.push('missing Energy');if(r.cards.some(id=>!B.allowedInSetPool(C.cardById(id),O.SETS)))issues.push('outside set pool');if(r.type!==options.type||r.theme!==options.theme)issues.push('wrong filters');if(r.tacticalDifficulty!==O.TACTICAL_LEVEL)issues.push('wrong tactics');}results.push({options,difficulty,style:r.constructionStyle,tacticalDifficulty:r.tacticalDifficulty,archetype:r.archetype,energyTypes:r.energyTypes,basicSlots:ps.filter(c=>c.stage==='Basic').length,pokemonSlots:ps.length,basicOnly:r.generatedBasicOnly,issues,cards:r.cards});}
+console.log(JSON.stringify({schema:1,scope:'Two full-pool generation scenarios across all four opponent deck tiers. Composition only; not a win-rate or difficulty calibration.',results},null,2));if(results.some(r=>r.issues.length))process.exitCode=1;
