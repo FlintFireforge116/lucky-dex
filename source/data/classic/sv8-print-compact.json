@@ -33,6 +33,39 @@
     "abilities": []
   },
   {
+    "id": "sv8-3",
+    "number": "3",
+    "name": "Exeggutor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/3.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/3_hires.png",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Barrage O'Clock",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "60×",
+        "text": "Flip a coin for each Energy attached to both Active Pokémon. This attack does 60 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-4",
     "number": "4",
     "name": "Durant ex",
@@ -3481,6 +3514,51 @@
     "abilities": []
   },
   {
+    "id": "sv8-106",
+    "number": "106",
+    "name": "Flygon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/106.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/106_hires.png",
+    "hp": 310,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Vibrava",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reversing Storm",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "130",
+        "text": "You may switch this Pokémon with 1 of your Benched Pokémon."
+      },
+      {
+        "name": "Sonic Peridot",
+        "cost": [
+          "Water",
+          "Fighting",
+          "Metal"
+        ],
+        "damage": "",
+        "text": "This attack does 100 damage to each of your opponent's Pokémon ex and Pokémon V. This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-108",
     "number": "108",
     "name": "Drilbur",
@@ -5538,6 +5616,22 @@
     ]
   },
   {
+    "id": "sv8-179",
+    "number": "179",
+    "name": "Lisia's Appeal",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/179.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/179_hires.png",
+    "rules": [
+      "Switch in 1 of your opponent's Benched Basic Pokémon to the Active Spot. If you do, the new Active Pokémon is now Confused.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv8-180",
     "number": "180",
     "name": "Lively Stadium",
@@ -5550,6 +5644,40 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/180_hires.png",
     "rules": [
       "Each Basic Pokémon in play (both yours and your opponent's) gets +30 HP."
+    ]
+  },
+  {
+    "id": "sv8-181",
+    "number": "181",
+    "name": "Meddling Memo",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/181.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/181_hires.png",
+    "rules": [
+      "Your opponent counts the cards in their hand, shuffles those cards, and puts them on the bottom of their deck. If they do, they draw that many cards.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8-182",
+    "number": "182",
+    "name": "Megaton Blower",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8/182.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/182_hires.png",
+    "rules": [
+      "Discard all Pokémon Tools and Special Energy from all of your opponent's Pokémon, and discard a Stadium in play.",
+      "You may play any number of Item cards during your turn.",
+      "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
     ]
   },
   {
@@ -6712,6 +6840,51 @@
     "abilities": []
   },
   {
+    "id": "sv8-222",
+    "number": "222",
+    "name": "Flygon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/222.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/222_hires.png",
+    "hp": 310,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Vibrava",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reversing Storm",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "130",
+        "text": "You may switch this Pokémon with 1 of your Benched Pokémon."
+      },
+      {
+        "name": "Sonic Peridot",
+        "cost": [
+          "Water",
+          "Fighting",
+          "Metal"
+        ],
+        "damage": "",
+        "text": "This attack does 100 damage to each of your opponent's Pokémon ex and Pokémon V. This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-223",
     "number": "223",
     "name": "Hydreigon ex",
@@ -6944,6 +7117,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/233_hires.png",
     "rules": [
       "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
+  },
+  {
+    "id": "sv8-234",
+    "number": "234",
+    "name": "Lisia's Appeal",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/234.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/234_hires.png",
+    "rules": [
+      "Switch in 1 of your opponent's Benched Basic Pokémon to the Active Spot. If you do, the new Active Pokémon is now Confused.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -7242,6 +7431,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/245_hires.png",
     "rules": [
       "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
+  },
+  {
+    "id": "sv8-246",
+    "number": "246",
+    "name": "Lisia's Appeal",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/246.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/246_hires.png",
+    "rules": [
+      "Switch in 1 of your opponent's Benched Basic Pokémon to the Active Spot. If you do, the new Active Pokémon is now Confused.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
