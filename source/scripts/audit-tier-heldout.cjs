@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+'use strict';
+// Held-out scenarios fixed before observing results. Reuse production generator,
+// simulator and four-way seat/start permutations; do not tune to this sample.
+const fs=require('node:fs'),S=require('./audit-tier-snapshot.cjs'),A=require('./audit-tier-battles.cjs'),O=require('../app/src/main/assets/tcg-classic-opponents.js');
+const cases=Object.freeze([Object.freeze({type:'Grass',theme:'any',seed:149}),Object.freeze({type:'Lightning',theme:'energy',seed:173})]);
+const battleSeed=812;
+function generate(){const results=cases.flatMap(S.generateScenario);if(results.some(r=>r.issues.length))throw Error('Invalid held-out deck');return {schema:1,scope:'Fresh full-pool scenarios fixed before results; exact decks.',results};}
+function validateSnapshot(snapshot){const expected=cases.flatMap(options=>O.DECK_LEVELS.map(difficulty=>JSON.stringify([options,difficulty]))).sort();const actual=snapshot.results.map(r=>JSON.stringify([r.options,r.difficulty])).sort();if(JSON.stringify(expected)!==JSON.stringify(actual))throw Error('Unexpected held-out scenarios or tiers');return A.plans(snapshot,battleSeed);}
+function merge(snapshot,shards){const tasks=validateSnapshot(snapshot),expected=new Map(tasks.map(t=>[t.fixture.id,t.fixture]));for(const s of shards)for(const g of s.games){const f=expected.get(g.id);if(!f||g.seed!==f.seed||g.competitiveSide!==f.competitiveSide||g.firstSide!==f.firstSide||!['player','opponent'].includes(g.actualFirstSide))throw Error('Fixture mismatch '+g.id);if(g.status!=='finished'||![g.lower,g.higher,'draw'].includes(g.winnerTier))throw Error('Unresolved fixture '+g.id);}
+ const report=A.report(snapshot,shards,battleSeed);const normalGames=report.games.filter(g=>g.reason!=='turn-limit');return {...report,scope:'Held-out generation seeds and archetypes; four seat/start permutations; shared Expert AI. Small correlated sample, not proof of monotonic difficulty.',higherWins:Object.values(report.summary.byPair).reduce((n,p)=>n+p.higherWins,0),startOverrides:report.games.filter(g=>g.actualFirstSide!==g.firstSide).length,normalFinishSummary:A.summarize(normalGames)};}
+if(require.main===module){const args=process.argv.slice(2),get=k=>args.find(a=>a.startsWith(`--${k}=`))?.slice(k.length+3);if(args.includes('--generate'))console.log(JSON.stringify(generate(),null,2));else if(get('merge')){const snapshot=JSON.parse(fs.readFileSync(get('snapshot'),'utf8')),shards=get('merge').split(',').map(p=>JSON.parse(fs.readFileSync(p,'utf8')));console.log(JSON.stringify(merge(snapshot,shards),null,2));}else throw Error('Use --generate or --snapshot=... --merge=...');}
+module.exports={cases,battleSeed,generate,validateSnapshot,merge};

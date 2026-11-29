@@ -1,0 +1,7321 @@
+{
+  "schema": 1,
+  "scope": "Held-out generation seeds and archetypes; four seat/start permutations; shared Expert AI. Small correlated sample, not proof of monotonic difficulty.",
+  "seed": 812,
+  "tacticalDifficulty": "Expert",
+  "snapshot": {
+    "schema": 1,
+    "scope": "Fresh full-pool scenarios fixed before results; exact decks.",
+    "results": [
+      {
+        "options": {
+          "type": "Grass",
+          "theme": "any",
+          "seed": 149
+        },
+        "difficulty": "Beginner",
+        "style": "random",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Foongus",
+        "anchorId": "xy11-12",
+        "energyTypes": [
+          "Grass"
+        ],
+        "basicSlots": 6,
+        "pokemonSlots": 6,
+        "basicOnly": true,
+        "rosterStrength": {
+          "score": 107.82,
+          "basicSlots": 6,
+          "readySlots": 6,
+          "earlyPressure": 16.67,
+          "basicHP": 93.33,
+          "retreat": 1.33,
+          "peakPressure": 82.61,
+          "naturalTwoBasicChance": 0.43,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.31,
+          "prizeAdjustedPeakPressure": 47.69,
+          "prizePenalty": 11.19,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "rosterComparison": {
+          "initialAnchor": "xy11-12",
+          "alternativeAnchor": "sm5-140",
+          "first": {
+            "score": 107.82,
+            "basicSlots": 6,
+            "readySlots": 6,
+            "earlyPressure": 16.67,
+            "basicHP": 93.33,
+            "retreat": 1.33,
+            "peakPressure": 82.61,
+            "naturalTwoBasicChance": 0.43,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.31,
+            "prizeAdjustedPeakPressure": 47.69,
+            "prizePenalty": 11.19,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": {
+            "score": 149.75,
+            "basicSlots": 6,
+            "readySlots": 6,
+            "earlyPressure": 34.24,
+            "basicHP": 180,
+            "retreat": 1.33,
+            "peakPressure": 82.61,
+            "naturalTwoBasicChance": 0.43,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.78,
+            "prizeAdjustedPeakPressure": 47.69,
+            "prizePenalty": 14.95,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": false
+        },
+        "issues": [],
+        "cards": [
+          "xy11-12",
+          "xy11-12",
+          "xy11-12",
+          "xy11-12",
+          "sm10-215",
+          "sm10-215",
+          "ex11-105",
+          "sm8-187",
+          "sm7-148",
+          "sv3-194",
+          "sm8-180",
+          "sv8-185",
+          "ex2-89",
+          "sv6-156",
+          "sm12-196",
+          "swsh3-159",
+          "base1-95",
+          "ex7-84",
+          "dp4-101",
+          "sv6-143",
+          "ex6-101",
+          "sm5-124",
+          "base1-88",
+          "bw1-94",
+          "sm2-129",
+          "sm2-130",
+          "sm11-209",
+          "sm3-128",
+          "bw1-96",
+          "dp6-133"
+        ]
+      },
+      {
+        "options": {
+          "type": "Grass",
+          "theme": "any",
+          "seed": 149
+        },
+        "difficulty": "Intermediate",
+        "style": "random",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Wimpod",
+        "anchorId": "sm2-9",
+        "energyTypes": [
+          "Grass"
+        ],
+        "basicSlots": 8,
+        "pokemonSlots": 13,
+        "basicOnly": false,
+        "rosterStrength": {
+          "score": 110.64,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 12.5,
+          "basicHP": 132.5,
+          "retreat": 2.25,
+          "peakPressure": 82.61,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.39,
+          "prizeAdjustedPeakPressure": 47.69,
+          "prizePenalty": 11.84,
+          "synergyBonus": 2,
+          "synergyRoutes": {
+            "energy": 1
+          }
+        },
+        "rosterComparison": {
+          "initialAnchor": "pl4-99",
+          "alternativeAnchor": "sm2-9",
+          "first": {
+            "score": 94.28,
+            "basicSlots": 7,
+            "readySlots": 3,
+            "earlyPressure": 8.57,
+            "basicHP": 127.14,
+            "retreat": 2.14,
+            "peakPressure": 72.46,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.27,
+            "prizeAdjustedPeakPressure": 41.84,
+            "prizePenalty": 9.82,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": {
+            "score": 110.64,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 12.5,
+            "basicHP": 132.5,
+            "retreat": 2.25,
+            "peakPressure": 82.61,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.39,
+            "prizeAdjustedPeakPressure": 47.69,
+            "prizePenalty": 11.84,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": true
+        },
+        "issues": [],
+        "cards": [
+          "sm3-16",
+          "sm2-9",
+          "sm3-16",
+          "sm2-9",
+          "sm3-16",
+          "sm2-9",
+          "sm3-16",
+          "swsh5-18",
+          "swsh5-164",
+          "swsh5-18",
+          "swsh5-164",
+          "sm10-191",
+          "sm10-191",
+          "sm6-109",
+          "swsh10-143",
+          "swsh10-143",
+          "ex11-105",
+          "sm2-166",
+          "sm2-166",
+          "sm8-187",
+          "sv3-194",
+          "sm7-148",
+          "swsh5-129",
+          "swsh1-163",
+          "dp7-86",
+          "sm8-180",
+          "base1-91",
+          "sv8-186",
+          "sm5-124",
+          "base1-95"
+        ]
+      },
+      {
+        "options": {
+          "type": "Grass",
+          "theme": "any",
+          "seed": 149
+        },
+        "difficulty": "Advanced",
+        "style": "competitive",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Appletun V",
+        "anchorId": "swsh8-26",
+        "energyTypes": [
+          "Grass"
+        ],
+        "basicSlots": 8,
+        "pokemonSlots": 10,
+        "basicOnly": false,
+        "rosterStrength": {
+          "score": 130.26,
+          "basicSlots": 8,
+          "readySlots": 8,
+          "earlyPressure": 26.59,
+          "basicHP": 165,
+          "retreat": 2.25,
+          "peakPressure": 43.48,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.51,
+          "prizeAdjustedPeakPressure": 30.74,
+          "prizePenalty": 7.25,
+          "synergyBonus": 2,
+          "synergyRoutes": {
+            "energy": 1
+          }
+        },
+        "rosterComparison": null,
+        "issues": [],
+        "cards": [
+          "swsh8-26",
+          "swsh8-26",
+          "swsh8-26",
+          "swsh8-26",
+          "sm1-16",
+          "sv8-9",
+          "sm1-16",
+          "sv8-9",
+          "SNAPFLORIO-008",
+          "SNAPFLORIO-008",
+          "sm6-109",
+          "swsh10-143",
+          "swsh10-143",
+          "ex11-105",
+          "sm8-187",
+          "sm8-180",
+          "sm7-148",
+          "sm8-187",
+          "sm5-124",
+          "swsh1-163",
+          "sv6-156",
+          "sv6-143",
+          "base1-91",
+          "sm1-132",
+          "sv8-186",
+          "sv6-143",
+          "sm5-124",
+          "sm1-117",
+          "dp4-101",
+          "ecard2-124"
+        ]
+      },
+      {
+        "options": {
+          "type": "Grass",
+          "theme": "any",
+          "seed": 149
+        },
+        "difficulty": "Expert",
+        "style": "competitive",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Serperior V",
+        "anchorId": "swsh12-196",
+        "energyTypes": [
+          "Grass"
+        ],
+        "basicSlots": 8,
+        "pokemonSlots": 13,
+        "basicOnly": false,
+        "rosterStrength": {
+          "score": 110.13,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 11.59,
+          "basicHP": 165,
+          "retreat": 1.25,
+          "peakPressure": 55.07,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.51,
+          "prizeAdjustedPeakPressure": 38.94,
+          "prizePenalty": 8.1,
+          "synergyBonus": 2,
+          "synergyRoutes": {
+            "energy": 1
+          }
+        },
+        "rosterComparison": {
+          "initialAnchor": "swsh7-204",
+          "alternativeAnchor": "swsh12-196",
+          "first": {
+            "score": 103.23,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 165,
+            "retreat": 1.25,
+            "peakPressure": 49.28,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 4,
+            "openingPrizeRisk": 0.52,
+            "prizeAdjustedPeakPressure": 28.45,
+            "prizePenalty": 9.38,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "alternative": {
+            "score": 110.13,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 165,
+            "retreat": 1.25,
+            "peakPressure": 55.07,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.51,
+            "prizeAdjustedPeakPressure": 38.94,
+            "prizePenalty": 8.1,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": true
+        },
+        "issues": [],
+        "cards": [
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "sm1-16",
+          "sv8-9",
+          "sm1-16",
+          "sv8-9",
+          "SNAPFLORIO-008",
+          "SNAPFLORIO-008",
+          "sm6-109",
+          "swsh10-143",
+          "swsh10-143",
+          "ex11-105",
+          "base1-96",
+          "base1-96",
+          "sm8-187",
+          "sv3-194",
+          "sm8-187",
+          "sm8-180",
+          "sm5-124",
+          "swsh10-141",
+          "base1-91",
+          "sv6-143",
+          "sv8-185",
+          "sm1-132",
+          "sm5-124"
+        ]
+      },
+      {
+        "options": {
+          "type": "Lightning",
+          "theme": "energy",
+          "seed": 173
+        },
+        "difficulty": "Beginner",
+        "style": "random",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Lt. Surge's Electabuzz",
+        "anchorId": "gym1-27",
+        "energyTypes": [
+          "Lightning"
+        ],
+        "basicSlots": 6,
+        "pokemonSlots": 6,
+        "basicOnly": true,
+        "rosterStrength": {
+          "score": 93.23,
+          "basicSlots": 6,
+          "readySlots": 6,
+          "earlyPressure": 18.08,
+          "basicHP": 96.67,
+          "retreat": 1.67,
+          "peakPressure": 30.51,
+          "naturalTwoBasicChance": 0.43,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.24,
+          "prizeAdjustedPeakPressure": 21.57,
+          "prizePenalty": 4.12,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "rosterComparison": {
+          "initialAnchor": "sv3-79",
+          "alternativeAnchor": "gym1-27",
+          "first": {
+            "score": 116.46,
+            "basicSlots": 6,
+            "readySlots": 4,
+            "earlyPressure": 13.33,
+            "basicHP": 200,
+            "retreat": 1.33,
+            "peakPressure": 65.22,
+            "naturalTwoBasicChance": 0.43,
+            "reliableEarlySlots": 6,
+            "openingPrizeRisk": 0.66,
+            "prizeAdjustedPeakPressure": 46.12,
+            "prizePenalty": 10.05,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": {
+            "score": 93.23,
+            "basicSlots": 6,
+            "readySlots": 6,
+            "earlyPressure": 18.08,
+            "basicHP": 96.67,
+            "retreat": 1.67,
+            "peakPressure": 30.51,
+            "naturalTwoBasicChance": 0.43,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.24,
+            "prizeAdjustedPeakPressure": 21.57,
+            "prizePenalty": 4.12,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "accepted": true
+        },
+        "issues": [],
+        "cards": [
+          "gym1-27",
+          "gym1-27",
+          "gym1-27",
+          "gym1-27",
+          "bw9-38",
+          "bw9-38",
+          "ex11-105",
+          "bw10-91",
+          "bw10-91",
+          "bw10-91",
+          "gym1-17",
+          "gym2-107",
+          "sm7-148",
+          "dp7-85",
+          "sv3-194",
+          "sv5-158",
+          "base1-91",
+          "sm2-129",
+          "swsh3-172",
+          "swsh9-145",
+          "sm8-172",
+          "bw9-105",
+          "hgss1-98",
+          "sv8-167",
+          "sm1-123",
+          "swsh3-159",
+          "sm3-128",
+          "ex3-82",
+          "sm2-116",
+          "sm7-141"
+        ]
+      },
+      {
+        "options": {
+          "type": "Lightning",
+          "theme": "energy",
+          "seed": 173
+        },
+        "difficulty": "Intermediate",
+        "style": "random",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Mareep",
+        "anchorId": "neo1-1",
+        "energyTypes": [
+          "Lightning"
+        ],
+        "basicSlots": 6,
+        "pokemonSlots": 14,
+        "basicOnly": false,
+        "rosterStrength": {
+          "score": 71.9,
+          "basicSlots": 6,
+          "readySlots": 6,
+          "earlyPressure": 11.41,
+          "basicHP": 40,
+          "retreat": 1,
+          "peakPressure": 20.2,
+          "naturalTwoBasicChance": 0.43,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 14.28,
+          "prizePenalty": 1.48,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "rosterComparison": {
+          "initialAnchor": "neo1-1",
+          "alternativeAnchor": null,
+          "first": {
+            "score": 71.9,
+            "basicSlots": 6,
+            "readySlots": 6,
+            "earlyPressure": 11.41,
+            "basicHP": 40,
+            "retreat": 1,
+            "peakPressure": 20.2,
+            "naturalTwoBasicChance": 0.43,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0,
+            "prizeAdjustedPeakPressure": 14.28,
+            "prizePenalty": 1.48,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": null,
+          "accepted": false
+        },
+        "issues": [],
+        "cards": [
+          "neo1-65",
+          "neo1-34",
+          "neo1-1",
+          "neo1-65",
+          "neo1-34",
+          "neo1-1",
+          "neo1-65",
+          "neo1-34",
+          "neo1-1",
+          "neo1-65",
+          "base1-67",
+          "sma-SV57",
+          "base1-67",
+          "sma-SV57",
+          "ex11-105",
+          "base1-76",
+          "base1-76",
+          "hgss1-97",
+          "sm7-148",
+          "base1-91",
+          "ecard2-120",
+          "sm2-129",
+          "sv5-158",
+          "swsh1-157",
+          "sma-SV82",
+          "sv4pt5-79",
+          "swsh11-153",
+          "sv5-144",
+          "base1-95",
+          "base1-79"
+        ]
+      },
+      {
+        "options": {
+          "type": "Lightning",
+          "theme": "energy",
+          "seed": 173
+        },
+        "difficulty": "Advanced",
+        "style": "competitive",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Grubbin",
+        "anchorId": "sm2-45",
+        "energyTypes": [
+          "Lightning"
+        ],
+        "basicSlots": 6,
+        "pokemonSlots": 14,
+        "basicOnly": false,
+        "rosterStrength": {
+          "score": 73.51,
+          "basicSlots": 6,
+          "readySlots": 6,
+          "earlyPressure": 12.12,
+          "basicHP": 63.33,
+          "retreat": 1.67,
+          "peakPressure": 30.51,
+          "naturalTwoBasicChance": 0.43,
+          "reliableEarlySlots": 3,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 21.57,
+          "prizePenalty": 2.23,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "rosterComparison": null,
+        "issues": [],
+        "cards": [
+          "sm1-13",
+          "sm1-51",
+          "sm2-45",
+          "sm1-13",
+          "sm1-51",
+          "sm2-45",
+          "sm1-13",
+          "sm1-51",
+          "sm2-45",
+          "sm1-13",
+          "sv1-77",
+          "sv8-68",
+          "sv1-77",
+          "sv8-68",
+          "ex11-105",
+          "base1-76",
+          "base1-76",
+          "sm2-166",
+          "sm2-166",
+          "sv4pt5-79",
+          "sm7-148",
+          "hgss1-97",
+          "sv8-167",
+          "sm2-116",
+          "sm2-129",
+          "sm8-172",
+          "ecard2-120",
+          "sv4pt5-79",
+          "sm1-128",
+          "sv5-158"
+        ]
+      },
+      {
+        "options": {
+          "type": "Lightning",
+          "theme": "energy",
+          "seed": 173
+        },
+        "difficulty": "Expert",
+        "style": "competitive",
+        "tacticalDifficulty": "Expert",
+        "archetype": "Zeraora-GX",
+        "anchorId": "sm8-201",
+        "energyTypes": [
+          "Lightning"
+        ],
+        "basicSlots": 8,
+        "pokemonSlots": 10,
+        "basicOnly": false,
+        "rosterStrength": {
+          "score": 102.56,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 8.03,
+          "basicHP": 157.5,
+          "retreat": 1.25,
+          "peakPressure": 65.22,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.45,
+          "prizeAdjustedPeakPressure": 46.12,
+          "prizePenalty": 8.39,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "rosterComparison": {
+          "initialAnchor": "sm2-45",
+          "alternativeAnchor": "sm8-201",
+          "first": {
+            "score": 73.51,
+            "basicSlots": 6,
+            "readySlots": 6,
+            "earlyPressure": 12.12,
+            "basicHP": 63.33,
+            "retreat": 1.67,
+            "peakPressure": 30.51,
+            "naturalTwoBasicChance": 0.43,
+            "reliableEarlySlots": 3,
+            "openingPrizeRisk": 0,
+            "prizeAdjustedPeakPressure": 21.57,
+            "prizePenalty": 2.23,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": {
+            "score": 102.56,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 8.03,
+            "basicHP": 157.5,
+            "retreat": 1.25,
+            "peakPressure": 65.22,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 4,
+            "openingPrizeRisk": 0.45,
+            "prizeAdjustedPeakPressure": 46.12,
+            "prizePenalty": 8.39,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "accepted": true
+        },
+        "issues": [],
+        "cards": [
+          "sm8-201",
+          "sm8-201",
+          "sm8-201",
+          "sm8-201",
+          "sv1-77",
+          "sv8-68",
+          "sv1-77",
+          "sv8-68",
+          "sv3-79",
+          "sv3-79",
+          "ex11-105",
+          "swsh10-141",
+          "sv3-194",
+          "sm8-172",
+          "sv8-167",
+          "sv4pt5-79",
+          "sm8-172",
+          "sm2-116",
+          "sv8-186",
+          "sm7-148",
+          "sv8-167",
+          "base1-91",
+          "sm2-129",
+          "swsh3-172",
+          "swsh9-145",
+          "sv4pt5-79",
+          "hgss1-98",
+          "sm2-116",
+          "ecard3-131",
+          "sm3-128"
+        ]
+      }
+    ]
+  },
+  "identicalPairs": [],
+  "normalizedRecordComparison": {
+    "equivalentDeckPairs": [],
+    "equivalentAnchorPairs": []
+  },
+  "summary": {
+    "attempted": 48,
+    "statuses": {
+      "finished": 48
+    },
+    "byPair": {
+      "Beginner-Intermediate": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 4,
+        "lowerWins": 4,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Beginner-Advanced": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 5,
+        "lowerWins": 3,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Beginner-Expert": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 8,
+        "lowerWins": 0,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Intermediate-Advanced": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 4,
+        "lowerWins": 4,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Intermediate-Expert": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 8,
+        "lowerWins": 0,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Advanced-Expert": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 6,
+        "lowerWins": 2,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      }
+    },
+    "byTier": {
+      "Beginner": {
+        "played": 24,
+        "wins": 7,
+        "losses": 17,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "Intermediate": {
+        "played": 24,
+        "wins": 8,
+        "losses": 16,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "Advanced": {
+        "played": 24,
+        "wins": 11,
+        "losses": 13,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "Expert": {
+        "played": 24,
+        "wins": 22,
+        "losses": 2,
+        "draws": 0,
+        "unresolved": 0
+      }
+    },
+    "turnLimit": 0
+  },
+  "setupByTier": {
+    "Beginner": {
+      "finishedWithMetrics": 24,
+      "openingBackup": 6,
+      "firstAttack": {
+        "observed": 24,
+        "denominator": 24,
+        "mean": 1.13
+      },
+      "anchorInPlay": {
+        "observed": 15,
+        "denominator": 24,
+        "mean": 2.27
+      },
+      "anchorAttacked": {
+        "observed": 11,
+        "denominator": 24,
+        "mean": 5
+      }
+    },
+    "Intermediate": {
+      "finishedWithMetrics": 24,
+      "openingBackup": 12,
+      "firstAttack": {
+        "observed": 23,
+        "denominator": 24,
+        "mean": 1.7
+      },
+      "anchorInPlay": {
+        "observed": 11,
+        "denominator": 24,
+        "mean": 3.64
+      },
+      "anchorAttacked": {
+        "observed": 8,
+        "denominator": 24,
+        "mean": 7.13
+      }
+    },
+    "Advanced": {
+      "finishedWithMetrics": 24,
+      "openingBackup": 12,
+      "firstAttack": {
+        "observed": 21,
+        "denominator": 24,
+        "mean": 1
+      },
+      "anchorInPlay": {
+        "observed": 16,
+        "denominator": 24,
+        "mean": 1.75
+      },
+      "anchorAttacked": {
+        "observed": 16,
+        "denominator": 24,
+        "mean": 3.81
+      }
+    },
+    "Expert": {
+      "finishedWithMetrics": 24,
+      "openingBackup": 12,
+      "firstAttack": {
+        "observed": 24,
+        "denominator": 24,
+        "mean": 1.04
+      },
+      "anchorInPlay": {
+        "observed": 21,
+        "denominator": 24,
+        "mean": 2.9
+      },
+      "anchorAttacked": {
+        "observed": 18,
+        "denominator": 24,
+        "mean": 4.94
+      }
+    }
+  },
+  "byScenario": {
+    "{\"type\":\"Grass\",\"theme\":\"any\",\"seed\":149}": {
+      "attempted": 24,
+      "statuses": {
+        "finished": 24
+      },
+      "byPair": {
+        "Beginner-Intermediate": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Beginner-Advanced": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Beginner-Expert": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Intermediate-Advanced": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 0,
+          "lowerWins": 4,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Intermediate-Expert": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Advanced-Expert": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 2,
+          "lowerWins": 2,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        }
+      },
+      "byTier": {
+        "Beginner": {
+          "played": 12,
+          "wins": 0,
+          "losses": 12,
+          "draws": 0,
+          "unresolved": 0
+        },
+        "Intermediate": {
+          "played": 12,
+          "wins": 8,
+          "losses": 4,
+          "draws": 0,
+          "unresolved": 0
+        },
+        "Advanced": {
+          "played": 12,
+          "wins": 6,
+          "losses": 6,
+          "draws": 0,
+          "unresolved": 0
+        },
+        "Expert": {
+          "played": 12,
+          "wins": 10,
+          "losses": 2,
+          "draws": 0,
+          "unresolved": 0
+        }
+      },
+      "turnLimit": 0,
+      "setupByTier": {
+        "Beginner": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 12,
+            "denominator": 12,
+            "mean": 1.25
+          },
+          "anchorInPlay": {
+            "observed": 9,
+            "denominator": 12,
+            "mean": 1.33
+          },
+          "anchorAttacked": {
+            "observed": 7,
+            "denominator": 12,
+            "mean": 3
+          }
+        },
+        "Intermediate": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 12,
+            "denominator": 12,
+            "mean": 1.17
+          },
+          "anchorInPlay": {
+            "observed": 7,
+            "denominator": 12,
+            "mean": 3.14
+          },
+          "anchorAttacked": {
+            "observed": 4,
+            "denominator": 12,
+            "mean": 9.25
+          }
+        },
+        "Advanced": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 11,
+            "denominator": 12,
+            "mean": 1
+          },
+          "anchorInPlay": {
+            "observed": 10,
+            "denominator": 12,
+            "mean": 1
+          },
+          "anchorAttacked": {
+            "observed": 10,
+            "denominator": 12,
+            "mean": 2.3
+          }
+        },
+        "Expert": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 12,
+            "denominator": 12,
+            "mean": 1.08
+          },
+          "anchorInPlay": {
+            "observed": 11,
+            "denominator": 12,
+            "mean": 2.45
+          },
+          "anchorAttacked": {
+            "observed": 11,
+            "denominator": 12,
+            "mean": 3.27
+          }
+        }
+      }
+    },
+    "{\"type\":\"Lightning\",\"theme\":\"energy\",\"seed\":173}": {
+      "attempted": 24,
+      "statuses": {
+        "finished": 24
+      },
+      "byPair": {
+        "Beginner-Intermediate": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 0,
+          "lowerWins": 4,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Beginner-Advanced": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 1,
+          "lowerWins": 3,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Beginner-Expert": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Intermediate-Advanced": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Intermediate-Expert": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        },
+        "Advanced-Expert": {
+          "attempted": 4,
+          "finished": 4,
+          "higherWins": 4,
+          "lowerWins": 0,
+          "draws": 0,
+          "unresolved": 0,
+          "turnLimit": 0
+        }
+      },
+      "byTier": {
+        "Beginner": {
+          "played": 12,
+          "wins": 7,
+          "losses": 5,
+          "draws": 0,
+          "unresolved": 0
+        },
+        "Intermediate": {
+          "played": 12,
+          "wins": 0,
+          "losses": 12,
+          "draws": 0,
+          "unresolved": 0
+        },
+        "Advanced": {
+          "played": 12,
+          "wins": 5,
+          "losses": 7,
+          "draws": 0,
+          "unresolved": 0
+        },
+        "Expert": {
+          "played": 12,
+          "wins": 12,
+          "losses": 0,
+          "draws": 0,
+          "unresolved": 0
+        }
+      },
+      "turnLimit": 0,
+      "setupByTier": {
+        "Beginner": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 0,
+          "firstAttack": {
+            "observed": 12,
+            "denominator": 12,
+            "mean": 1
+          },
+          "anchorInPlay": {
+            "observed": 6,
+            "denominator": 12,
+            "mean": 3.67
+          },
+          "anchorAttacked": {
+            "observed": 4,
+            "denominator": 12,
+            "mean": 8.5
+          }
+        },
+        "Intermediate": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 11,
+            "denominator": 12,
+            "mean": 2.27
+          },
+          "anchorInPlay": {
+            "observed": 4,
+            "denominator": 12,
+            "mean": 4.5
+          },
+          "anchorAttacked": {
+            "observed": 4,
+            "denominator": 12,
+            "mean": 5
+          }
+        },
+        "Advanced": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 10,
+            "denominator": 12,
+            "mean": 1
+          },
+          "anchorInPlay": {
+            "observed": 6,
+            "denominator": 12,
+            "mean": 3
+          },
+          "anchorAttacked": {
+            "observed": 6,
+            "denominator": 12,
+            "mean": 6.33
+          }
+        },
+        "Expert": {
+          "finishedWithMetrics": 12,
+          "openingBackup": 6,
+          "firstAttack": {
+            "observed": 12,
+            "denominator": 12,
+            "mean": 1
+          },
+          "anchorInPlay": {
+            "observed": 10,
+            "denominator": 12,
+            "mean": 3.4
+          },
+          "anchorAttacked": {
+            "observed": 7,
+            "denominator": 12,
+            "mean": 7.57
+          }
+        }
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "Grass/any/149/Beginner-Intermediate/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Intermediate",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 21,
+      "turnNumber": 5,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "sm12-196",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128"
+          ],
+          "turns": 2,
+          "prizesRemaining": 5
+        },
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "swsh5-129",
+            "swsh1-163",
+            "dp7-86",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm8-180",
+            "sm6-109",
+            "sm5-124",
+            "sv3-194"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-180",
+            "sm6-109",
+            "sv3-194"
+          ],
+          "turns": 3,
+          "prizesRemaining": 1
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Intermediate/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Intermediate",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 23,
+      "turnNumber": 6,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "sm12-196",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128",
+            "ex7-84"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128",
+            "ex7-84"
+          ],
+          "turns": 3,
+          "prizesRemaining": 5
+        },
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "swsh5-129",
+            "swsh1-163",
+            "dp7-86",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm8-180",
+            "sm6-109",
+            "sm5-124",
+            "swsh1-163",
+            "sv3-194"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-180",
+            "sm6-109",
+            "swsh1-163",
+            "sv3-194"
+          ],
+          "turns": 3,
+          "prizesRemaining": 1
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Intermediate/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Intermediate",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 107,
+      "turnNumber": 24,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 8,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 12,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "sm12-196",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143",
+            "sm12-196",
+            "swsh3-159",
+            "base1-95",
+            "sm8-180",
+            "sm5-124"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143",
+            "swsh3-159",
+            "base1-95",
+            "sm8-180"
+          ],
+          "turns": 12,
+          "prizesRemaining": 5
+        },
+        "Intermediate": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 12,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 12,
+          "trainerPrintsPlayed": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "sv3-194",
+            "base1-91",
+            "base1-95",
+            "sm5-124",
+            "swsh10-143",
+            "sm8-180",
+            "sm7-148"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "sv3-194",
+            "base1-95",
+            "base1-91",
+            "swsh10-143",
+            "sm5-124",
+            "sm8-180",
+            "sm7-148",
+            "sm8-187",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sv8-186"
+          ],
+          "turns": 12,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Intermediate/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Intermediate",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 68,
+      "turnNumber": 13,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 1,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "ex6-101",
+            "sm7-148",
+            "base1-88",
+            "dp4-101",
+            "sv6-156",
+            "sm12-196"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "sv6-143",
+            "sm5-124",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sm8-180",
+            "sv8-185",
+            "base1-88",
+            "sv3-194",
+            "swsh3-159",
+            "sv6-156",
+            "sm12-196",
+            "sm5-124",
+            "bw1-94",
+            "ex7-84",
+            "sm2-129",
+            "sv6-143",
+            "base1-95"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm3-128",
+            "sm2-130",
+            "ex2-89",
+            "sm8-180",
+            "sv8-185",
+            "sv3-194",
+            "swsh3-159",
+            "sm5-124",
+            "bw1-94",
+            "ex7-84",
+            "sm2-129",
+            "sv6-143",
+            "base1-95"
+          ],
+          "turns": 6,
+          "prizesRemaining": 5
+        },
+        "Intermediate": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 7,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 8,
+          "trainerPrintsPlayed": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "sm5-124",
+            "swsh10-143",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "sm8-180",
+            "base1-91",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "sm5-124",
+            "swsh10-143",
+            "sv3-194",
+            "base1-95",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv3-194",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sv8-186"
+          ],
+          "turns": 7,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Advanced/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 65,
+      "turnNumber": 11,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 9,
+          "trainerPrintsPlayed": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-96",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "ex2-89",
+            "sv8-185",
+            "sm11-209"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv6-156",
+            "sm12-196",
+            "base1-95",
+            "ex7-84",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "sm2-129",
+            "sm2-130",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "ex2-89",
+            "bw1-96",
+            "sv8-185",
+            "sm11-209",
+            "ex6-101",
+            "sv6-156"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sv6-156"
+          ],
+          "turns": 5,
+          "prizesRemaining": 5
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "ecard2-124",
+            "sm5-124",
+            "sv6-143",
+            "sm1-132",
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "swsh1-163",
+            "sv6-156",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124",
+            "sm1-132",
+            "sm7-148",
+            "base1-91",
+            "dp4-101",
+            "sv8-186",
+            "sm6-109"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-117",
+            "sm8-187",
+            "sm7-148",
+            "dp4-101",
+            "sv8-186",
+            "sm6-109"
+          ],
+          "turns": 6,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Advanced/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 40,
+      "turnNumber": 10,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-96"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "sm12-196",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128",
+            "base1-95",
+            "bw1-96",
+            "sm8-187",
+            "sm2-130",
+            "ex2-89"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128",
+            "base1-95",
+            "sm8-187",
+            "sm2-130",
+            "ex2-89"
+          ],
+          "turns": 5,
+          "prizesRemaining": 5
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "ecard2-124",
+            "sm5-124",
+            "sm1-132",
+            "swsh10-143"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "base1-91",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124",
+            "sm1-132",
+            "sm7-148",
+            "dp4-101",
+            "swsh10-143",
+            "sm8-180",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm7-148",
+            "dp4-101",
+            "sm8-180",
+            "sv8-186"
+          ],
+          "turns": 5,
+          "prizesRemaining": 1
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Advanced/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 39,
+      "turnNumber": 8,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm12-196"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143",
+            "sm12-196",
+            "swsh3-159"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143",
+            "swsh3-159"
+          ],
+          "turns": 4,
+          "prizesRemaining": 5
+        },
+        "Advanced": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-180",
+            "sm8-187",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm7-148",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-187",
+            "sm8-180",
+            "sm5-124",
+            "sm1-132",
+            "sv8-186",
+            "sm7-148",
+            "sv6-143",
+            "sv6-156"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-132",
+            "sv8-186",
+            "sm7-148",
+            "sv6-143",
+            "sv6-156"
+          ],
+          "turns": 4,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Advanced/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 74,
+      "turnNumber": 15,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "bw1-96",
+            "sm12-196",
+            "base1-88",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143",
+            "bw1-96",
+            "sm12-196",
+            "swsh3-159",
+            "base1-88",
+            "base1-95",
+            "sm5-124",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143",
+            "swsh3-159",
+            "base1-95",
+            "sm2-129"
+          ],
+          "turns": 7,
+          "prizesRemaining": 3
+        },
+        "Advanced": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 10,
+          "trainerPrintsPlayed": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm1-132",
+            "sm8-180",
+            "sm8-187",
+            "sm6-109",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm7-148",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sm1-132",
+            "sm5-124",
+            "sm7-148",
+            "sv6-143",
+            "sv6-156",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm7-148",
+            "sv6-143",
+            "sv6-156",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Expert/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 74,
+      "turnNumber": 13,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 10,
+          "trainerPrintsPlayed": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-96",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "ex2-89",
+            "sv8-185",
+            "sm11-209",
+            "ex6-101"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv6-156",
+            "sm12-196",
+            "base1-95",
+            "ex7-84",
+            "sm5-124",
+            "base1-88",
+            "sm2-129",
+            "sm2-130",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "ex2-89",
+            "bw1-96",
+            "sv8-185",
+            "sm11-209",
+            "ex6-101",
+            "sv6-156",
+            "base1-95"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv6-156",
+            "base1-95"
+          ],
+          "turns": 6,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "sv3-194",
+            "swsh10-143",
+            "sm5-124",
+            "sm1-132"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "swsh10-141",
+            "base1-91",
+            "sv6-143",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-132",
+            "sv6-143",
+            "sv3-194",
+            "sm5-124",
+            "swsh10-143",
+            "sm8-187",
+            "swsh10-141",
+            "sm8-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv6-143",
+            "sm8-187",
+            "swsh10-141",
+            "sm8-180"
+          ],
+          "turns": 7,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Expert/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 72,
+      "turnNumber": 10,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 8,
+          "trainerPrintsPlayed": [
+            "dp6-133",
+            "sv6-143",
+            "swsh3-159",
+            "base1-88",
+            "bw1-96",
+            "base1-95",
+            "ex7-84",
+            "sm8-187"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "sm12-196",
+            "dp4-101",
+            "ex6-101",
+            "sm5-124",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "dp6-133",
+            "swsh3-159",
+            "bw1-94",
+            "dp4-101",
+            "sv6-143",
+            "sm3-128",
+            "sm2-129",
+            "ex6-101",
+            "base1-88",
+            "base1-95",
+            "bw1-96",
+            "ex7-84",
+            "sm8-187",
+            "sm11-209",
+            "ex2-89",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "bw1-94",
+            "dp4-101",
+            "sm3-128",
+            "sm2-129",
+            "ex6-101",
+            "sm11-209",
+            "ex2-89",
+            "sv8-185"
+          ],
+          "turns": 5,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "sv3-194",
+            "sm5-124",
+            "sv6-143",
+            "swsh10-143",
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "swsh10-141",
+            "sv8-185",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-132",
+            "sv6-143",
+            "sv3-194",
+            "sm5-124",
+            "swsh10-143",
+            "sm8-187",
+            "base1-91",
+            "swsh10-141",
+            "sv8-185",
+            "sm8-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-132",
+            "sm8-187",
+            "swsh10-141",
+            "sv8-185",
+            "sm8-180"
+          ],
+          "turns": 5,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Expert/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 14,
+      "turnNumber": 4,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "sm12-196",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89",
+            "sv6-143"
+          ],
+          "turns": 2,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "swsh10-141",
+            "sv6-143",
+            "sv8-185",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "sm8-187",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh10-143",
+            "sv6-143",
+            "sm8-187",
+            "sv8-185"
+          ],
+          "turns": 2,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Grass/any/149/Beginner-Expert/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Beginner-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 12,
+      "turnNumber": 3,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sm7-148",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185",
+            "ex2-89",
+            "sv6-156",
+            "sm12-196",
+            "swsh3-159",
+            "base1-95",
+            "ex7-84",
+            "dp4-101",
+            "sv6-143",
+            "ex6-101",
+            "sm5-124",
+            "base1-88",
+            "bw1-94",
+            "sm2-129",
+            "sm2-130",
+            "sm11-209",
+            "sm3-128",
+            "bw1-96",
+            "dp6-133"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sm7-148",
+            "sm3-128",
+            "sm2-130",
+            "dp4-101",
+            "ex2-89"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh10-143"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sm5-124",
+            "swsh10-141",
+            "sv6-143",
+            "sv8-185",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv6-143",
+            "sm5-124",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185"
+          ],
+          "turns": 2,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Advanced/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 19,
+      "turnNumber": 4,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "sm5-124",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm8-187"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187"
+          ],
+          "turns": 2,
+          "prizesRemaining": 4
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "ecard2-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sm5-124",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "base1-91",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "sm1-132"
+          ],
+          "turns": 2,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Advanced/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 82,
+      "turnNumber": 15,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "swsh10-143",
+            "sm8-180"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "base1-91",
+            "sv8-186",
+            "sm5-124",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv8-186",
+            "sm8-180",
+            "sv3-194",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sv8-186",
+            "sv3-194",
+            "sm7-148"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 1,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "ecard2-124",
+            "sm5-124",
+            "sv6-143",
+            "sm1-117",
+            "sm1-132",
+            "swsh10-143"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "swsh1-163",
+            "sv6-156",
+            "base1-91",
+            "sv8-186",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124",
+            "sm1-132",
+            "swsh10-143",
+            "sm8-180",
+            "swsh1-163",
+            "sv6-156",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sm8-180",
+            "swsh1-163",
+            "sv6-156",
+            "dp4-101"
+          ],
+          "turns": 7,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Advanced/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 67,
+      "turnNumber": 17,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 4,
+          "firstAnchorAttackOwnTurn": 9,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "sm5-124",
+            "sm8-180",
+            "base1-91",
+            "swsh10-143"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "swsh5-129",
+            "swsh1-163",
+            "dp7-86",
+            "sv8-186",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm8-180",
+            "sm6-109",
+            "sm5-124",
+            "swsh1-163",
+            "swsh5-129",
+            "sv3-194",
+            "base1-91",
+            "swsh10-143",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm6-109",
+            "swsh1-163",
+            "swsh5-129",
+            "sv3-194",
+            "sm7-148"
+          ],
+          "turns": 9,
+          "prizesRemaining": 0
+        },
+        "Advanced": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm1-132"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sm5-124",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "swsh1-163",
+            "sm7-148",
+            "sv6-143"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sv8-186",
+            "sm1-117",
+            "swsh1-163",
+            "sm7-148",
+            "sv6-143"
+          ],
+          "turns": 8,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Advanced/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Advanced",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 131,
+      "turnNumber": 26,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 4,
+          "firstAnchorAttackOwnTurn": 9,
+          "attacks": 12,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 10,
+          "trainerPrintsPlayed": [
+            "sm5-124",
+            "sm8-180",
+            "sm6-109",
+            "swsh1-163",
+            "swsh5-129",
+            "base1-91",
+            "base1-95",
+            "swsh10-143",
+            "dp7-86",
+            "sv8-186"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-187",
+            "sv3-194",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm8-180",
+            "sm6-109",
+            "sm5-124",
+            "swsh1-163",
+            "swsh5-129",
+            "base1-91",
+            "base1-95",
+            "dp7-86",
+            "sv3-194",
+            "swsh10-143",
+            "sv8-186",
+            "sm8-187",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv3-194",
+            "sm8-187",
+            "sm7-148"
+          ],
+          "turns": 13,
+          "prizesRemaining": 0
+        },
+        "Advanced": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 13,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 13,
+          "trainerPrintsPlayed": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm1-132",
+            "sm8-187",
+            "sv8-186",
+            "sm1-117",
+            "swsh1-163",
+            "sm5-124",
+            "dp4-101"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-180",
+            "sm7-148",
+            "sv6-156",
+            "sv6-143"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "swsh1-163",
+            "sm5-124",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-180",
+            "sm6-109"
+          ],
+          "turns": 13,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Intermediate",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Expert/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 66,
+      "turnNumber": 9,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sv3-194",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sm7-148",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "sm5-124"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sv8-186",
+            "sv3-194",
+            "base1-95",
+            "sm6-109"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv8-186",
+            "sm6-109"
+          ],
+          "turns": 4,
+          "prizesRemaining": 4
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "sv3-194",
+            "swsh10-143",
+            "sv6-143",
+            "sm1-132",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "swsh10-141",
+            "base1-91",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-132",
+            "sv6-143",
+            "sv3-194",
+            "sm5-124",
+            "swsh10-143",
+            "sm8-187",
+            "sm6-109",
+            "swsh10-141",
+            "sm8-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sm6-109",
+            "swsh10-141",
+            "sm8-180"
+          ],
+          "turns": 5,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Expert/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 74,
+      "turnNumber": 10,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "sm5-124",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh5-129",
+            "dp7-86",
+            "swsh1-163",
+            "sm6-109",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv8-186"
+          ],
+          "turns": 5,
+          "prizesRemaining": 4
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "sv3-194",
+            "sm1-132",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "swsh10-141",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-132",
+            "sv6-143",
+            "sv3-194",
+            "sm5-124",
+            "swsh10-143",
+            "sm8-187",
+            "base1-91",
+            "sm6-109",
+            "swsh10-141",
+            "sm8-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sm6-109",
+            "swsh10-141",
+            "sm8-180"
+          ],
+          "turns": 5,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Expert/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 15,
+      "turnNumber": 4,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "swsh5-129",
+            "swsh1-163",
+            "dp7-86",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm8-180",
+            "sm6-109",
+            "sm5-124",
+            "swsh1-163"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-180",
+            "sm6-109",
+            "swsh1-163"
+          ],
+          "turns": 2,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "swsh10-141",
+            "sv6-143",
+            "sv8-185",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "sm8-187",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh10-143",
+            "sv6-143",
+            "sm8-187",
+            "sv8-185"
+          ],
+          "turns": 2,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Grass/any/149/Intermediate-Expert/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Intermediate-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 21,
+      "turnNumber": 5,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm7-148",
+            "swsh5-129",
+            "swsh1-163",
+            "dp7-86",
+            "sm8-180",
+            "base1-91",
+            "sv8-186",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm8-180",
+            "sm6-109",
+            "sm5-124",
+            "swsh1-163"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-180",
+            "sm6-109",
+            "swsh1-163"
+          ],
+          "turns": 2,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh10-143",
+            "sm5-124"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "swsh10-141",
+            "sv6-143",
+            "sv8-185",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv6-143",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sv8-185"
+          ],
+          "turns": 3,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Grass/any/149/Advanced-Expert/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Advanced-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 61,
+      "turnNumber": 11,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm1-132"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sm5-124",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sm7-148",
+            "sm1-132",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sm7-148",
+            "sv8-186"
+          ],
+          "turns": 5,
+          "prizesRemaining": 4
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "sv3-194",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "sm1-132"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "swsh10-141",
+            "base1-91",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-132",
+            "sv6-143",
+            "sv3-194",
+            "sm5-124",
+            "swsh10-143",
+            "sm8-187",
+            "sv8-185",
+            "swsh10-141",
+            "sm6-109",
+            "sm8-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sv8-185",
+            "swsh10-141",
+            "sm6-109",
+            "sm8-180"
+          ],
+          "turns": 6,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Grass/any/149/Advanced-Expert/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Advanced-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 84,
+      "turnNumber": 15,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 1,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm1-132"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sm5-124",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh10-143",
+            "base1-91",
+            "ecard2-124",
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sv6-143",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "sv6-156",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm8-187",
+            "sm8-180",
+            "sm6-109",
+            "sv6-143",
+            "sv8-186",
+            "sm1-117",
+            "sv6-156",
+            "sm7-148"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 11,
+          "trainerPrintsPlayed": [
+            "sm1-132",
+            "sm5-124",
+            "sv6-143",
+            "sv3-194",
+            "base1-91",
+            "sm8-187",
+            "swsh10-143",
+            "sm6-109",
+            "sv8-185",
+            "swsh10-141"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm8-180"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-132",
+            "sv6-143",
+            "sv3-194",
+            "sm5-124",
+            "sm8-187",
+            "base1-91",
+            "sm6-109",
+            "swsh10-143",
+            "sv8-185",
+            "swsh10-141"
+          ],
+          "trainerPrintsSeenButNotPlayed": [],
+          "turns": 7,
+          "prizesRemaining": 1
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Grass/any/149/Advanced-Expert/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Grass/any/149/Advanced-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 78,
+      "turnNumber": 15,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "ecard2-124",
+            "sm5-124",
+            "sv6-143"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "swsh1-163",
+            "sv6-156",
+            "base1-91",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124",
+            "sm1-132",
+            "dp4-101",
+            "sm7-148",
+            "sv8-186",
+            "sm6-109"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-117",
+            "sm8-187",
+            "sm1-132",
+            "dp4-101",
+            "sm7-148",
+            "sv8-186",
+            "sm6-109"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 10,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh10-143",
+            "sv6-143",
+            "sm8-187",
+            "sv3-194",
+            "sm1-132",
+            "sm8-180",
+            "sm5-124",
+            "swsh10-141"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "sv8-185"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh10-143",
+            "sv6-143",
+            "sm5-124",
+            "sm8-187",
+            "sv3-194",
+            "swsh10-141",
+            "sm8-180",
+            "sm1-132",
+            "sm6-109"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm6-109"
+          ],
+          "turns": 7,
+          "prizesRemaining": 4
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Grass/any/149/Advanced-Expert/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Grass/any/149/Advanced-Expert",
+      "theme": "any",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 3,
+      "turnNumber": 1,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sm8-180",
+            "sm7-148",
+            "sm5-124",
+            "swsh1-163",
+            "sv6-156",
+            "sv6-143",
+            "base1-91",
+            "sm1-132",
+            "sv8-186",
+            "sm1-117",
+            "dp4-101",
+            "ecard2-124"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-117",
+            "sv6-143",
+            "sm8-187",
+            "sm5-124",
+            "ecard2-124"
+          ],
+          "turns": 0,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "sm6-109",
+            "swsh10-143",
+            "sm8-187",
+            "sv3-194",
+            "sm8-180",
+            "sm5-124",
+            "swsh10-141",
+            "base1-91",
+            "sv6-143",
+            "sv8-185",
+            "sm1-132"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh10-143"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-91",
+            "swsh10-143"
+          ],
+          "turns": 1,
+          "prizesRemaining": 4
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Intermediate/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Intermediate",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 19,
+      "turnNumber": 6,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sv8-167"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "sm7-141",
+            "ex3-82",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh9-145",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "sm7-141",
+            "ex3-82",
+            "sm2-129"
+          ],
+          "turns": 3,
+          "prizesRemaining": 3
+        },
+        "Intermediate": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "turns": 3,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Intermediate/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Intermediate",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 24,
+      "turnNumber": 7,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "ex3-82"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sv8-167",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "ex3-82",
+            "sm7-141",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "sm7-141",
+            "sm2-129"
+          ],
+          "turns": 4,
+          "prizesRemaining": 3
+        },
+        "Intermediate": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsSeenButNotPlayed": [],
+          "turns": 3,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Intermediate/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Intermediate",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 66,
+      "turnNumber": 17,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sv8-167",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "swsh3-159",
+            "sm3-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "swsh3-159",
+            "sm3-128",
+            "sv5-158"
+          ],
+          "turns": 9,
+          "prizesRemaining": 0
+        },
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 6,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "sv5-144",
+            "sv4pt5-79",
+            "hgss1-97",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sm7-148",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "swsh11-153",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97",
+            "ecard2-120",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "base1-76",
+            "sm2-129"
+          ],
+          "turns": 8,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Intermediate/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Intermediate",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 21,
+      "turnNumber": 6,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sv8-167",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "swsh3-159"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "swsh3-159"
+          ],
+          "turns": 3,
+          "prizesRemaining": 3
+        },
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-144",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97"
+          ],
+          "turns": 3,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Intermediate",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Advanced/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 82,
+      "turnNumber": 21,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 4,
+          "firstAnchorAttackOwnTurn": 10,
+          "attacks": 10,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "ex3-82"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "ex3-82",
+            "sm7-141",
+            "gym2-107",
+            "sm2-129",
+            "sm2-116"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh9-145",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "sm7-141",
+            "gym2-107",
+            "sm2-129",
+            "sm2-116"
+          ],
+          "turns": 10,
+          "prizesRemaining": 2
+        },
+        "Advanced": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 9,
+          "trainerPrintsPlayed": [
+            "sm2-116",
+            "hgss1-97",
+            "sv4pt5-79",
+            "base1-76",
+            "sm2-129",
+            "ecard2-120",
+            "sm8-172",
+            "sv8-167"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm7-148",
+            "sm1-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm2-116",
+            "sv4pt5-79",
+            "sm2-129",
+            "ecard2-120",
+            "base1-76",
+            "sm8-172",
+            "sv8-167",
+            "sm1-128"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm1-128"
+          ],
+          "turns": 11,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Advanced/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 62,
+      "turnNumber": 17,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 4,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "ex3-82"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "ex3-82",
+            "sm7-141",
+            "gym2-107",
+            "sm2-129",
+            "sm2-116",
+            "sm1-123"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh9-145",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "sm7-141",
+            "gym2-107",
+            "sm2-129",
+            "sm2-116",
+            "sm1-123"
+          ],
+          "turns": 9,
+          "prizesRemaining": 0
+        },
+        "Advanced": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "sm2-116",
+            "hgss1-97",
+            "ecard2-120"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "sv8-167",
+            "sm2-129",
+            "sm8-172",
+            "sm1-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm2-116",
+            "ecard2-120",
+            "base1-76"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-76"
+          ],
+          "turns": 8,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Advanced/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 4,
+      "turnNumber": 1,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sv8-167",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "swsh3-159"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "swsh3-159"
+          ],
+          "turns": 1,
+          "prizesRemaining": 4
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sm1-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97"
+          ],
+          "turns": 0,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Advanced/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 19,
+      "turnNumber": 6,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sv8-167",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "swsh3-159",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "swsh3-159",
+            "sm7-148"
+          ],
+          "turns": 3,
+          "prizesRemaining": 3
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm1-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm2-129"
+          ],
+          "turns": 3,
+          "prizesRemaining": 5
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Advanced",
+      "winnerTier": "Beginner",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Expert/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 126,
+      "turnNumber": 31,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 5,
+          "firstAnchorAttackOwnTurn": 15,
+          "attacks": 15,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "bw9-105",
+            "base1-91",
+            "sv3-194",
+            "sm8-172",
+            "swsh9-145",
+            "ex3-82"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv5-158",
+            "sm2-129",
+            "swsh3-172",
+            "hgss1-98",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "base1-91",
+            "sv3-194",
+            "hgss1-98",
+            "sm8-172",
+            "dp7-85",
+            "swsh3-172",
+            "sm3-128",
+            "ex3-82",
+            "sm1-123",
+            "sm2-116"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh3-159",
+            "sv5-158",
+            "sm7-148",
+            "hgss1-98",
+            "dp7-85",
+            "swsh3-172",
+            "sm3-128",
+            "sm1-123",
+            "sm2-116"
+          ],
+          "turns": 15,
+          "prizesRemaining": 3
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 7,
+          "firstAnchorAttackOwnTurn": 12,
+          "attacks": 16,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 12,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sm2-116",
+            "sm7-148",
+            "base1-91",
+            "swsh3-172",
+            "sm3-128",
+            "sv8-167",
+            "ecard3-131",
+            "sm2-129",
+            "swsh9-145"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "sm2-116",
+            "sm3-128",
+            "base1-91",
+            "swsh3-172",
+            "sv8-167",
+            "swsh9-145",
+            "sv3-194",
+            "ecard3-131",
+            "sv4pt5-79",
+            "sv8-186",
+            "swsh10-141",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "swsh10-141",
+            "hgss1-98"
+          ],
+          "turns": 16,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Expert/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 86,
+      "turnNumber": 22,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 11,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "bw9-105",
+            "hgss1-98",
+            "ex3-82",
+            "sm8-172"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh9-145",
+            "sv8-167",
+            "swsh3-159",
+            "sv5-158",
+            "bw9-105",
+            "sm7-148",
+            "hgss1-98",
+            "sv3-194",
+            "ex3-82",
+            "sm8-172",
+            "dp7-85",
+            "sm1-123",
+            "sm7-141",
+            "sm2-116",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh9-145",
+            "swsh3-159",
+            "sv5-158",
+            "sm7-148",
+            "sv3-194",
+            "dp7-85",
+            "sm1-123",
+            "sm7-141",
+            "sm2-116",
+            "sm2-129"
+          ],
+          "turns": 11,
+          "prizesRemaining": 1
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 7,
+          "firstAnchorAttackOwnTurn": 11,
+          "attacks": 11,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 12,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sm2-116",
+            "sm7-148",
+            "base1-91",
+            "swsh3-172",
+            "sm3-128",
+            "sv8-167",
+            "swsh9-145",
+            "ecard3-131",
+            "sm2-129"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "sm2-116",
+            "sm3-128",
+            "base1-91",
+            "swsh3-172",
+            "sv8-167",
+            "swsh9-145",
+            "sv3-194",
+            "ecard3-131",
+            "sv4pt5-79",
+            "sv8-186",
+            "swsh10-141",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "swsh10-141",
+            "hgss1-98"
+          ],
+          "turns": 11,
+          "prizesRemaining": 1
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Expert/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 48,
+      "turnNumber": 14,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "gym2-107",
+            "sm7-148",
+            "dp7-85",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "sm8-172",
+            "bw9-105",
+            "hgss1-98",
+            "sv8-167",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116",
+            "sm7-141"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "sv5-158"
+          ],
+          "turns": 7,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "sm8-172",
+            "sm2-116",
+            "swsh10-141",
+            "ecard3-131"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "swsh10-141",
+            "sv8-167",
+            "sm8-172",
+            "sm3-128",
+            "ecard3-131",
+            "sv4pt5-79",
+            "sm2-129",
+            "sv8-186",
+            "base1-91",
+            "sv3-194"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm3-128",
+            "sv4pt5-79",
+            "sm2-129",
+            "sv8-186",
+            "base1-91",
+            "sv3-194"
+          ],
+          "turns": 7,
+          "prizesRemaining": 2
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Beginner"
+    },
+    {
+      "id": "Lightning/energy/173/Beginner-Expert/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Beginner-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 71,
+      "turnNumber": 15,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Beginner": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 9,
+          "trainerPrintsPlayed": [
+            "hgss1-98",
+            "gym2-107",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "sm7-141",
+            "swsh3-172",
+            "swsh9-145",
+            "sv8-167"
+          ],
+          "trainerPrintsNotPlayed": [
+            "gym1-17",
+            "sv3-194",
+            "sv5-158",
+            "base1-91",
+            "sm2-129",
+            "sm8-172",
+            "sm1-123",
+            "swsh3-159",
+            "sm3-128",
+            "ex3-82",
+            "sm2-116"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "hgss1-98",
+            "gym2-107",
+            "gym1-17",
+            "bw9-105",
+            "dp7-85",
+            "sm7-148",
+            "swsh9-145",
+            "sm7-141",
+            "swsh3-172",
+            "sv5-158",
+            "sv8-167",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "gym1-17",
+            "sv5-158",
+            "sm2-129"
+          ],
+          "turns": 7,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sv8-167",
+            "sm2-116",
+            "swsh10-141",
+            "ecard3-131",
+            "sm3-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "swsh10-141",
+            "sv8-167",
+            "sm8-172",
+            "sm3-128",
+            "swsh9-145",
+            "ecard3-131",
+            "sv4pt5-79",
+            "sv3-194",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh9-145",
+            "sv4pt5-79",
+            "sv3-194",
+            "sm2-129"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Beginner",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Advanced/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 83,
+      "turnNumber": 19,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 9,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "sv5-144",
+            "sv4pt5-79",
+            "hgss1-97",
+            "base1-79",
+            "ecard2-120",
+            "sm2-129"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sm7-148",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "swsh11-153",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97",
+            "ecard2-120",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "base1-76"
+          ],
+          "turns": 9,
+          "prizesRemaining": 5
+        },
+        "Advanced": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 7,
+          "attacks": 10,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm1-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm2-116",
+            "sv4pt5-79",
+            "sv8-167",
+            "sm2-129",
+            "base1-76",
+            "sm1-128",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "hgss1-97",
+            "sm2-116",
+            "sv4pt5-79",
+            "sv8-167",
+            "sm2-129",
+            "base1-76",
+            "sm7-148"
+          ],
+          "turns": 10,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Advanced/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 62,
+      "turnNumber": 18,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 4,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-144",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97"
+          ],
+          "turns": 9,
+          "prizesRemaining": 4
+        },
+        "Advanced": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 9,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "sm2-116",
+            "hgss1-97",
+            "sv4pt5-79",
+            "sv8-167",
+            "base1-76"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sm1-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm2-116",
+            "sv8-167",
+            "sv4pt5-79",
+            "sm2-129",
+            "base1-76"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-129"
+          ],
+          "turns": 9,
+          "prizesRemaining": 3
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Advanced/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 15,
+      "turnNumber": 4,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "turns": 2,
+          "prizesRemaining": 5
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm1-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm8-172",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm8-172",
+            "sm2-129"
+          ],
+          "turns": 2,
+          "prizesRemaining": 3
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Advanced/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Advanced",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 12,
+      "turnNumber": 3,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        },
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm1-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm8-172",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm8-172",
+            "sm2-129"
+          ],
+          "turns": 2,
+          "prizesRemaining": 3
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Advanced",
+      "winnerTier": "Advanced",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Expert/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 4,
+      "turnNumber": 1,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79"
+          ],
+          "turns": 0,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm8-172"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv8-167",
+            "sv4pt5-79",
+            "sm2-116",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "ecard3-131",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "sm2-116",
+            "sm3-128",
+            "sv8-167",
+            "swsh10-141"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm7-148",
+            "sm2-129",
+            "sm2-116",
+            "sm3-128",
+            "sv8-167",
+            "swsh10-141"
+          ],
+          "turns": 1,
+          "prizesRemaining": 4
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Expert/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 61,
+      "turnNumber": 18,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 7,
+          "firstAnchorAttackOwnTurn": 8,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "sv5-144"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "base1-95",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-144",
+            "base1-91",
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sv4pt5-79",
+            "base1-76",
+            "base1-79",
+            "hgss1-97",
+            "sm2-129"
+          ],
+          "turns": 9,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sv8-167",
+            "sm2-116"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "ecard3-131",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "sm2-116",
+            "sm3-128",
+            "sv8-167",
+            "swsh10-141",
+            "swsh3-172",
+            "swsh9-145",
+            "base1-91",
+            "hgss1-98",
+            "sv4pt5-79"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm7-148",
+            "sm2-129",
+            "sm3-128",
+            "swsh10-141",
+            "swsh3-172",
+            "swsh9-145",
+            "base1-91",
+            "hgss1-98",
+            "sv4pt5-79"
+          ],
+          "turns": 9,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Expert/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 67,
+      "turnNumber": 20,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 10,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "base1-95",
+            "swsh11-153"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "ecard2-120",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "sv5-144",
+            "base1-79"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120",
+            "sv4pt5-79",
+            "swsh1-157",
+            "swsh11-153",
+            "base1-76",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-79",
+            "ecard2-120",
+            "sv4pt5-79",
+            "swsh1-157",
+            "base1-76",
+            "sv5-158"
+          ],
+          "turns": 10,
+          "prizesRemaining": 3
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 10,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sv8-167",
+            "sm2-116",
+            "ecard3-131"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "swsh10-141",
+            "sv8-167",
+            "sm8-172",
+            "sm3-128",
+            "ecard3-131",
+            "sv4pt5-79",
+            "sm2-129",
+            "sv8-186",
+            "swsh9-145"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh10-141",
+            "sm3-128",
+            "sv4pt5-79",
+            "sm2-129",
+            "sv8-186",
+            "swsh9-145"
+          ],
+          "turns": 10,
+          "prizesRemaining": 3
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Intermediate"
+    },
+    {
+      "id": "Lightning/energy/173/Intermediate-Expert/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Intermediate-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 39,
+      "turnNumber": 11,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Intermediate": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 4,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 3,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "base1-79",
+            "ecard2-120"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "hgss1-97",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "sv5-158",
+            "swsh1-157",
+            "sma-SV82",
+            "sv4pt5-79",
+            "swsh11-153",
+            "sv5-144",
+            "base1-95"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "base1-79",
+            "ecard2-120",
+            "sv4pt5-79",
+            "swsh1-157"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-95",
+            "sv4pt5-79",
+            "swsh1-157"
+          ],
+          "turns": 5,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "ecard3-131",
+            "sv8-167"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sm2-116",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "swsh10-141",
+            "sv8-167",
+            "sm8-172",
+            "sv4pt5-79",
+            "sm3-128",
+            "ecard3-131",
+            "sm2-129",
+            "sv3-194"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "swsh10-141",
+            "sv4pt5-79",
+            "sm3-128",
+            "sm2-129",
+            "sv3-194"
+          ],
+          "turns": 6,
+          "prizesRemaining": 3
+        }
+      },
+      "lower": "Intermediate",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Lightning/energy/173/Advanced-Expert/812/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Advanced-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 4,
+      "turnNumber": 1,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sm1-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97"
+          ],
+          "turns": 0,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm8-172"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv8-167",
+            "sv4pt5-79",
+            "sm2-116",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "ecard3-131",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "sm2-116",
+            "sm3-128",
+            "sv8-167",
+            "swsh10-141"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm7-148",
+            "sm2-129",
+            "sm2-116",
+            "sm3-128",
+            "sv8-167",
+            "swsh10-141"
+          ],
+          "turns": 1,
+          "prizesRemaining": 4
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    },
+    {
+      "id": "Lightning/energy/173/Advanced-Expert/812/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Advanced-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 30,
+      "turnNumber": 10,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm1-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sv8-167",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sv5-158",
+            "sm1-128",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv5-158",
+            "sv8-167",
+            "sv4pt5-79",
+            "ecard2-120",
+            "hgss1-97",
+            "sm2-129"
+          ],
+          "turns": 5,
+          "prizesRemaining": 5
+        },
+        "Expert": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sv8-167"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sm2-116",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "ecard3-131",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "sm2-116",
+            "sm3-128",
+            "sv8-167",
+            "swsh10-141",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm7-148",
+            "sm2-129",
+            "sm2-116",
+            "sm3-128",
+            "swsh10-141",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98"
+          ],
+          "turns": 5,
+          "prizesRemaining": 3
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Lightning/energy/173/Advanced-Expert/812/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Advanced-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 68,
+      "turnNumber": 16,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 7,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "sm2-116",
+            "hgss1-97",
+            "sv8-167",
+            "base1-76"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sv4pt5-79",
+            "sm7-148",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sm1-128",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm2-116",
+            "sv8-167",
+            "ecard2-120",
+            "base1-76"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ecard2-120"
+          ],
+          "turns": 8,
+          "prizesRemaining": 3
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "sm8-172",
+            "ecard3-131"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-141",
+            "sv3-194",
+            "sv4pt5-79",
+            "sm2-116",
+            "sv8-186",
+            "sm7-148",
+            "base1-91",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98",
+            "sm3-128"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "swsh10-141",
+            "sv8-167",
+            "sm8-172",
+            "sv4pt5-79",
+            "sm3-128",
+            "ecard3-131",
+            "sm2-129",
+            "swsh9-145",
+            "sv3-194"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "swsh10-141",
+            "sv4pt5-79",
+            "sm3-128",
+            "sm2-129",
+            "swsh9-145",
+            "sv3-194"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Advanced"
+    },
+    {
+      "id": "Lightning/energy/173/Advanced-Expert/812/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 812,
+      "pairId": "Lightning/energy/173/Advanced-Expert",
+      "theme": "energy",
+      "difficulty": "Expert",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 93,
+      "turnNumber": 19,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "Advanced": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 2,
+          "trainerPrintsPlayed": [
+            "sv8-167",
+            "sm1-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-76",
+            "sv4pt5-79",
+            "sm7-148",
+            "hgss1-97",
+            "sm2-116",
+            "sm2-129",
+            "sm8-172",
+            "ecard2-120",
+            "sv5-158"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm2-116",
+            "sv4pt5-79",
+            "sv8-167",
+            "sm2-129",
+            "base1-76",
+            "sm1-128",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "hgss1-97",
+            "sm2-116",
+            "sv4pt5-79",
+            "sm2-129",
+            "base1-76",
+            "sm7-148"
+          ],
+          "turns": 9,
+          "prizesRemaining": 1
+        },
+        "Expert": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 10,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 11,
+          "trainerPrintsPlayed": [
+            "sm8-172",
+            "sv8-167",
+            "ecard3-131",
+            "sm2-116",
+            "swsh10-141",
+            "sv4pt5-79",
+            "base1-91",
+            "sv3-194",
+            "sm3-128"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sv8-186",
+            "sm7-148",
+            "sm2-129",
+            "swsh3-172",
+            "swsh9-145",
+            "hgss1-98"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm2-116",
+            "swsh10-141",
+            "sv8-167",
+            "sm8-172",
+            "sv4pt5-79",
+            "sm3-128",
+            "ecard3-131",
+            "sm2-129",
+            "sv8-186",
+            "base1-91",
+            "sm7-148",
+            "hgss1-98",
+            "sv3-194",
+            "swsh3-172",
+            "swsh9-145"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-129",
+            "sv8-186",
+            "sm7-148",
+            "hgss1-98",
+            "swsh3-172",
+            "swsh9-145"
+          ],
+          "turns": 10,
+          "prizesRemaining": 0
+        }
+      },
+      "lower": "Advanced",
+      "higher": "Expert",
+      "winnerTier": "Expert",
+      "actualFirstTier": "Expert"
+    }
+  ],
+  "higherWins": 35,
+  "startOverrides": 0,
+  "normalFinishSummary": {
+    "attempted": 48,
+    "statuses": {
+      "finished": 48
+    },
+    "byPair": {
+      "Beginner-Intermediate": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 4,
+        "lowerWins": 4,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Beginner-Advanced": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 5,
+        "lowerWins": 3,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Beginner-Expert": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 8,
+        "lowerWins": 0,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Intermediate-Advanced": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 4,
+        "lowerWins": 4,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Intermediate-Expert": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 8,
+        "lowerWins": 0,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      },
+      "Advanced-Expert": {
+        "attempted": 8,
+        "finished": 8,
+        "higherWins": 6,
+        "lowerWins": 2,
+        "draws": 0,
+        "unresolved": 0,
+        "turnLimit": 0
+      }
+    },
+    "byTier": {
+      "Beginner": {
+        "played": 24,
+        "wins": 7,
+        "losses": 17,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "Intermediate": {
+        "played": 24,
+        "wins": 8,
+        "losses": 16,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "Advanced": {
+        "played": 24,
+        "wins": 11,
+        "losses": 13,
+        "draws": 0,
+        "unresolved": 0
+      },
+      "Expert": {
+        "played": 24,
+        "wins": 22,
+        "losses": 2,
+        "draws": 0,
+        "unresolved": 0
+      }
+    },
+    "turnLimit": 0
+  }
+}
