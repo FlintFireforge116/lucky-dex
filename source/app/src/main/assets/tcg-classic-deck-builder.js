@@ -934,6 +934,8 @@ function buildDeckInternal(rows,options={},attempt={}){
  const variedTrainerPlan=adaptiveSupport&&style==='competitive'&&!focus&&!existing.length&&requestedEnergy.length===1;
  const compactTrainerCore=variedTrainerPlan&&options._compactTrainerCore===true;
  const distinctTrainerGoal=6;
+ const expertSetupPlan=variedTrainerPlan&&options.opponentDeckDifficulty==='Expert'&&scope.length>=20&&theme==='any'&&!basicOnly&&mainLine.length>=2;
+ const expertSetupRetry=expertSetupPlan&&compactTrainerCore&&options._expertSetupRetry===true;
  // A seed changes close calls, not whether a card is legal or its strategic role.
  const supportSeed=Number(options.randomSeed)||0;
  const supportJitter=new Map();
@@ -1454,6 +1456,20 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(!cards.some(id=>classic.cardById(id)?.name===name)&&(!trainer||!add(trainer,Math.min(2,room(trainer)))))return fail(`Cannot build around ${main.name}: missing ${name}.`);
  }
 
+ // The compact Expert retry reserves real draw/Basic-search access before
+ // optional support families consume the freed slots. Rank with the existing
+ // legal Trainer utility and printed effect routes; no hard-coded cards.
+ if(expertSetupRetry){
+   for(let i=0;i<2;i++){
+     const mons=selectedPokemon();
+     const setup=deckSetupProfile(cards.map(classic.cardById));
+     if(setup.reliableEarlySlots>=2)break;
+     const candidates=ownedTrainerPool.filter(c=>room(c)>0&&trainerIsUseful(c)&&['Item','Supporter','Trainer'].includes(c.trainerType)&&!isEvolutionFossil(c)).map(c=>({c,p:trainerSetupProfile(c,mons),score:cachedTrainerScore(c)})).filter(x=>Number.isFinite(x.score)&&Math.max(x.p.draw,x.p.basic)>=.65);
+     const rank=x=>Math.max(x.p.draw,x.p.basic)*70+(setup.basic<1?x.p.basic*30:0)+(setup.draw<1?x.p.draw*25:0)+(x.c.trainerType==='Item'?15:0)+x.score-35*(nameCounts.get(classicCardName(x.c.name))||0);
+     candidates.sort((a,b)=>rank(b)-rank(a)||a.c.id.localeCompare(b.c.id));
+     if(!candidates.some(x=>add(x.c,1)))break;
+   }
+ }
  if(strictStatus){
    const stadium=pool.filter(c=>c.kind==='trainer'&&c.trainerType==='Stadium'&&synergy.metadata(c).inflicts.includes(theme)&&trainerIsUseful(c)).sort((a,b)=>cachedTrainerScore(b)-cachedTrainerScore(a))[0];
    if(stadium&&!cards.some(id=>classic.cardById(id)?.trainerType==='Stadium'))add(stadium,1);
@@ -1717,7 +1733,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      // useful with a bare Energy Zone. Only include it with a hand source.
      const altaria=classic.cardById('ex15-90');
      const hasHandSource=pool.some(c=>c.kind==='trainer'&&c.name==="Mr. Stone's Project");
-     if(!supportInMain&&hasHandSource&&altaria&&pool.includes(altaria)&&!cards.includes(altaria.id)){
+     if(!expertSetupRetry&&!supportInMain&&hasHandSource&&altaria&&pool.includes(altaria)&&!cards.includes(altaria.id)){
        const line=familyLine(altaria,evolutionPool);
        if(line.length===2&&line.every(member=>room(member)>0)&&pokemonCount()+2<=17&&cards.length+line.length<=24)
          addLine(line,1);
@@ -2274,7 +2290,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      // Redistribute only redundant third copies of the featured evolution
      // line, retaining two of every affected stage. Preserve all Trainers.
      const excess=mainLine.slice(1).find(c=>c.kind==='pokemon'&&(counts.get(c.id)||0)>2);
-     if(!excess&&cards.length>=24)break;
+     if(!excess&&cards.length>=24&&!expertSetupRetry)break;
      if(!ranked.some(c=>add(c,1,true)))break;
      if(excess){
        cards.splice(cards.lastIndexOf(excess.id),1);
@@ -2306,6 +2322,12 @@ function buildDeckInternal(rows,options={},attempt={}){
          const next=ranked.find(({card})=>card.kind==='trainer'&&!isEvolutionFossil(card)&&!names.has(classicCardName(card.name)));
          if(next)choice=next.card;
        }
+     }
+     // Reserve the first few *available filler* slots for real setup access.
+     // Required engine packages are already present; never delete them.
+     if(expertSetupRetry&&marginalSetup.reliableEarlySlots<3){
+       const early=ranked.find(({card})=>card.kind==='trainer'&&Math.max(setupFor(card).draw,setupFor(card).basic)>=.65);
+       if(early)choice=early.card;
      }
      if(!add(choice,1))blocked.add(choice.id);
    }
@@ -2503,18 +2525,27 @@ function buildDeckInternal(rows,options={},attempt={}){
  // not forced to meet an artificial Trainer quota.
  if(variedTrainerPlan&&!compactTrainerCore){
    const current=distinctUsefulTrainers(cards);
-   if(current.size<distinctTrainerGoal){
+   const originalCards=cards.map(classic.cardById).filter(Boolean);
+   const originalSetup=expertSetupPlan?deckSetupProfile(originalCards):null;
+   const weakSetup=expertSetupPlan&&originalSetup.reliableEarlySlots<2;
+   if(current.size<distinctTrainerGoal||weakSetup){
      const stadiums=cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium');
      const alternatives=new Set(ownedTrainerPool.filter(c=>!current.has(classicCardName(c.name))&&room(c)>0&&trainerIsUseful(c)&&
        !(c.trainerType==='Stadium'&&stadiums.length&&!stadiums.includes(c.id))).map(c=>classicCardName(c.name)));
-     if(current.size+alternatives.size>=distinctTrainerGoal){
-       const compact=buildDeck(rows,{...options,_compactTrainerCore:true});
+     if(current.size+alternatives.size>=distinctTrainerGoal||weakSetup){
+       const compact=buildDeck(rows,{...options,_compactTrainerCore:true,_expertSetupRetry:weakSetup});
        if(compact.ok&&compact.focusCardId===(featured?.id||main.id)){
          const chosen=compact.cards.map(classic.cardById).filter(Boolean);
          const ctx=synergy.context(chosen,compact.energyTypes);
          const improved=new Set(chosen.filter(c=>c.kind==='trainer'&&!isEvolutionFossil(c)&&Number.isFinite(synergy.trainerScore(c,ctx))).map(c=>classicCardName(c.name)));
          const hasConsistency=chosen.some(c=>c.kind==='trainer'&&Number.isFinite(synergy.trainerScore(c,ctx))&&synergy.metadata(c).roles.some(role=>role==='search'||role==='draw'));
-         if(improved.size>current.size&&hasConsistency&&!decks.analyzeDeck(compact.cards,compact.energyTypes).missingEnergyTypes.length)return compact;
+         const compactSetup=expertSetupPlan?deckSetupProfile(chosen):null;
+         // A same-anchor compact retry is worthwhile only when it materially
+         // improves setup, retaining natural opening redundancy. All original
+         // builder legality and dependency gates ran in the retry.
+         const setupGain=weakSetup&&compactSetup.reliableEarlySlots>=2&&compactSetup.reliableEarlySlots>originalSetup.reliableEarlySlots&&openingBoardProfile(chosen).basicSlots>=openingBoardProfile(originalCards).basicSlots;
+         const diversityGain=improved.size>current.size&&hasConsistency&&(!weakSetup||setupGain);
+         if((setupGain||diversityGain)&&!decks.analyzeDeck(compact.cards,compact.energyTypes).missingEnergyTypes.length)return compact;
        }
      }
    }

@@ -1,0 +1,958 @@
+{
+  "schema": 1,
+  "scope": "Matched full-pool Expert construction calibration. Fire case is deliberately reused, not held out. No battle outcomes inferred.",
+  "rows": [
+    {
+      "options": {
+        "type": "Fire",
+        "theme": "any",
+        "seed": 257
+      },
+      "old": {
+        "options": {
+          "type": "Fire",
+          "theme": "any",
+          "seed": 257
+        },
+        "cards": [
+          "swsh4-23",
+          "base1-24",
+          "sv3pt5-183",
+          "swsh4-23",
+          "base1-24",
+          "sv3pt5-183",
+          "swsh4-23",
+          "base1-24",
+          "sv3pt5-183",
+          "xy11-18",
+          "dp1-56",
+          "sv6-173",
+          "sm6-109",
+          "sm6-109",
+          "bw4-86",
+          "swsh4-23",
+          "ex15-55",
+          "ex15-25",
+          "ex15-66",
+          "ex15-40",
+          "sm10-189",
+          "sm10-189",
+          "ex13-98",
+          "ex13-98",
+          "ex13-87",
+          "col1-86",
+          "col1-86",
+          "base1-76",
+          "base1-76",
+          "gym2-124"
+        ],
+        "energyTypes": [
+          "Fire"
+        ],
+        "anchorId": "sv3pt5-183",
+        "strength": {
+          "score": 87.32,
+          "basicSlots": 7,
+          "readySlots": 6,
+          "earlyPressure": 14.42,
+          "basicHP": 60,
+          "retreat": 1,
+          "peakPressure": 55.93,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 0,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 43.48,
+          "prizePenalty": 3.11,
+          "synergyBonus": 4,
+          "synergyRoutes": {
+            "energy": 2
+          }
+        },
+        "setup": {
+          "draw": 0,
+          "basic": 0,
+          "evolved": 0,
+          "earlySlots": 0,
+          "reliableEarlySlots": 0
+        },
+        "comparison": {
+          "initialAnchor": "sv3pt5-183",
+          "alternativeAnchor": "sv2-233",
+          "first": {
+            "score": 87.32,
+            "basicSlots": 7,
+            "readySlots": 6,
+            "earlyPressure": 14.42,
+            "basicHP": 60,
+            "retreat": 1,
+            "peakPressure": 55.93,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 0,
+            "openingPrizeRisk": 0,
+            "prizeAdjustedPeakPressure": 43.48,
+            "prizePenalty": 3.11,
+            "synergyBonus": 4,
+            "synergyRoutes": {
+              "energy": 2
+            }
+          },
+          "alternative": {
+            "score": 88.61,
+            "basicSlots": 7,
+            "readySlots": 5,
+            "earlyPressure": 12.86,
+            "basicHP": 62.86,
+            "retreat": 1.57,
+            "peakPressure": 81.82,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 0,
+            "openingPrizeRisk": 0,
+            "prizeAdjustedPeakPressure": 57.85,
+            "prizePenalty": 5.99,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": false
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.7639,
+          "oneUnitPressure": 2.3333,
+          "twoUnitPressure": 22.9163,
+          "score": 20.6664
+        }
+      },
+      "new": {
+        "options": {
+          "type": "Fire",
+          "theme": "any",
+          "seed": 257
+        },
+        "cards": [
+          "swsh4-23",
+          "base1-24",
+          "sv3pt5-183",
+          "swsh4-23",
+          "base1-24",
+          "sv3pt5-183",
+          "dp3-126",
+          "dp7-85",
+          "xy11-18",
+          "dp1-56",
+          "sv6-173",
+          "sm6-109",
+          "sm6-109",
+          "bw4-86",
+          "swsh4-23",
+          "ex15-55",
+          "ex15-25",
+          "ex15-66",
+          "ex15-40",
+          "sm10-189",
+          "sm10-189",
+          "ex13-98",
+          "ex13-98",
+          "ex13-87",
+          "col1-86",
+          "col1-86",
+          "base1-76",
+          "base1-76",
+          "gym2-124",
+          "xy11-18"
+        ],
+        "energyTypes": [
+          "Fire"
+        ],
+        "anchorId": "sv3pt5-183",
+        "strength": {
+          "score": 93.03,
+          "basicSlots": 7,
+          "readySlots": 6,
+          "earlyPressure": 14.42,
+          "basicHP": 58.57,
+          "retreat": 1,
+          "peakPressure": 55.93,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 2,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 43.48,
+          "prizePenalty": 3.11,
+          "synergyBonus": 4,
+          "synergyRoutes": {
+            "energy": 2
+          }
+        },
+        "setup": {
+          "draw": 1,
+          "basic": 1,
+          "evolved": 0,
+          "earlySlots": 2,
+          "reliableEarlySlots": 2
+        },
+        "comparison": {
+          "initialAnchor": "sv3pt5-183",
+          "alternativeAnchor": "sv2-233",
+          "first": {
+            "score": 93.03,
+            "basicSlots": 7,
+            "readySlots": 6,
+            "earlyPressure": 14.42,
+            "basicHP": 58.57,
+            "retreat": 1,
+            "peakPressure": 55.93,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 2,
+            "openingPrizeRisk": 0,
+            "prizeAdjustedPeakPressure": 43.48,
+            "prizePenalty": 3.11,
+            "synergyBonus": 4,
+            "synergyRoutes": {
+              "energy": 2
+            }
+          },
+          "alternative": {
+            "score": 96.23,
+            "basicSlots": 7,
+            "readySlots": 4,
+            "earlyPressure": 10,
+            "basicHP": 97.14,
+            "retreat": 1.71,
+            "peakPressure": 81.82,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 3,
+            "openingPrizeRisk": 0.19,
+            "prizeAdjustedPeakPressure": 57.85,
+            "prizePenalty": 7.51,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": false
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.7639,
+          "oneUnitPressure": 4.1839,
+          "twoUnitPressure": 22.9163,
+          "score": 22.5169
+        }
+      }
+    },
+    {
+      "options": {
+        "type": "Grass",
+        "theme": "any",
+        "seed": 149
+      },
+      "old": {
+        "options": {
+          "type": "Grass",
+          "theme": "any",
+          "seed": 149
+        },
+        "cards": [
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "sm1-16",
+          "sv8-9",
+          "sm1-16",
+          "sv8-9",
+          "SNAPFLORIO-008",
+          "SNAPFLORIO-008",
+          "sm6-109",
+          "swsh10-143",
+          "swsh10-143",
+          "ex11-105",
+          "base1-96",
+          "base1-96",
+          "sm8-187",
+          "sv3-194",
+          "sm8-187",
+          "sm8-180",
+          "sm5-124",
+          "swsh10-141",
+          "base1-91",
+          "sv6-143",
+          "sv8-185",
+          "sm1-132",
+          "sm5-124"
+        ],
+        "energyTypes": [
+          "Grass"
+        ],
+        "anchorId": "swsh12-196",
+        "strength": {
+          "score": 110.13,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 11.59,
+          "basicHP": 165,
+          "retreat": 1.25,
+          "peakPressure": 55.07,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.51,
+          "prizeAdjustedPeakPressure": 38.94,
+          "prizePenalty": 8.1,
+          "synergyBonus": 2,
+          "synergyRoutes": {
+            "energy": 1
+          }
+        },
+        "setup": {
+          "draw": 2,
+          "basic": 3,
+          "evolved": 1,
+          "earlySlots": 5,
+          "reliableEarlySlots": 5
+        },
+        "comparison": {
+          "initialAnchor": "swsh7-204",
+          "alternativeAnchor": "swsh12-196",
+          "first": {
+            "score": 103.23,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 165,
+            "retreat": 1.25,
+            "peakPressure": 49.28,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 4,
+            "openingPrizeRisk": 0.52,
+            "prizeAdjustedPeakPressure": 28.45,
+            "prizePenalty": 9.38,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "alternative": {
+            "score": 110.13,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 165,
+            "retreat": 1.25,
+            "peakPressure": 55.07,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.51,
+            "prizeAdjustedPeakPressure": 38.94,
+            "prizePenalty": 8.1,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": true
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.4184,
+          "oneUnitPressure": 4.1839,
+          "twoUnitPressure": 27.6884,
+          "score": 23.3073
+        }
+      },
+      "new": {
+        "options": {
+          "type": "Grass",
+          "theme": "any",
+          "seed": 149
+        },
+        "cards": [
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "swsh12-196",
+          "swsh12-7",
+          "sm1-16",
+          "sv8-9",
+          "sm1-16",
+          "sv8-9",
+          "SNAPFLORIO-008",
+          "SNAPFLORIO-008",
+          "sm6-109",
+          "swsh10-143",
+          "swsh10-143",
+          "ex11-105",
+          "base1-96",
+          "base1-96",
+          "sm8-187",
+          "sv3-194",
+          "sm8-187",
+          "sm8-180",
+          "sm5-124",
+          "swsh10-141",
+          "base1-91",
+          "sv6-143",
+          "sv8-185",
+          "sm1-132",
+          "sm5-124"
+        ],
+        "energyTypes": [
+          "Grass"
+        ],
+        "anchorId": "swsh12-196",
+        "strength": {
+          "score": 110.13,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 11.59,
+          "basicHP": 165,
+          "retreat": 1.25,
+          "peakPressure": 55.07,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.51,
+          "prizeAdjustedPeakPressure": 38.94,
+          "prizePenalty": 8.1,
+          "synergyBonus": 2,
+          "synergyRoutes": {
+            "energy": 1
+          }
+        },
+        "setup": {
+          "draw": 2,
+          "basic": 3,
+          "evolved": 1,
+          "earlySlots": 5,
+          "reliableEarlySlots": 5
+        },
+        "comparison": {
+          "initialAnchor": "swsh7-204",
+          "alternativeAnchor": "swsh12-196",
+          "first": {
+            "score": 103.23,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 165,
+            "retreat": 1.25,
+            "peakPressure": 49.28,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 4,
+            "openingPrizeRisk": 0.52,
+            "prizeAdjustedPeakPressure": 28.45,
+            "prizePenalty": 9.38,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "alternative": {
+            "score": 110.13,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 165,
+            "retreat": 1.25,
+            "peakPressure": 55.07,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.51,
+            "prizeAdjustedPeakPressure": 38.94,
+            "prizePenalty": 8.1,
+            "synergyBonus": 2,
+            "synergyRoutes": {
+              "energy": 1
+            }
+          },
+          "accepted": true
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.4184,
+          "oneUnitPressure": 4.1839,
+          "twoUnitPressure": 27.6884,
+          "score": 23.3073
+        }
+      }
+    },
+    {
+      "options": {
+        "type": "Psychic",
+        "theme": "any",
+        "seed": 227
+      },
+      "old": {
+        "options": {
+          "type": "Psychic",
+          "theme": "any",
+          "seed": 227
+        },
+        "cards": [
+          "swsh10-60",
+          "ex1-34",
+          "sv4pt5-217",
+          "swsh10-60",
+          "ex1-34",
+          "sv4pt5-217",
+          "swsh10-60",
+          "sv4pt5-217",
+          "swsh10-60",
+          "swsh35-16",
+          "swsh35-17",
+          "swsh35-16",
+          "swsh35-17",
+          "base1-76",
+          "base1-76",
+          "swsh35-16",
+          "swsh6-140",
+          "ex16-79",
+          "sv3-194",
+          "swsh35-66",
+          "swsh6-140",
+          "base1-91",
+          "swsh35-66",
+          "ex16-79",
+          "swsh1-163",
+          "sv6-156",
+          "sm7-148",
+          "ex6-98",
+          "sm8-186",
+          "sv4pt5-84"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "anchorId": "sv4pt5-217",
+        "strength": {
+          "score": 117.05,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 18.57,
+          "basicHP": 125.71,
+          "retreat": 1.43,
+          "peakPressure": 52.17,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 6,
+          "openingPrizeRisk": 0.24,
+          "prizeAdjustedPeakPressure": 36.89,
+          "prizePenalty": 5.78,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "setup": {
+          "draw": 2.65,
+          "basic": 3,
+          "evolved": 1,
+          "earlySlots": 6,
+          "reliableEarlySlots": 6
+        },
+        "comparison": {
+          "initialAnchor": "sv4-249",
+          "alternativeAnchor": "sv4pt5-217",
+          "first": {
+            "score": 103.61,
+            "basicSlots": 8,
+            "readySlots": 2,
+            "earlyPressure": 7.5,
+            "basicHP": 200,
+            "retreat": 2,
+            "peakPressure": 52.17,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 6,
+            "openingPrizeRisk": 0.64,
+            "prizeAdjustedPeakPressure": 36.89,
+            "prizePenalty": 8.92,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": {
+            "score": 117.05,
+            "basicSlots": 7,
+            "readySlots": 7,
+            "earlyPressure": 18.57,
+            "basicHP": 125.71,
+            "retreat": 1.43,
+            "peakPressure": 52.17,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 6,
+            "openingPrizeRisk": 0.24,
+            "prizeAdjustedPeakPressure": 36.89,
+            "prizePenalty": 5.78,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "accepted": true
+        },
+        "readiness": {
+          "oneUnitChance": 0.5638,
+          "twoUnitChance": 0.5638,
+          "oneUnitPressure": 20.0716,
+          "twoUnitPressure": 20.0716,
+          "score": 42.2629
+        }
+      },
+      "new": {
+        "options": {
+          "type": "Psychic",
+          "theme": "any",
+          "seed": 227
+        },
+        "cards": [
+          "swsh10-60",
+          "ex1-34",
+          "sv4pt5-217",
+          "swsh10-60",
+          "ex1-34",
+          "sv4pt5-217",
+          "swsh10-60",
+          "sv4pt5-217",
+          "swsh10-60",
+          "swsh35-16",
+          "swsh35-17",
+          "swsh35-16",
+          "swsh35-17",
+          "base1-76",
+          "base1-76",
+          "swsh35-16",
+          "swsh6-140",
+          "ex16-79",
+          "sv3-194",
+          "swsh35-66",
+          "swsh6-140",
+          "base1-91",
+          "swsh35-66",
+          "ex16-79",
+          "swsh1-163",
+          "sv6-156",
+          "sm7-148",
+          "ex6-98",
+          "sm8-186",
+          "sv4pt5-84"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "anchorId": "sv4pt5-217",
+        "strength": {
+          "score": 117.05,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 18.57,
+          "basicHP": 125.71,
+          "retreat": 1.43,
+          "peakPressure": 52.17,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 6,
+          "openingPrizeRisk": 0.24,
+          "prizeAdjustedPeakPressure": 36.89,
+          "prizePenalty": 5.78,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "setup": {
+          "draw": 2.65,
+          "basic": 3,
+          "evolved": 1,
+          "earlySlots": 6,
+          "reliableEarlySlots": 6
+        },
+        "comparison": {
+          "initialAnchor": "sv4-249",
+          "alternativeAnchor": "sv4pt5-217",
+          "first": {
+            "score": 103.61,
+            "basicSlots": 8,
+            "readySlots": 2,
+            "earlyPressure": 7.5,
+            "basicHP": 200,
+            "retreat": 2,
+            "peakPressure": 52.17,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 6,
+            "openingPrizeRisk": 0.64,
+            "prizeAdjustedPeakPressure": 36.89,
+            "prizePenalty": 8.92,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "alternative": {
+            "score": 117.05,
+            "basicSlots": 7,
+            "readySlots": 7,
+            "earlyPressure": 18.57,
+            "basicHP": 125.71,
+            "retreat": 1.43,
+            "peakPressure": 52.17,
+            "naturalTwoBasicChance": 0.53,
+            "reliableEarlySlots": 6,
+            "openingPrizeRisk": 0.24,
+            "prizeAdjustedPeakPressure": 36.89,
+            "prizePenalty": 5.78,
+            "synergyBonus": 0,
+            "synergyRoutes": {}
+          },
+          "accepted": true
+        },
+        "readiness": {
+          "oneUnitChance": 0.5638,
+          "twoUnitChance": 0.5638,
+          "oneUnitPressure": 20.0716,
+          "twoUnitPressure": 20.0716,
+          "score": 42.2629
+        }
+      }
+    },
+    {
+      "options": {
+        "type": "Water",
+        "theme": "any",
+        "seed": 311
+      },
+      "old": {
+        "options": {
+          "type": "Water",
+          "theme": "any",
+          "seed": 311
+        },
+        "cards": [
+          "swsh2-49",
+          "swsh2-50",
+          "swsh2-49",
+          "swsh2-50",
+          "swsh2-49",
+          "swsh2-50",
+          "swsh2-49",
+          "sv5-48",
+          "sv6-61",
+          "sv5-48",
+          "sv6-61",
+          "SNAPFOUNJA-032",
+          "SNAPFOUNJA-032",
+          "SNAPFOUNJA-075",
+          "base1-71",
+          "sm2-119",
+          "sm2-119",
+          "ex11-106",
+          "swsh12pt5gg-GG64",
+          "sm75-62",
+          "swsh10-147",
+          "SNAPFOUNJA-078",
+          "swsh12pt5gg-GG64",
+          "sm75-62",
+          "sv3-194",
+          "sm6-104",
+          "swsh10-147",
+          "swsh2-156",
+          "SNAPFOUNJA-078",
+          "base1-91"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "anchorId": "swsh2-50",
+        "strength": {
+          "score": 110.42,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 11.59,
+          "basicHP": 170,
+          "retreat": 2.25,
+          "peakPressure": 56.52,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.54,
+          "prizeAdjustedPeakPressure": 39.97,
+          "prizePenalty": 8.46,
+          "synergyBonus": 4,
+          "synergyRoutes": {
+            "energy": 2
+          }
+        },
+        "setup": {
+          "draw": 2,
+          "basic": 2.65,
+          "evolved": 2.65,
+          "earlySlots": 5,
+          "reliableEarlySlots": 5
+        },
+        "comparison": {
+          "initialAnchor": "swsh2-50",
+          "alternativeAnchor": "sm9-160",
+          "first": {
+            "score": 110.42,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 170,
+            "retreat": 2.25,
+            "peakPressure": 56.52,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.54,
+            "prizeAdjustedPeakPressure": 39.97,
+            "prizePenalty": 8.46,
+            "synergyBonus": 4,
+            "synergyRoutes": {
+              "energy": 2
+            }
+          },
+          "alternative": {
+            "score": 98.72,
+            "basicSlots": 9,
+            "readySlots": 4,
+            "earlyPressure": 10.3,
+            "basicHP": 156.67,
+            "retreat": 3.11,
+            "peakPressure": 50,
+            "naturalTwoBasicChance": 0.7,
+            "reliableEarlySlots": 4,
+            "openingPrizeRisk": 0.57,
+            "prizeAdjustedPeakPressure": 28.87,
+            "prizePenalty": 9.83,
+            "synergyBonus": 4,
+            "synergyRoutes": {
+              "energy": 2
+            }
+          },
+          "accepted": false
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.4184,
+          "oneUnitPressure": 4.1839,
+          "twoUnitPressure": 27.6884,
+          "score": 23.3073
+        }
+      },
+      "new": {
+        "options": {
+          "type": "Water",
+          "theme": "any",
+          "seed": 311
+        },
+        "cards": [
+          "swsh2-49",
+          "swsh2-50",
+          "swsh2-49",
+          "swsh2-50",
+          "swsh2-49",
+          "swsh2-50",
+          "swsh2-49",
+          "sv5-48",
+          "sv6-61",
+          "sv5-48",
+          "sv6-61",
+          "SNAPFOUNJA-032",
+          "SNAPFOUNJA-032",
+          "SNAPFOUNJA-075",
+          "base1-71",
+          "sm2-119",
+          "sm2-119",
+          "ex11-106",
+          "swsh12pt5gg-GG64",
+          "sm75-62",
+          "swsh10-147",
+          "SNAPFOUNJA-078",
+          "swsh12pt5gg-GG64",
+          "sm75-62",
+          "sv3-194",
+          "sm6-104",
+          "swsh10-147",
+          "swsh2-156",
+          "SNAPFOUNJA-078",
+          "base1-91"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "anchorId": "swsh2-50",
+        "strength": {
+          "score": 110.42,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 11.59,
+          "basicHP": 170,
+          "retreat": 2.25,
+          "peakPressure": 56.52,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 5,
+          "openingPrizeRisk": 0.54,
+          "prizeAdjustedPeakPressure": 39.97,
+          "prizePenalty": 8.46,
+          "synergyBonus": 4,
+          "synergyRoutes": {
+            "energy": 2
+          }
+        },
+        "setup": {
+          "draw": 2,
+          "basic": 2.65,
+          "evolved": 2.65,
+          "earlySlots": 5,
+          "reliableEarlySlots": 5
+        },
+        "comparison": {
+          "initialAnchor": "swsh2-50",
+          "alternativeAnchor": "sm9-160",
+          "first": {
+            "score": 110.42,
+            "basicSlots": 8,
+            "readySlots": 4,
+            "earlyPressure": 11.59,
+            "basicHP": 170,
+            "retreat": 2.25,
+            "peakPressure": 56.52,
+            "naturalTwoBasicChance": 0.62,
+            "reliableEarlySlots": 5,
+            "openingPrizeRisk": 0.54,
+            "prizeAdjustedPeakPressure": 39.97,
+            "prizePenalty": 8.46,
+            "synergyBonus": 4,
+            "synergyRoutes": {
+              "energy": 2
+            }
+          },
+          "alternative": {
+            "score": 98.72,
+            "basicSlots": 9,
+            "readySlots": 4,
+            "earlyPressure": 10.3,
+            "basicHP": 156.67,
+            "retreat": 3.11,
+            "peakPressure": 50,
+            "naturalTwoBasicChance": 0.7,
+            "reliableEarlySlots": 4,
+            "openingPrizeRisk": 0.57,
+            "prizeAdjustedPeakPressure": 28.87,
+            "prizePenalty": 9.83,
+            "synergyBonus": 4,
+            "synergyRoutes": {
+              "energy": 2
+            }
+          },
+          "accepted": false
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.4184,
+          "oneUnitPressure": 4.1839,
+          "twoUnitPressure": 27.6884,
+          "score": 23.3073
+        }
+      }
+    }
+  ],
+  "summary": {
+    "decks": 4,
+    "changed": 1,
+    "oldReliable": 16,
+    "newReliable": 18,
+    "oldBasics": 30,
+    "newBasics": 30
+  }
+}
