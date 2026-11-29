@@ -7,3 +7,5 @@ node --test tests/v07753-surging-sparks.test.cjs tests/v07754-surging-sparks-sta
 node scripts/audit-classic-set.cjs --set sv8 --no-cpu --strict-smoke --no-write
 
 node --test tests/v07772-anchor-deck-builder.test.cjs tests/v069135-synergy-builders.test.cjs tests/v06966-tcg-classic-deck-builder.test.cjs tests/v07557-adaptive-trainers.test.cjs tests/v069136-optimizer-sandbox.test.cjs tests/v069137-optimizer-freeze.test.cjs tests/v07214-classic-prizes-and-synergy.test.cjs
+
+node --test tests/v07773-resource-engine-builder.test.cjs

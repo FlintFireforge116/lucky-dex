@@ -78,6 +78,38 @@
   for(const name of card.deckMeta?.preferredPartners||[]){const key=normalize(name);if(name&&!seen.has(key)){seen.add(key);partners.push({name,relation:'in-play',required:false,source:'printed synergy metadata'});}}
   return partners;
  }
+ // Resource routes describe real zone transitions, not the broad energy role.
+ // Named legacy handlers are opt-in until their actual battle semantics are audited.
+ const handSearchRules=new Set(['bw1:energySearch','bw4:cilan','ex1:basicSearch1','ex1:basicSearch2','expedition:energySearch','ex9:trainer:79','ex15:77:trainer','bw7:energySearch','sv1:energySearch']);
+ function resourceRoutes(card){
+  const routes=[];
+  const visit=(e,origin,ability)=>{
+   if(!e||typeof e!=='object')return;
+   const push=(mode,source,type,extra={})=>routes.push({mode,source,type:type||null,origin,...extra});
+   if(e.type==='attachEnergy'&&e.source==='hand'&&e.target==='selfPokemon')push('accelerate','hand',e.energyType,{recipientType:e.filter?.subtype||null,repeat:ability?.oncePerTurn===false});
+   if(e.rule==='bw7:deluge')push('accelerate','hand','Water',{repeat:true});
+   if(e.rule==='sm12HandAttach'&&e.energyType&&!e.energyCardName&&!e.sourceSelf&&!e.condition&&(!e.targetFilter||Object.keys(e.targetFilter).every(k=>['name','attackName'].includes(k))))push('accelerate','hand',e.energyType,{recipientType:e.targetType||null,recipientName:e.targetFilter?.name||null,recipientAttack:e.targetFilter?.attackName||null,benchOnly:!!e.benchOnly,repeat:ability?.oncePerTurn===false});
+   if(e.type==='attachEnergyFromDiscard'&&e.energyType)push('accelerate','discard',e.energyType,{recipientType:e.filter?.subtype||null,benchOnly:e.target==='selfBench'});
+   if(card.kind==='trainer'&&origin==='trainer'){
+    if(e.rule==='founja:waterLily')push('supply','zone','Water',{amount:3});
+    else if(e.type==='searchChosen'&&e.filter?.kind==='energy'&&e.filter.basicEnergy===true)push('supply',e.source==='discard'?'discard':'zone',e.filter.subtype,{amount:e.amount||1,conditional:!!e.condition});
+    else if(handSearchRules.has(e.rule))push('supply','zone',null,{amount:e.rule==='bw4:cilan'?3:1});
+   }
+   for(const child of [e.effect,e.heads,e.tails,...(Array.isArray(e.effects)?e.effects:[])])visit(child,origin,ability);
+  };
+  visit(card.effect,'trainer');for(const a of card.abilities||[])visit(a.effect,'ability',a);for(const a of card.attacks||[])visit(a.effect,'attack');
+  return routes;
+ }
+ function energyDemand(card){
+  const attacks=(card?.attacks||[]).map(a=>({cost:a.effect?.condition?.type==='sm9ExtraEnergy'?a.effect.condition.cost:a.cost,gx:!!a.gxAttack}));
+  const units={};let peak=0;
+  for(const a of attacks){const cost=Array.isArray(a.cost)?a.cost:[...String(a.cost||'')],counts={};peak=Math.max(peak,cost.length);for(const symbol of cost){const type=COST_TYPES[symbol]||symbol;counts[type]=(counts[type]||0)+1;}for(const [t,n] of Object.entries(counts))units[t]=Math.max(units[t]||0,n);}
+  return {units,peak};
+ }
+ function resourceMatch(route,anchor,energy){
+  const demand=energyDemand(anchor);return route.mode==='accelerate'&&route.origin==='ability'&&route.source==='hand'&&!!route.type&&energy.includes(route.type)&&(demand.units[route.type]>0||demand.units.Colorless>0)&&(!route.recipientType||anchor.types?.includes(route.recipientType))&&(!route.recipientName||anchor.name===route.recipientName)&&(!route.recipientAttack||anchor.attacks?.some(a=>a.name===route.recipientAttack));
+ }
+ function supplies(route,type){return route.mode==='supply'&&route.source==='zone'&&!route.conditional&&(!route.type||route.type===type);}
  const cache=new WeakMap();
  function metadata(card){
   if(!card||typeof card!=='object')return {roles:[],inflicts:[],payoffs:[],energyTypes:[],stages:[],sources:[],conditionalTypes:[],activationEnergyTypes:[]};
@@ -122,6 +154,9 @@
    const text=String(ability.text||'');
    if(/opponent(?:'s|’s)?[^.]{0,60}poisoned pok[eé]mon/i.test(text)&&/more damage counters|damage[^.]{0,30}more/i.test(text))payoffs.add('poison');
   }
+  // Exact conditions from executable effects; no name guessing across eras.
+  for(const attack of card.attacks||[]){const c=attack.effect?.condition;if(attack.effect?.type==='attackDamageGate'&&c?.type==='pokemonPresentAll'&&c.side==='self'&&c.zone==='bench')for(const name of c.names||[])requiredPartnerNames.add(name);}
+  for(const ability of card.abilities||[]){const e=ability.effect;if(e?.rule==='sm10Pay'&&e.filter?.name==='Chill Teaser Toy')requiredTrainerNames.add(e.filter.name);}
   const basicEnergyTriggers=new Set();
   for(const match of texts.matchAll(/\bbasic (Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy card attached\b/gi))
    basicEnergyTriggers.add(match[1][0].toUpperCase()+match[1].slice(1).toLowerCase());
@@ -235,7 +270,7 @@
   if(card.kind==='pokemon')for(const t of card.types||[])sources.add(t);
   const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
   const traits=['ancient','future','tera','ruleBox','pokemonEx','pokemonGX','pokemonV','tagTeam','radiant','singleStrike','rapidStrike','fusionStrike','teamPlasma'].filter(t=>card[t]===true);
-  const result=Object.freeze({attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
+  const result=Object.freeze({resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
  function context(pokemon=[],energy=[],theme='any',primaryPokemon=null){
@@ -397,5 +432,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,
     summary:theme==='any'?'Balanced support':THEMES.find(t=>t.id===theme)?.label+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,supplies,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
 });

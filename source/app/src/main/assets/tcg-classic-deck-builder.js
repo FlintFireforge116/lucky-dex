@@ -1150,6 +1150,39 @@ function buildDeck(rows,options={}){
    const stadium=pool.filter(c=>c.kind==='trainer'&&c.trainerType==='Stadium'&&synergy.metadata(c).inflicts.includes(theme)&&trainerIsUseful(c)).sort((a,b)=>cachedTrainerScore(b)-cachedTrainerScore(a))[0];
    if(stadium&&!cards.some(id=>classic.cardById(id)?.trainerType==='Stadium'))add(stadium,1);
  }
+ // High-demand anchor package: choose a real extra-attachment Ability
+ // with a reachable hand supply, before generic partner/Trainer selection.
+ // No era preference. Only verified hand routes, not attack-time attachments
+ // or discard recovery masquerading as acceleration. Explicit status builds
+ // retain their strict Pokemon constraints; broader engine expansion follows.
+ const anchorDemand=synergy.energyDemand(main);
+ const enginePackages=[];
+ if(!strictStatus&&!basicOnly&&anchorDemand.peak>=4&&theme==='any'){
+   const suppliers=pool.filter(c=>c.kind==='trainer'&&synergy.metadata(c).resourceRoutes.some(r=>r.mode==='supply'));
+   const candidates=pokemonPool.filter(c=>c.id!==main.id).flatMap(c=>{
+     const routes=synergy.metadata(c).resourceRoutes.filter(r=>synergy.resourceMatch(r,main,selectedTypes));
+     if(!routes.length||familyRoot(c,evolutionPool)===mainRoot)return [];
+     const line=familyLine(c,evolutionPool);if(!line.length||line.length>3||line.some(p=>room(p)<1)||!familyEssentialTypes(line).every(t=>selectedTypes.includes(t)))return [];
+     return routes.flatMap(route=>{
+       const sources=suppliers.filter(t=>synergy.metadata(t).resourceRoutes.some(r=>synergy.supplies(r,route.type))&&trainerIsUseful(t)&&room(t)>0);
+       if(!sources.length)return [];
+       const score=(route.repeat?70:30)-line.length*15-(route.benchOnly?12:0);
+       return [{card:c,line,route,sources,score}];
+     });
+   }).sort((a,b)=>b.score-a.score||a.card.id.localeCompare(b.card.id));
+   // Art variants are not different strategic engines.
+   const distinct=candidates.filter((c,i)=>candidates.findIndex(x=>x.card.name===c.card.name&&x.route.type===c.route.type)===i);
+   const chosen=style==='random'?distinct[Math.floor(random()*Math.min(4,distinct.length))]:distinct[0];
+   if(chosen&&cards.length+chosen.line.length+2<=24&&addLine(chosen.line,1)){
+     const ranked=chosen.sources.sort((a,b)=>{
+       const value=c=>Math.max(...synergy.metadata(c).resourceRoutes.filter(r=>synergy.supplies(r,chosen.route.type)).map(r=>(r.amount||1)*15+(c.trainerType==='Item'?18:0)));
+       return value(b)-value(a)||a.id.localeCompare(b.id);
+     });
+     let remaining=style==='competitive'?3:2;const sourceIds=[];
+     for(const c of ranked){if(!remaining)break;const n=add(c,Math.min(remaining,room(c)));if(n){remaining-=n;sourceIds.push(c.id);}}
+     if(sourceIds.length)enginePackages.push({anchor:main.id,accelerator:chosen.card.id,prerequisites:chosen.line.slice(0,-1).map(c=>c.id),sources:sourceIds,type:chosen.route.type,benchOnly:!!chosen.route.benchOnly});
+   }
+ }
  // Reserve the Baby's real Basic evolution partner *before* generic
  // Pokémon and Trainers fill the deck. This is not an ordinary evolution line
  // and must not be inferred from the evolvesFrom field.
@@ -1956,6 +1989,12 @@ function buildDeck(rows,options={}){
  const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length)&&synergy.trainerScore(c,finalContext)===-Infinity);
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
+ plan.energyDemand=anchorDemand;
+ plan.resourceEngines=enginePackages.filter(p=>cards.includes(p.accelerator)&&p.sources.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
+ for(const pack of plan.resourceEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} accelerates on the Bench; switch the featured attacker into play after charging.`);}
+ const finalNames=new Set(cards.map(id=>classic.cardById(id)?.name));
+ for(const id of new Set(cards)){const c=classic.cardById(id);if(c?.kind!=='pokemon')continue;const m=synergy.metadata(c);const missing=[...m.requiredPartnerNames,...m.requiredTrainerNames].filter(n=>!finalNames.has(n));if(missing.length)plan.warnings.push(`${c.name}: missing engine dependency ${missing.join(', ')}.`);}
+
  const notes=plan.warnings.map(message=>({message}));
  if(specialPayoffMons.length&&!cards.map(classic.cardById).some(payoffEnergy))notes.push({message:'This deck contains a Special Energy-dependent Ability but no compatible Special Energy was added. Select additional owned sets containing usable Special Energy to activate it.'});
  for(const [,type] of xy5HandEnergyNeeds){
