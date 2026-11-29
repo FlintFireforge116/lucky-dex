@@ -535,6 +535,51 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-15",
+    "number": "15",
+    "name": "Revavroom ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/15.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/15_hires.png",
+    "hp": 280,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Varoom",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Accelerator Flash",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "20+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 120 more damage."
+      },
+      {
+        "name": "Shattering Speed",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal"
+        ],
+        "damage": "250",
+        "text": "Discard this Pokémon and all attached cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-16",
     "number": "16",
     "name": "Drowzee",
@@ -608,6 +653,87 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6pt5-19",
+    "number": "19",
+    "name": "Dusclops",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/19.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/19_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Duskull",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cursed Blast",
+        "text": "Once during your turn, you may put 5 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-20",
+    "number": "20",
+    "name": "Dusknoir",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/20.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/20_hires.png",
+    "hp": 160,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Dusclops",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Shadow Bind",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cursed Blast",
+        "text": "Once during your turn, you may put 13 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6pt5-22",
@@ -1111,6 +1237,92 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-36",
+    "number": "36",
+    "name": "Okidogi ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/36.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/36_hires.png",
+    "hp": 250,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poisonous Musculature",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Darkness Energy cards and attach them to this Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, this Pokémon is now Poisoned."
+      },
+      {
+        "name": "Chain-Crazed",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "If this Pokémon is Poisoned, this attack does 130 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-38",
+    "number": "38",
+    "name": "Fezandipiti ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/38.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/38_hires.png",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cruel Arrow",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 100 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flip the Script",
+        "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-41",
     "number": "41",
     "name": "Cufant",
@@ -1468,6 +1680,23 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-55",
+    "number": "55",
+    "name": "Binding Mochi",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/55.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/55_hires.png",
+    "rules": [
+      "Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+      "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+    ]
+  },
+  {
     "id": "sv6pt5-57",
     "number": "57",
     "name": "Colress's Tenacity",
@@ -1696,6 +1925,87 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6pt5-69",
+    "number": "69",
+    "name": "Dusclops",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/69.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/69_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Duskull",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cursed Blast",
+        "text": "Once during your turn, you may put 5 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-70",
+    "number": "70",
+    "name": "Dusknoir",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/70.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/70_hires.png",
+    "hp": 160,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Dusclops",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Shadow Bind",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cursed Blast",
+        "text": "Once during your turn, you may put 13 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv6pt5-72",
@@ -2033,6 +2343,137 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-81",
+    "number": "81",
+    "name": "Revavroom ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/81.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/81_hires.png",
+    "hp": 280,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Varoom",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Accelerator Flash",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "20+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 120 more damage."
+      },
+      {
+        "name": "Shattering Speed",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal"
+        ],
+        "damage": "250",
+        "text": "Discard this Pokémon and all attached cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-82",
+    "number": "82",
+    "name": "Okidogi ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/82.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/82_hires.png",
+    "hp": 250,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poisonous Musculature",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Darkness Energy cards and attach them to this Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, this Pokémon is now Poisoned."
+      },
+      {
+        "name": "Chain-Crazed",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "If this Pokémon is Poisoned, this attack does 130 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-84",
+    "number": "84",
+    "name": "Fezandipiti ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/84.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/84_hires.png",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cruel Arrow",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 100 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flip the Script",
+        "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-87",
     "number": "87",
     "name": "Colress's Tenacity",
@@ -2062,6 +2503,92 @@
     "rules": [
       "Your opponent discards cards from their hand until they have 3 cards in their hand.",
       "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-90",
+    "number": "90",
+    "name": "Okidogi ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/90.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/90_hires.png",
+    "hp": 250,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poisonous Musculature",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Darkness Energy cards and attach them to this Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, this Pokémon is now Poisoned."
+      },
+      {
+        "name": "Chain-Crazed",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "If this Pokémon is Poisoned, this attack does 130 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-92",
+    "number": "92",
+    "name": "Fezandipiti ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/92.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/92_hires.png",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cruel Arrow",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 100 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flip the Script",
+        "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
+        "type": "Ability"
+      }
     ]
   },
   {

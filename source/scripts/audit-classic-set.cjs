@@ -304,6 +304,8 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv6pt5'&&card.name==="Xerosic's Machinations")for(let i=0;i<6;i++)s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6pt5-1',uid:'audit-xerosic-'+i});
     if(card.setId==='sv6pt5'&&card.name==="Colress's Tenacity"){s.sides[side].deck.unshift({cardId:'sv6-149',uid:'audit-colress-stadium'},{cardId:'base1-98',uid:'audit-colress-energy'});}
     if(card.id==='sv6pt5-25')s.sides[side].hand.push({cardId:'base1-97',uid:'audit-ursaluna-energy'});
+    if(card.setId==='sv6pt5'&&card.name==='Fezandipiti ex')s.sides[side].lastKnockoutTurn=s.turnNumber-1;
+    if(card.setId==='sv6pt5'&&card.name==='Okidogi ex')s.sides[side].deck.unshift({cardId:'dp1-129',uid:'audit-okidogi-energy'});
     if(card.id==='sv6pt5-61')s.sides[side].discard.push({cardId:'sv6pt5-1',uid:'audit-night-target'});
     if(card.id==='sv6pt5-72')s.sides[side].bench[0].damage=30;
     if(card.id==='sv6-95')s.sides[side].bench[0].damage=30;
