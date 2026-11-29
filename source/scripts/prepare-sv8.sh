@@ -65,3 +65,5 @@ node --test tests/v07799-opponent-deck-difficulty.test.cjs
 node --test tests/v07800-attachment-ai.test.cjs
 
 node --test tests/v07801-acceleration-ai.test.cjs
+
+node --test tests/v07802-tier-battles.test.cjs
