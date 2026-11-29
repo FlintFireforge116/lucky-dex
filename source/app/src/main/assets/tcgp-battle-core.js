@@ -572,6 +572,7 @@
         if(!result.damageRules?.ignoreWeakness)damage=effects.attackDamageWithState(state,side,source,foeSide,target,damage,data.cardById,false,true,!!result.damageRules?.ignoreResistance);
         else damage=effects.outgoingAttackDamage(state,side,source,foeSide,damage+effects.swsh3ActiveDamageBonus(state,side,source,foeSide,target,data.cardById),data.cardById);
       }else if(damage>0)damage=effects.outgoingAttackDamage(state,side,source,foeSide,damage,data.cardById);
+      if(!result.damageRules?.ignoreEffects)damage=effects.sv7ImperviousDamage(state,foeSide,target,source,Math.max(0,damage-(target.cardId==='sv7-44'?effects.modifierAmount(state,foeSide,target,'damageReduction',data.cardById,source):0)),data.cardById);
       if(damage>0){target.damage=Number(target.damage||0)+damage;
         const attackEvent={attacker:source,damage,source:{side,attack:true,uid:source?.uid,cardId:source?.cardId}};
         triggerAbilities(state,'damagedByAttack',foeSide,target,attackEvent);
@@ -2502,24 +2503,25 @@
       delete defender.ex16FlygonShieldCount;
     }
 
-    if(state.format==='classic'&&damage>0&&!result.damageRules?.ignoreEffects&&!effects.abilitiesSuppressed(state,foeSide,defender,data.cardById)){
+    if(state.format==='classic'&&damage>0&&!effects.abilitiesSuppressed(state,foeSide,defender,data.cardById)){
       if(defender.cardId==='dp3-11'){
         const heads=flipTurnCoin(state,foeSide);state.log.push({type:'coin',side:foeSide,reason:'Cotton Spore',heads,results:[heads]});if(heads)damage=0;
       }
-      if(defender.cardId==='dp3-109'&&(s.active.specialEnergy||[]).length)damage=0;
+      if(defender.cardId==='dp3-109'&&(attacker.specialEnergy||[]).length)damage=0;
       if(defender.cardId==='dp3-52'){
         const basics=Object.keys(defender.energy||{}).filter(t=>Number(defender.energy[t])>0);
-        if(basics.some(t=>effects.effectiveTypes(state,side,s.active,data.cardById).includes(t)))damage=Math.max(0,damage-40);
+        if(basics.some(t=>effects.effectiveTypes(state,side,attacker,data.cardById).includes(t)))damage=Math.max(0,damage-40);
       }
       if(Number(defender.dp3ProtectUntil||0)>=state.turnNumber||Number(defender.dp3DigTrapUntil||0)>=state.turnNumber)damage=0;
       if(Number(defender.dp3MegatonShieldUntil||0)>=state.turnNumber)damage=Math.max(0,damage-40);
     }
     if(state.format==='classic'&&defender.cardId==='pl4-69'&&damage>0&&damage<=30&&
-       Number(defender.pl4HardenUntil||0)>=Number(state.turnNumber)&&!result.damageRules?.ignoreEffects){
+       Number(defender.pl4HardenUntil||0)>=Number(state.turnNumber)){
       state.log.push({type:'pl4HardenPrevent',side:foeSide,prevented:damage});damage=0;
     }
-    if(!result.damageRules?.ignoreEffects)damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
+    damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
     damage=effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById);
+    damage=effects.sv7ImperviousDamage(state,foeSide,defender,attacker,damage,data.cardById);
     defender.damage=Number(defender.damage||0)+damage;
     if(state.format==='classic'&&damage>0)for(const ref of activeToolsOf(state,defender))if(ref.cardId==='dp6-129')ref.dp6BubbleCoatDamagedTurn=state.turnNumber;if(damage>0)effects.florioReactToAttackDamage?.(state,foeSide,defender,side,attacker,damage,data.cardById,random);
     if(state.format==='classic'&&damage>0&&defender.cardId==='dp2-61'&&Number(defender.dp2SpikeArmorUntil||0)>=state.turnNumber){attacker.damage=Number(attacker.damage||0)+40;state.log.push({type:'dp2SpikeArmor',side:foeSide,target:attacker.cardId,amount:40});}if(damage>0)defender.lastDamageSource={side,uid:attacker.uid,cardId:attacker.cardId,attack:true,turn:state.turnNumber,damage,damageKo:Number(defender.damage)>=maxHp(state,foeSide,defender)};
@@ -2531,11 +2533,11 @@
         state.log.push({type:'spikyShield',side:foeSide,amount:30,sourceUid:defender.uid});
       }
       // Sun & Moon Poison Barb is a reactive Tool, not an Ability.
-      if(state.format==='classic'&&damage>0&&defender===foe.active&&s.active&&
+      if(state.format==='classic'&&damage>0&&defender===foe.active&&attacker&&
           activeToolsOf(state,defender).some(ref=>ref.cardId==='sm1-124')&&
-          !effects.statusIsPrevented(state,s.active,data.cardById,'poison')){
-        s.active.conditions={...(s.active.conditions||{}),poison:{amount:10}};
-        state.log.push({type:'sm1PoisonBarb',side:foeSide,attackerUid:s.active.uid});
+          !effects.statusIsPrevented(state,attacker,data.cardById,'poison')){
+        attacker.conditions={...(attacker.conditions||{}),poison:{amount:10}};
+        state.log.push({type:'sm1PoisonBarb',side:foeSide,attackerUid:attacker.uid});
       }
       if(damage>0&&defender.retaliate&&(defender.retaliate.expiresTurn==null||state.turnNumber<=defender.retaliate.expiresTurn)&&(!defender.retaliate.sm10Counters||!effects.metalGogglesActive(state,side,attacker,data.cardById))){const amount=defender.retaliate.reflectActual?damage:Number(defender.retaliate.amount||0);attacker.damage=Number(attacker.damage||0)+amount;state.log.push({type:'retaliate',side:foeSide,amount,cardId:defender.cardId});}
     state.log.push({type:'attack',side,cardId:attacker.cardId,attack:attackName,damage,target:'active',repeat:true});ss.lastAttackName=attackName;ss.lastAttackTurn=state.turnNumber;ss.lastAttackCardId=attacker.cardId;ss.lastAttackUid=attacker.uid;ss.attackCounts=ss.attackCounts||{};ss.attackCounts[attackName]=Number(ss.attackCounts[attackName]||0)+1;attacker.attackUseCount=Number(attacker.attackUseCount||0)+1;
@@ -4948,7 +4950,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(!kartenvoy&&state.format==='classic'&&defender.cardId==='pl4-69'&&damage>0&&damage<=30&&Number(defender.pl4HardenUntil||0)>=Number(state.turnNumber))damage=0;
     if(attack.effect?.sv7Goad&&!matched.sv7GoadSwitched)damage=0;
     if(!result.damageRules?.ignoreEffects)damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
-    if(!result.damageRules?.ignoreEffects)damage=effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById);
+    if(!result.damageRules?.ignoreEffects)damage=effects.sv7ImperviousDamage(state,foeSide,defender,attacker,effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById),data.cardById);
     defender.damage=Number(defender.damage||0)+damage;
     // Bastiodon Counter Head returns exactly the actual attack damage as
     // damage counters, even when Bastiodon is knocked out by that hit.
