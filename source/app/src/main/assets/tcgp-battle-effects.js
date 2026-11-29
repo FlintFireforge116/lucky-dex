@@ -675,6 +675,7 @@
   function sm8TrainerProtected(ctx,slot,trainer){
     if(!slot||!trainer||!['Item','Supporter'].includes(trainer.trainerType))return false;
     const board=other(ctx);if(!pokemonOn(board).includes(slot))return false;
+    if(trainer.trainerType==='Supporter'&&board.active?.cardId==='sv7-76'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,board.active,ctx.cardById))return true;
     if(['sv6pt5-45','sv6pt5-77'].includes(slot.cardId)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(trainer.trainerType==='Supporter'&&['VSTAR','VMAX'].includes(ctx.cardById(slot.cardId)?.stage)&&activeToolsOf(ctx.state,slot,ctx.cardById).some(r=>['swsh12-160','swsh12-214'].includes(r.cardId)))return true;
     if(trainer.trainerType==='Supporter'&&board.bench.includes(slot)){
@@ -25913,8 +25914,9 @@ if(limit>1&&available().length)ask({kind:'option',options:available().map(x=>x.l
       }
       case 'forceOpponentSwitch':{
         const ss=other(ctx);if(!ss.active||!ss.bench.length||protectedFromEffects(ss.active,ctx))break;
-        if(ctx.resolvingChoice&&ctx.action?.choiceTarget==='bench'){const incoming=ss.bench.find(p=>p&&Number(p.benchSlot)===Number(ctx.action.choiceBenchIndex));if(!incoming||(effect.chooseBy==='attacker'&&protectedFromEffects(incoming,ctx)))break;switchPokemon(ss,ctx.action.choiceBenchIndex,ctx.state);log({type:'switch',chosenBy:effect.chooseBy==='attacker'?ctx.side:ctx.foeSide});break;}
-        if(typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'switchBench',side:effect.chooseBy==='attacker'?'self':'opponent',selectionSide:ctx.foeSide,effect});break;
+        const candidates=ss.bench.filter(p=>p&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById)&&!(effect.chooseBy==='attacker'&&protectedFromEffects(p,ctx)));if(!candidates.length)break;
+        if(ctx.resolvingChoice&&ctx.action?.choiceTarget==='bench'){const incoming=ss.bench.find(p=>p&&Number(p.benchSlot)===Number(ctx.action.choiceBenchIndex));if(!incoming||!candidates.includes(incoming))break;switchPokemon(ss,ctx.action.choiceBenchIndex,ctx.state);log({type:'switch',chosenBy:effect.chooseBy==='attacker'?ctx.side:ctx.foeSide});break;}
+        if(typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'switchBench',side:effect.chooseBy==='attacker'?'self':'opponent',selectionSide:ctx.foeSide,allowedUids:candidates.map(p=>p.uid),optional:!!effect.optional,effect});break;
       }
       case 'revealHand':{const ss=effect.side==='self'?own(ctx):other(ctx);let refs=ss.hand.slice();if(effect.random){const n=Math.min(refs.length,Math.max(0,Number(effect.random)||0)),pool=refs.slice();refs=[];for(let i=0;i<n&&pool.length;i++){const index=Math.floor(ctx.random(ctx.state)*pool.length);refs.push(...pool.splice(index,1));}}log({type:'revealHand',revealedSide:effect.side||'opponent',cards:refs.map(r=>r.cardId)});break;}
       case 'peek':{
@@ -26467,11 +26469,11 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           // a yes/no choice. That wrapper deliberately resets resolvingChoice,
           // so a Bench selection must depend on whether an actual target was
           // provided, not on the resolution flag. Never silently do nothing.
-          if(side.bench.length&&typeof ctx.requestChoice==='function')
-            ctx.requestChoice({kind:'switchBench',side:'self',selectionSide:effect.side==='opponent'?ctx.foeSide:ctx.side,effect});
+          if(side.bench.some(p=>p&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&typeof ctx.requestChoice==='function')
+            ctx.requestChoice({kind:'switchBench',side:'self',selectionSide:effect.side==='opponent'?ctx.foeSide:ctx.side,filter:effect.filter,effect});
           break;
         }
-        if(switchPokemon(side,index,ctx.state))log({type:'switch'});break;
+        if(side.bench.some(p=>p&&Number(p.benchSlot)===Number(index)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&switchPokemon(side,index,ctx.state))log({type:'switch'});break;
       }
       case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
         if(s===other(ctx).active){if(ctx.isAbility){s.sm10AbilityConditions=s.sm10AbilityConditions||{};s.sm10AbilityConditions[effect.status]=JSON.stringify(s.conditions[effect.status]);}else if(s.sm10AbilityConditions)delete s.sm10AbilityConditions[effect.status];}

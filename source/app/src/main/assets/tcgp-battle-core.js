@@ -727,6 +727,19 @@
     if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource===ss.active&&meta.source?.side!==side&&meta.attacker&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Fire')&&activeToolsOf(state,onlySource).some(r=>data.cardById(r.cardId)?.effect?.rule==='swsh2BurningScarf')){
       effects.applyEffect({type:'status',target:'opponentActive',status:'burn'},{...effectContext(state,side,{},onlySource)});
     }
+    if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource&&meta.source?.side!==side&&meta.attacker){
+      const attacker=meta.attacker,attackerSide=meta.source.side;
+      if(!effects.metalGogglesActive(state,attackerSide,attacker,data.cardById)){
+        if(['sv7-110','sv7-162'].includes(onlySource.cardId)&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById)&&!effects.guardianOfLove(state,attackerSide,attacker,data.cardById)){
+          const energy=effectiveEnergy(state,side,onlySource),n=Number(energy.Metal||0)+Number(energy.Miracle||0)+Number(energy.Rainbow||0)+(energy.__sm5UnitCards||[]).filter(types=>types.includes('Metal')).length;if(n>0){attacker.damage=Number(attacker.damage||0)+20*n;state.log.push({type:'sv7PummelingPayback',side,amount:20*n});}
+        }
+        if(onlySource===ss.active)for(const ref of activeToolsOf(state,onlySource).filter(r=>r.cardId==='sv7-134')){
+          attacker.damage=Number(attacker.damage||0)+120;
+          if(onlySource.tool?.uid===ref.uid)onlySource.tool=onlySource.extraTools?.shift()||null;else onlySource.extraTools=(onlySource.extraTools||[]).filter(r=>r.uid!==ref.uid);
+          ss.discard.push(ref);state.log.push({type:'sv7DeluxeBomb',side,amount:120});
+        }
+      }
+    }
     // Rugged Helmet queues the defending controller's choice before KO.
     if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource===ss.active&&meta.source?.side!==side&&meta.attacker){
       for(const tool of activeToolsOf(state,onlySource).filter(r=>r.cardId==='sv6-150'))(state.swsh1SnapTrapQueue||(state.swsh1SnapTrapQueue=[])).push({owner:side,sourceUid:onlySource.uid,attackerSide:meta.source.side,attackerUid:meta.attacker.uid,kind:'sv6HandheldFan'});

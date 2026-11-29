@@ -76,6 +76,46 @@
     "abilities": []
   },
   {
+    "id": "sv7-3",
+    "number": "3",
+    "name": "Ledian",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/3.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/3_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Ledyba",
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Swift",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Glittering Star Pattern",
+        "type": "Ability",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon that has 90 HP or less remaining to the Active Spot."
+      }
+    ]
+  },
+  {
     "id": "sv7-4",
     "number": "4",
     "name": "Celebi",
@@ -194,6 +234,39 @@
         ],
         "damage": "130-",
         "text": "This attack does 10 less damage for each damage counter on this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-8",
+    "number": "8",
+    "name": "Mow Rotom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv7/8.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/8_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reaping Dash",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Before doing damage, discard all Pokémon Tools and Special Energy from your opponent's Active Pokémon."
       }
     ],
     "abilities": []
@@ -703,6 +776,50 @@
     "abilities": []
   },
   {
+    "id": "sv7-24",
+    "number": "24",
+    "name": "Salazzle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/24.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/24_hires.png",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Salandit",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sudden Scorching",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Your opponent discards a card from their hand. If this Pokémon evolved from Salandit during this turn, your opponent discards 2 more cards."
+      },
+      {
+        "name": "Flamethrower",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-25",
     "number": "25",
     "name": "Turtonator",
@@ -1130,6 +1247,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-38",
+    "number": "38",
+    "name": "Carracosta",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/38.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/38_hires.png",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Tirtouga",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tidal Wave",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "150",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Primal Knowledge",
+        "type": "Ability",
+        "text": "Attacks used by your Pokémon do 30 more damage to your opponent's Active Evolution Pokémon (before applying Weakness and Resistance)."
+      }
+    ]
   },
   {
     "id": "sv7-39",
@@ -1582,6 +1739,50 @@
         ],
         "damage": "",
         "text": "Search your deck for up to 3 Charjabug and put them onto your Bench. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv7-53",
+    "number": "53",
+    "name": "Vikavolt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv7/53.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/53_hires.png",
+    "hp": 160,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Charjabug",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Volt Switch",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "90",
+        "text": "Switch this Pokémon with 1 of your Benched Lightning Pokémon."
+      },
+      {
+        "name": "Sparking Strike",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "240",
+        "text": ""
       }
     ],
     "abilities": []
@@ -2233,6 +2434,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-76",
+    "number": "76",
+    "name": "Rhyperior",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/76.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/76_hires.png",
+    "hp": 200,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Rhydon",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Drill Run",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "180",
+        "text": "Discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wide Wall",
+        "type": "Ability",
+        "text": "As long as this Pokémon is in the Active Spot, whenever your opponent plays a Supporter card from their hand, prevent all effects of that card done to all of your Pokémon."
+      }
+    ]
   },
   {
     "id": "sv7-77",
@@ -3423,6 +3665,49 @@
     "abilities": []
   },
   {
+    "id": "sv7-110",
+    "number": "110",
+    "name": "Orthworm ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv7/110.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/110_hires.png",
+    "hp": 220,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Rock Tomb",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Pummeling Payback",
+        "type": "Ability",
+        "text": "If this Pokémon is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon for each Metal Energy attached to this Pokémon."
+      }
+    ]
+  },
+  {
     "id": "sv7-111",
     "number": "111",
     "name": "Raging Bolt",
@@ -4105,6 +4390,24 @@
     "abilities": []
   },
   {
+    "id": "sv7-134",
+    "number": "134",
+    "name": "Deluxe Bomb",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv7/134.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/134_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card.",
+      "You may attach any number of Pokémon Tools during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
     "id": "sv7-137",
     "number": "137",
     "name": "Gravity Gemstone",
@@ -4185,6 +4488,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-144",
+    "number": "144",
+    "name": "Ledian",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv7/144.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/144_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Ledyba",
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Swift",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Glittering Star Pattern",
+        "type": "Ability",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon that has 90 HP or less remaining to the Active Spot."
+      }
+    ]
   },
   {
     "id": "sv7-146",
@@ -4765,6 +5108,49 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv7-162",
+    "number": "162",
+    "name": "Orthworm ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv7/162.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/162_hires.png",
+    "hp": 220,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Rock Tomb",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Pummeling Payback",
+        "type": "Ability",
+        "text": "If this Pokémon is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon for each Metal Energy attached to this Pokémon."
+      }
+    ]
   },
   {
     "id": "sv7-165",
