@@ -57,3 +57,5 @@ node --test tests/v07795-deck-battle-audit.test.cjs
 node --test tests/v07796-opening-board.test.cjs
 
 node --test tests/v07797-opening-parent.test.cjs
+
+node --test tests/v07798-setup-attack-ai.test.cjs

@@ -424,8 +424,23 @@
   // projection: the anonymous deck contains no searchable Basic Pokémon.
   // Those actions need a heuristic, not an exception that freezes the CPU.
   // Do not inspect the hidden real deck as a workaround.
+  // Direct Basic deployment is invisible in the masked-deck projection.
+  // Reward the opportunity (not guaranteed targets), especially with no backup.
+  // No hidden deck inspection, no new legality rule and no print/era preference.
+  function benchSetupAttackBonus(action,position,side){
+    if(position.format!=='classic'||position.phase!=='battle'||action.type!=='attack')return 0;
+    const board=position.sides[side],source=board.active;
+    if(!source||action.sourceUid&&action.sourceUid!==source.uid)return 0;
+    const attack=data.cardById(action.attackCardId||source.cardId)?.attacks?.[action.attackIndex],e=attack?.effect;
+    if(e?.type!=='benchFromDeck'||e.filter?.kind!=='pokemon'||e.filter?.stage!=='Basic')return 0;
+    const count=board.bench.filter(Boolean).length,space=Math.max(0,Number(board.benchLimit??3)-count);
+    const n=Math.min(space,board.deck.length,Number(e.amount||0));
+    if(n<=0||count>=2)return 0;
+    // A guaranteed legal KO still dominates this modest positional bonus.
+    return n*(count===0?24:10);
+  }
   function actionBonus(action,position,side,level){
-    let bonus=0;
+    let bonus=benchSetupAttackBonus(action,position,side);
     if(action.type==='attach'||action.type==='attachSpecial')bonus+=attachScore(action,position,side)*.12;
     if(action.type==='evolve')bonus+=4;
     if(action.type==='trainer'){
@@ -1081,7 +1096,13 @@
       return legal.find(a=>a.choiceSkip===true&&pending.optional===true)||legal[0];
     }
     if(level===0)return legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action;
-    const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level)).sort((a,b)=>b.score-a.score);
+    const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level));
+    // Prize selection may leave a lethal attack in effectChoice rather than
+    // finished. Never let the setup bonus outrank a projected opposing KO.
+    if(ranked.some(c=>c.action.type==='attack'&&c.next?.log?.some(e=>e.type==='ko'&&e.side===foeOf(side)))){
+      for(const c of ranked)c.score-=benchSetupAttackBonus(c.action,position,side);
+    }
+    ranked.sort((a,b)=>b.score-a.score);
     // Expert scores short sequences with the real action engine: e.g. damage boost
     // before the winning attack, draw before attachment, switch before a useful KO.
     if(level===3&&ranked[0].score<1000000){
@@ -1128,5 +1149,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage}};
+  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus}};
 });

@@ -21,7 +21,7 @@ function actingSide(state){return state.phase==='effectChoice'?state.choiceSide:
 function simulate(pair,fixture,{difficulty='Intermediate',maxActions=1200,maxTurnActions=100,engine=core,policy=ai}={}){
  const {competitiveSide,firstSide,seed}=fixture;const styleFor=side=>side===competitiveSide?'competitive':'random';
  const rows=Object.fromEntries(sides.map(side=>[side,pair[styleFor(side)]]));
- const metrics=Object.fromEntries(sides.map(side=>[side,{openingBoardSize:null,firstReadyOwnTurn:null,firstAttackOwnTurn:null,firstAnchorInPlayOwnTurn:null,firstAnchorAttackOwnTurn:null,attacks:0,trainerPlays:0,trainerPrintsPlayed:[],trainerPrintsNotPlayed:[],trainerPrintsSeenInHand:[],trainerPrintsSeenButNotPlayed:[],turns:0}]));
+ const metrics=Object.fromEntries(sides.map(side=>[side,{openingBoardSize:null,firstReadyOwnTurn:null,firstAttackOwnTurn:null,firstAnchorInPlayOwnTurn:null,firstAnchorAttackOwnTurn:null,attacks:0,basicDeploymentAttacks:0,trainerPlays:0,trainerPrintsPlayed:[],trainerPrintsNotPlayed:[],trainerPrintsSeenInHand:[],trainerPrintsSeenButNotPlayed:[],turns:0}]));
  let state,actions=0,turnActions=0,lastTurn=-1,status='error',error=null,actualFirstSide=null;
  try{
   state=engine.createBattle({format:'classic',playerDeck:deck(rows.player),opponentDeck:deck(rows.opponent),playerEnergyTypes:rows.player.energy,opponentEnergyTypes:rows.opponent.energy,firstSide,seed,manualPlayerSetup:false});actualFirstSide=state.firstSide;
@@ -47,7 +47,7 @@ function simulate(pair,fixture,{difficulty='Intermediate',maxActions=1200,maxTur
  const ownTurns={player:0,opponent:0};
  for(const e of state?.log||[]){const m=metrics[e.side];if(!m)continue;
   if(e.type==='turn')ownTurns[e.side]++;
-  if(e.type==='attack'){m.attacks++;if(m.firstAttackOwnTurn===null)m.firstAttackOwnTurn=ownTurns[e.side];if(e.cardId===rows[e.side].anchorId&&m.firstAnchorAttackOwnTurn===null)m.firstAnchorAttackOwnTurn=ownTurns[e.side];}
+  if(e.type==='attack'){m.attacks++;const attack=C.cardById(e.cardId)?.attacks?.find(a=>a.name===e.attack);if(attack?.effect?.type==='benchFromDeck'&&attack.effect.filter?.kind==='pokemon'&&attack.effect.filter?.stage==='Basic')m.basicDeploymentAttacks++;if(m.firstAttackOwnTurn===null)m.firstAttackOwnTurn=ownTurns[e.side];if(e.cardId===rows[e.side].anchorId&&m.firstAnchorAttackOwnTurn===null)m.firstAnchorAttackOwnTurn=ownTurns[e.side];}
   if(e.type==='trainer'){m.trainerPlays++;if(!m.trainerPrintsPlayed.includes(e.cardId))m.trainerPrintsPlayed.push(e.cardId);}
  }
  for(const side of sides){const m=metrics[side],b=state?.sides?.[side];m.turns=b?.turnCount??0;m.prizesRemaining=b?.prizes?.length??null;if(b){if(m.firstAnchorInPlayOwnTurn===null&&[b.active,...b.bench].some(p=>p?.cardId===rows[side].anchorId))m.firstAnchorInPlayOwnTurn=b.turnCount;for(const ref of b.hand)if(C.cardById(ref.cardId)?.kind==='trainer'&&!m.trainerPrintsSeenInHand.includes(ref.cardId))m.trainerPrintsSeenInHand.push(ref.cardId);}m.trainerPrintsNotPlayed=rows[side].selected.filter(c=>C.cardById(c.id)?.kind==='trainer'&&!m.trainerPrintsPlayed.includes(c.id)).map(c=>c.id);m.trainerPrintsSeenButNotPlayed=m.trainerPrintsSeenInHand.filter(id=>!m.trainerPrintsPlayed.includes(id));}
