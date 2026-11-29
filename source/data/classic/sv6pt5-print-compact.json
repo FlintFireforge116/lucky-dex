@@ -2271,6 +2271,24 @@
     ]
   },
   {
+    "id": "sv6pt5-60",
+    "number": "60",
+    "name": "Neutralization Zone",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/60.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/60_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Prevent all damage done to Pokémon that don't have a Rule Box (both yours and your opponent's) by attacks from the opponent's Pokémon ex and Pokémon V. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)    This card can't be put into your hand or deck from the discard pile.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
+  },
+  {
     "id": "sv6pt5-61",
     "number": "61",
     "name": "Night Stretcher",
@@ -2283,6 +2301,24 @@
     "imageLarge": "https://images.pokemontcg.io/sv6pt5/61_hires.png",
     "rules": [
       "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-62",
+    "number": "62",
+    "name": "Poké Vital A",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/62.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/62_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Heal 150 damage from 1 of your Pokémon.    This card can't be put into your hand or deck from the discard pile.",
       "You may play any number of Item cards during your turn."
     ]
   },

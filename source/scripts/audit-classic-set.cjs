@@ -312,6 +312,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='sv6pt5'&&card.name==='Fezandipiti ex')s.sides[side].lastKnockoutTurn=s.turnNumber-1;
     if(card.setId==='sv6pt5'&&card.name==='Okidogi ex')s.sides[side].deck.unshift({cardId:'dp1-129',uid:'audit-okidogi-energy'});
     if(card.id==='sv6pt5-61')s.sides[side].discard.push({cardId:'sv6pt5-1',uid:'audit-night-target'});
+    if(card.id==='sv6pt5-62')s.sides[side].active.damage=40;
     if(card.id==='sv6pt5-72')s.sides[side].bench[0].damage=30;
     if(card.id==='sv6-95')s.sides[side].bench[0].damage=30;
     if(card.id==='sv6-72')s.sides[side].energyDiscard={Lightning:2};
