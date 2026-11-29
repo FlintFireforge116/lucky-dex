@@ -10,7 +10,8 @@
     "energy": 208,
     "withRoutes": 1496,
     "withOwnerContract": 24,
-    "trainerWithoutRoles": 617,
+    "withTargetContract": 137,
+    "trainerWithoutRoles": 569,
     "nontrivialWithoutRoutes": 12067
   },
   "sets": {
@@ -20,7 +21,7 @@
       "trainer": 26,
       "energy": 1,
       "withRoutes": 15,
-      "trainerWithoutRoles": 5,
+      "trainerWithoutRoles": 4,
       "nontrivialWithoutRoutes": 70
     },
     "base2": {
@@ -56,7 +57,7 @@
       "trainer": 9,
       "energy": 2,
       "withRoutes": 13,
-      "trainerWithoutRoles": 2,
+      "trainerWithoutRoles": 1,
       "nontrivialWithoutRoutes": 88
     },
     "bw1": {
@@ -83,7 +84,7 @@
       "trainer": 7,
       "energy": 0,
       "withRoutes": 5,
-      "trainerWithoutRoles": 2,
+      "trainerWithoutRoles": 1,
       "nontrivialWithoutRoutes": 83
     },
     "bw3": {
@@ -110,7 +111,7 @@
       "trainer": 13,
       "energy": 0,
       "withRoutes": 11,
-      "trainerWithoutRoles": 5,
+      "trainerWithoutRoles": 4,
       "nontrivialWithoutRoutes": 89
     },
     "bw6": {
@@ -128,7 +129,7 @@
       "trainer": 18,
       "energy": 0,
       "withRoutes": 16,
-      "trainerWithoutRoles": 7,
+      "trainerWithoutRoles": 6,
       "nontrivialWithoutRoutes": 116
     },
     "bw8": {
@@ -200,7 +201,7 @@
       "trainer": 10,
       "energy": 3,
       "withRoutes": 8,
-      "trainerWithoutRoles": 6,
+      "trainerWithoutRoles": 4,
       "nontrivialWithoutRoutes": 110
     },
     "dp3": {
@@ -218,7 +219,7 @@
       "trainer": 6,
       "energy": 0,
       "withRoutes": 6,
-      "trainerWithoutRoles": 1,
+      "trainerWithoutRoles": 0,
       "nontrivialWithoutRoutes": 97
     },
     "dp5": {
@@ -227,7 +228,7 @@
       "trainer": 13,
       "energy": 5,
       "withRoutes": 12,
-      "trainerWithoutRoles": 6,
+      "trainerWithoutRoles": 4,
       "nontrivialWithoutRoutes": 80
     },
     "dp6": {
@@ -272,7 +273,7 @@
       "trainer": 23,
       "energy": 3,
       "withRoutes": 12,
-      "trainerWithoutRoles": 16,
+      "trainerWithoutRoles": 15,
       "nontrivialWithoutRoutes": 167
     },
     "ex1": {
@@ -551,7 +552,7 @@
       "trainer": 30,
       "energy": 13,
       "withRoutes": 23,
-      "trainerWithoutRoles": 6,
+      "trainerWithoutRoles": 4,
       "nontrivialWithoutRoutes": 125
     },
     "sm10": {
@@ -596,7 +597,7 @@
       "trainer": 28,
       "energy": 4,
       "withRoutes": 32,
-      "trainerWithoutRoles": 6,
+      "trainerWithoutRoles": 5,
       "nontrivialWithoutRoutes": 134
     },
     "sm3": {
@@ -623,7 +624,7 @@
       "trainer": 36,
       "energy": 5,
       "withRoutes": 22,
-      "trainerWithoutRoles": 7,
+      "trainerWithoutRoles": 5,
       "nontrivialWithoutRoutes": 144
     },
     "sm6": {
@@ -632,7 +633,7 @@
       "trainer": 27,
       "energy": 3,
       "withRoutes": 23,
-      "trainerWithoutRoles": 9,
+      "trainerWithoutRoles": 7,
       "nontrivialWithoutRoutes": 118
     },
     "sm7": {
@@ -641,7 +642,7 @@
       "trainer": 43,
       "energy": 2,
       "withRoutes": 11,
-      "trainerWithoutRoles": 16,
+      "trainerWithoutRoles": 14,
       "nontrivialWithoutRoutes": 167
     },
     "sm75": {
@@ -704,7 +705,7 @@
       "trainer": 47,
       "energy": 0,
       "withRoutes": 26,
-      "trainerWithoutRoles": 11,
+      "trainerWithoutRoles": 9,
       "nontrivialWithoutRoutes": 190
     },
     "sv2": {
@@ -740,7 +741,7 @@
       "trainer": 42,
       "energy": 2,
       "withRoutes": 34,
-      "trainerWithoutRoles": 12,
+      "trainerWithoutRoles": 6,
       "nontrivialWithoutRoutes": 214
     },
     "sv4pt5": {
@@ -749,7 +750,7 @@
       "trainer": 26,
       "energy": 0,
       "withRoutes": 23,
-      "trainerWithoutRoles": 1,
+      "trainerWithoutRoles": 0,
       "nontrivialWithoutRoutes": 199
     },
     "sv5": {
@@ -767,7 +768,7 @@
       "trainer": 38,
       "energy": 3,
       "withRoutes": 33,
-      "trainerWithoutRoles": 9,
+      "trainerWithoutRoles": 8,
       "nontrivialWithoutRoutes": 172
     },
     "sv6pt5": {
@@ -785,7 +786,7 @@
       "trainer": 22,
       "energy": 0,
       "withRoutes": 18,
-      "trainerWithoutRoles": 6,
+      "trainerWithoutRoles": 3,
       "nontrivialWithoutRoutes": 114
     },
     "sv8": {
@@ -794,7 +795,7 @@
       "trainer": 43,
       "energy": 2,
       "withRoutes": 35,
-      "trainerWithoutRoles": 12,
+      "trainerWithoutRoles": 11,
       "nontrivialWithoutRoutes": 190
     },
     "swsh1": {
@@ -803,7 +804,7 @@
       "trainer": 42,
       "energy": 1,
       "withRoutes": 45,
-      "trainerWithoutRoles": 9,
+      "trainerWithoutRoles": 8,
       "nontrivialWithoutRoutes": 138
     },
     "swsh10": {
@@ -839,7 +840,7 @@
       "trainer": 29,
       "energy": 8,
       "withRoutes": 16,
-      "trainerWithoutRoles": 8,
+      "trainerWithoutRoles": 6,
       "nontrivialWithoutRoutes": 119
     },
     "swsh12pt5gg": {
@@ -857,7 +858,7 @@
       "trainer": 28,
       "energy": 5,
       "withRoutes": 38,
-      "trainerWithoutRoles": 7,
+      "trainerWithoutRoles": 5,
       "nontrivialWithoutRoutes": 152
     },
     "swsh3": {
@@ -884,7 +885,7 @@
       "trainer": 33,
       "energy": 4,
       "withRoutes": 31,
-      "trainerWithoutRoles": 12,
+      "trainerWithoutRoles": 9,
       "nontrivialWithoutRoutes": 150
     },
     "swsh45": {
@@ -911,7 +912,7 @@
       "trainer": 33,
       "energy": 4,
       "withRoutes": 17,
-      "trainerWithoutRoles": 10,
+      "trainerWithoutRoles": 7,
       "nontrivialWithoutRoutes": 141
     },
     "swsh6": {
@@ -920,7 +921,7 @@
       "trainer": 59,
       "energy": 6,
       "withRoutes": 33,
-      "trainerWithoutRoles": 22,
+      "trainerWithoutRoles": 19,
       "nontrivialWithoutRoutes": 176
     },
     "swsh7": {

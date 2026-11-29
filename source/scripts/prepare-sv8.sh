@@ -29,3 +29,5 @@ node --test tests/v07781-exhaustion-builder.test.cjs
 node --test tests/v07782-attack-copy-builder.test.cjs
 
 node --test tests/v07783-metadata-audit.test.cjs
+
+node --test tests/v07784-trainer-targets.test.cjs

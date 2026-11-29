@@ -2232,7 +2232,7 @@ function buildDeck(rows,options={}){
  const zoneLabel=finalEnergy.join(' / ');
  const label=specialist?`${specialist} · Basic Zone: ${zoneLabel}`:(requested.includes('Colorless')?`Colorless / ${zoneLabel}`:zoneLabel);
  const finalContext=synergy.context(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme,main);
- const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).ownerRequirement||synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
+ const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).ownerRequirement||synergy.metadata(c).trainerTargetRequirement||synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  plan.energyDemand=anchorDemand;

@@ -7,7 +7,7 @@ const S=require('../app/src/main/assets/tcg-deck-synergy.js');
 const ROUTES=['resourceRoutes','retreatPressure','defensiveRoutes','spreadRoutes','denialRoutes','exhaustionRoutes','copyRoutes'];
 const stable=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
 function inspect(cards=C.CARDS){
- const ids=new Set(),rows=[],sets={},handlers=new Map(),totals={catalogue:cards.length,eligible:0,excluded:0,pokemon:0,trainer:0,energy:0,withRoutes:0,withOwnerContract:0,trainerWithoutRoles:0,nontrivialWithoutRoutes:0};
+ const ids=new Set(),rows=[],sets={},handlers=new Map(),totals={catalogue:cards.length,eligible:0,excluded:0,pokemon:0,trainer:0,energy:0,withRoutes:0,withOwnerContract:0,withTargetContract:0,trainerWithoutRoles:0,nontrivialWithoutRoutes:0};
  for(const c of cards){
   if(!c.id||ids.has(c.id))throw Error('Missing or duplicate print ID: '+c.id);ids.add(c.id);
   if(!c.battleEnabled||c.deckEligible===false){totals.excluded++;continue;}
@@ -21,10 +21,11 @@ function inspect(cards=C.CARDS){
   const gaps=[];
   if(hasRoute){totals.withRoutes++;set.withRoutes++;}
   if(m.ownerRequirement)totals.withOwnerContract++;
+  if(m.trainerTargetRequirement)totals.withTargetContract++;
   if(c.kind==='trainer'&&!m.roles.length&&!m.inflicts.length&&!m.payoffs.length&&!hasRoute){totals.trainerWithoutRoles++;set.trainerWithoutRoles++;gaps.push('trainer-no-recognised-role');}
   if(nontrivial&&!hasRoute&&c.kind!=='energy'){totals.nontrivialWithoutRoutes++;set.nontrivialWithoutRoutes++;gaps.push('nontrivial-no-specialist-route');}
   for(const signature of signatures){const h=handlers.get(signature)||{prints:0,printsWithAnyRoute:0,reviewExamples:[]};h.prints++;if(hasRoute)h.printsWithAnyRoute++;else if(h.reviewExamples.length<3)h.reviewExamples.push(c.id);handlers.set(signature,h);}
-  rows.push({id:c.id,set:c.setId,kind:c.kind,name:c.name,stage:c.stage||null,roles:m.roles,inflicts:m.inflicts,payoffs:m.payoffs,traits:m.traits,attackCosts:m.attackCosts,ownerRequirement:m.ownerRequirement,requiredPartnerNames:m.requiredPartnerNames,requiredTrainerNames:m.requiredTrainerNames,requiredRecipientTraits:m.requiredRecipientTraits,requiredZoneTypes:m.requiredZoneTypes,routeCounts,metadata:m,signatures:[...signatures].sort(),gaps});
+  rows.push({id:c.id,set:c.setId,kind:c.kind,name:c.name,stage:c.stage||null,roles:m.roles,inflicts:m.inflicts,payoffs:m.payoffs,traits:m.traits,attackCosts:m.attackCosts,ownerRequirement:m.ownerRequirement,trainerTargetRequirement:m.trainerTargetRequirement,requiredPartnerNames:m.requiredPartnerNames,requiredTrainerNames:m.requiredTrainerNames,requiredRecipientTraits:m.requiredRecipientTraits,requiredZoneTypes:m.requiredZoneTypes,routeCounts,metadata:m,signatures:[...signatures].sort(),gaps});
  }
  return {summary:{schema:1,scope:'battle-enabled deck-eligible Classic prints; heuristic review queue, not semantic certification',totals,sets:stable(sets),handlers:stable(Object.fromEntries(handlers))},rows};
 }
