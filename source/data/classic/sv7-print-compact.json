@@ -3549,6 +3549,50 @@
     "abilities": []
   },
   {
+    "id": "sv7-96",
+    "number": "96",
+    "name": "Grimmsnarl",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv7/96.png",
+    "imageLarge": "https://images.pokemontcg.io/sv7/96_hires.png",
+    "hp": 170,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Morgrem",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Goad 'n' Grab",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.) If you do, this attack does 160 damage to the new Active Pokémon."
+      },
+      {
+        "name": "Knuckle Sandwich",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv7-97",
     "number": "97",
     "name": "Bombirdier",

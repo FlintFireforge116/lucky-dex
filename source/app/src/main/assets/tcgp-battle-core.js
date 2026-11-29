@@ -1521,6 +1521,10 @@
       const base=Math.max(0,Number(attack.damage)||0);
       return {damage:base,text:count?`${base}–${base+40*count}`:String(base),variable:count>0};
     }
+    if(attack.effect?.sv7Goad){
+      const foe=state.sides[side==='player'?'opponent':'player'],n=foe?.bench?.length?160:0;
+      return {damage:n,text:n?'160 (after switch)':'0 (no Bench)',variable:!!n};
+    }
     const zoneSpec=state.format==='classic'&&effects.zoneSampleSpec(attack);
     if(zoneSpec){const {min,max}=effects.zoneSampleBounds(state,side,zoneSpec);return {damage:min,text:max>min?`${min}–${max}`:String(min),variable:max>min};}
     if(attackHasRandom(attack.effect))return {damage:Math.max(0,Number(attack.damage)||0),text:String(attack.damageText??attack.damage??0),variable:true};
@@ -3950,6 +3954,11 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         state.pl1InvisibleTentaclesResolved={side,turn:state.turnNumber};
         try{return applyAction(state,side,pending.attackAction);}finally{delete state.pl1InvisibleTentaclesResolved;}
       }
+      if(pending.special==='sv7Goad'){
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        const switched=matched.choiceTarget==='bench'&&effects.switchPokemon(state.sides[pending.targetSide],matched.choiceBenchIndex,state);
+        return finishDeclaredAttack(state,pending.originSide,{...pending.attackAction,sv7GoadResolved:true,sv7GoadSwitched:!!switched});
+      }
       if(pending.special==='dp3PoisonRub'){
         // Attacker chooses the optional replacement BEFORE the attack runs.
         // Re-run the already-declared attack against the incoming defender so
@@ -4652,7 +4661,14 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
   }
   function finishDeclaredAttack(state,side,matched){
     const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide],attacker=attackSource(state,side,matched),attackerCard=data.cardById(attacker.cardId),attackSourceCard=data.cardById(matched.attackCardId||attacker.cardId),attack=attackSourceCard.attacks[matched.attackIndex];
+      if(state.format==='classic'&&attack.effect?.sv7Goad&&!matched.sv7GoadResolved){
+        if(foe.bench.length&&!effects.attackEffectsPrevented(state,foeSide,foe.active,attacker,data.cardById)&&!effects.protectedFromEffects(foe.active,{...effectContext(state,side,matched,attacker),isAttack:true})){
+          beginEffectChoice(state,side,attacker,{kind:'switchBench',side:'opponent',selectionSide:foeSide,special:'sv7Goad',targetSide:foeSide,attackAction:{...matched},prompt:"Goad 'n' Grab — choose your new Active Pokémon"});return state;
+        }
+        matched={...matched,sv7GoadResolved:true,sv7GoadSwitched:false};
+      }
       const context={...effectContext(state,side,matched,attacker),isAttack:true},result=effects.resolveAttack(attack,context);
+      if(attack.effect?.sv7Goad)result.damage=matched.sv7GoadSwitched?160:0;
       if(attack.effect?.det1Copy||attack.effect?.sm12Copy||attack.effect?.source==='dragonDiscard'||attack.effect?.rule==='sm10HypnoticReign'){context.action={...JSON.parse(matched.copiedEffectSelection||'{}'),sm7SelectedCount:matched.sm7SelectedCount};context.attack=data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex];}
       // Some printed attacks explicitly resolve an effect BEFORE damage.
       // A Pokémon Tool removed by Peck Off must not reduce the incoming hit.
@@ -4930,6 +4946,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       state.log.push({type:'pl3FocusWall',side:foeSide,remainingHp:10});
     }
     if(!kartenvoy&&state.format==='classic'&&defender.cardId==='pl4-69'&&damage>0&&damage<=30&&Number(defender.pl4HardenUntil||0)>=Number(state.turnNumber))damage=0;
+    if(attack.effect?.sv7Goad&&!matched.sv7GoadSwitched)damage=0;
     if(!result.damageRules?.ignoreEffects)damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
     if(!result.damageRules?.ignoreEffects)damage=effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById);
     defender.damage=Number(defender.damage||0)+damage;
