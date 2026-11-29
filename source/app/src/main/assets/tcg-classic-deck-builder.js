@@ -226,11 +226,11 @@ function typeCompatible(card,types){if(!types?.length)return true;const needs=at
 // always pick the first candidate (the old xorshift did exactly that).
 function rng(seed){let x=(Number(seed)||0x6d2b79f5)>>>0;return()=>{x=(x+0x6d2b79f5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};}
 function archetypeKey(card){return norm(`${card?.name||'pokemon'}-${card?.id||''}`);}
-function completeLineFor(featured,candidates,pool){
+function completeLineFor(featured,candidates,pool,eligibleEndpoint=()=>true){
  // A featured first/middle stage may be the main attacker, but its full legal
  // line is mandatory. Select the furthest supported endpoint and retain the
  // exact featured print at its own stage.
- const descendants=pool.filter(c=>c.kind==='pokemon'&&familyLine(c,pool).some(member=>classicCardName(member.name)===classicCardName(featured.name)&&member.stage===featured.stage));
+ const descendants=pool.filter(c=>c.kind==='pokemon'&&eligibleEndpoint(c)&&familyLine(c,pool).some(member=>classicCardName(member.name)===classicCardName(featured.name)&&member.stage===featured.stage));
  descendants.sort((a,b)=>(STAGE_RANK[b.stage]||0)-(STAGE_RANK[a.stage]||0));
  const endpoint=descendants[0]||featured;
  const line=familyLine(endpoint,pool);
@@ -494,6 +494,10 @@ function buildDeck(rows,options={}){
  if(scope.length===1&&scope[0]==='sv8'&&!classic.SETS.find(s=>s.id==='sv8')?.complete)return fail('Surging Sparks is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
  indexEvolutionPool(evolutionPool);
+ const strictStatus=['sleep','poison','burn','paralysis'].includes(theme);
+ const directTheme=c=>synergy.pokemonThemeScore(c,theme)>0&&synergy.metadata(c).requiredTrainerNames.every(name=>pool.some(t=>t.kind==='trainer'&&t.name===name));
+ const themeLineAllowed=line=>!strictStatus||line.some(directTheme)&&directTheme(line[line.length-1]);
+
  if([...pool].reduce((sum,c)=>sum+Math.min(c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4,owned.get(c.id)||0),0)<30)return fail('Not enough owned battle-ready Classic card copies to build a 30-card deck.');
  if(!pokemonPool.some(c=>c.stage==='Basic'))return fail('No owned battle-ready Basic Pokémon are available.');
  const requested=[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))].slice(0,2),requestedEnergy=requested.filter(t=>decks.ENERGY_TYPES.includes(t)),allowMixedEnergy=options.allowMixedEnergy===true,existing=Array.isArray(options.cards)?options.cards:[],random=rng(options.randomSeed),excluded=new Set(options.excludeArchetypes||[]);
@@ -566,6 +570,7 @@ function buildDeck(rows,options={}){
  const isEligible=c=>{
   if(c.id==='bw3-15'&&!hasFiveBenchRoute)return false;
   const line=familyLine(c,evolutionPool),required=familyEssentialTypes(line),special=specialCosts(line);
+  if(strictStatus&&!directTheme(c))return false;
   if(isStage2OnlySupport(c)&&!hasEligibleBeneficiary(c))return false;
   if(babyEvolutionTargets(c).length&&!playableBabyTargets(c,requestedEnergy.length?requestedEnergy:required).length)return false;
   const dual=decks.dualArmorProfile(c),all=[...new Set([...requestedEnergy,...required])];
@@ -624,7 +629,7 @@ function buildDeck(rows,options={}){
    if(fresh.length)roster=fresh;
    if(!roster.length)return fail('No owned, playable Pokémon matches the selected Classic Energy types.');
    featured=roster[Math.floor(random()*roster.length)];
-   mainLine=completeLineFor(featured,candidates,evolutionPool);
+   mainLine=completeLineFor(featured,candidates,evolutionPool,strictStatus?directTheme:undefined);
    main=mainLine[mainLine.length-1]||featured;
  }else{
    let selectable=candidates.filter(c=>!excluded.has(archetypeKey(c)));
@@ -634,11 +639,11 @@ function buildDeck(rows,options={}){
      // lower printed HP/damage compete. Only the *UI* supplies this seed;
      // deterministic calls without one keep the strongest default.
      const highest=coreScore(selectable[0]);
-     const viable=selectable.filter(c=>coreScore(c)>=Math.max(145,highest*0.42));
+     const viable=selectable.filter(c=>coreScore(c)>=Math.max(145,highest*(strictStatus?0.85:0.42)));
      const shortlist=viable.length?viable:selectable;
      main=shortlist[Math.min(shortlist.length-1,Math.floor(Math.pow(random(),1.6)*shortlist.length))];
    }else main=(focus&&selectable.find(c=>c.id===focus.id))||selectable[0];
-   mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool):familyLine(main,evolutionPool);
+   mainLine=focus?.kind==='pokemon'?completeLineFor(focus,selectable,evolutionPool,strictStatus?directTheme:undefined):familyLine(main,evolutionPool);
    main=mainLine[mainLine.length-1]||main;
  }
  // Basic-only is an explicit player constraint.  The focused-core path
@@ -1095,6 +1100,8 @@ function buildDeck(rows,options={}){
    return !names.length||cards.some(id=>names.includes(classicCardName(classic.cardById(id)?.name)));
  }
  function add(card,n=1,fromEvolutionLine=false){
+   if(strictStatus&&card?.kind==='pokemon'&&!fromEvolutionLine&&!existing.includes(card.id)&&!directTheme(card)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===card.id)))return 0;
+
    if(card?.id==='bw3-15'&&!hasFiveBenchRoute)return 0;
    // Don't solve a weak Trainer plan by padding twenty-five irrelevant Basics.
    // Keep manual drafts and whole evolution packages intact.
@@ -1107,7 +1114,7 @@ function buildDeck(rows,options={}){
      n=Math.max(n,2);
    }
    if(!fromEvolutionLine&&isEvolutionFossil(card)&&!fossilEvolutionInDeck(card,cards))return 0;if(!fromEvolutionLine&&!hasBabyPartner(card))return 0;if(card?.kind==='trainer'&&!fromEvolutionLine&&!trainerIsUseful(card))return 0;if(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=1&&!cards.includes(card.id))return 0;let added=0;while(added<n&&cards.length<30&&room(card)>0&&(!['dp6-129','dp6-136','dp6-137'].includes(card?.id)||fromEvolutionLine||cards.filter(id=>id===card.id).length<Math.max(2,existing.filter(id=>id===card.id).length))&&!(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=2)){cards.push(card.id);counts.set(card.id,(counts.get(card.id)||0)+1);const name=classicCardName(card.name);nameCounts.set(name,(nameCounts.get(name)||0)+1);added++;}return added;}
- function addLine(line,copies){if(!line.length||line.some(c=>Number(owned.get(c.id)||0)<1))return false;for(let copy=0;copy<copies;copy++){if(line.some(c=>room(c)<1)||cards.length+line.length>30)break;for(const c of line)add(c,1,true);}return line.every(c=>(counts.get(c.id)||0)>0);}
+ function addLine(line,copies){if(!themeLineAllowed(line)||!line.length||line.some(c=>Number(owned.get(c.id)||0)<1))return false;for(let copy=0;copy<copies;copy++){if(line.some(c=>room(c)<1)||cards.length+line.length>30)break;for(const c of line)add(c,1,true);}return line.every(c=>(counts.get(c.id)||0)>0);}
  // Preserve legal existing cards first for Fill / repair, but never exceed ownership/copy limits.
  for(const id of existing){const c=classic.cardById(id);if(c&&allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&!babyEvolutionTargets(c).length&&!isEvolutionFossil(c)&&!isFossilSupport(c))add(c,1);}
  // Existing draft cards are preserved where coherent. For a manually
@@ -1128,7 +1135,21 @@ function buildDeck(rows,options={}){
    if(isEvolutionFossil(c)&&fossilEvolutionInDeck(c,cards))add(c,1);
    if(isFossilSupport(c)&&anyFossilEvolutionInDeck(cards))add(c,1);
  }
- const mainCopies=(mainLine.length>=2?3:4)-(compactTrainerCore?1:0);addLine(mainLine,mainCopies);
+ const mainCopies=(mainLine.length>=2?3:4)-(compactTrainerCore?1:0);if(!addLine(mainLine,mainCopies)&&strictStatus)return fail(`Cannot assemble the full ${main.name} core under the selected constraints.`);
+ // Exact rule-derived named dependencies are reserved before generic support.
+ for(const name of new Set(mainLine.flatMap(c=>synergy.metadata(c).requiredPartnerNames||[]))){
+   const candidates=pokemonPool.filter(c=>c.name===name&&c.stage==='Basic'&&attackTypes(c).every(t=>selectedTypes.includes(t))).sort((a,b)=>standaloneScore(b)-standaloneScore(a));
+   if(!cards.some(id=>classic.cardById(id)?.name===name)&&(!candidates.length||!add(candidates[0],Math.min(2,room(candidates[0])),true)))return fail(`Cannot build around ${main.name}: missing compatible ${name}.`);
+ }
+ for(const name of new Set(mainLine.flatMap(c=>synergy.metadata(c).requiredTrainerNames||[]))){
+   const trainer=pool.find(c=>c.kind==='trainer'&&c.name===name&&room(c)>0);
+   if(!cards.some(id=>classic.cardById(id)?.name===name)&&(!trainer||!add(trainer,Math.min(2,room(trainer)))))return fail(`Cannot build around ${main.name}: missing ${name}.`);
+ }
+
+ if(strictStatus){
+   const stadium=pool.filter(c=>c.kind==='trainer'&&c.trainerType==='Stadium'&&synergy.metadata(c).inflicts.includes(theme)&&trainerIsUseful(c)).sort((a,b)=>cachedTrainerScore(b)-cachedTrainerScore(a))[0];
+   if(stadium&&!cards.some(id=>classic.cardById(id)?.trainerType==='Stadium'))add(stadium,1);
+ }
  // Reserve the Baby's real Basic evolution partner *before* generic
  // Pokémon and Trainers fill the deck. This is not an ordinary evolution line
  // and must not be inferred from the evolvesFrom field.
@@ -1176,7 +1197,7 @@ function buildDeck(rows,options={}){
    // Charizard Star / ordinary Stage 1 deck just because its attack is
    // affordable. Its real payoff requires a Stage 2 Pokémon-ex already here.
    if(isStage2OnlySupport(c)&&!cards.some(id=>{const p=classic.cardById(id);return p?.pokemonEx&&p.stage==='Stage 2';}))return false;
-   const line=familyLine(c,evolutionPool),family=line.length?line:[c],needed=[...new Set([...neededTypes(),...familyEssentialTypes(family)])],special=specialCosts([...cards.map(classic.cardById).filter(Boolean),...family]);
+   const line=familyLine(c,evolutionPool),family=line.length?line:[c];if(!themeLineAllowed(family))return false;const needed=[...new Set([...neededTypes(),...familyEssentialTypes(family)])],special=specialCosts([...cards.map(classic.cardById).filter(Boolean),...family]);
    return (options._allowSecondType===true&&!requestedEnergy.length?needed.length<=2:needed.every(t=>plannedEnergy.includes(t)))&&family.every(member=>conditionalAttackUseful(member,plannedEnergy))&&Object.entries(special).every(([sym,n])=>!n||allowedInSetPool(classic.cardById(SPECIAL_COST_CARDS[sym]),scope)&&Number(owned.get(SPECIAL_COST_CARDS[sym])||0)>=n);
  };
  const chooseCandidate=candidates=>{
@@ -1724,6 +1745,7 @@ function buildDeck(rows,options={}){
  }
  fillTrainerSlots();
  const cohesiveBasic=c=>{
+  if(strictStatus&&!directTheme(c)&&!cards.some(id=>directTheme(classic.cardById(id))&&familyLine(classic.cardById(id),evolutionPool).some(p=>p.id===c.id)))return false;
   if(options._allowSecondType===true&&!requestedEnergy.length)return true;
   return effectiveTypes(c).some(t=>t==='Colorless'||effectiveTypes(main).includes(t)||selectedTypes.includes(t));
  };
@@ -1799,6 +1821,23 @@ function buildDeck(rows,options={}){
    }
  }
  if(cards.length!==30){
+   // An exact-size starter inventory has no selection freedom. Return its
+   // legal Basic + unconditional Colorless Energy deck rather than failing
+   // because the ordinary competitive Pokemon cap requires missing Trainers.
+   // Never relax explicit themes, focus, type, rarity or ownership constraints.
+   if(theme==='any'&&!focus&&!requested.length&&rarityFocus==='any'&&!existing.length&&
+      pool.every(c=>c.kind==='pokemon'?c.stage==='Basic'&&!babyEvolutionTargets(c).length&&!(synergy.metadata(c).requiredPartnerNames||[]).length&&!(synergy.metadata(c).requiredTrainerNames||[]).length:
+        c.specialEnergy&&c.effect?.type==='specialEnergy'&&Object.keys(c.effect).every(k=>['type','provides'].includes(k))&&Object.keys(c.effect.provides||{}).length===1&&Number(c.effect.provides.Colorless)>0)){
+     const all=pool.flatMap(c=>Array(Math.min(4,Number(owned.get(c.id)||0))).fill(c.id));
+     if(all.length===30&&decks.validateDraft(all,rows,{requireFull:true}).ok){
+       const energy=decks.analyzeDeck(all).recommendedEnergyTypes;
+       if(energy.length<=2&&pool.filter(c=>c.kind==='pokemon').every(c=>(c.attacks||[]).some(a=>[...String(a.cost||'')].every(sym=>sym==='C'||energy.includes(CODE_TO_TYPE[sym]))))){
+         const featured=pool.filter(c=>c.kind==='pokemon').sort((a,b)=>standaloneScore(b)-standaloneScore(a))[0];
+         const plan=synergy.report(all.map(classic.cardById),energy,theme);
+         return {ok:true,cards:all,energyTypes:energy,errors:[],warnings:[{message:'Exact-size starter inventory: no room to optimize card selection. Collect more compatible Trainers and Pokémon for a stronger engine.'}],plan,style,archetypeKey:archetypeKey(featured),focusCardId:featured.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${energy.join(' / ')} · ${featured.name} core · limited starter inventory`};
+       }
+     }
+   }
    const xy1Recovery=rescueXY1Deck(rows,{...options,sets:scope});
    if(xy1Recovery?.ok)return xy1Recovery;
    const xy2Recovery=rescueXY2Deck(rows,{...options,sets:scope});
@@ -1859,6 +1898,14 @@ function buildDeck(rows,options={}){
    const replace=cards.findIndex(id=>cards.filter(x=>x===id).length>1&&classic.cardById(id)?.trainerType==='Item'&&!isEvolutionFossil(classic.cardById(id))&&!isFossilSupport(classic.cardById(id)));
    if(replace>=0)cards[replace]='swsh4-66';
  }
+ if(strictStatus){
+   const mons=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'),names=new Set(cards.map(id=>classic.cardById(id)?.name));
+   const thematic=mons.filter(directTheme),parents=new Set(thematic.flatMap(c=>familyLine(c,evolutionPool).slice(0,-1).map(p=>classicCardName(p.name)+'@'+p.stage)));
+   const unrelated=mons.filter(c=>!directTheme(c)&&!parents.has(classicCardName(c.name)+'@'+c.stage));
+   if(unrelated.length)return fail(`Cannot complete a coherent ${theme} deck: unrelated Pokémon ${[...new Set(unrelated.map(c=>c.name))].join(', ')}.`);
+   const missing=thematic.flatMap(c=>synergy.metadata(c).requiredTrainerNames.filter(name=>!names.has(name)));
+   if(missing.length)return fail(`Missing ${theme} engine support: ${[...new Set(missing)].join(', ')}.`);
+ }
  const legal=decks.validateDraft(cards,rows,{requireFull:true});if(!legal.ok)return {ok:false,cards,energyTypes:selectedTypes,errors:legal.errors,warnings:[],strategy:''};
  // If the normal core consumed too much room, rebuild it once with fewer
  // repeat Pokémon/partner copies. Re-run ALL dependency and eligibility
@@ -1905,6 +1952,9 @@ function buildDeck(rows,options={}){
  const specialist=(main.types||[]).find(t=>t==='Darkness'||t==='Metal');
  const zoneLabel=finalEnergy.join(' / ');
  const label=specialist?`${specialist} · Basic Zone: ${zoneLabel}`:(requested.includes('Colorless')?`Colorless / ${zoneLabel}`:zoneLabel);
+ const finalContext=synergy.context(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme,main);
+ const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length)&&synergy.trainerScore(c,finalContext)===-Infinity);
+ if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);
  const plan=synergy.report(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme);
  const notes=plan.warnings.map(message=>({message}));
  if(specialPayoffMons.length&&!cards.map(classic.cardById).some(payoffEnergy))notes.push({message:'This deck contains a Special Energy-dependent Ability but no compatible Special Energy was added. Select additional owned sets containing usable Special Energy to activate it.'});

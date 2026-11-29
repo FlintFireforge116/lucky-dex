@@ -19,6 +19,7 @@
   {id:'disruption',label:'Hand / Energy disruption'}
  ]);
  const TYPES=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless'];
+ const COST_TYPES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',Y:'Fairy',C:'Colorless'};
  const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const statusAlias={sleep:'sleep',asleep:'sleep',poison:'poison',poisoned:'poison',burn:'burn',burned:'burn',paralyze:'paralysis',paralyzed:'paralysis',paralysis:'paralysis',confusion:'confusion',confused:'confusion'};
  const getStatus=s=>statusAlias[normalize(s)]||'';
@@ -111,6 +112,16 @@
   const low=texts.toLowerCase();
   // Any expansion can define Special Energy via its printed type triggers and
   // named payoffs. The card's own annotations supply exact benefit semantics.
+  const requiredRecipientTraits=new Set(), requiredZoneTypes=new Set(), requiredPartnerNames=new Set(), requiredTrainerNames=new Set();
+  if(card.effect?.rule==='sv4Sada'||card.effect?.filter?.ancient===true)requiredRecipientTraits.add('ancient');
+  if(card.effect?.filter?.future===true)requiredRecipientTraits.add('future');
+  if(card.effect?.rule==='founja:waterLily')requiredZoneTypes.add('Water');
+  for(const ability of card.abilities||[]){
+   if(ability.effect?.rule==='dinnerTime114')requiredPartnerNames.add('Magikarp');
+   if(ability.effect?.condition?.type==='sv4AttachedAncientCapsule')requiredTrainerNames.add('Ancient Booster Energy Capsule');
+   const text=String(ability.text||'');
+   if(/opponent(?:'s|’s)?[^.]{0,60}poisoned pok[eé]mon/i.test(text)&&/more damage counters|damage[^.]{0,30}more/i.test(text))payoffs.add('poison');
+  }
   const basicEnergyTriggers=new Set();
   for(const match of texts.matchAll(/\bbasic (Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy card attached\b/gi))
    basicEnergyTriggers.add(match[1][0].toUpperCase()+match[1].slice(1).toLowerCase());
@@ -222,7 +233,9 @@
   if(conditionalInflicts.size&&!((card.attacks||[]).some(a=>!/technical machine card/i.test(a.text||'')&&/is now (asleep|burned|poisoned|paralyzed|confused)/i.test(a.text||''))))
    for(const status of conditionalInflicts)inflicts.delete(status);
   if(card.kind==='pokemon')for(const t of card.types||[])sources.add(t);
-  const result=Object.freeze({roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
+  const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
+  const traits=['ancient','future','tera','ruleBox','pokemonEx','pokemonGX','pokemonV','tagTeam','radiant','singleStrike','rapidStrike','fusionStrike','teamPlasma'].filter(t=>card[t]===true);
+  const result=Object.freeze({attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
  function context(pokemon=[],energy=[],theme='any',primaryPokemon=null){
@@ -263,6 +276,8 @@
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;
   if(!card||card.kind!=='trainer')return -Infinity;
   const p=metadata(card);
+  if(p.requiredRecipientTraits.some(t=>!ctx.pokemon.some(mon=>mon[t]===true)))return -Infinity;
+  if(p.requiredZoneTypes.some(t=>!ctx.energy.has(t)||!ctx.pokemon.some(mon=>mon.types?.includes(t)||metadata(mon).attackCosts.some(a=>a.units[t]>0))))return -Infinity;
   // An Archie/Magma Belt/Team-specific TM with no matching Team Pokemon is
   // a dead card regardless of its generic 'search' or 'disruption' tag.
   if(p.requiredTeams.length&&!p.requiredTeams.some(t=>ctx.teams?.has(t)))return -Infinity;
@@ -327,6 +342,7 @@
   if(card.id==='dp6-133')score+=(ctx.pokemon.some(c=>['Stage 1','Stage 2','Level-Up'].includes(c.stage))?48:24);
   if(card.id==='dp6-134'&&ctx.pokemon.filter(c=>['Basic','Baby'].includes(c.stage)).length>=3)score+=62;
   if(card.name==='Community Center'&&ctx.pokemon.some(p=>(p.attacks||[]).some(a=>a.effect?.condition?.type==='supporterPlayed'||/If you played a Supporter card from your hand during this turn/i.test(a.text||''))))score+=80;
+  if(ctx.pokemon.some(mon=>metadata(mon).requiredTrainerNames.includes(card.name)))score+=180;
   if(ctx.optionalPartnerNames?.has(normalize(card.name)))score+=100; // A named Stadium/Trainer payoff, not generic filler.
   // Attack conditional payoff: Machine Burst becomes Sleep + Burn only while
   // a legal Technical Machine is attached. Prefer compatible Tools in the deck.
