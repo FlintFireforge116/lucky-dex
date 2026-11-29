@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-sv6pt5.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-stellar-crown.js
+node --test tests/v07734-stellar-crown.test.cjs tests/v07333-classic-deck-quality.test.cjs
+node scripts/audit-classic-set.cjs --set sv7 --no-cpu --strict-smoke --no-write
