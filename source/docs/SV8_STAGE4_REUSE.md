@@ -1,0 +1,12 @@
+# Surging Sparks stage 4 — reuse ledger
+- Full catalogue search via find-mechanic-reuse.cjs over candidate print metadata (Classic, Pocket, custom sets).
+- Magnezone: swsh5-3 Panic Vine status + lock; sm12-106 Zap Cannon.
+- Stunfisk: sm12-48 Ice Fang coin-gated status + Energy discard.
+- Tapu Koko: sm10-18 Electrical Signal, sv6-107 Prize Count.
+- Uxie: swsh12-64 Eerie Voice; Azelf: sm2-79 Raven's Claw.
+- Tauros: sv4pt5-61 Lambaste and shared opponentMatches stage condition.
+- Excadrill: sv5-19 Steel Anchor; Landorus: ex13-103 Energy Absorption (supports both Basic and Special Energy and empty discard) and sv4pt5-51 Feint.
+- Hydreigon ex: swsh12pt5-79 Dredge Up and sv3pt5-139 Aqua Split parameterized to 130.
+- Flamigo ex: swsh6-112 Synchro Hammer. Zangoose: sv3-149 Fury Cutter adjusted tier bonuses.
+- Other cards reuse shared bonusDamage, pokemonPresent, attackDamageGate, energyDamage, damageRule, lock, sequence and damageReduction.
+- No new effect types. One parameter in the existing EX13 damage resolver preserves Landorus printed damage; original Mewtwo Star behavior remains unchanged. Ceruledge ex deferred pending verification of hybrid discard Energy counts, not merely physical cards. Remaining candidates require review.

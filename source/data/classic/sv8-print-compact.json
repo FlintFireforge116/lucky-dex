@@ -322,6 +322,93 @@
     "abilities": []
   },
   {
+    "id": "sv8-18",
+    "number": "18",
+    "name": "Paldean Tauros",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/18.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/18_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Spirited Tackle",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "If your opponent's Active Pokémon is a Stage 1 Pokémon, this attack does 90 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-19",
+    "number": "19",
+    "name": "Ho-Oh",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/19.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/19_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Shining Blaze",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If you have any Tera Pokémon on your Bench, this attack does 100 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-22",
     "number": "22",
     "name": "Pansear",
@@ -744,6 +831,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-38",
+    "number": "38",
+    "name": "Gouging Fire",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/38.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/38_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lunge Out",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Blazing Charge",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent has 4 or fewer Prize cards remaining, this attack does 70 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-40",
     "number": "40",
     "name": "Mantine",
@@ -969,6 +1100,53 @@
     "abilities": []
   },
   {
+    "id": "sv8-48",
+    "number": "48",
+    "name": "Black Kyurem ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/48.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/48_hires.png",
+    "hp": 230,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ice Age",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "If your opponent's Active Pokémon is a Dragon Pokémon, it is now Paralyzed."
+      },
+      {
+        "name": "Black Frost",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "250",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-50",
     "number": "50",
     "name": "Quaxly",
@@ -1102,6 +1280,52 @@
     "abilities": []
   },
   {
+    "id": "sv8-60",
+    "number": "60",
+    "name": "Magnezone",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/60.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/60_hires.png",
+    "hp": 170,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Magneton",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mighty Magnetism",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": "Your opponent's Active Pokémon is now Confused. During your opponent's next turn, that Pokémon can't retreat."
+      },
+      {
+        "name": "Zap Cannon",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "180",
+        "text": "During your next turn, this Pokémon can't use Zap Cannon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-62",
     "number": "62",
     "name": "Blitzle",
@@ -1182,6 +1406,83 @@
         ],
         "damage": "120",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-64",
+    "number": "64",
+    "name": "Stunfisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/64.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/64_hires.png",
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Paralyzing Crackle",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed, and discard an Energy from that Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-65",
+    "number": "65",
+    "name": "Tapu Koko",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/65.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/65_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Summon Lightning",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Lightning Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Prize Count",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "If you have more Prize cards remaining than your opponent, this attack does 90 more damage."
       }
     ],
     "abilities": []
@@ -1360,6 +1661,73 @@
         ],
         "damage": "110",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-78",
+    "number": "78",
+    "name": "Uxie",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/78.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/78_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Painful Memories",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Put 2 damage counters on each of your opponent's Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-80",
+    "number": "80",
+    "name": "Azelf",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/80.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/80_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Neurokinesis",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "10+",
+        "text": "This attack does 10 more damage for each damage counter on all of your opponent's Pokémon."
       }
     ],
     "abilities": []
@@ -1654,6 +2022,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-92",
+    "number": "92",
+    "name": "Tapu Lele",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/92.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/92_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Perplex",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      },
+      {
+        "name": "Mental Crush",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "If your opponent's Active Pokémon is Confused, this attack does 90 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-94",
     "number": "94",
     "name": "Flittle",
@@ -1805,6 +2217,50 @@
     "abilities": []
   },
   {
+    "id": "sv8-101",
+    "number": "101",
+    "name": "Paldean Tauros",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/101.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/101_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smash Kick",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Blocking Stomp",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "If the Defending Pokémon is a Basic Pokémon, it can't attack during your opponent's next turn."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-102",
     "number": "102",
     "name": "Phanpy",
@@ -1833,6 +2289,49 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-103",
+    "number": "103",
+    "name": "Donphan",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/103.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/103_hires.png",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Phanpy",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Knock Flat",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "40",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Guarded Rolling",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard 2 Energy from this Pokémon. During your opponent's next turn, this Pokémon takes 100 less damage from attacks (after applying Weakness and Resistance)."
       }
     ],
     "abilities": []
@@ -1958,6 +2457,92 @@
         ],
         "damage": "10",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-109",
+    "number": "109",
+    "name": "Excadrill",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/109.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/109_hires.png",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Drilbur",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Digging Claw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Discard the top card of your opponent's deck."
+      },
+      {
+        "name": "Drill Smash",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If you have any Metal Pokémon on your Bench, this attack does 80 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-110",
+    "number": "110",
+    "name": "Landorus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/110.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/110_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fist of Focus",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "30",
+        "text": "Attach an Energy card from your discard pile to this Pokémon."
+      },
+      {
+        "name": "Buster Swing",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack's damage isn't affected by Resistance."
       }
     ],
     "abilities": []
@@ -2148,6 +2733,53 @@
     "abilities": []
   },
   {
+    "id": "sv8-119",
+    "number": "119",
+    "name": "Hydreigon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/119.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/119_hires.png",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crashing Headbutt",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Discard the top 3 cards of your opponent's deck."
+      },
+      {
+        "name": "Obsidian",
+        "cost": [
+          "Psychic",
+          "Darkness",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 130 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-120",
     "number": "120",
     "name": "Shroodle",
@@ -2207,6 +2839,37 @@
         "cost": [],
         "damage": "30",
         "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-123",
+    "number": "123",
+    "name": "Alolan Dugtrio",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/123.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/123_hires.png",
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Alolan Diglett",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Trio-Cheehoo",
+        "cost": [],
+        "damage": "120",
+        "text": "If you don't have exactly 3 cards in your hand, this attack does nothing."
       }
     ],
     "abilities": []
@@ -2443,6 +3106,85 @@
     "abilities": []
   },
   {
+    "id": "sv8-132",
+    "number": "132",
+    "name": "Iron Crown",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/132.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/132_hires.png",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Deleting Slash",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "If your opponent has 3 or more Benched Pokémon, this attack does 80 more damage."
+      },
+      {
+        "name": "Slicing Blade",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-136",
+    "number": "136",
+    "name": "Palkia",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/136.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/136_hires.png",
+    "hp": 130,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Space Crash",
+        "cost": [
+          "Grass",
+          "Water"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Basic Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-138",
     "number": "138",
     "name": "Applin",
@@ -2613,6 +3355,39 @@
     "abilities": []
   },
   {
+    "id": "sv8-145",
+    "number": "145",
+    "name": "Slakoth",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/145.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/145_hires.png",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Take It Easy",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Heal 60 damage from this Pokémon. During your next turn, this Pokémon can't retreat."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-146",
     "number": "146",
     "name": "Vigoroth",
@@ -2675,6 +3450,39 @@
         ],
         "damage": "10",
         "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-149",
+    "number": "149",
+    "name": "Zangoose",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/149.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/149_hires.png",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fury Cutter",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10+",
+        "text": "Flip 3 coins. If 1 of them is heads, this attack does 20 more damage. If 2 of them are heads, this attack does 50 more damage. If all of them are heads, this attack does 80 more damage."
       }
     ],
     "abilities": []
@@ -2919,6 +3727,52 @@
         ],
         "damage": "180",
         "text": "You may draw 5 cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-160",
+    "number": "160",
+    "name": "Flamigo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/160.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/160_hires.png",
+    "hp": 200,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Precise Beak",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon and your opponent's Active Pokémon have the same amount of Energy attached, this attack does 100 more damage."
+      },
+      {
+        "name": "Brave Bird",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "This Pokémon also does 30 damage to itself."
       }
     ],
     "abilities": []
@@ -3203,6 +4057,40 @@
     "abilities": []
   },
   {
+    "id": "sv8-202",
+    "number": "202",
+    "name": "Stunfisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/202.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/202_hires.png",
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Paralyzing Crackle",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed, and discard an Energy from that Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-203",
     "number": "203",
     "name": "Latios",
@@ -3355,6 +4243,37 @@
     "abilities": []
   },
   {
+    "id": "sv8-208",
+    "number": "208",
+    "name": "Alolan Dugtrio",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/208.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/208_hires.png",
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Alolan Diglett",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Trio-Cheehoo",
+        "cost": [],
+        "damage": "120",
+        "text": "If you don't have exactly 3 cards in your hand, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-209",
     "number": "209",
     "name": "Skarmory",
@@ -3474,6 +4393,39 @@
     "abilities": []
   },
   {
+    "id": "sv8-212",
+    "number": "212",
+    "name": "Slakoth",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/212.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/212_hires.png",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Take It Easy",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Heal 60 damage from this Pokémon. During your next turn, this Pokémon can't retreat."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-214",
     "number": "214",
     "name": "Braviary",
@@ -3513,6 +4465,100 @@
         ],
         "damage": "120",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-218",
+    "number": "218",
+    "name": "Black Kyurem ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/218.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/218_hires.png",
+    "hp": 230,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ice Age",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "If your opponent's Active Pokémon is a Dragon Pokémon, it is now Paralyzed."
+      },
+      {
+        "name": "Black Frost",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "250",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-223",
+    "number": "223",
+    "name": "Hydreigon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/223.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/223_hires.png",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crashing Headbutt",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Discard the top 3 cards of your opponent's deck."
+      },
+      {
+        "name": "Obsidian",
+        "cost": [
+          "Psychic",
+          "Darkness",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 130 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
       }
     ],
     "abilities": []
@@ -3578,6 +4624,53 @@
     "rules": [
       "Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck."
     ]
+  },
+  {
+    "id": "sv8-240",
+    "number": "240",
+    "name": "Hydreigon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/240.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/240_hires.png",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crashing Headbutt",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Discard the top 3 cards of your opponent's deck."
+      },
+      {
+        "name": "Obsidian",
+        "cost": [
+          "Psychic",
+          "Darkness",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 130 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8-249",

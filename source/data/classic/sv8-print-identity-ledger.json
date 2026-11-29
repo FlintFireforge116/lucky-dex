@@ -87,12 +87,12 @@
   {
     "id": "sv8-18",
     "name": "Paldean Tauros",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-19",
     "name": "Ho-Oh",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-20",
@@ -187,7 +187,7 @@
   {
     "id": "sv8-38",
     "name": "Gouging Fire",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-39",
@@ -237,7 +237,7 @@
   {
     "id": "sv8-48",
     "name": "Black Kyurem ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-49",
@@ -297,7 +297,7 @@
   {
     "id": "sv8-60",
     "name": "Magnezone",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-61",
@@ -317,12 +317,12 @@
   {
     "id": "sv8-64",
     "name": "Stunfisk",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-65",
     "name": "Tapu Koko",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-66",
@@ -387,7 +387,7 @@
   {
     "id": "sv8-78",
     "name": "Uxie",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-79",
@@ -397,7 +397,7 @@
   {
     "id": "sv8-80",
     "name": "Azelf",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-81",
@@ -457,7 +457,7 @@
   {
     "id": "sv8-92",
     "name": "Tapu Lele",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-93",
@@ -502,7 +502,7 @@
   {
     "id": "sv8-101",
     "name": "Paldean Tauros",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-102",
@@ -512,7 +512,7 @@
   {
     "id": "sv8-103",
     "name": "Donphan",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-104",
@@ -542,12 +542,12 @@
   {
     "id": "sv8-109",
     "name": "Excadrill",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-110",
     "name": "Landorus",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-111",
@@ -592,7 +592,7 @@
   {
     "id": "sv8-119",
     "name": "Hydreigon ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-120",
@@ -612,7 +612,7 @@
   {
     "id": "sv8-123",
     "name": "Alolan Dugtrio",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-124",
@@ -657,7 +657,7 @@
   {
     "id": "sv8-132",
     "name": "Iron Crown",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-133",
@@ -677,7 +677,7 @@
   {
     "id": "sv8-136",
     "name": "Palkia",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-137",
@@ -722,7 +722,7 @@
   {
     "id": "sv8-145",
     "name": "Slakoth",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-146",
@@ -742,7 +742,7 @@
   {
     "id": "sv8-149",
     "name": "Zangoose",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-150",
@@ -797,7 +797,7 @@
   {
     "id": "sv8-160",
     "name": "Flamigo ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-161",
@@ -1007,7 +1007,7 @@
   {
     "id": "sv8-202",
     "name": "Stunfisk",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-203",
@@ -1037,7 +1037,7 @@
   {
     "id": "sv8-208",
     "name": "Alolan Dugtrio",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-209",
@@ -1057,7 +1057,7 @@
   {
     "id": "sv8-212",
     "name": "Slakoth",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-213",
@@ -1087,7 +1087,7 @@
   {
     "id": "sv8-218",
     "name": "Black Kyurem ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-219",
@@ -1112,7 +1112,7 @@
   {
     "id": "sv8-223",
     "name": "Hydreigon ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-224",
@@ -1197,7 +1197,7 @@
   {
     "id": "sv8-240",
     "name": "Hydreigon ex",
-    "status": "pending source/effect review"
+    "status": "registered"
   },
   {
     "id": "sv8-241",

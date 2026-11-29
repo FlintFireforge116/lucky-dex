@@ -28746,7 +28746,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const flips=n=>{let h=0;for(let i=0;i<n;i++)if(coin(ctx))h++;ctx.state.log.push({type:'coin',side:ctx.side,reason:'Holon Phantoms '+key,heads:h,coins:n});return h;};
         const untilTails=()=>{let h=0;while(h<40&&coin(ctx))h++;ctx.state.log.push({type:'coin',side:ctx.side,reason:'Holon Phantoms '+key,heads:h,untilTails:true});return h;};
         if(['15:0','18:1','23:0','25:1','38:0','41:1','65:1','74:1','111:0'].includes(key))damage=0;
-        if(['11:0','16:0','18:0','24:0','44:0','56:0','76:0','81:1','87:0','103:0'].includes(key))damage=0;
+        if(['11:0','16:0','18:0','24:0','44:0','56:0','76:0','81:1','87:0'].includes(key)||(key==='103:0'&&!e.preservePrintedDamage))damage=0;
         if(key==='1:0'&&ss.supporterUsed)damage=20;
         if(key==='43:0'){const ix=foe.hand.length?Math.floor(ctx.random(ctx.state)*foe.hand.length):-1,ref=foe.hand[ix],isTrainer=ctx.cardById(ref?.cardId)?.kind==='trainer';
           damage=isTrainer?60:30;pending.push({...e,precomputedHandUid:ref?.uid||null});return;}
