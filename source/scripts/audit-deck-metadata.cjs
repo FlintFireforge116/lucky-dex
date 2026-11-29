@@ -4,10 +4,10 @@
 // not a certification of every printed effect. No builder eligibility changes.
 const C=require('../app/src/main/assets/tcg-classic-battle-data.js');
 const S=require('../app/src/main/assets/tcg-deck-synergy.js');
-const ROUTES=['resourceRoutes','retreatPressure','defensiveRoutes','spreadRoutes','denialRoutes','exhaustionRoutes','copyRoutes','teamSupportRoutes','mobilityRoutes','knockoutRoutes'];
+const ROUTES=['resourceRoutes','retreatPressure','defensiveRoutes','spreadRoutes','denialRoutes','exhaustionRoutes','copyRoutes','teamSupportRoutes','mobilityRoutes','knockoutRoutes','selectionRoutes'];
 const stable=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));
 function inspect(cards=C.CARDS){
- const ids=new Set(),rows=[],sets={},handlers=new Map(),totals={catalogue:cards.length,eligible:0,excluded:0,pokemon:0,trainer:0,energy:0,withRoutes:0,withOwnerContract:0,withTargetContract:0,withBoardChecks:0,withTeamSupport:0,withMobility:0,withKnockout:0,trainerWithoutRoles:0,nontrivialWithoutRoutes:0};
+ const ids=new Set(),rows=[],sets={},handlers=new Map(),totals={catalogue:cards.length,eligible:0,excluded:0,pokemon:0,trainer:0,energy:0,withRoutes:0,withOwnerContract:0,withTargetContract:0,withBoardChecks:0,withTeamSupport:0,withMobility:0,withKnockout:0,withSelection:0,trainerWithoutRoles:0,nontrivialWithoutRoutes:0};
  for(const c of cards){
   if(!c.id||ids.has(c.id))throw Error('Missing or duplicate print ID: '+c.id);ids.add(c.id);
   if(!c.battleEnabled||c.deckEligible===false){totals.excluded++;continue;}
@@ -26,6 +26,7 @@ function inspect(cards=C.CARDS){
   if(m.teamSupportRoutes.length)totals.withTeamSupport++;
   if(m.mobilityRoutes.length)totals.withMobility++;
   if(m.knockoutRoutes.length)totals.withKnockout++;
+  if(m.selectionRoutes.length)totals.withSelection++;
   if(c.kind==='trainer'&&!m.roles.length&&!m.inflicts.length&&!m.payoffs.length&&!hasRoute){totals.trainerWithoutRoles++;set.trainerWithoutRoles++;gaps.push('trainer-no-recognised-role');}
   if(nontrivial&&!hasRoute&&c.kind!=='energy'){totals.nontrivialWithoutRoutes++;set.nontrivialWithoutRoutes++;gaps.push('nontrivial-no-specialist-route');}
   for(const signature of signatures){const h=handlers.get(signature)||{prints:0,printsWithAnyRoute:0,reviewExamples:[]};h.prints++;if(hasRoute)h.printsWithAnyRoute++;else if(h.reviewExamples.length<3)h.reviewExamples.push(c.id);handlers.set(signature,h);}
