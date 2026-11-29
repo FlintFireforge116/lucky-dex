@@ -140,6 +140,88 @@
     "abilities": []
   },
   {
+    "id": "sv8-9",
+    "number": "9",
+    "name": "Shiinotic",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/9.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/9_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Morelull",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spiral Rush",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "Flip a coin until you get tails. This attack does 30 more damage for each heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Calming Light",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Asleep."
+      }
+    ]
+  },
+  {
+    "id": "sv8-10",
+    "number": "10",
+    "name": "Dhelmise",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/10.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/10_hires.png",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rescue Kedge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put up to 2 Pokémon from your discard pile into your hand."
+      },
+      {
+        "name": "Annihilating Anchor",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": "Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-12",
     "number": "12",
     "name": "Capsakid",
@@ -797,6 +879,45 @@
     "abilities": []
   },
   {
+    "id": "sv8-31",
+    "number": "31",
+    "name": "Skeledirge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8/31.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/31_hires.png",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Crocalor",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Torcherto",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Unaware",
+        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)"
+      }
+    ]
+  },
+  {
     "id": "sv8-32",
     "number": "32",
     "name": "Charcadet",
@@ -1277,6 +1398,45 @@
     "abilities": []
   },
   {
+    "id": "sv8-49",
+    "number": "49",
+    "name": "Bruxish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/49.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/49_hires.png",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Big Bite",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattack",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 3 damage counters on the Attacking Pokémon."
+      }
+    ]
+  },
+  {
     "id": "sv8-50",
     "number": "50",
     "name": "Quaxly",
@@ -1372,6 +1532,83 @@
         ],
         "damage": "20",
         "text": "Heal 20 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-54",
+    "number": "54",
+    "name": "Cetitan",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/54.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/54_hires.png",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Cetoddle",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dangerous Mouth",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Solid Body",
+        "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ]
+  },
+  {
+    "id": "sv8-55",
+    "number": "55",
+    "name": "Iron Bundle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/55.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/55_hires.png",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gusting Collision",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "200-",
+        "text": "This attack does 50 less damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
       }
     ],
     "abilities": []
@@ -1750,6 +1987,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-76",
+    "number": "76",
+    "name": "Latias ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8/76.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/76_hires.png",
+    "hp": 210,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Eon Blade",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Skyliner",
+        "text": "Your Basic Pokémon in play have no Retreat Cost."
+      }
+    ]
   },
   {
     "id": "sv8-77",
@@ -4268,6 +4546,45 @@
     ]
   },
   {
+    "id": "sv8-194",
+    "number": "194",
+    "name": "Shiinotic",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/194.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/194_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Morelull",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spiral Rush",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "Flip a coin until you get tails. This attack does 30 more damage for each heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Calming Light",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Asleep."
+      }
+    ]
+  },
+  {
     "id": "sv8-195",
     "number": "195",
     "name": "Castform Sunny Form",
@@ -4459,6 +4776,86 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-200",
+    "number": "200",
+    "name": "Bruxish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/200.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/200_hires.png",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Big Bite",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattack",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 3 damage counters on the Attacking Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "sv8-201",
+    "number": "201",
+    "name": "Cetitan",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/201.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/201_hires.png",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Cetoddle",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dangerous Mouth",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Solid Body",
+        "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ]
   },
   {
     "id": "sv8-202",
@@ -4921,6 +5318,47 @@
     "abilities": []
   },
   {
+    "id": "sv8-220",
+    "number": "220",
+    "name": "Latias ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8/220.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/220_hires.png",
+    "hp": 210,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Eon Blade",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Skyliner",
+        "text": "Your Basic Pokémon in play have no Retreat Cost."
+      }
+    ]
+  },
+  {
     "id": "sv8-223",
     "number": "223",
     "name": "Hydreigon ex",
@@ -5087,6 +5525,47 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/235_hires.png",
     "rules": [
       "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand."
+    ]
+  },
+  {
+    "id": "sv8-239",
+    "number": "239",
+    "name": "Latias ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8/239.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/239_hires.png",
+    "hp": 210,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Eon Blade",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Skyliner",
+        "text": "Your Basic Pokémon in play have no Retreat Cost."
+      }
     ]
   },
   {
