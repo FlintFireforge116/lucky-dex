@@ -7881,8 +7881,8 @@
     }
     if(n===110&&rule==='dusk'){
       const eligible=ss.deck.slice(-7).filter(ref=>ctx.cardById(ref.cardId)?.kind==='pokemon');
-      if(ctx.resolvingChoice){const ref=eligible[Number(ctx.action?.choiceOption||0)];if(!ref)return;ss.hand.push(...ss.deck.splice(ss.deck.indexOf(ref),1));ctx.shuffle?.(ctx.state,ss.deck);return;}
-      if(eligible.length)ctx.requestChoice?.({kind:'option',side:'self',options:eligible.map(ref=>'Take '+ctx.cardById(ref.cardId).name+' from bottom seven'),optionCardIds:eligible.map(ref=>ref.cardId),effect:e});else ctx.shuffle?.(ctx.state,ss.deck);return;
+      if(ctx.resolvingChoice){if(e.optional&&ctx.action?.choiceSkip){ctx.shuffle?.(ctx.state,ss.deck);return;}const ref=eligible[Number(ctx.action?.choiceOption||0)];if(!ref)return;ss.hand.push(...ss.deck.splice(ss.deck.indexOf(ref),1));ctx.shuffle?.(ctx.state,ss.deck);return;}
+      if(eligible.length)ctx.requestChoice?.({kind:'option',side:'self',optional:!!e.optional,options:eligible.map(ref=>'Take '+ctx.cardById(ref.cardId).name+' from bottom seven'),optionCardIds:eligible.map(ref=>ref.cardId),effect:e});else ctx.shuffle?.(ctx.state,ss.deck);return;
     }
     if(n===113&&rule==='nightMaintenance'){
       const eligible=()=>[...ss.discard.filter(ref=>{const card=ctx.cardById(ref.cardId);return card?.kind==='pokemon'||card?.basicEnergy;}).map(ref=>({kind:'ref',ref,label:'Return '+ctx.cardById(ref.cardId).name+' to deck'})),
@@ -30936,7 +30936,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(!ctx.isAttack&&r==='sv3Ortega')return foe.hand.length?[{}]:[];
       if(!ctx.isAttack&&r==='sv2SuperiorRetrieval')return ss.hand.filter(x=>x.uid!==ctx.trainerRef?.uid).length>=2&&(ss.discard.some(x=>ctx.cardById(x.cardId)?.basicEnergy)||Object.values(ss.energyDiscard||{}).some(n=>n>0))?[{}]:[];
       if(!ctx.isAttack&&r==='sv2Bouquet')return foe.bench.length&&ss.hand.some(x=>{const c=ctx.cardById(x.cardId);return c?.basicEnergy&&c.subtype==='Grass';})?[{}]:[];
-      if(!ctx.isAttack&&r==='sv2Dendra')return ss.hand.length>=2?[{}]:[];
+      if(!ctx.isAttack&&r==='sv2Dendra')return ss.hand.length>=(effect.abilityPayment?1:2)?[{}]:[];
       if(!ctx.isAttack&&r==='sv2Giacomo')return pokemonOn(foe).some(p=>(p.specialEnergy||[]).length)?[{}]:[];
       if(!ctx.isAttack&&r==='sv2Grusha')return ss.deck.length&&ss.hand.length-(ctx.trainerRef?1:0)<(pokemonOn(ss).some(p=>totalEnergy(p.energy)||(p.specialEnergy||[]).length)?5:7)?[{}]:[];
       if(!ctx.isAttack&&r==='sv2Saguaro')return pokemonOn(ss).some(p=>p.damage>0&&!healingIsBlocked(ctx.state,p,ctx.cardById))?[{}]:[];

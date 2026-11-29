@@ -1664,6 +1664,45 @@
     "abilities": []
   },
   {
+    "id": "sv8-52",
+    "number": "52",
+    "name": "Quaquaval",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/52.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/52_hires.png",
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Quaxwell",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hydro Splash",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Up-Tempo",
+        "text": "You must put a card from your hand on the bottom of your deck in order to use this Ability. Once during your turn, you may draw cards until you have 5 cards in your hand."
+      }
+    ]
+  },
+  {
     "id": "sv8-53",
     "number": "53",
     "name": "Cetoddle",
@@ -2167,6 +2206,50 @@
         ],
         "damage": "10+",
         "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8-67",
+    "number": "67",
+    "name": "Kilowattrel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/67.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/67_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Wattrel",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Glide",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Storm Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Move all Energy from this Pokémon to your Benched Pokémon in any way you like."
       }
     ],
     "abilities": []
@@ -2918,6 +3001,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8-93",
+    "number": "93",
+    "name": "Indeedee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/93.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/93_hires.png",
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Obliging Heal",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may heal 30 damage from your Active Pokémon and have it recover from a Special Condition."
+      }
+    ]
   },
   {
     "id": "sv8-94",
@@ -4841,6 +4963,51 @@
     ]
   },
   {
+    "id": "sv8-151",
+    "number": "151",
+    "name": "Bouffalant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8/151.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/151_hires.png",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ready to Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": "During your opponent's next turn, if this Pokémon is damaged by an attack (even if this Pokémon is Knocked Out), put 6 damage counters on the Attacking Pokémon."
+      },
+      {
+        "name": "Smashing Headbutt",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8-152",
     "number": "152",
     "name": "Rufflet",
@@ -5322,6 +5489,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv8/173_hires.png",
     "rules": [
       "Shuffle your hand into your deck. Then, flip a coin. If heads, draw 8 cards. If tails, draw 3 cards."
+    ]
+  },
+  {
+    "id": "sv8-175",
+    "number": "175",
+    "name": "Dusk Ball",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8/175.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8/175_hires.png",
+    "rules": [
+      "Look at the bottom 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.",
+      "You may play any number of Item cards during your turn."
     ]
   },
   {
