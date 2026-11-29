@@ -13,6 +13,10 @@ const emptyLocalCatalogues=new Set(['bw11','xy1','xy2','xy3','xy4','xy5','xy6','
 // DET1 and the three prerequisite SWSH promo prints are deliberately mixed-only.
 // Each has a separate mixed-set audit below; never skip a complete expansion here.
 const mixedOnlyCatalogues=new Set(['det1','swshp','sv6']);
+// Shrouded Fable is mixed-only until its catalogue is complete. Once complete,
+// it automatically joins the standalone deck-quality gate above.
+const shroudedFable=require('../app/src/main/assets/tcg-classic-shrouded-fable.js');
+if(!shroudedFable.SET.complete)mixedOnlyCatalogues.add('sv6pt5');
 function ownedFor(set){return classic.CARDS.filter(c=>c.setId===set&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));}
 function trainerCounts(ids){
  const byName=new Map();
@@ -124,6 +128,23 @@ test('partial SWSH promos retain exact prerequisites, reject standalone drafts, 
  assert.equal(cpu.generate({sets:['swshp'],type:'Psychic',seed:42}).ok,false);
  const result=cpu.generate({sets,type:'Psychic',seed:42});assertDeckQuality(result,owned,'mixed Gallery/promo CPU');
  assert.ok(result.cards.some(id=>id.startsWith('swshp-')));assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)));
+});
+test('Shrouded Fable partial catalogue rejects standalone generation and supports legal mixed decks',()=>{
+ const sets=['sv6','sv6pt5'],partial=ownedFor('sv6pt5'),owned=sets.flatMap(ownedFor),cpu=require('../app/src/main/assets/tcg-classic-opponents.js');
+ assert.ok(partial.length>0,'do not silently lose Shrouded Fable');
+ for(const [style,randomSeed] of [['competitive',3],['random',24]]){
+  if(!shroudedFable.SET.complete){
+   const solo=builder.buildDeck(partial,{sets:['sv6pt5'],style,types:['Grass'],randomSeed});
+   assert.equal(solo.ok,false);assert.match(solo.errors.join('; '),/partially implemented/);
+  }
+  const focus='sv6pt5-3',label='sv6+sv6pt5/'+style;
+  const result=builder.buildDeck(owned,{sets,style,types:['Grass'],focusCardId:focus,randomSeed});
+  assertDeckQuality(result,owned,label);assert.ok(result.cards.includes(focus),label+' retains chosen Shrouded Fable card');
+  assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)),label+' stays within selected sets');
+ }
+ if(!shroudedFable.SET.complete){const solo=cpu.generate({sets:['sv6pt5'],type:'Grass',seed:42});assert.equal(solo.ok,false);assert.match(solo.error,/partially implemented/);}
+ const result=cpu.generate({sets,type:'Grass',seed:42});assertDeckQuality(result,owned,'mixed Shrouded Fable CPU');
+ assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)));
 });
 test('modern and dense historical sets diversify Trainers while retaining functional combos',()=>{
  for(const set of ['gym2','neo4','ecard3','dp5','hgss2','bw4']){

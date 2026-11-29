@@ -3,5 +3,5 @@ set -eu
 cd "$(dirname "$0")/.."
 sh scripts/prepare-sv6.sh
 node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-shrouded-fable.js
-node --test tests/v07726-shrouded-fable.test.cjs
+node --test tests/v07726-shrouded-fable.test.cjs tests/v07727-shrouded-fable-stage2.test.cjs
 node scripts/audit-classic-set.cjs --set sv6pt5 --no-cpu --strict-smoke --no-write

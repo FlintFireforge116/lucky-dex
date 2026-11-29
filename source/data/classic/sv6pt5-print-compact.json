@@ -33,6 +33,46 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-2",
+    "number": "2",
+    "name": "Galvantula",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/2.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/2_hires.png",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Joltik",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shocking Web",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "If this Pokémon has any Lightning Energy attached, this attack does 80 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Compound Eyes",
+        "text": "Attacks used by this Pokémon do 50 more damage to your opponent's Active Pokémon that has an Ability (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-3",
     "number": "3",
     "name": "Rowlet",
@@ -68,6 +108,47 @@
           "Grass"
         ],
         "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-4",
+    "number": "4",
+    "name": "Dartrix",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/4.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/4_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Rowlet",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "United Wings",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each Pokémon in your discard pile that has the United Wings attack."
+      },
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
         "text": ""
       }
     ],
@@ -198,6 +279,51 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-9",
+    "number": "9",
+    "name": "Iron Moth",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/9.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/9_hires.png",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Suction",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Anachronism Repulsor",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Ancient Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-10",
     "number": "10",
     "name": "Horsea",
@@ -277,6 +403,49 @@
         ],
         "damage": "40",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-12",
+    "number": "12",
+    "name": "Kingdra ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/12.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/12_hires.png",
+    "hp": 310,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Seadra",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "King's Order",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Water Pokémon from your discard pile onto your Bench."
+      },
+      {
+        "name": "Hydro Pump",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "This attack does 50 more damage for each Water Energy attached to this Pokémon."
       }
     ],
     "abilities": []
@@ -399,6 +568,91 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-18",
+    "number": "18",
+    "name": "Duskull",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/18.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/18_hires.png",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Come and Get You",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Duskull from your discard pile onto your Bench."
+      },
+      {
+        "name": "Mumble",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-22",
+    "number": "22",
+    "name": "Sylveon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/22.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/22_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mystical Return",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, choose 1 of your opponent's Benched Pokémon. Shuffle that Pokémon and all attached cards into their deck."
+      },
+      {
+        "name": "Disarming Voice",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-23",
     "number": "23",
     "name": "Croagunk",
@@ -480,6 +734,92 @@
         ],
         "damage": "90+",
         "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 90 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-25",
+    "number": "25",
+    "name": "Bloodmoon Ursaluna",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/25.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/25_hires.png",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mad Bite",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "This attack does 30 more damage for each damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Battle-Hardened",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may attach up to 2 Basic Fighting Energy cards from your hand to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-26",
+    "number": "26",
+    "name": "Slither Wing",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/26.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/26_hires.png",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Iron Smasher",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If your opponent has any Future Pokémon in play, this attack does 120 more damage."
+      },
+      {
+        "name": "Smashing Wing",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard 2 Energy from this Pokémon."
       }
     ],
     "abilities": []
@@ -568,6 +908,39 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-30",
+    "number": "30",
+    "name": "Absol",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/30.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/30_hires.png",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Darkfall",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If you have at least 3 Darkness Energy in play, this attack does 50 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-31",
     "number": "31",
     "name": "Zorua",
@@ -605,6 +978,134 @@
         ],
         "damage": "20×",
         "text": "Flip 2 coins. This attack does 20 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-32",
+    "number": "32",
+    "name": "Zoroark",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/32.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/32_hires.png",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zorua",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Illusory Hijacking",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each of your opponent's Pokémon ex and Pokémon V in play."
+      },
+      {
+        "name": "Claw Slash",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-33",
+    "number": "33",
+    "name": "Inkay",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/33.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/33_hires.png",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mischievous Tentacles",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Look at the top card of your opponent's deck. You may have your opponent shuffle their deck."
+      },
+      {
+        "name": "Peck",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-35",
+    "number": "35",
+    "name": "Yveltal",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/35.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/35_hires.png",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Corrosive Winds",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Put 2 damage counters on each of your opponent's Pokémon that has any damage counters on it."
+      },
+      {
+        "name": "Destructive Beam",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
       }
     ],
     "abilities": []
@@ -738,6 +1239,48 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-46",
+    "number": "46",
+    "name": "Haxorus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/46.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/46_hires.png",
+    "hp": 170,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Fraxure",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bring Down the Axe",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "If your opponent's Active Pokémon has any Special Energy attached, it is Knocked Out."
+      },
+      {
+        "name": "Dragon Pulse",
+        "cost": [
+          "Fighting",
+          "Metal"
+        ],
+        "damage": "230",
+        "text": "Discard the top 3 cards of your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-48",
     "number": "48",
     "name": "Meowth",
@@ -816,6 +1359,39 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-51",
+    "number": "51",
+    "name": "Furfrou",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/51.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/51_hires.png",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energy Assist",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Attach a Basic Energy card from your discard pile to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv6pt5-52",
     "number": "52",
     "name": "Stufful",
@@ -849,6 +1425,65 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-53",
+    "number": "53",
+    "name": "Bewear",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv6pt5/53.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/53_hires.png",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Stufful",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Charger",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Search your deck for a Basic Energy card and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-57",
+    "number": "57",
+    "name": "Colress's Tenacity",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/57.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/57_hires.png",
+    "rules": [
+      "Search your deck for a Stadium card and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv6pt5-58",
     "number": "58",
     "name": "Dangerous Laser",
@@ -880,6 +1515,22 @@
     "rules": [
       "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-64",
+    "number": "64",
+    "name": "Xerosic's Machinations",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/64.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/64_hires.png",
+    "rules": [
+      "Your opponent discards cards from their hand until they have 3 cards in their hand.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -999,6 +1650,48 @@
           "Colorless"
         ],
         "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-68",
+    "number": "68",
+    "name": "Duskull",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/68.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/68_hires.png",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Come and Get You",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Duskull from your discard pile onto your Bench."
+      },
+      {
+        "name": "Mumble",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "30",
         "text": ""
       }
     ],
@@ -1252,6 +1945,124 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv6pt5-79",
+    "number": "79",
+    "name": "Bewear",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/79.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/79_hires.png",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Stufful",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Charger",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Search your deck for a Basic Energy card and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-80",
+    "number": "80",
+    "name": "Kingdra ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/80.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/80_hires.png",
+    "hp": 310,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Seadra",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "King's Order",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Water Pokémon from your discard pile onto your Bench."
+      },
+      {
+        "name": "Hydro Pump",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "This attack does 50 more damage for each Water Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv6pt5-87",
+    "number": "87",
+    "name": "Colress's Tenacity",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/87.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/87_hires.png",
+    "rules": [
+      "Search your deck for a Stadium card and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-89",
+    "number": "89",
+    "name": "Xerosic's Machinations",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/89_hires.png",
+    "rules": [
+      "Your opponent discards cards from their hand until they have 3 cards in their hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "sv6pt5-96",
