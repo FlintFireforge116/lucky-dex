@@ -95,7 +95,7 @@
    // archetypes. If normal generated candidates all fail legality/energy
    // checks, use only a VERIFIED BW10-local, complete-family 30-card plan.
    // Do not convert an unavailable type into an off-type CPU deck.
-   if(!['mill','hand-disruption'].includes(theme)&&allowed.length===1&&['bw10','bw11'].includes(allowed[0])&&type&&
+   if(!['mill','hand-disruption','attack-copy'].includes(theme)&&allowed.length===1&&['bw10','bw11'].includes(allowed[0])&&type&&
       (typeof builder.rescueBW10Deck==='function'||typeof builder.rescueBW11Deck==='function')){
      const rescue=allowed[0]==='bw11'?builder.rescueBW11Deck:builder.rescueBW10Deck;
      const rescued=rescue?.(ALL_PLAYABLE,{sets:allowed,types:[type],rarityFocus,basicOnly,theme});

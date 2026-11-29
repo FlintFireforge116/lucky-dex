@@ -68,6 +68,16 @@ function analyzeDeck(cards,configured){
      return partners.some(p=>normalizeName(p.name)===normalizeName(minor.name));
    })
  ).map(c=>c.id));
+ // A minority Basic Dragon with a verified ordinary attack can be a
+ // discard-only Apex Dragon donor, not a second Energy engine. Require the
+ // actual copying evolution, its parent and an unrestricted discard outlet.
+ // This also keeps saved auto-Zone and CPU validation in agreement.
+ if(meta?.copyDonorAttacks&&cards.map(classic.cardById).some(meta.copyDiscardOutlet)){
+   for(const anchor of endpoints.filter(c=>meta.copyRoutes(c).some(r=>r.source==='discard')&&c.evolvesFrom&&pokemon.some(p=>normalizeName(p.name)===normalizeName(c.evolvesFrom)))){
+     const energy=attackCosts(anchor);
+     for(const donor of endpoints)if(Number(byId.get(anchor.id)||0)>Number(byId.get(donor.id)||0)&&meta.copyDonorAttacks(anchor,donor,energy).some(r=>r.route.source==='discard'))benchOnly.add(donor.id);
+   }
+ }
  for(const end of endpoints){
    if(benchOnly.has(end.id))continue;
    const line=[end],seen=new Set([end.id]);let prior=end;
