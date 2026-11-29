@@ -267,6 +267,17 @@ function damageValue(card){let best=0;for(const a of card?.attacks||[]){
 
 // Roles are inferred from battle data, so a newly added set can supply a useful
 // evolution partner or standalone support without per-set deck recipes.
+// Ordinary opening Basics only, matching the engine's isBasic predicate.
+// Special setup exceptions are deliberately not counted by this estimate.
+function openingBasic(card){return card?.kind==='pokemon'&&card.stage==='Basic'&&card.id!=='swsh4-66';}
+function openingBoardProfile(cards){
+ const basics=cards.filter(openingBasic).length,n=cards.length,draw=Math.min(7,n);
+ const choose=(n,k)=>{if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return v;};
+ const total=choose(n,draw);
+ const noBasic=total?choose(n-basics,draw)/total:0;
+ const oneBasic=total?basics*choose(n-basics,draw-1)/total:0;
+ return {basicSlots:basics,naturalTwoBasicChance:total?Math.max(0,1-noBasic-oneBasic):0};
+}
 function standaloneScore(card){
  if(card?.kind!=='pokemon'||card.stage!=='Basic')return -Infinity;
  const attacks=card.attacks||[];
@@ -2205,6 +2216,35 @@ function buildDeckInternal(rows,options={},attempt={}){
    }
    return base-penalty;
  }
+ // Broad automatic Balanced evolution builds: reserve a small amount of
+ // opening-board resilience before generic filler, never remove a reserved
+ // engine card or introduce an unrelated Basic. Narrow inventories and
+ // manually focused/saved decks keep their previous construction path.
+ if(adaptiveSupport&&theme==='any'&&!focus&&!existing.length&&!basicOnly&&mainLine.length>=2){
+   const basics=()=>cards.map(classic.cardById).filter(openingBasic);
+   const candidates=[...new Set(basics())].filter(c=>canFitEnergy(c)&&!babyEvolutionTargets(c).length);
+   const target=7;
+   for(let added=0;added<3&&basics().length<target&&pokemonCount()<16&&cards.length<30;added++){
+     const ranked=candidates.filter(c=>room(c)>0).sort((a,b)=>{
+       const copies=c=>nameCounts.get(classicCardName(c.name))||0;
+       const children=c=>cards.map(classic.cardById).filter(p=>p?.kind==='pokemon'&&p.evolvesFrom&&parentKeys(c.name).includes(classicCardName(p.evolvesFrom))).length;
+       const score=c=>standaloneScore(c)+20*Math.max(0,children(c)+1-copies(c));
+       return score(b)-score(a)||a.id.localeCompare(b.id);
+     });
+     if(!ranked.length)break;
+     // Redistribute only redundant third copies of the featured evolution
+     // line, retaining two of every affected stage. Preserve all Trainers.
+     const excess=mainLine.slice(1).find(c=>c.kind==='pokemon'&&(counts.get(c.id)||0)>2);
+     if(!excess&&cards.length>=24)break;
+     if(!ranked.some(c=>add(c,1,true)))break;
+     if(excess){
+       cards.splice(cards.lastIndexOf(excess.id),1);
+       counts.set(excess.id,counts.get(excess.id)-1);
+       const name=classicCardName(excess.name);nameCounts.set(name,nameCounts.get(name)-1);
+       draftCacheSize=-1;supportCoreKey='';
+     }
+   }
+ }
  // Count playable Trainer names, not print variants or Fossil prerequisites.
  // A full catalogue can still produce a tight core after its real physical
  // Energy packages. Prefer distinct useful support over filler Energy or
@@ -2533,5 +2573,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,selectionReport,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,selectionReport,openingBoardProfile,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

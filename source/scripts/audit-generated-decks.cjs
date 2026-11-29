@@ -59,7 +59,7 @@ function auditOne(spec,result,rows){
  if(spec.theme==='attack-copy'&&(!anchor||!S.copyReport(allCards,anchor,energy).routes.length))flag('incomplete-theme','No compatible copy donors');
  if(['sleep','poison','burn','paralysis'].includes(spec.theme)&&!S.statusPressureSource(allCards,spec.theme))flag('status-source-review','No source confirmed by the shared status-pressure helper');
  const profile={pokemon:sum(selected.filter(c=>c.kind==='pokemon'),c=>c.quantity),trainer:sum(selected.filter(c=>c.kind==='trainer'),c=>c.quantity),energy:sum(selected.filter(c=>c.kind==='energy'),c=>c.quantity),basicPokemon:sum(selected.filter(c=>C.cardById(c.id)?.kind==='pokemon'&&C.cardById(c.id)?.stage==='Basic'),c=>c.quantity)};
- return {...base,anchorId:report?.anchorId||result.focusCardId||null,energy,profile,setup:B.deckSetupProfile(allCards),issues,flags,selected,reviewSlots:sum(selected.filter(c=>flags.some(f=>f.cardId===c.id)),c=>c.quantity),fingerprint:JSON.stringify([ordered(cards),ordered(energy)]),nameFingerprint:JSON.stringify([ordered(cards.map(id=>nameKey(C.cardById(id)||{name:id}))),ordered(energy)])};
+ return {...base,anchorId:report?.anchorId||result.focusCardId||null,energy,profile,opening:B.openingBoardProfile(allCards),setup:B.deckSetupProfile(allCards),issues,flags,selected,reviewSlots:sum(selected.filter(c=>flags.some(f=>f.cardId===c.id)),c=>c.quantity),fingerprint:JSON.stringify([ordered(cards),ordered(energy)]),nameFingerprint:JSON.stringify([ordered(cards.map(id=>nameKey(C.cardById(id)||{name:id}))),ordered(energy)])};
 }
 function aggregate(results){
  const good=results.filter(r=>r.generated),counts=new Map(),names=new Map(),review=new Map(),bySet=new Map(),groups=new Map();

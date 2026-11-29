@@ -53,3 +53,5 @@ node --test tests/v07793-core-recovery.test.cjs
 node --test tests/v07794-trainer-setup.test.cjs
 
 node --test tests/v07795-deck-battle-audit.test.cjs
+
+node --test tests/v07796-opening-board.test.cjs

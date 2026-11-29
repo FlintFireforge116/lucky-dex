@@ -380,7 +380,7 @@
         "decks": 20
       },
       {
-        "name": "Pokémon Collector",
+        "name": "Pok\u00e9mon Collector",
         "kind": "trainer",
         "quantity": 19,
         "decks": 19
@@ -392,7 +392,7 @@
         "decks": 18
       },
       {
-        "name": "Pokémon Breeder",
+        "name": "Pok\u00e9mon Breeder",
         "kind": "trainer",
         "quantity": 34,
         "decks": 17
@@ -404,7 +404,7 @@
         "decks": 17
       },
       {
-        "name": "Pokémon Retriever",
+        "name": "Pok\u00e9mon Retriever",
         "kind": "trainer",
         "quantity": 17,
         "decks": 17
@@ -482,7 +482,7 @@
         "decks": 11
       },
       {
-        "name": "Life Forest ◇",
+        "name": "Life Forest \u25c7",
         "kind": "trainer",
         "quantity": 10,
         "decks": 10
@@ -544,7 +544,7 @@
         "decks": 2
       },
       {
-        "name": "δ Rainbow Energy",
+        "name": "\u03b4 Rainbow Energy",
         "kind": "energy",
         "quantity": 3,
         "decks": 2
@@ -662,8 +662,8 @@
       {
         "id": "hgss1-97",
         "quantity": 19,
-        "name": "Pokémon Collector",
-        "key": "Pokémon Collector",
+        "name": "Pok\u00e9mon Collector",
+        "key": "Pok\u00e9mon Collector",
         "set": "hgss1",
         "kind": "trainer",
         "decks": 19
@@ -680,8 +680,8 @@
       {
         "id": "base1-76",
         "quantity": 34,
-        "name": "Pokémon Breeder",
-        "key": "Pokémon Breeder",
+        "name": "Pok\u00e9mon Breeder",
+        "key": "Pok\u00e9mon Breeder",
         "set": "base1",
         "kind": "trainer",
         "decks": 17
@@ -698,8 +698,8 @@
       {
         "id": "ex7-84",
         "quantity": 17,
-        "name": "Pokémon Retriever",
-        "key": "Pokémon Retriever",
+        "name": "Pok\u00e9mon Retriever",
+        "key": "Pok\u00e9mon Retriever",
         "set": "ex7",
         "kind": "trainer",
         "decks": 17
@@ -1026,7 +1026,7 @@
       {
         "code": "unclassified",
         "cardId": "ex13-98",
-        "name": "δ Rainbow Energy",
+        "name": "\u03b4 Rainbow Energy",
         "decks": 2,
         "exampleCase": "all/disruption/competitive/17",
         "detail": "No verified selection relationship recorded yet; review this card."
@@ -1034,7 +1034,7 @@
       {
         "code": "unclassified",
         "cardId": "ex15-90",
-        "name": "Altaria ex δ",
+        "name": "Altaria ex \u03b4",
         "decks": 1,
         "exampleCase": "all/disruption/competitive/17",
         "detail": "No verified selection relationship recorded yet; review this card."
@@ -1274,7 +1274,7 @@
       {
         "code": "unclassified",
         "cardId": "ex15-40",
-        "name": "Swellow δ",
+        "name": "Swellow \u03b4",
         "decks": 1,
         "exampleCase": "all/disruption/competitive/17",
         "detail": "No verified selection relationship recorded yet; review this card."
@@ -1298,7 +1298,7 @@
       {
         "code": "unclassified",
         "cardId": "ex15-25",
-        "name": "Xatu δ",
+        "name": "Xatu \u03b4",
         "decks": 1,
         "exampleCase": "all/disruption/competitive/17",
         "detail": "No verified selection relationship recorded yet; review this card."
@@ -1397,14 +1397,14 @@
         "prints": 9
       },
       {
-        "set": "sv5",
-        "slots": 38,
-        "prints": 8
-      },
-      {
         "set": "sm5",
         "slots": 37,
         "prints": 9
+      },
+      {
+        "set": "sv5",
+        "slots": 37,
+        "prints": 8
       },
       {
         "set": "SNAPFOUNJA",
@@ -1442,9 +1442,9 @@
         "prints": 5
       },
       {
-        "set": "ex5",
+        "set": "gym2",
         "slots": 29,
-        "prints": 6
+        "prints": 10
       },
       {
         "set": "sm9",
@@ -1467,9 +1467,9 @@
         "prints": 8
       },
       {
-        "set": "gym2",
+        "set": "ex5",
         "slots": 28,
-        "prints": 10
+        "prints": 6
       },
       {
         "set": "sm75",
@@ -1493,7 +1493,7 @@
       },
       {
         "set": "gym1",
-        "slots": 24,
+        "slots": 23,
         "prints": 9
       },
       {
@@ -1642,6 +1642,11 @@
         "prints": 3
       },
       {
+        "set": "ecard2",
+        "slots": 9,
+        "prints": 4
+      },
+      {
         "set": "sv3pt5",
         "slots": 8,
         "prints": 4
@@ -1660,11 +1665,6 @@
         "set": "dp5",
         "slots": 7,
         "prints": 3
-      },
-      {
-        "set": "ecard2",
-        "slots": 7,
-        "prints": 4
       },
       {
         "set": "ex15",
@@ -1792,7 +1792,11 @@
         "pokemon": 13,
         "trainer": 12,
         "energy": 5,
-        "basicPokemon": 5
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 1.65,
@@ -1825,7 +1829,7 @@
         },
         {
           "id": "ex5-21",
-          "quantity": 3,
+          "quantity": 2,
           "name": "Metang",
           "key": "Metang",
           "set": "ex5",
@@ -1833,7 +1837,7 @@
         },
         {
           "id": "sv5-178",
-          "quantity": 3,
+          "quantity": 2,
           "name": "Metagross",
           "key": "Metagross",
           "set": "sv5",
@@ -1841,7 +1845,7 @@
         },
         {
           "id": "ecard2-52",
-          "quantity": 1,
+          "quantity": 3,
           "name": "Magnemite",
           "key": "Magnemite",
           "set": "ecard2",
@@ -1914,8 +1918,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -1961,8 +1965,8 @@
         }
       ],
       "reviewSlots": 3,
-      "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"bw4-86\",\"col1-87\",\"col1-87\",\"ecard2-22\",\"ecard2-52\",\"ex13-95\",\"ex5-21\",\"ex5-21\",\"ex5-21\",\"ex5-28\",\"ex5-28\",\"ex5-28\",\"ex5-28\",\"sm5-83\",\"sm6-109\",\"sm6-109\",\"sm7-148\",\"sv3-194\",\"sv5-144\",\"sv5-178\",\"sv5-178\",\"sv5-178\",\"swsh1-163\",\"swsh1-170\",\"swsh1-170\"],[\"Metal\"]]",
-      "nameFingerprint": "[[\"Beldum\",\"Beldum\",\"Beldum\",\"Beldum\",\"Buddy-Buddy Poffin\",\"Cilan\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Lady\",\"Lady\",\"Magnemite\",\"Magneton\",\"Magnezone\",\"Metagross\",\"Metagross\",\"Metagross\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Saucer\",\"Metal Saucer\",\"Metang\",\"Metang\",\"Metang\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Tate & Liza\"],[\"Metal\"]]"
+      "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"bw4-86\",\"col1-87\",\"col1-87\",\"ecard2-22\",\"ecard2-52\",\"ecard2-52\",\"ecard2-52\",\"ex13-95\",\"ex5-21\",\"ex5-21\",\"ex5-28\",\"ex5-28\",\"ex5-28\",\"ex5-28\",\"sm5-83\",\"sm6-109\",\"sm6-109\",\"sm7-148\",\"sv3-194\",\"sv5-144\",\"sv5-178\",\"sv5-178\",\"swsh1-163\",\"swsh1-170\",\"swsh1-170\"],[\"Metal\"]]",
+      "nameFingerprint": "[[\"Beldum\",\"Beldum\",\"Beldum\",\"Beldum\",\"Buddy-Buddy Poffin\",\"Cilan\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Lady\",\"Lady\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magnezone\",\"Metagross\",\"Metagross\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Saucer\",\"Metal Saucer\",\"Metang\",\"Metang\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Tate & Liza\"],[\"Metal\"]]"
     },
     {
       "case": {
@@ -1983,6 +1987,10 @@
         "trainer": 15,
         "energy": 3,
         "basicPokemon": 9
+      },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
       },
       "setup": {
         "draw": 2.65,
@@ -2198,6 +2206,10 @@
         "energy": 3,
         "basicPokemon": 8
       },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
       "setup": {
         "draw": 3,
         "basic": 2,
@@ -2283,8 +2295,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -2331,8 +2343,8 @@
         {
           "id": "swsh45-70",
           "quantity": 1,
-          "name": "Poké Kid",
-          "key": "Poké Kid",
+          "name": "Pok\u00e9 Kid",
+          "key": "Pok\u00e9 Kid",
           "set": "swsh45",
           "kind": "trainer"
         },
@@ -2371,8 +2383,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -2387,7 +2399,7 @@
       ],
       "reviewSlots": 6,
       "fingerprint": "[[\"base1-91\",\"base1-96\",\"base1-96\",\"ex11-104\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"ex8-86\",\"hgss1-97\",\"sm10-179\",\"sm10-179\",\"sm7-148\",\"swsh1-163\",\"swsh12pt5-108\",\"swsh12pt5-108\",\"swsh12pt5-133\",\"swsh12pt5-144\",\"swsh3-143\",\"swsh3-143\",\"swsh3-144\",\"swsh3-144\",\"swsh3-159\",\"swsh45-50\",\"swsh45-50\",\"swsh45-50\",\"swsh45-50\",\"swsh45-51\",\"swsh45-51\",\"swsh45-51\",\"swsh45-70\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto VMAX\",\"Ditto VMAX\",\"Ditto VMAX\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Eevee V\",\"Eevee V\",\"Energy Charge\",\"Evolution Incense\",\"Holon Energy FF\",\"Hop\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Poké Kid\",\"Pokémon Collector\",\"Pokémon Retriever\",\"Potion\",\"Salamence V\",\"Salamence V\",\"Salamence VMAX\",\"Salamence VMAX\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto V\",\"Ditto VMAX\",\"Ditto VMAX\",\"Ditto VMAX\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Eevee V\",\"Eevee V\",\"Energy Charge\",\"Evolution Incense\",\"Holon Energy FF\",\"Hop\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pok\u00e9 Kid\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Salamence V\",\"Salamence V\",\"Salamence VMAX\",\"Salamence VMAX\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -2408,6 +2420,10 @@
         "trainer": 19,
         "energy": 1,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.8,
@@ -2592,8 +2608,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -2624,7 +2640,7 @@
       ],
       "reviewSlots": 7,
       "fingerprint": "[[\"SNAPFLORIO-113\",\"SNAPFLORIO-113\",\"dp5-49\",\"dp5-49\",\"dp5-49\",\"dp5-49\",\"ex11-106\",\"ex2-89\",\"ex7-84\",\"sm11-191\",\"sm11-209\",\"sm11-222\",\"sm11-222\",\"sm2-121\",\"sm2-129\",\"sm5-119\",\"sm6-106\",\"sm7-148\",\"sv3-194\",\"sv6-165\",\"swsh1-163\",\"swsh10-141\",\"swsh12pt5gg-GG45\",\"swsh12pt5gg-GG45\",\"swsh3-159\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\",\"swshp-SWSH266\",\"swshp-SWSH266\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Bird Keeper\",\"Cherish Ball\",\"Choice Band\",\"Cynthia\",\"Deoxys V\",\"Deoxys V\",\"Deoxys VMAX\",\"Deoxys VMAX\",\"Eneporter\",\"Evolution Incense\",\"Feather Ball\",\"Flower Garden\",\"Flower Garden\",\"Fog Crystal\",\"Holon Energy WP\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Multi Switch\",\"Pokémon Retriever\",\"Ryme\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Unfair Stamp\",\"Unown [Q]\",\"Unown [Q]\",\"Unown [Q]\",\"Unown [Q]\",\"Wally's Training\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Bird Keeper\",\"Cherish Ball\",\"Choice Band\",\"Cynthia\",\"Deoxys V\",\"Deoxys V\",\"Deoxys VMAX\",\"Deoxys VMAX\",\"Eneporter\",\"Evolution Incense\",\"Feather Ball\",\"Flower Garden\",\"Flower Garden\",\"Fog Crystal\",\"Holon Energy WP\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Multi Switch\",\"Pok\u00e9mon Retriever\",\"Ryme\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Unfair Stamp\",\"Unown [Q]\",\"Unown [Q]\",\"Unown [Q]\",\"Unown [Q]\",\"Wally's Training\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -2645,6 +2661,10 @@
         "trainer": 12,
         "energy": 5,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 1.65,
@@ -2801,8 +2821,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -2817,7 +2837,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"SNAPFLORIO-109\",\"base1-96\",\"base1-96\",\"base3-46\",\"base3-46\",\"col1-86\",\"col1-86\",\"ex11-105\",\"ex14-11\",\"ex14-11\",\"ex14-11\",\"ex2-38\",\"ex2-38\",\"ex5-62\",\"ex5-62\",\"ex5-62\",\"ex5-62\",\"ex7-29\",\"ex7-29\",\"ex7-84\",\"ex7-91\",\"ex7-92\",\"sm6-109\",\"sm7-148\",\"sm8-187\",\"sv3-194\",\"sv8-185\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Dark Arbok\",\"Dark Arbok\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dream Garden\",\"Ekans\",\"Ekans\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Gulpin\",\"Gulpin\",\"Gulpin\",\"Gulpin\",\"Holon Energy GL\",\"Illumise\",\"Illumise\",\"Lady\",\"Net Ball\",\"Pokémon Retriever\",\"Precious Trolley\",\"Ryme\",\"Surprise! Time Machine\",\"Swalot\",\"Swalot\",\"Swalot\",\"Swoop! Teleporter\",\"Tate & Liza\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Dark Arbok\",\"Dark Arbok\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dream Garden\",\"Ekans\",\"Ekans\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Gulpin\",\"Gulpin\",\"Gulpin\",\"Gulpin\",\"Holon Energy GL\",\"Illumise\",\"Illumise\",\"Lady\",\"Net Ball\",\"Pok\u00e9mon Retriever\",\"Precious Trolley\",\"Ryme\",\"Surprise! Time Machine\",\"Swalot\",\"Swalot\",\"Swalot\",\"Swoop! Teleporter\",\"Tate & Liza\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -2838,6 +2858,10 @@
         "trainer": 13,
         "energy": 3,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 1.65,
@@ -2932,8 +2956,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -2964,8 +2988,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -2996,7 +3020,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFLORIO-109\",\"SNAPFOUNJA-075\",\"base1-38\",\"base1-38\",\"base1-38\",\"base1-59\",\"base1-59\",\"base1-59\",\"base1-59\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-91\",\"base1-96\",\"base1-96\",\"base2-54\",\"base2-54\",\"ex11-106\",\"ex14-13\",\"ex14-13\",\"ex14-73\",\"hgss1-97\",\"sm2-119\",\"sm2-119\",\"sm7-148\",\"sm75-62\",\"sv6-223\",\"sv6-43\",\"sv6-43\",\"sv6-43\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Buddy-Buddy Poffin\",\"Celio's Network\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dream Garden\",\"Holon Energy WP\",\"Jigglypuff\",\"Jigglypuff\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Pokémon Collector\",\"Poliwag\",\"Poliwag\",\"Poliwag\",\"Poliwag\",\"Poliwhirl\",\"Poliwhirl\",\"Poliwhirl\",\"Poliwrath\",\"Poliwrath\",\"Poliwrath\",\"Switch Raft\",\"Tate & Liza\",\"Water Lily\",\"Wigglytuff\",\"Wigglytuff\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Buddy-Buddy Poffin\",\"Celio's Network\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dream Garden\",\"Holon Energy WP\",\"Jigglypuff\",\"Jigglypuff\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Collector\",\"Poliwag\",\"Poliwag\",\"Poliwag\",\"Poliwag\",\"Poliwhirl\",\"Poliwhirl\",\"Poliwhirl\",\"Poliwrath\",\"Poliwrath\",\"Poliwrath\",\"Switch Raft\",\"Tate & Liza\",\"Water Lily\",\"Wigglytuff\",\"Wigglytuff\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -3017,6 +3041,10 @@
         "trainer": 18,
         "energy": 2,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -3194,8 +3222,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -3218,7 +3246,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"SNAPFLORIO-109\",\"base1-71\",\"base1-88\",\"bw5-92\",\"bw5-93\",\"bw5-93\",\"col1-86\",\"col1-86\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"sm12-196\",\"sm12-261\",\"sm12-261\",\"sm3-128\",\"sm3-89\",\"sm3-89\",\"sm6-109\",\"sm7-148\",\"sm8-171\",\"sv3-138\",\"sv3-138\",\"sv3-194\",\"sv6pt5-59\",\"swsh1-163\",\"swsh3-165\",\"xy11-62\",\"xy11-62\",\"xy11-62\",\"xy11-62\"],[\"Darkness\"]]",
-      "nameFingerprint": "[[\"Computer Search\",\"Custom Catcher\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Dream Garden\",\"Evolution Incense\",\"Inkay\",\"Inkay\",\"Janine's Secret Art\",\"Lady\",\"Lillie's Full Force\",\"Malamar\",\"Malamar\",\"Mega Lopunny & Jigglypuff-GX\",\"Mega Lopunny & Jigglypuff-GX\",\"Piers\",\"Pokémon Retriever\",\"Potion\",\"Professor Oak\",\"Ryme\",\"Spiritomb\",\"Spiritomb\",\"Spiritomb\",\"Spiritomb\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Wishful Baton\"],[\"Darkness\"]]"
+      "nameFingerprint": "[[\"Computer Search\",\"Custom Catcher\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Dream Garden\",\"Evolution Incense\",\"Inkay\",\"Inkay\",\"Janine's Secret Art\",\"Lady\",\"Lillie's Full Force\",\"Malamar\",\"Malamar\",\"Mega Lopunny & Jigglypuff-GX\",\"Mega Lopunny & Jigglypuff-GX\",\"Piers\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Professor Oak\",\"Ryme\",\"Spiritomb\",\"Spiritomb\",\"Spiritomb\",\"Spiritomb\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Wishful Baton\"],[\"Darkness\"]]"
     },
     {
       "case": {
@@ -3239,6 +3267,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3.15,
@@ -3349,8 +3381,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -3413,15 +3445,15 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         }
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFLORIO-109\",\"SNAPFOUNJA-075\",\"base1-71\",\"base1-91\",\"base1-96\",\"base1-96\",\"ex11-106\",\"ex2-89\",\"ex3-13\",\"ex3-13\",\"ex3-52\",\"ex3-52\",\"ex5-25\",\"ex5-25\",\"ex5-25\",\"ex5-25\",\"ex7-84\",\"ex7-91\",\"hgss1-97\",\"sm12-196\",\"sm12-225\",\"sm12-225\",\"sm2-119\",\"sm2-119\",\"sm7-148\",\"sm75-62\",\"sm75-62\",\"sv6-165\",\"swsh1-163\",\"swsh3-159\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Bird Keeper\",\"Computer Search\",\"Corphish\",\"Corphish\",\"Crawdaunt\",\"Crawdaunt\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dream Garden\",\"Evolution Incense\",\"Holon Energy WP\",\"Lillie's Full Force\",\"Mega Lopunny & Jigglypuff-GX\",\"Mega Lopunny & Jigglypuff-GX\",\"Pokémon Collector\",\"Pokémon Retriever\",\"Snow-cloud Castform\",\"Snow-cloud Castform\",\"Snow-cloud Castform\",\"Snow-cloud Castform\",\"Surprise! Time Machine\",\"Switch Raft\",\"Switch Raft\",\"Tate & Liza\",\"Unfair Stamp\",\"Wally's Training\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Bird Keeper\",\"Computer Search\",\"Corphish\",\"Corphish\",\"Crawdaunt\",\"Crawdaunt\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dream Garden\",\"Evolution Incense\",\"Holon Energy WP\",\"Lillie's Full Force\",\"Mega Lopunny & Jigglypuff-GX\",\"Mega Lopunny & Jigglypuff-GX\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Retriever\",\"Snow-cloud Castform\",\"Snow-cloud Castform\",\"Snow-cloud Castform\",\"Snow-cloud Castform\",\"Surprise! Time Machine\",\"Switch Raft\",\"Switch Raft\",\"Tate & Liza\",\"Unfair Stamp\",\"Wally's Training\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -3442,6 +3474,10 @@
         "trainer": 13,
         "energy": 5,
         "basicPokemon": 9
+      },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
       },
       "setup": {
         "draw": 3,
@@ -3652,6 +3688,10 @@
         "energy": 5,
         "basicPokemon": 9
       },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
+      },
       "setup": {
         "draw": 2.65,
         "basic": 3,
@@ -3861,6 +3901,10 @@
         "energy": 5,
         "basicPokemon": 7
       },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
       "setup": {
         "draw": 1.65,
         "basic": 2,
@@ -3992,7 +4036,7 @@
         {
           "id": "base5-73",
           "quantity": 1,
-          "name": "The Boss’s Way",
+          "name": "The Boss\u2019s Way",
           "key": "The Boss's Way",
           "set": "base5",
           "kind": "trainer"
@@ -4016,8 +4060,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -4040,7 +4084,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-96\",\"base1-96\",\"base3-48\",\"base3-48\",\"base5-41\",\"base5-41\",\"base5-73\",\"col1-87\",\"col1-87\",\"ex11-105\",\"ex2-2\",\"ex2-2\",\"ex2-2\",\"ex7-91\",\"ex7-92\",\"sm1-132\",\"sm1-87\",\"sm5-78\",\"sm6-109\",\"sm7-148\",\"sm7-19\",\"sm7-19\",\"sm7-19\",\"sm7-19\",\"sm8-180\",\"sm8-187\",\"sv3-194\",\"sv8-185\",\"swsh10-143\",\"swsh10-143\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Cacnea\",\"Cacnea\",\"Cacnea\",\"Cacnea\",\"Cacturne\",\"Cacturne\",\"Cacturne\",\"Dark Muk\",\"Dark Muk\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Grimer\",\"Grimer\",\"Holon Energy GL\",\"Lady\",\"Life Forest ◇\",\"Metal Energy\",\"Metal Energy\",\"Net Ball\",\"Precious Trolley\",\"Ryme\",\"Surprise! Time Machine\",\"Switch\",\"Swoop! Teleporter\",\"Tate & Liza\",\"The Boss's Way\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Cacnea\",\"Cacnea\",\"Cacnea\",\"Cacnea\",\"Cacturne\",\"Cacturne\",\"Cacturne\",\"Dark Muk\",\"Dark Muk\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Grimer\",\"Grimer\",\"Holon Energy GL\",\"Lady\",\"Life Forest \u25c7\",\"Metal Energy\",\"Metal Energy\",\"Net Ball\",\"Precious Trolley\",\"Ryme\",\"Surprise! Time Machine\",\"Switch\",\"Swoop! Teleporter\",\"Tate & Liza\",\"The Boss's Way\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -4061,6 +4105,10 @@
         "trainer": 13,
         "energy": 3,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2.65,
@@ -4139,8 +4187,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -4203,8 +4251,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -4219,7 +4267,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"base1-17\",\"base1-17\",\"base1-17\",\"base1-76\",\"base1-76\",\"base1-91\",\"base1-96\",\"base1-96\",\"base3-48\",\"base3-48\",\"ex11-105\",\"ex11-87\",\"ex11-87\",\"ex11-87\",\"ex11-87\",\"ex11-90\",\"ex12-11\",\"ex12-11\",\"ex6-36\",\"ex6-36\",\"ex6-36\",\"sm6-109\",\"sm7-148\",\"sm8-180\",\"sm8-187\",\"sv3-194\",\"sv5-144\",\"swsh10-141\",\"swsh10-143\",\"swsh10-143\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Beedrill\",\"Beedrill\",\"Beedrill\",\"Bill\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Feather Ball\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Great Ball\",\"Grimer\",\"Grimer\",\"Holon Energy GL\",\"Kakuna\",\"Kakuna\",\"Kakuna\",\"Lady\",\"Life Forest ◇\",\"Muk\",\"Muk\",\"Net Ball\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Tate & Liza\",\"Weedle\",\"Weedle\",\"Weedle\",\"Weedle\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Beedrill\",\"Beedrill\",\"Beedrill\",\"Bill\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Feather Ball\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Great Ball\",\"Grimer\",\"Grimer\",\"Holon Energy GL\",\"Kakuna\",\"Kakuna\",\"Kakuna\",\"Lady\",\"Life Forest \u25c7\",\"Muk\",\"Muk\",\"Net Ball\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Tate & Liza\",\"Weedle\",\"Weedle\",\"Weedle\",\"Weedle\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -4240,6 +4288,10 @@
         "trainer": 13,
         "energy": 5,
         "basicPokemon": 9
+      },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
       },
       "setup": {
         "draw": 1.65,
@@ -4366,8 +4418,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -4430,7 +4482,7 @@
       ],
       "reviewSlots": 5,
       "fingerprint": "[[\"base1-91\",\"col1-86\",\"col1-86\",\"col1-87\",\"col1-87\",\"ex11-104\",\"ex3-85\",\"ex3-85\",\"gym2-124\",\"hgss1-97\",\"pl2-65\",\"pl2-65\",\"sm1-134\",\"sm1-87\",\"sm10-189\",\"sm10-189\",\"sm3-116\",\"sm5-78\",\"sm6-109\",\"sm7-148\",\"sm75-10\",\"sm75-10\",\"sm75-10\",\"sm75-10\",\"sv5-144\",\"sv5-37\",\"sv5-37\",\"swsh1-163\",\"swsh1-37\",\"swsh1-37\"],[\"Fire\"]]",
-      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Bill\",\"Buddy-Buddy Poffin\",\"Centiskorch\",\"Centiskorch\",\"Darkness Energy\",\"Darkness Energy\",\"Evolution Incense\",\"Fervor\",\"Heatmor\",\"Heatmor\",\"Heatmor\",\"Heatmor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Houndoom E4\",\"Houndoom E4\",\"Kiawe\",\"Lady\",\"Metal Energy\",\"Metal Energy\",\"Pokémon Collector\",\"Sizzlipede\",\"Sizzlipede\",\"Tate & Liza\",\"Timer Ball\",\"Welder\",\"Welder\"],[\"Fire\"]]"
+      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Bill\",\"Buddy-Buddy Poffin\",\"Centiskorch\",\"Centiskorch\",\"Darkness Energy\",\"Darkness Energy\",\"Evolution Incense\",\"Fervor\",\"Heatmor\",\"Heatmor\",\"Heatmor\",\"Heatmor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Houndoom E4\",\"Houndoom E4\",\"Kiawe\",\"Lady\",\"Metal Energy\",\"Metal Energy\",\"Pok\u00e9mon Collector\",\"Sizzlipede\",\"Sizzlipede\",\"Tate & Liza\",\"Timer Ball\",\"Welder\",\"Welder\"],[\"Fire\"]]"
     },
     {
       "case": {
@@ -4451,6 +4503,10 @@
         "trainer": 14,
         "energy": 3,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 1.65,
@@ -4564,8 +4620,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -4644,7 +4700,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-91\",\"col1-87\",\"col1-87\",\"ex11-104\",\"gym2-124\",\"hgss1-97\",\"sm1-132\",\"sm1-87\",\"sm10-189\",\"sm10-189\",\"sm2-129\",\"sm2-15\",\"sm2-15\",\"sm3-116\",\"sm5-78\",\"sm6-109\",\"sm7-148\",\"sm75-14\",\"sm75-14\",\"sv5-144\",\"sv5-157\",\"sv5-37\",\"sv5-37\",\"sv5-37\",\"swsh1-163\",\"swsh1-37\",\"swsh1-37\",\"swsh1-37\",\"swsh1-37\",\"swsh9-144\"],[\"Fire\"]]",
-      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Bill\",\"Buddy-Buddy Poffin\",\"Centiskorch\",\"Centiskorch\",\"Centiskorch\",\"Evolution Incense\",\"Fervor\",\"Holon Energy FF\",\"Kiawe\",\"Lady\",\"Magma Basin\",\"Metal Energy\",\"Metal Energy\",\"Multi Switch\",\"Pokémon Collector\",\"Prime Catcher\",\"Salandit\",\"Salandit\",\"Salazzle\",\"Salazzle\",\"Sizzlipede\",\"Sizzlipede\",\"Sizzlipede\",\"Sizzlipede\",\"Switch\",\"Tate & Liza\",\"Welder\",\"Welder\"],[\"Fire\"]]"
+      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Bill\",\"Buddy-Buddy Poffin\",\"Centiskorch\",\"Centiskorch\",\"Centiskorch\",\"Evolution Incense\",\"Fervor\",\"Holon Energy FF\",\"Kiawe\",\"Lady\",\"Magma Basin\",\"Metal Energy\",\"Metal Energy\",\"Multi Switch\",\"Pok\u00e9mon Collector\",\"Prime Catcher\",\"Salandit\",\"Salandit\",\"Salazzle\",\"Salazzle\",\"Sizzlipede\",\"Sizzlipede\",\"Sizzlipede\",\"Sizzlipede\",\"Switch\",\"Tate & Liza\",\"Welder\",\"Welder\"],[\"Fire\"]]"
     },
     {
       "case": {
@@ -4665,6 +4721,10 @@
         "trainer": 13,
         "energy": 5,
         "basicPokemon": 9
+      },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
       },
       "setup": {
         "draw": 1.65,
@@ -4821,8 +4881,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -4853,7 +4913,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-96\",\"base1-96\",\"col1-87\",\"col1-87\",\"dp1-119\",\"dp1-79\",\"dp1-79\",\"dp7-31\",\"dp7-31\",\"dp7-85\",\"dp7-86\",\"ex11-105\",\"sm1-134\",\"sm1-87\",\"sm5-124\",\"sm5-78\",\"sm6-109\",\"sm7-148\",\"sm8-180\",\"sm8-187\",\"sm9-1\",\"sm9-1\",\"sm9-1\",\"sm9-1\",\"sv3-194\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh12pt5-12\",\"swsh12pt5-12\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Carnivine\",\"Carnivine\",\"Celebi & Venusaur-GX\",\"Celebi & Venusaur-GX\",\"Celebi & Venusaur-GX\",\"Celebi & Venusaur-GX\",\"Combee\",\"Combee\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Great Ball\",\"Holon Energy GL\",\"Lady\",\"Life Forest ◇\",\"Luxury Ball\",\"Metal Energy\",\"Metal Energy\",\"Net Ball\",\"Ryme\",\"Switch\",\"Tate & Liza\",\"Timer Ball\",\"Vespiquen\",\"Vespiquen\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Carnivine\",\"Carnivine\",\"Celebi & Venusaur-GX\",\"Celebi & Venusaur-GX\",\"Celebi & Venusaur-GX\",\"Celebi & Venusaur-GX\",\"Combee\",\"Combee\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Great Ball\",\"Holon Energy GL\",\"Lady\",\"Life Forest \u25c7\",\"Luxury Ball\",\"Metal Energy\",\"Metal Energy\",\"Net Ball\",\"Ryme\",\"Switch\",\"Tate & Liza\",\"Timer Ball\",\"Vespiquen\",\"Vespiquen\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -4874,6 +4934,10 @@
         "trainer": 14,
         "energy": 3,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2,
@@ -4987,8 +5051,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -5067,7 +5131,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-60\",\"base1-60\",\"base1-60\",\"base1-60\",\"base1-88\",\"base1-91\",\"base1-93\",\"base2-54\",\"base2-54\",\"col1-87\",\"col1-87\",\"ex11-104\",\"ex11-52\",\"ex11-52\",\"ex11-52\",\"ex11-90\",\"ex11-95\",\"ex14-13\",\"ex14-13\",\"gym2-124\",\"hgss1-97\",\"sm1-123\",\"sm1-87\",\"sm10-189\",\"sm10-189\",\"sm5-78\",\"sm6-109\",\"sm7-148\",\"swsh10-141\",\"swsh9-144\"],[\"Fire\"]]",
-      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Bill\",\"Feather Ball\",\"Fervor\",\"Great Ball\",\"Gust of Wind\",\"Holon Energy FF\",\"Holon Researcher\",\"Jigglypuff\",\"Jigglypuff\",\"Lady\",\"Magma Basin\",\"Metal Energy\",\"Metal Energy\",\"Nest Ball\",\"Pokémon Collector\",\"Ponyta\",\"Ponyta\",\"Ponyta\",\"Ponyta\",\"Professor Oak\",\"Rapidash\",\"Rapidash\",\"Rapidash\",\"Tate & Liza\",\"Welder\",\"Welder\",\"Wigglytuff\",\"Wigglytuff\"],[\"Fire\"]]"
+      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Bill\",\"Feather Ball\",\"Fervor\",\"Great Ball\",\"Gust of Wind\",\"Holon Energy FF\",\"Holon Researcher\",\"Jigglypuff\",\"Jigglypuff\",\"Lady\",\"Magma Basin\",\"Metal Energy\",\"Metal Energy\",\"Nest Ball\",\"Pok\u00e9mon Collector\",\"Ponyta\",\"Ponyta\",\"Ponyta\",\"Ponyta\",\"Professor Oak\",\"Rapidash\",\"Rapidash\",\"Rapidash\",\"Tate & Liza\",\"Welder\",\"Welder\",\"Wigglytuff\",\"Wigglytuff\"],[\"Fire\"]]"
     },
     {
       "case": {
@@ -5088,6 +5152,10 @@
         "trainer": 18,
         "energy": 2,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -5254,8 +5322,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -5270,7 +5338,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-71\",\"base1-91\",\"base1-96\",\"base1-96\",\"ex4-18\",\"ex4-18\",\"ex4-25\",\"ex4-25\",\"ex4-69\",\"ex4-71\",\"ex7-84\",\"ex8-86\",\"sm12-196\",\"sm2-119\",\"sm2-119\",\"sm3-117\",\"sm75-62\",\"sm75-62\",\"sm8-17\",\"sm8-17\",\"sv3-194\",\"sv8-185\",\"sv8-48\",\"sv8-48\",\"sv8-48\",\"sv8-48\",\"swsh10-141\",\"swsh10-147\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Archie\",\"Bill\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Charge\",\"Feather Ball\",\"Founja Waterfall\",\"Irida\",\"Lana\",\"Lillie's Full Force\",\"Pokémon Retriever\",\"Precious Trolley\",\"Ryme\",\"Shuckle-GX\",\"Shuckle-GX\",\"Switch Raft\",\"Switch Raft\",\"Team Aqua Schemer\",\"Team Aqua's Carvanha\",\"Team Aqua's Carvanha\",\"Team Aqua's Sharpedo\",\"Team Aqua's Sharpedo\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Archie\",\"Bill\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Computer Search\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Charge\",\"Feather Ball\",\"Founja Waterfall\",\"Irida\",\"Lana\",\"Lillie's Full Force\",\"Pok\u00e9mon Retriever\",\"Precious Trolley\",\"Ryme\",\"Shuckle-GX\",\"Shuckle-GX\",\"Switch Raft\",\"Switch Raft\",\"Team Aqua Schemer\",\"Team Aqua's Carvanha\",\"Team Aqua's Carvanha\",\"Team Aqua's Sharpedo\",\"Team Aqua's Sharpedo\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -5291,6 +5359,10 @@
         "trainer": 15,
         "energy": 2,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3.15,
@@ -5396,8 +5468,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -5476,7 +5548,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-71\",\"base1-91\",\"base2-54\",\"base2-54\",\"bw5-92\",\"bw5-93\",\"bw5-93\",\"col1-86\",\"col1-86\",\"ex14-13\",\"ex14-13\",\"ex14-73\",\"hgss1-97\",\"sm11-193\",\"sm6-109\",\"sm7-148\",\"sm8-17\",\"sm8-17\",\"sm8-187\",\"sv6-165\",\"swsh1-163\",\"swsh11-119\",\"swsh11-119\",\"swsh11-119\",\"swsh3-159\",\"swsh4-106\",\"swsh4-106\",\"swsh4-106\",\"swsh4-106\",\"swsh4-153\"],[\"Darkness\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Celio's Network\",\"Computer Search\",\"Dark City\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Drapion V\",\"Drapion V\",\"Drapion V\",\"Drapion V\",\"Drapion VSTAR\",\"Drapion VSTAR\",\"Drapion VSTAR\",\"Evolution Incense\",\"Jigglypuff\",\"Jigglypuff\",\"Lady\",\"League Staff\",\"Net Ball\",\"Pokémon Collector\",\"Shuckle-GX\",\"Shuckle-GX\",\"Tate & Liza\",\"Unfair Stamp\",\"Wigglytuff\",\"Wigglytuff\"],[\"Darkness\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Celio's Network\",\"Computer Search\",\"Dark City\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Drapion V\",\"Drapion V\",\"Drapion V\",\"Drapion V\",\"Drapion VSTAR\",\"Drapion VSTAR\",\"Drapion VSTAR\",\"Evolution Incense\",\"Jigglypuff\",\"Jigglypuff\",\"Lady\",\"League Staff\",\"Net Ball\",\"Pok\u00e9mon Collector\",\"Shuckle-GX\",\"Shuckle-GX\",\"Tate & Liza\",\"Unfair Stamp\",\"Wigglytuff\",\"Wigglytuff\"],[\"Darkness\"]]"
     },
     {
       "case": {
@@ -5497,6 +5569,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 4,
@@ -5573,8 +5649,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -5693,7 +5769,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-88\",\"base1-91\",\"base1-96\",\"base1-96\",\"base2-54\",\"base2-54\",\"ex11-104\",\"ex14-13\",\"ex14-13\",\"ex14-73\",\"ex14-84\",\"ex6-101\",\"ex7-91\",\"hgss1-97\",\"sm10-179\",\"sm10-179\",\"sm12-196\",\"sm4-121\",\"sm4-52\",\"sm4-52\",\"sm4-52\",\"sm4-52\",\"sm7-148\",\"sm75-62\",\"sv3-194\",\"sv3-55\",\"sv3-55\",\"sv8-185\",\"swsh1-163\",\"swsh10-144\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Celio's Network\",\"Cryogonal\",\"Cryogonal\",\"Cubone\",\"Cubone\",\"Cubone\",\"Cubone\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Grant\",\"Holon Energy FF\",\"Jigglypuff\",\"Jigglypuff\",\"Lillie's Full Force\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pokémon Collector\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Surprise! Time Machine\",\"Switch Raft\",\"Tate & Liza\",\"Warp Point\",\"Wigglytuff\",\"Wigglytuff\",\"Wishful Baton\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Celio's Network\",\"Cryogonal\",\"Cryogonal\",\"Cubone\",\"Cubone\",\"Cubone\",\"Cubone\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Grant\",\"Holon Energy FF\",\"Jigglypuff\",\"Jigglypuff\",\"Lillie's Full Force\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pok\u00e9mon Collector\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Surprise! Time Machine\",\"Switch Raft\",\"Tate & Liza\",\"Warp Point\",\"Wigglytuff\",\"Wigglytuff\",\"Wishful Baton\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -5714,6 +5790,10 @@
         "trainer": 14,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.45,
@@ -5924,6 +6004,10 @@
         "energy": 5,
         "basicPokemon": 6
       },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
+      },
       "setup": {
         "draw": 3.35,
         "basic": 2,
@@ -5996,8 +6080,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -6124,7 +6208,7 @@
       ],
       "reviewSlots": 4,
       "fingerprint": "[[\"SNAPFOUNJA-073\",\"SNAPFOUNJA-073\",\"base1-88\",\"base1-91\",\"base1-96\",\"base1-96\",\"dp3-127\",\"dp3-9\",\"dp3-9\",\"dp3-9\",\"ecard1-155\",\"ex11-104\",\"hgss1-97\",\"pl2-80\",\"pl2-80\",\"pl2-80\",\"pl2-80\",\"sm12-196\",\"sm12-198\",\"sm75-62\",\"sv3-194\",\"sv8-168\",\"sv8-184\",\"sv8-185\",\"swsh1-163\",\"swsh10-154\",\"swsh11-153\",\"swsh11-160\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Arezu\",\"Bill\",\"Colbur Berry\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gastrodon West Sea\",\"Gastrodon West Sea\",\"Gastrodon West Sea\",\"Holon Energy FF\",\"Illumina Toucannon ex\",\"Illumina Toucannon ex\",\"Lake Acuity\",\"Lillie's Full Force\",\"Mallow & Lana\",\"Moo-Moo Milk\",\"Passho Berry\",\"Pokémon Collector\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Shellos West Sea\",\"Shellos West Sea\",\"Shellos West Sea\",\"Shellos West Sea\",\"Strong Energy\",\"Strong Energy\",\"Switch Cart\",\"Switch Raft\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Arezu\",\"Bill\",\"Colbur Berry\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gastrodon West Sea\",\"Gastrodon West Sea\",\"Gastrodon West Sea\",\"Holon Energy FF\",\"Illumina Toucannon ex\",\"Illumina Toucannon ex\",\"Lake Acuity\",\"Lillie's Full Force\",\"Mallow & Lana\",\"Moo-Moo Milk\",\"Passho Berry\",\"Pok\u00e9mon Collector\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Shellos West Sea\",\"Shellos West Sea\",\"Shellos West Sea\",\"Shellos West Sea\",\"Strong Energy\",\"Strong Energy\",\"Switch Cart\",\"Switch Raft\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -6145,6 +6229,10 @@
         "trainer": 11,
         "energy": 5,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 0.65,
@@ -6255,8 +6343,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -6311,7 +6399,7 @@
       ],
       "reviewSlots": 5,
       "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"col1-87\",\"col1-87\",\"ex11-95\",\"ex13-95\",\"sm12-198\",\"sm6-109\",\"sm7-148\",\"sm9-107\",\"sm9-107\",\"sm9-107\",\"sm9-107\",\"sm9-108\",\"sm9-108\",\"sm9-108\",\"sm9-109\",\"sm9-109\",\"sm9-109\",\"sm9-148\",\"swsh1-136\",\"swsh1-136\",\"swsh1-137\",\"swsh1-137\",\"swsh1-170\",\"swsh1-170\",\"swsh7-144\"],[\"Metal\"]]",
-      "nameFingerprint": "[[\"Aegislash\",\"Aegislash\",\"Aegislash\",\"Computer Search\",\"Copperajah\",\"Copperajah\",\"Crystal Cave\",\"Cufant\",\"Cufant\",\"Doublade\",\"Doublade\",\"Doublade\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Holon Researcher\",\"Honedge\",\"Honedge\",\"Honedge\",\"Honedge\",\"Lady\",\"Mallow & Lana\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Goggles\",\"Metal Saucer\",\"Metal Saucer\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Tate & Liza\"],[\"Metal\"]]"
+      "nameFingerprint": "[[\"Aegislash\",\"Aegislash\",\"Aegislash\",\"Computer Search\",\"Copperajah\",\"Copperajah\",\"Crystal Cave\",\"Cufant\",\"Cufant\",\"Doublade\",\"Doublade\",\"Doublade\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Holon Researcher\",\"Honedge\",\"Honedge\",\"Honedge\",\"Honedge\",\"Lady\",\"Mallow & Lana\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Goggles\",\"Metal Saucer\",\"Metal Saucer\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Tate & Liza\"],[\"Metal\"]]"
     },
     {
       "case": {
@@ -6332,6 +6420,10 @@
         "trainer": 13,
         "energy": 3,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2,
@@ -6416,8 +6508,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -6440,8 +6532,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -6496,7 +6588,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-76\",\"base1-76\",\"base1-91\",\"base1-96\",\"base1-96\",\"ex11-105\",\"sm12-198\",\"sm6-109\",\"sm6-5\",\"sm6-5\",\"sm6-5\",\"sm6-5\",\"sm6-7\",\"sm6-7\",\"sm6-7\",\"sm8-180\",\"sm8-187\",\"sv3-194\",\"sv8-185\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh5-13\",\"swsh5-13\",\"swsh5-13\",\"swsh7-7\",\"swsh7-7\",\"swsh7-8\",\"swsh7-8\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Leafeon V\",\"Leafeon V\",\"Leafeon VMAX\",\"Leafeon VMAX\",\"Life Forest ◇\",\"Mallow & Lana\",\"Net Ball\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Precious Trolley\",\"Ryme\",\"Scatterbug\",\"Scatterbug\",\"Scatterbug\",\"Scatterbug\",\"Spewpa\",\"Spewpa\",\"Spewpa\",\"Switch Cart\",\"Vivillon\",\"Vivillon\",\"Vivillon\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Leafeon V\",\"Leafeon V\",\"Leafeon VMAX\",\"Leafeon VMAX\",\"Life Forest \u25c7\",\"Mallow & Lana\",\"Net Ball\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Ryme\",\"Scatterbug\",\"Scatterbug\",\"Scatterbug\",\"Scatterbug\",\"Spewpa\",\"Spewpa\",\"Spewpa\",\"Switch Cart\",\"Vivillon\",\"Vivillon\",\"Vivillon\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -6517,6 +6609,10 @@
         "trainer": 20,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2.65,
@@ -6593,8 +6689,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -6721,7 +6817,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"SNAPFLORIO-121\",\"SNAPFOUNJA-010\",\"SNAPFOUNJA-010\",\"base1-91\",\"bw2-94\",\"dp1-118\",\"dp1-45\",\"dp1-45\",\"dp1-45\",\"dp7-56\",\"dp7-56\",\"dp7-56\",\"dp7-56\",\"dp7-85\",\"ex11-105\",\"ex3-82\",\"ex7-91\",\"sm5-124\",\"sm6-109\",\"sm7-148\",\"sm8-169\",\"sm8-180\",\"sm8-187\",\"sv3-194\",\"sv5-144\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh9-146\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Balloon Berry\",\"Bill\",\"Buddy-Buddy Poffin\",\"Cherrim\",\"Cherrim\",\"Cherrim\",\"Cherubi\",\"Cherubi\",\"Cherubi\",\"Cherubi\",\"Choice Helmet\",\"Evolution Incense\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Great Ball\",\"Holon Energy GL\",\"Illumina Ledian ex\",\"Illumina Ledian ex\",\"Lady\",\"Life Forest ◇\",\"Max Potion\",\"NEO-ONE Shrink Function\",\"Net Ball\",\"Pot Helmet\",\"Potion\",\"Ryme\",\"Surprise! Time Machine\",\"Switch Cart\",\"Tate & Liza\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Balloon Berry\",\"Bill\",\"Buddy-Buddy Poffin\",\"Cherrim\",\"Cherrim\",\"Cherrim\",\"Cherubi\",\"Cherubi\",\"Cherubi\",\"Cherubi\",\"Choice Helmet\",\"Evolution Incense\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Great Ball\",\"Holon Energy GL\",\"Illumina Ledian ex\",\"Illumina Ledian ex\",\"Lady\",\"Life Forest \u25c7\",\"Max Potion\",\"NEO-ONE Shrink Function\",\"Net Ball\",\"Pot Helmet\",\"Potion\",\"Ryme\",\"Surprise! Time Machine\",\"Switch Cart\",\"Tate & Liza\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -6742,6 +6838,10 @@
         "trainer": 12,
         "energy": 5,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.65,
@@ -6951,6 +7051,10 @@
         "energy": 1,
         "basicPokemon": 6
       },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
+      },
       "setup": {
         "draw": 1.65,
         "basic": 1.65,
@@ -7042,8 +7146,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -7114,7 +7218,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-42\",\"base1-42\",\"base1-42\",\"base1-63\",\"base1-63\",\"base1-63\",\"base1-63\",\"base1-71\",\"base1-76\",\"base1-76\",\"ex11-106\",\"sm10-35\",\"sm10-35\",\"sm10-35\",\"sm2-119\",\"sm2-119\",\"sm7-139\",\"sm7-148\",\"sm75-62\",\"sv3-194\",\"swsh1-163\",\"swsh10-147\",\"swsh12pt5gg-GG64\",\"swsh12pt5gg-GG64\",\"swsh7-172\",\"swsh7-172\",\"swsh7-30\",\"swsh7-30\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Blastoise-GX\",\"Blastoise-GX\",\"Blastoise-GX\",\"Computer Search\",\"Evolution Incense\",\"Founja Waterfall\",\"Holon Energy WP\",\"Irida\",\"Melony\",\"Melony\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Switch Raft\",\"Tate & Liza\",\"The Masked Royal\",\"Vaporeon V\",\"Vaporeon V\",\"Vaporeon VMAX\",\"Vaporeon VMAX\",\"Wartortle\",\"Wartortle\",\"Wartortle\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Blastoise-GX\",\"Blastoise-GX\",\"Blastoise-GX\",\"Computer Search\",\"Evolution Incense\",\"Founja Waterfall\",\"Holon Energy WP\",\"Irida\",\"Melony\",\"Melony\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Switch Raft\",\"Tate & Liza\",\"The Masked Royal\",\"Vaporeon V\",\"Vaporeon V\",\"Vaporeon VMAX\",\"Vaporeon VMAX\",\"Wartortle\",\"Wartortle\",\"Wartortle\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -7135,6 +7239,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -7218,8 +7326,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -7298,8 +7406,8 @@
         {
           "id": "swsh1-173",
           "quantity": 1,
-          "name": "Poké Kid",
-          "key": "Poké Kid",
+          "name": "Pok\u00e9 Kid",
+          "key": "Pok\u00e9 Kid",
           "set": "swsh1",
           "kind": "trainer"
         },
@@ -7346,7 +7454,7 @@
       ],
       "reviewSlots": 8,
       "fingerprint": "[[\"base1-79\",\"base1-88\",\"ex10-83\",\"ex11-104\",\"hgss1-97\",\"sm12-113\",\"sm12-113\",\"sm12-113\",\"sm12-113\",\"sm12-196\",\"sm12-268\",\"sm12-268\",\"sm2-129\",\"sm3-128\",\"sm7-141\",\"sm7-148\",\"sma-SV65\",\"sma-SV65\",\"sv3pt5-159\",\"sv5-158\",\"swsh1-115\",\"swsh1-115\",\"swsh1-163\",\"swsh1-165\",\"swsh1-166\",\"swsh1-173\",\"swsh1-205\",\"swsh1-205\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Energy Root\",\"Energy Sticker\",\"Evolution Incense\",\"Groudon\",\"Groudon\",\"Groudon\",\"Groudon\",\"Holon Energy FF\",\"Hop\",\"Hyper Potion\",\"Lillie's Full Force\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Multi Switch\",\"Poké Kid\",\"Pokémon Collector\",\"Professor Oak\",\"Rainbow Brush\",\"Reboot Pod\",\"Stonjourner V\",\"Stonjourner V\",\"Stonjourner VMAX\",\"Stonjourner VMAX\",\"Strong Energy\",\"Strong Energy\",\"Super Energy Removal\",\"Tate & Liza\",\"Wishful Baton\",\"Zygarde-GX\",\"Zygarde-GX\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Energy Root\",\"Energy Sticker\",\"Evolution Incense\",\"Groudon\",\"Groudon\",\"Groudon\",\"Groudon\",\"Holon Energy FF\",\"Hop\",\"Hyper Potion\",\"Lillie's Full Force\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Multi Switch\",\"Pok\u00e9 Kid\",\"Pok\u00e9mon Collector\",\"Professor Oak\",\"Rainbow Brush\",\"Reboot Pod\",\"Stonjourner V\",\"Stonjourner V\",\"Stonjourner VMAX\",\"Stonjourner VMAX\",\"Strong Energy\",\"Strong Energy\",\"Super Energy Removal\",\"Tate & Liza\",\"Wishful Baton\",\"Zygarde-GX\",\"Zygarde-GX\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -7368,6 +7476,10 @@
         "trainer": 18,
         "energy": 3,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2.3,
@@ -7460,8 +7572,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -7556,7 +7668,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"base1-71\",\"base1-96\",\"base1-96\",\"dp7-83\",\"dp7-83\",\"ecard2-108\",\"ecard2-108\",\"ecard2-108\",\"ecard2-108\",\"ecard2-120\",\"ex11-106\",\"ex11-28\",\"ex11-28\",\"ex11-28\",\"ex11-90\",\"ex6-98\",\"hgss1-97\",\"sm2-119\",\"sm2-119\",\"sm2-129\",\"sm5-119\",\"sm7-148\",\"sm75-62\",\"sv3-194\",\"sv4pt5-75\",\"sv4pt5-75\",\"sv4pt5-81\",\"swsh35-66\",\"swsh6-140\"],[\"Psychic\",\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Computer Search\",\"Cynthia\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Link\",\"Energy Link\",\"Energy Switch\",\"Fog Crystal\",\"Great Ball\",\"Holon Energy WP\",\"Moonlit Hill\",\"Multi Switch\",\"Pokémon Collector\",\"Prof. Oak's Research\",\"Ryme\",\"Slowking\",\"Slowking\",\"Slowking\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Squawkabilly ex\",\"Squawkabilly ex\",\"Suspicious Food Tin\",\"Switch Raft\",\"Tate & Liza\",\"Water Lily\"],[\"Psychic\",\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Computer Search\",\"Cynthia\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Link\",\"Energy Link\",\"Energy Switch\",\"Fog Crystal\",\"Great Ball\",\"Holon Energy WP\",\"Moonlit Hill\",\"Multi Switch\",\"Pok\u00e9mon Collector\",\"Prof. Oak's Research\",\"Ryme\",\"Slowking\",\"Slowking\",\"Slowking\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Squawkabilly ex\",\"Squawkabilly ex\",\"Suspicious Food Tin\",\"Switch Raft\",\"Tate & Liza\",\"Water Lily\"],[\"Psychic\",\"Water\"]]"
     },
     {
       "case": {
@@ -7577,6 +7689,10 @@
         "trainer": 8,
         "energy": 6,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 1.3,
@@ -7641,7 +7757,7 @@
         {
           "id": "ex15-55",
           "quantity": 1,
-          "name": "Natu δ",
+          "name": "Natu \u03b4",
           "key": "Natu",
           "set": "ex15",
           "kind": "pokemon"
@@ -7649,7 +7765,7 @@
         {
           "id": "ex15-25",
           "quantity": 1,
-          "name": "Xatu δ",
+          "name": "Xatu \u03b4",
           "key": "Xatu",
           "set": "ex15",
           "kind": "pokemon"
@@ -7657,7 +7773,7 @@
         {
           "id": "ex15-66",
           "quantity": 1,
-          "name": "Taillow δ",
+          "name": "Taillow \u03b4",
           "key": "Taillow",
           "set": "ex15",
           "kind": "pokemon"
@@ -7665,7 +7781,7 @@
         {
           "id": "ex15-40",
           "quantity": 1,
-          "name": "Swellow δ",
+          "name": "Swellow \u03b4",
           "key": "Swellow",
           "set": "ex15",
           "kind": "pokemon"
@@ -7673,7 +7789,7 @@
         {
           "id": "ex15-65",
           "quantity": 1,
-          "name": "Swablu δ",
+          "name": "Swablu \u03b4",
           "key": "Swablu",
           "set": "ex15",
           "kind": "pokemon"
@@ -7681,7 +7797,7 @@
         {
           "id": "ex15-90",
           "quantity": 1,
-          "name": "Altaria ex δ",
+          "name": "Altaria ex \u03b4",
           "key": "Altaria ex",
           "set": "ex15",
           "kind": "pokemon"
@@ -7697,8 +7813,8 @@
         {
           "id": "ex13-98",
           "quantity": 2,
-          "name": "δ Rainbow Energy",
-          "key": "δ Rainbow Energy",
+          "name": "\u03b4 Rainbow Energy",
+          "key": "\u03b4 Rainbow Energy",
           "set": "ex13",
           "kind": "energy"
         },
@@ -7721,8 +7837,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -7737,8 +7853,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -7761,7 +7877,7 @@
       ],
       "reviewSlots": 7,
       "fingerprint": "[[\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"col1-86\",\"col1-86\",\"dp2-48\",\"dp2-48\",\"dp2-48\",\"dp2-85\",\"dp2-85\",\"dp2-85\",\"dp2-85\",\"ex13-87\",\"ex13-88\",\"ex13-88\",\"ex13-98\",\"ex13-98\",\"ex15-25\",\"ex15-40\",\"ex15-55\",\"ex15-65\",\"ex15-66\",\"ex15-90\",\"hgss1-97\",\"sv4-169\",\"sv4-260\",\"sv4-260\",\"sv4-260\",\"swsh8-240\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Altaria ex\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gabite\",\"Gabite\",\"Gabite\",\"Garchomp ex\",\"Garchomp ex\",\"Garchomp ex\",\"Gible\",\"Gible\",\"Gible\",\"Gible\",\"Holon Lake\",\"Mr. Stone's Project\",\"Mr. Stone's Project\",\"Natu\",\"Parasol Lady\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Pokémon Collector\",\"Shauna\",\"Swablu\",\"Swellow\",\"Taillow\",\"Xatu\",\"δ Rainbow Energy\",\"δ Rainbow Energy\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Altaria ex\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gabite\",\"Gabite\",\"Gabite\",\"Garchomp ex\",\"Garchomp ex\",\"Garchomp ex\",\"Gible\",\"Gible\",\"Gible\",\"Gible\",\"Holon Lake\",\"Mr. Stone's Project\",\"Mr. Stone's Project\",\"Natu\",\"Parasol Lady\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Collector\",\"Shauna\",\"Swablu\",\"Swellow\",\"Taillow\",\"Xatu\",\"\u03b4 Rainbow Energy\",\"\u03b4 Rainbow Energy\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -7782,6 +7898,10 @@
         "trainer": 20,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2.8,
@@ -7834,8 +7954,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -7866,8 +7986,8 @@
         {
           "id": "hgss1-98",
           "quantity": 1,
-          "name": "Pokémon Communication",
-          "key": "Pokémon Communication",
+          "name": "Pok\u00e9mon Communication",
+          "key": "Pok\u00e9mon Communication",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -7978,7 +8098,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-79\",\"base1-88\",\"base3-55\",\"base3-55\",\"base3-55\",\"base3-55\",\"ex10-14\",\"ex10-14\",\"ex10-14\",\"ex10-84\",\"ex10-92\",\"ex11-106\",\"ex14-73\",\"ex16-79\",\"ex16-79\",\"ex6-102\",\"ex6-98\",\"hgss1-97\",\"hgss1-98\",\"sm12-75\",\"sm12-75\",\"sm2-129\",\"sm5-119\",\"sm7-148\",\"sv3-194\",\"sv6-165\",\"swsh1-163\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Celio's Network\",\"Cynthia\",\"Energy Switch\",\"Evolution Incense\",\"Fog Crystal\",\"Holon Energy WP\",\"Multi Switch\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pokémon Collector\",\"Pokémon Communication\",\"Prof. Oak's Research\",\"Professor Oak\",\"Ryme\",\"Slowking\",\"Slowking\",\"Slowking\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Solgaleo & Lunala-GX\",\"Solgaleo & Lunala-GX\",\"Solid Rage\",\"Super Energy Removal\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Switch\",\"Tate & Liza\",\"Unfair Stamp\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Celio's Network\",\"Cynthia\",\"Energy Switch\",\"Evolution Incense\",\"Fog Crystal\",\"Holon Energy WP\",\"Multi Switch\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Communication\",\"Prof. Oak's Research\",\"Professor Oak\",\"Ryme\",\"Slowking\",\"Slowking\",\"Slowking\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Slowpoke\",\"Solgaleo & Lunala-GX\",\"Solgaleo & Lunala-GX\",\"Solid Rage\",\"Super Energy Removal\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Switch\",\"Tate & Liza\",\"Unfair Stamp\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -7999,6 +8119,10 @@
         "trainer": 15,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2.65,
@@ -8072,8 +8196,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -8192,7 +8316,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-20\",\"base1-20\",\"base1-20\",\"base1-20\",\"base1-71\",\"base1-79\",\"base1-88\",\"base1-90\",\"dp2-121\",\"dp2-121\",\"dp2-121\",\"dp7-91\",\"ex11-105\",\"ex14-73\",\"ex4-85\",\"ex6-102\",\"hgss1-97\",\"sm8-172\",\"sv3-194\",\"swsh12pt5gg-GG42\",\"swsh12pt5gg-GG42\",\"swsh5-121\",\"swsh5-45\",\"swsh5-45\",\"swsh5-45\",\"swsh6-130\",\"swsh6-53\",\"swsh6-53\",\"swsh7-142\",\"swsh8-240\"],[\"Lightning\"]]",
-      "nameFingerprint": "[[\"Avery\",\"Boost Shake\",\"Bruno\",\"Celio's Network\",\"Computer Search\",\"Electabuzz\",\"Electabuzz\",\"Electabuzz\",\"Electabuzz\",\"Electivire\",\"Electivire\",\"Electivire\",\"Electivire LV.X\",\"Electivire LV.X\",\"Electivire LV.X\",\"Electropower\",\"Holon Energy GL\",\"Pokémon Collector\",\"Premier Ball\",\"Professor Oak\",\"Ryme\",\"Shauna\",\"Super Energy Removal\",\"Super Potion\",\"Switch\",\"Warp Point\",\"Zeraora V\",\"Zeraora V\",\"Zeraora VMAX\",\"Zeraora VMAX\"],[\"Lightning\"]]"
+      "nameFingerprint": "[[\"Avery\",\"Boost Shake\",\"Bruno\",\"Celio's Network\",\"Computer Search\",\"Electabuzz\",\"Electabuzz\",\"Electabuzz\",\"Electabuzz\",\"Electivire\",\"Electivire\",\"Electivire\",\"Electivire LV.X\",\"Electivire LV.X\",\"Electivire LV.X\",\"Electropower\",\"Holon Energy GL\",\"Pok\u00e9mon Collector\",\"Premier Ball\",\"Professor Oak\",\"Ryme\",\"Shauna\",\"Super Energy Removal\",\"Super Potion\",\"Switch\",\"Warp Point\",\"Zeraora V\",\"Zeraora V\",\"Zeraora VMAX\",\"Zeraora VMAX\"],[\"Lightning\"]]"
     },
     {
       "case": {
@@ -8213,6 +8337,10 @@
         "trainer": 16,
         "energy": 1,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.8,
@@ -8286,8 +8414,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -8318,8 +8446,8 @@
         {
           "id": "hgss1-98",
           "quantity": 1,
-          "name": "Pokémon Communication",
-          "key": "Pokémon Communication",
+          "name": "Pok\u00e9mon Communication",
+          "key": "Pok\u00e9mon Communication",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -8398,7 +8526,7 @@
       ],
       "reviewSlots": 4,
       "fingerprint": "[[\"base1-79\",\"base1-88\",\"dp1-10\",\"dp1-10\",\"dp1-10\",\"ex11-106\",\"ex14-73\",\"ex16-79\",\"ex16-79\",\"hgss1-97\",\"hgss1-98\",\"pl1-83\",\"pl1-83\",\"pl1-83\",\"pl1-83\",\"sm5-119\",\"sm7-148\",\"sv3-194\",\"sv6-165\",\"swsh1-163\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\",\"swsh9-128\",\"swsh9-128\",\"swsh9-145\",\"swsh9-175\",\"swsh9-175\",\"swsh9-64\",\"swsh9-64\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Celio's Network\",\"Cynthia\",\"Drampa V\",\"Drampa V\",\"Evolution Incense\",\"Fog Crystal\",\"Holon Energy WP\",\"Marnie's Pride\",\"Misdreavus\",\"Misdreavus\",\"Misdreavus\",\"Misdreavus\",\"Mismagius\",\"Mismagius\",\"Mismagius\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pokémon Collector\",\"Pokémon Communication\",\"Professor Oak\",\"Ryme\",\"Super Energy Removal\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Unfair Stamp\",\"Whimsicott V\",\"Whimsicott V\",\"Whimsicott VSTAR\",\"Whimsicott VSTAR\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Celio's Network\",\"Cynthia\",\"Drampa V\",\"Drampa V\",\"Evolution Incense\",\"Fog Crystal\",\"Holon Energy WP\",\"Marnie's Pride\",\"Misdreavus\",\"Misdreavus\",\"Misdreavus\",\"Misdreavus\",\"Mismagius\",\"Mismagius\",\"Mismagius\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Communication\",\"Professor Oak\",\"Ryme\",\"Super Energy Removal\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Unfair Stamp\",\"Whimsicott V\",\"Whimsicott V\",\"Whimsicott VSTAR\",\"Whimsicott VSTAR\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -8419,6 +8547,10 @@
         "trainer": 16,
         "energy": 3,
         "basicPokemon": 9
+      },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
       },
       "setup": {
         "draw": 3.35,
@@ -8500,8 +8632,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -8572,8 +8704,8 @@
         {
           "id": "bw2-95",
           "quantity": 1,
-          "name": "Pokémon Catcher",
-          "key": "Pokémon Catcher",
+          "name": "Pok\u00e9mon Catcher",
+          "key": "Pok\u00e9mon Catcher",
           "set": "bw2",
           "kind": "trainer"
         },
@@ -8596,8 +8728,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -8620,7 +8752,7 @@
       ],
       "reviewSlots": 4,
       "fingerprint": "[[\"SNAPFLORIO-080\",\"SNAPFLORIO-080\",\"base1-88\",\"bw2-86\",\"bw2-86\",\"bw2-95\",\"col1-86\",\"col1-86\",\"ex11-105\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"hgss1-97\",\"sm12-196\",\"sm7-148\",\"sm8-172\",\"sm8-172\",\"sv4pt5-79\",\"sv8-167\",\"sv8-185\",\"swsh1-163\",\"swsh12-116\",\"swsh12-149\",\"swsh12-149\",\"swsh3-159\",\"swsh4-153\",\"swsh4-49\",\"swsh4-49\",\"swsh4-49\",\"swsh4-49\"],[\"Lightning\"]]",
-      "nameFingerprint": "[[\"Ampharos V\",\"Ampharos V\",\"Ampharos V\",\"Ampharos V\",\"Bird Keeper\",\"Clemont's Quick Wit\",\"Darkness Energy\",\"Darkness Energy\",\"Electric Generator\",\"Electropower\",\"Electropower\",\"Evolution Incense\",\"Hisuian Braviary\",\"Hisuian Braviary\",\"Holon Energy GL\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"League Staff\",\"Lillie's Full Force\",\"Morpeko\",\"Pokémon Catcher\",\"Pokémon Collector\",\"Pokémon Retriever\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Rufflet\",\"Rufflet\",\"Surprise! Time Machine\",\"Tate & Liza\"],[\"Lightning\"]]"
+      "nameFingerprint": "[[\"Ampharos V\",\"Ampharos V\",\"Ampharos V\",\"Ampharos V\",\"Bird Keeper\",\"Clemont's Quick Wit\",\"Darkness Energy\",\"Darkness Energy\",\"Electric Generator\",\"Electropower\",\"Electropower\",\"Evolution Incense\",\"Hisuian Braviary\",\"Hisuian Braviary\",\"Holon Energy GL\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"League Staff\",\"Lillie's Full Force\",\"Morpeko\",\"Pok\u00e9mon Catcher\",\"Pok\u00e9mon Collector\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Rufflet\",\"Rufflet\",\"Surprise! Time Machine\",\"Tate & Liza\"],[\"Lightning\"]]"
     },
     {
       "case": {
@@ -8641,6 +8773,10 @@
         "trainer": 12,
         "energy": 5,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2,
@@ -8829,6 +8965,10 @@
         "energy": 3,
         "basicPokemon": 7
       },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
       "setup": {
         "draw": 2.7,
         "basic": 2,
@@ -8989,8 +9129,8 @@
         {
           "id": "bw2-95",
           "quantity": 1,
-          "name": "Pokémon Catcher",
-          "key": "Pokémon Catcher",
+          "name": "Pok\u00e9mon Catcher",
+          "key": "Pok\u00e9mon Catcher",
           "set": "bw2",
           "kind": "trainer"
         },
@@ -9021,7 +9161,7 @@
       ],
       "reviewSlots": 4,
       "fingerprint": "[[\"base1-47\",\"base1-47\",\"base1-88\",\"base1-91\",\"bw2-86\",\"bw2-95\",\"ex11-104\",\"ex6-101\",\"ex7-91\",\"pl1-24\",\"pl1-24\",\"sm10-179\",\"sm10-179\",\"sv3-194\",\"swsh1-163\",\"swsh10-141\",\"swsh11-153\",\"swsh12-149\",\"swsh2-108\",\"swsh2-108\",\"swsh2-108\",\"swsh2-108\",\"swsh2-167\",\"swsh3-159\",\"swsh6-130\",\"swsh6-90\",\"swsh6-90\",\"swsh6-90\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Arezu\",\"Avery\",\"Bill\",\"Bird Keeper\",\"Diglett\",\"Diglett\",\"Dugtrio\",\"Dugtrio\",\"Evolution Incense\",\"Feather Ball\",\"Hisuian Braviary\",\"Holon Energy FF\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pokémon Catcher\",\"Potion\",\"Professor Oak\",\"Rufflet\",\"Ryme\",\"Sandaconda V\",\"Sandaconda V\",\"Sandaconda V\",\"Sandaconda V\",\"Sandaconda VMAX\",\"Sandaconda VMAX\",\"Sandaconda VMAX\",\"Sonia\",\"Strong Energy\",\"Strong Energy\",\"Surprise! Time Machine\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Arezu\",\"Avery\",\"Bill\",\"Bird Keeper\",\"Diglett\",\"Diglett\",\"Dugtrio\",\"Dugtrio\",\"Evolution Incense\",\"Feather Ball\",\"Hisuian Braviary\",\"Holon Energy FF\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pok\u00e9mon Catcher\",\"Potion\",\"Professor Oak\",\"Rufflet\",\"Ryme\",\"Sandaconda V\",\"Sandaconda V\",\"Sandaconda V\",\"Sandaconda V\",\"Sandaconda VMAX\",\"Sandaconda VMAX\",\"Sandaconda VMAX\",\"Sonia\",\"Strong Energy\",\"Strong Energy\",\"Surprise! Time Machine\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -9042,6 +9182,10 @@
         "trainer": 15,
         "energy": 3,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2.65,
@@ -9168,16 +9312,16 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
         {
           "id": "bw1-99",
           "quantity": 1,
-          "name": "Pokémon Communication",
-          "key": "Pokémon Communication",
+          "name": "Pok\u00e9mon Communication",
+          "key": "Pok\u00e9mon Communication",
           "set": "bw1",
           "kind": "trainer"
         },
@@ -9224,7 +9368,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFLORIO-094\",\"base1-91\",\"base1-96\",\"base1-96\",\"bw1-9\",\"bw1-9\",\"bw1-99\",\"dp6-113\",\"dp6-113\",\"dp6-113\",\"dp6-113\",\"ecard3-56\",\"ecard3-56\",\"ecard3-56\",\"ex11-105\",\"ex7-91\",\"sm5-124\",\"sm6-109\",\"sm7-148\",\"sm8-180\",\"sm8-187\",\"sv3-194\",\"sv5-144\",\"sv5-157\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh10-16\",\"swsh10-16\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Forretress\",\"Forretress\",\"Forretress\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Hisuian Lilligant\",\"Hisuian Lilligant\",\"Holon Energy GL\",\"Illumina Vespiquen V\",\"Lady\",\"Life Forest ◇\",\"Net Ball\",\"Petilil\",\"Petilil\",\"Pineco\",\"Pineco\",\"Pineco\",\"Pineco\",\"Pokémon Communication\",\"Prime Catcher\",\"Ryme\",\"Surprise! Time Machine\",\"Switch Cart\",\"Tate & Liza\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Forretress\",\"Forretress\",\"Forretress\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Hisuian Lilligant\",\"Hisuian Lilligant\",\"Holon Energy GL\",\"Illumina Vespiquen V\",\"Lady\",\"Life Forest \u25c7\",\"Net Ball\",\"Petilil\",\"Petilil\",\"Pineco\",\"Pineco\",\"Pineco\",\"Pineco\",\"Pok\u00e9mon Communication\",\"Prime Catcher\",\"Ryme\",\"Surprise! Time Machine\",\"Switch Cart\",\"Tate & Liza\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -9245,6 +9389,10 @@
         "trainer": 14,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.35,
@@ -9433,6 +9581,10 @@
         "energy": 1,
         "basicPokemon": 6
       },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
+      },
       "setup": {
         "draw": 1.65,
         "basic": 1.65,
@@ -9526,8 +9678,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -9590,7 +9742,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-92\",\"base1-92\",\"ex11-106\",\"ex2-89\",\"ex3-52\",\"ex3-52\",\"neo1-31\",\"neo1-31\",\"neo1-31\",\"neo1-80\",\"neo1-80\",\"neo1-80\",\"neo1-80\",\"sm2-119\",\"sm2-119\",\"sm4-25\",\"sm4-25\",\"sm6-104\",\"sm7-148\",\"sm75-62\",\"swsh10-147\",\"swsh8-232\",\"swsh8-57\",\"swsh8-57\",\"swsh8-57\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Computer Search\",\"Corphish\",\"Corphish\",\"Crasher Wake\",\"Crawdaunt\",\"Crawdaunt\",\"Croconaw\",\"Croconaw\",\"Croconaw\",\"Dancer\",\"Energy Removal\",\"Energy Removal\",\"Feraligatr\",\"Feraligatr\",\"Feraligatr\",\"Founja Waterfall\",\"Holon Energy WP\",\"Irida\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Switch Raft\",\"Tate & Liza\",\"Totodile\",\"Totodile\",\"Totodile\",\"Totodile\",\"Wally's Training\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Computer Search\",\"Corphish\",\"Corphish\",\"Crasher Wake\",\"Crawdaunt\",\"Crawdaunt\",\"Croconaw\",\"Croconaw\",\"Croconaw\",\"Dancer\",\"Energy Removal\",\"Energy Removal\",\"Feraligatr\",\"Feraligatr\",\"Feraligatr\",\"Founja Waterfall\",\"Holon Energy WP\",\"Irida\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Switch Raft\",\"Tate & Liza\",\"Totodile\",\"Totodile\",\"Totodile\",\"Totodile\",\"Wally's Training\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -9611,6 +9763,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.65,
@@ -9737,8 +9893,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -9793,7 +9949,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"base1-79\",\"base1-91\",\"base1-92\",\"base1-92\",\"base1-96\",\"base1-96\",\"ex11-105\",\"ex6-101\",\"ex7-91\",\"sm12-196\",\"sm6-109\",\"sm7-148\",\"sm8-171\",\"sm8-180\",\"sm8-187\",\"sv2-22\",\"sv2-22\",\"sv2-24\",\"sv2-24\",\"sv8-185\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh5-18\",\"swsh5-18\",\"swsh5-18\",\"swsh5-18\",\"xy12-72\",\"xy12-72\",\"xy12-88\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Brambleghast\",\"Brambleghast\",\"Bramblin\",\"Bramblin\",\"Custom Catcher\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dragonite-EX\",\"Dragonite-EX\",\"Energy Removal\",\"Energy Removal\",\"Evolution Incense\",\"Flapple V\",\"Flapple V\",\"Flapple V\",\"Flapple V\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Life Forest ◇\",\"Lillie's Full Force\",\"Net Ball\",\"Potion\",\"Precious Trolley\",\"Super Energy Removal\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Brambleghast\",\"Brambleghast\",\"Bramblin\",\"Bramblin\",\"Custom Catcher\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Dragonite-EX\",\"Dragonite-EX\",\"Energy Removal\",\"Energy Removal\",\"Evolution Incense\",\"Flapple V\",\"Flapple V\",\"Flapple V\",\"Flapple V\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Life Forest \u25c7\",\"Lillie's Full Force\",\"Net Ball\",\"Potion\",\"Precious Trolley\",\"Super Energy Removal\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -9814,6 +9970,10 @@
         "trainer": 16,
         "energy": 1,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 1.65,
@@ -9940,16 +10100,16 @@
         {
           "id": "hgss1-98",
           "quantity": 1,
-          "name": "Pokémon Communication",
-          "key": "Pokémon Communication",
+          "name": "Pok\u00e9mon Communication",
+          "key": "Pok\u00e9mon Communication",
           "set": "hgss1",
           "kind": "trainer"
         },
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -9988,7 +10148,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"base1-91\",\"bw1-1\",\"bw1-1\",\"bw1-1\",\"bw1-1\",\"bw1-104\",\"bw1-4\",\"bw1-4\",\"bw1-4\",\"bw5-94\",\"dp1-21\",\"dp1-21\",\"ex11-105\",\"ex7-91\",\"hgss1-98\",\"sm6-109\",\"sm7-148\",\"sm8-180\",\"sm8-187\",\"sv1-195\",\"sv1-195\",\"sv2-22\",\"sv2-22\",\"sv2-24\",\"sv2-24\",\"sv5-144\",\"sv5-157\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Brambleghast\",\"Brambleghast\",\"Bramblin\",\"Bramblin\",\"Buddy-Buddy Poffin\",\"Carnivine\",\"Carnivine\",\"Enhanced Hammer\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Life Forest ◇\",\"Net Ball\",\"Pokémon Communication\",\"Prime Catcher\",\"Servine\",\"Servine\",\"Servine\",\"Snivy\",\"Snivy\",\"Snivy\",\"Snivy\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\",\"Team Star Grunt\",\"Team Star Grunt\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Brambleghast\",\"Brambleghast\",\"Bramblin\",\"Bramblin\",\"Buddy-Buddy Poffin\",\"Carnivine\",\"Carnivine\",\"Enhanced Hammer\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Life Forest \u25c7\",\"Net Ball\",\"Pok\u00e9mon Communication\",\"Prime Catcher\",\"Servine\",\"Servine\",\"Servine\",\"Snivy\",\"Snivy\",\"Snivy\",\"Snivy\",\"Surprise! Time Machine\",\"Switch\",\"Tate & Liza\",\"Team Star Grunt\",\"Team Star Grunt\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -10009,6 +10169,10 @@
         "trainer": 14,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2,
@@ -10195,6 +10359,10 @@
         "energy": 5,
         "basicPokemon": 6
       },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
+      },
       "setup": {
         "draw": 2,
         "basic": 2,
@@ -10278,8 +10446,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -10350,7 +10518,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"ex11-104\",\"neo1-43\",\"neo1-43\",\"sm7-148\",\"sv3-194\",\"sv4pt5-49\",\"sv4pt5-49\",\"sv4pt5-84\",\"sv5-144\",\"sv5-153\",\"sv5-95\",\"sv5-95\",\"sv5-95\",\"swsh1-163\",\"swsh2-105\",\"swsh2-105\",\"swsh2-105\",\"swsh2-105\",\"swsh2-106\",\"swsh2-106\",\"swsh2-106\",\"swsh3-159\",\"xy10-112\",\"xy10-112\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Bird Keeper\",\"Buddy-Buddy Poffin\",\"Carkol\",\"Carkol\",\"Carkol\",\"Coalossal\",\"Coalossal\",\"Coalossal\",\"Donphan\",\"Donphan\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Holon Energy FF\",\"Master Ball\",\"Nest Ball\",\"Phanpy\",\"Phanpy\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Rolycoly\",\"Rolycoly\",\"Rolycoly\",\"Rolycoly\",\"Ryme\",\"Strong Energy\",\"Strong Energy\",\"Tate & Liza\",\"Team Rocket's Handiwork\",\"Team Rocket's Handiwork\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Bird Keeper\",\"Buddy-Buddy Poffin\",\"Carkol\",\"Carkol\",\"Carkol\",\"Coalossal\",\"Coalossal\",\"Coalossal\",\"Donphan\",\"Donphan\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Holon Energy FF\",\"Master Ball\",\"Nest Ball\",\"Phanpy\",\"Phanpy\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Rolycoly\",\"Rolycoly\",\"Rolycoly\",\"Rolycoly\",\"Ryme\",\"Strong Energy\",\"Strong Energy\",\"Tate & Liza\",\"Team Rocket's Handiwork\",\"Team Rocket's Handiwork\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -10371,6 +10539,10 @@
         "trainer": 13,
         "energy": 3,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 3,
@@ -10460,8 +10632,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -10540,7 +10712,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-76\",\"base1-76\",\"base1-88\",\"ex11-104\",\"ex7-91\",\"sm10-179\",\"sm12-196\",\"sm4-87\",\"sm4-87\",\"sm7-148\",\"sv2-120\",\"sv2-120\",\"sv2-120\",\"sv2-120\",\"sv2-122\",\"sv2-122\",\"sv2-122\",\"sv2-123\",\"sv2-123\",\"sv2-123\",\"sv3-113\",\"sv3-113\",\"sv3-194\",\"sv5-144\",\"sv8-185\",\"swsh1-163\",\"xy10-112\",\"xy10-112\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Buddy-Buddy Poffin\",\"Bunnelby\",\"Bunnelby\",\"Diggersby\",\"Diggersby\",\"Evolution Incense\",\"Garganacl\",\"Garganacl\",\"Garganacl\",\"Holon Energy FF\",\"Lillie's Full Force\",\"Martial Arts Dojo\",\"Nacli\",\"Nacli\",\"Nacli\",\"Nacli\",\"Naclstack\",\"Naclstack\",\"Naclstack\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Strong Energy\",\"Strong Energy\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Team Rocket's Handiwork\",\"Team Rocket's Handiwork\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Buddy-Buddy Poffin\",\"Bunnelby\",\"Bunnelby\",\"Diggersby\",\"Diggersby\",\"Evolution Incense\",\"Garganacl\",\"Garganacl\",\"Garganacl\",\"Holon Energy FF\",\"Lillie's Full Force\",\"Martial Arts Dojo\",\"Nacli\",\"Nacli\",\"Nacli\",\"Nacli\",\"Naclstack\",\"Naclstack\",\"Naclstack\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Strong Energy\",\"Strong Energy\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Team Rocket's Handiwork\",\"Team Rocket's Handiwork\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -10561,6 +10733,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3.35,
@@ -10784,6 +10960,10 @@
         "energy": 3,
         "basicPokemon": 8
       },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
       "setup": {
         "draw": 2.65,
         "basic": 2,
@@ -10872,8 +11052,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -10960,7 +11140,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-88\",\"base1-91\",\"base1-96\",\"base1-96\",\"base2-38\",\"base2-38\",\"base2-38\",\"base2-38\",\"dp1-119\",\"dp1-83\",\"dp1-83\",\"ex11-104\",\"ex7-91\",\"hgss1-97\",\"pl1-88\",\"pl1-88\",\"sm10-179\",\"sm10-179\",\"sm11-162\",\"sm11-162\",\"sm11-162\",\"sm11-209\",\"sm5-109\",\"sm5-109\",\"sm5-119\",\"sm7-148\",\"sv6pt5-64\",\"sv6pt5-64\",\"sv8-185\",\"swsh1-163\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Cynthia\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Glameow\",\"Glameow\",\"Holon Energy FF\",\"Lickilicky\",\"Lickilicky\",\"Lickilicky\",\"Lickitung\",\"Lickitung\",\"Lickitung\",\"Lickitung\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pokémon Collector\",\"Precious Trolley\",\"Professor Oak\",\"Purugly\",\"Purugly\",\"Purugly G\",\"Purugly G\",\"Surprise! Time Machine\",\"Switch\",\"Tag Switch\",\"Tate & Liza\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Cynthia\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Glameow\",\"Glameow\",\"Holon Energy FF\",\"Lickilicky\",\"Lickilicky\",\"Lickilicky\",\"Lickitung\",\"Lickitung\",\"Lickitung\",\"Lickitung\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Pok\u00e9mon Collector\",\"Precious Trolley\",\"Professor Oak\",\"Purugly\",\"Purugly\",\"Purugly G\",\"Purugly G\",\"Surprise! Time Machine\",\"Switch\",\"Tag Switch\",\"Tate & Liza\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -10981,6 +11161,10 @@
         "trainer": 15,
         "energy": 2,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -11126,8 +11310,8 @@
         {
           "id": "sm9-152",
           "quantity": 1,
-          "name": "Pokémon Communication",
-          "key": "Pokémon Communication",
+          "name": "Pok\u00e9mon Communication",
+          "key": "Pok\u00e9mon Communication",
           "set": "sm9",
           "kind": "trainer"
         },
@@ -11158,7 +11342,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-71\",\"base1-88\",\"base1-91\",\"bw5-92\",\"bw5-93\",\"bw5-93\",\"col1-86\",\"col1-86\",\"pl1-88\",\"pl1-88\",\"sm11-193\",\"sm6-109\",\"sm7-148\",\"sm9-152\",\"sm9-81\",\"sm9-81\",\"sm9-94\",\"sm9-94\",\"sv3pt5-24\",\"sv3pt5-24\",\"sv3pt5-24\",\"sv6pt5-64\",\"sv6pt5-64\",\"swsh1-163\",\"swsh35-33\",\"swsh35-33\",\"swsh35-33\",\"swsh35-33\",\"swsh35-53\",\"swsh35-58\"],[\"Darkness\"]]",
-      "nameFingerprint": "[[\"Arbok ex\",\"Arbok ex\",\"Arbok ex\",\"Bill\",\"Computer Search\",\"Dark City\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Ekans\",\"Ekans\",\"Ekans\",\"Ekans\",\"Evolution Incense\",\"Hop\",\"Lady\",\"Pancham\",\"Pancham\",\"Pangoro\",\"Pangoro\",\"Piers\",\"Pokémon Communication\",\"Professor Oak\",\"Purugly G\",\"Purugly G\",\"Tate & Liza\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Darkness\"]]"
+      "nameFingerprint": "[[\"Arbok ex\",\"Arbok ex\",\"Arbok ex\",\"Bill\",\"Computer Search\",\"Dark City\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Ekans\",\"Ekans\",\"Ekans\",\"Ekans\",\"Evolution Incense\",\"Hop\",\"Lady\",\"Pancham\",\"Pancham\",\"Pangoro\",\"Pangoro\",\"Piers\",\"Pok\u00e9mon Communication\",\"Professor Oak\",\"Purugly G\",\"Purugly G\",\"Tate & Liza\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Darkness\"]]"
     },
     {
       "case": {
@@ -11179,6 +11363,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -11335,8 +11523,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -11359,7 +11547,7 @@
       ],
       "reviewSlots": 1,
       "fingerprint": "[[\"base1-88\",\"base1-96\",\"base1-96\",\"base2-38\",\"base2-38\",\"ex11-106\",\"ex16-79\",\"ex16-79\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"pl1-88\",\"pl1-88\",\"sm11-162\",\"sm11-162\",\"sm11-192\",\"sm11-209\",\"sm12-196\",\"sm7-148\",\"sv6pt5-64\",\"sv6pt5-64\",\"sv8-185\",\"swsh1-163\",\"swsh12-70\",\"swsh12-70\",\"swsh12-70\",\"swsh12-70\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Coach Trainer\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Fog Crystal\",\"Fog Crystal\",\"Holon Energy WP\",\"Lickilicky\",\"Lickilicky\",\"Lickitung\",\"Lickitung\",\"Lillie's Full Force\",\"Mawile V\",\"Mawile V\",\"Mawile V\",\"Mawile V\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pokémon Retriever\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Purugly G\",\"Purugly G\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Coach Trainer\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Fog Crystal\",\"Fog Crystal\",\"Holon Energy WP\",\"Lickilicky\",\"Lickilicky\",\"Lickitung\",\"Lickitung\",\"Lillie's Full Force\",\"Mawile V\",\"Mawile V\",\"Mawile V\",\"Mawile V\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Purugly G\",\"Purugly G\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -11380,6 +11568,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3.35,
@@ -11544,8 +11736,8 @@
         {
           "id": "pl1-115",
           "quantity": 1,
-          "name": "Pokémon Rescue",
-          "key": "Pokémon Rescue",
+          "name": "Pok\u00e9mon Rescue",
+          "key": "Pok\u00e9mon Rescue",
           "set": "pl1",
           "kind": "trainer"
         },
@@ -11568,7 +11760,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-88\",\"base1-91\",\"base1-96\",\"base1-96\",\"bw8-105\",\"bw8-105\",\"bw8-105\",\"bw8-105\",\"dp7-85\",\"ex11-104\",\"ex7-91\",\"neo1-26\",\"neo1-26\",\"pl1-115\",\"pl1-88\",\"pl1-88\",\"sm10-179\",\"sm10-179\",\"sm2-129\",\"sm7-148\",\"sv3-194\",\"sv5-144\",\"sv6pt5-64\",\"sv6pt5-64\",\"swsh1-163\",\"swsh10-141\",\"swsh10-144\",\"swsh11-145\",\"swsh11-145\",\"swsh3-159\"],[\"Fighting\"]]",
-      "nameFingerprint": "[[\"Aipom\",\"Aipom\",\"Ambipom\",\"Ambipom\",\"Bill\",\"Bird Keeper\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Feather Ball\",\"Grant\",\"Great Ball\",\"Holon Energy FF\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Multi Switch\",\"Pokémon Rescue\",\"Professor Oak\",\"Purugly G\",\"Purugly G\",\"Ryme\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Whismur\",\"Whismur\",\"Whismur\",\"Whismur\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Fighting\"]]"
+      "nameFingerprint": "[[\"Aipom\",\"Aipom\",\"Ambipom\",\"Ambipom\",\"Bill\",\"Bird Keeper\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Feather Ball\",\"Grant\",\"Great Ball\",\"Holon Energy FF\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Multi Switch\",\"Pok\u00e9mon Rescue\",\"Professor Oak\",\"Purugly G\",\"Purugly G\",\"Ryme\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Whismur\",\"Whismur\",\"Whismur\",\"Whismur\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Fighting\"]]"
     },
     {
       "case": {
@@ -11589,6 +11781,10 @@
         "trainer": 17,
         "energy": 5,
         "basicPokemon": 5
+      },
+      "opening": {
+        "basicSlots": 5,
+        "naturalTwoBasicChance": 0.32891246684350134
       },
       "setup": {
         "draw": 3,
@@ -11750,8 +11946,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -11790,7 +11986,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-96\",\"base1-96\",\"ex11-106\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"ex8-86\",\"sm3-128\",\"sv3-194\",\"sv4pt5-81\",\"swsh1-163\",\"swsh10-141\",\"swsh3-159\",\"swsh3-163\",\"swsh3-69\",\"swsh3-69\",\"swsh3-69\",\"swsh3-69\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\",\"swsh8-209\",\"swsh8-236\",\"swsh8-238\",\"swsh8-240\",\"swsh8-244\",\"swsh8-244\",\"swsh8-268\",\"swsh8-268\",\"swsh8-268\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Bird Keeper\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Charge\",\"Evolution Incense\",\"Feather Ball\",\"Fog Crystal\",\"Fog Crystal\",\"Fusion Strike Energy\",\"Fusion Strike Energy\",\"Holon Energy WP\",\"Kabu\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew VMAX\",\"Mew VMAX\",\"Mew VMAX\",\"Moonlit Hill\",\"Pokémon Retriever\",\"Potion\",\"Power Tablet\",\"Ryme\",\"Schoolboy\",\"Shauna\",\"Smeargle\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Wishful Baton\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Bird Keeper\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Charge\",\"Evolution Incense\",\"Feather Ball\",\"Fog Crystal\",\"Fog Crystal\",\"Fusion Strike Energy\",\"Fusion Strike Energy\",\"Holon Energy WP\",\"Kabu\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew VMAX\",\"Mew VMAX\",\"Mew VMAX\",\"Moonlit Hill\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Power Tablet\",\"Ryme\",\"Schoolboy\",\"Shauna\",\"Smeargle\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Wishful Baton\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -11811,6 +12007,10 @@
         "trainer": 21,
         "energy": 1,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -11977,8 +12177,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -12025,7 +12225,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"SNAPFLORIO-080\",\"SNAPFLORIO-080\",\"SNAPFLORIO-080\",\"SNAPFLORIO-113\",\"SNAPFLORIO-113\",\"base1-88\",\"dp7-85\",\"ex11-106\",\"ex2-89\",\"ex7-84\",\"ex7-91\",\"sm11-191\",\"sm11-209\",\"sm11-71\",\"sm11-71\",\"sm11-71\",\"sm11-71\",\"sm2-121\",\"sm2-129\",\"sm5-119\",\"sm5-132\",\"sm5-143\",\"sm6-106\",\"sm7-148\",\"sv3-194\",\"sv5-157\",\"swsh3-159\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Bird Keeper\",\"Cherish Ball\",\"Choice Band\",\"Cynthia\",\"Dawn Wings Necrozma-GX\",\"Eneporter\",\"Flower Garden\",\"Flower Garden\",\"Fog Crystal\",\"Great Ball\",\"Holon Energy WP\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Multi Switch\",\"Pal Pad\",\"Pokémon Retriever\",\"Prime Catcher\",\"Professor Oak\",\"Ryme\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Wally's Training\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Bird Keeper\",\"Cherish Ball\",\"Choice Band\",\"Cynthia\",\"Dawn Wings Necrozma-GX\",\"Eneporter\",\"Flower Garden\",\"Flower Garden\",\"Fog Crystal\",\"Great Ball\",\"Holon Energy WP\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Multi Switch\",\"Pal Pad\",\"Pok\u00e9mon Retriever\",\"Prime Catcher\",\"Professor Oak\",\"Ryme\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Wally's Training\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -12046,6 +12246,10 @@
         "trainer": 17,
         "energy": 5,
         "basicPokemon": 5
+      },
+      "opening": {
+        "basicSlots": 5,
+        "naturalTwoBasicChance": 0.32891246684350134
       },
       "setup": {
         "draw": 3,
@@ -12207,8 +12411,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -12247,7 +12451,7 @@
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"base1-96\",\"base1-96\",\"ex11-106\",\"ex6-101\",\"ex7-84\",\"ex7-91\",\"ex8-86\",\"sm3-128\",\"sv3-194\",\"sv4pt5-81\",\"swsh1-163\",\"swsh10-141\",\"swsh3-159\",\"swsh3-163\",\"swsh3-69\",\"swsh3-69\",\"swsh3-69\",\"swsh3-69\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\",\"swsh8-209\",\"swsh8-236\",\"swsh8-238\",\"swsh8-240\",\"swsh8-244\",\"swsh8-244\",\"swsh8-269\",\"swsh8-269\",\"swsh8-269\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Bird Keeper\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Charge\",\"Evolution Incense\",\"Feather Ball\",\"Fog Crystal\",\"Fog Crystal\",\"Fusion Strike Energy\",\"Fusion Strike Energy\",\"Holon Energy WP\",\"Kabu\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew VMAX\",\"Mew VMAX\",\"Mew VMAX\",\"Moonlit Hill\",\"Pokémon Retriever\",\"Potion\",\"Power Tablet\",\"Ryme\",\"Schoolboy\",\"Shauna\",\"Smeargle\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Wishful Baton\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Bird Keeper\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Energy Charge\",\"Evolution Incense\",\"Feather Ball\",\"Fog Crystal\",\"Fog Crystal\",\"Fusion Strike Energy\",\"Fusion Strike Energy\",\"Holon Energy WP\",\"Kabu\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew V\",\"Mew VMAX\",\"Mew VMAX\",\"Mew VMAX\",\"Moonlit Hill\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Power Tablet\",\"Ryme\",\"Schoolboy\",\"Shauna\",\"Smeargle\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Wishful Baton\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -12268,6 +12472,10 @@
         "trainer": 21,
         "energy": 1,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 3,
@@ -12434,8 +12642,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -12474,15 +12682,15 @@
         {
           "id": "pl1-115",
           "quantity": 1,
-          "name": "Pokémon Rescue",
-          "key": "Pokémon Rescue",
+          "name": "Pok\u00e9mon Rescue",
+          "key": "Pok\u00e9mon Rescue",
           "set": "pl1",
           "kind": "trainer"
         }
       ],
       "reviewSlots": 3,
       "fingerprint": "[[\"SNAPFLORIO-080\",\"SNAPFLORIO-113\",\"SNAPFLORIO-113\",\"base1-88\",\"dp7-85\",\"ex11-106\",\"ex2-89\",\"ex7-84\",\"ex7-91\",\"pl1-115\",\"sm11-191\",\"sm11-209\",\"sm11-222\",\"sm11-222\",\"sm11-222\",\"sm11-222\",\"sm115-31\",\"sm115-31\",\"sm115-31\",\"sm2-121\",\"sm2-129\",\"sm5-119\",\"sm6-106\",\"sm7-148\",\"sv3-194\",\"sv5-157\",\"swsh3-159\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Bird Keeper\",\"Cherish Ball\",\"Choice Band\",\"Cynthia\",\"Eneporter\",\"Flower Garden\",\"Flower Garden\",\"Fog Crystal\",\"Great Ball\",\"Holon Energy WP\",\"Illumina Snorlax V\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo-GX\",\"Mewtwo-GX\",\"Mewtwo-GX\",\"Multi Switch\",\"Pokémon Rescue\",\"Pokémon Retriever\",\"Prime Catcher\",\"Professor Oak\",\"Ryme\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Wally's Training\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Bird Keeper\",\"Cherish Ball\",\"Choice Band\",\"Cynthia\",\"Eneporter\",\"Flower Garden\",\"Flower Garden\",\"Fog Crystal\",\"Great Ball\",\"Holon Energy WP\",\"Illumina Snorlax V\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo & Mew-GX\",\"Mewtwo-GX\",\"Mewtwo-GX\",\"Mewtwo-GX\",\"Multi Switch\",\"Pok\u00e9mon Rescue\",\"Pok\u00e9mon Retriever\",\"Prime Catcher\",\"Professor Oak\",\"Ryme\",\"Surprise! Time Machine\",\"Suspicious Food Tin\",\"Suspicious Food Tin\",\"Tag Switch\",\"Tate & Liza\",\"Wally's Training\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -12507,6 +12715,10 @@
         "trainer": 17,
         "energy": 1,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.7,
@@ -12729,6 +12941,10 @@
         "energy": 1,
         "basicPokemon": 9
       },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
+      },
       "setup": {
         "draw": 2,
         "basic": 2.65,
@@ -12841,8 +13057,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -12913,7 +13129,7 @@
       ],
       "reviewSlots": 4,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-71\",\"base1-76\",\"base1-76\",\"ex11-106\",\"sm12-196\",\"sm2-119\",\"sm2-119\",\"sm75-62\",\"sm9-160\",\"sm9-160\",\"sm9-160\",\"sm9-160\",\"sv2-210\",\"sv2-57\",\"sv2-59\",\"sv3-194\",\"sv3-60\",\"sv3-60\",\"sv6-193\",\"sv6-193\",\"swsh1-163\",\"swsh10-141\",\"swsh10-147\",\"swsh10-166\",\"swsh10-166\",\"swsh12pt5gg-GG64\",\"swsh12pt5gg-GG64\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Arctibax\",\"Baxcalibur\",\"Computer Search\",\"Evolution Incense\",\"Feather Ball\",\"Finizen\",\"Finizen\",\"Founja Waterfall\",\"Frigibax\",\"Holon Energy WP\",\"Irida\",\"Lillie's Full Force\",\"Magikarp & Wailord-GX\",\"Magikarp & Wailord-GX\",\"Magikarp & Wailord-GX\",\"Magikarp & Wailord-GX\",\"Melony\",\"Melony\",\"Palafin ex\",\"Palafin ex\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Starmie V\",\"Starmie V\",\"Switch Raft\",\"Water Lily\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Arctibax\",\"Baxcalibur\",\"Computer Search\",\"Evolution Incense\",\"Feather Ball\",\"Finizen\",\"Finizen\",\"Founja Waterfall\",\"Frigibax\",\"Holon Energy WP\",\"Irida\",\"Lillie's Full Force\",\"Magikarp & Wailord-GX\",\"Magikarp & Wailord-GX\",\"Magikarp & Wailord-GX\",\"Magikarp & Wailord-GX\",\"Melony\",\"Melony\",\"Palafin ex\",\"Palafin ex\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Starmie V\",\"Starmie V\",\"Switch Raft\",\"Water Lily\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -12938,6 +13154,10 @@
         "trainer": 15,
         "energy": 4,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2,
@@ -13154,6 +13374,10 @@
         "energy": 2,
         "basicPokemon": 9
       },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
+      },
       "setup": {
         "draw": 1.65,
         "basic": 1.65,
@@ -13361,6 +13585,10 @@
         "energy": 1,
         "basicPokemon": 9
       },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
+      },
       "setup": {
         "draw": 3.35,
         "basic": 3,
@@ -13502,8 +13730,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -13542,7 +13770,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFLORIO-080\",\"SNAPFLORIO-080\",\"base1-88\",\"ex11-106\",\"ex16-79\",\"ex6-101\",\"ex7-84\",\"ex8-86\",\"neo3-11\",\"neo3-11\",\"neo3-11\",\"sm12-196\",\"sm3-128\",\"sm7-148\",\"sv3-194\",\"sv8-172\",\"sv8-185\",\"sv8-80\",\"sv8-80\",\"sv8-80\",\"sv8-80\",\"swsh1-163\",\"swsh11-153\",\"swsh12-64\",\"swsh12-64\",\"swsh12-64\",\"swsh3-159\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Arezu\",\"Azelf\",\"Azelf\",\"Azelf\",\"Azelf\",\"Bird Keeper\",\"Dragon Elixir\",\"Energy Charge\",\"Evolution Incense\",\"Fog Crystal\",\"Fog Crystal\",\"Holon Energy WP\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"Lillie's Full Force\",\"Misdreavus\",\"Misdreavus\",\"Misdreavus\",\"Mismagius\",\"Mismagius\",\"Mismagius\",\"Phoebe's Stadium\",\"Pokémon Retriever\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Wishful Baton\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Arezu\",\"Azelf\",\"Azelf\",\"Azelf\",\"Azelf\",\"Bird Keeper\",\"Dragon Elixir\",\"Energy Charge\",\"Evolution Incense\",\"Fog Crystal\",\"Fog Crystal\",\"Holon Energy WP\",\"Illumina Snorlax V\",\"Illumina Snorlax V\",\"Lillie's Full Force\",\"Misdreavus\",\"Misdreavus\",\"Misdreavus\",\"Mismagius\",\"Mismagius\",\"Mismagius\",\"Phoebe's Stadium\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Ryme\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Wishful Baton\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -13567,6 +13795,10 @@
         "trainer": 18,
         "energy": 1,
         "basicPokemon": 9
+      },
+      "opening": {
+        "basicSlots": 9,
+        "naturalTwoBasicChance": 0.7029885057471263
       },
       "setup": {
         "draw": 3,
@@ -13723,8 +13955,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -13763,7 +13995,7 @@
       ],
       "reviewSlots": 1,
       "fingerprint": "[[\"base1-88\",\"bw2-86\",\"bw2-86\",\"ex11-106\",\"ex16-79\",\"ex16-79\",\"ex6-101\",\"ex6-98\",\"ex7-84\",\"sm11-209\",\"sm12-196\",\"sm3-128\",\"sm8-171\",\"sm8-96\",\"sv3-194\",\"sv8-185\",\"sv8-80\",\"sv8-80\",\"sv8-80\",\"sv8-80\",\"swsh1-163\",\"swsh11-153\",\"swsh12-149\",\"swsh12-149\",\"swsh2-80\",\"swsh2-80\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\",\"swsh8-240\"],[\"Psychic\"]]",
-      "nameFingerprint": "[[\"Arezu\",\"Azelf\",\"Azelf\",\"Azelf\",\"Azelf\",\"Custom Catcher\",\"Evolution Incense\",\"Fog Crystal\",\"Fog Crystal\",\"Hisuian Braviary\",\"Hisuian Braviary\",\"Holon Energy WP\",\"Lillie's Full Force\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pokémon Retriever\",\"Potion\",\"Precious Trolley\",\"Prof. Oak's Research\",\"Professor Oak\",\"Rufflet\",\"Rufflet\",\"Ryme\",\"Sableye\",\"Shauna\",\"Sigilyph\",\"Sigilyph\",\"Suspicious Food Tin\",\"Tag Switch\",\"Wishful Baton\"],[\"Psychic\"]]"
+      "nameFingerprint": "[[\"Arezu\",\"Azelf\",\"Azelf\",\"Azelf\",\"Azelf\",\"Custom Catcher\",\"Evolution Incense\",\"Fog Crystal\",\"Fog Crystal\",\"Hisuian Braviary\",\"Hisuian Braviary\",\"Holon Energy WP\",\"Lillie's Full Force\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Precious Trolley\",\"Prof. Oak's Research\",\"Professor Oak\",\"Rufflet\",\"Rufflet\",\"Ryme\",\"Sableye\",\"Shauna\",\"Sigilyph\",\"Sigilyph\",\"Suspicious Food Tin\",\"Tag Switch\",\"Wishful Baton\"],[\"Psychic\"]]"
     },
     {
       "case": {
@@ -13788,6 +14020,10 @@
         "trainer": 15,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 1.65,
@@ -13882,8 +14118,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -13946,7 +14182,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-92\",\"base1-92\",\"ex11-106\",\"ex3-52\",\"ex3-52\",\"ex3-85\",\"ex5-47\",\"ex5-47\",\"ex5-47\",\"ex5-74\",\"ex5-74\",\"ex5-74\",\"ex5-74\",\"sm12-196\",\"sm2-119\",\"sm2-119\",\"sm4-25\",\"sm4-25\",\"sm6-104\",\"sm7-148\",\"sm75-62\",\"sv8-185\",\"sv8-45\",\"sv8-45\",\"sv8-45\",\"swsh10-147\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Computer Search\",\"Corphish\",\"Corphish\",\"Crasher Wake\",\"Crawdaunt\",\"Crawdaunt\",\"Energy Removal\",\"Energy Removal\",\"High Pressure System\",\"Holon Energy WP\",\"Irida\",\"Lillie's Full Force\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Precious Trolley\",\"Sealeo\",\"Sealeo\",\"Sealeo\",\"Spheal\",\"Spheal\",\"Spheal\",\"Spheal\",\"Switch Raft\",\"Tate & Liza\",\"Walrein\",\"Walrein\",\"Walrein\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Computer Search\",\"Corphish\",\"Corphish\",\"Crasher Wake\",\"Crawdaunt\",\"Crawdaunt\",\"Energy Removal\",\"Energy Removal\",\"High Pressure System\",\"Holon Energy WP\",\"Irida\",\"Lillie's Full Force\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Sealeo\",\"Sealeo\",\"Sealeo\",\"Spheal\",\"Spheal\",\"Spheal\",\"Spheal\",\"Switch Raft\",\"Tate & Liza\",\"Walrein\",\"Walrein\",\"Walrein\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -13971,6 +14207,10 @@
         "trainer": 15,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2,
@@ -14065,8 +14305,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -14129,7 +14369,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-91\",\"ex11-106\",\"ex5-47\",\"ex5-47\",\"ex5-47\",\"ex5-74\",\"ex5-74\",\"ex5-74\",\"ex5-74\",\"sm2-119\",\"sm2-119\",\"sm75-62\",\"sv3-194\",\"sv3pt5-161\",\"sv3pt5-161\",\"sv8-185\",\"sv8-45\",\"sv8-45\",\"sv8-45\",\"swsh10-147\",\"swsh12pt5gg-GG64\",\"swsh7-28\",\"swsh7-28\",\"swsh7-29\",\"swsh7-29\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Computer Search\",\"Founja Waterfall\",\"Giovanni's Charisma\",\"Giovanni's Charisma\",\"Gyarados V\",\"Gyarados V\",\"Gyarados VMAX\",\"Gyarados VMAX\",\"Holon Energy WP\",\"Irida\",\"Melony\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Precious Trolley\",\"Ryme\",\"Sealeo\",\"Sealeo\",\"Sealeo\",\"Spheal\",\"Spheal\",\"Spheal\",\"Spheal\",\"Switch Raft\",\"Walrein\",\"Walrein\",\"Walrein\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Computer Search\",\"Founja Waterfall\",\"Giovanni's Charisma\",\"Giovanni's Charisma\",\"Gyarados V\",\"Gyarados V\",\"Gyarados VMAX\",\"Gyarados VMAX\",\"Holon Energy WP\",\"Irida\",\"Melony\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Ryme\",\"Sealeo\",\"Sealeo\",\"Sealeo\",\"Spheal\",\"Spheal\",\"Spheal\",\"Spheal\",\"Switch Raft\",\"Walrein\",\"Walrein\",\"Walrein\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -14153,6 +14393,10 @@
         "trainer": 20,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 3,
@@ -14314,8 +14558,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -14354,7 +14598,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-71\",\"base1-71\",\"base1-91\",\"ex11-104\",\"ex3-85\",\"ex3-85\",\"ex6-101\",\"ex7-84\",\"gym2-124\",\"sm10-189\",\"sm10-189\",\"sm3-116\",\"sm3-128\",\"sm6-109\",\"sm8-187\",\"sv3-194\",\"sv6-143\",\"swsh1-163\",\"swsh12-135\",\"swsh12-135\",\"swsh12-135\",\"swsh12-135\",\"swsh12-136\",\"swsh12-136\",\"swsh12-136\",\"swsh12-163\",\"swsh12pt5-105\",\"swsh12pt5-133\",\"swsh7-112\",\"swsh7-163\"],[\"Fire\",\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bug Catching Set\",\"Computer Search\",\"Computer Search\",\"Dialga\",\"Evolution Incense\",\"Fervor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Hop\",\"Kiawe\",\"Lady\",\"Net Ball\",\"Pokémon Retriever\",\"Potion\",\"Quad Stone\",\"Radiant Eternatus\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Ryme\",\"Toy Catcher\",\"Welder\",\"Welder\",\"Wishful Baton\"],[\"Fire\",\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Bug Catching Set\",\"Computer Search\",\"Computer Search\",\"Dialga\",\"Evolution Incense\",\"Fervor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Hop\",\"Kiawe\",\"Lady\",\"Net Ball\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Quad Stone\",\"Radiant Eternatus\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Ryme\",\"Toy Catcher\",\"Welder\",\"Welder\",\"Wishful Baton\"],[\"Fire\",\"Grass\"]]"
     },
     {
       "case": {
@@ -14378,6 +14622,10 @@
         "trainer": 20,
         "energy": 1,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2.35,
@@ -14539,8 +14787,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -14579,7 +14827,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-71\",\"base1-71\",\"base1-88\",\"base1-91\",\"ex11-104\",\"ex3-85\",\"ex3-85\",\"ex6-101\",\"ex7-84\",\"gym2-124\",\"sm10-189\",\"sm10-189\",\"sm3-116\",\"sm5-124\",\"sm6-109\",\"sm8-187\",\"sv3-194\",\"sv5-119\",\"sv5-158\",\"sv6-143\",\"swsh1-163\",\"swsh12-135\",\"swsh12-135\",\"swsh12-135\",\"swsh12-135\",\"swsh12-136\",\"swsh12-136\",\"swsh12-136\",\"swsh7-112\",\"swsh7-163\"],[\"Fire\",\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bug Catching Set\",\"Computer Search\",\"Computer Search\",\"Dialga\",\"Evolution Incense\",\"Fervor\",\"Gardenia\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Kiawe\",\"Koraidon\",\"Lady\",\"Net Ball\",\"Pokémon Retriever\",\"Potion\",\"Professor Oak\",\"Reboot Pod\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Ryme\",\"Toy Catcher\",\"Welder\",\"Welder\"],[\"Fire\",\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Bug Catching Set\",\"Computer Search\",\"Computer Search\",\"Dialga\",\"Evolution Incense\",\"Fervor\",\"Gardenia\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Kiawe\",\"Koraidon\",\"Lady\",\"Net Ball\",\"Pok\u00e9mon Retriever\",\"Potion\",\"Professor Oak\",\"Reboot Pod\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago V\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Regidrago VSTAR\",\"Ryme\",\"Toy Catcher\",\"Welder\",\"Welder\"],[\"Fire\",\"Grass\"]]"
     },
     {
       "case": {
@@ -14604,6 +14852,10 @@
         "trainer": 12,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2,
@@ -14712,8 +14964,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -14736,8 +14988,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -14784,7 +15036,7 @@
       ],
       "reviewSlots": 2,
       "fingerprint": "[[\"base1-66\",\"base1-66\",\"base1-66\",\"base1-66\",\"base1-76\",\"base1-76\",\"base1-91\",\"base1-96\",\"base1-96\",\"bw2-3\",\"bw2-5\",\"ex11-105\",\"sm11-9\",\"sm12-198\",\"sm6-109\",\"sm8-180\",\"sm8-187\",\"sm8-33\",\"sv3-194\",\"sv6-2\",\"sv6-2\",\"sv6-2\",\"sv6-223\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh7-7\",\"swsh7-7\",\"swsh7-8\",\"swsh7-8\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Leafeon V\",\"Leafeon V\",\"Leafeon VMAX\",\"Leafeon VMAX\",\"Leavanny\",\"Life Forest ◇\",\"Mallow & Lana\",\"Net Ball\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Sewaddle\",\"Shaymin\",\"Swadloon\",\"Switch Cart\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangrowth\",\"Tangrowth\",\"Tangrowth\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Lady\",\"Leafeon V\",\"Leafeon V\",\"Leafeon VMAX\",\"Leafeon VMAX\",\"Leavanny\",\"Life Forest \u25c7\",\"Mallow & Lana\",\"Net Ball\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Ryme\",\"Sewaddle\",\"Shaymin\",\"Swadloon\",\"Switch Cart\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangrowth\",\"Tangrowth\",\"Tangrowth\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -14809,6 +15061,10 @@
         "trainer": 15,
         "energy": 3,
         "basicPokemon": 6
+      },
+      "opening": {
+        "basicSlots": 6,
+        "naturalTwoBasicChance": 0.4333038608900677
       },
       "setup": {
         "draw": 2,
@@ -14903,8 +15159,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -14927,8 +15183,8 @@
         {
           "id": "sm8-180",
           "quantity": 1,
-          "name": "Life Forest ◇",
-          "key": "Life Forest ◇",
+          "name": "Life Forest \u25c7",
+          "key": "Life Forest \u25c7",
           "set": "sm8",
           "kind": "trainer"
         },
@@ -14999,7 +15255,7 @@
       ],
       "reviewSlots": 0,
       "fingerprint": "[[\"base1-66\",\"base1-66\",\"base1-66\",\"base1-66\",\"base1-76\",\"base1-76\",\"base1-91\",\"base1-94\",\"base1-96\",\"base1-96\",\"bw2-3\",\"bw2-5\",\"ex11-105\",\"sm11-9\",\"sm12-198\",\"sm6-109\",\"sm8-180\",\"sm8-187\",\"sv3-194\",\"sv6-152\",\"sv6-2\",\"sv6-2\",\"sv6-2\",\"sv6-223\",\"swsh1-1\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh6-199\"],[\"Grass\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Celebi V\",\"Celebi VMAX\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Hyper Aroma\",\"Lady\",\"Leavanny\",\"Life Forest ◇\",\"Mallow & Lana\",\"Net Ball\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Potion\",\"Ryme\",\"Sewaddle\",\"Swadloon\",\"Switch Cart\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangrowth\",\"Tangrowth\",\"Tangrowth\"],[\"Grass\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Celebi V\",\"Celebi VMAX\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Evolution Incense\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Holon Energy GL\",\"Hyper Aroma\",\"Lady\",\"Leavanny\",\"Life Forest \u25c7\",\"Mallow & Lana\",\"Net Ball\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Potion\",\"Ryme\",\"Sewaddle\",\"Swadloon\",\"Switch Cart\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangela\",\"Tangrowth\",\"Tangrowth\",\"Tangrowth\"],[\"Grass\"]]"
     },
     {
       "case": {
@@ -15024,6 +15280,10 @@
         "trainer": 16,
         "energy": 1,
         "basicPokemon": 5
+      },
+      "opening": {
+        "basicSlots": 5,
+        "naturalTwoBasicChance": 0.32891246684350134
       },
       "setup": {
         "draw": 2,
@@ -15124,8 +15384,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -15196,7 +15456,7 @@
       ],
       "reviewSlots": 1,
       "fingerprint": "[[\"base1-24\",\"base1-24\",\"base1-24\",\"base1-4\",\"base1-4\",\"base1-4\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-76\",\"base1-76\",\"base1-91\",\"bw4-86\",\"dp1-56\",\"dp1-76\",\"ex11-104\",\"ex3-85\",\"ex3-85\",\"gym2-124\",\"sm10-189\",\"sm10-189\",\"sm6-109\",\"sm6-109\",\"sv3-194\",\"sv6-173\",\"sv6-223\",\"sv8-185\",\"swsh1-163\",\"swsh10-141\"],[\"Fire\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Charizard\",\"Charizard\",\"Charizard\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Charmeleon\",\"Chimchar\",\"Cilan\",\"Evolution Incense\",\"Feather Ball\",\"Fervor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Infernape\",\"Lady\",\"Lady\",\"Monferno\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Precious Trolley\",\"Ryme\",\"Welder\",\"Welder\"],[\"Fire\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Buddy-Buddy Poffin\",\"Charizard\",\"Charizard\",\"Charizard\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Charmeleon\",\"Chimchar\",\"Cilan\",\"Evolution Incense\",\"Feather Ball\",\"Fervor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Infernape\",\"Lady\",\"Lady\",\"Monferno\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Ryme\",\"Welder\",\"Welder\"],[\"Fire\"]]"
     },
     {
       "case": {
@@ -15221,6 +15481,10 @@
         "trainer": 16,
         "energy": 1,
         "basicPokemon": 5
+      },
+      "opening": {
+        "basicSlots": 5,
+        "naturalTwoBasicChance": 0.32891246684350134
       },
       "setup": {
         "draw": 2.35,
@@ -15321,8 +15585,8 @@
         {
           "id": "base1-76",
           "quantity": 2,
-          "name": "Pokémon Breeder",
-          "key": "Pokémon Breeder",
+          "name": "Pok\u00e9mon Breeder",
+          "key": "Pok\u00e9mon Breeder",
           "set": "base1",
           "kind": "trainer"
         },
@@ -15385,7 +15649,7 @@
       ],
       "reviewSlots": 1,
       "fingerprint": "[[\"base1-24\",\"base1-24\",\"base1-24\",\"base1-4\",\"base1-4\",\"base1-4\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-71\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-88\",\"base1-91\",\"ex1-27\",\"ex1-73\",\"ex11-104\",\"ex3-85\",\"ex3-85\",\"gym2-124\",\"sm10-189\",\"sm10-189\",\"sm3-116\",\"sm6-109\",\"sm6-109\",\"sm75-6\",\"sv3-194\",\"swsh1-163\"],[\"Fire\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Blaziken\",\"Charizard\",\"Charizard\",\"Charizard\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Charmeleon\",\"Combusken\",\"Computer Search\",\"Computer Search\",\"Evolution Incense\",\"Fervor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Kiawe\",\"Lady\",\"Lady\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Professor Oak\",\"Ryme\",\"Torchic\",\"Welder\",\"Welder\"],[\"Fire\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Blaziken\",\"Charizard\",\"Charizard\",\"Charizard\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Charmeleon\",\"Combusken\",\"Computer Search\",\"Computer Search\",\"Evolution Incense\",\"Fervor\",\"High Pressure System\",\"High Pressure System\",\"Holon Energy FF\",\"Kiawe\",\"Lady\",\"Lady\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Professor Oak\",\"Ryme\",\"Torchic\",\"Welder\",\"Welder\"],[\"Fire\"]]"
     },
     {
       "case": {
@@ -15407,6 +15671,10 @@
         "trainer": 21,
         "energy": 2,
         "basicPokemon": 5
+      },
+      "opening": {
+        "basicSlots": 5,
+        "naturalTwoBasicChance": 0.32891246684350134
       },
       "setup": {
         "draw": 3.15,
@@ -15447,8 +15715,8 @@
         {
           "id": "ex15-101",
           "quantity": 1,
-          "name": "Mew ★ δ",
-          "key": "Mew ★",
+          "name": "Mew \u2605 \u03b4",
+          "key": "Mew \u2605",
           "set": "ex15",
           "kind": "pokemon"
         },
@@ -15487,8 +15755,8 @@
         {
           "id": "ex13-98",
           "quantity": 1,
-          "name": "δ Rainbow Energy",
-          "key": "δ Rainbow Energy",
+          "name": "\u03b4 Rainbow Energy",
+          "key": "\u03b4 Rainbow Energy",
           "set": "ex13",
           "kind": "energy"
         },
@@ -15591,8 +15859,8 @@
         {
           "id": "ex7-84",
           "quantity": 1,
-          "name": "Pokémon Retriever",
-          "key": "Pokémon Retriever",
+          "name": "Pok\u00e9mon Retriever",
+          "key": "Pok\u00e9mon Retriever",
           "set": "ex7",
           "kind": "trainer"
         },
@@ -15647,7 +15915,7 @@
       ],
       "reviewSlots": 7,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"base1-88\",\"dp5-79\",\"ex11-106\",\"ex13-98\",\"ex15-101\",\"ex2-89\",\"ex7-84\",\"ex7-91\",\"sm2-119\",\"sm2-119\",\"sm2-129\",\"sm7-148\",\"sm75-62\",\"sm75-62\",\"sv3-194\",\"sv6-165\",\"swsh1-163\",\"swsh10-137\",\"swsh10-141\",\"swsh10-147\",\"swsh10-166\",\"swsh10-166\",\"swsh12pt5gg-GG64\",\"swsh2-156\",\"swsh9-142\",\"swsh9-28\",\"swsh9-28\",\"swsh9-29\",\"swsh9-29\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Capacious Bucket\",\"Choy\",\"Dawn Stadium\",\"Evolution Incense\",\"Feather Ball\",\"Holon Energy WP\",\"Hunting Gloves\",\"Irida\",\"Kingler V\",\"Kingler V\",\"Kingler VMAX\",\"Kingler VMAX\",\"Melony\",\"Mew ★\",\"Multi Switch\",\"Pokémon Retriever\",\"Professor Oak\",\"Ryme\",\"Starmie V\",\"Starmie V\",\"Surprise! Time Machine\",\"Switch Raft\",\"Switch Raft\",\"Tate & Liza\",\"Unfair Stamp\",\"Wally's Training\",\"Water Lily\",\"δ Rainbow Energy\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Capacious Bucket\",\"Choy\",\"Dawn Stadium\",\"Evolution Incense\",\"Feather Ball\",\"Holon Energy WP\",\"Hunting Gloves\",\"Irida\",\"Kingler V\",\"Kingler V\",\"Kingler VMAX\",\"Kingler VMAX\",\"Melony\",\"Mew \u2605\",\"Multi Switch\",\"Pok\u00e9mon Retriever\",\"Professor Oak\",\"Ryme\",\"Starmie V\",\"Starmie V\",\"Surprise! Time Machine\",\"Switch Raft\",\"Switch Raft\",\"Tate & Liza\",\"Unfair Stamp\",\"Wally's Training\",\"Water Lily\",\"\u03b4 Rainbow Energy\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -15670,6 +15938,10 @@
         "trainer": 10,
         "energy": 7,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2.45,
@@ -15775,8 +16047,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -15855,7 +16127,7 @@
       ],
       "reviewSlots": 4,
       "fingerprint": "[[\"base1-96\",\"base1-96\",\"col1-86\",\"col1-86\",\"col1-87\",\"col1-87\",\"dp1-23\",\"dp1-23\",\"dp1-23\",\"ex11-106\",\"ex16-79\",\"hgss1-97\",\"sm1-87\",\"sm5-119\",\"sm5-78\",\"sm7-148\",\"sv2-128\",\"sv2-128\",\"sv3-129\",\"sv3-129\",\"sv3-194\",\"sv6-165\",\"swsh1-121\",\"swsh1-121\",\"swsh1-121\",\"swsh1-121\",\"swsh1-163\",\"swsh3-165\",\"swsh35-66\",\"swsh6-140\"],[\"Darkness\",\"Psychic\"]]",
-      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Cynthia\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drapion\",\"Drapion\",\"Drapion\",\"Evolution Incense\",\"Fog Crystal\",\"Holon Energy WP\",\"Metal Energy\",\"Metal Energy\",\"Paldean Clodsire\",\"Paldean Clodsire\",\"Paldean Wooper\",\"Paldean Wooper\",\"Phoebe's Stadium\",\"Piers\",\"Pokémon Collector\",\"Ryme\",\"Skorupi\",\"Skorupi\",\"Skorupi\",\"Skorupi\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Unfair Stamp\"],[\"Darkness\",\"Psychic\"]]"
+      "nameFingerprint": "[[\"Alolan Diglett\",\"Alolan Dugtrio\",\"Cynthia\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drapion\",\"Drapion\",\"Drapion\",\"Evolution Incense\",\"Fog Crystal\",\"Holon Energy WP\",\"Metal Energy\",\"Metal Energy\",\"Paldean Clodsire\",\"Paldean Clodsire\",\"Paldean Wooper\",\"Paldean Wooper\",\"Phoebe's Stadium\",\"Piers\",\"Pok\u00e9mon Collector\",\"Ryme\",\"Skorupi\",\"Skorupi\",\"Skorupi\",\"Skorupi\",\"Suspicious Food Tin\",\"Tate & Liza\",\"Unfair Stamp\"],[\"Darkness\",\"Psychic\"]]"
     },
     {
       "case": {
@@ -15877,6 +16149,10 @@
         "trainer": 15,
         "energy": 3,
         "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2.65,
@@ -16088,6 +16364,10 @@
         "energy": 1,
         "basicPokemon": 8
       },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
       "setup": {
         "draw": 2,
         "basic": 1.65,
@@ -16203,8 +16483,8 @@
         {
           "id": "hgss1-97",
           "quantity": 1,
-          "name": "Pokémon Collector",
-          "key": "Pokémon Collector",
+          "name": "Pok\u00e9mon Collector",
+          "key": "Pok\u00e9mon Collector",
           "set": "hgss1",
           "kind": "trainer"
         },
@@ -16267,7 +16547,7 @@
       ],
       "reviewSlots": 1,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-35\",\"base1-35\",\"base1-71\",\"base1-79\",\"base1-88\",\"base1-91\",\"dp1-26\",\"dp1-26\",\"dp1-26\",\"dp1-72\",\"dp1-72\",\"dp1-72\",\"dp1-72\",\"dp5-27\",\"dp5-27\",\"ex11-106\",\"ex7-91\",\"hgss1-97\",\"sm115-63\",\"sm2-119\",\"sm2-119\",\"sm7-148\",\"sm75-62\",\"sv1-195\",\"sv1-195\",\"sv3pt5-130\",\"sv3pt5-130\",\"swsh1-163\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Buizel\",\"Buizel\",\"Buizel\",\"Buizel\",\"Computer Search\",\"Evolution Incense\",\"Floatzel\",\"Floatzel\",\"Floatzel\",\"Founja Waterfall\",\"Gyarados\",\"Gyarados\",\"Holon Energy WP\",\"Magikarp\",\"Magikarp\",\"Misty's Water Command\",\"Phione\",\"Phione\",\"Pokémon Collector\",\"Professor Oak\",\"Super Energy Removal\",\"Surprise! Time Machine\",\"Switch Raft\",\"Tate & Liza\",\"Team Star Grunt\",\"Team Star Grunt\",\"Water Lily\"],[\"Water\"]]"
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Buizel\",\"Buizel\",\"Buizel\",\"Buizel\",\"Computer Search\",\"Evolution Incense\",\"Floatzel\",\"Floatzel\",\"Floatzel\",\"Founja Waterfall\",\"Gyarados\",\"Gyarados\",\"Holon Energy WP\",\"Magikarp\",\"Magikarp\",\"Misty's Water Command\",\"Phione\",\"Phione\",\"Pok\u00e9mon Collector\",\"Professor Oak\",\"Super Energy Removal\",\"Surprise! Time Machine\",\"Switch Raft\",\"Tate & Liza\",\"Team Star Grunt\",\"Team Star Grunt\",\"Water Lily\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -16289,6 +16569,10 @@
         "trainer": 17,
         "energy": 3,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 2.3,
@@ -16498,6 +16782,10 @@
         "energy": 1,
         "basicPokemon": 8
       },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
       "setup": {
         "draw": 3.35,
         "basic": 2,
@@ -16661,8 +16949,8 @@
         {
           "id": "pl1-115",
           "quantity": 1,
-          "name": "Pokémon Rescue",
-          "key": "Pokémon Rescue",
+          "name": "Pok\u00e9mon Rescue",
+          "key": "Pok\u00e9mon Rescue",
           "set": "pl1",
           "kind": "trainer"
         },
@@ -16693,7 +16981,7 @@
       ],
       "reviewSlots": 1,
       "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"SNAPFOUNJA-078\",\"base1-88\",\"base1-91\",\"dp1-83\",\"dp1-83\",\"dp7-85\",\"ex11-105\",\"ex7-91\",\"pl1-115\",\"pl1-88\",\"pl1-88\",\"pl2-RT5\",\"pl2-RT5\",\"pl2-RT5\",\"pl2-RT5\",\"sm10-160\",\"sm10-160\",\"sm2-129\",\"sm7-148\",\"sm8-172\",\"sv3-194\",\"sv4pt5-79\",\"sv5-144\",\"sv6pt5-64\",\"sv6pt5-64\",\"swsh1-163\",\"swsh2-156\",\"swsh3-159\"],[\"Lightning\",\"Water\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Buddy-Buddy Poffin\",\"Capacious Bucket\",\"Electric Generator\",\"Electropower\",\"Evolution Incense\",\"Founja Waterfall\",\"Founja Waterfall\",\"Glameow\",\"Glameow\",\"Great Ball\",\"Holon Energy GL\",\"Multi Switch\",\"Pokémon Rescue\",\"Professor Oak\",\"Purugly\",\"Purugly\",\"Purugly G\",\"Purugly G\",\"Ryme\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Wash Rotom\",\"Wash Rotom\",\"Wash Rotom\",\"Wash Rotom\",\"Water Lily\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Lightning\",\"Water\"]]"
+      "nameFingerprint": "[[\"Bill\",\"Bird Keeper\",\"Buddy-Buddy Poffin\",\"Capacious Bucket\",\"Electric Generator\",\"Electropower\",\"Evolution Incense\",\"Founja Waterfall\",\"Founja Waterfall\",\"Glameow\",\"Glameow\",\"Great Ball\",\"Holon Energy GL\",\"Multi Switch\",\"Pok\u00e9mon Rescue\",\"Professor Oak\",\"Purugly\",\"Purugly\",\"Purugly G\",\"Purugly G\",\"Ryme\",\"Surprise! Time Machine\",\"Tate & Liza\",\"Wash Rotom\",\"Wash Rotom\",\"Wash Rotom\",\"Wash Rotom\",\"Water Lily\",\"Xerosic's Machinations\",\"Xerosic's Machinations\"],[\"Lightning\",\"Water\"]]"
     },
     {
       "case": {
@@ -16724,7 +17012,11 @@
         "pokemon": 11,
         "trainer": 19,
         "energy": 0,
-        "basicPokemon": 6
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2.35,
@@ -16772,7 +17064,7 @@
         },
         {
           "id": "gym1-9",
-          "quantity": 3,
+          "quantity": 2,
           "name": "Misty's Seadra",
           "key": "Misty's Seadra",
           "set": "gym1",
@@ -16780,7 +17072,7 @@
         },
         {
           "id": "gym2-88",
-          "quantity": 2,
+          "quantity": 3,
           "name": "Misty's Magikarp",
           "key": "Misty's Magikarp",
           "set": "gym2",
@@ -16932,8 +17224,8 @@
         }
       ],
       "reviewSlots": 7,
-      "fingerprint": "[[\"base1-71\",\"base1-88\",\"base1-91\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"base5-74\",\"gym1-114\",\"gym1-118\",\"gym1-15\",\"gym1-18\",\"gym1-86\",\"gym1-86\",\"gym1-86\",\"gym1-86\",\"gym1-9\",\"gym1-9\",\"gym1-9\",\"gym2-103\",\"gym2-108\",\"gym2-116\",\"gym2-118\",\"gym2-118\",\"gym2-120\",\"gym2-121\",\"gym2-13\",\"gym2-13\",\"gym2-88\",\"gym2-88\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bill\",\"Brock\",\"Challenge!\",\"Computer Search\",\"Erika's Kindness\",\"Gust of Wind\",\"Master Ball\",\"Misty\",\"Misty's Gyarados\",\"Misty's Gyarados\",\"Misty's Horsea\",\"Misty's Horsea\",\"Misty's Horsea\",\"Misty's Horsea\",\"Misty's Magikarp\",\"Misty's Magikarp\",\"Misty's Seadra\",\"Misty's Seadra\",\"Misty's Seadra\",\"Misty's Tears\",\"Misty's Tears\",\"Misty's Wish\",\"Misty's Wrath\",\"Potion\",\"Professor Oak\",\"Rocket's Secret Experiment\",\"Sabrina's Psychic Control\",\"Secret Mission\",\"Switch\"],[\"Water\"]]"
+      "fingerprint": "[[\"base1-71\",\"base1-88\",\"base1-91\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"base5-74\",\"gym1-114\",\"gym1-118\",\"gym1-15\",\"gym1-18\",\"gym1-86\",\"gym1-86\",\"gym1-86\",\"gym1-86\",\"gym1-9\",\"gym1-9\",\"gym2-103\",\"gym2-108\",\"gym2-116\",\"gym2-118\",\"gym2-118\",\"gym2-120\",\"gym2-121\",\"gym2-13\",\"gym2-13\",\"gym2-88\",\"gym2-88\",\"gym2-88\"],[\"Water\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Bill\",\"Brock\",\"Challenge!\",\"Computer Search\",\"Erika's Kindness\",\"Gust of Wind\",\"Master Ball\",\"Misty\",\"Misty's Gyarados\",\"Misty's Gyarados\",\"Misty's Horsea\",\"Misty's Horsea\",\"Misty's Horsea\",\"Misty's Horsea\",\"Misty's Magikarp\",\"Misty's Magikarp\",\"Misty's Magikarp\",\"Misty's Seadra\",\"Misty's Seadra\",\"Misty's Tears\",\"Misty's Tears\",\"Misty's Wish\",\"Misty's Wrath\",\"Potion\",\"Professor Oak\",\"Rocket's Secret Experiment\",\"Sabrina's Psychic Control\",\"Secret Mission\",\"Switch\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -16964,7 +17256,11 @@
         "pokemon": 11,
         "trainer": 19,
         "energy": 0,
-        "basicPokemon": 6
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
       },
       "setup": {
         "draw": 2.35,
@@ -17012,7 +17308,7 @@
         },
         {
           "id": "gym1-55",
-          "quantity": 3,
+          "quantity": 2,
           "name": "Misty's Seaking",
           "key": "Misty's Seaking",
           "set": "gym1",
@@ -17020,7 +17316,7 @@
         },
         {
           "id": "gym1-88",
-          "quantity": 2,
+          "quantity": 3,
           "name": "Misty's Seel",
           "key": "Misty's Seel",
           "set": "gym1",
@@ -17173,15 +17469,15 @@
         {
           "id": "base2-64",
           "quantity": 1,
-          "name": "Poké Ball",
-          "key": "Poké Ball",
+          "name": "Pok\u00e9 Ball",
+          "key": "Pok\u00e9 Ball",
           "set": "base2",
           "kind": "trainer"
         }
       ],
       "reviewSlots": 6,
-      "fingerprint": "[[\"base1-71\",\"base1-88\",\"base1-91\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"base2-64\",\"base5-74\",\"gym1-114\",\"gym1-118\",\"gym1-15\",\"gym1-18\",\"gym1-30\",\"gym1-30\",\"gym1-30\",\"gym1-30\",\"gym1-55\",\"gym1-55\",\"gym1-55\",\"gym1-88\",\"gym1-88\",\"gym2-103\",\"gym2-108\",\"gym2-116\",\"gym2-118\",\"gym2-120\",\"gym2-121\",\"gym2-54\",\"gym2-54\"],[\"Water\"]]",
-      "nameFingerprint": "[[\"Bill\",\"Bill\",\"Brock\",\"Challenge!\",\"Computer Search\",\"Erika's Kindness\",\"Gust of Wind\",\"Master Ball\",\"Misty\",\"Misty's Dewgong\",\"Misty's Dewgong\",\"Misty's Goldeen\",\"Misty's Goldeen\",\"Misty's Goldeen\",\"Misty's Goldeen\",\"Misty's Seaking\",\"Misty's Seaking\",\"Misty's Seaking\",\"Misty's Seel\",\"Misty's Seel\",\"Misty's Tears\",\"Misty's Wish\",\"Misty's Wrath\",\"Poké Ball\",\"Potion\",\"Professor Oak\",\"Rocket's Secret Experiment\",\"Sabrina's Psychic Control\",\"Secret Mission\",\"Switch\"],[\"Water\"]]"
+      "fingerprint": "[[\"base1-71\",\"base1-88\",\"base1-91\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"base2-64\",\"base5-74\",\"gym1-114\",\"gym1-118\",\"gym1-15\",\"gym1-18\",\"gym1-30\",\"gym1-30\",\"gym1-30\",\"gym1-30\",\"gym1-55\",\"gym1-55\",\"gym1-88\",\"gym1-88\",\"gym1-88\",\"gym2-103\",\"gym2-108\",\"gym2-116\",\"gym2-118\",\"gym2-120\",\"gym2-121\",\"gym2-54\",\"gym2-54\"],[\"Water\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Bill\",\"Brock\",\"Challenge!\",\"Computer Search\",\"Erika's Kindness\",\"Gust of Wind\",\"Master Ball\",\"Misty\",\"Misty's Dewgong\",\"Misty's Dewgong\",\"Misty's Goldeen\",\"Misty's Goldeen\",\"Misty's Goldeen\",\"Misty's Goldeen\",\"Misty's Seaking\",\"Misty's Seaking\",\"Misty's Seel\",\"Misty's Seel\",\"Misty's Seel\",\"Misty's Tears\",\"Misty's Wish\",\"Misty's Wrath\",\"Pok\u00e9 Ball\",\"Potion\",\"Professor Oak\",\"Rocket's Secret Experiment\",\"Sabrina's Psychic Control\",\"Secret Mission\",\"Switch\"],[\"Water\"]]"
     },
     {
       "case": {
@@ -17208,6 +17504,10 @@
         "trainer": 20,
         "energy": 0,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 1,
@@ -17440,6 +17740,10 @@
         "trainer": 20,
         "energy": 0,
         "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
       },
       "setup": {
         "draw": 1,
