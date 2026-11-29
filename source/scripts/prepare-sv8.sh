@@ -49,3 +49,5 @@ node --test tests/v07791-generated-deck-audit.test.cjs
 node --test tests/v07792-special-energy-builder.test.cjs
 
 node --test tests/v07793-core-recovery.test.cjs
+
+node --test tests/v07794-trainer-setup.test.cjs

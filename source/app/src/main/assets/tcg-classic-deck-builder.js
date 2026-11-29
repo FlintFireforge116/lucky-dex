@@ -36,6 +36,61 @@ const SET_IDS=Object.freeze(['base1','base2','base3','base5','gym1','gym2','neo1
 const ARCHETYPE_TYPES=Object.freeze([...new Set([...decks.ENERGY_TYPES,'Colorless','Dragon'])]);
 const STAGE_RANK=Object.freeze({'Basic':0,'Stage 1':1,'Stage 2':2,'Level-Up':3,'BREAK':3,'VMAX':1,'VSTAR':1});
 const RARITY_FOCUS=Object.freeze([{id:'any',label:'Any rarity'},{id:'common',label:'Common'},{id:'uncommon',label:'Uncommon'},{id:'rare',label:'Rare / Holo'},{id:'ultra',label:'Ultra Rare · V / ex / VMAX'}]);
+// Conservative setup routes from executable descriptors. A route is evidence of
+// potential setup, not a guarantee of playability from every opening hand.
+// Do not equate Energy/recovery search with finding a playable Pokémon.
+const setupRouteCache=new WeakMap();
+function trainerSetupRoutes(card){
+ if(!card||card.kind!=='trainer')return [];
+ if(setupRouteCache.has(card))return setupRouteCache.get(card);
+ const routes=[];
+ const visit=(e,risk=0)=>{
+  if(!e||typeof e!=='object')return;
+  const conditional=risk+(e.condition?2:0);
+  const add=(role,extra=0,filter)=>routes.push({role,risk:conditional+extra,...(filter?{filter}:{})});
+  if(e.type==='sequence'){
+   let cost=conditional;
+   for(const child of e.effects||[]){
+    if(['discardHand','discardChosenHand','discardRandomHand','discard'].includes(child.type))cost+=child.type==='discardHand'?2:1;
+    else visit(child,cost);
+   }
+  }else if(e.type==='chooseOption')for(const o of e.options||[])visit(o.effect,conditional);
+  else if(e.type==='coinFlip'){visit(e.heads,conditional+2);visit(e.tails,conditional+2);}
+  else if(e.type==='draw'&&e.side!=='opponent')add('draw');
+  else if(e.type==='drawToHandSize'&&e.side!=='opponent')add('draw',1);
+  else if(e.type==='handShuffle'&&e.side!=='opponent'&&Number(e.draw)>0)add('draw',1);
+  else if(['searchChosen','benchFromDeck'].includes(e.type)&&(!e.source||e.source==='deck')&&e.side!=='opponent'){
+   const f=e.filter||{};if(!f.kind||f.kind==='pokemon')add('pokemonSearch',0,f);
+  }else if(e.type==='revealUntilMatching'&&e.side!=='opponent')add('pokemonSearch',1,e.filter||{kind:'pokemon'});
+ };
+ visit(card.effect);
+ // Legacy named handlers are explicit audited exceptions, not text guesses.
+ const rule=card.effect?.rule;
+ if(rule==='bw5:ultraBall')routes.push({role:'pokemonSearch',risk:1,filter:{kind:'pokemon'}});
+ if(rule==='dp2:114:quick')routes.push({role:'pokemonSearch',risk:1,filter:{kind:'pokemon'}});
+ if(rule==='swsh3BirdKeeper')routes.push({role:'draw',risk:2});
+ if(rule==='swsh6FogCrystal')routes.push({role:'pokemonSearch',risk:0,filter:{kind:'pokemon',stage:'Basic',types:'Psychic'}});
+ if(rule==='sm8NetBall')routes.push({role:'pokemonSearch',risk:0,filter:{kind:'pokemon',stage:'Basic',types:'Grass'}});
+ setupRouteCache.set(card,routes);return routes;
+}
+function trainerSetupProfile(card,pokemon){
+ const result={draw:0,basic:0,evolved:0};
+ for(const r of trainerSetupRoutes(card)){
+  const quality=r.risk===0?1:r.risk===1?0.65:r.risk===2?0.35:0.15;
+  if(r.role==='draw')result.draw=Math.max(result.draw,quality);
+  else if(r.role==='pokemonSearch'){
+   const matches=pokemon.filter(p=>{const {types,...filter}=r.filter||{};return (!types||p.types?.includes(types))&&fx.matchesFilter(p,filter);});
+   if(matches.some(p=>p.stage==='Basic'))result.basic=Math.max(result.basic,quality);
+   if(matches.some(p=>p.stage!=='Basic'))result.evolved=Math.max(result.evolved,quality);
+  }
+ }
+ return result;
+}
+function deckSetupProfile(cards){
+ const pokemon=cards.filter(c=>c?.kind==='pokemon');let draw=0,basic=0,evolved=0,earlySlots=0,reliableEarlySlots=0;
+ for(const c of cards.filter(c=>c?.kind==='trainer')){const p=trainerSetupProfile(c,pokemon);draw+=p.draw;basic+=p.basic;evolved+=p.evolved;if(p.draw||p.basic)earlySlots++;if(Math.max(p.draw,p.basic)>=0.65)reliableEarlySlots++;}
+ return {draw:+draw.toFixed(2),basic:+basic.toFixed(2),evolved:+evolved.toFixed(2),earlySlots,reliableEarlySlots};
+}
 function rarityTier(card){
  // Original Pokemon-ex prints are Ultra/ex targets even when the printed
  // 2003 rarity string is 'Rare Holo EX' (rather than 'Ultra Rare').
@@ -2103,10 +2158,14 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Re-rank after EVERY addition: four of a generic draw Supporter are not
  // better than a balanced mix of search, switching, recovery and counterplay.
  // In particular the Supporter once-per-turn rule is factored into selection.
- let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false;
+ let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null;
+ const setupProfiles=new Map();
+ function setupFor(c){if(!setupProfiles.has(c))setupProfiles.set(c,trainerSetupProfile(c,selectedPokemon()));return setupProfiles.get(c);}
  function refreshMarginal(){if(marginalSize===cards.length)return;marginalSize=cards.length;
    marginalOthers=cards.map(classic.cardById).filter(c=>c?.kind==='trainer');marginalRoles=new Map();marginalSupporters=marginalOthers.filter(c=>c.trainerType==='Supporter').length;
    for(const c of marginalOthers)for(const role of (adaptiveSupport?supportProfile(c).roles:synergy.metadata(c).roles))marginalRoles.set(role,(marginalRoles.get(role)||0)+1);
+   setupProfiles.clear();
+   marginalSetup=adaptiveSupport?deckSetupProfile(cards.map(classic.cardById).filter(Boolean)):null;
    marginalHandSource=cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&((c.deckMeta?.triggerDependencies||[]).includes('basic-energy-in-hand')||(c.abilities||[]).some(a=>/Basic Energy card from your hand/i.test(a.text||'')));});
  }
  function marginalTrainerScore(card){
@@ -2133,6 +2192,17 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(['Energy Search','Cilan',"Professor's Letter"].includes(card.name)&&
       !marginalHandSource)penalty+=23;
    if(card.trainerType==='AttachedTrainer'||card.trainerType==='Tool')penalty+=8;
+   if(adaptiveSupport&&card.kind==='trainer'){
+     const p=setupFor(card);
+     // Early draw and Basic access are different from late evolution access.
+     // Bounded marginal rewards: no mandatory quota or replacement of packages.
+     const drawNeed=Math.max(0,2.5-marginalSetup.draw)/2.5;
+     const basicNeed=Math.max(0,1.5-marginalSetup.basic)/1.5;
+     const evolvedNeed=Math.max(0,1-marginalSetup.evolved);
+     penalty-=Math.max(p.draw*28*drawNeed,p.basic*34*basicNeed,p.evolved*8*evolvedNeed);
+     if(roles.has('draw')&&p.draw>0&&p.draw<0.5)penalty+=10*drawNeed;
+     if(roles.has('search')&&p.evolved>0&&!p.basic)penalty+=8*basicNeed;
+   }
    return base-penalty;
  }
  // Count playable Trainer names, not print variants or Fossil prerequisites.
@@ -2463,5 +2533,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,selectionReport,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,selectionReport,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
