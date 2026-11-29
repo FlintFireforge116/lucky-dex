@@ -3834,7 +3834,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(p&&pick){const target=p===state.sides[pending.attackerSide].active?'opponentActive':'opponentBench';effects.applyEffect({type:'discardEnergyCard',target,amount:1},{...effectContext(state,side,{choiceTarget:p===state.sides[pending.attackerSide].active?'active':'bench',choiceBenchIndex:p.benchSlot,effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid},source),isAbility:true});}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
-      if(pending.special==='sm10HypnoticHand'||pending.special==='sm10HypnoticAttack'){
+      if(pending.special==='sm10HypnoticHand'||pending.special==='sm10HypnoticAttack'||pending.special==='sv7SeekAttack'){
         const ss=state.sides[side],enemy=state.sides[side==='player'?'opponent':'player'];state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         if(pending.special==='sm10HypnoticHand'){
           if(matched.choiceSkip)return finishDeclaredAttack(state,side,pending.attackAction);
@@ -4599,6 +4599,21 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         const pool=foe.hand.filter(x=>data.cardById(x.cardId)?.kind==='pokemon'&&data.cardById(x.cardId)?.battleEnabled&&(data.cardById(x.cardId)?.attacks||[]).some(a=>!a.gxAttack&&!/\bGX\b/i.test(a.name)));
         if(pool.length){beginEffectChoice(state,side,attacker,{kind:'handCard',side:'self',selectionSide:foeSide,allowedUids:pool.map(x=>x.uid),optional:true,special:'sm10HypnoticHand',attackAction:matched});return state;}
       }
+      if(attack.effect?.rule==='sm10Sv7Seek'){
+        // Only reveal after declaring the attack; previews and legalActions
+        // must never inspect or mutate the private top card.
+        const ref=s.deck.shift(),card=data.cardById(ref?.cardId);
+        if(ref){(card?.prismStar?s.lostZone:s.discard).push(ref);state.log.push({type:'sv7SeekDiscard',side,cardId:ref.cardId,uid:ref.uid});}
+        if(ref&&card?.battleEnabled&&effects.matchesFilter(card,{kind:'pokemon',hasRuleBox:false})&&!card.radiant&&!card.tera){
+          const opts=[];for(const [i,atk] of (card.attacks||[]).entries()){
+            if(atk.gxAttack||atk.vstarPower||/\bGX\b/i.test(atk.name)||atk.effect?.type==='copyAttack'||['sm10HypnoticReign','sm10Sv7Seek'].includes(atk.effect?.rule)||!effects.supportsEffect(atk.effect))continue;
+            const nested=effects.choicesForEffect(atk.effect,{...effectContext(state,side,{},attacker),isAttack:true,attack:atk,choiceDepth:1});
+            for(const sub of nested.length?nested:[{}])opts.push({i,sub,label:atk.name+(sub.choiceLabel?' — '+sub.choiceLabel:'')});
+          }
+          if(opts.length){beginEffectChoice(state,side,attacker,{kind:'option',side:'self',options:opts.map(x=>x.label),optionCardIds:opts.map(()=>card.id),opts,copyCardId:card.id,special:'sv7SeekAttack',attackAction:{...matched,sv7SeekUid:ref.uid},prompt:'Seek Inspiration — choose an attack from '+card.name});return state;}
+        }
+        return finishDeclaredAttack(state,side,matched);
+      }
       const paymentEffect=attack.effect?.det1Copy&&!matched.det1CopiedCostPaid?attack.effect:copiedAttack?.effect||attack.effect;
       const sm7Rule=paymentEffect?.type==='sm7Rule'?paymentEffect.rule:null;
       if(['sv2Graffiti','sv6SpillTea','czPsyPurge','swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn','swsh9DynamicSpark','swsh7ExtremeFreeze','swsh7SpiralBurst','swsh7MaxBurst','swsh6Tentacles','sv5TricolorPump','sv5CrossBreaker','sv5BellowingThunder','sv4MagmaPurge','swsh6MaxLance','swsh6RepeatedStrike','swsh4FlyingFury','swsh35Whisk','swsh2MaxBeating','sm12FabledFlarebolts','sm10Fireball','sm10RocketSplash','crushBurn','sandyFear','sm75ExplosiveJet','sm8LavaFlow','sm8MindBlown','sm9ElectromagneticBomb'].includes(sm7Rule)&&sm7BeforeAttack(state,side,matched,sm7Rule,0))return state;
@@ -4663,15 +4678,16 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
   }
   function finishDeclaredAttack(state,side,matched){
     const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide],attacker=attackSource(state,side,matched),attackerCard=data.cardById(attacker.cardId),attackSourceCard=data.cardById(matched.attackCardId||attacker.cardId),attack=attackSourceCard.attacks[matched.attackIndex];
-      if(state.format==='classic'&&attack.effect?.sv7Goad&&!matched.sv7GoadResolved){
+      const sv7Goad=attack.effect?.sv7Goad||(attack.effect?.rule==='sm10Sv7Seek'&&matched.sv7SeekUid&&data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]?.effect?.sv7Goad);
+      if(state.format==='classic'&&sv7Goad&&!matched.sv7GoadResolved){
         if(foe.bench.length&&!effects.attackEffectsPrevented(state,foeSide,foe.active,attacker,data.cardById)&&!effects.protectedFromEffects(foe.active,{...effectContext(state,side,matched,attacker),isAttack:true})){
           beginEffectChoice(state,side,attacker,{kind:'switchBench',side:'opponent',selectionSide:foeSide,special:'sv7Goad',targetSide:foeSide,attackAction:{...matched},prompt:"Goad 'n' Grab — choose your new Active Pokémon"});return state;
         }
         matched={...matched,sv7GoadResolved:true,sv7GoadSwitched:false};
       }
       const context={...effectContext(state,side,matched,attacker),isAttack:true},result=effects.resolveAttack(attack,context);
-      if(attack.effect?.sv7Goad)result.damage=matched.sv7GoadSwitched?160:0;
-      if(attack.effect?.det1Copy||attack.effect?.sm12Copy||attack.effect?.source==='dragonDiscard'||attack.effect?.rule==='sm10HypnoticReign'){context.action={...JSON.parse(matched.copiedEffectSelection||'{}'),sm7SelectedCount:matched.sm7SelectedCount};context.attack=data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex];}
+      if(sv7Goad)result.damage=matched.sv7GoadSwitched?160:0;
+      if(attack.effect?.det1Copy||attack.effect?.sm12Copy||attack.effect?.source==='dragonDiscard'||['sm10HypnoticReign','sm10Sv7Seek'].includes(attack.effect?.rule)){context.action={...JSON.parse(matched.copiedEffectSelection||'{}'),sm7SelectedCount:matched.sm7SelectedCount};context.attack=data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex];}
       // Some printed attacks explicitly resolve an effect BEFORE damage.
       // A Pokémon Tool removed by Peck Off must not reduce the incoming hit.
       // General timing metadata keeps those pre-damage effects out of the
@@ -4948,7 +4964,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       state.log.push({type:'pl3FocusWall',side:foeSide,remainingHp:10});
     }
     if(!kartenvoy&&state.format==='classic'&&defender.cardId==='pl4-69'&&damage>0&&damage<=30&&Number(defender.pl4HardenUntil||0)>=Number(state.turnNumber))damage=0;
-    if(attack.effect?.sv7Goad&&!matched.sv7GoadSwitched)damage=0;
+    if(sv7Goad&&!matched.sv7GoadSwitched)damage=0;
     if(!result.damageRules?.ignoreEffects)damage=effects.det1EvasionDamage(state,foeSide,defender,damage,data.cardById,random);
     if(!result.damageRules?.ignoreEffects)damage=effects.sv7ImperviousDamage(state,foeSide,defender,attacker,effects.sv7BerryDamage(state,foeSide,defender,attacker,damage,data.cardById),data.cardById);
     defender.damage=Number(defender.damage||0)+damage;
