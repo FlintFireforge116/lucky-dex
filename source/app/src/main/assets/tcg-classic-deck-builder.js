@@ -1156,6 +1156,22 @@ function buildDeck(rows,options={}){
  // or discard recovery masquerading as acceleration. Explicit status builds
  // retain their strict Pokemon constraints; broader engine expansion follows.
  const anchorDemand=synergy.energyDemand(main);
+ function discardCandidates(){
+   const trainers=pool.filter(c=>c.kind==='trainer'&&room(c)>0&&trainerIsUseful(c));
+   const routesFor=c=>synergy.metadata(c).resourceRoutes;
+   const candidates=pokemonPool.filter(c=>c.id!==main.id).flatMap(c=>{
+     const routes=routesFor(c).filter(r=>synergy.discardResourceMatch(r,main,selectedTypes));
+     if(!routes.length||familyRoot(c,evolutionPool)===mainRoot)return [];
+     const line=familyLine(c,evolutionPool);if(!line.length||line.length>3||line.some(p=>room(p)<1)||!familyEssentialTypes(line).every(t=>selectedTypes.includes(t)))return [];
+     return routes.flatMap(route=>{
+       const sources=trainers.filter(t=>routesFor(t).some(r=>synergy.supplies(r,route.type)));
+       const outlets=trainers.filter(t=>routesFor(t).some(r=>synergy.seedsDiscard(r,route.type)));
+       if(!sources.length||!outlets.length)return [];
+       return [{card:c,line,route,sources,outlets,score:(route.amount||1)*18-line.length*14-(route.benchOnly?8:0)}];
+     });
+   }).sort((a,b)=>b.score-a.score||a.card.id.localeCompare(b.card.id));
+   return candidates.filter((c,i)=>candidates.findIndex(x=>x.card.name===c.card.name&&x.route.type===c.route.type)===i);
+ }
  const enginePackages=[];
  if(!strictStatus&&!basicOnly&&anchorDemand.peak>=4&&theme==='any'){
    const suppliers=pool.filter(c=>c.kind==='trainer'&&synergy.metadata(c).resourceRoutes.some(r=>r.mode==='supply'));
@@ -1173,7 +1189,10 @@ function buildDeck(rows,options={}){
    // Art variants are not different strategic engines.
    const distinct=candidates.filter((c,i)=>candidates.findIndex(x=>x.card.name===c.card.name&&x.route.type===c.route.type)===i);
    const chosen=style==='random'?distinct[Math.floor(random()*Math.min(4,distinct.length))]:distinct[0];
-   if(chosen&&cards.length+chosen.line.length+2<=24&&addLine(chosen.line,1)){
+   // Focused random decks can discover a different, equally reachable route.
+   // Competitive retains the direct repeatable hand package preference for now.
+   const useDiscard=style==='random'&&focus&&chosen&&discardCandidates().length>0&&random()<0.4;
+   if(chosen&&!useDiscard&&cards.length+chosen.line.length+2<=24&&addLine(chosen.line,1)){
      const ranked=chosen.sources.sort((a,b)=>{
        const value=c=>Math.max(...synergy.metadata(c).resourceRoutes.filter(r=>synergy.supplies(r,chosen.route.type)).map(r=>(r.amount||1)*15+(c.trainerType==='Item'?18:0)));
        return value(b)-value(a)||a.id.localeCompare(b.id);
@@ -1181,6 +1200,26 @@ function buildDeck(rows,options={}){
      let remaining=style==='competitive'?3:2;const sourceIds=[];
      for(const c of ranked){if(!remaining)break;const n=add(c,Math.min(remaining,room(c)));if(n){remaining-=n;sourceIds.push(c.id);}}
      if(sourceIds.length)enginePackages.push({anchor:main.id,accelerator:chosen.card.id,prerequisites:chosen.line.slice(0,-1).map(c=>c.id),sources:sourceIds,type:chosen.route.type,benchOnly:!!chosen.route.benchOnly});
+   }
+ }
+ // Second verified route: Zone -> hand -> discard -> external attachment.
+ // Prefer the simpler hand engine when already reserved. A discard engine
+ // must have BOTH an owned Energy supplier and an owned hand-discard outlet.
+ const discardPackages=[];
+ if(!enginePackages.length&&!strictStatus&&!basicOnly&&anchorDemand.peak>=4&&theme==='any'){
+   const routesFor=c=>synergy.metadata(c).resourceRoutes;
+   const distinct=discardCandidates();
+   const chosen=style==='random'?distinct[Math.floor(random()*Math.min(4,distinct.length))]:distinct[0];
+   if(chosen&&cards.length+chosen.line.length+4<=24&&addLine(chosen.line,1)){
+     const rankSupply=c=>Math.max(...routesFor(c).filter(r=>synergy.supplies(r,chosen.route.type)).map(r=>(r.amount||1)*15+(c.trainerType==='Item'?18:0)));
+     const rankOutlet=c=>(c.trainerType==='Item'?30:0)+ (routesFor(c).some(r=>r.mode==='seedDiscard'&&r.amount<999)?10:0) + (synergy.metadata(c).roles.includes('search')?10:0);
+     const reserve=(list,rank,exclude=[])=>{
+       const ids=[];let left=2;
+       for(const c of list.sort((a,b)=>rank(b)-rank(a)||a.id.localeCompare(b.id))){if(!left)break;if(exclude.some(id=>classic.cardById(id)?.name===c.name))continue;const n=add(c,Math.min(left,room(c)));if(n){left-=n;ids.push(c.id);}}
+       return ids;
+     };
+     const sources=reserve(chosen.sources,rankSupply),outlets=reserve(chosen.outlets,rankOutlet,sources);
+     if(sources.length&&outlets.length)discardPackages.push({anchor:main.id,accelerator:chosen.card.id,prerequisites:chosen.line.slice(0,-1).map(c=>c.id),sources,outlets,type:chosen.route.type,benchOnly:!!chosen.route.benchOnly,activeOnly:!!chosen.route.activeOnly});
    }
  }
  // Reserve the Baby's real Basic evolution partner *before* generic
@@ -1992,6 +2031,8 @@ function buildDeck(rows,options={}){
  plan.energyDemand=anchorDemand;
  plan.resourceEngines=enginePackages.filter(p=>cards.includes(p.accelerator)&&p.sources.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
  for(const pack of plan.resourceEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} accelerates on the Bench; switch the featured attacker into play after charging.`);}
+ plan.discardEngines=discardPackages.filter(p=>cards.includes(p.anchor)&&cards.includes(p.accelerator)&&p.prerequisites.every(id=>cards.includes(id))&&p.sources.some(id=>cards.includes(id))&&p.outlets.some(id=>cards.includes(id))&&finalEnergy.includes(p.type));
+ for(const pack of plan.discardEngines){if(pack.benchOnly)plan.warnings.push(`${classic.cardById(pack.accelerator).name} attaches from discard onto the Bench; charge the featured attacker there before switching.`);}
  const finalNames=new Set(cards.map(id=>classic.cardById(id)?.name));
  for(const id of new Set(cards)){const c=classic.cardById(id);if(c?.kind!=='pokemon')continue;const m=synergy.metadata(c);const missing=[...m.requiredPartnerNames,...m.requiredTrainerNames].filter(n=>!finalNames.has(n));if(missing.length)plan.warnings.push(`${c.name}: missing engine dependency ${missing.join(', ')}.`);}
 

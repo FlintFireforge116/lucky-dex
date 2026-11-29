@@ -83,19 +83,33 @@
  const handSearchRules=new Set(['bw1:energySearch','bw4:cilan','ex1:basicSearch1','ex1:basicSearch2','expedition:energySearch','ex9:trainer:79','ex15:77:trainer','bw7:energySearch','sv1:energySearch']);
  function resourceRoutes(card){
   const routes=[];
-  const visit=(e,origin,ability)=>{
+  const visit=(e,origin,ability,safe=true)=>{
    if(!e||typeof e!=='object')return;
    const push=(mode,source,type,extra={})=>routes.push({mode,source,type:type||null,origin,...extra});
    if(e.type==='attachEnergy'&&e.source==='hand'&&e.target==='selfPokemon')push('accelerate','hand',e.energyType,{recipientType:e.filter?.subtype||null,repeat:ability?.oncePerTurn===false});
    if(e.rule==='bw7:deluge')push('accelerate','hand','Water',{repeat:true});
    if(e.rule==='sm12HandAttach'&&e.energyType&&!e.energyCardName&&!e.sourceSelf&&!e.condition&&(!e.targetFilter||Object.keys(e.targetFilter).every(k=>['name','attackName'].includes(k))))push('accelerate','hand',e.energyType,{recipientType:e.targetType||null,recipientName:e.targetFilter?.name||null,recipientAttack:e.targetFilter?.attackName||null,benchOnly:!!e.benchOnly,repeat:ability?.oncePerTurn===false});
-   if(e.type==='attachEnergyFromDiscard'&&e.energyType)push('accelerate','discard',e.energyType,{recipientType:e.filter?.subtype||null,benchOnly:e.target==='selfBench'});
+   // Only advertise deterministic, recurring external discard acceleration.
+   // Triggered, VSTAR, coin and self-only routes must not be sold as reliable engines.
+   if(safe&&origin==='ability'&&ability?.type==='activated'&&!ability.vstarPower&&!e.condition&&e.energyType){
+    if(e.type==='attachEnergyFromDiscard'&&['selfPokemon','selfBench','selfActive'].includes(e.target)&&(!e.filter||Object.keys(e.filter).every(k=>['subtype','name'].includes(k))))
+     push('accelerate','discard',e.energyType,{recipientType:e.filter?.subtype||null,recipientName:e.filter?.name||null,benchOnly:e.target==='selfBench',activeOnly:e.target==='selfActive',amount:e.amount||1,repeat:ability.oncePerTurn===false});
+    if(e.rule==='discardAttach'&&!e.fromHand)push('accelerate','discard',e.energyType,{benchOnly:!!e.benchOnly,amount:1});
+    if(e.rule==='sm12DiscardAttach'&&!e.sourceSelf&&!e.targetFilter&&!e.counterAfter)push('accelerate','discard',e.energyType,{recipientType:e.targetType||null,benchOnly:!!e.benchOnly,amount:e.left||1});
+   }
+   if(safe&&origin==='trainer'&&card.kind==='trainer'&&!e.condition){
+    // Explicit hand-discard costs only: a discard recovery card or milling
+    // the physical draw deck is not a way to seed the Basic Energy discard.
+    if(e.type==='discardChosenHand'&&e.side==='self'&&e.required===true&&!e.filter)push('seedDiscard','hand',null,{amount:e.amount||1});
+    if(e.type==='discardHand'&&e.side==='self'&&(e.chosen===true||e.amount>=999)&&!e.filter)push('seedDiscard','hand',null,{amount:e.amount||1});
+    if(e.rule==='discardSearch'&&e.amount>0&&(!e.costFilter||Object.keys(e.costFilter).every(k=>['kind','basicEnergy','subtype'].includes(k)))&&(!e.costFilter?.kind||e.costFilter.kind==='energy')&&e.costFilter?.basicEnergy!==false)push('seedDiscard','hand',e.costFilter?.subtype,{amount:e.amount});
+   }
    if(card.kind==='trainer'&&origin==='trainer'){
     if(e.rule==='founja:waterLily')push('supply','zone','Water',{amount:3});
     else if(e.type==='searchChosen'&&e.filter?.kind==='energy'&&e.filter.basicEnergy===true)push('supply',e.source==='discard'?'discard':'zone',e.filter.subtype,{amount:e.amount||1,conditional:!!e.condition});
     else if(handSearchRules.has(e.rule))push('supply','zone',null,{amount:e.rule==='bw4:cilan'?3:1});
    }
-   for(const child of [e.effect,e.heads,e.tails,...(Array.isArray(e.effects)?e.effects:[])])visit(child,origin,ability);
+   for(const child of [e.effect,e.heads,e.tails,...(Array.isArray(e.effects)?e.effects:[]),...(e.type==='chooseOption'?(e.options||[]).map(o=>o.effect):[])])visit(child,origin,ability,safe&&!e.condition&&e.type!=='coinFlip'&&e.type!=='triggeredEffect'&&!(e.type==='chooseTarget'&&e.filter));
   };
   visit(card.effect,'trainer');for(const a of card.abilities||[])visit(a.effect,'ability',a);for(const a of card.attacks||[])visit(a.effect,'attack');
   return routes;
@@ -109,6 +123,10 @@
  function resourceMatch(route,anchor,energy){
   const demand=energyDemand(anchor);return route.mode==='accelerate'&&route.origin==='ability'&&route.source==='hand'&&!!route.type&&energy.includes(route.type)&&(demand.units[route.type]>0||demand.units.Colorless>0)&&(!route.recipientType||anchor.types?.includes(route.recipientType))&&(!route.recipientName||anchor.name===route.recipientName)&&(!route.recipientAttack||anchor.attacks?.some(a=>a.name===route.recipientAttack));
  }
+ function discardResourceMatch(route,anchor,energy){
+  const demand=energyDemand(anchor);return route.mode==='accelerate'&&route.origin==='ability'&&route.source==='discard'&&!!route.type&&energy.includes(route.type)&&(demand.units[route.type]>0||demand.units.Colorless>0)&&(!route.recipientType||anchor.types?.includes(route.recipientType))&&(!route.recipientName||anchor.name===route.recipientName);
+ }
+ function seedsDiscard(route,type){return route.mode==='seedDiscard'&&route.source==='hand'&&(!route.type||route.type===type);}
  function supplies(route,type){return route.mode==='supply'&&route.source==='zone'&&!route.conditional&&(!route.type||route.type===type);}
  const cache=new WeakMap();
  function metadata(card){
@@ -432,5 +450,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,
     summary:theme==='any'?'Balanced support':THEMES.find(t=>t.id===theme)?.label+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,context,energyDemand,resourceMatch,supplies,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
+ return {THEMES,metadata,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerScore,specialEnergyScore,pokemonThemeScore,matchesTheme,report};
 });
