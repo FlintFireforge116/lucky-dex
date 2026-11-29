@@ -1619,7 +1619,8 @@
         const card = data.cardById(ref.cardId);
         const swelling=state.format==='classic'&&["sv2-71","sv4pt5-137"].includes(card?.id)&&s.prizes.length>foe.prizes.length&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand');
         const elusive=state.format==='classic'&&card?.id==='swsh4-3'&&s.hand.length===1&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand');
-        if (card && card.kind === 'pokemon' && (card.stage === 'Basic'||elusive||swelling) && card.battleEnabled&&eternalZoneCanPlace(state,side,card.id)){
+        const emergencyRotation=state.format==='classic'&&card?.id==='sv7-101'&&pokemonOn(foe).some(p=>data.cardById(p.cardId)?.stage==='Stage 2')&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand')&&!(s.sv7EmergencyRotationUsed?.turn===state.turnNumber&&s.sv7EmergencyRotationUsed.uids.includes(ref.uid));
+        if (card && card.kind === 'pokemon' && (card.stage === 'Basic'||elusive||swelling||emergencyRotation) && card.battleEnabled&&eternalZoneCanPlace(state,side,card.id)){
           empty.forEach(benchIndex=>actions.push({type:'bench',handIndex,cardId:card.id,benchIndex}));
         }
       });
@@ -4068,6 +4069,11 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const placed=placeOnBench(s,makePokemonSlot(ref.cardId,s.turnCount,ref.uid),matched.benchIndex);
       state.log.push({type:'bench',side,cardId:ref.cardId,benchIndex:matched.benchIndex});
       if(state.format==='classic'&&["sv2-71","sv4pt5-137"].includes(ref.cardId))state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Swelling Flash',fromHand:true});
+      if(state.format==='classic'&&ref.cardId==='sv7-101'){
+        if(s.sv7EmergencyRotationUsed?.turn!==state.turnNumber)s.sv7EmergencyRotationUsed={turn:state.turnNumber,uids:[]};
+        s.sv7EmergencyRotationUsed.uids.push(ref.uid);
+        state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Emergency Rotation',fromHand:true});
+      }
       if(state.format==='classic'&&ref.cardId==='swsh4-3'){
         state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Elusive Master',fromHand:true});
         for(let i=0;i<3;i++)drawCard(s);
