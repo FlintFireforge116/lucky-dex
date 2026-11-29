@@ -92,6 +92,42 @@
    if(level==='Beginner')return alternative.score<=first.score-5&&alternative.peakPressure<=first.peakPressure;
    return preferRoster(first,alternative);
  }
+ // Natural opening-hand pressure from the first one/two Basic Zone units.
+ // Classic supplies 240 shuffled, balanced Energy outside the 30-card deck.
+ // Printed-cost proxy, not a simulation of setup, effects or turns.
+ function openingReadiness(ids,energyTypes){
+   const cards=ids.map(classic.cardById).filter(Boolean),n=cards.length,draw=Math.min(7,n);
+   const basics=cards.filter(c=>c.kind==='pokemon'&&c.stage==='Basic'&&c.id!=='swsh4-66');
+   const types=[...new Set(energyTypes||[])].filter(t=>classic.ENERGY_CODE[t]&&classic.ENERGY_CODE[t]!=='C');
+   const choose=(a,b)=>{if(b<0||b>a)return 0;let v=1;for(let i=1;i<=b;i++)v=v*(a-i+1)/i;return v;};
+   const total=choose(n,draw),chance=k=>total?1-choose(n-k,draw)/total:0;
+   const supply=Object.fromEntries(types.map((t,i)=>[t,Math.floor(240/types.length)+Number(i<240%types.length)]));
+   const printed=basics.map(c=>(c.attacks||[]).filter(a=>!a.unimplemented&&!a.gx&&!a.gxAttack&&!a.vstarPower&&Number(a.damage)>0&&Number.isFinite(Number(a.damage))&&!/[×x?+−-]/i.test(String(a.damageText||''))&&!['coinDamage','coinAttackGate','lock'].includes(a.effect?.type)).map(a=>({cost:Array.isArray(a.cost)?a.cost:[...String(a.cost||'')],damage:Math.min(100,Number(a.damage))})));
+   function estimate(units){
+     const best=printed.map(attacks=>Math.max(0,...attacks.filter(a=>{
+       if(a.cost.length>units.length)return false;
+       const remaining=units.slice();for(const sym of a.cost.filter(s=>s!=='C')){const at=remaining.indexOf(ENERGY_BY_CODE[sym]);if(at<0)return false;remaining.splice(at,1);}return true;
+     }).map(a=>a.damage)));
+     const thresholds=[...new Set(best.filter(x=>x>0))].sort((a,b)=>a-b);let prev=0,pressure=0;
+     for(const threshold of thresholds){pressure+=(threshold-prev)*chance(best.filter(x=>x>=threshold).length);prev=threshold;}
+     return {chance:chance(best.filter(x=>x>=20).length),pressure};
+   }
+   const one={chance:0,pressure:0},two={chance:0,pressure:0};
+   const accumulate=(out,units,w)=>{const e=estimate(units);out.chance+=e.chance*w;out.pressure+=e.pressure*w;};
+   if(!types.length){accumulate(one,[],1);accumulate(two,[],1);}
+   for(const a of types){const w=supply[a]/240;accumulate(one,[a],w);for(const b of types)accumulate(two,[a,b],w*(supply[b]-Number(a===b))/239);}
+   const round=v=>+v.toFixed(4);
+   return {oneUnitChance:round(one.chance),twoUnitChance:round(two.chance),oneUnitPressure:round(one.pressure),twoUnitPressure:round(two.pressure),score:round(one.pressure+two.pressure*.6+one.chance*12+two.chance*6)};
+ }
+ // Keep whole-deck quality and backup/setup. Never require every Basic to attack.
+ function preferReadyRoster(level,first,alternative){
+   if(!alternative||!['Intermediate','Advanced'].includes(level))return false;
+   const a=first.strength,b=alternative.strength,x=first.readiness,y=alternative.readiness;
+   if(b.readySlots<Math.min(a.readySlots,2)||b.naturalTwoBasicChance<a.naturalTwoBasicChance-.12||b.reliableEarlySlots<a.reliableEarlySlots-1||b.score<a.score-5||(b.prizeAdjustedPeakPressure??b.peakPressure)<(a.prizeAdjustedPeakPressure??a.peakPressure)*.67)return false;
+   // A faster one-unit opening can offset a smaller two-unit coverage loss.
+   if(y.oneUnitChance<x.oneUnitChance-.08||y.oneUnitChance*1.5+y.twoUnitChance<x.oneUnitChance*1.5+x.twoUnitChance-.08||y.score<x.score-2)return false;
+   return y.score>=x.score+5||(level==='Intermediate'&&preferTierRoster(level,a,b));
+ }
  function generate(options={}){
    const policy=deckPolicy(options.difficulty);
    options={...options,seed:options.seed??Date.now()};
@@ -103,15 +139,18 @@
    if(!result.ok)return result;
    // One extra seeded legal build with the SAME selected type and filters.
    // Preserve the Beginner Basic-only preference or its existing fallback.
-   // Advanced and restricted pools retain their old path.
-   if(policy.difficulty!=='Advanced'&&result.sets.length>=20){
+   // Restricted pools retain their old path; compare middle tiers for readiness.
+   if(result.sets.length>=20){
      const first=rosterStrength(result.cards,result.energyTypes,result.selectionReport);
-     const alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
+     const middle=['Intermediate','Advanced'].includes(policy.difficulty);
+     let alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
+     if(middle&&!alternative.ok)alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+209459)>>>0});
      const second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
-     const accepted=preferTierRoster(policy.difficulty,first,second);
+     const readiness=middle?{first:openingReadiness(result.cards,result.energyTypes),alternative:alternative.ok?openingReadiness(alternative.cards,alternative.energyTypes):null}:null;
+     const accepted=middle?preferReadyRoster(policy.difficulty,{strength:first,readiness:readiness.first},second?{strength:second,readiness:readiness.alternative}:null):preferTierRoster(policy.difficulty,first,second);
      const initialAnchor=result.selectionReport?.anchorId??null;
      if(accepted)result=alternative;
-     result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted}};
+     result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted,...(readiness?{readiness}:{})}};
    }
    return {...result,basicOnly:options.basicOnly===true,deckDifficulty:policy.difficulty,constructionStyle:policy.style,
      generatedBasicOnly:result.cards.every(id=>{const c=classic.cardById(id);return c?.kind!=='pokemon'||c.stage==='Basic';}),tacticalDifficulty:TACTICAL_LEVEL};
@@ -204,5 +243,5 @@
    }
    return {ok:false,error:'No legal Classic CPU deck matches those rarity, evolution and set settings. Try another rarity or more sets.'};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,openingReadiness,preferReadyRoster};
 });

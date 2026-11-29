@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+'use strict';
+// Compare final production builds with the exact saved v812 calibration decks.
+// These are calibration samples, not held-out battle evidence.
+const O=require('../app/src/main/assets/tcg-classic-opponents.js'),C=require('../app/src/main/assets/tcg-classic-battle-data.js'),D=require('../app/src/main/assets/tcg-classic-decks.js'),B=require('../app/src/main/assets/tcg-classic-deck-builder.js');
+const cases=[{type:'Fighting',theme:'any',seed:191},{type:'Water',theme:'energy',seed:211},{type:'Psychic',theme:'any',seed:227},{type:'Darkness',theme:'any',seed:239}];
+function generateRow(options,difficulty){const r=O.generate({...options,difficulty});if(!r.ok||!C.validateDeck(r.cards).ok||D.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes.length||r.cards.some(id=>!B.allowedInSetPool(C.cardById(id),O.SETS))||r.type!==options.type||r.theme!==options.theme||r.tacticalDifficulty!==O.TACTICAL_LEVEL)throw Error('Invalid generated deck: '+difficulty);return {cards:r.cards,energyTypes:r.energyTypes,anchorId:r.selectionReport?.anchorId??null,strength:O.rosterStrength(r.cards,r.energyTypes,r.selectionReport),readiness:O.openingReadiness(r.cards,r.energyTypes),comparison:r.rosterComparison??null};}
+function summarize(rows){return Object.fromEntries(O.DECK_LEVELS.map(t=>{const g=rows.filter(r=>r.difficulty===t),mean=(v,k)=>+(g.reduce((sum,r)=>sum+r[v].readiness[k],0)/g.length).toFixed(4);return [t,{decks:g.length,changed:g.filter(r=>JSON.stringify([r.old.cards,r.old.energyTypes])!==JSON.stringify([r.new.cards,r.new.energyTypes])).length,oldScore:mean('old','score'),newScore:mean('new','score'),oldOneUnitChance:mean('old','oneUnitChance'),newOneUnitChance:mean('new','oneUnitChance'),oldTwoUnitChance:mean('old','twoUnitChance'),newTwoUnitChance:mean('new','twoUnitChance')}];}));}
+if(require.main===module){const saved=require('../docs/CLASSIC_OPENING_READINESS_CALIBRATION.json');const rows=saved.rows.map(r=>({...r,new:generateRow(r.options,r.difficulty)}));console.log(JSON.stringify({...saved,rows,summary:summarize(rows)},null,2));}
+module.exports={cases,generateRow,summarize};

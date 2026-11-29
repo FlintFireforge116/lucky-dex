@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7812
-        versionName '0.69.812'
+        versionCode 7813
+        versionName '0.69.813'
     }
 
     signingConfigs {
@@ -2031,7 +2031,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 tasks.register('auditClassicTacticsForApk', Exec) {
     dependsOn tasks.named('auditRecentClassicForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07808-tactical-sequence.test.cjs', 'tests/v07809-recovery-ko.test.cjs', 'tests/v07810-retreat-search.test.cjs', 'tests/v07811-defensive-switch.test.cjs', 'tests/v07812-heldout-tier-audit.test.cjs'
+    commandLine 'node', '--test', 'tests/v07808-tactical-sequence.test.cjs', 'tests/v07809-recovery-ko.test.cjs', 'tests/v07810-retreat-search.test.cjs', 'tests/v07811-defensive-switch.test.cjs', 'tests/v07812-heldout-tier-audit.test.cjs', 'tests/v07813-opening-readiness.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditClassicTacticsForApk')

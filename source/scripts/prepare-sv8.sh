@@ -86,4 +86,4 @@ node --test tests/v07810-retreat-search.test.cjs
 
 node --test tests/v07811-defensive-switch.test.cjs
 
-node --test tests/v07812-heldout-tier-audit.test.cjs
+node --test tests/v07812-heldout-tier-audit.test.cjs tests/v07813-opening-readiness.test.cjs
