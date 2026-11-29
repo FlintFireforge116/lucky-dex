@@ -1627,6 +1627,7 @@
       const substituted=trainerType(printed)==='Supporter'&&shiftySubstitutionActive(state,side);
       const card=substituted?{...printed,id:'swsh4-shifty-draw',name:'Shifty Substitution',effect:shiftyDraw}:printed; // Power Spray is an opponent-turn interrupt only.
       if(state.format==='classic'&&card.id==='sm5-120'&&(!s.active||!effects.effectiveTypes(state,side,s.active,data.cardById).some(t=>t==='Water'||t==='Metal')))return; // Cyrus Prism: printed Active requirement, human and CPU.
+      if(state.format==='classic'&&card.setId==='sv6pt5'&&card.name==='Cassiopeia'&&(s.hand.length!==1||!s.deck.length))return;
       if(state.format==='classic'&&card.id==='pl2-89'&&s.hand.length<2)return; // Bebe must return a second card.
       if(state.format==='classic'&&['hgss4-85','hgss4-89'].includes(card.id)&&s.prizes.length<=foe.prizes.length)return;
       if(state.format==='classic'&&card.id==='hgss4-87'&&
@@ -3270,7 +3271,8 @@
           const criticalBite=awardsPrize&&swsh11AttackDamageKO&&eventSource.cardId==='swsh12-105'&&foe.lastAttackName==='Critical Bite'?2:0;
           const czStarOrder=awardsPrize&&sm10WasActive&&cause==='attack'&&source?.attack&&source.side===foeSide&&source.turn===state.turnNumber&&source.damage>0&&foe.czStarOrderTurn===state.turnNumber&&data.cardById(source.cardId)?.pokemonV&&data.cardById(source.cardId)?.stage==='Basic'&&(card?.pokemonVSTAR||card?.pokemonVMAX)?1:0;
           const legacy=awardsPrize&&legacyEligible&&!s.sv6LegacyUsed?1:0;if(legacy){s.sv6LegacyUsed=true;state.log.push({type:'sv6LegacyEnergy',side,targetUid:slot.uid});}
-          const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-legacy-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv4CapePrize-sv4Evanescent):0;
+          const sv65OhNo=swsh11AttackDamageKO&&card.setId==='sv6pt5'&&card.name==='Munkidori ex'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.name==='Pecharunt ex')?1:0;
+          const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-sv65OhNo-legacy-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv4CapePrize-sv4Evanescent):0;
           awarded=Math.min(prizeCount,Math.max(0,foe.prizes.length-(state.pendingPrizeClaims||[]).filter(q=>q.side===foeSide).reduce((n,q)=>n+q.remaining,0)));
           if(awarded){state.pendingPrizeClaims=state.pendingPrizeClaims||[];state.pendingPrizeClaims.push({side:foeSide,remaining:awarded,...(swsh3Smoke?{discardInstead:true}:{})});}
           state.log.push({type:'ko',side,cardId:card.id,turnNumber:state.turnNumber,prizesTaken:foe.prizesTaken,awarded});

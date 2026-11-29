@@ -1281,6 +1281,48 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-37",
+    "number": "37",
+    "name": "Munkidori ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/37.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/37_hires.png",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dirty Headbutt",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "190",
+        "text": "During your next turn, this Pokémon can't use Dirty Headbutt."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Oh No You Don't",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, and if you have any Pecharunt ex in play, your opponent takes 1 fewer Prize card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-38",
     "number": "38",
     "name": "Fezandipiti ex",
@@ -1318,6 +1360,47 @@
       {
         "name": "Flip the Script",
         "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-39",
+    "number": "39",
+    "name": "Pecharunt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/39.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/39_hires.png",
+    "hp": 190,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Irritated Outburst",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Subjugating Chains",
+        "text": "Once during your turn, you may switch 1 of your Benched Darkness Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn.",
         "type": "Ability"
       }
     ]
@@ -1694,6 +1777,22 @@
       "Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
       "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
       "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+    ]
+  },
+  {
+    "id": "sv6pt5-56",
+    "number": "56",
+    "name": "Cassiopeia",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv6pt5/56.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/56_hires.png",
+    "rules": [
+      "You can use this card only when it is the last card in your hand.  Search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -2432,6 +2531,48 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-83",
+    "number": "83",
+    "name": "Munkidori ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/83.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/83_hires.png",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dirty Headbutt",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "190",
+        "text": "During your next turn, this Pokémon can't use Dirty Headbutt."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Oh No You Don't",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, and if you have any Pecharunt ex in play, your opponent takes 1 fewer Prize card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-84",
     "number": "84",
     "name": "Fezandipiti ex",
@@ -2471,6 +2612,63 @@
         "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
         "type": "Ability"
       }
+    ]
+  },
+  {
+    "id": "sv6pt5-85",
+    "number": "85",
+    "name": "Pecharunt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/85.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/85_hires.png",
+    "hp": 190,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Irritated Outburst",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Subjugating Chains",
+        "text": "Once during your turn, you may switch 1 of your Benched Darkness Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-86",
+    "number": "86",
+    "name": "Cassiopeia",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/86.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/86_hires.png",
+    "rules": [
+      "You can use this card only when it is the last card in your hand.  Search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -2550,6 +2748,48 @@
     "abilities": []
   },
   {
+    "id": "sv6pt5-91",
+    "number": "91",
+    "name": "Munkidori ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/91.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/91_hires.png",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dirty Headbutt",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "190",
+        "text": "During your next turn, this Pokémon can't use Dirty Headbutt."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Oh No You Don't",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, and if you have any Pecharunt ex in play, your opponent takes 1 fewer Prize card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv6pt5-92",
     "number": "92",
     "name": "Fezandipiti ex",
@@ -2587,6 +2827,104 @@
       {
         "name": "Flip the Script",
         "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-93",
+    "number": "93",
+    "name": "Pecharunt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/93.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/93_hires.png",
+    "hp": 190,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Irritated Outburst",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Subjugating Chains",
+        "text": "Once during your turn, you may switch 1 of your Benched Darkness Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv6pt5-94",
+    "number": "94",
+    "name": "Cassiopeia",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/94.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/94_hires.png",
+    "rules": [
+      "You can use this card only when it is the last card in your hand.  Search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv6pt5-95",
+    "number": "95",
+    "name": "Pecharunt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv6pt5/95.png",
+    "imageLarge": "https://images.pokemontcg.io/sv6pt5/95_hires.png",
+    "hp": 190,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Irritated Outburst",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Subjugating Chains",
+        "text": "Once during your turn, you may switch 1 of your Benched Darkness Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn.",
         "type": "Ability"
       }
     ]
