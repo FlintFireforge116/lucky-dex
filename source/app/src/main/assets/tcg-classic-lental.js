@@ -451,7 +451,7 @@ const FLORIO_114=Object.freeze({
     {name:'Baby Evolution',type:'activated',oncePerTurn:true,effect:{type:'lentalRule',rule:'babyEvolution114'}}],attacks:[
     {name:'Jolt',cost:'L',damage:0,effect:{type:'lentalRule',rule:'jolt114'}}]},
   49:{type:'Lightning',types:['Lightning','Grass'],hp:180,retreat:2,weakness:'Fighting',prizeCards:3,abilities:[
-    {name:'Double Type',type:'passive',effect:{type:'noop'}}],attacks:[
+    {name:'Double Type',type:'passive',printedPowerType:'ability',effect:{type:'additionalType',types:['Grass']}}],attacks:[
     {name:'Stick Shock',cost:'LC',damage:50,effect:{type:'status',target:'opponentActive',status:'paralysis'}},
     {name:'Friendship Surge GX',cost:'GL',damage:100,gxAttack:true,effect:{type:'lentalRule',rule:'friendshipSurge114'}}]},
   52:{type:'Lightning',hp:80,retreat:3,weakness:'Fighting',attacks:[
@@ -466,7 +466,7 @@ const FLORIO_114=Object.freeze({
     {name:'Captivate',cost:'CC',damage:0,effect:{type:'lentalRule',rule:'captivate114'}},
     {name:'Mega Peck',cost:'CCC',damage:130}]},
   72:{type:'Colorless',types:['Colorless','Water'],hp:250,retreat:3,weakness:'Lightning',prizeCards:3,abilities:[
-    {name:'Double Type',type:'passive',effect:{type:'noop'}},
+    {name:'Double Type',type:'passive',printedPowerType:'ability',effect:{type:'additionalType',types:['Water']}},
     {name:'Dinner Time',type:'activated',oncePerTurn:true,effect:{type:'lentalRule',rule:'dinnerTime114'}}],attacks:[
     {name:'Piercing Talons',cost:'CC',damage:160},
     {name:'Predator Plunge GX',cost:'CCC',damage:0,gxAttack:true,effect:{type:'lentalRule',rule:'predatorPlunge114'}}]},

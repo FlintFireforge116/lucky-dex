@@ -522,6 +522,11 @@
   if(!searchActions.has(action.type)||!action.filter)return null;
   const f=action.filter,keys=Object.keys(f);
   const pokemonOnly=f.kind==='pokemon'||(f.kind==null&&(f.stage==='Basic'||f.pokemonGX===true));
+  // Name-only deck searches (e.g. both Crystalbloom prints) may find
+  // Trainers as well as Pokémon. Require a real physical target, never the
+  // Energy Zone or a second copy of the search card itself.
+  if(action.type==='searchChosen'&&(!action.source||action.source==='deck')&&f.kind==null&&(f.name||f.nameContains)&&keys.every(k=>staticSearchKeys.has(k)))
+   return {selectionFilter:f,roles:['search'],source:action.type};
   if(!pokemonOnly||!keys.every(k=>staticSearchKeys.has(k)))return null;
   return {filter:f,roles:[action.source==='discard'?'recovery':'search'],source:action.type};
  }

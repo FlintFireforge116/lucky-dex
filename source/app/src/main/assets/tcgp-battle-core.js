@@ -4772,7 +4772,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           damage+=10*deoxys;
         }
         damage+=effects.modifierAmount(state,side,attacker,'attackDamage',data.cardById)+effects.modifierAmount(state,side,attacker,'attackDamageAllTargets',data.cardById)+effects.attackSpecificBonus(attacker,attack.name,state.turnNumber);for(const boost of attacker.nextAttackBonuses||[])if(Number(boost.turn)===state.turnNumber&&(boost.attackName===attack.name||boost.attackName==='*'))damage+=Number(boost.amount||0);}
-      let resistanceReason='';
+      let resistanceReason='';const matchupTrace={};
       if(state.format==='classic'&&!isActive&&foe.active?.cardId==='ex1-10'&&!effects.abilitiesSuppressed(state,foeSide,foe.active,data.cardById)&&
         !foe.active.conditions?.sleep&&!foe.active.conditions?.paralysis&&!foe.active.conditions?.confusion)damage=Math.max(0,damage-10);
       if(isActive){
@@ -4807,7 +4807,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
               (Object.values(defender.energy||{}).some(n=>Number(n)>0)||(defender.specialEnergy||[]).length>0)||activeStadium(state,defender)?.cardId==='bw8-124'&&effects.activeSpecialEnergy(state,defender,data.cardById).some(r=>['bw8-127','bw9-106','bw10-91'].includes(r.cardId))||Number(defender.bw9NoWeaknessUntil||0)>=Number(state.turnNumber));
           const oldWeakness=defender.weaknessOverride;
           if(noPlasmaWeakness)defender.weaknessOverride='__bw8_no_weakness__';
-          try{damage=effects.attackDamageWithState(state,side,attacker,foeSide,defender,damage,data.cardById,kartenvoy,true,!!result.damageRules?.ignoreResistance);}finally{if(noPlasmaWeakness)defender.weaknessOverride=oldWeakness;}
+          try{damage=effects.attackDamageWithState(state,side,attacker,foeSide,defender,damage,data.cardById,kartenvoy,true,!!result.damageRules?.ignoreResistance,matchupTrace);}finally{if(noPlasmaWeakness)defender.weaknessOverride=oldWeakness;}
           if(!kartenvoy&&state.format==='classic'&&damage>0&&Number(defender.sm3ScreechUntil||0)>=Number(state.turnNumber)&&
              defender.sm3ScreechSource===side)damage+=60; // AFTER Weakness and Resistance
           if(!kartenvoy&&state.format==='classic'&&Number(defender.xy11LockOn?.turn)===Number(state.turnNumber)&&
@@ -5065,7 +5065,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(damage>0&&defender.retaliate&&(defender.retaliate.expiresTurn==null||state.turnNumber<=defender.retaliate.expiresTurn)&&(!defender.retaliate.sm10Counters||!effects.metalGogglesActive(state,side,attacker,data.cardById))){const amount=defender.retaliate.reflectActual?damage:Number(defender.retaliate.amount||0);attacker.damage=Number(attacker.damage||0)+amount;state.log.push({type:'retaliate',side:foeSide,amount,cardId:defender.cardId});}
       if(state.format==='classic')foe.neoObservedAttack={turn:state.turnNumber,cardId:attackSourceCard.id,attackIndex:matched.attackIndex,witnesses:pokemonOn(foe).map(x=>x.uid)};
       if(state.format==='classic')attacker.pl1LastAttackTurn=state.turnNumber;
-      state.log.push({type:'attack',side,sourceUid:attacker.uid,sourceBenchIndex:matched.sourceUid?attacker.benchSlot:undefined,cardId:attackerCard.id,attack:attack.name,damage,damageReason:damage===0?resistanceReason:(attack.effect?.rule==='founja:swiftBeak'&&Number(attacker.movedToActiveTurn)===Number(state.turnNumber)?'Bench → Active this turn: +80':''),target:isActive?'active':'bench',benchIndex:defender.benchSlot});s.lastAttackName=attack.name;if(attack.effect?.rule==='swsh7YogaLoop')s.swsh7YogaLoopTurn=s.turnCount;s.lastAttackTurn=state.turnNumber;s.lastAttackOwnTurn=s.turnCount;s.lastAttackCardId=attackerCard.id;s.lastAttackUid=attacker.uid;s.attackCounts=s.attackCounts||{};s.attackCounts[attack.name]=Number(s.attackCounts[attack.name]||0)+1;attacker.attackUseCount=Number(attacker.attackUseCount||0)+1;
+      state.log.push({type:'attack',side,sourceUid:attacker.uid,sourceBenchIndex:matched.sourceUid?attacker.benchSlot:undefined,cardId:attackerCard.id,attack:attack.name,damage,damageReason:[damage===0?resistanceReason:'',matchupTrace.weakness||'',attack.effect?.rule==='founja:swiftBeak'&&Number(attacker.movedToActiveTurn)===Number(state.turnNumber)?'Bench → Active this turn: +80':''].filter(Boolean).join(' · '),target:isActive?'active':'bench',benchIndex:defender.benchSlot});s.lastAttackName=attack.name;if(attack.effect?.rule==='swsh7YogaLoop')s.swsh7YogaLoopTurn=s.turnCount;s.lastAttackTurn=state.turnNumber;s.lastAttackOwnTurn=s.turnCount;s.lastAttackCardId=attackerCard.id;s.lastAttackUid=attacker.uid;s.attackCounts=s.attackCounts||{};s.attackCounts[attack.name]=Number(s.attackCounts[attack.name]||0)+1;attacker.attackUseCount=Number(attacker.attackUseCount||0)+1;
       if(damage>0&&state.format==='classic'&&defender===foe.active&&
         !effects.guardianOfLove(state,side,attacker,data.cardById)&&pokemonOn(foe).some(p=>p.cardId==='pl2-29'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))&&!effects.metalGogglesActive(state,side,attacker,data.cardById)){
         attacker.damage=Number(attacker.damage||0)+20;
