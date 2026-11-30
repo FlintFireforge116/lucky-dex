@@ -352,6 +352,18 @@
   if(tool&&card.id==='ecard2-135'&&e.type==='neoRule'&&e.rule==='aquapolis:timeShardPassive')return [{kind:'rescueEnergy',basic:2,destination:'hand',trigger:'opponentAttackDamage'}];
   if(tool&&card.name==='Vengeful Punch'&&e.type==='triggeredEffect'&&e.event==='knockedOut'&&e.opponentAttackOnly&&e.effect?.rule==='sv3VengefulPunch')return [{kind:'revengeCounters',amount:40,trigger:'opponentAttackDamage'}];
   if(tool&&card.name==='Lucky Helmet'&&e.type==='triggeredEffect'&&e.event==='damagedByAttack'&&e.activeOnly&&e.opponentAttackOnly&&e.effect?.type==='draw'&&e.effect.amount===2)return [{kind:'hitDraw',draw:2,trigger:'opponentAttackDamage',activeOnly:true}];
+  // Board recovery is not discard retrieval or free retreat. Reuse the
+  // confirmed shared Scoop Net handler, keeping its printed differences.
+  if(e.type==='sm7Rule'&&e.rule==='swsh2ScoopNet'){
+   if(['swsh2-165','swsh2-207'].includes(card.id)&&!e.allowRuleBox&&!e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'discard',excludeVAndGX:true,needsBackup:true}];
+   if(['sv4-171','sv4-240','sv4-257'].includes(card.id)&&e.allowRuleBox&&!e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'discard',needsBackup:true}];
+   if(card.id==='sv6-162'&&e.allowRuleBox&&e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'hand',needsBackup:true}];
+  }
+  if(['base1-78','base6-104'].includes(card.id)&&e.type==='scoopUp'&&e.target==='selfPokemon')return [{kind:'boardReturn',destination:'hand',attachments:'discard',basicOnlyReturn:true,needsBackup:true}];
+  if(['xy10-95','xy12-76'].includes(card.id)&&e.type==='xy10DevolutionSpray')return [{kind:'evolutionReplay',destination:'hand',topOnly:true,blocksSameTurn:true}];
+  if(card.id==='sm10-166'&&e.type==='sm7Rule'&&e.rule==='sm10DevolutionZ')return [{kind:'evolutionReplay',destination:'deck',blocksSameTurn:true}];
+  if(tool&&card.id==='bw6-115'&&e.type==='neoRule'&&e.rule==='bw6:rescueScarf')return [{kind:'rescuePokemon',destination:'hand',topOnly:true,trigger:'opponentAttack',attachments:'discard'}];
+  if(e.type==='searchChosen'&&e.source==='discard'&&e.amount===2&&e.filter?.kind==='pokemon'&&e.filter.hpAtMost===90&&['swsh7-154','swsh12pt5-142'].includes(card.id))return [{kind:'smallRecovery',pokemon:2,maxHp:90,destination:'hand'}];
   return [];
  }
  function preservationScore(card,ctx,routes){
@@ -359,6 +371,22 @@
   const r=routes[0],mons=ctx.pokemon,types=new Set([...ctx.energy,...ctx.physicalBasicEnergy.map(c=>c.subtype)]);
   const usefulTypes=p=>{const units=energyDemand(p).units;return [...types].filter(t=>units[t]>0||units.Colorless>0);};
   const usable=p=>usefulTypes(p).length>0;
+  // Only count a genuine in-roster evolution parent, and never promise
+  // that the trigger, damage, backup or Energy will actually be present.
+  const parent=p=>p.evolvesFrom&&mons.some(q=>normalize(q.name)===normalize(p.evolvesFrom));
+  const replay=p=>parent(p)&&(p.abilities||[]).some(a=>a.type==='triggered'&&a.event==='evolved'&&a.effect&&a.effect.type!=='noop');
+  if(r.kind==='boardReturn'){
+   const basics=mons.filter(p=>p.stage==='Basic');
+   if(basics.length<2)return 0;
+   const recipients=mons.filter(p=>!r.excludeVAndGX||!p.pokemonV&&!p.pokemonGX);
+   if(!recipients.length)return 0;
+   // Returning a loaded evolution is costly if the attachments are lost.
+   const repeat=!r.basicOnlyReturn&&recipients.some(replay);
+   return (r.attachments==='hand'?24:r.basicOnlyReturn?9:13)+(repeat?8:0);
+  }
+  if(r.kind==='evolutionReplay')return mons.some(replay)?(r.destination==='hand'?20:12):mons.some(parent)?4:0;
+  if(r.kind==='rescuePokemon')return 10+(mons.some(replay)?6:0);
+  if(r.kind==='smallRecovery')return Math.min(2,mons.filter(p=>Number(p.hp)>0&&Number(p.hp)<=r.maxHp).length)*8;
   if(r.kind==='mixedRecovery')return 15+(mons.some(p=>p.evolvesFrom)?6:0)+(types.size?8:0);
   if(r.kind==='drawRecovery')return types.size?9:0; // existing reliable draw role retained
   if(r.kind==='revengeSupply')return types.size&&mons.some(usable)?12:0;
