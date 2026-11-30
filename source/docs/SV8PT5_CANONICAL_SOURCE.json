@@ -1,0 +1,10 @@
+{
+  "setId": "sv8pt5",
+  "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/sv8pt5.json",
+  "sourceBlobSha": "5acd25a6deebb8818ffc96a3b6574753ddde20d2",
+  "sourcePrintCount": 180,
+  "registeredPrintCount": 19,
+  "partial": true,
+  "compactSha256": "f249e1e4db06d5c9014e41ca3062261902f276c7a1207fe09ff577c7b1995466",
+  "sourceTransferNote": "Canonical JSON retrieved via GitHub contents API; these 19 rows transcribed from the returned compact projection. Remaining prints not registered."
+}

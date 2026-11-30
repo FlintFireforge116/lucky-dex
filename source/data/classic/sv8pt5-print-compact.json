@@ -1,0 +1,698 @@
+[
+  {
+    "id": "sv8pt5-1",
+    "number": "1",
+    "name": "Exeggcute",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/1.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/1_hires.png",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-2",
+    "number": "2",
+    "name": "Exeggutor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/2.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/2_hires.png",
+    "hp": 140,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Drain",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Heal 30 damage from this Pokémon."
+      },
+      {
+        "name": "Solar Beam",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-3",
+    "number": "3",
+    "name": "Pinsir",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/3.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/3_hires.png",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-9",
+    "number": "9",
+    "name": "Applin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/9.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/9_hires.png",
+    "hp": 40,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spray Fluid",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-15",
+    "number": "15",
+    "name": "Litleo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/15.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/15_hires.png",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-18",
+    "number": "18",
+    "name": "Slowpoke",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/18.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/18_hires.png",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Tail Whap",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-38",
+    "number": "38",
+    "name": "Spritzee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/38.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/38_hires.png",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fairy Wind",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-39",
+    "number": "39",
+    "name": "Aromatisse",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/39.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/39_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Spritzee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Perfume Press",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-47",
+    "number": "47",
+    "name": "Larvitar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/47.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/47_hires.png",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-48",
+    "number": "48",
+    "name": "Pupitar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/48.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/48_hires.png",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Larvitar",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sand Spray",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-52",
+    "number": "52",
+    "name": "Hippopotas",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/52.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/52_hires.png",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-53",
+    "number": "53",
+    "name": "Hippowdon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/53.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/53_hires.png",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Hippopotas",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sand Spray",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": ""
+      },
+      {
+        "name": "Land Crush",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-61",
+    "number": "61",
+    "name": "Sneasel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/61.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/61_hires.png",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Claw Slash",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-62",
+    "number": "62",
+    "name": "Houndour",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/62.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/62_hires.png",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Playful Kick",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-66",
+    "number": "66",
+    "name": "Bronzor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/66.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/66_hires.png",
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-71",
+    "number": "71",
+    "name": "Dreepy",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/71.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/71_hires.png",
+    "hp": 70,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Petty Grudge",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Bite",
+        "cost": [
+          "Fire",
+          "Psychic"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-83",
+    "number": "83",
+    "name": "Buneary",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/83.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/83_hires.png",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smash Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-84",
+    "number": "84",
+    "name": "Lopunny",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/84.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/84_hires.png",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Buneary",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-90",
+    "number": "90",
+    "name": "Noibat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/90.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/90_hires.png",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  }
+]

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-sv8.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-prismatic-evolutions.js
+node --test tests/v07840-prismatic-evolutions.test.cjs
+node scripts/audit-classic-set.cjs --set sv8pt5 --no-cpu --strict-smoke --no-write

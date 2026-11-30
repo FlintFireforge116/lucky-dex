@@ -1,0 +1,89 @@
+{
+  "summary": {
+    "setId": "sv8",
+    "setName": "Surging Sparks",
+    "total": 252,
+    "declared": 252,
+    "counts": {
+      "pokemon": 207,
+      "trainer": 43,
+      "energy": 2,
+      "attacks": 318,
+      "abilities": 39,
+      "enabled": 252,
+      "gated": 0
+    },
+    "risks": {
+      "choice": 53,
+      "privacy": 16,
+      "timing": 37,
+      "energyMovement": 47,
+      "status": 26,
+      "deckSearch": 39,
+      "coin": 31
+    },
+    "withStaticTestMentions": 157,
+    "errors": 0,
+    "warnings": 0,
+    "reviewFlags": 6
+  },
+  "cpu": {
+    "difficulty": "Advanced",
+    "attempted": 16,
+    "valid": 16,
+    "skipped": [],
+    "failures": []
+  },
+  "smoke": {
+    "attempted": 720,
+    "executed": 720,
+    "skipped": 0,
+    "skippedDetails": [],
+    "failures": []
+  },
+  "reviewFlags": [
+    {
+      "severity": "review",
+      "rule": "C-AUDIT-002",
+      "cardId": "sv8-72",
+      "message": "ability Wonder Kiss: no-op effect; verify separately implemented passive/continuous rule."
+    },
+    {
+      "severity": "review",
+      "rule": "C-AUDIT-002",
+      "cardId": "sv8-163",
+      "message": "card effect: no-op Trainer/Stadium effect; verify shared continuous rule."
+    },
+    {
+      "severity": "review",
+      "rule": "C-AUDIT-002",
+      "cardId": "sv8-168",
+      "message": "card effect: no-op Trainer/Stadium effect; verify shared continuous rule."
+    },
+    {
+      "severity": "review",
+      "rule": "C-AUDIT-002",
+      "cardId": "sv8-184",
+      "message": "card effect: no-op Trainer/Stadium effect; verify shared continuous rule."
+    },
+    {
+      "severity": "review",
+      "rule": "C-AUDIT-002",
+      "cardId": "sv8-186",
+      "message": "card effect: custom rule bw8:scrambleSwitch has no obvious source literal; inspect dispatcher."
+    },
+    {
+      "severity": "review",
+      "rule": "C-AUDIT-002",
+      "cardId": "sv8-188",
+      "message": "card effect: no-op Trainer/Stadium effect; verify shared continuous rule."
+    }
+  ],
+  "reviewEvidence": [
+    "tests/v07755-surging-sparks-stage3.test.cjs",
+    "tests/v07770-surging-sparks-stage18.test.cjs",
+    "tests/v07771-surging-sparks-stage19.test.cjs"
+  ],
+  "reviewEvidencePassed": 52,
+  "scope": "Rechecked existing data/effect and generation gates against v839; reviewed six passive/custom dispatcher flags using existing bilateral outcome tests. Not independent verification of every printed rule or Android UI."
+}
