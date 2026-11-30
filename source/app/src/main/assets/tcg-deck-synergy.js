@@ -474,9 +474,22 @@
   }
   return score;
  }
+  // Exact executable partnership rules: roster eligibility is not proof of
+  // simultaneous board positions, discarded copies or a successful payoff.
+ const partnerships=Object.freeze({
+   'sm9-143':['sm9Memory','memory','type-support'], 'sm9-157':['sm9Memory','memory','type-support'],
+   'swsh45-62':['swsh45RustedSword','zacian','damage'],
+   'swsh7-151':['swsh7MoonSunBadge','moonSun','stall'], 'swsh7-155':['swsh7RibbonBadge','ribbon','prize-support'],
+   'sm10-164':['sm10BeastBringer','ultraBeast','prize-support'], 'sm10-229':['sm10BeastBringer','ultraBeast','prize-support'],
+   'sm12-185':['sm12Beastite','ultraBeast','damage'], 'sm10-188':['sm10Kartenvoy','ultraBeast','attack-support'],
+   'sm11-209':['sm11TagSwitch','tagTransfer','energy-transfer'], 'sm11-254':['sm11TagSwitch','tagTransfer','energy-transfer'],
+   'sv6-159':['sv6OgreMask','ogreExchange','board-exchange']
+ });
  function trainerTargetRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect;if(!e)return null;
+  const partnership=partnerships[card.id];
+  if(partnership&&e.type==='sm7Rule'&&e.rule===partnership[0])return {partnership:partnership[1],roles:[partnership[2]],source:e.rule};
   const pick=selectionRoutes(card).find(r=>r.mode==='topPick');
   if(pick?.filter?.anyOf?.length&&pick.filter.anyOf.every(f=>['pokemon','energy'].includes(f.kind)&&f.subtype))
    return {selectionFilter:pick.filter,roles:['selection'],source:e.rule};
@@ -504,6 +517,18 @@
  }
  function targetRequirementMet(req,ctx,card){
   const mons=ctx.pokemon;
+  if(req.partnership){
+   switch(req.partnership){
+    case 'memory':return mons.some(p=>p.name==='Silvally-GX');
+    case 'zacian':return mons.some(p=>p.name==='Zacian V');
+    case 'moonSun':return mons.some(p=>p.pokemonV&&/Espeon|Umbreon/.test(p.name));
+    case 'ribbon':return mons.some(p=>p.pokemonV&&/Sylveon/.test(p.name));
+    case 'ultraBeast':return mons.some(p=>p.ultraBeast);
+    case 'tagTransfer':return mons.length>=2&&mons.some(p=>(p.tags||[]).includes('tag-team'));
+    case 'ogreExchange':return mons.filter(p=>p.pokemonEx&&p.name?.includes('Ogerpon')).length>=2;
+    default:return false;
+   }
+  }
   if(req.zoneAlternative&&ctx.energy.has(req.zoneAlternative))return true;
   if(req.excludeVAndGX)return mons.some(c=>!c.pokemonV&&!c.pokemonGX);
   if(req.basicReplacement)return new Set(mons.filter(c=>c.stage==='Basic'&&!c.pokemonEx).map(c=>normalize(c.name))).size>=2;
@@ -877,6 +902,13 @@
   score+=modifierScore(card,ctx,p.modifierRoutes);
   score+=tradeoffScore(card,ctx,p.tradeoffRoutes);
   score+=preservationScore(card,ctx,p.preservationRoutes);
+  // Conditional partnerships receive a conservative bonus; Tag Switch moves
+  // existing attachments, and Ogre's Mask exchanges physical copies, not fresh setup.
+  const partnership=p.trainerTargetRequirement?.partnership;
+  if(partnership==='zacian')score+=24;
+  if(partnership==='ogreExchange'&&new Set(ctx.pokemon.filter(m=>m.pokemonEx&&m.name?.includes('Ogerpon')).map(m=>m.name)).size>1)score+=16;
+  if(partnership==='tagTransfer')score+=12;
+  if(partnership==='memory')score+=4;
   if(p.energyTypes.length)score+=8;
   if(p.preferredTeams.some(t=>ctx.teams?.has(t)))score+=15;
   // Printed top-five Pokémon selection deserves a place in evolution decks;

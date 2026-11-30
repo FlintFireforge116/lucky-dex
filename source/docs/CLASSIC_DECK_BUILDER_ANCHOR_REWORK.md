@@ -246,3 +246,6 @@ User-observed TAG TEAM and Mega opponents at lower tiers exposed a construction-
 
 ### Stage 54 — board recovery and evolution replay (v0.69.825)
 Reuse the confirmed v824 base and existing preservation scoring path. Fourteen exact Classic print descriptors distinguish board returns to hand with or without attachments, Basic-only return, top evolution return to hand versus evolution cards returned to deck, attack-KO top-card recovery and <=90 HP discard recovery. Board-return preference requires two Basic roster slots, not guaranteed Bench presence; evolution-trigger replay bonus requires a matching parent and non-noop evolved trigger, not guaranteed repeated activation. Maintain prior target and opponent-tier guards. Four focused tests wired into the full tactical gate; metadata inventory updated. No battle rules or Pocket changes. See Master TXT for scope and limitations.
+
+### Stage 55 — specialised partnerships (v0.69.826)
+Twelve exact Classic print descriptors now receive explicit roster target contracts for named Tools, Ultra Beast support, TAG TEAM Energy movement and Ogerpon ex exchange. Keep conditional activation distinct from deck-level eligibility; no fabricated discard targets, Energy or Prizes. Existing executable mechanics, manual legality, opponent difficulty and Pocket unchanged. See Master TXT and v07826 focused tests.
