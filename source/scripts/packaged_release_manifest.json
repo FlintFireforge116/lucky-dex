@@ -244,7 +244,7 @@
     "docs/COL1_BUILD_COVERAGE.json": "9c9c7f61e334242364efa927aeb677d66ff23ca4fb931e5a9ed753e4c1af1817",
     "docs/DET1_BUILD_COVERAGE.json": "6904544026a3c258483d77d43bbd65235378bd9cd454c53d7d46c80e1e9cdc7e",
     "docs/DET1_CANONICAL_SOURCE.json": "4b76006d618d251bf8cb71d41eed8993fabe481d0e6915acb129ee292b075f98",
-    "docs/LUCKYDEX_MASTER_RULES.txt": "1d0c3c48b4721791be5c694a1b9c7f0479c8470f1fbac5333a5cc38a215790e9",
+    "docs/LUCKYDEX_MASTER_RULES.txt": "ac96626e1a0101a97096853e59bbb6fe87a0e231e54a70be42000f04fde5ae0d",
     "docs/SM10_BUILD_COVERAGE.json": "13a22dd09a269e126a51ff47da1a35a9b21a13cf1e303206ac7afef5ebdff532",
     "docs/SM10_CANONICAL_SOURCE.json": "3150426c9451897b4d9a4771e1b5ca9d24e7e8ef42fb8d12db0d56511be541b1",
     "docs/SM115_BUILD_COVERAGE.json": "d210723cc761cca55e3b4cfd14bde856c60cf76f3f551e660581b13224ad3663",
@@ -402,7 +402,7 @@
     "tests/v07812-heldout-tier-audit.test.cjs": "bda5c5cfdebbc10bb48235ac75d39d5a0212d722012cf446daf84ff00b8c5355",
     "tests/v07813-opening-readiness.test.cjs": "48753fa93dc86b7d9b68ceb570bc4b034e20e444a6a732e32bb40d4b28044da6",
     "tests/v07814-readiness-battles.test.cjs": "241341607464db79c113358485405e2307ebf1afbf35a362df13acb6b4995645",
-    "tests/v07815-expert-opening.test.cjs": "1322d0d1269f00a5c64e344a8a1781b3d64dacd309c97ee8fd438a4ab96d669d",
+    "tests/v07815-expert-opening.test.cjs": "dee094469b5c1c89c05c3278db924417c7bdf601e676905295e3325210097270",
     "tests/v07816-expert-opening-battles.test.cjs": "0cf1cdb8357b45d791be778fe839c230fbf3c771e22f7ca408d79dd0a687cc29",
     "tests/v07817-selection-metadata.test.cjs": "039d8100ffaab0cf335de9771c9c67dc969fe9c1b25d868788f993286c085f7e"
   },
