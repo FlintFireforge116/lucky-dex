@@ -49,7 +49,7 @@
     // lines if the explicit rarity/theme is incompatible. Never relax the tier
     // or an explicit Basic-only selection, including on scarcity fallbacks.
     // Increasing the comparison budget changes deck construction, not tactical AI.
-    const opponentAnchorLimit=DIFFICULTIES.indexOf(difficulty)+1;
+    const opponentAnchorLimit=[1,2,3,8][DIFFICULTIES.indexOf(difficulty)];
     const attempts=basicOnly?[true]:difficulty==='Beginner'?[true,false]:[false];
     for(const basics of attempts){
       const pool=basics?eligible.filter(row=>{const c=data.cardById(row.gameplayId);return c.kind!=='pokemon'||c.stage==='Basic';}):eligible;

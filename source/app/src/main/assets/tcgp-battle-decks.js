@@ -165,7 +165,7 @@
     const opts=options||{},theme=synergy.THEMES.some(t=>t.id===opts.theme)?opts.theme:'any',requestedTypes=[...new Set((Array.isArray(opts.types)?opts.types:opts.type?[opts.type]:[]).filter(t=>ENERGY_TYPES.includes(t)))].slice(0,2),style=opts.style==='random'?'random':'competitive',rarityFocus=Math.max(0,Math.min(4,Number(opts.rarityFocus)||0)),basicOnly=opts.basicOnly===true,maxRarityRank=Math.max(0,Number(opts.maxRarityRank)||0);
     // Generated CPU decks compare a small, seeded set of viable anchor families.
     // Leave player random and competitive builds on their existing paths.
-    const opponentAnchorLimit=style==='random'&&opts.mode!=='existing'&&!opts.cardId?Math.max(0,Math.min(4,Math.floor(Number(opts.opponentAnchorLimit)||0))):0;
+    const opponentAnchorLimit=style==='random'&&opts.mode!=='existing'&&!opts.cardId?Math.max(0,Math.min(8,Math.floor(Number(opts.opponentAnchorLimit)||0))):0;
     const eligibleRows=(ownedRows||[]).map(row=>({...row,quantity:eligibleOwnedQuantity(row,maxRarityRank)})).filter(row=>row.quantity>0);
     const owned=ownershipMap(eligibleRows),pool=[...owned].map(([id,n])=>({card:data.cardById(id),n:Math.min(2,n)})).filter(r=>r.n>0&&r.card?.battleEnabled&&!r.card.loaner);
     const globalFamilyRoot=c=>{let current=c,guard=0;while(current?.kind==='pokemon'&&current.stage!=='Basic'&&current.evolvesFrom&&guard++<4){const prior=data.CARDS.find(x=>x?.kind==='pokemon'&&x.name===current.evolvesFrom);if(!prior)break;current=prior;}return data.normalizeName(current?.name||c?.name||'');};

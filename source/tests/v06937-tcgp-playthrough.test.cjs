@@ -1,11 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const A='../app/src/main/assets/',D=require(A+'tcgp-battle-data.js'),C=require(A+'tcgp-battle-core.js'),AI=require(A+'tcgp-battle-ai.js'),S=require(A+'tcgp-battle-solo.js'),W=require(A+'tcgp-deck-workspace.js'),Decks=require(A+'tcgp-battle-decks.js');
 function play(challenge,seed,extra={}){
- const b=S.createBattle({challengeId:challenge.id,playerDeck:challenge.deck,playerEnergyTypes:challenge.energyTypes,seed,manualPlayerSetup:true,...extra});let steps=0,perTurn=0,lastTurn=0;
- while(b.phase!=='finished'&&steps++<1400){const side=b.phase==='setup'?b.setupSide:b.phase==='promote'?b.promotionSide:b.activeSide;if(lastTurn!==b.turnNumber){lastTurn=b.turnNumber;perTurn=0;}const legal=C.legalActions(b,side),a=AI.chooseAction(b,side,challenge.difficulty,perTurn++);assert.ok(a,'No action: '+challenge.id+' '+b.phase);assert.ok(legal.some(x=>AI.sameAction(x,a)),JSON.stringify(a));assert.doesNotThrow(()=>C.applyAction(b,side,a),challenge.id+' '+JSON.stringify(a));}
+ const b=S.createBattle({challengeId:challenge.id,playerDeck:challenge.randomPool?D.BEGINNER_IVYSAUR_DECK:challenge.deck,playerEnergyTypes:challenge.randomPool?['Grass']:challenge.energyTypes,seed,manualPlayerSetup:true,...extra});let steps=0,perTurn=0,lastTurn=0;
+ while(b.phase!=='finished'&&steps++<1400){const side=b.phase==='effectChoice'?b.choiceSide:b.phase==='setup'?b.setupSide:b.phase==='promote'?b.promotionSide:b.activeSide;if(lastTurn!==b.turnNumber){lastTurn=b.turnNumber;perTurn=0;}const legal=C.legalActions(b,side),a=AI.chooseAction(b,side,challenge.difficulty,perTurn++);assert.ok(a,'No action: '+challenge.id+' '+b.phase);assert.ok(legal.some(x=>AI.sameAction(x,a)),JSON.stringify(a));assert.doesNotThrow(()=>C.applyAction(b,side,a),challenge.id+' '+JSON.stringify(a));}
  assert.equal(b.phase,'finished',challenge.id+' stalled at '+b.phase);assert.ok(steps<1400);assert.ok(b.turnNumber<=50);return b;
 }
-test('all sixteen Solo decks complete legal setup, turn and promotion playthroughs across four CPU levels',()=>{
+test('all named and Random Solo challenges complete legal setup, turn and promotion playthroughs across four CPU levels',()=>{
  for(const c of S.CHALLENGES){const b=play(c,4201);assert.ok(b.log.some(e=>e.type==='attack'),c.id+' never attacked');assert.ok(b.log.some(e=>e.type==='finish'),c.id);}
 });
 test('Beginner full match includes setup, attacks, knockouts and a game result',()=>{

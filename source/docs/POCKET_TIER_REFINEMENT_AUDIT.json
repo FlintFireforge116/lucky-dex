@@ -1,0 +1,2305 @@
+{
+  "release": "0.69.839",
+  "tactics": "Expert",
+  "comparison": [
+    {
+      "seed": 1129,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B2-121",
+          "B2-122",
+          "B2-123",
+          "B2-121",
+          "B2-122",
+          "B2-123",
+          "P-A-007",
+          "P-A-007",
+          "B4a-008",
+          "B4a-009",
+          "A3-144",
+          "A3-144",
+          "B1-217",
+          "B2b-066",
+          "B1-223",
+          "B3a-071",
+          "B4a-069",
+          "B2a-091"
+        ],
+        "energyTypes": [
+          "Fire",
+          "Water"
+        ],
+        "focusCardId": "B2-123",
+        "deckDifficulty": "Advanced",
+        "score": 866.5799999999999,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "A2a-034",
+              "family": "unown",
+              "score": 744.04
+            },
+            {
+              "cardId": "B2-123",
+              "family": "bagon",
+              "score": 866.5799999999999
+            },
+            {
+              "cardId": "A1a-035",
+              "family": "elgyem",
+              "score": 842.31
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "P-B-024",
+          "P-B-024",
+          "P-A-007",
+          "P-A-007",
+          "C1-056",
+          "C1-056",
+          "B2b-066",
+          "B3a-074",
+          "B3-149",
+          "B2-149",
+          "B1-223",
+          "A4-158",
+          "B3-149",
+          "B1-223",
+          "B1a-069",
+          "B1a-069",
+          "A2a-072",
+          "A2a-072"
+        ],
+        "energyTypes": [
+          "Water",
+          "Psychic"
+        ],
+        "focusCardId": "P-B-024",
+        "deckDifficulty": "Expert",
+        "score": 876.3433333333331,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "A2a-034",
+              "family": "unown",
+              "score": 744.04
+            },
+            {
+              "cardId": "B2-123",
+              "family": "bagon",
+              "score": 866.5799999999999
+            },
+            {
+              "cardId": "A1a-035",
+              "family": "elgyem",
+              "score": 842.31
+            },
+            {
+              "cardId": "B1-065",
+              "family": "tympole",
+              "score": 814.14
+            },
+            {
+              "cardId": "P-B-060",
+              "family": "zarude",
+              "score": 791.2
+            },
+            {
+              "cardId": "P-A-078",
+              "family": "dawn wings necrozma",
+              "score": 827.31
+            },
+            {
+              "cardId": "P-B-024",
+              "family": "mega latios ex",
+              "score": 876.3433333333331
+            },
+            {
+              "cardId": "B1-114",
+              "family": "gothita",
+              "score": 828.41
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1139,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A3a-060",
+          "A3a-061",
+          "A3a-060",
+          "A3a-061",
+          "P-A-007",
+          "P-A-007",
+          "P-B-089",
+          "P-B-089",
+          "B2b-066",
+          "B1-223",
+          "B4a-069",
+          "A1-220",
+          "A4-159",
+          "B3-150",
+          "B1-223",
+          "B3-150",
+          "A4a-067",
+          "A4a-067"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "A3a-061",
+        "deckDifficulty": "Advanced",
+        "score": 858.75,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B4-102",
+              "family": "vullaby",
+              "score": 732.55
+            },
+            {
+              "cardId": "B1-120",
+              "family": "klefki",
+              "score": 742.8999999999999
+            },
+            {
+              "cardId": "A3a-061",
+              "family": "type: null",
+              "score": 858.75
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A3-046",
+          "A3-047",
+          "A3b-024",
+          "A3-046",
+          "A3-047",
+          "A3b-024",
+          "P-A-007",
+          "P-A-007",
+          "A4-051",
+          "B3-039",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "A1-220",
+          "B3a-071",
+          "B1-223",
+          "A3b-068",
+          "A2a-072"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "A3b-024",
+        "deckDifficulty": "Expert",
+        "score": 895.64,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B4-102",
+              "family": "vullaby",
+              "score": 732.55
+            },
+            {
+              "cardId": "B1-120",
+              "family": "klefki",
+              "score": 742.8999999999999
+            },
+            {
+              "cardId": "A3a-061",
+              "family": "type: null",
+              "score": 858.75
+            },
+            {
+              "cardId": "B2-123",
+              "family": "bagon",
+              "score": 846.5799999999999
+            },
+            {
+              "cardId": "B2-017",
+              "family": "teal mask ogerpon ex",
+              "score": 850.5
+            },
+            {
+              "cardId": "B2a-061",
+              "family": "klawf",
+              "score": 826.5466666666666
+            },
+            {
+              "cardId": "A3b-024",
+              "family": "popplio",
+              "score": 895.64
+            },
+            {
+              "cardId": "A4a-009",
+              "family": "slugma",
+              "score": 834.51
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83901,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B1-053",
+          "B1-054",
+          "B1-055",
+          "B1-053",
+          "B1-054",
+          "B1-055",
+          "P-A-007",
+          "P-A-007",
+          "B4a-014",
+          "B4a-014",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "A1-220",
+          "B3a-071",
+          "B4a-069",
+          "B1-223",
+          "A4-151"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "B1-055",
+        "deckDifficulty": "Advanced",
+        "score": 892.2466666666667,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B4a-050",
+              "family": "team rocket's tinkatink",
+              "score": 801.3366666666667
+            },
+            {
+              "cardId": "B2-116",
+              "family": "ferroseed",
+              "score": 804.5899999999999
+            },
+            {
+              "cardId": "B1-055",
+              "family": "lotad",
+              "score": 892.2466666666667
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B1-053",
+          "B1-054",
+          "B1-055",
+          "B1-053",
+          "B1-054",
+          "B1-055",
+          "P-A-007",
+          "P-A-007",
+          "B4a-014",
+          "B4a-014",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "A1-220",
+          "B3a-071",
+          "B4a-069",
+          "B1-223",
+          "A4-151"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "B1-055",
+        "deckDifficulty": "Expert",
+        "score": 892.2466666666667,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B4a-050",
+              "family": "team rocket's tinkatink",
+              "score": 801.3366666666667
+            },
+            {
+              "cardId": "B2-116",
+              "family": "ferroseed",
+              "score": 804.5899999999999
+            },
+            {
+              "cardId": "B1-055",
+              "family": "lotad",
+              "score": 892.2466666666667
+            },
+            {
+              "cardId": "A2-034",
+              "family": "regice",
+              "score": 784.4933333333333
+            },
+            {
+              "cardId": "A3-053",
+              "family": "dewpider",
+              "score": 799.48
+            },
+            {
+              "cardId": "B1-136",
+              "family": "golett",
+              "score": 814.5699999999999
+            },
+            {
+              "cardId": "A2a-024",
+              "family": "phione",
+              "score": 763.8599999999999
+            },
+            {
+              "cardId": "B4-094",
+              "family": "poochyena",
+              "score": 826.39
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83902,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A2-062",
+          "A2-062",
+          "P-A-007",
+          "P-A-007",
+          "A2a-023",
+          "A2a-023",
+          "B2b-066",
+          "B3a-074",
+          "B1-223",
+          "A1-220",
+          "B3-150",
+          "A2-146",
+          "B1-223",
+          "B3-150",
+          "A2-154",
+          "A2-154",
+          "C1-120",
+          "B3-148"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "A2-062",
+        "deckDifficulty": "Advanced",
+        "score": 797.56,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B1-059",
+              "family": "corphish",
+              "score": 791.5799999999999
+            },
+            {
+              "cardId": "A2-062",
+              "family": "rotom",
+              "score": 797.56
+            },
+            {
+              "cardId": "B3a-047",
+              "family": "roaring moon",
+              "score": 778.8
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "P-B-058",
+          "B3-027",
+          "B3-028",
+          "P-B-058",
+          "B3-027",
+          "B3-028",
+          "P-A-007",
+          "P-A-007",
+          "P-A-076",
+          "P-A-076",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B1-217",
+          "A3a-069",
+          "B1-223",
+          "B3a-071",
+          "B3-150"
+        ],
+        "energyTypes": [
+          "Fire"
+        ],
+        "focusCardId": "B3-028",
+        "deckDifficulty": "Expert",
+        "score": 834.28,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B1-059",
+              "family": "corphish",
+              "score": 791.5799999999999
+            },
+            {
+              "cardId": "A2-062",
+              "family": "rotom",
+              "score": 797.56
+            },
+            {
+              "cardId": "B3a-047",
+              "family": "roaring moon",
+              "score": 778.8
+            },
+            {
+              "cardId": "B3-028",
+              "family": "tepig",
+              "score": 834.28
+            },
+            {
+              "cardId": "B2-092",
+              "family": "falinks",
+              "score": 771.14
+            },
+            {
+              "cardId": "A2-103",
+              "family": "stunky",
+              "score": 766.8499999999999
+            },
+            {
+              "cardId": "A3b-057",
+              "family": "snorlax ex",
+              "score": 802.92
+            },
+            {
+              "cardId": "A2-049",
+              "family": "palkia ex",
+              "score": 813.53
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83903,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B2-033",
+          "B2-034",
+          "B2-036",
+          "B2-033",
+          "B2-034",
+          "B2-036",
+          "P-A-007",
+          "P-A-007",
+          "B2a-032",
+          "B2a-032",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B3a-071",
+          "B2b-068",
+          "B1a-069",
+          "A1-220",
+          "B1-223"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "B2-036",
+        "deckDifficulty": "Advanced",
+        "score": 895.12,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B2-036",
+              "family": "mudkip",
+              "score": 895.12
+            },
+            {
+              "cardId": "B1-065",
+              "family": "tympole",
+              "score": 801.0699999999999
+            },
+            {
+              "cardId": "B4-142",
+              "family": "furfrou",
+              "score": 806.52
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B2-033",
+          "B2-034",
+          "B2-036",
+          "B2-033",
+          "B2-034",
+          "B2-036",
+          "P-A-007",
+          "P-A-007",
+          "B2a-032",
+          "B2a-032",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B3a-071",
+          "B2b-068",
+          "B1a-069",
+          "A1-220",
+          "B1-223"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "B2-036",
+        "deckDifficulty": "Expert",
+        "score": 895.12,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B2-036",
+              "family": "mudkip",
+              "score": 895.12
+            },
+            {
+              "cardId": "B1-065",
+              "family": "tympole",
+              "score": 801.0699999999999
+            },
+            {
+              "cardId": "B4-142",
+              "family": "furfrou",
+              "score": 806.52
+            },
+            {
+              "cardId": "A3-004",
+              "family": "surskit",
+              "score": 848.46
+            },
+            {
+              "cardId": "B1a-037",
+              "family": "xerneas",
+              "score": 832.29
+            },
+            {
+              "cardId": "A2b-040",
+              "family": "hitmonlee",
+              "score": 820.6200000000001
+            },
+            {
+              "cardId": "B3-066",
+              "family": "espurr",
+              "score": 829.46
+            },
+            {
+              "cardId": "B3a-046",
+              "family": "iron jugulis",
+              "score": 774
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83904,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "P-B-047",
+          "C1-082",
+          "C1-083",
+          "P-B-047",
+          "C1-082",
+          "C1-083",
+          "P-A-007",
+          "P-A-007",
+          "B1-159",
+          "B1-160",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B1-223",
+          "B3a-071",
+          "B2b-069",
+          "C1-120",
+          "B2a-087"
+        ],
+        "energyTypes": [
+          "Darkness"
+        ],
+        "focusCardId": "C1-083",
+        "deckDifficulty": "Advanced",
+        "score": 930.13,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "C1-083",
+              "family": "gastly",
+              "score": 930.13
+            },
+            {
+              "cardId": "A4-022",
+              "family": "heracross",
+              "score": 828.4799999999999
+            },
+            {
+              "cardId": "A3a-029",
+              "family": "meditite",
+              "score": 886.88
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "P-B-047",
+          "C1-082",
+          "C1-083",
+          "P-B-047",
+          "C1-082",
+          "C1-083",
+          "P-A-007",
+          "P-A-007",
+          "B1-159",
+          "B1-160",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B1-223",
+          "B3a-071",
+          "B2b-069",
+          "C1-120",
+          "B2a-087"
+        ],
+        "energyTypes": [
+          "Darkness"
+        ],
+        "focusCardId": "C1-083",
+        "deckDifficulty": "Expert",
+        "score": 930.13,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "C1-083",
+              "family": "gastly",
+              "score": 930.13
+            },
+            {
+              "cardId": "A4-022",
+              "family": "heracross",
+              "score": 828.4799999999999
+            },
+            {
+              "cardId": "A3a-029",
+              "family": "meditite",
+              "score": 886.88
+            },
+            {
+              "cardId": "B3-013",
+              "family": "budew",
+              "score": 724.9733333333332
+            },
+            {
+              "cardId": "B4a-009",
+              "family": "team rocket's houndour",
+              "score": 824.72
+            },
+            {
+              "cardId": "A4-066",
+              "family": "pichu",
+              "score": 600.2733333333333
+            },
+            {
+              "cardId": "B3-085",
+              "family": "throh",
+              "score": 804.1466666666666
+            },
+            {
+              "cardId": "A1-084",
+              "family": "articuno ex",
+              "score": 776.78
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83905,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A3-067",
+          "A3-067",
+          "P-A-007",
+          "P-A-007",
+          "A2b-022",
+          "A2b-022",
+          "B2b-066",
+          "B3a-074",
+          "B1-223",
+          "B3-148",
+          "B3-150",
+          "A4-158",
+          "B1-223",
+          "B3-150",
+          "B2a-091",
+          "A3-153",
+          "A3-153",
+          "C1-120"
+        ],
+        "energyTypes": [
+          "Lightning"
+        ],
+        "focusCardId": "A3-067",
+        "deckDifficulty": "Advanced",
+        "score": 813.5666666666666,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "A3-067",
+              "family": "togedemaru",
+              "score": 813.5666666666666
+            },
+            {
+              "cardId": "A1-046",
+              "family": "moltres",
+              "score": 755.3
+            },
+            {
+              "cardId": "B2-087",
+              "family": "roggenrola",
+              "score": 733.5866666666666
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A3-067",
+          "A3-067",
+          "P-A-007",
+          "P-A-007",
+          "A2b-022",
+          "A2b-022",
+          "B2b-066",
+          "B3a-074",
+          "B1-223",
+          "B3-148",
+          "B3-150",
+          "A4-158",
+          "B1-223",
+          "B3-150",
+          "B2a-091",
+          "A3-153",
+          "A3-153",
+          "C1-120"
+        ],
+        "energyTypes": [
+          "Lightning"
+        ],
+        "focusCardId": "A3-067",
+        "deckDifficulty": "Expert",
+        "score": 813.5666666666666,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "A3-067",
+              "family": "togedemaru",
+              "score": 813.5666666666666
+            },
+            {
+              "cardId": "A1-046",
+              "family": "moltres",
+              "score": 755.3
+            },
+            {
+              "cardId": "B2-087",
+              "family": "roggenrola",
+              "score": 733.5866666666666
+            },
+            {
+              "cardId": "A2a-069",
+              "family": "shaymin",
+              "score": 752.2866666666666
+            },
+            {
+              "cardId": "P-B-057",
+              "family": "castform sunny form",
+              "score": -197.43999999999983
+            },
+            {
+              "cardId": "B2b-014",
+              "family": "paldean tauros",
+              "score": 774.6199999999999
+            },
+            {
+              "cardId": "C1-006",
+              "family": "pinsir",
+              "score": 808.6800000000001
+            },
+            {
+              "cardId": "A2-136",
+              "family": "bidoof",
+              "score": 773.31
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83906,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A1-166",
+          "A1-167",
+          "A1-168",
+          "A1-166",
+          "A1-167",
+          "A1-168",
+          "P-A-007",
+          "P-A-007",
+          "B1-159",
+          "B1-160",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B3a-071",
+          "B1-223",
+          "B3-148",
+          "A2-154",
+          "A4-158"
+        ],
+        "energyTypes": [
+          "Darkness"
+        ],
+        "focusCardId": "A1-168",
+        "deckDifficulty": "Advanced",
+        "score": 855.46,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B2a-013",
+              "family": "capsakid",
+              "score": 835.1500000000001
+            },
+            {
+              "cardId": "A1-168",
+              "family": "nidoran\u2640",
+              "score": 855.46
+            },
+            {
+              "cardId": "B2b-006",
+              "family": "phantump",
+              "score": 799.93
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B3-069",
+          "B3-070",
+          "B3-071",
+          "B3-069",
+          "B3-070",
+          "B3-071",
+          "P-A-007",
+          "P-A-007",
+          "B3b-033",
+          "B3b-033",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B3a-071",
+          "B2-149",
+          "B1-223",
+          "A4-158",
+          "A2-154"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "focusCardId": "B3-071",
+        "deckDifficulty": "Expert",
+        "score": 881.0799999999999,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B2a-013",
+              "family": "capsakid",
+              "score": 835.1500000000001
+            },
+            {
+              "cardId": "A1-168",
+              "family": "nidoran\u2640",
+              "score": 855.46
+            },
+            {
+              "cardId": "B2b-006",
+              "family": "phantump",
+              "score": 799.93
+            },
+            {
+              "cardId": "B3-050",
+              "family": "sobble",
+              "score": 816.8866666666667
+            },
+            {
+              "cardId": "B3-071",
+              "family": "hatenna",
+              "score": 881.0799999999999
+            },
+            {
+              "cardId": "B2-140",
+              "family": "bunnelby",
+              "score": 810.1700000000001
+            },
+            {
+              "cardId": "A2-047",
+              "family": "wash rotom",
+              "score": 800.5066666666667
+            },
+            {
+              "cardId": "B2a-033",
+              "family": "tatsugiri",
+              "score": 860.38
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83907,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B2a-025",
+          "B2a-026",
+          "B2a-025",
+          "B2a-026",
+          "P-A-007",
+          "P-A-007",
+          "A3-051",
+          "A3-051",
+          "B2b-066",
+          "A1-220",
+          "B1-223",
+          "A4-159",
+          "C1-120",
+          "B3-150",
+          "B1-223",
+          "B3-150",
+          "A4-158",
+          "A4-151"
+        ],
+        "energyTypes": [
+          "Water"
+        ],
+        "focusCardId": "B2a-026",
+        "deckDifficulty": "Advanced",
+        "score": 761.6733333333333,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B2a-026",
+              "family": "wiglett",
+              "score": 761.6733333333333
+            },
+            {
+              "cardId": "A2-142",
+              "family": "fan rotom",
+              "score": 738.28
+            },
+            {
+              "cardId": "P-B-057",
+              "family": "castform sunny form",
+              "score": -171.07999999999998
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B4-012",
+          "A3-120",
+          "B4-012",
+          "A3-120",
+          "P-A-007",
+          "P-A-007",
+          "B1-169",
+          "B1-169",
+          "B2b-066",
+          "B2-148",
+          "B1a-067",
+          "B1-223",
+          "A4-153",
+          "A1-219",
+          "B1-223",
+          "A1-219",
+          "B2a-093",
+          "A4-158"
+        ],
+        "energyTypes": [
+          "Metal"
+        ],
+        "focusCardId": "A3-120",
+        "deckDifficulty": "Expert",
+        "score": 826.7033333333333,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B2a-026",
+              "family": "wiglett",
+              "score": 761.6733333333333
+            },
+            {
+              "cardId": "A2-142",
+              "family": "fan rotom",
+              "score": 738.28
+            },
+            {
+              "cardId": "P-B-057",
+              "family": "castform sunny form",
+              "score": -171.07999999999998
+            },
+            {
+              "cardId": "A4-066",
+              "family": "pichu",
+              "score": 614.4733333333334
+            },
+            {
+              "cardId": "A1-046",
+              "family": "moltres",
+              "score": 765.42
+            },
+            {
+              "cardId": "A2a-069",
+              "family": "shaymin",
+              "score": 730.4599999999999
+            },
+            {
+              "cardId": "A3-120",
+              "family": "karrablast",
+              "score": 826.7033333333333
+            },
+            {
+              "cardId": "A4a-063",
+              "family": "azurill",
+              "score": 677.6199999999999
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83908,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A2b-033",
+          "A2b-034",
+          "A2b-033",
+          "A2b-034",
+          "P-A-007",
+          "P-A-007",
+          "B4a-030",
+          "B4a-030",
+          "B2b-066",
+          "B1-223",
+          "B1-224",
+          "B4a-069",
+          "B2-149",
+          "B2a-093",
+          "B1-223",
+          "B1-224",
+          "A4-151",
+          "A4-158"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "focusCardId": "A2b-034",
+        "deckDifficulty": "Advanced",
+        "score": 852.85,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B4a-041",
+              "family": "team rocket's grimer",
+              "score": 815.0600000000001
+            },
+            {
+              "cardId": "A2b-034",
+              "family": "drifloon",
+              "score": 852.85
+            },
+            {
+              "cardId": "B4a-001",
+              "family": "volbeat",
+              "score": 783.7933333333333
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B3-079",
+          "B3-081",
+          "B3-079",
+          "B3-081",
+          "P-A-007",
+          "P-A-007",
+          "B3a-034",
+          "B3a-034",
+          "B2b-066",
+          "B3a-072",
+          "B1a-069",
+          "B3-149",
+          "B1-223",
+          "B1-220",
+          "B3a-072",
+          "B1a-069",
+          "B3-149",
+          "B1-223"
+        ],
+        "energyTypes": [
+          "Fighting"
+        ],
+        "focusCardId": "B3-081",
+        "deckDifficulty": "Expert",
+        "score": 964.1800000000001,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B4a-041",
+              "family": "team rocket's grimer",
+              "score": 815.0600000000001
+            },
+            {
+              "cardId": "A2b-034",
+              "family": "drifloon",
+              "score": 852.85
+            },
+            {
+              "cardId": "B4a-001",
+              "family": "volbeat",
+              "score": 783.7933333333333
+            },
+            {
+              "cardId": "B3-081",
+              "family": "riolu",
+              "score": 964.1800000000001
+            },
+            {
+              "cardId": "B3-058",
+              "family": "chinchou",
+              "score": 813.71
+            },
+            {
+              "cardId": "A3-075",
+              "family": "shuppet",
+              "score": 818.1700000000001
+            },
+            {
+              "cardId": "B2a-084",
+              "family": "cyclizar",
+              "score": 760.32
+            },
+            {
+              "cardId": "B2-117",
+              "family": "galarian stunfisk",
+              "score": 747.6366666666668
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83909,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "B1-115",
+          "B1-116",
+          "B1-115",
+          "B1-116",
+          "P-A-007",
+          "P-A-007",
+          "A4a-036",
+          "A4a-036",
+          "B2b-066",
+          "B2-149",
+          "B1-223",
+          "B3-150",
+          "A4-158",
+          "B3-148",
+          "B1-223",
+          "B3-150",
+          "A2-146",
+          "B2b-069"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "focusCardId": "B1-116",
+        "deckDifficulty": "Advanced",
+        "score": 841.71,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B1-116",
+              "family": "spritzee",
+              "score": 841.71
+            },
+            {
+              "cardId": "A4-010",
+              "family": "chikorita",
+              "score": 788.08
+            },
+            {
+              "cardId": "P-A-077",
+              "family": "xurkitree",
+              "score": 788.9733333333332
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "P-B-061",
+          "B3-006",
+          "P-B-087",
+          "P-B-061",
+          "B3-006",
+          "P-B-087",
+          "P-A-007",
+          "P-A-007",
+          "B3-014",
+          "B3-014",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B1a-069",
+          "B1-223",
+          "B1a-067",
+          "B2b-068",
+          "B3a-071"
+        ],
+        "energyTypes": [
+          "Grass"
+        ],
+        "focusCardId": "P-B-087",
+        "deckDifficulty": "Expert",
+        "score": 882.9200000000001,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "B1-116",
+              "family": "spritzee",
+              "score": 841.71
+            },
+            {
+              "cardId": "A4-010",
+              "family": "chikorita",
+              "score": 788.08
+            },
+            {
+              "cardId": "P-A-077",
+              "family": "xurkitree",
+              "score": 788.9733333333332
+            },
+            {
+              "cardId": "P-B-087",
+              "family": "treecko",
+              "score": 882.9200000000001
+            },
+            {
+              "cardId": "B3-041",
+              "family": "castform snowy form",
+              "score": -254.41999999999973
+            },
+            {
+              "cardId": "B2a-053",
+              "family": "greavard",
+              "score": 803.66
+            },
+            {
+              "cardId": "C1-036",
+              "family": "jynx",
+              "score": 790.3
+            },
+            {
+              "cardId": "A2a-071",
+              "family": "arceus ex",
+              "score": 809.9533333333331
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83910,
+      "advanced": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "C1-075",
+          "A4-104",
+          "C1-085",
+          "C1-075",
+          "A4-104",
+          "C1-085",
+          "P-A-007",
+          "P-A-007",
+          "B3b-041",
+          "B3b-041",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B3-149",
+          "B1a-069",
+          "B3a-071",
+          "B2b-068",
+          "B1-223"
+        ],
+        "energyTypes": [
+          "Darkness"
+        ],
+        "focusCardId": "C1-085",
+        "deckDifficulty": "Advanced",
+        "score": 875.62,
+        "anchorComparison": {
+          "limit": 3,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "A4a-035",
+              "family": "galarian corsola",
+              "score": 778.77
+            },
+            {
+              "cardId": "A1-198",
+              "family": "farfetch'd",
+              "score": 792.0799999999999
+            },
+            {
+              "cardId": "C1-085",
+              "family": "larvitar",
+              "score": 875.62
+            }
+          ]
+        }
+      },
+      "expert": {
+        "cards": [
+          "BASIC-POKE-BALL",
+          "BASIC-POKE-BALL",
+          "A4a-066",
+          "A4a-011",
+          "A4a-012",
+          "A4a-066",
+          "A4a-011",
+          "A4a-012",
+          "P-A-007",
+          "P-A-007",
+          "C1-026",
+          "C1-027",
+          "A3-144",
+          "A3-144",
+          "B2b-066",
+          "B1-217",
+          "B3a-071",
+          "B4-153",
+          "B1-223",
+          "A2-146"
+        ],
+        "energyTypes": [
+          "Fire"
+        ],
+        "focusCardId": "A4a-012",
+        "deckDifficulty": "Expert",
+        "score": 949.3733333333333,
+        "anchorComparison": {
+          "limit": 8,
+          "eligibleFamilies": 654,
+          "candidates": [
+            {
+              "cardId": "A4a-035",
+              "family": "galarian corsola",
+              "score": 778.77
+            },
+            {
+              "cardId": "A1-198",
+              "family": "farfetch'd",
+              "score": 792.0799999999999
+            },
+            {
+              "cardId": "C1-085",
+              "family": "larvitar",
+              "score": 875.62
+            },
+            {
+              "cardId": "B3a-054",
+              "family": "gouging fire",
+              "score": 773.2066666666667
+            },
+            {
+              "cardId": "A4a-012",
+              "family": "fletchling",
+              "score": 949.3733333333333
+            },
+            {
+              "cardId": "B4-111",
+              "family": "genesect",
+              "score": 797.21
+            },
+            {
+              "cardId": "B3-081",
+              "family": "riolu",
+              "score": 947.63
+            },
+            {
+              "cardId": "B2b-006",
+              "family": "phantump",
+              "score": 803.5400000000001
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "battleSelection": "Four comparison seeds with distinct rosters, including both v838 tournament seeds; not an unbiased held-out estimate. Balanced seats and starting sides.",
+  "scenarios": [
+    {
+      "scenario": {
+        "seed": 1129,
+        "battleSeed": 83900
+      },
+      "decks": [
+        {
+          "tier": "Advanced",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2-121",
+            "B2-122",
+            "B2-123",
+            "B2-121",
+            "B2-122",
+            "B2-123",
+            "P-A-007",
+            "P-A-007",
+            "B4a-008",
+            "B4a-009",
+            "A3-144",
+            "A3-144",
+            "B1-217",
+            "B2b-066",
+            "B1-223",
+            "B3a-071",
+            "B4a-069",
+            "B2a-091"
+          ],
+          "energyTypes": [
+            "Fire",
+            "Water"
+          ]
+        },
+        {
+          "tier": "Expert",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "P-B-024",
+            "P-B-024",
+            "P-A-007",
+            "P-A-007",
+            "C1-056",
+            "C1-056",
+            "B2b-066",
+            "B3a-074",
+            "B3-149",
+            "B2-149",
+            "B1-223",
+            "A4-158",
+            "B3-149",
+            "B1-223",
+            "B1a-069",
+            "B1a-069",
+            "A2a-072",
+            "A2a-072"
+          ],
+          "energyTypes": [
+            "Water",
+            "Psychic"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "id": "1129:2:3:player:player",
+          "seed": 83923,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 35,
+          "turns": 10,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:player:opponent",
+          "seed": 83923,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 33,
+          "turns": 7,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:opponent:player",
+          "seed": 83923,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 55,
+          "turns": 14,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:opponent:opponent",
+          "seed": 83923,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 38,
+          "turns": 11,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "byTier": {
+          "Beginner": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Intermediate": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Advanced": {
+            "played": 4,
+            "wins": 2,
+            "losses": 2,
+            "unresolved": 0
+          },
+          "Expert": {
+            "played": 4,
+            "wins": 2,
+            "losses": 2,
+            "unresolved": 0
+          }
+        },
+        "actions": 161,
+        "turnLimits": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "scenario": {
+        "seed": 1139,
+        "battleSeed": 83920
+      },
+      "decks": [
+        {
+          "tier": "Advanced",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3a-060",
+            "A3a-061",
+            "A3a-060",
+            "A3a-061",
+            "P-A-007",
+            "P-A-007",
+            "P-B-089",
+            "P-B-089",
+            "B2b-066",
+            "B1-223",
+            "B4a-069",
+            "A1-220",
+            "A4-159",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A4a-067",
+            "A4a-067"
+          ],
+          "energyTypes": [
+            "Water"
+          ]
+        },
+        {
+          "tier": "Expert",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3-046",
+            "A3-047",
+            "A3b-024",
+            "A3-046",
+            "A3-047",
+            "A3b-024",
+            "P-A-007",
+            "P-A-007",
+            "A4-051",
+            "B3-039",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "A1-220",
+            "B3a-071",
+            "B1-223",
+            "A3b-068",
+            "A2a-072"
+          ],
+          "energyTypes": [
+            "Water"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "id": "1139:2:3:player:player",
+          "seed": 83943,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 56,
+          "turns": 13,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:player:opponent",
+          "seed": 83943,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 38,
+          "turns": 10,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            0
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:opponent:player",
+          "seed": 83943,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 63,
+          "turns": 14,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:opponent:opponent",
+          "seed": 83943,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 52,
+          "turns": 12,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "byTier": {
+          "Beginner": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Intermediate": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Advanced": {
+            "played": 4,
+            "wins": 1,
+            "losses": 3,
+            "unresolved": 0
+          },
+          "Expert": {
+            "played": 4,
+            "wins": 3,
+            "losses": 1,
+            "unresolved": 0
+          }
+        },
+        "actions": 209,
+        "turnLimits": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "scenario": {
+        "seed": 83902,
+        "battleSeed": 83960
+      },
+      "decks": [
+        {
+          "tier": "Advanced",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A2-062",
+            "A2-062",
+            "P-A-007",
+            "P-A-007",
+            "A2a-023",
+            "A2a-023",
+            "B2b-066",
+            "B3a-074",
+            "B1-223",
+            "A1-220",
+            "B3-150",
+            "A2-146",
+            "B1-223",
+            "B3-150",
+            "A2-154",
+            "A2-154",
+            "C1-120",
+            "B3-148"
+          ],
+          "energyTypes": [
+            "Water"
+          ]
+        },
+        {
+          "tier": "Expert",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "P-B-058",
+            "B3-027",
+            "B3-028",
+            "P-B-058",
+            "B3-027",
+            "B3-028",
+            "P-A-007",
+            "P-A-007",
+            "P-A-076",
+            "P-A-076",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B1-217",
+            "A3a-069",
+            "B1-223",
+            "B3a-071",
+            "B3-150"
+          ],
+          "energyTypes": [
+            "Fire"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "id": "83902:2:3:player:player",
+          "seed": 83983,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 37,
+          "turns": 11,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            0
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "83902:2:3:player:opponent",
+          "seed": 83983,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 47,
+          "turns": 12,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "83902:2:3:opponent:player",
+          "seed": 83983,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 52,
+          "turns": 14,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "83902:2:3:opponent:opponent",
+          "seed": 83983,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 51,
+          "turns": 14,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "byTier": {
+          "Beginner": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Intermediate": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Advanced": {
+            "played": 4,
+            "wins": 1,
+            "losses": 3,
+            "unresolved": 0
+          },
+          "Expert": {
+            "played": 4,
+            "wins": 3,
+            "losses": 1,
+            "unresolved": 0
+          }
+        },
+        "actions": 187,
+        "turnLimits": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "scenario": {
+        "seed": 83906,
+        "battleSeed": 84040
+      },
+      "decks": [
+        {
+          "tier": "Advanced",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A1-166",
+            "A1-167",
+            "A1-168",
+            "A1-166",
+            "A1-167",
+            "A1-168",
+            "P-A-007",
+            "P-A-007",
+            "B1-159",
+            "B1-160",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B3a-071",
+            "B1-223",
+            "B3-148",
+            "A2-154",
+            "A4-158"
+          ],
+          "energyTypes": [
+            "Darkness"
+          ]
+        },
+        {
+          "tier": "Expert",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B3-069",
+            "B3-070",
+            "B3-071",
+            "B3-069",
+            "B3-070",
+            "B3-071",
+            "P-A-007",
+            "P-A-007",
+            "B3b-033",
+            "B3b-033",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B3a-071",
+            "B2-149",
+            "B1-223",
+            "A4-158",
+            "A2-154"
+          ],
+          "energyTypes": [
+            "Psychic"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "id": "83906:2:3:player:player",
+          "seed": 84063,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 77,
+          "turns": 26,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "83906:2:3:player:opponent",
+          "seed": 84063,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 52,
+          "turns": 17,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "83906:2:3:opponent:player",
+          "seed": 84063,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 34,
+          "turns": 10,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "83906:2:3:opponent:opponent",
+          "seed": 84063,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 76,
+          "turns": 20,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "byTier": {
+          "Beginner": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Intermediate": {
+            "played": 0,
+            "wins": 0,
+            "losses": 0,
+            "unresolved": 0
+          },
+          "Advanced": {
+            "played": 4,
+            "wins": 3,
+            "losses": 1,
+            "unresolved": 0
+          },
+          "Expert": {
+            "played": 4,
+            "wins": 1,
+            "losses": 3,
+            "unresolved": 0
+          }
+        },
+        "actions": 239,
+        "turnLimits": 0,
+        "unresolved": 0
+      }
+    }
+  ],
+  "summary": {
+    "wins": {
+      "Advanced": 7,
+      "Expert": 9
+    },
+    "actions": 796,
+    "turnLimits": 0
+  }
+}
