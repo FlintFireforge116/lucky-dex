@@ -1,0 +1,1591 @@
+{
+  "schema": 1,
+  "source": "0.69.837",
+  "tactics": "Expert",
+  "scope": "Generated opponents only; two correlated held-out deck samples. Turn-limit outcomes excluded from wins.",
+  "scenarios": [
+    {
+      "scenario": {
+        "seed": 1129,
+        "battleSeed": 83801
+      },
+      "decks": [
+        {
+          "tier": "Beginner",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B1-045",
+            "B1-045",
+            "P-A-007",
+            "P-A-007",
+            "A1-046",
+            "A1-046",
+            "B1-217",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "A2-146",
+            "B3-148",
+            "B1-223",
+            "A4-158",
+            "B2a-091",
+            "C1-120",
+            "A2-154",
+            "A2-154"
+          ],
+          "energyTypes": [
+            "Fire"
+          ],
+          "anchorId": "B1-045",
+          "anchorName": "Litleo",
+          "score": 729.9933333333333,
+          "basicSlots": 4,
+          "pointSlots": [
+            4,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "B1-045",
+                "family": "litleo",
+                "score": 729.9933333333333
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Beginner"
+        },
+        {
+          "tier": "Intermediate",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3b-054",
+            "A3b-054",
+            "P-A-007",
+            "P-A-007",
+            "A4a-020",
+            "A4a-020",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "B3-148",
+            "A4-158",
+            "C1-120",
+            "B1-223",
+            "A2-146",
+            "A1-220",
+            "B3b-064",
+            "B3b-064",
+            "A2a-072"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "anchorId": "A3b-054",
+          "anchorName": "Drampa",
+          "score": 796.86,
+          "basicSlots": 4,
+          "pointSlots": [
+            2,
+            2,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "P-A-089",
+                "family": "audino",
+                "score": 738.5
+              },
+              {
+                "cardId": "A3b-054",
+                "family": "drampa",
+                "score": 796.86
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Intermediate"
+        },
+        {
+          "tier": "Advanced",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2-121",
+            "B2-122",
+            "B2-123",
+            "B2-121",
+            "B2-122",
+            "B2-123",
+            "P-A-007",
+            "P-A-007",
+            "B4a-008",
+            "B4a-009",
+            "A3-144",
+            "A3-144",
+            "B1-217",
+            "B2b-066",
+            "B1-223",
+            "B3a-071",
+            "B4a-069",
+            "B2a-091"
+          ],
+          "energyTypes": [
+            "Fire",
+            "Water"
+          ],
+          "anchorId": "B2-123",
+          "anchorName": "Salamence",
+          "score": 866.5799999999999,
+          "basicSlots": 3,
+          "pointSlots": [
+            8,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "A2a-034",
+                "family": "unown",
+                "score": 744.04
+              },
+              {
+                "cardId": "B2-123",
+                "family": "bagon",
+                "score": 866.5799999999999
+              },
+              {
+                "cardId": "A1a-035",
+                "family": "elgyem",
+                "score": 842.31
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Advanced"
+        },
+        {
+          "tier": "Expert",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2-121",
+            "B2-122",
+            "B2-123",
+            "B2-121",
+            "B2-122",
+            "B2-123",
+            "P-A-007",
+            "P-A-007",
+            "B4a-008",
+            "B4a-009",
+            "A3-144",
+            "A3-144",
+            "B1-217",
+            "B2b-066",
+            "B1-223",
+            "B3a-071",
+            "B4a-069",
+            "B2a-091"
+          ],
+          "energyTypes": [
+            "Fire",
+            "Water"
+          ],
+          "anchorId": "B2-123",
+          "anchorName": "Salamence",
+          "score": 866.5799999999999,
+          "basicSlots": 3,
+          "pointSlots": [
+            8,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "A2a-034",
+                "family": "unown",
+                "score": 744.04
+              },
+              {
+                "cardId": "B2-123",
+                "family": "bagon",
+                "score": 866.5799999999999
+              },
+              {
+                "cardId": "A1a-035",
+                "family": "elgyem",
+                "score": 842.31
+              },
+              {
+                "cardId": "B1-065",
+                "family": "tympole",
+                "score": 814.14
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Expert"
+        }
+      ],
+      "games": [
+        {
+          "id": "1129:0:1:player:player",
+          "seed": 83802,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 64,
+          "turns": 15,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Intermediate",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:1:player:opponent",
+          "seed": 83802,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 65,
+          "turns": 15,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Beginner",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:1:opponent:player",
+          "seed": 83802,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 64,
+          "turns": 14,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Intermediate",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:1:opponent:opponent",
+          "seed": 83802,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 58,
+          "turns": 13,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Intermediate",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:2:player:player",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 77,
+          "turns": 20,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Beginner",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:2:player:opponent",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 54,
+          "turns": 13,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Beginner",
+          "points": [
+            1,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:2:opponent:player",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 65,
+          "turns": 20,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:2:opponent:opponent",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 55,
+          "turns": 13,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:3:player:player",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 52,
+          "turns": 15,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:3:player:opponent",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 58,
+          "turns": 13,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Beginner",
+          "points": [
+            2,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:3:opponent:player",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 37,
+          "turns": 10,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            0,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:0:3:opponent:opponent",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 60,
+          "turns": 17,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:1:2:player:player",
+          "seed": 83813,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 45,
+          "turns": 13,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            4,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:1:2:player:opponent",
+          "seed": 83813,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 53,
+          "turns": 15,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Intermediate",
+          "points": [
+            2,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:1:2:opponent:player",
+          "seed": 83813,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 73,
+          "turns": 17,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Intermediate",
+          "points": [
+            3,
+            2
+          ],
+          "opening": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "1129:1:2:opponent:opponent",
+          "seed": 83813,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 26,
+          "turns": 6,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Intermediate",
+          "points": [
+            2,
+            0
+          ],
+          "opening": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "1129:1:3:player:player",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 17,
+          "turns": 4,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Intermediate",
+          "points": [
+            0,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:1:3:player:opponent",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 44,
+          "turns": 10,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            4,
+            0
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:1:3:opponent:player",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 49,
+          "turns": 12,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:1:3:opponent:opponent",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 48,
+          "turns": 11,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:player:player",
+          "seed": 83824,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 39,
+          "turns": 14,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:player:opponent",
+          "seed": 83824,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 32,
+          "turns": 12,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:opponent:player",
+          "seed": 83824,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 39,
+          "turns": 14,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "1129:2:3:opponent:opponent",
+          "seed": 83824,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 32,
+          "turns": 12,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            3,
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "byTier": {
+          "Beginner": {
+            "played": 12,
+            "wins": 4,
+            "losses": 8,
+            "unresolved": 0
+          },
+          "Intermediate": {
+            "played": 12,
+            "wins": 7,
+            "losses": 5,
+            "unresolved": 0
+          },
+          "Advanced": {
+            "played": 12,
+            "wins": 5,
+            "losses": 7,
+            "unresolved": 0
+          },
+          "Expert": {
+            "played": 12,
+            "wins": 8,
+            "losses": 4,
+            "unresolved": 0
+          }
+        },
+        "actions": 1206,
+        "turnLimits": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "scenario": {
+        "seed": 1139,
+        "battleSeed": 83802
+      },
+      "decks": [
+        {
+          "tier": "Beginner",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B1-110",
+            "B1-110",
+            "P-A-007",
+            "P-A-007",
+            "B3a-030",
+            "B3a-030",
+            "B2b-066",
+            "B3a-074",
+            "B2-149",
+            "B1-223",
+            "B3a-070",
+            "A2-146",
+            "B1-223",
+            "B3a-070",
+            "B3-150",
+            "B3-150",
+            "B2a-091",
+            "A4-158"
+          ],
+          "energyTypes": [
+            "Psychic"
+          ],
+          "anchorId": "B1-110",
+          "anchorName": "Yamask",
+          "score": 724.0699999999999,
+          "basicSlots": 4,
+          "pointSlots": [
+            4,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "B1-110",
+                "family": "yamask",
+                "score": 724.0699999999999
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Beginner"
+        },
+        {
+          "tier": "Intermediate",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "C1-061",
+            "C1-061",
+            "P-A-007",
+            "P-A-007",
+            "A3-077",
+            "A3-077",
+            "B3a-074",
+            "B2b-066",
+            "B2-149",
+            "B1-223",
+            "A2-146",
+            "A4-158",
+            "B1-223",
+            "B3-148",
+            "C1-120",
+            "B3b-064",
+            "B3b-064",
+            "B2a-091"
+          ],
+          "energyTypes": [
+            "Psychic"
+          ],
+          "anchorId": "C1-061",
+          "anchorName": "Wobbuffet",
+          "score": 807.75,
+          "basicSlots": 4,
+          "pointSlots": [
+            4,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "C1-061",
+                "family": "wobbuffet",
+                "score": 807.75
+              },
+              {
+                "cardId": "B2-031",
+                "family": "galarian mr. mime",
+                "score": 739.64
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Intermediate"
+        },
+        {
+          "tier": "Advanced",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3a-060",
+            "A3a-061",
+            "A3a-060",
+            "A3a-061",
+            "P-A-007",
+            "P-A-007",
+            "P-B-089",
+            "P-B-089",
+            "B2b-066",
+            "B1-223",
+            "B4a-069",
+            "A1-220",
+            "A4-159",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A4a-067",
+            "A4a-067"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "anchorId": "A3a-061",
+          "anchorName": "Silvally",
+          "score": 858.75,
+          "basicSlots": 4,
+          "pointSlots": [
+            6,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B4-102",
+                "family": "vullaby",
+                "score": 732.55
+              },
+              {
+                "cardId": "B1-120",
+                "family": "klefki",
+                "score": 742.8999999999999
+              },
+              {
+                "cardId": "A3a-061",
+                "family": "type: null",
+                "score": 858.75
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Advanced"
+        },
+        {
+          "tier": "Expert",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3a-060",
+            "A3a-061",
+            "A3a-060",
+            "A3a-061",
+            "P-A-007",
+            "P-A-007",
+            "P-B-089",
+            "P-B-089",
+            "B2b-066",
+            "B1-223",
+            "B4a-069",
+            "A1-220",
+            "A4-159",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A4a-067",
+            "A4a-067"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "anchorId": "A3a-061",
+          "anchorName": "Silvally",
+          "score": 858.75,
+          "basicSlots": 4,
+          "pointSlots": [
+            6,
+            0,
+            0
+          ],
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B4-102",
+                "family": "vullaby",
+                "score": 732.55
+              },
+              {
+                "cardId": "B1-120",
+                "family": "klefki",
+                "score": 742.8999999999999
+              },
+              {
+                "cardId": "A3a-061",
+                "family": "type: null",
+                "score": 858.75
+              },
+              {
+                "cardId": "B2-123",
+                "family": "bagon",
+                "score": 846.5799999999999
+              }
+            ]
+          },
+          "ok": true,
+          "deckDifficulty": "Expert"
+        }
+      ],
+      "games": [
+        {
+          "id": "1139:0:1:player:player",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 60,
+          "turns": 19,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Intermediate",
+          "points": [
+            3,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:1:player:opponent",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 40,
+          "turns": 16,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Intermediate",
+          "points": [
+            3,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:1:opponent:player",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 41,
+          "turns": 14,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Intermediate",
+          "points": [
+            1,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:1:opponent:opponent",
+          "seed": 83803,
+          "lower": "Beginner",
+          "higher": "Intermediate",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 59,
+          "turns": 19,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Intermediate",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:2:player:player",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 46,
+          "turns": 11,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:2:player:opponent",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 40,
+          "turns": 10,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            0
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:2:opponent:player",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 66,
+          "turns": 18,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:2:opponent:opponent",
+          "seed": 83804,
+          "lower": "Beginner",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 45,
+          "turns": 11,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:3:player:player",
+          "seed": 83805,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 31,
+          "turns": 9,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            0
+          ],
+          "opening": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "1139:0:3:player:opponent",
+          "seed": 83805,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 41,
+          "turns": 12,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "1139:0:3:opponent:player",
+          "seed": 83805,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 30,
+          "turns": 8,
+          "reason": "no-pokemon",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            0,
+            2
+          ],
+          "opening": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "1139:0:3:opponent:opponent",
+          "seed": 83805,
+          "lower": "Beginner",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 46,
+          "turns": 13,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:2:player:player",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 51,
+          "turns": 15,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:2:player:opponent",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 49,
+          "turns": 12,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            2
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:2:opponent:player",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 46,
+          "turns": 12,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:2:opponent:opponent",
+          "seed": 83814,
+          "lower": "Intermediate",
+          "higher": "Advanced",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 41,
+          "turns": 13,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:3:player:player",
+          "seed": 83815,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 24,
+          "turns": 7,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:3:player:opponent",
+          "seed": 83815,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 37,
+          "turns": 10,
+          "reason": "no-pokemon",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:3:opponent:player",
+          "seed": 83815,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 46,
+          "turns": 14,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:1:3:opponent:opponent",
+          "seed": 83815,
+          "lower": "Intermediate",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 50,
+          "turns": 15,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            1,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:player:player",
+          "seed": 83825,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "player",
+          "actions": 33,
+          "turns": 9,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Expert",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:player:opponent",
+          "seed": 83825,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "player",
+          "firstSide": "opponent",
+          "actions": 53,
+          "turns": 11,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Advanced",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:opponent:player",
+          "seed": 83825,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "player",
+          "actions": 33,
+          "turns": 9,
+          "reason": "points",
+          "engineWinner": "player",
+          "winnerTier": "Advanced",
+          "points": [
+            3,
+            1
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "1139:2:3:opponent:opponent",
+          "seed": 83825,
+          "lower": "Advanced",
+          "higher": "Expert",
+          "higherSide": "opponent",
+          "firstSide": "opponent",
+          "actions": 53,
+          "turns": 11,
+          "reason": "points",
+          "engineWinner": "opponent",
+          "winnerTier": "Expert",
+          "points": [
+            2,
+            3
+          ],
+          "opening": [
+            1,
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "byTier": {
+          "Beginner": {
+            "played": 12,
+            "wins": 0,
+            "losses": 12,
+            "unresolved": 0
+          },
+          "Intermediate": {
+            "played": 12,
+            "wins": 4,
+            "losses": 8,
+            "unresolved": 0
+          },
+          "Advanced": {
+            "played": 12,
+            "wins": 10,
+            "losses": 2,
+            "unresolved": 0
+          },
+          "Expert": {
+            "played": 12,
+            "wins": 10,
+            "losses": 2,
+            "unresolved": 0
+          }
+        },
+        "actions": 1061,
+        "turnLimits": 0,
+        "unresolved": 0
+      }
+    }
+  ],
+  "summary": {
+    "byTier": {
+      "Beginner": {
+        "played": 24,
+        "wins": 4,
+        "losses": 20,
+        "unresolved": 0
+      },
+      "Intermediate": {
+        "played": 24,
+        "wins": 11,
+        "losses": 13,
+        "unresolved": 0
+      },
+      "Advanced": {
+        "played": 24,
+        "wins": 15,
+        "losses": 9,
+        "unresolved": 0
+      },
+      "Expert": {
+        "played": 24,
+        "wins": 18,
+        "losses": 6,
+        "unresolved": 0
+      }
+    },
+    "actions": 2267,
+    "turnLimits": 0,
+    "unresolved": 0
+  }
+}
