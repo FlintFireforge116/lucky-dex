@@ -3,5 +3,5 @@ set -eu
 cd "$(dirname "$0")/.."
 sh scripts/prepare-sv8.sh
 node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-prismatic-evolutions.js
-node --test tests/v07840-prismatic-evolutions.test.cjs tests/v07841-prismatic-evolutions-stage2.test.cjs tests/v07842-prismatic-evolutions-stage3.test.cjs
+node --test tests/v07840-prismatic-evolutions.test.cjs tests/v07841-prismatic-evolutions-stage2.test.cjs tests/v07842-prismatic-evolutions-stage3.test.cjs tests/v07843-prismatic-evolutions-stage4.test.cjs
 node scripts/audit-classic-set.cjs --set sv8pt5 --no-cpu --strict-smoke --no-write

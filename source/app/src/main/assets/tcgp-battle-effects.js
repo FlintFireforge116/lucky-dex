@@ -31671,9 +31671,9 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(zone==='play'&&sv6InitializationSuppresses(state,side,slot,cardById))return true;
     // Midnight Fluttering affects only the opposing Active's printed Abilities.
     // Its own Ability is exempt; guard the source lookup against mutual locks.
-    if(zone==='play'&&state?.format==='classic'&&slot===state.sides[side]?.active&&slot&&slot.cardId!=='sv5-78'&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability')&&!sv5MidnightChecking.has(slot)){
+    if(zone==='play'&&state?.format==='classic'&&slot===state.sides[side]?.active&&slot&&!['sv5-78','sv8pt5-43'].includes(slot.cardId)&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability')&&!sv5MidnightChecking.has(slot)){
       const foe=side==='player'?'opponent':'player',source=state.sides[foe]?.active;
-      if(source?.cardId==='sv5-78'){
+      if(['sv5-78','sv8pt5-43'].includes(source?.cardId)){
         sv5MidnightChecking.add(slot);
         try{if(!abilitiesSuppressed(state,foe,source,cardById))return true;}finally{sv5MidnightChecking.delete(slot);}
       }
