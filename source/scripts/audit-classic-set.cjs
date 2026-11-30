@@ -388,6 +388,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
     if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
     if(card.setId==='sv9'&&card.name==="Iris's Fighting Spirit")s.sides[side].hand.push({cardId:'sv9-1',uid:'audit-iris-payment'});
+    if(card.setId==='sv9'&&card.name==="N's Zoroark ex"){const own=s.sides[side];own.bench[0].cardId='sv9-97';own.bench[0].stack=['sv9-97'];own.hand.push({cardId:'sv9-1',uid:'audit-trade-payment'});}
     if(card.id==='sv9-153'){const own=s.sides[side];own.bench[0].cardId='sv9-116';own.bench[0].stack=['sv9-116'];own.energyDiscard={Fire:1};}
     if(card.id==='sv9-150')s.sides[side].energyDiscard={Lightning:2};
     if(card.id==='sv9-158'){const own=s.sides[side];own.active.damage=30;own.active.energy={Fire:1};}

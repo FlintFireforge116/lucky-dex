@@ -1,0 +1,22 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const pre=require('../app/src/main/assets/tcg-classic-journey-together'),data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core'),fx=require('../app/src/main/assets/tcgp-battle-effects'),builder=require('../app/src/main/assets/tcg-classic-deck-builder'),opp=require('../app/src/main/assets/tcg-classic-opponents'),picker=require('../app/src/main/assets/tcg-classic-set-picker');
+const source=require('../docs/SV9_CANONICAL_SOURCE.json'),raw=require('../data/classic/sv9-print-compact.json');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+const energy=Object.keys(codes).filter(x=>!['Dragon','Colorless'].includes(x));
+function scene(side,id){const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:energy,opponentEnergyTypes:energy});s.phase='battle';s.activeSide=side;s.turnNumber=8;for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=core.makePokemonSlot(who===side?id:'sv8-133',1,who+'a');b.active.energy=Object.fromEntries(energy.map(t=>[t,4]));b.bench=[{...core.makePokemonSlot('sv9-110',1,who+'b'),benchSlot:0}];}return {s,us:s.sides[side],them:s.sides[foe]};}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+
+function finish(s){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;act(s,who,a=>a.type==='effectChoice'&&!a.choiceSkip);}assert.notEqual(s.phase,'effectChoice');}
+const refs=ids=>ids.map((cardId,i)=>({cardId,uid:'r'+i}));
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const perform=(s,side,type,id)=>act(s,side,a=>a.type===type&&a.cardId===id);
+const synergy=require('../app/src/main/assets/tcg-deck-synergy');
+test('all four Zoroark ex prints preserve identical effects and two prizes',()=>{for(const n of [98,175,185,189]){const c=pre.cardById('sv9-'+n);assert.ok(c.battleEnabled);assert.equal(c.prizeCards,2);assert.deepEqual(c.attacks,pre.cardById('sv9-98').attacks);assert.deepEqual(c.abilities,pre.cardById('sv9-98').abilities);}});
+for(const side of ['player','opponent']){
+ test(side+' Night Joker copies only a Benched N Pokemon attack without paying its printed Energy cost',()=>{const {s,us,them}=scene(side,'sv9-98');us.active.energy={Darkness:2};us.bench=[slot('sv9-116','nres',0),slot('sv9-114','ordinary',1)];them.bench=[slot('sv9-97','enemyN',0)];them.active=slot('sv9-114','target');const actions=core.legalActions(s,side).filter(a=>a.type==='attack');assert.ok(actions.length);assert.ok(actions.every(a=>a.choiceCardId==='sv9-116'));const target=them.active;act(s,side,a=>a.type==='attack'&&a.choiceAttackIndex===1);finish(s);assert.equal(target.damage,170);assert.equal(us.active.energy.Darkness,2);assert.equal(us.bench[0].damage,0);});
+ test(side+' Night Joker executes copied recoil and damage based on declaring attacker',()=>{const {s,us,them}=scene(side,'sv9-175');us.active.energy={Darkness:2};us.active.damage=40;us.bench=[slot('sv9-116','nres',0)];them.active=slot('sv9-114','target');const target=them.active;act(s,side,a=>a.type==='attack'&&a.choiceAttackIndex===0);finish(s);assert.equal(target.damage,80);});
+ test(side+' Trade discards one card and draws two once per turn',()=>{const {s,us}=scene(side,'sv9-189');us.hand=refs(['sv9-1']);perform(s,side,'ability','sv9-189');finish(s);assert.equal(us.hand.length,2);assert.ok(us.discard.some(r=>r.uid==='r0'));assert.ok(!core.legalActions(s,side).some(a=>a.type==='ability'&&a.cardId==='sv9-189'));});
+ test(side+' Trade requires a hand card and respects suppression',()=>{const {s,us}=scene(side,'sv9-185');us.hand=[];const legal=()=>core.legalActions(s,side).some(a=>a.type==='ability'&&a.cardId==='sv9-185');assert.ok(!legal());us.hand=refs(['sv9-1']);assert.ok(legal());us.active.abilitySuppressed=true;assert.ok(!legal());});
+}
