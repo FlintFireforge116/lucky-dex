@@ -11,7 +11,9 @@ const scenarios=[
  {difficulty:'Advanced',type:'Fighting',sets:['xy10','xy11','xy12'],seed:905},
  {difficulty:'Expert',type:'Psychic',sets:['sm9','sm10','sm11','sm12'],seed:906},
  {difficulty:'Beginner',type:'Fighting',seed:907},
- {difficulty:'Intermediate',type:'Fire',seed:908}
+ {difficulty:'Intermediate',type:'Fire',seed:908},
+ {difficulty:'Intermediate',type:'Colorless',sets:['swsh9','swsh10','swsh11','swsh12'],seed:909},
+ {difficulty:'Intermediate',type:'Colorless',seed:910}
 ];
 function inspect(options,r){
  const issues=[];
@@ -26,5 +28,5 @@ function inspect(options,r){
  if(D.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes.length)issues.push('missing Energy');
  return {options,ok:true,anchor:r.selectionReport?.anchorId||null,basicSlots:mons.filter(c=>c.stage==='Basic').length,pokemonSlots:mons.length,prizeSlots:prizes,energyTypes:r.energyTypes,cards:r.cards,issues};
 }
-if(require.main===module){const rows=scenarios.map(o=>inspect(o,O.generate(o)));console.log(JSON.stringify({schema:1,scope:'Post-v823 construction sample; historical decks not modified; no win-rate claims',rows},null,2));if(rows.some(r=>r.issues.length))process.exitCode=1;}
+if(require.main===module){const rows=scenarios.map(o=>inspect(o,O.generate(o)));console.log(JSON.stringify({schema:1,scope:'Post-v833 ordinary lower-tier construction sample; historical decks not modified; no win-rate claims',rows},null,2));if(rows.some(r=>r.issues.length))process.exitCode=1;}
 module.exports={scenarios,inspect};

@@ -38,7 +38,7 @@
    const name=String(card.name||''),tags=card.tags||[];
    const upper=classic.prizeValue(card)>=3||card.tagTeam||card.megaEvolution||card.primalReversion||card.stage==='LEGEND'||tags.some(t=>['tag-team','mega-evolution','primal-reversion','vmax','vstar','v-union'].includes(t))||/^(?:M |Mega |Primal )|\b(?:TAG TEAM|VMAX|VSTAR|V-UNION)\b/i.test(name);
    if(upper)return false;
-   if(level==='Beginner')return classic.prizeValue(card)===1&&!card.radiant&&!card.pokemonStar&&!card.prismStar&&!card.isLevelX&&!card.breakEvolution&&!/\b(?:Radiant |BREAK|LV\.X|VSTAR|VMAX)|[★◇]/i.test(name);
+   if(['Beginner','Intermediate'].includes(level))return classic.prizeValue(card)===1&&!card.radiant&&!card.pokemonStar&&!card.prismStar&&!card.isLevelX&&!card.breakEvolution&&!/\b(?:Radiant |BREAK|LV\.X|VSTAR|VMAX)|[★◇]/i.test(name);
    return true;
  }
  function deckMatchesDifficulty(ids,level){return ids.every(id=>allowedForDifficulty(classic.cardById(id),level));}

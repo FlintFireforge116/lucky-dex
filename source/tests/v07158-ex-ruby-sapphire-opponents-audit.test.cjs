@@ -90,7 +90,7 @@ test('Original Pokémon-ex are Ultra/ex rarity targets, not ordinary Rare/Holo',
  for(const card of ex)assert.equal(builder.rarityTier(card),'ultra',card.id);
  assert.equal(builder.rarityTier(cards.cardById('ex1-3')),'rare');
  for(const seed of [3,23,43]){
-  const d=opponents.generate({sets:['ex1'],rarityFocus:'ultra',seed});
+  const d=opponents.generate({sets:['ex1'],rarityFocus:'ultra',difficulty:'Advanced',seed});
   assert.ok(d.ok,`${seed}: ${d.error}`);assert.equal(d.cards.length,30);
   assert.ok(d.cards.some(id=>cards.cardById(id)?.pokemonEx),`${seed}: no ex attacker`);
   assert.ok(d.cards.every(id=>id.startsWith('ex1-')));

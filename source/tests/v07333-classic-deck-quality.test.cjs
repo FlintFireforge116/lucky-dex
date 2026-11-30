@@ -129,15 +129,15 @@ test('partial SWSH promos retain exact prerequisites, reject standalone drafts, 
  }
  assert.equal(cpu.generate({sets:['swshp'],type:'Psychic',seed:42}).ok,false);
  // All three available promo prerequisites are two-Prize Pokémon V.
- // Beginner must exclude them; Intermediate may use them but need not select
- // them. Exercise the V evolution path explicitly with an upper-tier opponent.
+ // Beginner and Intermediate must exclude them. Exercise the V evolution
+ // path explicitly with an upper-tier opponent.
  for(const difficulty of ['Beginner','Intermediate','Advanced','Expert']){
   const result=cpu.generate({sets,type:'Psychic',seed:42,difficulty});
   assertDeckQuality(result,owned,'mixed Gallery/promo CPU/'+difficulty);
   assert.equal(result.deckDifficulty,difficulty);
   assert.ok(cpu.deckMatchesDifficulty(result.cards,difficulty));
   assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)));
-  if(difficulty==='Beginner')assert.ok(!result.cards.some(id=>id.startsWith('swshp-')));
+  if(['Beginner','Intermediate'].includes(difficulty))assert.ok(!result.cards.some(id=>id.startsWith('swshp-')));
   if(['Advanced','Expert'].includes(difficulty)){
    assert.ok(result.cards.some(id=>id.startsWith('swshp-')),difficulty+' exercises the mixed promo pool');
    assert.ok(result.cards.some(id=>['swsh12pt5gg-GG44','swsh12pt5gg-GG45','swsh12pt5gg-GG46'].includes(id)),difficulty+' exercises a Gallery evolution');
