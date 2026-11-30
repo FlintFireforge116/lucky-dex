@@ -334,6 +334,40 @@
   }
   return 0;
  }
+ // Recovery/preservation routes describe possible future resources, not
+ // currently available discard cards or guaranteed acceleration.
+ function preservationRoutes(card){
+  if(card?.battleFormat!=='classic'||card.kind!=='trainer')return [];
+  const e=card.effect||{},tool=toolKinds.has(card.trainerType),parts=Array.isArray(e.effects)?e.effects:[];
+  const pick=(x,kind,n,basic=false)=>x?.type==='searchChosen'&&x.source==='discard'&&x.amount===n&&x.filter?.kind===kind&&(!basic||x.filter.basicEnergy===true);
+  if(card.name==='Klara'&&e.type==='sequence'&&parts.length===2&&pick(parts[0],'pokemon',2)&&pick(parts[1],'energy',2,true))return [{kind:'mixedRecovery',pokemon:2,basic:2,destination:'hand'}];
+  if(card.name==='Roark'&&e.type==='sequence'&&parts.length===2&&parts[0].type==='draw'&&parts[0].amount===2&&pick(parts[1],'energy',1,true))return [{kind:'drawRecovery',draw:2,basic:1,destination:'hand'}];
+  if(card.name==='Letter of Encouragement'&&e.type==='searchChosen'&&e.source==='deck'&&e.amount===3&&e.filter?.kind==='energy'&&e.filter.basicEnergy===true&&e.condition?.type==='koLastOpponentTurn')return [{kind:'revengeSupply',basic:3,trigger:'koLastOpponentTurn',destination:'hand'}];
+  if(tool&&card.id==='sv5-151'&&e.type==='sm7Rule'&&e.rule==='sv5HeavyBaton')return [{kind:'preserveEnergy',basic:3,holder:'knockedOutActive',recipient:'teammate',retreat:4,trigger:'opponentAttackDamage'}];
+  if(tool&&card.id==='sm3-128'&&e.type==='sm3Rule'&&e.rule==='wishfulBaton')return [{kind:'preserveEnergy',basic:3,holder:'knockedOutActive',recipient:'bench',trigger:'opponentAttackDamage'}];
+  if(tool&&['bw4-87','xy5-128','sm1-118','swsh5-126','swsh5-180'].includes(card.id)&&card.name==='Exp. Share')return [{kind:'preserveEnergy',basic:1,holder:'bench',recipient:'holder',trigger:'opponentAttackDamage'}];
+  if(tool&&card.name==='Vengeful Punch'&&e.type==='triggeredEffect'&&e.event==='knockedOut'&&e.opponentAttackOnly&&e.effect?.rule==='sv3VengefulPunch')return [{kind:'revengeCounters',amount:40,trigger:'opponentAttackDamage'}];
+  if(tool&&card.name==='Lucky Helmet'&&e.type==='triggeredEffect'&&e.event==='damagedByAttack'&&e.activeOnly&&e.opponentAttackOnly&&e.effect?.type==='draw'&&e.effect.amount===2)return [{kind:'hitDraw',draw:2,trigger:'opponentAttackDamage',activeOnly:true}];
+  return [];
+ }
+ function preservationScore(card,ctx,routes){
+  if(!routes.length||!ctx.pokemon.length)return 0;
+  const r=routes[0],mons=ctx.pokemon,types=new Set([...ctx.energy,...ctx.physicalBasicEnergy.map(c=>c.subtype)]);
+  const usefulTypes=p=>{const units=energyDemand(p).units;return [...types].filter(t=>units[t]>0||units.Colorless>0);};
+  const usable=p=>usefulTypes(p).length>0;
+  if(r.kind==='mixedRecovery')return 15+(mons.some(p=>p.evolvesFrom)?6:0)+(types.size?8:0);
+  if(r.kind==='drawRecovery')return types.size?9:0; // existing reliable draw role retained
+  if(r.kind==='revengeSupply')return types.size&&mons.some(usable)?12:0;
+  if(r.kind==='revengeCounters')return 15;
+  if(r.kind==='hitDraw')return 12; // conditional, not opening draw
+  if(r.kind==='preserveEnergy'){
+   // Distinct deck slots, not necessarily distinct species: two copies can
+   // occupy separate board positions. Dynamic retreat modifiers are possible.
+   const pairs=mons.some((p,i)=>usable(p)&&(!r.retreat||Number(p.retreat)===r.retreat)&&mons.some((q,j)=>i!==j&&usefulTypes(q).some(t=>usefulTypes(p).includes(t))));
+   return pairs?(r.basic===3?20:14):0;
+  }
+  return 0;
+ }
  function boardRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect||{};
@@ -621,7 +655,8 @@
   if(targetRequirement){roles.clear();energyTypes.clear();stages.clear();for(const role of targetRequirement.roles)roles.add(role);}
   const owner=ownerRequirement(card);
   if(owner){roles.clear();energyTypes.clear();stages.clear();for(const role of owner.roles)roles.add(role);}
-  const modifiers=modifierRoutes(card),tradeoffs=tradeoffRoutes(card);
+  const modifiers=modifierRoutes(card),tradeoffs=tradeoffRoutes(card),preservation=preservationRoutes(card);
+  if(preservation.length){roles.clear();energyTypes.clear();stages.clear();roles.add("preservation-support");if(preservation[0].kind==="drawRecovery")roles.add("draw");}
   if(tradeoffs.length){roles.clear();energyTypes.clear();stages.clear();roles.add("tradeoff-support");}
   if(modifiers.length){
    // Exact modifier recipient filters supersede broad printed text inference,
@@ -632,7 +667,7 @@
   }
   const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
   const traits=['ancient','future','tera','ruleBox','pokemonEx','pokemonGX','pokemonV','tagTeam','radiant','singleStrike','rapidStrike','fusionStrike','teamPlasma'].filter(t=>card[t]===true);
-  const result=Object.freeze({tradeoffRoutes:tradeoffs,modifierRoutes:modifiers,selectionRoutes:selection,knockoutRoutes:knockoutRoutes(card),mobilityRoutes:mobilityRoutes(card),teamSupportRoutes:teamSupportRoutes(card),boardRequirement:boardRequirement(card),trainerTargetRequirement:targetRequirement,ownerRequirement:owner,copyRoutes:copyRoutes(card),exhaustionRoutes:exhaustionRoutes(card),denialRoutes:denialRoutes(card),spreadRoutes:spreadRoutes(card),defensiveRoutes:defensiveRoutes(card),retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
+  const result=Object.freeze({preservationRoutes:preservation,tradeoffRoutes:tradeoffs,modifierRoutes:modifiers,selectionRoutes:selection,knockoutRoutes:knockoutRoutes(card),mobilityRoutes:mobilityRoutes(card),teamSupportRoutes:teamSupportRoutes(card),boardRequirement:boardRequirement(card),trainerTargetRequirement:targetRequirement,ownerRequirement:owner,copyRoutes:copyRoutes(card),exhaustionRoutes:exhaustionRoutes(card),denialRoutes:denialRoutes(card),spreadRoutes:spreadRoutes(card),defensiveRoutes:defensiveRoutes(card),retreatPressure:retreatPressure(card),resourceRoutes:resourceRoutes(card),attackCosts,traits,evolvesFrom:card.evolvesFrom||null,roles:[...roles],inflicts:[...inflicts],payoffs:[...payoffs],energyTypes:[...energyTypes],stages:[...stages],sources:[...sources],conditionalTypes,activationEnergyTypes:[...activationEnergyTypes],conditionalAttackEnergyTypes:[...conditionalAttackEnergyTypes],requiredTeams:[...requiredTeams],preferredTeams:[...preferredTeams],requiresTools:[...requiresTools],conditionalInflicts:[...conditionalInflicts],basicEnergyTriggers:[...basicEnergyTriggers],requiredRecipientTraits:[...requiredRecipientTraits],requiredZoneTypes:[...requiredZoneTypes],requiredPartnerNames:[...requiredPartnerNames],requiredTrainerNames:[...requiredTrainerNames],optionalPartners:printedPartners(card),specialEnergyConditions:card.deckMeta?.specialEnergyConditions||[],specialEnergyPayoffs:[...specialEnergyPayoffs],specialEnergySearches:[...specialEnergySearches]});
   cache.set(card,result);return result;
  }
  // Audited Trainer engine contracts. Exact recipient, useful Energy type and
@@ -808,6 +843,7 @@
   score+=selectionScore(card,ctx,p.selectionRoutes);
   score+=modifierScore(card,ctx,p.modifierRoutes);
   score+=tradeoffScore(card,ctx,p.tradeoffRoutes);
+  score+=preservationScore(card,ctx,p.preservationRoutes);
   if(p.energyTypes.length)score+=8;
   if(p.preferredTeams.some(t=>ctx.teams?.has(t)))score+=15;
   // Printed top-five Pokémon selection deserves a place in evolution decks;
@@ -1217,5 +1253,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':(theme==='attack-copy'?'Attack copying':theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });
