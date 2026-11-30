@@ -81,7 +81,7 @@ test('Clear deck styling and Android, JS, and visible versions stay in sync',()=
  assert.match(version||'',/^0\.69\.\d+$/);
  const patch=Number(version.split('.').at(-1));
  assert.ok(patch>=153);
- assert.equal(Number(/versionCode (\d+)/.exec(gradle)?.[1]),6980+patch);
+ assert.equal(Number(/versionCode (\d+)/.exec(gradle)?.[1]),7000+patch);
  assert.ok(app.includes("window.__LUCKYDEX_BUILD='"+version+"'"));
  assert.ok(html.includes('id="titleBuildVersion">v'+version));
  assert.ok(html.includes('id="appBuildVersion">LUCKY DEX · v'+version));

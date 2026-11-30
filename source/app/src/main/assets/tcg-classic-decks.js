@@ -102,7 +102,7 @@ function analyzeDeck(cards,configured){
   missingEnergyTypes:ENERGY_TYPES.filter(type=>required.has(type)&&!types.includes(type)),
   suggestedAbilityEnergyTypes:possibleAbilityTypes};
 }
-function deckEnergyTypes(deck){return deck?.energyMode==='manual'?analyzeDeck(deck.cards||[],deck.energyTypes||[]).configuredEnergyTypes:analyzeDeck(deck?.cards||[]).recommendedEnergyTypes;}
+function deckEnergyTypes(deck){return ['manual','generated'].includes(deck?.energyMode)?analyzeDeck(deck.cards||[],deck.energyTypes||[]).configuredEnergyTypes:analyzeDeck(deck?.cards||[]).recommendedEnergyTypes;}
 function validateDraft(cards,rows,{requireFull=false}={}){
  const list=Array.isArray(cards)?cards.slice():[],errors=[],have=ownedMap(rows),counts=countCards(list);
  if(requireFull){const core=classic.validateDeck(list);errors.push(...core.errors);}else{
@@ -123,7 +123,7 @@ function edit(cards,id,delta,rows){
 }
 function newId(battle){let n=1;while(battle.decks.some(deck=>deck.id===`classic-${n}`))n++;return `classic-${n}`;}
 function saveDraft(state,draft,rows){
- const check=validateDraft(draft?.cards||[],rows,{requireFull:false});if(!check.ok)return {ok:false,errors:check.errors};const battle=ensureState(state),id=draft.id||newId(battle),cards=(draft.cards||[]).map(x=>classic.cardById(x)?.id||String(x||'')),energyMode=draft.energyMode==='manual'?'manual':'auto',energyTypes=energyMode==='manual'?analyzeDeck(cards,draft.energyTypes||[]).configuredEnergyTypes:analyzeDeck(cards).recommendedEnergyTypes;
+ const check=validateDraft(draft?.cards||[],rows,{requireFull:false});if(!check.ok)return {ok:false,errors:check.errors};const battle=ensureState(state),id=draft.id||newId(battle),cards=(draft.cards||[]).map(x=>classic.cardById(x)?.id||String(x||'')),energyMode=['manual','generated'].includes(draft.energyMode)?draft.energyMode:'auto',energyTypes=energyMode!=='auto'?analyzeDeck(cards,draft.energyTypes||[]).configuredEnergyTypes:analyzeDeck(cards).recommendedEnergyTypes;
  const saved={id,name:String(draft.name||'Classic Deck').trim().slice(0,40)||'Classic Deck',cards,energyMode,energyTypes,energyType:energyTypes[0]};const ready=readiness(saved,rows);saved.draft=!ready.ok;const index=battle.decks.findIndex(deck=>deck.id===id);if(index>=0)battle.decks[index]=saved;else battle.decks.push(saved);battle.activeDeckId=id;return {ok:true,deck:saved,readiness:ready};
 }
 function activeDeck(state,rows){const battle=ensureState(state),deck=battle.decks.find(item=>item?.id===battle.activeDeckId)||null;return deck&&readiness(deck,rows).ok?deck:null;}

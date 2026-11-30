@@ -112,6 +112,70 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-4",
+    "number": "4",
+    "name": "Budew",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/4.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/4_hires.png",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Itchy Pollen",
+        "cost": [],
+        "damage": "10",
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-7",
+    "number": "7",
+    "name": "Cottonee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/7.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/7_hires.png",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Triple Spin",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-9",
     "number": "9",
     "name": "Applin",
@@ -188,6 +252,50 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-16",
+    "number": "16",
+    "name": "Pyroar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/16.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/16_hires.png",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Litleo",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Mane",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Flame Tackle",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-18",
     "number": "18",
     "name": "Slowpoke",
@@ -225,6 +333,92 @@
         ],
         "damage": "30",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-24",
+    "number": "24",
+    "name": "Suicune",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/24.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/24_hires.png",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Overrun",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Aurora Beam",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-33",
+    "number": "33",
+    "name": "Espeon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/33.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/33_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psychic Assault",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30+",
+        "text": "This attack does 10 more damage for each damage counter on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Psy Bolt",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
       }
     ],
     "abilities": []

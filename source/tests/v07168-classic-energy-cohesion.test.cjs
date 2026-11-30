@@ -14,8 +14,8 @@ const exRows=allRows.filter(r=>['ex2','ex3'].includes(D.cardById(r.gameplayId)?.
 const names=r=>[...new Set(r.cards.map(D.cardById).filter(c=>c?.kind==='pokemon').map(c=>c.name))];
 function legal(r){assert.equal(r.ok,true,(r.errors||[]).join('; '));assert.equal(r.cards.length,30);assert.ok(D.validateDeck(r.cards).ok);assert.deepEqual(decks.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes,[]);}
 
-test('Regression: Grass/Fighting permitted types do not splash Volbeat into a Golem ex Fighting deck',()=>{
- const r=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Grass','Fighting'],focusCardId:'ex3-91',randomSeed:321});
+test('Explicit Fighting selection does not splash Volbeat into a Golem ex Fighting deck',()=>{
+ const r=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Fighting'],requireSelectedTypes:true,focusCardId:'ex3-91',randomSeed:321});
  legal(r);assert.deepEqual(r.energyTypes,['Fighting']);
  assert.ok(r.cards.includes('ex3-91'));assert.ok(!names(r).includes('Volbeat'));
  const b=core.createBattle({format:'classic',playerDeck:r.cards,opponentDeck:r.cards,playerEnergyTypes:r.energyTypes,opponentEnergyTypes:r.energyTypes,seed:41});
@@ -23,9 +23,9 @@ test('Regression: Grass/Fighting permitted types do not splash Volbeat into a Go
  assert.equal(b.sides.player.nextEnergyType,'Fighting');
 });
 
-test('Deliberate opt-in still allows a two-type Grass/Fighting Golem ex / Volbeat combination',()=>{
- const r=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Grass','Fighting'],allowMixedEnergy:true,focusCardId:'ex3-91',randomSeed:321});
- legal(r);assert.deepEqual(r.energyTypes,['Grass','Fighting']);assert.ok(names(r).includes('Volbeat'));
+test('Explicit Grass/Fighting selection requires both types in a Golem ex deck',()=>{
+ const r=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Grass','Fighting'],requireSelectedTypes:true,focusCardId:'ex3-91',randomSeed:321});
+ legal(r);assert.deepEqual(r.energyTypes,['Grass','Fighting']);assert.ok(names(r).includes('Volbeat'));assert.ok(['Grass','Fighting'].every(t=>r.cards.some(id=>D.cardById(id).kind==='pokemon'&&D.cardById(id).types.includes(t))));
 });
 
 test('Mandatory two-type attack costs are preserved even with mixed support turned off',()=>{
@@ -43,17 +43,17 @@ test('Random mono-type builds and CPU-type restrictions retain legal Energy supp
 });
 
 test('Classic optimiser evaluates Classic cards, prefers mono Energy and Pocket evaluation remains usable',()=>{
- const mono=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Grass','Fighting'],focusCardId:'ex3-91',randomSeed:321});
- const mixed=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Grass','Fighting'],allowMixedEnergy:true,focusCardId:'ex3-91',randomSeed:321});
+ const mono=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Fighting'],requireSelectedTypes:true,focusCardId:'ex3-91',randomSeed:321});
+ const mixed=builder.buildDeck(exRows,{sets:['ex2','ex3'],style:'random',types:['Grass','Fighting'],requireSelectedTypes:true,focusCardId:'ex3-91',randomSeed:321});
  const m=optimiser.evaluate(mono,'any','classic'),d=optimiser.evaluate(mixed,'any','classic');
  assert.ok(m.score>d.score,`${m.score} vs ${d.score}`);
  assert.ok(m.tempo>0,'Actual Classic Pokémon attacks must count towards Classic scoring');
  assert.ok(Number.isFinite(optimiser.evaluate({cards:[],energyTypes:['Lightning']},'any','pocket').score));
 });
 
-test('The user-facing builder exposes an opt-in mixed Energy toggle; all version labels agree',()=>{
+test('The user-facing builder treats every explicit type as required; all version labels agree',()=>{
  const ui=fs.readFileSync(path.join(A,'tcg-classic-deck-editor.js'),'utf8');
- assert.match(ui,/auto-mixed-energy/);assert.match(ui,/allowMixedEnergy:false/);assert.match(ui,/allowMixedEnergy:!!autoOptions\.allowMixedEnergy/);
+ assert.doesNotMatch(ui,/auto-mixed-energy/);assert.match(ui,/requireSelectedTypes:!extra\.cardId/);assert.match(ui,/Every selected Pokémon type must be represented/);
  const gradle=fs.readFileSync(path.resolve(__dirname,'../app/build.gradle'),'utf8');
  const version=gradle.match(/versionName '([^']+)'/)?.[1];assert.ok(version);assert.match(gradle,/versionCode \d+/);
  const app=fs.readFileSync(path.join(A,'app-v0167.js'),'utf8'),html=fs.readFileSync(path.join(A,'index.html'),'utf8');

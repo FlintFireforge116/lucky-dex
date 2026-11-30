@@ -665,7 +665,17 @@ function selectionReport(result,options={}){
 // original failure; a failed core is excluded from subsequent core choices,
 // never from the support/evolution pool. Nested legacy rescues cannot start
 // another outer retry loop.
+function selectedTypePool(pool,types){
+ if(!types.length)return pool;
+ const eligible=new Set(pool.filter(c=>c.kind==='pokemon'&&(c.types||[]).some(t=>types.includes(t))).map(c=>c.id));
+ const queue=pool.filter(c=>eligible.has(c.id));
+ const parents=new Map();for(const c of pool.filter(c=>c.kind==='pokemon'))for(const key of parentKeys(c.name)){if(!parents.has(key))parents.set(key,[]);parents.get(key).push(c);}
+ for(let i=0;i<queue.length;i++)for(const parent of parents.get(classicCardName(queue[i].evolvesFrom))||[]){if(!eligible.has(parent.id)){eligible.add(parent.id);queue.push(parent);}}
+ return pool.filter(c=>c.kind!=='pokemon'||eligible.has(c.id));
+}
 function buildDeck(rows,options={}){
+ const explicit=options.requireSelectedTypes===true?[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))]:[];
+ if(explicit.filter(t=>decks.ENERGY_TYPES.includes(t)).length>8)return fail('The Classic Energy Zone supports at most eight Basic Energy types.');
  const automatic=!options.focusCardId&&!options.cards?.length&&!options._coreRecoveryChild;
  const failures=[],failedKeys=new Set();
  const limit=automatic?4:1;
@@ -676,6 +686,14 @@ function buildDeck(rows,options={}){
    const opts={...options,_coreRecoveryChild:true,_failedCoreKeys:[...(options._failedCoreKeys||[]),...failedKeys]};
    if(i&&options.randomSeed!=null)opts.randomSeed=(Number(options.randomSeed)+9973*i)>>>0;
    result=buildDeckInternal(rows,opts,attempt);
+   if(result?.ok&&explicit.length){
+     const mons=result.cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
+     const missing=explicit.filter(t=>!mons.some(c=>(c.types||[]).includes(t)));
+     const permitted=new Set(selectedTypePool(mons,explicit).map(c=>c.id));
+     const outside=mons.filter(c=>!permitted.has(c.id));
+     if(missing.length||outside.length)result=fail(`Cannot satisfy selected Pokémon types: ${missing.length?'missing '+missing.join(' / '):'unselected Pokémon type'}. Change filters or available cards.`);
+     else if(!decks.analyzeDeck(result.cards,result.energyTypes).energyValid||decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes.length)result=fail('Cannot power all selected Pokémon with a legal Energy Zone.');
+   }
    if(result?.ok){
      if(failures.length)result.generationRecovery={attempts:i+1,failedCores:failures};
      if(!result.selectionReport)result.selectionReport=selectionReport(result,options);
@@ -694,7 +712,8 @@ function buildDeck(rows,options={}){
 }
 function buildDeckInternal(rows,options={},attempt={}){
  const rarityFocus=RARITY_FOCUS.some(r=>r.id===options.rarityFocus)?options.rarityFocus:'any',basicOnly=options.basicOnly===true,theme=CLASSIC_THEMES.some(t=>t.id===options.theme)?options.theme:'any';
- const style=options.style==='random'?'random':'competitive',owned=ownedMap(rows),allowedSets=(options.sets||SET_IDS).filter(s=>SET_IDS.includes(s)),scope=allowedSets.length?allowedSets:SET_IDS,pool=classic.CARDS.filter(c=>allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&c.id!=='swsh4-66'&&Number(owned.get(c.id)||0)>0),pokemonPool=pool.filter(c=>c.kind==='pokemon'),evolutionPool=pool.filter(c=>c.kind==='pokemon'||isEvolutionFossil(c));
+ const explicit=options.requireSelectedTypes===true?[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))]:[];
+ const style=options.style==='random'?'random':'competitive',owned=ownedMap(rows),allowedSets=(options.sets||SET_IDS).filter(s=>SET_IDS.includes(s)),scope=allowedSets.length?allowedSets:SET_IDS,pool=selectedTypePool(classic.CARDS.filter(c=>allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&c.id!=='swsh4-66'&&Number(owned.get(c.id)||0)>0),explicit),pokemonPool=pool.filter(c=>c.kind==='pokemon'),evolutionPool=pool.filter(c=>c.kind==='pokemon'||isEvolutionFossil(c));
  if(scope.length===1&&scope[0]==='sv7'&&!classic.SETS.find(s=>s.id==='sv7')?.complete)return fail('Stellar Crown is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='sv8'&&!classic.SETS.find(s=>s.id==='sv8')?.complete)return fail('Surging Sparks is partially implemented. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='sv8pt5'&&!classic.SETS.find(s=>s.id==='sv8pt5')?.complete)return fail('Prismatic Evolutions is partially implemented. Select another set alongside it.');
@@ -714,7 +733,9 @@ function buildDeckInternal(rows,options={},attempt={}){
 
  if([...pool].reduce((sum,c)=>sum+Math.min(c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4,owned.get(c.id)||0),0)<30)return fail('Not enough owned battle-ready Classic card copies to build a 30-card deck.');
  if(!pokemonPool.some(c=>c.stage==='Basic'))return fail('No owned battle-ready Basic Pokémon are available.');
- const requested=[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))].slice(0,2),requestedEnergy=requested.filter(t=>decks.ENERGY_TYPES.includes(t)),allowMixedEnergy=options.allowMixedEnergy===true,existing=Array.isArray(options.cards)?options.cards:[],random=rng(options.randomSeed),excluded=new Set(options.excludeArchetypes||[]);
+ const unavailable=explicit.filter(t=>!pokemonPool.some(c=>(c.types||[]).includes(t)&&(!basicOnly||c.stage==='Basic')));
+ if(unavailable.length)return fail(`No eligible owned Pokémon for selected types: ${unavailable.join(' / ')}.`);
+ const requested=explicit.length?explicit:[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))].slice(0,2),requestedEnergy=requested.filter(t=>decks.ENERGY_TYPES.includes(t)),allowMixedEnergy=explicit.length>1||options.allowMixedEnergy===true,existing=Array.isArray(options.cards)?options.cards:[],random=rng(options.randomSeed),excluded=new Set(options.excludeArchetypes||[]);
  // V-create requires five actual Benched Pokemon. LuckyDex Classic's default
  // three-slot Bench cannot satisfy it; only a saved deck with a five-slot
  // Bench stadium can deliberately use this print. Never auto-pick a dead core.
@@ -728,7 +749,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Rayquaza C LV.X explicitly costs Water + Psychic + Fighting. Only an
  // explicit focus on this printed card opts its Energy Zone into three
  // types; normal autobuild remains two-type by default.
- const maxEnergyTypes=scope.includes('pl3')&&['pl3-8','pl3-146'].includes(options.focusCardId)?3:2;
+ const maxEnergyTypes=explicit.length?8:scope.includes('pl3')&&['pl3-8','pl3-146'].includes(options.focusCardId)?3:2;
 
  let focus=classic.cardById(options.focusCardId);
  if(basicOnly&&focus?.kind==='pokemon'&&focus.stage!=='Basic')return fail(`${focus.name} is ${focus.stage} and cannot be used in Basic-only mode.`);
@@ -799,12 +820,12 @@ function buildDeckInternal(rows,options={},attempt={}){
   if(dual&&!all.includes(dual.energyType)&&all.length<2)all.push(dual.energyType);
   // If the player filters by a type that Dual Armor *grants*, we must be able
   // to attach its trigger Energy; just matching the name is not enough.
-  const matching= !requested.length||effectiveTypes(c).some(type=>requested.includes(type))||conditionalAttackTypes(c).some(type=>requested.includes(type))||((c.types||[]).includes('Colorless')&&line.some(member=>attackTypes(member).some(type=>requestedEnergy.includes(type))));
+  const matching= explicit.length?(c.types||[]).some(t=>explicit.includes(t)):!requested.length||effectiveTypes(c).some(type=>requested.includes(type))||conditionalAttackTypes(c).some(type=>requested.includes(type))||((c.types||[]).includes('Colorless')&&line.some(member=>attackTypes(member).some(type=>requestedEnergy.includes(type))));
   // A Dual Armor core must *actually* activate its second type. If an
   // explicit two-type filter leaves no slot, choose a different core.
   const activeMatch=!dual||all.includes(dual.energyType);
   return !!line.length&&required.length<=maxEnergyTypes&&all.length<=maxEnergyTypes&&matching&&activeMatch&&
-   (requestedEnergy.length!==2||required.every(type=>requestedEnergy.includes(type)))&&
+   (explicit.length||requestedEnergy.length!==2||required.every(type=>requestedEnergy.includes(type)))&&
    Object.entries(special).every(([sym,n])=>!n||(classic.cardById(SPECIAL_COST_CARDS[sym])?.battleEnabled&&allowedInSetPool(classic.cardById(SPECIAL_COST_CARDS[sym]),scope)&&Number(owned.get(SPECIAL_COST_CARDS[sym])||0)>=n));
  };
  // An explicitly focused Basic or Stage 1 remains a legal archetype even
@@ -920,7 +941,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Energy is available. Add it to the automatic Zone without introducing an
  // irrelevant third type or losing the attack's printed costs.
  for(const c of [...mainLine].reverse()){const type=abilityEnergy(c);if(type&&!selectedTypes.includes(type)&&selectedTypes.length<2)selectedTypes.push(type);}
- if(allowMixedEnergy&&requestedEnergy.length===2&&lineEnergy.every(t=>requestedEnergy.includes(t))){selectedTypes.splice(0,selectedTypes.length,...requestedEnergy);} 
+ if(!explicit.length&&allowMixedEnergy&&requestedEnergy.length===2&&lineEnergy.every(t=>requestedEnergy.includes(t))){selectedTypes.splice(0,selectedTypes.length,...requestedEnergy);} 
  if(!selectedTypes.length){const ownType=requestedEnergy[0]||(main.deckMeta?.preferredEnergyTypes||[]).find(t=>decks.ENERGY_TYPES.includes(t))||(main.types||[]).find(t=>decks.ENERGY_TYPES.includes(t));if(ownType)selectedTypes.push(ownType);}
  if(!selectedTypes.length)selectedTypes.push('Fighting');
  if(strictCopy)copyAnchor=main;
@@ -1431,7 +1452,20 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(isEvolutionFossil(c)&&fossilEvolutionInDeck(c,cards))add(c,1);
    if(isFossilSupport(c)&&anyFossilEvolutionInDeck(cards))add(c,1);
  }
- const mainCopies=(mainLine.length>=2?3:4)-(compactTrainerCore?1:0);if(!addLine(mainLine,mainCopies)&&(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy))return fail(`Cannot assemble the full ${main.name} core under the selected constraints.`);
+ const mainCopies=(explicit.length>=4?2:mainLine.length>=2?3:4)-(compactTrainerCore?1:0);if(!addLine(mainLine,mainCopies)&&(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy))return fail(`Cannot assemble the full ${main.name} core under the selected constraints.`);
+ // Explicit editor selections are required coverage, not an OR filter.
+ // Reserve a complete playable line for each missing printed type before filler.
+ if(explicit.length>1){
+   const represented=t=>cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&(c.types||[]).includes(t);});
+   for(const wanted of explicit){
+     if(represented(wanted))continue;
+     const candidates=pokemonPool.filter(c=>(c.types||[]).includes(wanted)&&(!basicOnly||c.stage==='Basic')&&isEligible(c)&&matchesRarity(c,rarityFocus))
+       .map(c=>({c,line:familyLine(c,evolutionPool)})).filter(h=>h.line.length&&h.line.every(c=>room(c)>0||cards.includes(c.id))&&new Set([...selectedTypes,...familyEssentialTypes(h.line)]).size<=maxEnergyTypes)
+       .sort((a,b)=>(explicit.length>=4?20*(a.line.length-b.line.length):0)+standaloneScore(b.c)-standaloneScore(a.c)||a.c.id.localeCompare(b.c.id));
+     for(const {line} of candidates){const before=selectedTypes.slice();for(const t of familyEssentialTypes(line))if(!selectedTypes.includes(t))selectedTypes.push(t);if(addLine(line,1)&&represented(wanted))break;selectedTypes.splice(0,selectedTypes.length,...before);}
+     if(!represented(wanted))return fail(`Cannot include a playable ${wanted} Pokémon family with the selected filters.`);
+   }
+ }
  // Reserve the donor cards and a reachable discard outlet before filler.
  // The off-colour Basic donor is deliberately not an independent attacker.
  if(strictCopy){
@@ -2556,7 +2590,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  }
  const analysis=decks.analyzeDeck(cards),conditionalDual=requestedEnergy.length===2&&requestedEnergy.every(type=>conditionalAttackTypes(main).includes(type)),
   energyTypes=(main.pokemonEx&&main.stage==='Stage 2')||stage2Beneficiary||conditionalPayoffTypes.some(t=>selectedTypes.includes(t))||requestedEnergy.length===1||conditionalDual||lineEnergy.length>=2?selectedTypes.slice(0,maxEnergyTypes):(allowMixedEnergy&&requestedEnergy.length===2?requestedEnergy:neededTypes().length?analysis.recommendedEnergyTypes.slice(0,2):selectedTypes.slice(0,maxEnergyTypes));
- const finalEnergy=strictCopy?selectedTypes.slice(0,maxEnergyTypes):energyTypes.length?energyTypes:selectedTypes.slice(0,maxEnergyTypes);
+ const finalEnergy=explicit.length?[...new Set([...selectedTypes,...analysis.recommendedEnergyTypes])]:strictCopy?selectedTypes.slice(0,maxEnergyTypes):energyTypes.length?energyTypes:selectedTypes.slice(0,maxEnergyTypes);
  // Tiny Celebrations pools must never return an unpayable Energy plan.
  // Unfiltered builds may try an explicit pair; user filters stay unchanged.
  if(scope.length===1&&['cel25','cel25c'].includes(scope[0])&&decks.analyzeDeck(cards,finalEnergy).missingEnergyTypes.length){

@@ -23,7 +23,7 @@ function autoOptionsCopy(input){
  if(!input||typeof input!=='object')return null;
  const fields=['style','randomType','allowMixedEnergy','rarityFocus','basicOnly','theme','compareCandidates','playtestCandidates'];
  const value={};for(const key of fields)if(['string','boolean'].includes(typeof input[key]))value[key]=input[key];
- if(Array.isArray(input.types))value.types=input.types.filter(x=>typeof x==='string').slice(0,2);
+ if(Array.isArray(input.types))value.types=[...new Set(input.types.filter(x=>typeof x==='string'))];
  if(Array.isArray(input.sets))value.sets=input.sets.filter(x=>typeof x==='string').slice(0,100);
  return value;
 }

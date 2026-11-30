@@ -1339,7 +1339,7 @@
     const name=opponent?.name||'Base Set';
     return classicOpponents.DECK_LEVELS.includes(opponent?.deckDifficulty)?`${opponent.deckDifficulty} · ${name}`:name;
   }
-  function startClassicBattle(cards,practice){
+  function startClassicBattle(cards,practice,configuredEnergyTypes){
     if(!practice&&!classicOpponentConfig().sets.length){toast('Choose at least one opponent expansion first.');return;}
     clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
     battleHandReveal=null;const playerCards=Array.isArray(cards)?cards.slice():[];
@@ -1352,7 +1352,7 @@
     currentClassicOpponent=practice?{name:'Base Set loaner',type:'Fighting'}:opponent;
     currentChallenge={id:practice?'classic-base1-loaner':`classic-base1-${opponent.type.toLowerCase()}-${opponent.archetypeKey}`,name:practice?'Base Set Loaner Battle':`Random ${opponent.name}`,difficulty:classicOpponents.TACTICAL_LEVEL,deckDifficulty:practice?null:opponent.deckDifficulty,randomPool:false,format:'classic'};
     currentPractice=!!practice||sandboxMode;currentClassic=true;currentPlayerDeck=playerCards.slice();currentDeckAppearance=null;currentTestSetup=null;resultInfo=null;cpuPending=false;battleInspect=null;battleOverlay=null;battleEvent='';setBattleLive(true);
-    currentPlayerEnergyTypes=classicDecks.analyzeDeck(playerCards).recommendedEnergyTypes;
+    currentPlayerEnergyTypes=practice||!configuredEnergyTypes?classicDecks.analyzeDeck(playerCards).recommendedEnergyTypes:configuredEnergyTypes.slice();
     const opponentEnergyTypes=practice?classicDecks.analyzeDeck(opponentCards).recommendedEnergyTypes:opponent.energyTypes.slice();
     currentBattle=core.createBattle({format:'classic',playerDeck:playerCards,opponentDeck:opponentCards,seed:Date.now()>>>0,firstSide:Math.random()<.5?'player':'opponent',playerEnergyTypes:currentPlayerEnergyTypes,opponentEnergyTypes,manualPlayerSetup:true,playerBirthday:classicBirthday.player,opponentBirthday:classicBirthday.opponent});
     classicBirthday={player:false,opponent:false};
@@ -1467,7 +1467,7 @@
   }
 
   function startOwned(){const deck=activeDeck();if(!deck){toast('Build and save a legal owned deck first.');return;}currentDeckAppearance={...deck,preferredPrints:{...deck.preferredPrints},_ownedRows:ownedRows()};startBattle(deck.cards,false,decks.deckEnergyTypes(deck));}
-  function startClassicOwned(){const deck=classicActiveDeck();if(!deck){toast('Build and save a battle-ready 30-card Classic deck first.');return;}startClassicBattle(deck.cards,false);}
+  function startClassicOwned(){const deck=classicActiveDeck();if(!deck){toast('Build and save a battle-ready 30-card Classic deck first.');return;}startClassicBattle(deck.cards,false,classicDecks.deckEnergyTypes(deck));}
   function openBuilder(prefill){
     setBattleLive(false);setScreen('builder');
     root.document.body.classList.add('tcgp-deck-editing');
@@ -1589,7 +1589,7 @@
     if(action==='battle-owned')return startOwned();
     if(action==='practice'){currentDeckAppearance=null;return startBattle(decks.LOANER_PLAYER_DECK,true);}
     if(action==='home')return renderHome();
-    if(action==='rematch'){if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
+    if(action==='rematch'){if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode,currentPlayerEnergyTypes);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
     if(action==='inspect-card'){
       battlePokemonActionSpec=null;battleInspect=buildInspectSpec(btn.dataset.side,btn.dataset.zone,btn.dataset.index,btn.dataset.toolIndex);battleOverlay='inspect';
       return renderBattle();
