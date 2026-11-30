@@ -3,7 +3,10 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const C=require('../app/src/main/assets/tcg-classic-battle-data.js'),S=require('../app/src/main/assets/tcg-deck-synergy.js');
 const c=C.cardById,mon=pred=>C.CARDS.find(p=>p.kind==='pokemon'&&p.battleEnabled&&pred(p)),basic=c('base1-58'),score=(id,cards,energy=[])=>S.trainerScore(c(id),S.context(cards,energy));
 test('audited conditional routes preserve all executable conditions and do not leak to Pocket',()=>{
- const cards=C.CARDS.filter(p=>p.battleEnabled&&p.deckEligible!==false&&S.modifierRoutes(p).some(r=>r.activation));assert.equal(cards.length,14);
+ const cards=C.CARDS.filter(p=>p.battleEnabled&&p.deckEligible!==false&&S.modifierRoutes(p).some(r=>r.activation));// Previously audited physical prints must remain present; later valid reprints may expand this inventory.
+ const expected='ex10-92 sm7-134 sm7-179 sm8-170 sm8-230 sm9-136 swsh11-157 swsh11-191 swsh11-206 sv6pt5-55 sv8-169 sv8-177 sv8-249 sv8-250 sv8pt5-95'.split(' ');
+ const actual=new Set(cards.map(p=>p.id));for(const id of expected)assert.ok(actual.has(id),`Missing audited modifier route: ${id}`);
+ assert.deepEqual(S.modifierRoutes(c('sv8pt5-95')),S.modifierRoutes(c('sv6pt5-55')));assert.equal(score('sv8pt5-95',[basic]),score('sv6pt5-55',[basic]));
  for(const p of cards){const r=S.modifierRoutes(p)[0];assert.equal(r.stat,p.effect.stat);assert.equal(r.amount,p.effect.amount);assert.equal(r.duration,p.effect.duration);assert.deepEqual(r.condition,p.effect.condition||null);assert.deepEqual(r.filter,p.effect.filter||{});assert.deepEqual(r.opponentFilter,p.effect.opponentFilter||null);assert.deepEqual(S.modifierRoutes({...p,battleFormat:'pocket'}),[]);assert.ok(S.metadata(p).roles.includes('modifier-support'));}
 });
 test('Solid Rage requires an attachable evolution and remains behind-on-Prizes only',()=>{
