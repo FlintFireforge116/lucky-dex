@@ -625,7 +625,8 @@
     const kos=log.filter(e=>e.type==='ko'&&e.side===foeOf(side));
     if(!kos.length)return 0;
     const awarded=kos.reduce((n,e)=>n+Math.max(0,Number(e.awarded)||0),0),enemy=next.sides[foeOf(side)];
-    return next.winner===side||(!enemy.active&&!enemy.bench.some(Boolean))||awarded>0&&awarded>=position.sides[side].prizes.length?1000:awarded;
+    const remaining=position.format==='classic'?position.sides[side].prizes.length:Math.max(1,Number(position.rules?.winPoints||position.rules?.pointsToWin||3)-Number(position.sides[side].points||0));
+    return next.winner===side||(!enemy.active&&!enemy.bench.some(Boolean))||awarded>0&&awarded>=remaining?1000:awarded;
   }
   function preserveClassicKnockout(state,side,legal,selected,position,level){
     if(state.format!=='classic'||state.phase!=='battle'||selected.type!=='evolve'||selected.target!=='active')return null;
@@ -686,8 +687,8 @@
   }
   // Use the actual engine to compare deterministic KO opportunities after a
   // legal paid retreat. Do not speculate through random retreats or menus.
-  function classicRetreatKnockout(state,side,legal,selected,position,level){
-    if(state.format!=='classic'||state.phase!=='battle'||!['retreat','attack','endTurn'].includes(selected.type))return null;
+  function classicRetreatKnockout(state,side,legal,selected,position,level,format='classic'){
+    if(state.format!==format||state.phase!=='battle'||!['retreat','attack','endTurn'].includes(selected.type))return null;
     const retreats=legal.filter(a=>a.type==='retreat');if(!retreats.length)return null;
     // Let the existing attachment policy finish charging before we abandon
     // an Active that may gain a better attack this turn.
@@ -744,8 +745,8 @@
   }
   const plainSwitch=e=>e?.type==='switch'&&e.side!=='opponent'&&!e.source&&!e.afterSuccess;
   const ownSwitchMenu=(s,side)=>s.phase==='effectChoice'&&s.pendingChoice?.originSide===side&&(!s.pendingChoice.selectionSide||s.pendingChoice.selectionSide===side)&&s.pendingChoice.kind==='switchBench'&&!s.pendingChoice.special&&plainSwitch(s.pendingChoice.effect);
-  function investment(slot){
-    return attachedCount(slot)+Math.max(0,(slot?.stack?.length||1)-1)*2+(slot?.tool?1:0)+(slot?.extraTools?.length||0)+Math.max(0,data.CLASSIC.prizeValue(data.cardById(slot?.cardId))-1)*2;
+  function investment(slot,format='classic'){
+    return attachedCount(slot)+Math.max(0,(slot?.stack?.length||1)-1)*2+(slot?.tool?1:0)+(slot?.extraTools?.length||0)+Math.max(0,(format==='classic'?data.CLASSIC.prizeValue(data.cardById(slot?.cardId)):Number(data.cardById(slot?.cardId)?.points||1))-1)*2;
   }
   function defensiveSwitchOutcome(view,side,next,baseline,level){
     if(!deterministicStep(view,next)||next.phase!=='battle'||next.activeSide!==side)return null;
@@ -756,13 +757,13 @@
     const spent=Math.max(0,attachedCount(old)-attachedCount(saved));
     // A sacrificial pivot must preserve significantly more investment AND
     // never offer extra Prizes; do not throw away a developed backup.
-    if(risk>0&&(investment(saved)<investment(incoming)+2||risk===baseline&&spent>1))return null;
+    if(risk>0&&(investment(saved,view.format)<investment(incoming,view.format)+2||risk===baseline&&spent>1))return null;
     if(risk===baseline&&risk===0)return null;
-    if(risk===baseline&&investment(saved)<=investment(incoming)+1)return null;
-    return {risk,score:(baseline===1000?10000:baseline*100)-risk*100+Math.min(20,investment(saved)-investment(incoming))-spent*3};
+    if(risk===baseline&&investment(saved,view.format)<=investment(incoming,view.format)+1)return null;
+    return {risk,score:(baseline===1000?10000:baseline*100)-risk*100+Math.min(20,investment(saved,view.format)-investment(incoming,view.format))-spent*3};
   }
-  function classicDefensiveSwitch(state,side,legal,selected,level){
-    if(state.format!=='classic'||state.phase!=='battle'||!['attack','endTurn','retreat','trainer'].includes(selected.type))return null;
+  function classicDefensiveSwitch(state,side,legal,selected,level,format='classic'){
+    if(state.format!==format||state.phase!=='battle'||!['attack','endTurn','retreat','trainer'].includes(selected.type))return null;
     if(selected.type==='trainer'&&!plainSwitch(data.cardById(selected.cardId)?.effect))return null;
     if(legal.some(a=>a.type==='attach'||a.type==='attachSpecial'))return null;
     const candidates=legal.filter(a=>a.type==='retreat'||a.type==='trainer'&&plainSwitch(data.cardById(a.cardId)?.effect));
@@ -787,8 +788,8 @@
     }
     return routes.sort((a,b)=>b.score-a.score)[0]?.a||null;
   }
-  function classicDefensiveSwitchChoice(state,side,legal,level){
-    if(state.format!=='classic'||!ownSwitchMenu(state,side)||state.pendingChoice.resume!=='trainer')return null;
+  function classicDefensiveSwitchChoice(state,side,legal,level,format='classic'){
+    if(state.format!==format||!ownSwitchMenu(state,side)||state.pendingChoice.resume!=='trainer')return null;
     const view=defensivePosition(state,side),outcomes=[];
     // The Trainer is already paid. Resolve the actual legal menu and prefer
     // an immediate KO first, then survival/low Prize exposure. Do not infer
@@ -800,7 +801,7 @@
       const risk=visibleReplyRisk(next,side,level);
       if(risk==null)continue;
       const incoming=next.sides[side].active;
-      outcomes.push({a,ko,risk,score:ko*10000-risk*100-Math.min(20,investment(incoming))});
+      outcomes.push({a,ko,risk,score:ko*10000-risk*100-Math.min(20,investment(incoming,view.format))});
     }
     if(!outcomes.length||!outcomes.some(x=>x.ko>0||x.risk>0))return null;
     return outcomes.sort((a,b)=>b.score-a.score)[0].a;
@@ -884,7 +885,11 @@
   }
   function pocketSequenceSelection(state,side,legal,selected,position,level){
     const accelerated=pocketPreferAcceleration(state,side,legal,selected);
-    return pocketSequenceBefore(state,side,legal,accelerated,position,level)||accelerated;
+    if(state.format!=='pocket'||level!==3)return pocketSequenceBefore(state,side,legal,accelerated,position,level)||accelerated;
+    const view=position||publicPosition(state,side);
+    const offensive=classicRetreatKnockout(state,side,legal,accelerated,view,level,'pocket')||accelerated;
+    const defensive=classicDefensiveSwitch(state,side,legal,offensive,level,'pocket')||offensive;
+    return pocketSequenceBefore(state,side,legal,defensive,view,level)||defensive;
   }
   // Random Battle's difficulty describes the opponent roster, not its intelligence.
   // Raw engine fixtures, the human side and fixed Solo challenges retain explicit levels.
@@ -923,6 +928,7 @@
     });
     if(!legal.length)return null;
     const pocketChoice=pocketAccelerationChoice(state,side,legal);if(pocketChoice)return pocketChoice;
+    if(state.format==='pocket'&&state.phase==='effectChoice'&&tacticalDifficulty(state,side,difficulty)==='Expert'){const pivot=classicDefensiveSwitchChoice(state,side,legal,3,'pocket');if(pivot)return pivot;}
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};

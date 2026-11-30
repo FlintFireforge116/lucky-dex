@@ -244,8 +244,8 @@
     if(entry.type==='xy6SkyFieldLeft')return'Sky Field left play — discard Benched Pokémon down to five';
     if(entry.type==='xy6SkyFieldBenchDiscard')return`${entry.side==='player'?'You':'CPU'} discarded ${cardName(entry.cardId)} and all attached cards (Sky Field)`;
     if(entry.type==='promote')return`${who} promoted ${cardName(entry.cardId)} to Active`;
-    if(entry.type==='sleepCheck')return`${who==='You'?'Your':'CPU'} Pokémon ${entry.woke?'woke up':'is still Asleep'} after the Sleep coin flip`;
-    if(entry.type==='coin'&&entry.reason==='Dream Garden')return`Dream Garden · ${entry.heads?'HEADS — no new Sleep':'TAILS — Active Pokémon fell Asleep'}`;
+    if(entry.type==='sleepCheck')return`${who==='You'?'Your':'CPU'} Pokémon ${entry.woke?'woke up':'is still Asleep'} after ${Number(entry.coins||1)===2?'two Sleep coin flips':'the Sleep coin flip'}`;
+    if(entry.type==='benchDamage')return`${cardName(entry.targetCardId||entry.cardId)} took ${Number(entry.amount||0)} Bench damage`;
     if(entry.type==='endTurn')return`${who} ended the turn`;
     return'';
   }
@@ -264,12 +264,12 @@
       const moltresResult=moltresCoin?(moltresCoin.results?.[0]?' · HEADS — Fire Energy kept':moltresCoin.outcome==='discarded'?' · TAILS — Fire Energy discarded':' · TAILS — no Fire Energy to discard'):'';
       return actionEventText(attack)+flips+moltresResult+(ko?` · KO ${cardName(ko.cardId)}`:'');
     }
+    const benchHits=added.filter(entry=>entry.type==='benchDamage'&&Number(entry.amount||0)>0);if(benchHits.length)return benchHits.map(actionEventText).join(' · ');
     const preferred=[...added].reverse().find(entry=>['setupActive','setupBench','bench','legendBench','evolve','trainer','ability','attach','attachSpecial','retreat','promote'].includes(entry.type));
     if(preferred)return actionEventText(preferred);
     if(action.type==='endTurn'){
       const checks=added.filter(entry=>entry.type==='sleepCheck');
-      const garden=added.find(entry=>entry.type==='coin'&&entry.reason==='Dream Garden');
-      const notices=[...checks.map(actionEventText),...(garden?[actionEventText(garden)]:[])];
+      const notices=checks.map(actionEventText);
       return notices.length?notices.join(' · '):actionEventText({type:'endTurn',side});
     }
     if(action.type==='effectChoice')return `${side==='player'?'You':'CPU'} selected ${actionLabel(action,currentBattle,side).replace(/^CHOOSE\s*/,'')}`;

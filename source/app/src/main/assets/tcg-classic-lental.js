@@ -92,7 +92,7 @@ const FLORIO_EXTRA=Object.freeze({
     {name:'Powder Wings',cost:'C',damage:0,effect:{type:'status',target:'opponentActive',status:'poison',amount:30}},
     {name:'Hurricane',cost:'CCCC',damage:120,effect:{type:'sequence',effects:[{type:'discardTop',side:'self',amount:1},{type:'discardTop',side:'opponent',amount:1}]}}]},
   108:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'In LuckyDex Classic30, each player may have 5 Benched Pokémon while Florio Dam is in play. Excess Benched Pokémon are discarded when it leaves play.'},
-  109:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'At the start of each player turn, flip a coin. On tails, that player’s Active Pokémon is Asleep.'},
+  109:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'If a Pokémon is Asleep, its owner flips 2 coins instead of 1 for this Special Condition between turns. If either of them is tails, that Pokémon is still Asleep.'},
   111:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'Each Basic Pokémon in play has its Retreat Cost reduced by 1.'},
   112:{trainerType:'Stadium',effect:{type:'noop'},printedRules:'Prevent all attack damage dealt to Benched Pokémon, for both players.'},
   113:{trainerType:'Stadium',effect:{type:'stadiumAction',effect:{type:'heal',target:'selfAll',filter:{subtype:['Grass','Psychic']},amount:30}},printedRules:'Once each turn, a player may heal 30 from each of their Grass and Psychic Pokémon.'},

@@ -24,7 +24,7 @@
  const statusAlias={sleep:'sleep',asleep:'sleep',poison:'poison',poisoned:'poison',burn:'burn',burned:'burn',paralyze:'paralysis',paralyzed:'paralysis',paralysis:'paralysis',confusion:'confusion',confused:'confusion'};
  const getStatus=s=>statusAlias[normalize(s)]||'';
  const extra={
-  'SNAPFLORIO-109':{inflicts:['sleep'],roles:['disruption']},
+  'SNAPFLORIO-109':{payoffs:['sleep'],roles:['disruption']},
   'SNAPFOUNJA-080':{energyTypes:['Grass','Darkness'],roles:['energy']},
   'SNAPFOUNJA-076':{energyTypes:['Grass','Psychic'],roles:['energy']},
   'SNAPFOUNJA-078':{energyTypes:['Water'],roles:['retreat']},

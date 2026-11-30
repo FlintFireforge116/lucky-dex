@@ -7,7 +7,7 @@ const cr=C.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false).map(c=>({gam
 const pr=P.CARDS.filter(c=>c.battleEnabled&&!c.loaner&&c.kind!=='energy').map(c=>({gameplayId:c.id,quantity:2}));
 const names=(deck,data)=>deck.cards.map(data.cardById).filter(Boolean);
 test('rule-derived metadata distinguishes Sleep enablers, payoff and unrelated status',()=>{
- assert.ok(S.metadata(C.cardById('SNAPFLORIO-109')).inflicts.includes('sleep'));
+ assert.ok(S.metadata(C.cardById('SNAPFLORIO-109')).payoffs.includes('sleep'));assert.ok(!S.metadata(C.cardById('SNAPFLORIO-109')).inflicts.includes('sleep'));
  assert.ok(S.metadata(P.cardById('A1-125')).inflicts.includes('sleep'));
  assert.ok(!S.metadata(P.cardById('P-A-049')).inflicts.includes('sleep'),'self Sleep is not an offensive enabler');
  assert.equal(S.matchesTheme(C.cardById('base1-91'),'sleep'),false);
@@ -20,12 +20,12 @@ test('off-type Stadiums/Tools are hard rejected, while generic draw cards remain
  ctx=S.context([C.cardById('sv1-73')],['Lightning'],'any');
  assert.ok(Number.isFinite(S.trainerScore(C.cardById('sv1-170'),ctx)));
 });
-test('Classic Sleep strategy contains Sleep Pokémon and Dream Garden, with no useless Stadiums',()=>{
+test('Classic Sleep strategy contains Sleep Pokémon, supports Dream Garden and avoids useless Stadiums',()=>{
  const r=CB.buildDeck(cr,{theme:'sleep',style:'competitive',randomSeed:321});assert.equal(r.ok,true,r.errors?.join(' '));
  assert.ok(CD.validateDraft(r.cards,cr,{requireFull:true}).ok);
  const cards=names(r,C),ctx=S.context(cards,r.energyTypes,'sleep');
  assert.ok(cards.some(c=>c.kind==='pokemon'&&S.metadata(c).inflicts.includes('sleep')));
- assert.ok(cards.some(c=>c.id==='SNAPFLORIO-109'));
+ const garden=C.cardById('SNAPFLORIO-109');assert.ok(S.trainerScore(garden,ctx)>0);assert.equal(S.trainerScore(garden,S.context([C.cardById('base1-2')],['Water'],'sleep')),-Infinity);
  assert.ok(cards.filter(c=>c.trainerType==='Stadium').every(c=>S.trainerScore(c,ctx)>-Infinity));
  assert.equal(r.plan.dead.length,0);
 });

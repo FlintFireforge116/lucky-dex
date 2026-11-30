@@ -27,47 +27,16 @@ function rngStateFor(heads){
 function fixGarden(s){s.stadium={uid:'garden-stadium',cardId:'SNAPFLORIO-109',ownerSide:'player'};}
 function gardenFixture(){const s=battle();put(s,'player','SNAPFOUNJA-068');put(s,'opponent','SNAPFOUNJA-068');fixGarden(s);return s;}
 
-test('Dream Garden flips at start of opposing turn and tails sends their Active to Sleep',()=>{
-  const s=gardenFixture();s.rngState=rngStateFor(false);
-  C.endTurn(s);
-  assert.equal(s.activeSide,'opponent');
-  const flip=s.log.findLast(x=>x.type==='coin'&&x.reason==='Dream Garden');
-  assert.ok(flip);assert.equal(flip.side,'opponent');assert.equal(flip.heads,false);
-  assert.equal(s.sides.opponent.active.conditions.sleep,true);
-  assert.ok(s.log.some(x=>x.type==='status'&&x.reason==='Dream Garden'&&x.side==='opponent'));
-});
-
-test('Dream Garden heads leaves the new Active Pokémon awake',()=>{
-  const s=gardenFixture();s.rngState=rngStateFor(true);
-  C.endTurn(s);
-  const flip=s.log.findLast(x=>x.type==='coin'&&x.reason==='Dream Garden');
-  assert.equal(flip.heads,true);assert.ok(!s.sides.opponent.active.conditions?.sleep);
-});
-
-test('Dream Garden flips on either player turn, only while that Stadium is in play',()=>{
+test('Dream Garden never inflicts Sleep on awake Pokémon',()=>{
   const s=gardenFixture();s.rngState=rngStateFor(false);C.endTurn(s);
-  assert.equal(s.sides.opponent.active.conditions.sleep,true);
-  // Removing sleep before the test prevents its normal recovery flip from
-  // consuming the deterministic random stream.
-  delete s.sides.opponent.active.conditions.sleep;
-  s.rngState=rngStateFor(false);C.endTurn(s);
-  assert.equal(s.activeSide,'player');
-  assert.equal(s.sides.player.active.conditions.sleep,true);
-  assert.deepEqual(s.log.filter(x=>x.type==='coin'&&x.reason==='Dream Garden').map(x=>x.side),['opponent','player']);
-  s.stadium={uid:'replacement',cardId:'SNAPFOUNJA-080',ownerSide:'opponent'};
-  delete s.sides.player.active.conditions.sleep;
-  const before=s.log.filter(x=>x.type==='coin'&&x.reason==='Dream Garden').length;
-  C.endTurn(s);
-  assert.equal(s.log.filter(x=>x.type==='coin'&&x.reason==='Dream Garden').length,before);
+  assert.equal(s.activeSide,'opponent');assert.ok(!s.sides.opponent.active.conditions.sleep);assert.ok(!s.log.some(x=>x.type==='sleepCheck'));
 });
-
-test('Dream Garden does not impose any extra Sleep recovery coins',()=>{
-  const s=gardenFixture();s.sides.player.active.conditions.sleep=true;
-  s.rngState=rngStateFor(true);
-  C.endTurn(s);
-  const check=s.log.find(x=>x.type==='sleepCheck'&&x.side==='player');
-  assert.ok(check);assert.equal(check.coins,1);
+function rngPair(a,b){for(let n=1;n<100000;n++){const r={rngState:n};if((C.random(r)<.5)===a&&(C.random(r)<.5)===b)return n;}throw Error('no seed');}
+for(const side of ['player','opponent'])for(const flips of [[true,true],[true,false],[false,true],[false,false]])test(`Dream Garden ${side} ${flips}: two coins, only double heads wakes`,()=>{
+ const s=gardenFixture(),p=s.sides[side].active;p.conditions.sleep=true;s.rngState=rngPair(...flips);C.endTurn(s);
+ const check=s.log.find(x=>x.type==='sleepCheck'&&x.side===side);assert.equal(check.coins,2);assert.equal(check.woke,flips.every(Boolean));assert.equal(!!p.conditions.sleep,!flips.every(Boolean));
 });
+test('Replacing Dream Garden restores the normal one-coin check',()=>{const s=gardenFixture();s.stadium=null;s.sides.player.active.conditions.sleep=true;s.rngState=rngStateFor(true);C.endTurn(s);assert.equal(s.log.find(x=>x.type==='sleepCheck').coins,1);});
 
 function sporeFixture(energies){
   const s=battle(),ledian=put(s,'player','SNAPFOUNJA-010'),defender=put(s,'opponent','SNAPFOUNJA-055');
@@ -122,21 +91,9 @@ test('Spore Storm deals only its printed 40 base damage when no opposing Energy 
   assert.equal(defender.damage,40);
 });
 
-test('Playing Dream Garden does not instantly cause Sleep; the next player turn starts its flip',()=>{
+test('Playing Dream Garden from hand does not cause Sleep',()=>{
   const s=battle();put(s,'player','SNAPFOUNJA-068');put(s,'opponent','SNAPFOUNJA-068');
   s.sides.player.hand.push({uid:'dream-garden-hand',cardId:'SNAPFLORIO-109'});
-  const play=C.legalActions(s,'player').find(a=>a.type==='trainer'&&a.cardId==='SNAPFLORIO-109');
-  assert.ok(play,'Stadium can be played normally');
-  C.applyAction(s,'player',play);
-  assert.equal(s.stadium.cardId,'SNAPFLORIO-109');
-  assert.ok(!s.sides.player.active.conditions.sleep);
-  assert.ok(!s.log.some(e=>e.reason==='Dream Garden'));
-  s.rngState=rngStateFor(false);C.endTurn(s);
-  assert.equal(s.sides.opponent.active.conditions.sleep,true);
+  const play=C.legalActions(s,'player').find(a=>a.type==='trainer'&&a.cardId==='SNAPFLORIO-109');assert.ok(play);C.applyAction(s,'player',play);assert.equal(s.stadium.cardId,'SNAPFLORIO-109');C.endTurn(s);assert.ok(!s.sides.opponent.active.conditions.sleep);
 });
-
-test('Visible event messaging identifies Dream Garden Tails and Heads',()=>{
-  const ui=require(path.join(A,'tcgp-battle-ui.js'));
-  assert.match(ui.actionEventText({type:'coin',reason:'Dream Garden',heads:false,side:'player'}),/TAILS.*Asleep/);
-  assert.match(ui.actionEventText({type:'coin',reason:'Dream Garden',heads:true,side:'opponent'}),/HEADS.*no new Sleep/);
-});
+test('Visible event messaging describes two Sleep recovery coins',()=>{const ui=require(path.join(A,'tcgp-battle-ui.js'));assert.match(ui.actionEventText({type:'sleepCheck',coins:2,woke:false,side:'player'}),/still Asleep.*two Sleep coin flips/);});
