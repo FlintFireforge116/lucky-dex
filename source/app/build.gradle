@@ -1641,7 +1641,7 @@ tasks.register('auditGalarianGalleryForApk', Exec) {
 tasks.register('smokeGalarianGalleryForApk', Exec) {
     dependsOn tasks.named('auditGalarianGalleryForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'swsh12pt5gg', '--strict-smoke', '--no-write'
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'swsh12pt5gg', '--difficulty', 'Advanced', '--strict-smoke', '--no-write'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('smokeGalarianGalleryForApk')

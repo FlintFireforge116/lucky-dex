@@ -87,3 +87,16 @@ test('CLI flags and unknown set handling fail visibly instead of silently report
  assert.throws(()=>auditor.parseCli(['--unknown']),/Unknown flag/);
  assert.throws(()=>auditor.auditSet('not-a-set',{...opts,cpu:false}),/Unknown or empty/);
 });
+
+// Gallery-only Metal has no ordinary legal evolution line. General set coverage
+// explicitly uses Advanced; live lower-tier policy must remain enforced.
+test('Gallery Metal audit explicitly selects Advanced without escalating live lower tiers',()=>{
+ const set='swsh12pt5gg';
+ for(const seed of [3,17]){
+  for(const difficulty of ['Beginner','Intermediate']){const r=opp.generate({sets:[set],type:'Metal',seed,difficulty});assert.equal(r.ok,false);assert.match(r.error,new RegExp(difficulty));}
+  const r=opp.generate({sets:[set],type:'Metal',seed,difficulty:'Advanced'});assert.ok(r.ok,r.error);assert.equal(r.deckDifficulty,'Advanced');assert.ok(data.validateDeck(r.cards).ok);assert.ok(r.cards.every(id=>data.cardById(id).setId===set));
+ }
+ const lower=auditor.auditSet(set,{...opts,cpu:true,cpuDifficulty:'Intermediate'});assert.equal(lower.cpu.valid,14);assert.equal(lower.cpu.failures.length,2);assert.equal(lower.cpu.failures.filter(f=>f.type==='Metal').length,2);
+ const upper=auditor.auditSet(set,{...opts,cpu:true,cpuDifficulty:'Advanced'});assert.equal(upper.cpu.difficulty,'Advanced');assert.equal(upper.cpu.valid,16);assert.equal(upper.summary.errors,0);
+ assert.equal(auditor.parseCli(['--difficulty','Advanced']).cpuDifficulty,'Advanced');assert.throws(()=>auditor.parseCli(['--difficulty','invalid']),/--difficulty/);
+});

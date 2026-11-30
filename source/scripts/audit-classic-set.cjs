@@ -14,6 +14,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
 const CONTRACT=require('../data/classic-card-audit-contract.json');
+const CPU_DIFFICULTIES=['Beginner','Intermediate','Advanced','Expert'];
 const DEFAULT_TYPES=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal'];
 const ENERGY_CODES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'};
 const RE_PLAUSIBLE_PURE_DAMAGE=/^\s*(?:(?:this )?attack (?:does|is)|deal(?:s)? )?\d+\s*damage\.?\s*$/i;
@@ -33,11 +34,12 @@ function walkEffects(v,callback,seen=new Set()){
  }
 }
 function parseCli(argv){
- const args={set:CONTRACT.defaultSetId||'dp2',all:false,cpu:true,smoke:false,strictSmoke:false,write:true,out:null,help:false};
+ const args={set:CONTRACT.defaultSetId||'dp2',all:false,cpu:true,cpuDifficulty:'Intermediate',smoke:false,strictSmoke:false,write:true,out:null,help:false};
  for(let i=0;i<argv.length;i++){
   const a=argv[i];
   if(a==='--set'){if(!argv[i+1])throw Error('--set needs a set id');args.set=argv[++i].toLowerCase();}
   else if(a==='--all')args.all=true;
+  else if(a==='--difficulty'){const d=argv[++i];if(!CPU_DIFFICULTIES.includes(d))throw Error('--difficulty requires Beginner, Intermediate, Advanced or Expert');args.cpuDifficulty=d;}
   else if(a==='--cpu')args.cpu=true;
   else if(a==='--no-cpu')args.cpu=false;
   else if(a==='--smoke')args.smoke=true;
@@ -71,7 +73,7 @@ function findUnimplementedEffect(effect){
  return reasons;
 }
 function auditSet(setId, context){
- const {data,fx,opponents,core,testIndex=[],smoke=false,cpu=true,engineText=''}=context;
+ const {data,fx,opponents,core,testIndex=[],smoke=false,cpu=true,cpuDifficulty='Intermediate',engineText=''}=context;
  const cards=data.CARDS.filter(c=>String(c.setId||'').toLowerCase()===setId.toLowerCase());
  if(!cards.length)throw Error(`Unknown or empty Classic set "${setId}"`);
  const findings=[];
@@ -175,13 +177,13 @@ function auditSet(setId, context){
  for(const id of seen)if(duplicateIds.get(id)!==1)emit('error','C-AUDIT-001',id,'Globally ambiguous card ID (more than one registry entry).');
  let cpuResult=null;
  if(cpu){
-  cpuResult={attempted:0,valid:0,skipped:[],failures:[]};
+  cpuResult={difficulty:cpuDifficulty,attempted:0,valid:0,skipped:[],failures:[]};
   for(const type of DEFAULT_TYPES)for(const seed of [3,17]){
    cpuResult.attempted++;
    try{
-    const build=opponents.generate({sets:[setId],type,seed});
-    const problems=!build?.ok?[String(build?.reason||'builder did not return a deck')]:[];
-    if(build?.ok){if(build.cards?.length!==30)problems.push(`Expected 30 cards, got ${build.cards?.length}`);const validation=data.validateDeck(build.cards);if(validation?.errors?.length)problems.push(...validation.errors.map(String));}
+    const build=opponents.generate({sets:[setId],type,seed,difficulty:cpuDifficulty});
+    const problems=!build?.ok?[String(build?.error||build?.reason||'builder did not return a deck')]:[];
+    if(build?.ok){if(build.deckDifficulty!==cpuDifficulty)problems.push(`Expected ${cpuDifficulty}, got ${build.deckDifficulty}`);if(build.cards?.length!==30)problems.push(`Expected 30 cards, got ${build.cards?.length}`);const validation=data.validateDeck(build.cards);if(validation?.errors?.length)problems.push(...validation.errors.map(String));}
     if(problems.length){
       const supported=cards.some(c=>c.kind==='pokemon'&&c.battleEnabled&&c.deckEligible!==false&&(c.types||[]).includes(type));
       if(!build?.ok&&!supported)cpuResult.skipped.push({type,seed,reason:'No '+type+' Pokémon in this set'});
@@ -189,7 +191,7 @@ function auditSet(setId, context){
     }else cpuResult.valid++;
    }catch(error){cpuResult.failures.push({type,seed,problems:[String(error.message||error)]});}
   }
-  for(const f of cpuResult.failures)emit(isFullSet?'error':'review','C-AUDIT-005',null,`CPU ${f.type} seed ${f.seed}: ${f.problems.join('; ')}`);
+  for(const f of cpuResult.failures)emit(isFullSet?'error':'review','C-AUDIT-005',null,`CPU ${cpuDifficulty} ${f.type} seed ${f.seed}: ${f.problems.join('; ')}`);
  }
  let smokeResult=null;
  if(smoke&&core)smokeResult=runSmokes(cards,{data,core,opponents});
@@ -422,7 +424,7 @@ function toMarkdown(report){
  '',`**Source contract:** \`${report.contract}\`.`,
  '', '## Mechanical risk inventory', '', '| Category | Cards needing scenarios |','|---|---:|',
  ...Object.entries(s.risks).map(([k,v])=>`| ${k} | ${v} |`),
- '', '## Generated CPU decks','',report.cpu?`${report.cpu.valid}/${report.cpu.attempted} legal 30-card decks; ${(report.cpu.skipped||[]).length} explicitly unsupported type/seed combinations, ${report.cpu.failures.length} failures.`:'Not requested.',
+ '', '## Generated CPU decks','',report.cpu?`${report.cpu.valid}/${report.cpu.attempted} legal 30-card decks (${report.cpu.difficulty}); ${(report.cpu.skipped||[]).length} explicitly unsupported type/seed combinations, ${report.cpu.failures.length} failures.`:'Not requested.',
  '', '## Synthetic battle action checks','',report.smoke?`${report.smoke.executed}/${report.smoke.attempted} actions executed; ${report.smoke.skipped} skipped (not necessarily defects); ${report.smoke.failures.length} scenario exceptions/unresolved choices.`:'Not requested (run with --smoke).',
  '', '## Definite failures and warnings',''];
  const high=report.findings.filter(f=>f.severity!=='review');
@@ -446,7 +448,7 @@ function toMarkdown(report){
 }
 function runCli(argv){
  const args=parseCli(argv);
- if(args.help){process.stdout.write('Usage: node scripts/audit-classic-set.cjs [--set dp2 | --all] [--smoke | --strict-smoke] [--no-cpu] [--out path] [--no-write]\n');return 0;}
+ if(args.help){process.stdout.write('Usage: node scripts/audit-classic-set.cjs [--set dp2 | --all] [--smoke | --strict-smoke] [--no-cpu] [--difficulty Beginner|Intermediate|Advanced|Expert] [--out path] [--no-write]\n');return 0;}
  const data=require('../app/src/main/assets/tcg-classic-battle-data');
  const fx=require('../app/src/main/assets/tcgp-battle-effects');
  const opp=require('../app/src/main/assets/tcg-classic-opponents');
@@ -463,7 +465,7 @@ function runCli(argv){
  }
  const reports=[];
  for(const id of ids){
-  const report=auditSet(id,{data,fx,opponents:opp,core,testIndex,engineText,setDefs,cpu:args.cpu,smoke:args.smoke});
+  const report=auditSet(id,{data,fx,opponents:opp,core,testIndex,engineText,setDefs,cpu:args.cpu,cpuDifficulty:args.cpuDifficulty,smoke:args.smoke});
   reports.push(report);
   if(args.write){
    const prefix=args.out?path.resolve(args.out):path.join(ROOT,'generated',`classic-audit-${id}`);
@@ -472,7 +474,9 @@ function runCli(argv){
    fs.writeFileSync(prefix+'.md',toMarkdown(report));
   }
   const s=report.summary;
-  process.stdout.write(`${id}: ${s.counts.enabled}/${s.total} enabled | ${s.errors} errors | ${s.warnings} warnings | ${s.reviewFlags} review | ${s.withStaticTestMentions} IDs in tests${report.cpu?` | CPU ${report.cpu.valid}/${report.cpu.attempted}`:''}${report.smoke?` | smokes ${report.smoke.executed}/${report.smoke.attempted} (${report.smoke.skipped} skipped)` : ''}\n`);
+  // CI uses --no-write: include the actual failing fixture in its console log.
+  for(const finding of report.findings.filter(f=>f.severity==='error'))console.error(`${id} [${finding.rule}] ${finding.cardId||'SET'}: ${finding.message}`);
+  process.stdout.write(`${id}: ${s.counts.enabled}/${s.total} enabled | ${s.errors} errors | ${s.warnings} warnings | ${s.reviewFlags} review | ${s.withStaticTestMentions} IDs in tests${report.cpu?` | CPU ${report.cpu.valid}/${report.cpu.attempted} (${report.cpu.difficulty})`:''}${report.smoke?` | smokes ${report.smoke.executed}/${report.smoke.attempted} (${report.smoke.skipped} skipped)` : ''}\n`);
  }
  return reports.some(r=>r.summary.errors>0||(args.strictSmoke&&(r.smoke?.failures.length||r.smoke?.skipped||r.smoke?.executed!==r.smoke?.attempted||!r.smoke?.attempted||r.cpu?.failures.length)))?1:0;
 }
