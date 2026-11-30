@@ -249,6 +249,45 @@
     ]
   },
   {
+    "id": "sv9-8",
+    "number": "8",
+    "name": "Maractus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/8.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/8_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corner",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Exploding Needles",
+        "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, put 6 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-9",
     "number": "9",
     "name": "Karrablast",
@@ -2122,6 +2161,49 @@
     "abilities": []
   },
   {
+    "id": "sv9-64",
+    "number": "64",
+    "name": "N's Sigilyph",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/64.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/64_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psychic Sphere",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Victory Symbol",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you use this attack when you have exactly 1 Prize card remaining, you win this game."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-65",
     "number": "65",
     "name": "Oricorio",
@@ -3246,6 +3328,80 @@
     "abilities": []
   },
   {
+    "id": "sv9-95",
+    "number": "95",
+    "name": "Tyranitar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/95.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/95_hires.png",
+    "hp": 190,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Pupitar",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cracking Stomp",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Discard the top 2 cards of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Daunting Gaze",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent can't play any Item cards from their hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv9-96",
+    "number": "96",
+    "name": "N's Purrloin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/96.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/96_hires.png",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thieving Swipe",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Your opponent reveals their hand, and you choose a card you find there and put it on the bottom of their deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-97",
     "number": "97",
     "name": "N's Zorua",
@@ -3600,6 +3756,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-107",
+    "number": "107",
+    "name": "Magearna",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/107.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/107_hires.png",
+    "hp": 90,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Spike Draw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Draw 2 cards."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Auto Heal",
+        "text": "As long as this Pokémon is in the Active Spot, whenever you attach an Energy card from your hand to 1 of your Pokémon, heal 90 damage from that Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-108",
@@ -5173,6 +5368,45 @@
     "rules": [
       "Heal 60 damage from 1 of your Pokémon. If you healed any damage in this way, discard an Energy from that Pokémon.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv9-160",
+    "number": "160",
+    "name": "Maractus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv9/160.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/160_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corner",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Exploding Needles",
+        "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, put 6 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
     ]
   },
   {

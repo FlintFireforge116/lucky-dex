@@ -794,7 +794,7 @@
       state.log.push({type:'hgss4NaturalRemedy',side,targetUid:onlySource.uid});
     }
     if(state.format==='classic'&&event==='energyAttached'&&meta.fromHand&&onlySource){
-      const active=ss.active;if(active?.cardId==='sm4-78'&&!effects.abilitiesSuppressed(state,side,active,data.cardById)&&
+      const active=ss.active;if(data.cardById(active?.cardId)?.abilities?.some(a=>a.type==='passive'&&a.effect?.rule==='moomooMalt')&&!effects.abilitiesSuppressed(state,side,active,data.cardById)&&
          !effects.healingIsBlocked(state,onlySource,data.cardById)){const before=Number(onlySource.damage||0);onlySource.damage=Math.max(0,before-90);
         state.log.push({type:'sm4MoomooMalt',side,targetUid:onlySource.uid,healed:before-onlySource.damage});}
     }
