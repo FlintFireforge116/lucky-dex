@@ -104,14 +104,6 @@
     else if(handCard?.specialEnergy||handCard?.holonEnergyPokemon)after.specialEnergy.push(handCard?.holonEnergyPokemon?{...ref,provides:['ex11-21','ex11-22'].includes(handCard.id)?{Miracle:2}:{Colorless:1}}:ref);
     else return -100;
     const beforeEnergy=core.effectiveEnergy(state,side,slot),afterEnergy=core.effectiveEnergy(state,side,after);
-    const missing=pool=>Math.min(99,...attacks.map(attack=>{
-      const energy={...pool};let need=0;
-      for(const code of String(attack.cost||''))if(code!=='C'){
-        const type=effects.ENERGY_CODE[code];if(Number(energy[type]||0)>0)energy[type]--;else if(Number(energy.Miracle||0)>0)energy.Miracle--;else need++;
-      }
-      return need+Math.max(0,[...String(attack.cost||'')].filter(code=>code==='C').length-effects.totalEnergy(energy));
-    }));
-    const gain=missing(beforeEnergy)-missing(afterEnergy);
     // A slot that already uses its best attack gains little from gratuitous
     // Energy. Preserve useful Energy for the next attacker when possible.
     const active=action.target==='active',hasAttack=attacks.length>0;
@@ -134,7 +126,9 @@
       const current=(slot.specialEnergy||[]).filter(r=>r.cardId==='ex12-82').length;
       synergyBonus+=eligible?105-Math.min(2,current)*35:-20;
     }
-    const progress=state.format==='classic'?Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(state,side,slot,after)):gain*50;
+    // Both formats pay printed attack costs through the same engine.
+    // Pocket also needs to charge expensive attacks after a cheap move is ready.
+    const progress=Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(state,side,slot,after));
     return progress+(active?15:5)-effects.totalEnergy(beforeEnergy)*2+(hasAttack?4:-10)+synergyBonus;
   }
   // Audited fixed-type, one-unit acceleration. Unlike a manual attachment,

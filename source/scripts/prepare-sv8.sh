@@ -88,3 +88,5 @@ node --test tests/v07811-defensive-switch.test.cjs
 
 node --test tests/v07812-heldout-tier-audit.test.cjs tests/v07813-opening-readiness.test.cjs tests/v07814-readiness-battles.test.cjs tests/v07815-expert-opening.test.cjs tests/v07816-expert-opening-battles.test.cjs tests/v07817-selection-metadata.test.cjs tests/v07818-modifier-metadata.test.cjs tests/v07819-conditional-modifier.test.cjs tests/v07820-tradeoff-metadata.test.cjs tests/v07821-preservation-metadata.test.cjs tests/v07822-preservation-reprints.test.cjs tests/v07823-opponent-tier-eligibility.test.cjs tests/v07824-opponent-start-guard.test.cjs tests/v07825-board-recovery.test.cjs tests/v07826-specialised-partnerships.test.cjs tests/v07827-stadium-board-compatibility.test.cjs
 node --test tests/v06970-classic-competitive-synergy.test.cjs tests/v07203-optional-partners-energy-art.test.cjs tests/v07786-board-compatibility.test.cjs
+
+node --test tests/v07828-pocket-attachment-parity.test.cjs tests/v06920-tcgp-battle-solo-ai.test.cjs
