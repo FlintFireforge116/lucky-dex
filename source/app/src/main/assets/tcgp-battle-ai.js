@@ -173,6 +173,60 @@
     if(p.kind==='option'&&spec.from==='discard'&&e.stage==='source')return picks.find(a=>e.types?.[a.choiceOption]===spec.energyType)||null;
     return null;
   }
+  // Pocket generates Energy through explicit effects, not physical Energy cards.
+  // Score the actual legal recipient, never infer a favourable coin result.
+  function pocketAccelerationSpec(state,side,a){
+    const b=state.sides[side],source=slotFor(b,a.target,a.benchIndex);
+    let e=a.type==='ability'?abilityEffect(data.cardById(a.cardId),a.abilityIndex):a.type==='trainer'?data.cardById(a.cardId)?.effect:a.type==='attack'?data.cardById(a.attackCardId||b.active?.cardId)?.attacks?.[a.attackIndex]?.effect:null;
+    const direct=e?.type==='attachEnergy'&&!e.source&&!e.condition;
+    // Only the target ranking of these coin effects is deterministic.
+    if(e?.type==='coinUntilTails')e=e.effect;
+    else if(e?.type==='coinFlip'&&!e.tails)e=e.heads;
+    if(e?.type!=='attachEnergy'||e.source||e.condition||!e.energyType||!Number.isInteger(e.amount)||e.amount<1||e.amount>3)return null;
+    if(!['self','selfActive','selfBench','selfPokemon'].includes(e.target))return null;
+    const target=e.target==='self'?(a.type==='ability'?source:b.active):e.target==='selfActive'?b.active:
+      a.type==='trainer'?slotFor(b,a.target,a.benchIndex):a.effectTarget?slotFor(b,a.effectTarget,a.effectBenchIndex):a.type==='attack'&&a.target?slotFor(b,a.target,a.benchIndex):null;
+    if(!target||!effects.matchesFilter(data.cardById(target.cardId),e.filter,target,state,data.cardById))return null;
+    return {target,type:e.energyType,amount:e.amount,direct};
+  }
+  function pocketEnergyRecipientScore(state,side,p,type,amount=1){
+    if(!p||!type)return -Infinity;
+    // Score each actual unit against the updated hypothetical recipient, not
+    // the first unit repeatedly. A completed cheap attack must not conceal
+    // a more powerful attack or a visible evolution requirement.
+    let slot=p,total=0;
+    for(let i=0;i<amount;i++){
+      total+=accelerationTargetScore(state,side,slot,type);
+      slot={...slot,energy:{...slot.energy,[type]:Number(slot.energy?.[type]||0)+1}};
+    }
+    return total>0?total+(p===state.sides[side].active?5:0):0;
+  }
+  function pocketAccelerationChoice(state,side,legal){
+    const pending=state.pendingChoice,e=pending?.effect;
+    if(state.format!=='pocket'||state.phase!=='effectChoice'||pending?.originSide!==side||pending.kind!=='pokemon'||e?.type!=='distributeEnergy'||e.source!=='zone')return null;
+    const type=e.remainingTypes?.[0];if(typeof type!=='string')return null;
+    const b=state.sides[side],picks=legal.filter(a=>a.type==='effectChoice'&&!a.choiceSkip&&['active','bench'].includes(a.choiceTarget));
+    const score=a=>pocketEnergyRecipientScore(state,side,slotFor(b,a.choiceTarget,a.choiceBenchIndex),type);
+    picks.sort((a,b)=>score(b)-score(a));
+    // Never invent a recipient or skip a mandatory allocation. Re-score on
+    // each actual menu, including distinct-target restrictions and real heads.
+    return picks[0]||null;
+  }
+  function pocketPreferAcceleration(state,side,legal,selected){
+    if(state.format!=='pocket'||state.phase!=='battle'||!selected)return selected;
+    const value=a=>{const spec=pocketAccelerationSpec(state,side,a);return spec?pocketEnergyRecipientScore(state,side,spec.target,spec.type,spec.amount):-Infinity;};
+    if(['attack','endTurn'].includes(selected.type)){
+      // Only pure, non-turn-ending, once-per-turn generation is safe to move
+      // before an attack. Do not advance Giratina's turn-ending sequence.
+      const ready=legal.filter(a=>a.type==='ability'&&pocketAccelerationSpec(state,side,a)?.direct&&
+        (data.cardById(a.cardId)?.abilities||[])[Number(a.abilityIndex||0)]?.oncePerTurn===true&&value(a)>0);
+      ready.sort((a,b)=>value(b)-value(a));if(ready.length)return ready[0];
+    }
+    if(!pocketAccelerationSpec(state,side,selected))return selected;
+    const variants=legal.filter(a=>a.type===selected.type&&a.cardId===selected.cardId&&a.handIndex===selected.handIndex&&a.attackIndex===selected.attackIndex&&a.attackCardId===selected.attackCardId&&a.sourceUid===selected.sourceUid&&a.abilityIndex===selected.abilityIndex&&
+      (a.type!=='ability'||a.target===selected.target&&a.benchIndex===selected.benchIndex)&&pocketAccelerationSpec(state,side,a));
+    variants.sort((a,b)=>value(b)-value(a));return variants.length&&value(variants[0])>value(selected)?variants[0]:selected;
+  }
   // Classic trainers with no legal benefit should stay in the CPU hand. The
   // generic battle action list intentionally lets human players experiment;
   // CPU utility must not interpret every legal Trainer as useful.
@@ -819,6 +873,7 @@
       return true;
     });
     if(!legal.length)return null;
+    const pocketChoice=pocketAccelerationChoice(state,side,legal);if(pocketChoice)return pocketChoice;
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
@@ -1424,7 +1479,7 @@
       }
       return legal.find(a=>a.choiceSkip===true&&pending.optional===true)||legal[0];
     }
-    if(level===0)return legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action;
+    if(level===0)return pocketPreferAcceleration(state,side,legal,legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action);
     const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level));
     // Prize selection may leave a lethal attack in effectChoice rather than
     // finished. Never let the setup bonus outrank a projected opposing KO.
@@ -1477,7 +1532,7 @@
       if(alternatives.length&&attachScore(alternatives[0],state,side)>attachScore(selected,state,side)+25)
        return alternatives[0];
     }
-    return selected;
+    return pocketPreferAcceleration(state,side,legal,selected);
   }
   function runTurn(state,side,difficulty){
     let count=0;
@@ -1489,5 +1544,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
