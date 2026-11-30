@@ -607,7 +607,7 @@
     if(effect.type==='selfDamage')return `This Pokémon also takes ${n} damage.`;
     if(effect.type==='draw')return `Draw ${n||1} card${n===1?'':'s'}.`;
     if(effect.type==='discardEnergyCard'||effect.type==='discardEnergy')return `Discard ${effect.amount==='all'?'all':n||1} attached ${effect.energyType||'Energy'} ${effect.amount==='all'?'cards':'card(s)'} from ${target==='self'?'this Pokémon':'the selected Pokémon'}.`;
-    if(effect.type==='attachEnergy')return `Attach ${n||1} ${effect.energyType||'Energy'} Energy from ${effect.source==='hand'?'your hand (or the matching next Energy Zone card in Classic)':effect.source||'the Energy Zone'} to ${target==='self'?'this Pokémon':'a Pokémon'}.`;
+    if(effect.type==='attachEnergy')return `Attach ${n||1} ${effect.energyType||'Energy'} Energy from ${effect.source==='hand'?'your hand':effect.source||'the Energy Zone'} to ${target==='self'?'this Pokémon':'a Pokémon'}.`;
     if(effect.type==='benchDamage')return `Deal ${n} damage to ${effect.all?'each ':''}${effect.side==='self'?'your':'the opponent’s'} Benched Pokémon.`;
     if(effect.type==='benchCountDamage')return `Deal ${n} additional damage per qualifying ${effect.pokemonType||''} Benched Pokémon.`;
     if(effect.type==='energyDamage')return `Damage scales by ${Number(effect.amount||10)} for each qualifying attached Energy.`;

@@ -2705,6 +2705,22 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-95",
+    "number": "95",
+    "name": "Binding Mochi",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/95.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/95_hires.png",
+    "rules": [
+      "Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
     "id": "sv8pt5-101",
     "number": "101",
     "name": "Buddy-Buddy Poffin",
@@ -2737,6 +2753,23 @@
     ]
   },
   {
+    "id": "sv8pt5-104",
+    "number": "104",
+    "name": "Ciphermaniac's Codebreaking",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter",
+      "Future"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/104.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/104_hires.png",
+    "rules": [
+      "Search your deck for 2 cards, shuffle your deck, then put those cards on top of it in any order.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv8pt5-105",
     "number": "105",
     "name": "Crispin",
@@ -2749,6 +2782,40 @@
     "imageLarge": "https://images.pokemontcg.io/sv8pt5/105_hires.png",
     "rules": [
       "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-106",
+    "number": "106",
+    "name": "Earthen Vessel",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "Ancient"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/106.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/106_hires.png",
+    "rules": [
+      "You can use this card only if you discard another card from your hand.  Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-107",
+    "number": "107",
+    "name": "Explorer's Guidance",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter",
+      "Ancient"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/107.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/107_hires.png",
+    "rules": [
+      "Look at the top 6 cards of your deck and put 2 of them into your hand. Discard the other cards.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
@@ -2782,6 +2849,90 @@
     "rules": [
       "Draw 3 cards.",
       "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-112",
+    "number": "112",
+    "name": "Janine's Secret Art",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/112.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/112_hires.png",
+    "rules": [
+      "Choose up to 2 of your Darkness Pokémon. For each of those Pokémon, search your deck for a Basic Darkness Energy card and attach it to that Pokémon. Then, shuffle your deck. If you attached Energy to your Active Pokémon in this way, it is now Poisoned.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-113",
+    "number": "113",
+    "name": "Kieran",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/113.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/113_hires.png",
+    "rules": [
+      "Choose 1:    • Switch your Active Pokémon with 1 of your Benched Pokémon.  • During this turn, attacks used by your Pokémon do 30 more damage to your opponent's Active Pokémon ex and Active Pokémon V (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-114",
+    "number": "114",
+    "name": "Lacey",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/114.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/114_hires.png",
+    "rules": [
+      "Shuffle your hand into your deck. Then, draw 4 cards. If your opponent has 3 or fewer Prize cards remaining, draw 8 cards instead.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-117",
+    "number": "117",
+    "name": "Maximum Belt",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/117.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/117_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Attacks used by the Pokémon this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
+    "id": "sv8pt5-119",
+    "number": "119",
+    "name": "Prime Catcher",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/119.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/119_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, switch your Active Pokémon with 1 of your Benched Pokémon.",
+      "You may play any number of Item cards during your turn."
     ]
   },
   {
@@ -2846,6 +2997,57 @@
     "rules": [
       "Discard your hand and draw 7 cards.",
       "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-126",
+    "number": "126",
+    "name": "Rescue Board",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/126.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/126_hires.png",
+    "rules": [
+      "The Retreat Cost of the Pokémon this card is attached to is Colorless less. If that Pokémon's remaining HP is 30 or less, it has no Retreat Cost.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
+    "id": "sv8pt5-128",
+    "number": "128",
+    "name": "Scoop Up Cyclone",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/128.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/128_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Put 1 of your Pokémon and all attached cards into your hand.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-130",
+    "number": "130",
+    "name": "Techno Radar",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "Future"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/130.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/130_hires.png",
+    "rules": [
+      "You can use this card only if you discard another card from your hand.    Search your deck for up to 2 Future Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
     ]
   }
 ]

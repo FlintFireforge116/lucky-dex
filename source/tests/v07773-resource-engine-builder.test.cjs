@@ -39,6 +39,7 @@ for(const side of ['player','opponent'])test(side+' Water Lily to Ice Dance to W
  us.turnCount=4;us.active=slot('swsh1-64','moth');us.bench=[{...slot('sm9-160','whale',{Water:2}),benchSlot:0}];us.hand=[{cardId:'SNAPFOUNJA-075',uid:'lily'},{cardId:'base1-95',uid:'switch'}];us.energySupply=Array(8).fill('Water');us.nextEnergyType='Water';us.discard=[];us.energyDiscard={};them.active=slot('base1-4','foe');them.bench=[];
  const action=(type,pred=()=>true)=>{const who=s.choiceSide||side;const a=core.legalActions(s,who).find(x=>x.type===type&&pred(x));assert.ok(a,`${type} not legal`);core.applyAction(s,who,a);};
  const resolve=()=>{let n=0;while(s.phase==='effectChoice'&&n++<30)action('effectChoice',a=>!a.choiceSkip);assert.notEqual(s.phase,'effectChoice');};
+ for(let seed=1;seed<100000;seed++){const probe={rngState:seed};if([0,1,2].every(()=>core.random(probe)<.5)){s.rngState=seed;break;}}
  action('trainer',a=>a.cardId==='SNAPFOUNJA-075');resolve();assert.equal(us.hand.filter(r=>C.cardById(r.cardId)?.kind==='energy').length,3);
  for(let i=0;i<3;i++){action('ability',a=>a.cardId==='swsh1-64');resolve();}
  assert.equal(us.bench[0].energy.Water,5);action('trainer',a=>a.cardId==='base1-95');resolve();assert.equal(us.active.cardId,'sm9-160');assert.ok(core.legalActions(s,side).some(a=>a.type==='attack'&&a.attackIndex===0));

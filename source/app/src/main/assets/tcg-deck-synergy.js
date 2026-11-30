@@ -602,6 +602,7 @@
   if(card.effect?.rule==='sv4Sada'||card.effect?.filter?.ancient===true)requiredRecipientTraits.add('ancient');
   if(card.effect?.filter?.future===true)requiredRecipientTraits.add('future');
   if(card.effect?.rule==='founja:waterLily')requiredZoneTypes.add('Water');
+  if(card.kind==='trainer'&&card.effect?.type==='searchChosen'&&(card.effect.source||'deck')==='deck'&&card.effect.filter?.basicEnergy===true&&TYPES.includes(card.effect.filter.subtype))requiredZoneTypes.add(card.effect.filter.subtype);
   for(const ability of card.abilities||[]){
    if(ability.effect?.rule==='dinnerTime114')requiredPartnerNames.add('Magikarp');
    if(ability.effect?.condition?.type==='sv4AttachedAncientCapsule')requiredTrainerNames.add('Ancient Booster Energy Capsule');

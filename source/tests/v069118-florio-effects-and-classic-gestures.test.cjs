@@ -66,7 +66,7 @@ test('Mobile hand and energy drag previews survive layout resize and have a brok
  assert.match(uiSource,/source\.setPointerCapture\?\.\(event\.pointerId\)/);
  assert.match(css,/tcgp-live-hand-drag>img/);
 });
-test('Pikachu Charge attaches the next matching Lightning Energy from the hybrid Classic Zone, never skipping top',()=>{
+test('Pikachu Charge requires real Lightning Energy in hand, never consuming the Zone',()=>{
  for(const top of ['Lightning','Water']){
   const st=battle(),p=st.sides.player;
   p.active=slot('SNAPFLORIO-050','pikachu');p.active.energy={Lightning:1};
@@ -76,8 +76,8 @@ test('Pikachu Charge attaches the next matching Lightning Energy from the hybrid
   const action=core.legalActions(st,'player').find(a=>a.type==='attack'&&a.attackIndex===0);
   assert.ok(action,'Charge is a legal attack with one Lightning Energy');
   core.applyAction(st,'player',action);
-  assert.equal(p.active.energy.Lightning,top==='Lightning'?2:1);
-  assert.deepEqual(p.energySupply,top==='Lightning'?['Water']:['Water','Lightning']);
+  assert.equal(p.active.energy.Lightning,1);
+  assert.deepEqual(p.energySupply,top==='Lightning'?['Lightning','Water']:['Water','Lightning']);
  }
  const recovered=battle(),side=recovered.sides.player;
  side.active=slot('SNAPFLORIO-050','pikachu-recovered');side.active.energy={Lightning:1};
@@ -88,5 +88,5 @@ test('Pikachu Charge attaches the next matching Lightning Energy from the hybrid
  assert.equal(side.active.energy.Lightning,2,'real Lightning Energy in hand remains valid');
  assert.equal(side.hand.length,0,'hand Energy was spent, not duplicated');
  assert.deepEqual(side.energySupply,['Water','Lightning'],'the wrong-type Zone top remains untouched');
- assert.match(ui.cardRulesHtml(data.cardById('SNAPFLORIO-050')),/next Energy Zone card in Classic/i);
+ assert.doesNotMatch(ui.cardRulesHtml(data.cardById('SNAPFLORIO-050')),/next Energy Zone card in Classic/i);
 });

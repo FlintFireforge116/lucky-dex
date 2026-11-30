@@ -19121,7 +19121,7 @@
             if(!attackIsPrevented(ctx.state,ctx.foeSide,active,self,ctx.cardById)){active.damage=Number(active.damage||0)+Math.max(0,amount-modifierAmount(ctx.state,ctx.foeSide,active,'damageReduction',ctx.cardById)-lentalDefenseReduction(ctx.state,ctx.foeSide,active,card(self),ctx.cardById));}
             applyEffect({type:'status',target:'opponentActive',status:'confusion'},ctx);note({to:active.cardId,damage:amount});}return;}
         if(foe.bench.length)ask({kind:'pokemon',side:'opponent',includeActive:false});return;}
-      case 'waterLily':{let taken=0;for(let i=0;i<3;i++){if(topEnergy(ss,['Water'])!=='Water')break;taken+=neoEnergyToHand(ctx,ss,'Water',1);}note({energyToHand:taken});return;}
+      case 'waterLily':{applyEffect({type:'searchChosen',source:'deck',amount:3,filter:{kind:'energy',basicEnergy:true,subtype:'Water'},optional:true},ctx);return;}
       case 'overlook':{if(ctx.resolvingChoice){const index=Number(a.choiceHandIndex);if(index>=0&&ss.hand[index]){
           ss.discard.push(...ss.hand.splice(index,1));for(let i=0;i<3&&foe.hand.length;i++)foe.discard.push(...foe.hand.splice(Math.floor(ctx.random(ctx.state)*foe.hand.length),1));note({opponentHandNow:foe.hand.length});}return;}
         note({revealed:foe.hand.map(r=>r.cardId)});if(ss.hand.length)ask({kind:'handCard',side:'self',optional:true});return;}

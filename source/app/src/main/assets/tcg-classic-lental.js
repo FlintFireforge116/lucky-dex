@@ -575,7 +575,7 @@ const FOUNJA_BATTLE=(()=>{
  F[72]=P('Colorless',150,3,'Lightning',[C('Devastation Beak','CC',140,"During your next turn, this Pokémon can't attack.",{type:'lock',target:'self',action:'attack',duration:'nextOwnTurn'})],[glow(20)]);
  F[73]=P('Colorless',270,1,'Lightning',[C('Beak Charge','C',40),C('Dazzle Majesty','CCC',0,"Switch 1 of your opponent's Benched Pokémon to Active. If successful, deal 100 damage to it and Confuse it.",R('dazzleMajesty'),{damageText:'100'})],[glow(40)],{prizeCards:2});
  F[74]=T('Item',"During your opponent's next turn, the Defending Pokémon can't retreat.",{type:'lock',target:'opponentActive',action:'retreat',duration:'opponentTurn'});
- F[75]=T('Item','Search your deck for up to 3 Basic Water Energy cards, reveal and put them into your hand; shuffle your deck.',R('waterLily'));
+ F[75]=T('Item','Search your deck for up to 3 Basic Water Energy cards, reveal and put them into your hand; shuffle your deck.',{type:'searchChosen',source:'deck',amount:3,filter:{kind:'energy',basicEnergy:true,subtype:'Water'},optional:true});
  F[76]=T('Stadium',"Each Grass and Psychic Pokémon's attacks (both yours and your opponent's) cost 1 Colorless Energy less.");
  F[77]=T('Item','Search your deck for a card with Illumina in its name, reveal it, put it into your hand and shuffle your deck.',{type:'searchChosen',source:'deck',filter:{nameContains:'Illumina'},amount:1});
  F[78]=T('Stadium','All Pokémon that have any Water Energy attached (yours and your opponent’s) have no Retreat Cost.');

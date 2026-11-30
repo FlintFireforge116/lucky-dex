@@ -237,6 +237,8 @@ function runSmokes(cards,{data,core,opponents}){
         if(fossil)s.sides[side].discard.push({cardId:fossil.id,uid:'auditor-fossil-target'});
       }
     }
+    // Both reprinted search Items require an actual discard payment.
+    if(card.setId==='sv8pt5'&&['Earthen Vessel','Techno Radar'].includes(card.name)){const own=s.sides[side];own.hand.push({cardId:'sv8pt5-1',uid:'audit-search-payment'});if(card.name==='Techno Radar')own.deck.unshift({cardId:'sv8pt5-31',uid:'audit-future-target'});}
     if(card.id==='sv8-59'){const own=s.sides[side];own.energyDiscard.Lightning=3;}
     if(card.id==='sv8-190'){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
     if(card.id==='sv8-96'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv8-116';own.bench[0].stack=['sv8-116'];own.bench[0].damage=30;}

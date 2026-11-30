@@ -52,7 +52,7 @@ test('Founja Water Fountain moves existing Water without discarding and Sonic Br
  X.applyEffect({type:'lentalRule',rule:'founja:waterFountain'},{...C.effectContext(s,'player',{target:'bench',benchIndex:bench.benchSlot},a),isAttack:true});
  assert.equal(a.energy.Water,1);assert.equal(bench.energy.Water,1);
  const yan=put(s,'player','SNAPFOUNJA-014');const defending=put(s,'opponent','SNAPFOUNJA-028'),target=put(s,'opponent','SNAPFOUNJA-057','bench');
- const attack=D.cardById(yan.cardId).attacks[0],result=X.resolveAttack(attack,{...C.effectContext(s,'player',{target:'opponentBench',benchIndex:0},yan),isAttack:true,attack});
+ const attack=D.cardById(yan.cardId).attacks[0],result=X.resolveAttack(attack,{...C.effectContext(s,'player',{target:'opponentBench',benchIndex:target.benchSlot},yan),isAttack:true,attack});
  assert.equal(result.damage,60);assert.equal(result.damageTarget,target);
 });
 test('All Founja attacks have safe damage previews, including attack choices',()=>{
@@ -91,7 +91,9 @@ test('Teleport Point returns the knocked-out Pokémon and attached Tool, but doe
  const a=C.legalActions(s,'player').find(a=>a.type==='attack'&&a.attackIndex===0);assert.ok(a);
  C.applyAction(s,'player',a);
  assert.ok(s.sides.opponent.hand.some(r=>r.cardId==='SNAPFOUNJA-025'));assert.ok(s.sides.opponent.hand.some(r=>r.cardId==='SNAPFOUNJA-084'));
- assert.ok(s.sides.player.prizesTaken>prizesBefore,'opponent still takes Prize');
+ assert.equal(s.pendingChoice?.special,'chooseClassicPrize');
+ const prize=C.legalActions(s,'player').find(x=>x.type==='effectChoice');assert.ok(prize);C.applyAction(s,'player',prize);
+ assert.equal(s.sides.player.prizesTaken,prizesBefore+1,'opponent still takes Prize');
 });
 
 test('Ralts Fateful Encounter only triggers from a hand-to-Bench play and takes two ordered Psychic Energy',()=>{
