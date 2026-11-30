@@ -1717,6 +1717,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-55",
+    "number": "55",
+    "name": "Iono's Kilowattrel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/55.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/55_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Wattrel",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mach Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flashing Draw",
+        "text": "You must discard a Basic Lightning Energy from this Pokémon in order to use this Ability. Once during your turn, you may draw cards until you have 6 cards in your hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-57",
     "number": "57",
     "name": "Alolan Marowak",
@@ -1829,6 +1870,48 @@
           "Psychic"
         ],
         "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-60",
+    "number": "60",
+    "name": "Banette",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/60.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/60_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Shuppet",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Cursed Words",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Your opponent chooses 3 cards from their hand and shuffles those cards into their deck."
+      },
+      {
+        "name": "Spooky Shot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "70",
         "text": ""
       }
     ],
@@ -2030,6 +2113,47 @@
         ],
         "damage": "",
         "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-68",
+    "number": "68",
+    "name": "Lillie's Comfey",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/68.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/68_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Inviting Flowers",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "You may search your deck for any number of Basic Lillie's Pokémon and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Fade Out",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "Put this Pokémon and all attached cards into your hand."
       }
     ],
     "abilities": []
@@ -2550,6 +2674,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-82",
+    "number": "82",
+    "name": "Regirock",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/82.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/82_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Breaching Lariat",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "120",
+        "text": "This attack's damage isn't affected by Resistance."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rock Armor",
+        "text": "If this Pokémon has any Energy attached, it takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-83",
@@ -4557,6 +4722,39 @@
     "abilities": []
   },
   {
+    "id": "sv9-138",
+    "number": "138",
+    "name": "Hop's Cramorant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/138.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/138_hires.png",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Fickle Spitting",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "If your opponent doesn't have exactly 3 or 4 Prize cards remaining, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-139",
     "number": "139",
     "name": "Lechonk",
@@ -4724,6 +4922,22 @@
     ]
   },
   {
+    "id": "sv9-146",
+    "number": "146",
+    "name": "Brock's Scouting",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/146.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/146_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv9-147",
     "number": "147",
     "name": "Hop's Bag",
@@ -4772,6 +4986,22 @@
     ]
   },
   {
+    "id": "sv9-150",
+    "number": "150",
+    "name": "Levincia",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/150.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/150_hires.png",
+    "rules": [
+      "Once during each player's turn, that player may put up to 2 Basic Lightning Energy cards from their discard pile into their hand.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
+  },
+  {
     "id": "sv9-152",
     "number": "152",
     "name": "N's Castle",
@@ -4785,6 +5015,22 @@
     "rules": [
       "N's Pokémon in play (both yours and your opponent's) have no Retreat Cost.",
       "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
+  },
+  {
+    "id": "sv9-153",
+    "number": "153",
+    "name": "N's PP Up",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/153.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/153_hires.png",
+    "rules": [
+      "Attach a Basic Energy card from your discard pile to 1 of your Benched N's Pokémon.",
+      "You may play any number of Item cards during your turn."
     ]
   },
   {
@@ -4913,6 +5159,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-163",
+    "number": "163",
+    "name": "Iono's Kilowattrel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv9/163.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/163_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Wattrel",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mach Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flashing Draw",
+        "text": "You must discard a Basic Lightning Energy from this Pokémon in order to use this Ability. Once during your turn, you may draw cards until you have 6 cards in your hand.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-165",
@@ -5371,6 +5658,22 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-179",
+    "number": "179",
+    "name": "Brock's Scouting",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/179.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/179_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "sv9-180",

@@ -145,6 +145,7 @@
   if(card?.kind!=='trainer')return null;
   const e=card.effect,rule=e?.rule||e?.effect?.rule;
   if(card.id==='gym1-106')return {owner:"Brock's",roles:['search']};
+  if(card.id==='sv9-153'&&e?.rule==='sm12DiscardAttach'&&e.targetFilter?.nameContains==="N's ")return {owner:"N's ",roles:['energy-recovery','ramp']};
   if(card.id==='sv9-148'&&e?.type==='sequence'&&e.effects?.length===2&&e.effects.every(x=>x.type==='modifier'&&x.scope==='self'&&x.filter?.nameContains==="Hop's ")&&e.effects.some(x=>x.stat==='attackCost'&&x.amount===-1)&&e.effects.some(x=>x.stat==='attackDamageActiveOnly'&&x.amount===30))return {owner:"Hop's ",roles:['damage','attack-support']};
   return ownerContracts[rule]||null;
  }
