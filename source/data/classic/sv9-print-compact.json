@@ -1577,6 +1577,53 @@
     "abilities": []
   },
   {
+    "id": "sv9-43",
+    "number": "43",
+    "name": "Veluza ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/43.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/43_hires.png",
+    "hp": 210,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Razor Fin",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Purging Strike",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "You may discard your hand. If you discarded any cards in this way, this attack does 120 more damage."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
     "id": "sv9-44",
     "number": "44",
     "name": "Alolan Geodude",
@@ -1732,6 +1779,84 @@
         ],
         "damage": "20+",
         "text": "This attack does 20 more damage for each Lightning Energy attached to all of your Iono's Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-48",
+    "number": "48",
+    "name": "Iono's Electrode",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/48.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/48_hires.png",
+    "hp": 100,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Voltorb",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thump-Thump Boom",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "This Pokémon does 100 damage to itself. Flip a coin. If heads, your opponent's Active Pokémon is Knocked Out."
+      },
+      {
+        "name": "Electric Ball",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-49",
+    "number": "49",
+    "name": "N's Joltik",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/49.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/49_hires.png",
+    "hp": 40,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Zapping Short",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon. If you discarded a Pokémon Tool in this way, your opponent's Active Pokémon is now Paralyzed."
       }
     ],
     "abilities": []
@@ -2402,6 +2527,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-67",
+    "number": "67",
+    "name": "Lillie's Ribombee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/67.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/67_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Lillie's Cutiefly",
+    "retreat": 0,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magical Shot",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Inviting Wink",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may have your opponent reveal their hand and you put any number of Basic Pokémon you find there onto their Bench.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-68",
@@ -3086,6 +3250,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-85",
+    "number": "85",
+    "name": "Lycanroc",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/85.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/85_hires.png",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Rockruff",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Clamping Fangs",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spike-Clad",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may attach up to 2 Spiky Energy cards from your discard pile to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-86",
@@ -5461,6 +5666,22 @@
     ]
   },
   {
+    "id": "sv9-151",
+    "number": "151",
+    "name": "Lillie's Pearl",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/151.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/151_hires.png",
+    "rules": [
+      "If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
     "id": "sv9-152",
     "number": "152",
     "name": "N's Castle",
@@ -5525,6 +5746,38 @@
     ]
   },
   {
+    "id": "sv9-156",
+    "number": "156",
+    "name": "Redeemable Ticket",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/156.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/156_hires.png",
+    "rules": [
+      "Count your Prize cards, shuffle them, and put them on the bottom of your deck. Then, take that many cards from the top of your deck and put them face down as your Prize cards.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv9-157",
+    "number": "157",
+    "name": "Ruffian",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/157.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/157_hires.png",
+    "rules": [
+      "Discard a Pokémon Tool and a Special Energy from 1 of your opponent's Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv9-158",
     "number": "158",
     "name": "Super Potion",
@@ -5538,6 +5791,21 @@
     "rules": [
       "Heal 60 damage from 1 of your Pokémon. If you healed any damage in this way, discard an Energy from that Pokémon.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv9-159",
+    "number": "159",
+    "name": "Spiky Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/159.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/159_hires.png",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy.  If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon."
     ]
   },
   {
@@ -5700,6 +5968,45 @@
     ]
   },
   {
+    "id": "sv9-164",
+    "number": "164",
+    "name": "Lillie's Ribombee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv9/164.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/164_hires.png",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Lillie's Cutiefly",
+    "retreat": 0,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magical Shot",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Inviting Wink",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may have your opponent reveal their hand and you put any number of Basic Pokémon you find there onto their Bench.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-165",
     "number": "165",
     "name": "Swinub",
@@ -5739,6 +6046,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-166",
+    "number": "166",
+    "name": "Lycanroc",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv9/166.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/166_hires.png",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Rockruff",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Clamping Fangs",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spike-Clad",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may attach up to 2 Spiky Energy cards from your discard pile to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-167",
@@ -6278,6 +6626,22 @@
     ]
   },
   {
+    "id": "sv9-181",
+    "number": "181",
+    "name": "Ruffian",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/181.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/181_hires.png",
+    "rules": [
+      "Discard a Pokémon Tool and a Special Energy from 1 of your opponent's Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv9-182",
     "number": "182",
     "name": "Volcanion ex",
@@ -6627,6 +6991,21 @@
     ],
     "rules": [
       "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv9-190",
+    "number": "190",
+    "name": "Spiky Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv9/190.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/190_hires.png",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy.  If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon."
     ]
   }
 ]

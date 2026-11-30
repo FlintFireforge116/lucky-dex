@@ -146,6 +146,7 @@
   const e=card.effect,rule=e?.rule||e?.effect?.rule;
   if(card.id==='gym1-106')return {owner:"Brock's",roles:['search']};
   if(card.id==='sv9-153'&&e?.rule==='sm12DiscardAttach'&&e.targetFilter?.nameContains==="N's ")return {owner:"N's ",roles:['energy-recovery','ramp']};
+  if(card.id==='sv9-151')return {owner:"Lillie's ",roles:['prize-protection']};
   if(card.id==='sv9-148'&&e?.type==='sequence'&&e.effects?.length===2&&e.effects.every(x=>x.type==='modifier'&&x.scope==='self'&&x.filter?.nameContains==="Hop's ")&&e.effects.some(x=>x.stat==='attackCost'&&x.amount===-1)&&e.effects.some(x=>x.stat==='attackDamageActiveOnly'&&x.amount===30))return {owner:"Hop's ",roles:['damage','attack-support']};
   return ownerContracts[rule]||null;
  }
@@ -826,7 +827,7 @@
  // payoff. These are legal on ordinary ex as well as non-Rule-Box Pokemon.
  // Conditional bonus providers may supply Colorless, but are not preferred
  // over useful unconditional effects. Unknown/restricted prints stay out.
- const generalSpecialNames=new Map(['Mist Energy','Therapeutic Energy','Medical Energy','Jet Energy','Gift Energy','Lucky Energy','Draw Energy','Capture Energy','Weakness Guard Energy','Full Heal Energy','Potion Energy','Recycle Energy','Rescue Energy','Double Colorless Energy','Luminous Energy','Boomerang Energy','Enriching Energy','Legacy Energy','Double Turbo Energy','Reversal Energy','Neo Upper Energy'].map((n,i)=>[n,100-i*3]));
+ const generalSpecialNames=new Map(['Mist Energy','Therapeutic Energy','Medical Energy','Jet Energy','Gift Energy','Lucky Energy','Draw Energy','Capture Energy','Weakness Guard Energy','Full Heal Energy','Potion Energy','Recycle Energy','Rescue Energy','Double Colorless Energy','Luminous Energy','Boomerang Energy','Enriching Energy','Legacy Energy','Double Turbo Energy','Reversal Energy','Neo Upper Energy','Spiky Energy'].map((n,i)=>[n,100-i*3]));
  function generalSpecialEnergyScore(card,mon){
   if(!card?.specialEnergy||!generalSpecialNames.has(card.name)||!mon)return -Infinity;
   const demand=energyDemand(mon),provides=card.effect?.provides||{};
