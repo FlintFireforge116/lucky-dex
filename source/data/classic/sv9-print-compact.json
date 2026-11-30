@@ -717,6 +717,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-21",
+    "number": "21",
+    "name": "Magmortar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/21.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/21_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Magmar",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Searing Flame",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Burned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Magma Surge",
+        "text": "During Pokémon Checkup, put 3 more damage counters on your opponent's Burned Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-22",
     "number": "22",
     "name": "Torchic",
@@ -1305,6 +1346,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-37",
+    "number": "37",
+    "name": "Ludicolo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/37.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/37_hires.png",
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Lombre",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hydro Splash",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Vibrant Dance",
+        "text": "All of your Pokémon in play get +40 HP. The effect of Vibrant Dance doesn't stack.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-38",
     "number": "38",
     "name": "Wingull",
@@ -1872,6 +1954,50 @@
         "text": "You must discard a Basic Lightning Energy from this Pokémon in order to use this Ability. Once during your turn, you may draw cards until you have 6 cards in your hand.",
         "type": "Ability"
       }
+    ]
+  },
+  {
+    "id": "sv9-56",
+    "number": "56",
+    "name": "Lillie's Clefairy ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/56.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/56_hires.png",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Full Moon Rondo",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fairy Zone",
+        "text": "The Weakness of each of your opponent's Dragon Pokémon in play is now Psychic. (Apply Weakness as ×2.)",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
     ]
   },
   {
@@ -5811,6 +5937,50 @@
     ]
   },
   {
+    "id": "sv9-173",
+    "number": "173",
+    "name": "Lillie's Clefairy ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/173.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/173_hires.png",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Full Moon Rondo",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fairy Zone",
+        "text": "The Weakness of each of your opponent's Dragon Pokémon in play is now Psychic. (Apply Weakness as ×2.)",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
     "id": "sv9-174",
     "number": "174",
     "name": "Mamoswine ex",
@@ -6102,6 +6272,50 @@
         "text": "As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon.",
         "type": "Ability"
       }
+    ]
+  },
+  {
+    "id": "sv9-184",
+    "number": "184",
+    "name": "Lillie's Clefairy ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv9/184.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/184_hires.png",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Full Moon Rondo",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fairy Zone",
+        "text": "The Weakness of each of your opponent's Dragon Pokémon in play is now Psychic. (Apply Weakness as ×2.)",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
     ]
   },
   {

@@ -1,0 +1,23 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const pre=require('../app/src/main/assets/tcg-classic-journey-together'),data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core'),fx=require('../app/src/main/assets/tcgp-battle-effects'),builder=require('../app/src/main/assets/tcg-classic-deck-builder'),opp=require('../app/src/main/assets/tcg-classic-opponents'),picker=require('../app/src/main/assets/tcg-classic-set-picker');
+const source=require('../docs/SV9_CANONICAL_SOURCE.json'),raw=require('../data/classic/sv9-print-compact.json');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+const energy=Object.keys(codes).filter(x=>!['Dragon','Colorless'].includes(x));
+function scene(side,id){const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:energy,opponentEnergyTypes:energy});s.phase='battle';s.activeSide=side;s.turnNumber=8;for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=core.makePokemonSlot(who===side?id:'sv8-133',1,who+'a');b.active.energy=Object.fromEntries(energy.map(t=>[t,4]));b.bench=[{...core.makePokemonSlot('sv9-110',1,who+'b'),benchSlot:0}];}return {s,us:s.sides[side],them:s.sides[foe]};}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+
+function finish(s){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;act(s,who,a=>a.type==='effectChoice'&&!a.choiceSkip);}assert.notEqual(s.phase,'effectChoice');}
+const refs=ids=>ids.map((cardId,i)=>({cardId,uid:'r'+i}));
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const perform=(s,side,type,id)=>act(s,side,a=>a.type===type&&a.cardId===id);
+const synergy=require('../app/src/main/assets/tcg-deck-synergy');
+for(const side of ['player','opponent']){
+ const foe=side==='player'?'opponent':'player';
+ test(side+' Magma Surge adds 30 per unsuppressed source only to opposing Burn',()=>{for(const n of [0,1,2]){const {s,us,them}=scene(side,'sv9-110');us.bench=Array.from({length:2},(_,i)=>slot(i<n?'sv9-21':'sv9-110','m'+i,i));us.active.conditions={burn:true};them.active=slot('sv9-114','dragon');them.active.conditions={burn:true};core.checkup(s);assert.equal(us.active.damage,20);assert.equal(them.active.damage,20+30*n);}});
+ test(side+' suppressed Magma Surge does not increase Burn',()=>{const {s,us,them}=scene(side,'sv9-21');us.active.abilitySuppressed=true;them.active.conditions={burn:true};core.checkup(s);assert.equal(them.active.damage,20);});
+ test(side+' Vibrant Dance adds 40 HP to own team without stacking',()=>{const {s,us,them}=scene(side,'sv9-37');us.bench=[slot('sv9-37','dancer',0),slot('sv9-110','ally',1)];assert.equal(core.maxHp(s,side,us.active),180);assert.equal(core.maxHp(s,side,us.bench[0]),180);assert.equal(core.maxHp(s,side,us.bench[1]),230);assert.equal(core.maxHp(s,foe,them.active),data.cardById(them.active.cardId).hp);us.active.abilitySuppressed=true;assert.equal(core.maxHp(s,side,us.bench[1]),230);us.bench[0].abilitySuppressed=true;assert.equal(core.maxHp(s,side,us.bench[1]),190);});
+ test(side+' Fairy Zone grants Psychic weakness only to opposing Dragon and respects suppression',()=>{for(const id of ['sv9-56','sv9-173','sv9-184'])for(const mode of ['active','bench','suppressed','nonDragon']){const {s,us,them}=scene(side,id);them.active=slot(mode==='nonDragon'?'sv9-110':'sv9-114','target');if(mode==='bench'){us.bench=[slot(id,'clefairy',0)];us.active=slot('sv9-69','attacker');}if(mode==='suppressed')us.active.abilitySuppressed=true;const damage=fx.attackDamageWithState(s,side,us.active,foe,them.active,50,data.cardById);assert.equal(damage,['active','bench'].includes(mode)?100:50,mode);}});
+ test(side+' Full Moon Rondo counts both Benches and doubles against Dragon',()=>{const {s,us,them}=scene(side,'sv9-56');them.active=slot('sv9-114','target');them.bench.push(slot('sv9-110','extra',1));act(s,side,a=>a.type==='attack'&&a.attackIndex===0);finish(s);assert.equal(them.active.damage,160);});
+}
