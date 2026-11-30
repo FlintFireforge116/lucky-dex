@@ -30,6 +30,18 @@
    const difficulty=DECK_LEVELS.includes(level)?level:'Intermediate';
    return {difficulty,style:['Advanced','Expert'].includes(difficulty)?'competitive':'random',preferBasics:difficulty==='Beginner'};
  }
+ // Hard opponent-only card eligibility, independent of rarity, theme or seed.
+ // A TAG TEAM is technically Basic; stage alone cannot enforce difficulty.
+ function allowedForDifficulty(card,level){
+   if(!card)return false;
+   if(card.kind!=='pokemon'||['Advanced','Expert'].includes(level))return true;
+   const name=String(card.name||''),tags=card.tags||[];
+   const upper=classic.prizeValue(card)>=3||card.tagTeam||card.megaEvolution||card.primalReversion||card.stage==='LEGEND'||tags.some(t=>['tag-team','mega-evolution','primal-reversion','vmax','vstar','v-union'].includes(t))||/^(?:M |Mega |Primal )|\b(?:TAG TEAM|VMAX|VSTAR|V-UNION)\b/i.test(name);
+   if(upper)return false;
+   if(level==='Beginner')return classic.prizeValue(card)===1&&!card.radiant&&!card.pokemonStar&&!card.prismStar&&!card.isLevelX&&!card.breakEvolution&&!/\b(?:Radiant |BREAK|LV\.X|VSTAR|VMAX)|[★◇]/i.test(name);
+   return true;
+ }
+ function deckMatchesDifficulty(ids,level){return ids.every(id=>allowedForDifficulty(classic.cardById(id),level));}
  // Transparent, deliberately conservative composition estimate. This is not
  // a simulated win probability. Count physical slots, not artwork variants.
  const ENERGY_BY_CODE=Object.fromEntries(Object.entries(classic.ENERGY_CODE).map(([t,c])=>[c,t]));
@@ -152,6 +164,7 @@
      if(accepted)result=alternative;
      result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted,...(readiness?{readiness}:{})}};
    }
+   if(!deckMatchesDifficulty(result.cards,policy.difficulty))return {ok:false,error:`No legal ${policy.difficulty} opponent matches the selected filters.`};
    return {...result,basicOnly:options.basicOnly===true,deckDifficulty:policy.difficulty,constructionStyle:policy.style,
      generatedBasicOnly:result.cards.every(id=>{const c=classic.cardById(id);return c?.kind!=='pokemon'||c.stage==='Basic';}),tacticalDifficulty:TACTICAL_LEVEL};
  }
@@ -171,11 +184,12 @@
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while
    // preserving the requested type, set filter and all legality checks.
+   const eligibleRows=ALL_PLAYABLE.filter(row=>allowedForDifficulty(classic.cardById(row.gameplayId),policy.difficulty));
    const attempts=comparison?1:allowed.length===1&&allowed[0]==='neo3'&&candidates.length===1?3:preferred?(candidates.length===1?3:candidates.length):allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])?candidates.length:(candidates.length===1?22:candidates.length);
    for(let step=0;step<attempts;step++){
      const type=candidates[(first+step)%candidates.length];
-     const result=builder.buildDeck(ALL_PLAYABLE,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[type],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+step*2654435761)>>>0,excludeArchetypes});
-     if(!result.ok||basicOnly&&result.cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&c.stage!=='Basic';}))continue;
+     const result=builder.buildDeck(eligibleRows,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[type],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+step*2654435761)>>>0,excludeArchetypes});
+     if(!result.ok||!deckMatchesDifficulty(result.cards,policy.difficulty)||basicOnly&&result.cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&c.stage!=='Basic';}))continue;
      // Never hand a CPU one LEGEND half without its matching physical half.
      const count=id=>result.cards.filter(x=>x===id).length;
      if(count('hgss1-111')!==count('hgss1-112')||count('hgss1-113')!==count('hgss1-114')||count('hgss2-90')!==count('hgss2-91')||count('hgss2-92')!==count('hgss2-93')||count('hgss2-94')!==count('hgss2-95')||count('hgss3-87')!==count('hgss3-88')||count('hgss3-89')!==count('hgss3-90')||count('hgss4-99')!==count('hgss4-100')||count('hgss4-101')!==count('hgss4-102'))continue;
@@ -216,8 +230,8 @@
        for(let j=0;j<secondary.length;j++){
          const other=secondary[(pick(Number(seed)+i,secondary.length)+j)%secondary.length];
          const focusCardId=allowed[0]==='swsh12pt5gg'?({'Grass':'swsh12pt5gg-GG01','Metal':'swsh12pt5gg-GG54'}[primary]):undefined;
-         const result=builder.buildDeck(ALL_PLAYABLE,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[primary,other],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+j*2654435761)>>>0,excludeArchetypes,...(focusCardId?{focusCardId,allowMixedEnergy:true}:{})});
-         if(!result.ok||basicOnly&&result.cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&c.stage!=='Basic';})||!classic.validateDeck(result.cards).ok||decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes.length)continue;
+         const result=builder.buildDeck(eligibleRows,{style:policy.style,opponentDeckDifficulty:policy.difficulty,types:[primary,other],sets:allowed,rarityFocus,basicOnly,theme,randomSeed:(Number(seed)+j*2654435761)>>>0,excludeArchetypes,...(focusCardId?{focusCardId,allowMixedEnergy:true}:{})});
+         if(!result.ok||!deckMatchesDifficulty(result.cards,policy.difficulty)||basicOnly&&result.cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&c.stage!=='Basic';})||!classic.validateDeck(result.cards).ok||decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes.length)continue;
          if(!result.cards.some(id=>classic.cardById(id)?.types?.includes(primary))||result.cards.some(id=>!builder.allowedInSetPool(classic.cardById(id),allowed)))continue;
          const archetype=allowed[0]==='neo3'?'Neo Revelation mixed core':allowed[0]==='sv3'?'Obsidian Flames mixed core':allowed[0]==='sv2'?'Paldea Evolved mixed core':allowed[0]==='swsh12pt5gg'?'Galarian Gallery mixed core':'Celebrations mixed core';
          return {ok:true,type:primary,rarityFocus,basicOnly,theme,cards:result.cards.slice(),selectionReport:result.selectionReport,energyTypes:result.energyTypes.slice(),sets:allowed.slice(),archetype,archetypeKey:result.archetypeKey,name:`${primary} · ${archetype}`};
@@ -231,8 +245,8 @@
    if(!basicOnly&&!['mill','hand-disruption','attack-copy'].includes(theme)&&allowed.length===1&&['bw10','bw11'].includes(allowed[0])&&type&&
       (typeof builder.rescueBW10Deck==='function'||typeof builder.rescueBW11Deck==='function')){
      const rescue=allowed[0]==='bw11'?builder.rescueBW11Deck:builder.rescueBW10Deck;
-     const rescued=rescue?.(ALL_PLAYABLE,{sets:allowed,types:[type],rarityFocus,basicOnly,theme});
-     if(rescued?.ok&&classic.validateDeck(rescued.cards).ok&&
+     const rescued=rescue?.(eligibleRows,{sets:allowed,types:[type],rarityFocus,basicOnly,theme});
+     if(rescued?.ok&&deckMatchesDifficulty(rescued.cards,policy.difficulty)&&classic.validateDeck(rescued.cards).ok&&
         !decks.analyzeDeck(rescued.cards,rescued.energyTypes).missingEnergyTypes.length){
        return {ok:true,type,rarityFocus,basicOnly,theme,cards:rescued.cards.slice(),selectionReport:builder.selectionReport(rescued),
          energyTypes:rescued.energyTypes.slice(),sets:allowed.slice(),
@@ -241,7 +255,7 @@
          name:type+' · '+(allowed[0]==='bw11'?'Legendary Treasures':'Plasma Blast')+' complete family'};
      }
    }
-   return {ok:false,error:'No legal Classic CPU deck matches those rarity, evolution and set settings. Try another rarity or more sets.'};
+   return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,openingReadiness,preferReadyRoster};
 });
