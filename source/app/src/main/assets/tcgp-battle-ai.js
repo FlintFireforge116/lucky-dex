@@ -837,6 +837,55 @@
     }
     return candidates.sort((a,b)=>b.score-a.score)[0]?.action||null;
   }
+  // Pocket uses its own hand resets and point rules. As in Classic, only
+  // reorder real legal actions; never speculate about the next hidden draw.
+  function pocketSequenceBefore(state,side,legal,selected,position,level){
+    if(state.format!=='pocket'||state.phase!=='battle'||!selected)return null;
+    const board=state.sides[side];
+    if(['evolve','retreat'].includes(selected.type)){
+      const source=selected.type==='retreat'?board.active:slotFor(board,selected.target,selected.benchIndex);
+      const options=legal.filter(a=>a.type==='ability'&&slotFor(board,a.target,a.benchIndex)===source).map(a=>{
+        const power=data.cardById(a.cardId)?.abilities?.[Number(a.abilityIndex||0)],e=power?.effect;
+        if(!power?.oncePerTurn||power.type!=='activated'||selected.type==='retreat'&&!power.activeOnly)return {a,score:0};
+        const room=board.handLimit==null?Infinity:Number(board.handLimit)-board.hand.length;
+        if(e?.type==='draw'&&!e.condition&&e.side!=='opponent'&&Number(e.amount)>0&&board.deck.length>=Number(e.amount)&&room>=Number(e.amount))return {a,score:20+Number(e.amount)};
+        const spec=pocketAccelerationSpec(state,side,a);
+        if(spec?.direct)return {a,score:pocketEnergyRecipientScore(state,side,spec.target,spec.type,spec.amount)};
+        return {a,score:0};
+      }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+      if(options.length)return options[0].a;
+    }
+    const reset=selected.type==='trainer'&&data.cardById(selected.cardId)?.effect;
+    // Unlike Classic, Iono redraws the same number, but still removes the
+    // known evolution in hand. Red Card and Mars reset only the opponent.
+    if(reset?.type!=='handShuffle'||reset.side==='opponent'||board.hand.length<2)return null;
+    const view=position||publicPosition(state,side),base=value(view,side,level),hadAttack=legal.some(a=>a.type==='attack');
+    const candidates=[];
+    for(const a of legal){
+      if(a.type==='evolve'){
+        const parent=slotFor(board,a.target,a.benchIndex),evo=data.cardById(a.cardId);
+        if(!ordinaryParent(data.cardById(parent?.cardId),evo)||Number(evo.points||1)>2)continue;
+      }else if(a.type==='bench'){
+        // Save an actual backup, not every spare Basic or a full Bench.
+        if(board.bench.some(Boolean)||data.cardById(a.cardId)?.stage!=='Basic')continue;
+      }else continue;
+      const r=evaluate(view,a,side,level),next=r.next;
+      if(!deterministicStep(view,next)||next.phase!=='battle'||next.activeSide!==side||value(next,side,level)<=base)continue;
+      if(a.type==='evolve'&&a.target==='active'&&hadAttack){
+        const attacks=core.legalActions(next,side).filter(x=>x.type==='attack');
+        if(!attacks.length)continue;
+        // Preserve immediate certain point gains, using actual Pocket points.
+        const gain=(v,x)=>{const n=evaluate(v,x,side,level).next;return n&&n.rngState===v.rngState&&!n.log.slice(v.log.length).some(e=>e.type==='coin'||e.type==='ko'&&e.side===side)?Math.max(0,Number(n.sides[side].points||0)-Number(v.sides[side].points||0)):0;};
+        if(Math.max(0,...legal.filter(x=>x.type==='attack').map(x=>gain(view,x)))>Math.max(0,...attacks.map(x=>gain(next,x))))continue;
+      }
+      candidates.push(r);
+    }
+    return candidates.sort((a,b)=>b.score-a.score)[0]?.action||null;
+  }
+  function pocketSequenceSelection(state,side,legal,selected,position,level){
+    const accelerated=pocketPreferAcceleration(state,side,legal,selected);
+    return pocketSequenceBefore(state,side,legal,accelerated,position,level)||accelerated;
+  }
   // Random Battle's difficulty describes the opponent roster, not its intelligence.
   // Raw engine fixtures, the human side and fixed Solo challenges retain explicit levels.
   function tacticalDifficulty(state,side,difficulty){
@@ -1479,7 +1528,7 @@
       }
       return legal.find(a=>a.choiceSkip===true&&pending.optional===true)||legal[0];
     }
-    if(level===0)return pocketPreferAcceleration(state,side,legal,legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action);
+    if(level===0)return pocketSequenceSelection(state,side,legal,legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action,null,level);
     const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level));
     // Prize selection may leave a lethal attack in effectChoice rather than
     // finished. Never let the setup bonus outrank a projected opposing KO.
@@ -1532,7 +1581,7 @@
       if(alternatives.length&&attachScore(alternatives[0],state,side)>attachScore(selected,state,side)+25)
        return alternatives[0];
     }
-    return pocketPreferAcceleration(state,side,legal,selected);
+    return pocketSequenceSelection(state,side,legal,selected,position,level);
   }
   function runTurn(state,side,difficulty){
     let count=0;
@@ -1544,5 +1593,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
