@@ -3370,6 +3370,51 @@
     ]
   },
   {
+    "id": "sv8pt5-147",
+    "number": "147",
+    "name": "Ceruledge ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/147.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/147_hires.png",
+    "hp": 270,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Abyssal Flames",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30+",
+        "text": "This attack does 20 more damage for each Energy card in your discard pile."
+      },
+      {
+        "name": "Raging Amethyst",
+        "cost": [
+          "Fire",
+          "Psychic",
+          "Metal"
+        ],
+        "damage": "280",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-148",
     "number": "148",
     "name": "Hearthflame Mask Ogerpon ex",
@@ -3415,6 +3460,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-151",
+    "number": "151",
+    "name": "Palafin ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/151.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/151_hires.png",
+    "hp": 340,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Finizen",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giga Impact",
+        "cost": [
+          "Water"
+        ],
+        "damage": "250",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hero's Spirit",
+        "text": "Put this Pokémon into play only with the effect of Palafin's Zero to Hero Ability.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8pt5-152",
@@ -3510,6 +3595,92 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-157",
+    "number": "157",
+    "name": "Iron Valiant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Future"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/157.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/157_hires.png",
+    "hp": 220,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Laser Blade",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tachyon Bits",
+        "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may put 2 damage counters on 1 of your opponent's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-158",
+    "number": "158",
+    "name": "Iron Crown ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Future"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/158.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/158_hires.png",
+    "hp": 220,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Twin Shotels",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to 2 of your opponent's Pokémon. This attack's damage isn't affected by Weakness or Resistance, or by any effects on those Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cobalt Command",
+        "text": "Attacks used by your Future Pokémon, except any Iron Crown ex, do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-159",
     "number": "159",
     "name": "Sandy Shocks ex",
@@ -3596,6 +3767,134 @@
     ]
   },
   {
+    "id": "sv8pt5-162",
+    "number": "162",
+    "name": "Roaring Moon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Ancient"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/162.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/162_hires.png",
+    "hp": 230,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Frenzied Gouging",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Knock Out your opponent's Active Pokémon. If your opponent's Active Pokémon is Knocked Out in this way, this Pokémon does 200 damage to itself."
+      },
+      {
+        "name": "Calamity Storm",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "You may discard a Stadium in play. If you do, this attack does 120 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-163",
+    "number": "163",
+    "name": "Pecharunt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/163.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/163_hires.png",
+    "hp": 190,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Irritated Outburst",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Subjugating Chains",
+        "text": "Once during your turn, you may switch 1 of your Benched Darkness Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-164",
+    "number": "164",
+    "name": "Gholdengo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/164.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/164_hires.png",
+    "hp": 260,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Gimmighoul",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Make It Rain",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "50×",
+        "text": "Discard any number of Basic Energy cards from your hand. This attack does 50 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Coin Bonus",
+        "text": "Once during your turn, you may draw a card. If this Pokémon is in the Active Spot, draw 1 more card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-165",
     "number": "165",
     "name": "Dragapult ex",
@@ -3635,6 +3934,140 @@
         ],
         "damage": "200",
         "text": "Put 6 damage counters on your opponent's Benched Pokémon in any way you like."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-166",
+    "number": "166",
+    "name": "Raging Bolt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Ancient"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/166.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/166_hires.png",
+    "hp": 240,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Burst Roar",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard your hand and draw 6 cards."
+      },
+      {
+        "name": "Bellowing Thunder",
+        "cost": [
+          "Lightning",
+          "Fighting"
+        ],
+        "damage": "70×",
+        "text": "You may discard any amount of Basic Energy from your Pokémon. This attack does 70 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-168",
+    "number": "168",
+    "name": "Bloodmoon Ursaluna ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/168.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/168_hires.png",
+    "hp": 260,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Blood Moon",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "240",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Seasoned Skill",
+        "text": "Blood Moon used by this Pokémon costs Colorless less for each Prize card your opponent has taken.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-169",
+    "number": "169",
+    "name": "Terapagos ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/169.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/169_hires.png",
+    "hp": 230,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Unified Beatdown",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "If you go second, you can't use this attack during your first turn. This attack does 30 damage for each of your Benched Pokémon."
+      },
+      {
+        "name": "Crown Opal",
+        "cost": [
+          "Grass",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "180",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic non-Colorless Pokémon."
       }
     ],
     "abilities": []
@@ -3720,6 +4153,49 @@
     ]
   },
   {
+    "id": "sv8pt5-176",
+    "number": "176",
+    "name": "Iron Leaves ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Future"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/176.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/176_hires.png",
+    "hp": 220,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Prism Edge",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "180",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rapid Vernier",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may switch it with your Active Pokémon. If you do, you may move any amount of Energy from your other Pokémon to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-177",
     "number": "177",
     "name": "Teal Mask Ogerpon ex",
@@ -3761,5 +4237,137 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "sv8pt5-178",
+    "number": "178",
+    "name": "Walking Wake ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Ancient"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/178.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/178_hires.png",
+    "hp": 220,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Catharsis Roar",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, this attack does 120 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Azure Seas",
+        "text": "Damage from attacks used by this Pokémon isn't affected by any effects on your opponent's Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-179",
+    "number": "179",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/179.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/179_hires.png",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-180",
+    "number": "180",
+    "name": "Terapagos ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/180.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/180_hires.png",
+    "hp": 230,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Unified Beatdown",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "If you go second, you can't use this attack during your first turn. This attack does 30 damage for each of your Benched Pokémon."
+      },
+      {
+        "name": "Crown Opal",
+        "cost": [
+          "Grass",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "180",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic non-Colorless Pokémon."
+      }
+    ],
+    "abilities": []
   }
 ]

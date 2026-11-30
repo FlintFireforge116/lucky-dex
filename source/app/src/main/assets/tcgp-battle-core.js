@@ -112,7 +112,7 @@
     return slots.every(p=>effects.effectiveTypes(state,side,p,data.cardById).includes('Darkness'));
   }
   function eternalZoneCanPlace(state,side,cardId,castOff=false){
-    if(['sv6-61','sv6-193'].includes(cardId))return false;
+    if(['sv6-61','sv6-193','sv8pt5-151'].includes(cardId))return false;
     if(cardId==='swsh4-66'&&!castOff)return false;
     if(!eternalZoneActive(state,side))return true;
     const card=data.cardById(cardId);

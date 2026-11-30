@@ -262,6 +262,8 @@ function runSmokes(cards,{data,core,opponents}){
       const own=s.sides[side],id=card.name==='Dragon Elixir'?'sv8-136':'sv8-58';
       own.active.cardId=id;own.active.stack=[id];own.active.damage=20;
     }
+    // Bellowing Thunder has an unbounded optional discard loop; use a legal finite payment fixture.
+    if(card.attacks?.[ix]?.effect?.rule==='sv5BellowingThunder')s.sides[side].active.energy={Lightning:2,Fighting:2};
     // Scramble Switch can move arbitrarily many Energy; use a finite realistic fixture.
     if(card.name==='Scramble Switch')s.sides[side].active.energy={Fire:2,Water:1};
     // Lost Origin smoke fixtures supply the actual prerequisites instead of
