@@ -1,0 +1,21 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const pre=require('../app/src/main/assets/tcg-classic-journey-together'),data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core'),fx=require('../app/src/main/assets/tcgp-battle-effects'),builder=require('../app/src/main/assets/tcg-classic-deck-builder'),opp=require('../app/src/main/assets/tcg-classic-opponents'),picker=require('../app/src/main/assets/tcg-classic-set-picker');
+const source=require('../docs/SV9_CANONICAL_SOURCE.json'),raw=require('../data/classic/sv9-print-compact.json');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+const energy=Object.keys(codes).filter(x=>!['Dragon','Colorless'].includes(x));
+function scene(side,id){const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:energy,opponentEnergyTypes:energy});s.phase='battle';s.activeSide=side;s.turnNumber=8;for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=core.makePokemonSlot(who===side?id:'sv8-133',1,who+'a');b.active.energy=Object.fromEntries(energy.map(t=>[t,4]));b.bench=[{...core.makePokemonSlot('sv9-110',1,who+'b'),benchSlot:0}];}return {s,us:s.sides[side],them:s.sides[foe]};}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+
+function finish(s){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;act(s,who,a=>a.type==='effectChoice'&&!a.choiceSkip);}assert.notEqual(s.phase,'effectChoice');}
+const refs=ids=>ids.map((cardId,i)=>({cardId,uid:'r'+i}));
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const perform=(s,side,type,id)=>act(s,side,a=>a.type===type&&a.cardId===id);
+const synergy=require('../app/src/main/assets/tcg-deck-synergy');
+for(const side of ['player','opponent']){
+ test(side+' Voltaic Chain counts only Lightning on named Iono Pokémon',()=>{const {s,us,them}=scene(side,'sv9-47');us.active.energy={Lightning:1,Fire:2};us.bench=[slot('sv9-53','named',0),slot('sv9-110','plain',1)];us.bench[0].energy={Lightning:2,Water:2};us.bench[1].energy={Lightning:4};them.active=slot('sv9-114','target');const d=them.active;act(s,side,a=>a.type==='attack'&&a.attackIndex===0);finish(s);assert.equal(d.damage,80);});
+ test(side+' Back Draft counts Basic Energy in both discard representations, not Special Energy',()=>{const {s,us,them}=scene(side,'sv9-27');them.active=slot('sv9-114','target');them.discard=refs(['base1-99','base1-96','sv9-1']);them.energyDiscard={Fire:1,Water:1};assert.equal(data.cardById('base1-99').basicEnergy,true);const d=them.active;act(s,side,a=>a.type==='attack'&&a.attackIndex===0);finish(s);assert.equal(d.damage,90);});
+ test(side+' Flamebody Cannon discards all Energy and chooses one opposing Bench',()=>{const {s,us,them}=scene(side,'sv9-27');us.active.energy={Fire:2,Water:1};us.active.specialEnergy=[{cardId:'base1-96',uid:'dce'}];them.active=slot('sv9-114','target');them.bench=[slot('sv9-110','b1',0),slot('sv9-114','b2',1)];act(s,side,a=>a.type==='attack'&&a.attackIndex===1);finish(s);assert.equal(them.active.damage,90);assert.equal(them.bench.reduce((a,p)=>a+p.damage,0),90);assert.equal(them.bench.filter(p=>p.damage===90).length,1);assert.equal(Object.values(us.active.energy).reduce((a,b)=>a+b,0),0);assert.equal(us.active.specialEnergy.length,0);});
+ test(side+' Billy and O Nare draws two and respects the existing eight-card Classic cap',()=>{for(const n of [3,6,7]){const {s,us}=scene(side,'sv9-47');us.hand=[...refs(Array(n).fill('sv9-1')),{cardId:'sv9-142',uid:'supporter'}];us.deck=refs(Array(12).fill('sv9-1'));perform(s,side,'trainer','sv9-142');finish(s);assert.equal(us.hand.length,Math.min(8,n+2));}});
+}

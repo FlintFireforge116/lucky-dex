@@ -874,6 +874,50 @@
     "abilities": []
   },
   {
+    "id": "sv9-27",
+    "number": "27",
+    "name": "N's Darmanitan",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/27.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/27_hires.png",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "N's Darumaka",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Back Draft",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Basic Energy card in your opponent's discard pile."
+      },
+      {
+        "name": "Flamebody Cannon",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "Discard all Energy from this Pokémon, and this attack also does 90 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-28",
     "number": "28",
     "name": "Larvesta",
@@ -1533,6 +1577,40 @@
         ],
         "damage": "160",
         "text": "This Pokémon also does 40 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-47",
+    "number": "47",
+    "name": "Iono's Voltorb",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/47.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/47_hires.png",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Voltaic Chain",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "This attack does 20 more damage for each Lightning Energy attached to all of your Iono's Pokémon."
       }
     ],
     "abilities": []
@@ -4872,6 +4950,22 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-142",
+    "number": "142",
+    "name": "Billy & O'Nare",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/142.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/142_hires.png",
+    "rules": [
+      "Draw 2 cards. Then, if you have 10 or more cards in your hand, draw 2 more cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "sv9-143",
