@@ -654,15 +654,21 @@
        !['searchChosen','benchFromDeck'].includes(e?.type)||e.source&&e.source!=='deck'||e.filter?.kind!=='pokemon')return null;
     const bench=e.type==='benchFromDeck',choices=legal.filter(a=>!a.choiceSkip&&Number.isInteger(a.choiceDeckIndex));
     if(!choices.length||choices.some(a=>data.cardById(a.choiceCardId)?.kind!=='pokemon'))return null;
-    const hand=board.hand.map(r=>data.cardById(r.cardId)),field=slots(board),backups=board.bench.filter(Boolean).length;
+    const hand=board.hand.map(r=>data.cardById(r.cardId));
+    return choices.map(a=>({a,score:pokemonSearchValue(state,side,data.cardById(a.choiceCardId),hand,bench)})).sort((a,b)=>b.score-a.score)[0].a;
+  }
+  // Only score a card revealed by an actual legal choice, against the visible hand and field.
+  function pokemonSearchValue(state,side,c,hand,bench=false){
+    const board=state.sides[side];
+    const field=slots(board),backups=board.bench.filter(Boolean).length;
     const name=c=>String(c?.name||'').replace(/[’]/g,"'").trim();
-    const supply=new Set([board.energyType,...(board.energySupply||[]),...(board.energyTypes||[]),...hand.filter(c=>c?.basicEnergy).map(c=>c.subtype)]);
+    const supply=new Set([board.energyType,...(state.format==='classic'?(board.energySupply||[]):[]),...(board.energyTypes||[]),...hand.filter(c=>c?.basicEnergy).map(c=>c.subtype)]);
     const attackPotential=c=>Math.max(0,...(c.attacks||[]).map(a=>{
       const cost=Array.isArray(a.cost)?a.cost.join(''):String(a.cost||'');
       return [...cost].every(k=>k==='C'||supply.has(effects.ENERGY_CODE[k]))?Math.max(0,Math.min(100,Number(a.damage)||0)*.22+16-cost.length*5):0;
     }));
-    const score=a=>{
-      const c=data.cardById(a.choiceCardId),basic=c.stage==='Basic',copies=hand.filter(h=>name(h)===name(c)).length;
+    {
+      const basic=c.stage==='Basic',copies=hand.filter(h=>name(h)===name(c)).length;
       let n=Math.min(25,Number(c.hp||0)*.12)+attackPotential(c)-copies*22;
       if(basic){
         n+=backups===0?65:backups===1?25:8;
@@ -682,8 +688,34 @@
         n+=best;
       }
       return n;
+    }
+  }
+  // Pocket's printed random searches stay random. Rank only genuine own-card
+  // menus, including the revealed top cards and the cards returned by May.
+  function pocketPokemonSearch(state,side,legal){
+    const p=state.pendingChoice,e=p?.effect,board=state.sides[side];
+    if(state.format!=='pocket'||state.phase!=='effectChoice'||p?.originSide!==side||p.selectionSide&&p.selectionSide!==side||p.special||e?.random||e?.side==='opponent'||p.deckSide&&p.deckSide!==side)return null;
+    const returning=p.kind==='handCard'&&e?.type==='shuffleChosenHand'&&e.filter?.kind==='pokemon';
+    const top=p.kind==='topDeckCard'&&e?.type==='selectTopToHand';
+    const search=p.kind==='deckCard'&&['searchChosen','benchFromDeck'].includes(e?.type)&&(!e.source||e.source==='deck')&&e.filter?.kind==='pokemon';
+    if(!returning&&!top&&!search)return null;
+    const choices=legal.filter(a=>a.type==='effectChoice'&&!a.choiceSkip&&Number.isInteger(returning?a.choiceHandIndex:a.choiceDeckIndex));
+    if(!choices.length)return null;
+    const hand=board.hand.map(r=>data.cardById(r.cardId));
+    const value=a=>{
+      const c=data.cardById(a.choiceCardId);
+      if(c?.kind==='pokemon')return pokemonSearchValue(state,side,c,returning?hand.filter((_,i)=>i!==a.choiceHandIndex):hand,e.type==='benchFromDeck');
+      if(!top||c?.kind!=='trainer')return -100;
+      // A revealed Trainer competes with Pokémon: prefer useful draw and
+      // backup search, discount duplicates. Do not inspect the remaining deck.
+      const eff=c.effect||{},copies=hand.filter(h=>h?.name===c.name).length;
+      let n=20;
+      if(eff.type==='draw')n+=Math.min(3,Number(eff.amount||1))*12;
+      if(eff.type==='searchRandomBasic')n+=board.bench.length===0&&!hand.some(h=>h?.kind==='pokemon'&&h.stage==='Basic')?50:12;
+      return n-copies*18;
     };
-    return choices.map(a=>({a,score:score(a)})).sort((a,b)=>b.score-a.score)[0].a;
+    if(!top&&choices.some(a=>data.cardById(a.choiceCardId)?.kind!=='pokemon'))return null;
+    return choices.map(a=>({a,value:value(a)})).sort((a,b)=>returning?a.value-b.value:b.value-a.value)[0].a;
   }
   // Use the actual engine to compare deterministic KO opportunities after a
   // legal paid retreat. Do not speculate through random retreats or menus.
@@ -928,7 +960,7 @@
     });
     if(!legal.length)return null;
     const pocketChoice=pocketAccelerationChoice(state,side,legal);if(pocketChoice)return pocketChoice;
-    if(state.format==='pocket'&&state.phase==='effectChoice'&&tacticalDifficulty(state,side,difficulty)==='Expert'){const pivot=classicDefensiveSwitchChoice(state,side,legal,3,'pocket');if(pivot)return pivot;}
+    if(state.format==='pocket'&&state.phase==='effectChoice'&&tacticalDifficulty(state,side,difficulty)==='Expert'){const pick=pocketPokemonSearch(state,side,legal);if(pick)return pick;const pivot=classicDefensiveSwitchChoice(state,side,legal,3,'pocket');if(pivot)return pivot;}
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
@@ -1599,5 +1631,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
