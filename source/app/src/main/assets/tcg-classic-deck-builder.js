@@ -1459,7 +1459,10 @@ function buildDeckInternal(rows,options={},attempt={}){
  // The compact Expert retry reserves real draw/Basic-search access before
  // optional support families consume the freed slots. Rank with the existing
  // legal Trainer utility and printed effect routes; no hard-coded cards.
- if(expertSetupRetry){
+ // Broad player-focused Stage 2 builds also need a real opening package;
+ // do not reserve this space in narrow collections or explicit theme builds.
+ const focusedSetupPlan=adaptiveSupport&&style==='competitive'&&!options.opponentDeckDifficulty&&!!focus&&!existing.length&&scope.length>=20&&theme==='any'&&mainLine.length===3;
+ if(expertSetupRetry||focusedSetupPlan){
    for(let i=0;i<2;i++){
      const mons=selectedPokemon();
      const setup=deckSetupProfile(cards.map(classic.cardById));

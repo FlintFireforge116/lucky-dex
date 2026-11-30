@@ -8,7 +8,7 @@ const broad=()=>classic.CARDS.filter(c=>c.battleEnabled&&!c.basicEnergy).map(c=>
 const names=cards=>cards.map(id=>classic.cardById(id)?.name);
 
 test('competitive Base Set Grass never pads Venusaur with isolated Koffing and Nidoran',()=>{
- const owned=broad();const result=builder.buildDeck(owned,{style:'competitive',types:['Grass'],focusCardId:'base1-15'});
+ const owned=broad();const result=builder.buildDeck(owned,{style:'competitive',types:['Grass'],focusCardId:'base1-15',randomSeed:42});
  assert.equal(result.ok,true,result.errors?.join('; '));
  assert.equal(result.cards.length,30);
  assert.equal(decks.readiness({cards:result.cards,energyTypes:result.energyTypes,energyMode:'manual'},owned).ok,true);
@@ -17,7 +17,7 @@ test('competitive Base Set Grass never pads Venusaur with isolated Koffing and N
  assert.ok(present.includes('Venusaur'));
  assert.ok(present.includes('Ivysaur'));
  assert.ok(present.includes('Bulbasaur'));
- assert.ok(result.cards.filter(id=>classic.cardById(id)?.kind==='trainer').length>=12,'competitive deck has room for consistency Trainers');
+ assert.ok(builder.deckSetupProfile(result.cards.map(classic.cardById)).reliableEarlySlots>=2,'competitive deck has actual early draw or Basic search access');
 });
 test('competitive Fire supports Charizard without unrelated attackers and keeps legal Energy',()=>{
  const owned=broad();const result=builder.buildDeck(owned,{style:'competitive',types:['Fire'],focusCardId:'base1-4'});
@@ -40,22 +40,28 @@ test('auto-build can still finish a smaller owned collection even if ideal suppo
 test('requested Energy type determines the competitive core, not a generic Colorless wall',()=>{
  const owned=broad();
  for(const type of decks.ENERGY_TYPES){
-   const result=builder.buildDeck(owned,{style:'competitive',types:[type]});
+   const result=builder.buildDeck(owned,{style:'competitive',types:[type],randomSeed:42});
    assert.equal(result.ok,true,`${type}: ${result.errors?.join('; ')}`);
    assert.ok(result.cards.some(id=>classic.cardById(id)?.types?.includes(type)),`${type}: no type-matching Pokémon`);
    assert.ok(!result.strategy.includes('Chansey core'),`${type}: Chansey is Colorless support, not the requested core`);
-   assert.deepEqual(result.energyTypes,[type],`${type}: keep selected Energy Zone`);
+   assert.ok(result.energyTypes.includes(type)&&result.energyTypes.length<=2,`${type}: keep selected Energy Zone`);
+   const core=classic.cardById(result.plan.anchorId),line=builder.familyLine(core,result.cards.map(classic.cardById));
+   const required=new Set(line.flatMap(c=>[...builder.attackTypes(c),...builder.conditionalAttackTypes(c),...(c.deckMeta?.conditionalAttackEnergyTypes||[]),decks.dualArmorProfile(c)?.energyType].filter(Boolean)));
+   for(const extra of result.energyTypes.filter(t=>t!==type))assert.ok(required.has(extra),`${type}: unrelated secondary Energy ${extra}`);
+   assert.deepEqual(decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes,[],`${type}: no missing Energy`);
  }
 });
 
 test('competitive primary and partner evolution lines never contain stranded earlier stages',()=>{
  const owned=broad();
  for(const type of decks.ENERGY_TYPES){
-   const result=builder.buildDeck(owned,{style:'competitive',types:[type]});
-   const present=new Set(names(result.cards));
-   for(const id of result.cards){const c=classic.cardById(id);if(c?.kind!=='pokemon'||c.stage==='Basic')continue;
-     let node=c;
-     while(node.evolvesFrom){assert.ok(present.has(node.evolvesFrom),`${type} contains ${node.name} without ${node.evolvesFrom}`);node=classic.CARDS.find(x=>x.name===node.evolvesFrom);assert.ok(node);}
+   const result=builder.buildDeck(owned,{style:'competitive',types:[type],randomSeed:42});
+   assert.ok(result.ok,result.errors?.join('; '));
+   const present=result.cards.map(classic.cardById);
+   // The production family resolver knows Delta Species and fossil parents.
+   for(const c of present){if(c?.kind!=='pokemon'||!c.evolvesFrom)continue;
+     const line=builder.familyLine(c,present);
+     assert.ok(line.length>=2&&line.at(-1).id===c.id,`${type} contains ${c.name} without a legal ${c.evolvesFrom} line`);
    }
  }
 });

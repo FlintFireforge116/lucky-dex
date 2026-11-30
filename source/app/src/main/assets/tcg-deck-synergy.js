@@ -405,6 +405,15 @@
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect||{};
   if(card.trainerType==='Stadium'){
+   // Area Zero's executable bench rule is keyed by print in battle-core.
+   if(['sv7-131','sv7-174'].includes(card.id)&&e.type==='noop')return {filter:{tera:true}};
+   // Only single, unconditional, typed Stadium actions: no cost, choice,
+   // timing or stateful filter inference. Match the actual roster, not Zone.
+   const action=e.type==='stadiumAction'?e.effect:null;
+   if(action&&!action.condition&&action.filter&&Object.keys(action.filter).length&&Object.keys(action.filter).every(k=>staticSearchKeys.has(k))&&
+     ((action.type==='heal'&&action.target==='selfAll'&&Number(action.amount)>0)||
+      (['searchChosen','benchFromDeck'].includes(action.type)&&(!action.source||action.source==='deck')&&action.filter.kind==='pokemon')))return {filter:action.filter};
+   if(action?.type==='chooseEvolutionFromDeck'&&action.grandTree===true)return {grandTree:true};
    if(e.rule==='lysandreLabs')return {blocks:'tools'};
    if(e.rule==='swsh6Path')return {blocks:'ruleBoxAbilities'};
    if(e.rule==='sm10PowerPlant')return {blocks:'exGxAbilities'};
@@ -430,6 +439,7 @@
    const species=fx.spiritLinkSpecies(card);
    return (!species||mons.some(p=>fx.spiritLinkEvolution(card,p)))&&mons.some(p=>fx.usefulToolRecipient(card,p)&&(!req.filter||fx.matchesFilter(p,req.filter)));
   }
+  if(req.grandTree)return mons.some(mid=>mid.stage==='Stage 1'&&mons.some(base=>base.stage==='Basic'&&mid.evolvesFrom===base.name));
   if(req.blocks==='tools')return !trainers.some(t=>toolKinds.has(t.trainerType))&&!ctx.toolPayoffs?.size&&!mons.some(p=>metadata(p).requiredTrainerNames.some(n=>/Capsule|Tool|Spirit Link/i.test(n)));
   if(req.blocks==='specialEnergy')return !(ctx.selectedEnergy||[]).some(e=>e.specialEnergy)&&!ctx.specialEnergyPayoffs?.size&&!ctx.specialEnergySearches?.size;
   if(req.blocks==='ruleBoxAbilities')return !mons.some(p=>hasAbility(p)&&fx.matchesFilter(p,{hasRuleBox:true}));
