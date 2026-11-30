@@ -390,6 +390,7 @@
   function usefulToolRecipient(tool,pokemon){
     if(['sv7-142','sv8pt5-129'].includes(tool?.id))return !!pokemon?.tera;
     if(!pokemon)return false;
+    if(tool?.id==='sv9-148')return String(pokemon.name||'').startsWith("Hop's ");
     if(['sv4-166','sv4-265'].includes(tool?.id))return !swsh5RuleBox(pokemon);
     if(['sv4-159','sv5-140'].includes(tool?.id))return !!pokemon.ancient;
     if(['sv4-164','sv5-149'].includes(tool?.id))return !!pokemon.future;
