@@ -252,7 +252,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.name==='Ortega')enemy.hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     }
     if(card.id==='sv8-59'){const own=s.sides[side];own.energyDiscard.Lightning=3;}
-    if(card.id==='sv8-190'){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
+    if(['sv8-190','sv8pt5-143'].includes(card.id)){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
     if(card.id==='sv8-96'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv8-116';own.bench[0].stack=['sv8-116'];own.bench[0].damage=30;}
     if(card.id==='sv8-67'&&ix===1){s.sides[side].active.energy={Lightning:2,Colorless:1};}
     if(card.setId==='sv8'&&card.name==='Slaking ex'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active=core.makePokemonSlot('sv8-42',3,'audit-ex');}
@@ -384,6 +384,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.name==='Ortega'&&card.setId==='sv3')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
     if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
+    if(card.id==='sv8pt5-81'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Rollout';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=card.id;}
     if(card.id==='sv2-73'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Stun Needle';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=card.id;}
     if(['sv1','sv4pt5'].includes(card.setId)&&card.kind==='trainer'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];

@@ -1741,7 +1741,7 @@
       if(card.id==='dp1-112'&&s.hand.length<=1)return;
       // Quiz cards must have a separate eligible card after playing the Trainer.
       if(card.id==='gym2-111'&&s.hand.length<=1)return;
-      if(card.id==='sv8-190'&&!s.hand.some((r,i)=>i!==handIndex&&data.cardById(r.cardId)?.kind==='pokemon'))return;
+      if(['sv8-190','sv8pt5-143'].includes(card.id)&&!s.hand.some((r,i)=>i!==handIndex&&data.cardById(r.cardId)?.kind==='pokemon'))return;
       if(card.id==='gym2-112'&&!s.hand.some((r,i)=>i!==handIndex&&data.cardById(r.cardId)?.kind==='pokemon'&&(data.cardById(r.cardId)?.attacks||[]).length))return;
       if(card.id==='ex16-83'&&s.hand.length>=7)return; // Steven's Advice counts the Supporter itself.
       // Ace Trainer is playable only while *behind* in unclaimed Prize cards.

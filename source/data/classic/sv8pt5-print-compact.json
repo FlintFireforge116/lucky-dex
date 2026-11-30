@@ -218,6 +218,45 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-8",
+    "number": "8",
+    "name": "Whimsicott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/8.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/8_hires.png",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Cottonee",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Seed Bomb",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wafting Heal",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may heal all damage from your Active Grass Pokémon. If you healed any damage in this way, discard all Energy from that Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-9",
     "number": "9",
     "name": "Applin",
@@ -588,6 +627,41 @@
         ],
         "damage": "30",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-19",
+    "number": "19",
+    "name": "Slowking",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/19.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/19_hires.png",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Slowpoke",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wash the Slate Clean",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": "You may put 2 Energy attached to your opponent's Active Pokémon into their hand."
       }
     ],
     "abilities": []
@@ -1257,6 +1331,47 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-40",
+    "number": "40",
+    "name": "Sylveon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/40.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/40_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magical Shot",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Safeguard",
+        "text": "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-42",
     "number": "42",
     "name": "Scream Tail",
@@ -1570,6 +1685,82 @@
         ],
         "damage": "60×",
         "text": "Discard up to 4 Energy from your Pokémon. This attack does 60 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-50",
+    "number": "50",
+    "name": "Riolu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/50.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/50_hires.png",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-51",
+    "number": "51",
+    "name": "Lucario ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/51.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/51_hires.png",
+    "hp": 260,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Riolu",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aura Uppercut",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Tornado Rush",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "During your next turn, this Pokémon's Tornado Rush attack does 100 more damage (before applying Weakness and Resistance)."
       }
     ],
     "abilities": []
@@ -1978,6 +2169,93 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-63",
+    "number": "63",
+    "name": "Houndoom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/63.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/63_hires.png",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Houndour",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call to Muster",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+      },
+      {
+        "name": "Pitch-Black Fangs",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-64",
+    "number": "64",
+    "name": "Tyranitar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/64.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/64_hires.png",
+    "hp": 340,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Pupitar",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Grind",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Energy attached to this Pokémon."
+      },
+      {
+        "name": "Tyrannical Crush",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Discard a random card from your opponent's hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-65",
     "number": "65",
     "name": "Roaring Moon",
@@ -2056,6 +2334,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-67",
+    "number": "67",
+    "name": "Bronzong",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/67.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/67_hires.png",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Bronzor",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Heavy Impact",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Protective Bell",
+        "text": "All of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8pt5-68",
@@ -2399,6 +2717,46 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-77",
+    "number": "77",
+    "name": "Hoothoot",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/77.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/77_hires.png",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Insomnia",
+        "text": "This Pokémon can't be Asleep.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-78",
     "number": "78",
     "name": "Noctowl",
@@ -2522,6 +2880,48 @@
     ]
   },
   {
+    "id": "sv8pt5-81",
+    "number": "81",
+    "name": "Miltank",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/81.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/81_hires.png",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Moomoo Rolling",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "You can use this attack only if this Pokémon used Rollout during your last turn."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-83",
     "number": "83",
     "name": "Buneary",
@@ -2626,6 +3026,150 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "sv8pt5-86",
+    "number": "86",
+    "name": "Regigigas",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/86.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/86_hires.png",
+    "hp": 160,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Jewel Breaker",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent's Active Pokémon is a Tera Pokémon, this attack does 230 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-87",
+    "number": "87",
+    "name": "Shaymin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/87.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/87_hires.png",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Reflect Energy",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-88",
+    "number": "88",
+    "name": "Furfrou",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/88.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/88_hires.png",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fur Coat",
+        "text": "This Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-89",
+    "number": "89",
+    "name": "Hawlucha",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/89_hires.png",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Rising Tackle",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 50 more damage."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8pt5-90",
@@ -3323,6 +3867,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv8pt5/142_hires.png",
     "rules": [
       "Look at the top 5 cards of your deck and discard any number of them. Put the other cards back in any order.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-143",
+    "number": "143",
+    "name": "Tyme",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/143.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/143_hires.png",
+    "rules": [
+      "Tell your opponent the name of a Pokémon in your hand and put that Pokémon face down in front of you. Your opponent guesses that Pokémon's HP, and then you reveal it. If your opponent guessed right, they draw 4 cards. If they guessed wrong, you draw 4 cards. Then, return the Pokémon to your hand.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
