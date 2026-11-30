@@ -61,7 +61,7 @@
   function toolsOf(slot){ return slot?[slot.tool,...(slot.extraTools||[])].filter(Boolean):[]; }
   function activeToolsOf(state,slot){return effects.activeToolsOf(state,slot,data.cardById);}
   effects.setNewMoonCardLookup(data.cardById);
-  function sv6FestivalLead(state,side,p){return !!p&&state.format==='classic'&&activeStadium(state,p)?.cardId==='sv6-149'&&data.cardById(p.cardId)?.abilities?.some(a=>a.name==='Festival Lead')&&!effects.abilitiesSuppressed(state,side,p,data.cardById);}
+  function sv6FestivalLead(state,side,p){return !!p&&state.format==='classic'&&['sv6-149','sv8pt5-108'].includes(activeStadium(state,p)?.cardId)&&data.cardById(p.cardId)?.abilities?.some(a=>a.name==='Festival Lead')&&!effects.abilitiesSuppressed(state,side,p,data.cardById);}
   function activeStadium(state,slot){return state?.format==='classic'&&(Number(state.xy11WickedWindUntil||0)>=Number(state.turnNumber||0)||effects.newMoonProtects(state,slot,data.cardById))?null:state?.stadium||null;}
 
 
@@ -2272,7 +2272,7 @@
   }
 
   function checkup(state){
-    if(state.stadium?.cardId==='sv6-149')effects.applyContinuousRules(state,data.cardById);
+    if(['sv6-149','sv8pt5-108'].includes(state.stadium?.cardId))effects.applyContinuousRules(state,data.cardById);
     if(state.format==='classic')for(const side of ['player','opponent']){const foe=state.sides[side==='player'?'opponent':'player'];const n=pokemonOn(state.sides[side]).filter(p=>p.cardId==='sm9-7'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)).length;if(n)for(const p of pokemonOn(foe))if(p.conditions?.confusion&&!effects.metalGogglesActive(state,side==='player'?'opponent':'player',p,data.cardById))p.damage=Number(p.damage||0)+20*n;}
     if(state.format==='classic'&&['sm7-143','sma-SV90'].includes(activeStadium(state)?.cardId))for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who]))if(!effects.newMoonProtects(state,p,data.cardById)&&effects.matchesFilter(data.cardById(p.cardId),{isExOrGX:true}))p.damage=Number(p.damage||0)+10;
     if(state.format==='classic'){
@@ -2480,7 +2480,7 @@
       let results=[];for(let i=0;i<50;i++){const heads=flipTurnCoin(state,foeSide);results.push(heads);if(!heads)break;attacker.damage=Number(attacker.damage||0)+10;}
       state.log.push({type:'coin',side:foeSide,reason:'Skull Stone',heads:results.filter(Boolean).length,results});
     }
-    if(damage>0){const coinGuard=effects.findPassiveRule(state,foeSide,defender,'coinDamageGuard',data.cardById);if(coinGuard&&!['det1-9','sv6-96','sv6pt5-73'].includes(defender.cardId)){const heads=flipTurnCoin(state,foeSide);state.log.push({type:'coin',side:foeSide,heads,reason:'coinDamageGuard',results:[heads]});if(heads)damage=coinGuard.preventAll?0:Math.max(0,damage-Number(coinGuard.reduction||0));}}
+    if(damage>0){const coinGuard=effects.findPassiveRule(state,foeSide,defender,'coinDamageGuard',data.cardById);if(coinGuard&&!['det1-9','sv6-96','sv6pt5-73','sv8pt5-45'].includes(defender.cardId)){const heads=flipTurnCoin(state,foeSide);state.log.push({type:'coin',side:foeSide,heads,reason:'coinDamageGuard',results:[heads]});if(heads)damage=coinGuard.preventAll?0:Math.max(0,damage-Number(coinGuard.reduction||0));}}
     if(state.format==='classic'&&damage>0&&defender===state.sides[foeSide].active){
       const refs=[defender.tool,...(defender.extraTools||[])].filter(Boolean),fruit=refs.find(ref=>ref.cardId==='SNAPFLORIO-115');
       if(fruit){if(defender.tool?.uid===fruit.uid)defender.tool=defender.extraTools?.shift()||null;
@@ -4914,7 +4914,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // EX16 Drake's Stadium: active Colorless Pokémon receive -10 after matchup.
       if(state.format==='classic'&&activeStadium(state,defender)?.cardId==='ex16-72'&&isActive&&data.cardById(defender.cardId)?.types?.includes('Colorless'))damage=Math.max(0,damage-10);
       if(!kartenvoy&&state.format==='classic'&&damage>0&&Number(defender.ex6ExpandUntil||0)>=state.turnNumber)damage=Math.max(0,damage-10);
-      if(damage>0&&!result.damageRules?.ignoreEffects){const coinGuard=effects.findPassiveRule(state,foeSide,defender,'coinDamageGuard',data.cardById);if(coinGuard&&!['det1-9','sv6-96','sv6pt5-73'].includes(defender.cardId)){const heads=flipTurnCoin(state,foeSide);state.log.push({type:'coin',side:foeSide,heads,reason:'coinDamageGuard',results:[heads]});if(heads)damage=coinGuard.preventAll?0:Math.max(0,damage-Number(coinGuard.reduction||0));}}
+      if(damage>0&&!result.damageRules?.ignoreEffects){const coinGuard=effects.findPassiveRule(state,foeSide,defender,'coinDamageGuard',data.cardById);if(coinGuard&&!['det1-9','sv6-96','sv6pt5-73','sv8pt5-45'].includes(defender.cardId)){const heads=flipTurnCoin(state,foeSide);state.log.push({type:'coin',side:foeSide,heads,reason:'coinDamageGuard',results:[heads]});if(heads)damage=coinGuard.preventAll?0:Math.max(0,damage-Number(coinGuard.reduction||0));}}
       if(state.format==='classic'&&damage>0&&!result.damageRules?.ignoreEffects){
         damage=effects.neoDiscoveryReduction(state,foeSide,side,attacker,damage,data.cardById);
         if(defender.neoSlime&&state.turnNumber<=defender.neoSlime.until){const heads=flipTurnCoin(state,foeSide);state.log.push({type:'coin',side:foeSide,reason:'Neo Discovery Slime',heads,results:[heads]});if(!heads)damage=0;}
@@ -5191,7 +5191,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     const sm11Attachments=effects.sm11ReturnSnapshot(state,data.cardById);
     const sv65Recovery=effects.sv65RecoverySnapshot(state);
     const result=applyActionRaw(state,side,action);
-    if(state.stadium?.cardId==='sv6-149')effects.applyContinuousRules(state,data.cardById);
+    if(['sv6-149','sv8pt5-108'].includes(state.stadium?.cardId))effects.applyContinuousRules(state,data.cardById);
     if(sporesSource&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===sporesSource&&state.turnNumber===turnOfAction)state.pendingChoice.swsh12SporesSource=sporesSource;
     if(sporesHand.length&&sporesHand.some(r=>state.sides[sporesOwner].discard.some(d=>d.uid===r.uid)))
       state.swsh12SporesPending={source:sporesSource,owner:sporesOwner,turn:turnOfAction};

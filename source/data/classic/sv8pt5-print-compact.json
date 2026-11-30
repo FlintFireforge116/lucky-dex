@@ -251,6 +251,129 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-10",
+    "number": "10",
+    "name": "Dipplin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/10.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/10_hires.png",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Applin",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Do the Wave",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-11",
+    "number": "11",
+    "name": "Hydrapple ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/11.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/11_hires.png",
+    "hp": 330,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dipplin",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Syrup Storm",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "This attack does 30 more damage for each Grass Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ripening Charge",
+        "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-12",
+    "number": "12",
+    "name": "Teal Mask Ogerpon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/12.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/12_hires.png",
+    "hp": 210,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Myriad Leaf Shower",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass"
+        ],
+        "damage": "30+",
+        "text": "This attack does 30 more damage for each Energy attached to both Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Teal Dance",
+        "text": "Once during your turn, you may attach a Basic Grass Energy card from your hand to this Pokémon. If you attached Energy to a Pokémon in this way, draw a card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv8pt5-13",
     "number": "13",
     "name": "Flareon",
@@ -381,6 +504,53 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-17",
+    "number": "17",
+    "name": "Hearthflame Mask Ogerpon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/17.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/17_hires.png",
+    "hp": 210,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wrathful Hearth",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each damage counter on this Pokémon."
+      },
+      {
+        "name": "Dynamic Blaze",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "140+",
+        "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 140 more damage, and discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-18",
     "number": "18",
     "name": "Slowpoke",
@@ -421,6 +591,85 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-20",
+    "number": "20",
+    "name": "Goldeen",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/20.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/20_hires.png",
+    "hp": 50,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Whirlpool",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-21",
+    "number": "21",
+    "name": "Seaking",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/21.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/21_hires.png",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Goldeen",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rapid Draw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Draw 2 cards."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Festival Lead",
+        "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8pt5-22",
@@ -547,6 +796,51 @@
         ],
         "damage": "70",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-27",
+    "number": "27",
+    "name": "Wellspring Mask Ogerpon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/27.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/27_hires.png",
+    "hp": 210,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sob",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      },
+      {
+        "name": "Torrential Pump",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "You may shuffle 3 Energy attached to this Pokémon into your deck. If you do, this attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
       }
     ],
     "abilities": []
@@ -686,6 +980,49 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-32",
+    "number": "32",
+    "name": "Iron Thorns ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex",
+      "Future"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/32.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/32_hires.png",
+    "hp": 230,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Volt Cyclone",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Initialization",
+        "text": "As long as this Pokémon is in the Active Spot, Pokémon with a Rule Box in play (both yours and your opponent's) have no Abilities, except for Future Pokémon. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8pt5-33",
@@ -1005,6 +1342,120 @@
     ]
   },
   {
+    "id": "sv8pt5-44",
+    "number": "44",
+    "name": "Munkidori",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/44.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/44_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mind Bend",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adrena-Brain",
+        "text": "Once during your turn, if this Pokémon has any Darkness Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-45",
+    "number": "45",
+    "name": "Fezandipiti",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/45.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/45_hires.png",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energy Feather",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adrena-Pheromone",
+        "text": "If this Pokémon has any Darkness Energy attached and is damaged by an attack, flip a coin. If heads, prevent that damage.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-46",
+    "number": "46",
+    "name": "Iron Boulder",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Future"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/46.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/46_hires.png",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Adjusted Horn",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": "If you don't have the same number of cards in your hand as your opponent, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-47",
     "number": "47",
     "name": "Larvitar",
@@ -1076,6 +1527,49 @@
         ],
         "damage": "60",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-49",
+    "number": "49",
+    "name": "Groudon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/49.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/49_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Swelling Power",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Attach a Basic Fighting Energy card from your hand to 1 of your Pokémon."
+      },
+      {
+        "name": "Magma Purge",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "Discard up to 4 Energy from your Pokémon. This attack does 60 damage for each card you discarded in this way."
       }
     ],
     "abilities": []
@@ -1162,6 +1656,93 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-54",
+    "number": "54",
+    "name": "Bloodmoon Ursaluna",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/54.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/54_hires.png",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mad Bite",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "This attack does 30 more damage for each damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Battle-Hardened",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may attach up to 2 Basic Fighting Energy cards from your hand to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-55",
+    "number": "55",
+    "name": "Great Tusk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Ancient"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/55.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/55_hires.png",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Land Collapse",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard the top card of your opponent's deck. If you played an Ancient Supporter card from your hand during this turn, discard 3 more cards in this way."
+      },
+      {
+        "name": "Giant Tusk",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-56",
     "number": "56",
     "name": "Sandy Shocks ex",
@@ -1240,6 +1821,49 @@
       {
         "name": "Adrena-Power",
         "text": "If this Pokémon has any Darkness Energy attached, it gets +100 HP, and the attacks it uses do 100 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-58",
+    "number": "58",
+    "name": "Cornerstone Mask Ogerpon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/58.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/58_hires.png",
+    "hp": 210,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Demolish",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cornerstone Stance",
+        "text": "Prevent all damage from attacks done to this Pokémon by your opponent's Pokémon that have an Ability.",
         "type": "Ability"
       }
     ]
@@ -1644,6 +2268,50 @@
     ]
   },
   {
+    "id": "sv8pt5-73",
+    "number": "73",
+    "name": "Dragapult ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/73.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/73_hires.png",
+    "hp": 320,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Drakloak",
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Jet Headbutt",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      },
+      {
+        "name": "Phantom Dive",
+        "cost": [
+          "Fire",
+          "Psychic"
+        ],
+        "damage": "200",
+        "text": "Put 6 damage counters on your opponent's Benched Pokémon in any way you like."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-74",
     "number": "74",
     "name": "Eevee",
@@ -2035,5 +2703,149 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-101",
+    "number": "101",
+    "name": "Buddy-Buddy Poffin",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/101.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/101_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-102",
+    "number": "102",
+    "name": "Bug Catching Set",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/102.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/102_hires.png",
+    "rules": [
+      "Look at the top 7 cards of your deck. You may reveal up to 2 in any combination of Grass Pokémon and Basic Grass Energy cards you find there and put them into your hand. Shuffle the other cards back into your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-105",
+    "number": "105",
+    "name": "Crispin",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/105.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/105_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-108",
+    "number": "108",
+    "name": "Festival Grounds",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv8pt5/108.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/108_hires.png",
+    "rules": [
+      "Each Pokémon that has any Energy attached (both yours and your opponent's) recovers from all Special Conditions and can't be affected by any Special Conditions.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
+  },
+  {
+    "id": "sv8pt5-109",
+    "number": "109",
+    "name": "Friends in Paldea",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/109.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/109_hires.png",
+    "rules": [
+      "Draw 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-122",
+    "number": "122",
+    "name": "Professor's Research",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/122.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/122_hires.png",
+    "rules": [
+      "Discard your hand and draw 7 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-123",
+    "number": "123",
+    "name": "Professor's Research",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/123.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/123_hires.png",
+    "rules": [
+      "Discard your hand and draw 7 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-124",
+    "number": "124",
+    "name": "Professor's Research",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/124.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/124_hires.png",
+    "rules": [
+      "Discard your hand and draw 7 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-125",
+    "number": "125",
+    "name": "Professor's Research",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/125.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/125_hires.png",
+    "rules": [
+      "Discard your hand and draw 7 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   }
 ]

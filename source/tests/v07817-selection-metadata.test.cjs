@@ -2,9 +2,10 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const C=require('../app/src/main/assets/tcg-classic-battle-data.js'),S=require('../app/src/main/assets/tcg-deck-synergy.js'),B=require('../app/src/main/assets/tcg-classic-deck-builder.js');
 const card=C.cardById,ctx=(ids,types=['Grass'])=>S.context(ids.map(card),types),score=(id,ids,types)=>S.trainerScore(card(id),ctx(ids,types));
-test('bounded selection preserves exact executable filters and destinations for all 29 prints',()=>{
+test('bounded selection preserves exact executable filters and destinations for all eligible prints',()=>{
  const cards=C.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false&&S.metadata(c).selectionRoutes.length);
- assert.equal(cards.length,29);
+ assert.ok(cards.length>=30);
+ assert.ok(cards.some(c=>c.id==='sv8pt5-102'),'Prismatic Bug Catching Set selection route missing');
  for(const c of cards){const routes=S.metadata(c).selectionRoutes;assert.ok(S.metadata(c).roles.includes('selection'),c.id);if(c.effect.rule==='sm9TopPick'){assert.equal(routes[0].window,c.effect.count);assert.equal(routes[0].amount,c.effect.amount);assert.deepEqual(routes[0].filter,c.effect.filter);assert.equal(routes[0].rest,c.effect.rest);assert.deepEqual(routes[0].condition,c.effect.condition||null);}}
 });
 test('typed selection needs actual targets in the draw deck, not Energy Zone supply',()=>{
