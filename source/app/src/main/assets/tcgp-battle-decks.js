@@ -125,6 +125,9 @@
 
   function* deckCandidates(ownedRows,options){
     const opts=options||{},theme=synergy.THEMES.some(t=>t.id===opts.theme)?opts.theme:'any',requestedTypes=[...new Set((Array.isArray(opts.types)?opts.types:opts.type?[opts.type]:[]).filter(t=>ENERGY_TYPES.includes(t)))].slice(0,2),style=opts.style==='random'?'random':'competitive',rarityFocus=Math.max(0,Math.min(4,Number(opts.rarityFocus)||0)),basicOnly=opts.basicOnly===true,maxRarityRank=Math.max(0,Number(opts.maxRarityRank)||0);
+    // Generated CPU decks compare a small, seeded set of viable anchor families.
+    // Leave player random and competitive builds on their existing paths.
+    const opponentAnchorLimit=style==='random'&&opts.mode!=='existing'&&!opts.cardId?Math.max(0,Math.min(4,Math.floor(Number(opts.opponentAnchorLimit)||0))):0;
     const eligibleRows=(ownedRows||[]).map(row=>({...row,quantity:eligibleOwnedQuantity(row,maxRarityRank)})).filter(row=>row.quantity>0);
     const owned=ownershipMap(eligibleRows),pool=[...owned].map(([id,n])=>({card:data.cardById(id),n:Math.min(2,n)})).filter(r=>r.n>0&&r.card?.battleEnabled&&!r.card.loaner);
     const globalFamilyRoot=c=>{let current=c,guard=0;while(current?.kind==='pokemon'&&current.stage!=='Basic'&&current.evolvesFrom&&guard++<4){const prior=data.CARDS.find(x=>x?.kind==='pokemon'&&x.name===current.evolvesFrom);if(!prior)break;current=prior;}return data.normalizeName(current?.name||c?.name||'');};
@@ -192,8 +195,10 @@
     if(!focus){
       if(style==='random'){
         const groups=new Map(),stageRank={'Basic':0,'Stage 1':1,'Stage 2':2};
-        for(const r of seeds){const profile=profilesByCard.get(r.card.id)||[];if(profile.length>3)continue;if(requestedTypes.length&&!profile.some(t=>requestedTypes.includes(t))&&!requestedTypes.some(t=>data.hasType(r.card,t)))continue;if(!requestedTypes.length&&!profile.length)continue;const key=globalFamilyRoot(r.card);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
-        seeds=[...groups.values()].map(group=>{const terminal=group.filter(r=>!group.some(other=>other!==r&&data.normalizeName(other.card.evolvesFrom||'')===data.normalizeName(r.card.name)));const choices=terminal.length?terminal:group;return choices.sort((a,b)=>(stageRank[b.card.stage]||0)-(stageRank[a.card.stage]||0)||value(b.card)-value(a.card)||a.card.id.localeCompare(b.card.id))[0];}).filter(Boolean).sort((a,b)=>globalFamilyRoot(a.card).localeCompare(globalFamilyRoot(b.card))).slice(0,80);
+        for(const r of seeds){const profile=profilesByCard.get(r.card.id)||[];if(profile.length>3)continue;if(requestedTypes.length&&!profile.some(t=>requestedTypes.includes(t))&&!requestedTypes.some(t=>data.hasType(r.card,t)))continue;if(!requestedTypes.length&&!profile.length&&!opponentAnchorLimit)continue;const key=globalFamilyRoot(r.card);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
+        seeds=[...groups.values()].map(group=>{const terminal=group.filter(r=>!group.some(other=>other!==r&&data.normalizeName(other.card.evolvesFrom||'')===data.normalizeName(r.card.name)));const choices=terminal.length?terminal:group;return choices.sort((a,b)=>(stageRank[b.card.stage]||0)-(stageRank[a.card.stage]||0)||value(b.card)-value(a.card)||a.card.id.localeCompare(b.card.id))[0];}).filter(Boolean).sort((a,b)=>globalFamilyRoot(a.card).localeCompare(globalFamilyRoot(b.card)));
+        // Do not exclude every family after the first 80 alphabetically for CPU opponents.
+        if(!opponentAnchorLimit)seeds=seeds.slice(0,80);
       }else{
         // Competitive mode used to keep only one card for each Energy/stage
         // shape. That made whole archetypes invisible before synergy and Trainer
@@ -231,8 +236,15 @@
     }
     const budgets=style==='random'?[8]:[7,8,9];
     const attempts=seeds.flatMap(seed=>seed.card.kind==='pokemon'?budgets.map(budget=>({...seed,budget})):(requestedTypes.length?[requestedTypes]:profiles).flatMap(profile=>budgets.map(budget=>({...seed,profile,budget}))));
-    let candidatesEvaluated=0;
+    let candidatesEvaluated=0,attemptsAfterFirst=0;
+    const opponentCandidates=[];
+    function chooseOpponent(){
+      const chosen=opponentCandidates.reduce((best,c)=>!best||c.score>best.score?c:best,null);
+      return {...chosen,candidatesEvaluated,alternativesAvailable:seeds.length,buildStyle:style,anchorComparison:{limit:opponentAnchorLimit,eligibleFamilies:seeds.length,candidates:opponentCandidates.map(c=>({cardId:c.focusCardId,family:c.archetypeKey,score:c.score}))}};
+    }
     for(const seed of attempts){
+      // Once a valid result exists, bound extra work on scarce collections.
+      if(opponentCandidates.length&&attemptsAfterFirst++>=16)return chooseOpponent();
       yield candidatesEvaluated;
       const preserved=opts.mode==='existing'?(opts.cards||[]).map(id=>data.cardById(id)?.id||id):[];
       const focusProfile=focus?focusEnergyProfile(seed.card):[];
@@ -514,9 +526,13 @@
       const finalScore=baseScore+officialArchetypePrior+(theme==='any'?0:thematicCount*90+Math.min(3,thematicSupport)*14);
       const plan=synergy.report(selected,primary,theme);
       const candidate={ok:true,cards,energyTypes:primary,errors:[],warnings:[...analysis.warnings,...strategyWarnings,...plan.warnings.map(message=>({message}))],plan,strategy:`${style==='random'?'Random viable':'Competitive'} · ${theme!=='any'?synergy.THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus?FOCUS_RARITIES.find(r=>r.rank===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${primary.join(' / ')} · ${seed.card.name} core · ${selected.filter(c=>c.kind==='pokemon').length} Pokémon / ${selected.filter(c=>c.kind==='trainer').length} Trainers`,focusCardId:seed.card.id,archetypeKey:data.normalizeName(core[0]?.name||seed.card.name),score:finalScore,baseScore,officialArchetypePrior,evaluation};
-      if(style==='random'){candidate.candidatesEvaluated=candidatesEvaluated;candidate.alternativesAvailable=seeds.length;candidate.buildStyle=style;return candidate;}
+      if(style==='random'){
+        if(opponentAnchorLimit){opponentCandidates.push(candidate);if(opponentCandidates.length>=opponentAnchorLimit)return chooseOpponent();continue;}
+        candidate.candidatesEvaluated=candidatesEvaluated;candidate.alternativesAvailable=seeds.length;candidate.buildStyle=style;return candidate;
+      }
       candidates.push(candidate);
     }
+    if(opponentCandidates.length)return chooseOpponent();
     if(candidates.length){
       const sorted=candidates.sort((a,b)=>b.score-a.score||a.focusCardId.localeCompare(b.focusCardId)),unique=[],seen=new Set();
       for(const candidate of sorted){const key=focus?'focus':requestedTypes.length?candidate.archetypeKey:candidate.energyTypes.join('/')+':'+candidate.archetypeKey;if(seen.has(key))continue;seen.add(key);unique.push(candidate);}

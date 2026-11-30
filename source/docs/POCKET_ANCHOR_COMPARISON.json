@@ -1,0 +1,1206 @@
+{
+  "version": "0.69.836",
+  "node": "v22.16.0",
+  "description": "Same-runtime construction score comparison; not a battle win-rate estimate. Candidate scores are heuristic.",
+  "samples": [
+    {
+      "seed": 836,
+      "tiers": {
+        "Beginner": {
+          "anchor": "A3b-029",
+          "name": "Woobat",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3b-029",
+            "A3b-029",
+            "P-A-007",
+            "P-A-007",
+            "A1a-033",
+            "A1a-033",
+            "B3a-074",
+            "B2b-066",
+            "B2-149",
+            "B1-223",
+            "B3-150",
+            "B2a-091",
+            "B1-223",
+            "B3-150",
+            "C1-120",
+            "A4-158",
+            "A2-146",
+            "B3-148"
+          ],
+          "energyTypes": [
+            "Psychic"
+          ],
+          "score": 690.71,
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "A3b-029",
+                "family": "woobat",
+                "score": 690.71
+              }
+            ]
+          }
+        },
+        "Intermediate": {
+          "anchor": "B2b-042",
+          "name": "Garbodor",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2b-041",
+            "B2b-042",
+            "B2b-041",
+            "B2b-042",
+            "P-A-007",
+            "P-A-007",
+            "B3-115",
+            "B3-115",
+            "B2b-066",
+            "B1-223",
+            "B2a-093",
+            "B3-148",
+            "B1-220",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A2-146",
+            "C1-120"
+          ],
+          "energyTypes": [
+            "Darkness"
+          ],
+          "score": 791.05,
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "B3b-054",
+                "family": "munchlax",
+                "score": 730.24
+              },
+              {
+                "cardId": "B2b-042",
+                "family": "trubbish",
+                "score": 791.05
+              }
+            ]
+          }
+        },
+        "Advanced": {
+          "anchor": "A3-141",
+          "name": "Komala",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3-141",
+            "A3-141",
+            "P-A-007",
+            "P-A-007",
+            "B4a-014",
+            "B4a-014",
+            "B2b-066",
+            "B3a-074",
+            "A1-220",
+            "B1-223",
+            "A4-151",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A2-146",
+            "A2a-072",
+            "A2a-072",
+            "A4a-067"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 821.1866666666666,
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "P-B-088",
+                "family": "team rocket's scyther",
+                "score": 810.41
+              },
+              {
+                "cardId": "A3-141",
+                "family": "komala",
+                "score": 821.1866666666666
+              },
+              {
+                "cardId": "A4-021",
+                "family": "shuckle ex",
+                "score": 719.6533333333332
+              }
+            ]
+          }
+        },
+        "Expert": {
+          "anchor": "A3-141",
+          "name": "Komala",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3-141",
+            "A3-141",
+            "P-A-007",
+            "P-A-007",
+            "B4a-014",
+            "B4a-014",
+            "B2b-066",
+            "B3a-074",
+            "A1-220",
+            "B1-223",
+            "A4-151",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A2-146",
+            "A2a-072",
+            "A2a-072",
+            "A4a-067"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 821.1866666666666,
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "P-B-088",
+                "family": "team rocket's scyther",
+                "score": 810.41
+              },
+              {
+                "cardId": "A3-141",
+                "family": "komala",
+                "score": 821.1866666666666
+              },
+              {
+                "cardId": "A4-021",
+                "family": "shuckle ex",
+                "score": 719.6533333333332
+              },
+              {
+                "cardId": "B4-069",
+                "family": "mr. mime",
+                "score": 776.71
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 837,
+      "tiers": {
+        "Beginner": {
+          "anchor": "B4a-058",
+          "name": "Team Rocket's Rattata",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B4a-058",
+            "B4a-058",
+            "P-A-007",
+            "P-A-007",
+            "B1-195",
+            "B1-195",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "B1-226",
+            "A4-158",
+            "B4a-069",
+            "B1-223",
+            "B1-226",
+            "B2a-091",
+            "C1-120",
+            "B3-148",
+            "B3-150"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 800.3,
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "B4a-058",
+                "family": "team rocket's rattata",
+                "score": 800.3
+              }
+            ]
+          }
+        },
+        "Intermediate": {
+          "anchor": "B4-142",
+          "name": "Furfrou",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B4-142",
+            "B4-142",
+            "P-A-007",
+            "P-A-007",
+            "A1-079",
+            "A1-079",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "B3-148",
+            "A2a-072",
+            "C1-125",
+            "B1-223",
+            "A2a-072",
+            "C1-125",
+            "A4a-067",
+            "A4a-067",
+            "B2a-091"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 876.48,
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "B1a-044",
+                "family": "mienfoo",
+                "score": 873.49
+              },
+              {
+                "cardId": "B4-142",
+                "family": "furfrou",
+                "score": 876.48
+              }
+            ]
+          }
+        },
+        "Advanced": {
+          "anchor": "A4-149",
+          "name": "Lugia ex",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A4-149",
+            "A4-149",
+            "P-A-007",
+            "P-A-007",
+            "C1-025",
+            "C1-025",
+            "B1-217",
+            "B2b-066",
+            "B3a-074",
+            "B1-223",
+            "A4-151",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A2-154",
+            "A2-154",
+            "A2a-072",
+            "A2a-072"
+          ],
+          "energyTypes": [
+            "Fire",
+            "Water",
+            "Lightning"
+          ],
+          "score": 851.24,
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "A4-149",
+                "family": "lugia ex",
+                "score": 851.24
+              },
+              {
+                "cardId": "B3-073",
+                "family": "bramblin",
+                "score": 788.26
+              },
+              {
+                "cardId": "B2-044",
+                "family": "chewtle",
+                "score": 836.6666666666667
+              }
+            ]
+          }
+        },
+        "Expert": {
+          "anchor": "A4-149",
+          "name": "Lugia ex",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A4-149",
+            "A4-149",
+            "P-A-007",
+            "P-A-007",
+            "C1-025",
+            "C1-025",
+            "B1-217",
+            "B2b-066",
+            "B3a-074",
+            "B1-223",
+            "A4-151",
+            "B3-150",
+            "B1-223",
+            "B3-150",
+            "A2-154",
+            "A2-154",
+            "A2a-072",
+            "A2a-072"
+          ],
+          "energyTypes": [
+            "Fire",
+            "Water",
+            "Lightning"
+          ],
+          "score": 851.24,
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "A4-149",
+                "family": "lugia ex",
+                "score": 851.24
+              },
+              {
+                "cardId": "B3-073",
+                "family": "bramblin",
+                "score": 788.26
+              },
+              {
+                "cardId": "B2-044",
+                "family": "chewtle",
+                "score": 836.6666666666667
+              },
+              {
+                "cardId": "B1-002",
+                "family": "mega pinsir ex",
+                "score": 828.24
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 838,
+      "tiers": {
+        "Beginner": {
+          "anchor": "A3-106",
+          "name": "Alolan Rattata",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3-106",
+            "A3-106",
+            "P-A-007",
+            "P-A-007",
+            "B4-100",
+            "B4-100",
+            "B2b-066",
+            "B3a-074",
+            "B1-223",
+            "C1-120",
+            "B2a-091",
+            "B3-148",
+            "B1-223",
+            "A2-146",
+            "B3-150",
+            "B3-150",
+            "A4-158",
+            "B1-226"
+          ],
+          "energyTypes": [
+            "Darkness"
+          ],
+          "score": 734.5999999999999,
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "A3-106",
+                "family": "alolan rattata",
+                "score": 734.5999999999999
+              }
+            ]
+          }
+        },
+        "Intermediate": {
+          "anchor": "C1-061",
+          "name": "Wobbuffet",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "C1-061",
+            "C1-061",
+            "P-A-007",
+            "P-A-007",
+            "P-A-078",
+            "P-A-078",
+            "B2b-066",
+            "B3a-074",
+            "B2-149",
+            "B1-223",
+            "B2a-091",
+            "B3-148",
+            "B1-223",
+            "B3-150",
+            "B3-150",
+            "A4-158",
+            "A2-146",
+            "A2-154"
+          ],
+          "energyTypes": [
+            "Psychic"
+          ],
+          "score": 779.0766666666666,
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "C1-061",
+                "family": "wobbuffet",
+                "score": 779.0766666666666
+              },
+              {
+                "cardId": "B2a-084",
+                "family": "cyclizar",
+                "score": 752.3799999999999
+              }
+            ]
+          }
+        },
+        "Advanced": {
+          "anchor": "B3a-043",
+          "name": "Kingambit",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B3a-041",
+            "B3a-042",
+            "B3a-043",
+            "B3a-041",
+            "B3a-042",
+            "B3a-043",
+            "P-A-007",
+            "P-A-007",
+            "B3b-046",
+            "B1-162",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B1-223",
+            "B3a-071",
+            "C1-131",
+            "A2-146",
+            "B2a-087"
+          ],
+          "energyTypes": [
+            "Darkness"
+          ],
+          "score": 865.03,
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B3a-043",
+                "family": "pawniard",
+                "score": 865.03
+              },
+              {
+                "cardId": "A3-053",
+                "family": "dewpider",
+                "score": 794
+              },
+              {
+                "cardId": "B2b-048",
+                "family": "kartana",
+                "score": 810.0699999999999
+              }
+            ]
+          }
+        },
+        "Expert": {
+          "anchor": "B3a-043",
+          "name": "Kingambit",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B3a-041",
+            "B3a-042",
+            "B3a-043",
+            "B3a-041",
+            "B3a-042",
+            "B3a-043",
+            "P-A-007",
+            "P-A-007",
+            "B3b-046",
+            "B1-162",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B1-223",
+            "B3a-071",
+            "C1-131",
+            "A2-146",
+            "B2a-087"
+          ],
+          "energyTypes": [
+            "Darkness"
+          ],
+          "score": 865.03,
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B3a-043",
+                "family": "pawniard",
+                "score": 865.03
+              },
+              {
+                "cardId": "A3-053",
+                "family": "dewpider",
+                "score": 794
+              },
+              {
+                "cardId": "B2b-048",
+                "family": "kartana",
+                "score": 810.0699999999999
+              },
+              {
+                "cardId": "P-A-078",
+                "family": "dawn wings necrozma",
+                "score": 793.67
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 839,
+      "tiers": {
+        "Beginner": {
+          "anchor": "C1-014",
+          "name": "Cutiefly",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "C1-014",
+            "C1-014",
+            "P-A-007",
+            "P-A-007",
+            "A2-021",
+            "A2-021",
+            "B2b-066",
+            "B3a-074",
+            "B1-223",
+            "B3-148",
+            "A2a-073",
+            "B2a-091",
+            "B1-223",
+            "A2a-073",
+            "B1-226",
+            "B1-226",
+            "A2-146",
+            "B3-150"
+          ],
+          "energyTypes": [
+            "Grass"
+          ],
+          "score": 683.8,
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "C1-014",
+                "family": "cutiefly",
+                "score": 683.8
+              }
+            ]
+          }
+        },
+        "Intermediate": {
+          "anchor": "A2-067",
+          "name": "Mismagius ex",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A2-066",
+            "A2-067",
+            "A2-066",
+            "A2-067",
+            "P-A-007",
+            "P-A-007",
+            "B1a-037",
+            "B1a-037",
+            "B2b-066",
+            "B2-149",
+            "B1-223",
+            "B1-220",
+            "A2-146",
+            "B3-148",
+            "B1-223",
+            "B2-155",
+            "A4-151",
+            "A4-158"
+          ],
+          "energyTypes": [
+            "Psychic"
+          ],
+          "score": 833.64,
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "A2-067",
+                "family": "misdreavus",
+                "score": 833.64
+              },
+              {
+                "cardId": "P-A-048",
+                "family": "manaphy",
+                "score": 720.8
+              }
+            ]
+          }
+        },
+        "Advanced": {
+          "anchor": "A1-084",
+          "name": "Articuno ex",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A1-084",
+            "A1-084",
+            "P-A-007",
+            "P-A-007",
+            "A1-079",
+            "A1-079",
+            "B2b-066",
+            "B3a-074",
+            "B1-223",
+            "A1-220",
+            "A2-154",
+            "C1-125",
+            "B1-223",
+            "A2-154",
+            "C1-125",
+            "C1-120",
+            "B3-150",
+            "B3-150"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 840.1199999999999,
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B1-002",
+                "family": "mega pinsir ex",
+                "score": 826.24
+              },
+              {
+                "cardId": "P-A-037",
+                "family": "cresselia ex",
+                "score": 767.6166666666668
+              },
+              {
+                "cardId": "A1-084",
+                "family": "articuno ex",
+                "score": 840.1199999999999
+              }
+            ]
+          }
+        },
+        "Expert": {
+          "anchor": "C1-074",
+          "name": "Paldean Clodsire",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "C1-073",
+            "C1-074",
+            "C1-073",
+            "C1-074",
+            "P-A-007",
+            "P-A-007",
+            "B4a-037",
+            "B4a-037",
+            "B2b-066",
+            "C1-128",
+            "B3-149",
+            "B1-223",
+            "B2a-093",
+            "B3-150",
+            "C1-128",
+            "B3-149",
+            "B1-223",
+            "B3-150"
+          ],
+          "energyTypes": [
+            "Fighting"
+          ],
+          "score": 892.6933333333334,
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B1-002",
+                "family": "mega pinsir ex",
+                "score": 826.24
+              },
+              {
+                "cardId": "P-A-037",
+                "family": "cresselia ex",
+                "score": 767.6166666666668
+              },
+              {
+                "cardId": "A1-084",
+                "family": "articuno ex",
+                "score": 840.1199999999999
+              },
+              {
+                "cardId": "C1-074",
+                "family": "paldean wooper",
+                "score": 892.6933333333334
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 840,
+      "tiers": {
+        "Beginner": {
+          "anchor": "B4-140",
+          "name": "Ducklett",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B4-140",
+            "B4-140",
+            "P-A-007",
+            "P-A-007",
+            "A4-059",
+            "A4-059",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "A1-220",
+            "B3-148",
+            "A4-159",
+            "B1-223",
+            "A2-146",
+            "A4-151",
+            "B2a-091",
+            "A2a-072",
+            "A2a-072"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 705.9066666666666,
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "B4-140",
+                "family": "ducklett",
+                "score": 705.9066666666666
+              }
+            ]
+          }
+        },
+        "Intermediate": {
+          "anchor": "A3-103",
+          "name": "Mudsdale",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3-102",
+            "A3-103",
+            "A3-102",
+            "A3-103",
+            "P-A-007",
+            "P-A-007",
+            "B4-083",
+            "B4-083",
+            "B2b-066",
+            "B1-223",
+            "B3-149",
+            "B2a-093",
+            "A4-151",
+            "B1-220",
+            "B1-223",
+            "B3-149",
+            "A2-146",
+            "C1-120"
+          ],
+          "energyTypes": [
+            "Fighting"
+          ],
+          "score": 818.0966666666667,
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "A3-103",
+                "family": "mudbray",
+                "score": 818.0966666666667
+              },
+              {
+                "cardId": "A3-043",
+                "family": "shellder",
+                "score": 781.0699999999999
+              }
+            ]
+          }
+        },
+        "Advanced": {
+          "anchor": "B2-036",
+          "name": "Mega Swampert ex",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2-033",
+            "B2-034",
+            "B2-036",
+            "B2-033",
+            "B2-034",
+            "B2-036",
+            "P-A-007",
+            "P-A-007",
+            "A2a-018",
+            "P-B-073",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "A1-220",
+            "B2b-068",
+            "B1a-069",
+            "B3a-071",
+            "B1-223"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 911.12,
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B2a-060",
+                "family": "toedscool",
+                "score": 790.4366666666667
+              },
+              {
+                "cardId": "A3-075",
+                "family": "shuppet",
+                "score": 798.66
+              },
+              {
+                "cardId": "B2-036",
+                "family": "mudkip",
+                "score": 911.12
+              }
+            ]
+          }
+        },
+        "Expert": {
+          "anchor": "A3-127",
+          "name": "Kommo-o",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "A3-125",
+            "A3-126",
+            "A3-127",
+            "A3-125",
+            "A3-126",
+            "A3-127",
+            "P-A-007",
+            "P-A-007",
+            "B3a-034",
+            "B3a-034",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B1-223",
+            "B3-149",
+            "B3a-072",
+            "B3a-071",
+            "B2a-093"
+          ],
+          "energyTypes": [
+            "Lightning",
+            "Fighting"
+          ],
+          "score": 948.38,
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B2a-060",
+                "family": "toedscool",
+                "score": 790.4366666666667
+              },
+              {
+                "cardId": "A3-075",
+                "family": "shuppet",
+                "score": 798.66
+              },
+              {
+                "cardId": "B2-036",
+                "family": "mudkip",
+                "score": 911.12
+              },
+              {
+                "cardId": "A3-127",
+                "family": "jangmo-o",
+                "score": 948.38
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 841,
+      "tiers": {
+        "Beginner": {
+          "anchor": "B4-017",
+          "name": "Poltchageist",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B4-017",
+            "B4-017",
+            "P-A-007",
+            "P-A-007",
+            "C1-006",
+            "C1-006",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "C1-120",
+            "B3b-064",
+            "A4-158",
+            "B1-223",
+            "B3b-064",
+            "A2-146",
+            "B3-148",
+            "B1-226",
+            "B1-226"
+          ],
+          "energyTypes": [
+            "Grass"
+          ],
+          "score": 686.6400000000001,
+          "anchorComparison": {
+            "limit": 1,
+            "eligibleFamilies": 578,
+            "candidates": [
+              {
+                "cardId": "B4-017",
+                "family": "poltchageist",
+                "score": 686.6400000000001
+              }
+            ]
+          }
+        },
+        "Intermediate": {
+          "anchor": "B4-142",
+          "name": "Furfrou",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B4-142",
+            "B4-142",
+            "P-A-007",
+            "P-A-007",
+            "P-B-089",
+            "P-B-089",
+            "B3a-074",
+            "B2b-066",
+            "B1-223",
+            "A1-220",
+            "A4-158",
+            "A2a-072",
+            "B1-223",
+            "A2a-072",
+            "C1-120",
+            "B3-150",
+            "B3-150",
+            "B4a-069"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 816.3399999999999,
+          "anchorComparison": {
+            "limit": 2,
+            "eligibleFamilies": 642,
+            "candidates": [
+              {
+                "cardId": "B4-142",
+                "family": "furfrou",
+                "score": 816.3399999999999
+              },
+              {
+                "cardId": "B2-133",
+                "family": "taillow",
+                "score": 752.8399999999999
+              }
+            ]
+          }
+        },
+        "Advanced": {
+          "anchor": "B2b-020",
+          "name": "Empoleon",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2b-018",
+            "B2b-019",
+            "B2b-020",
+            "B2b-018",
+            "B2b-019",
+            "B2b-020",
+            "P-A-007",
+            "P-A-007",
+            "B3b-012",
+            "A1-073",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B3a-071",
+            "A1-220",
+            "B1-223",
+            "B3b-068",
+            "C1-120"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 829.74,
+          "anchorComparison": {
+            "limit": 3,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B2b-020",
+                "family": "piplup",
+                "score": 829.74
+              },
+              {
+                "cardId": "A1a-060",
+                "family": "tauros",
+                "score": 794.0133333333333
+              },
+              {
+                "cardId": "A4-010",
+                "family": "chikorita",
+                "score": 805.2
+              }
+            ]
+          }
+        },
+        "Expert": {
+          "anchor": "B2b-020",
+          "name": "Empoleon",
+          "cards": [
+            "BASIC-POKE-BALL",
+            "BASIC-POKE-BALL",
+            "B2b-018",
+            "B2b-019",
+            "B2b-020",
+            "B2b-018",
+            "B2b-019",
+            "B2b-020",
+            "P-A-007",
+            "P-A-007",
+            "B3b-012",
+            "A1-073",
+            "A3-144",
+            "A3-144",
+            "B2b-066",
+            "B3a-071",
+            "A1-220",
+            "B1-223",
+            "B3b-068",
+            "C1-120"
+          ],
+          "energyTypes": [
+            "Water"
+          ],
+          "score": 829.74,
+          "anchorComparison": {
+            "limit": 4,
+            "eligibleFamilies": 654,
+            "candidates": [
+              {
+                "cardId": "B2b-020",
+                "family": "piplup",
+                "score": 829.74
+              },
+              {
+                "cardId": "A1a-060",
+                "family": "tauros",
+                "score": 794.0133333333333
+              },
+              {
+                "cardId": "A4-010",
+                "family": "chikorita",
+                "score": 805.2
+              },
+              {
+                "cardId": "B1-062",
+                "family": "panpour",
+                "score": 725.7033333333333
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -48,10 +48,12 @@
     // Beginner tries a Basic-only pool first, but may use ordinary evolution
     // lines if the explicit rarity/theme is incompatible. Never relax the tier
     // or an explicit Basic-only selection, including on scarcity fallbacks.
+    // Increasing the comparison budget changes deck construction, not tactical AI.
+    const opponentAnchorLimit=DIFFICULTIES.indexOf(difficulty)+1;
     const attempts=basicOnly?[true]:difficulty==='Beginner'?[true,false]:[false];
     for(const basics of attempts){
       const pool=basics?eligible.filter(row=>{const c=data.cardById(row.gameplayId);return c.kind!=='pokemon'||c.stage==='Basic';}):eligible;
-      const result=decks.buildQuickDeck(pool,{style:'random',rarityFocus:rank,basicOnly:basics,theme,randomSeed:Number.isFinite(Number(options.seed))?Number(options.seed):Date.now()});
+      const result=decks.buildQuickDeck(pool,{style:'random',opponentAnchorLimit,rarityFocus:rank,basicOnly:basics,theme,randomSeed:Number.isFinite(Number(options.seed))?Number(options.seed):Date.now()});
       if(!result?.ok||!deckMatchesDifficulty(result.cards,difficulty,basics))continue;
       const valid=decks.validateLoanerDeck(result.cards,result.energyTypes);
       if(!valid.ok||!valid.energyValid||valid.unpowerable.length||valid.missingEnergyTypes.length||valid.warnings.some(w=>w.code==='orphan'))continue;
