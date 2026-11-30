@@ -3,10 +3,10 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/sv8pt5.json",
   "sourceBlobSha": "5acd25a6deebb8818ffc96a3b6574753ddde20d2",
   "sourcePrintCount": 180,
-  "registeredPrintCount": 172,
-  "partial": true,
-  "compactSha256": "9d0ff2e855b4a5c7c186205bf2e2a154dd91d96ca587660f4dc4c469de391598",
-  "sourceTransferNote": "Canonical JSON retrieved via GitHub contents API; selected rows transcribed from returned projection. Free cost normalized to empty array. Remaining prints not registered.",
+  "registeredPrintCount": 180,
+  "partial": false,
+  "compactSha256": "e12670b941fb74865442c39094abf280cdc8d94eb127a3d226383e7f6fb802d1",
+  "sourceTransferNote": "All 180 pinned canonical prints registered; free cost normalized to empty array. Terapagos classification override documented below.",
   "metadataOverrides": {
     "sv8pt5-92": {
       "subtypes": [

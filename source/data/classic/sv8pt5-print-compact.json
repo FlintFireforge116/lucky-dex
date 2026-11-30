@@ -1013,6 +1013,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-26",
+    "number": "26",
+    "name": "Glaceon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/26.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/26_hires.png",
+    "hp": 270,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Frost Bullet",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Euclase",
+        "cost": [
+          "Grass",
+          "Water",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Knock Out 1 of your opponent's Pokémon that has exactly 6 damage counters on it."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-27",
     "number": "27",
     "name": "Wellspring Mask Ogerpon ex",
@@ -1146,6 +1192,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-30",
+    "number": "30",
+    "name": "Jolteon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/30.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/30_hires.png",
+    "hp": 260,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flashing Spear",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "You may discard up to 2 Basic Energy from your Benched Pokémon. This attack does 90 more damage for each card you discarded in this way."
+      },
+      {
+        "name": "Dravite",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "280",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-31",
     "number": "31",
     "name": "Iron Hands ex",
@@ -1274,6 +1366,53 @@
         ],
         "damage": "60",
         "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-34",
+    "number": "34",
+    "name": "Espeon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/34.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/34_hires.png",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psych Out",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Discard a random card from your opponent's hand."
+      },
+      {
+        "name": "Amazez",
+        "cost": [
+          "Grass",
+          "Psychic",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Devolve each of your opponent's evolved Pokémon by shuffling the highest Stage Evolution card on it into your opponent's deck."
       }
     ],
     "abilities": []
@@ -2897,6 +3036,49 @@
       {
         "name": "Boosted Evolution",
         "text": "As long as this Pokémon is in the Active Spot, it can evolve during your first turn or the turn you play it.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv8pt5-75",
+    "number": "75",
+    "name": "Eevee ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/75.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/75_hires.png",
+    "hp": 200,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Coruscating Quartz",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "200",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rainbow DNA",
+        "text": "This Pokémon can evolve into any Pokémon ex that evolves from Eevee if you play it from your hand onto this Pokémon. (This Pokémon can't evolve during your first turn or the turn you play it.)",
         "type": "Ability"
       }
     ]
@@ -4670,6 +4852,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-150",
+    "number": "150",
+    "name": "Glaceon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/150.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/150_hires.png",
+    "hp": 270,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Frost Bullet",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Euclase",
+        "cost": [
+          "Grass",
+          "Water",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Knock Out 1 of your opponent's Pokémon that has exactly 6 damage counters on it."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-151",
     "number": "151",
     "name": "Palafin ex",
@@ -4755,6 +4983,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-153",
+    "number": "153",
+    "name": "Jolteon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/153.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/153_hires.png",
+    "hp": 260,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flashing Spear",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "You may discard up to 2 Basic Energy from your Benched Pokémon. This attack does 90 more damage for each card you discarded in this way."
+      },
+      {
+        "name": "Dravite",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "280",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-154",
     "number": "154",
     "name": "Iron Hands ex",
@@ -4798,6 +5072,53 @@
         ],
         "damage": "120",
         "text": "If your opponent's Pokémon is Knocked Out by damage from this attack, take 1 more Prize card."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-155",
+    "number": "155",
+    "name": "Espeon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/155.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/155_hires.png",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psych Out",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Discard a random card from your opponent's hand."
+      },
+      {
+        "name": "Amazez",
+        "cost": [
+          "Grass",
+          "Psychic",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Devolve each of your opponent's evolved Pokémon by shuffling the highest Stage Evolution card on it into your opponent's deck."
       }
     ],
     "abilities": []
@@ -5283,6 +5604,49 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-167",
+    "number": "167",
+    "name": "Eevee ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/167.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/167_hires.png",
+    "hp": 200,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Coruscating Quartz",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "200",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rainbow DNA",
+        "text": "This Pokémon can evolve into any Pokémon ex that evolves from Eevee if you play it from your hand onto this Pokémon. (This Pokémon can't evolve during your first turn or the turn you play it.)",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv8pt5-168",

@@ -387,6 +387,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.name==='Ortega'&&card.setId==='sv3')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
     if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
+    if(card.setId==='sv8pt5'&&card.name==='Glaceon ex'&&ix===1)s.sides[side==='player'?'opponent':'player'].active.damage=60;
     if(card.id==='sv8pt5-81'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Rollout';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=card.id;}
     if(card.id==='sv2-73'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Stun Needle';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=card.id;}
     if(['sv1','sv4pt5'].includes(card.setId)&&card.kind==='trainer'){

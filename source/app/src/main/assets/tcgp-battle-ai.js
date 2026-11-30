@@ -1232,6 +1232,15 @@
       if(!target||hit>=remaining||!picks.length)return stop||legal[0];
       picks.sort((a,b)=>Number(state.pendingChoice.opts?.[a.choiceOption]?.slotUid===board.active?.uid)-Number(state.pendingChoice.opts?.[b.choiceOption]?.slotUid===board.active?.uid));return picks[0];
     }
+    // Flashing Spear pays only Basic Bench Energy; stop as soon as the real hit is lethal.
+    if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sm7BeforeAttack'&&state.pendingChoice.rule==='sv8pt5FlashingSpear'){
+      const me=state.sides[side],foe=foeOf(side),target=state.sides[foe].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip),count=Number(state.pendingChoice.count||0);
+      const remaining=target?core.maxHp(state,foe,target)-Number(target.damage||0):0;
+      const damage=n=>target?effects.attackDamageWithState(state,side,me.active,foe,target,60+90*n,data.cardById):0;
+      if(!target||count>=2||damage(count)>=remaining||damage(count+1)<=damage(count)||!picks.length)return stop||legal[0];
+      picks.sort((a,b)=>attachedCount(slotFor(me,b.choiceTarget,b.choiceBenchIndex))-attachedCount(slotFor(me,a.choiceTarget,a.choiceBenchIndex)));
+      return picks[0];
+    }
     // Finish Whisk payment even beyond the ordinary AI action budget.
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sm7BeforeAttack'&&state.pendingChoice.rule==='swsh35Whisk'){
       const me=state.sides[side],foe=foeOf(side),target=state.sides[foe].active;
