@@ -505,6 +505,46 @@
     "abilities": []
   },
   {
+    "id": "sv9-18",
+    "number": "18",
+    "name": "Meowscarada",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/18.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/18_hires.png",
+    "hp": 160,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Floragato",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rising Bloom",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 90 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Showtime",
+        "text": "Once during your turn, if this Pokémon is on your Bench, you may switch it with your Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-19",
     "number": "19",
     "name": "Nymble",
@@ -1611,6 +1651,48 @@
     "abilities": []
   },
   {
+    "id": "sv9-58",
+    "number": "58",
+    "name": "Mr. Mime",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/58.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/58_hires.png",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mimic",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Shuffle your hand into your deck. Then, draw a card for each card in your opponent's hand."
+      },
+      {
+        "name": "Psy Bolt",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-59",
     "number": "59",
     "name": "Shuppet",
@@ -2165,6 +2247,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-79",
+    "number": "79",
+    "name": "Mamoswine ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/79.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/79_hires.png",
+    "hp": 340,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Piloswine",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rumbling March",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "180+",
+        "text": "This attack does 40 more damage for each Stage 2 Pokémon on your Bench."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mammoth Hauler",
+        "text": "Once during your turn, you may search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-80",
     "number": "80",
     "name": "Larvitar",
@@ -2395,6 +2518,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-89",
+    "number": "89",
+    "name": "Toedscruel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/89_hires.png",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Toedscool",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mud Shot",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Secret Forest Path",
+        "text": "As long as this Pokémon is on your Bench, your Active Pokémon's Retreat Cost is ColorlessColorless less.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-90",
     "number": "90",
     "name": "Klawf",
@@ -2476,6 +2640,48 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-92",
+    "number": "92",
+    "name": "Weezing",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/92.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/92_hires.png",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Koffing",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pervasive Gas",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      },
+      {
+        "name": "Crazy Blast",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "If this Pokémon used Pervasive Gas during your last turn, this attack does 120 more damage."
       }
     ],
     "abilities": []
@@ -2620,6 +2826,49 @@
         ],
         "damage": "60",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-101",
+    "number": "101",
+    "name": "Bombirdier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/101.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/101_hires.png",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Glide",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Drop Shot",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard all Energy from this Pokémon, and this attack does 120 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
       }
     ],
     "abilities": []
@@ -3334,6 +3583,50 @@
     "abilities": []
   },
   {
+    "id": "sv9-121",
+    "number": "121",
+    "name": "Dudunsparce ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/121.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/121_hires.png",
+    "hp": 270,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Dunsparce",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tenacious Tail",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each of your opponent's Pokémon ex in play."
+      },
+      {
+        "name": "Destructive Drill",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-122",
     "number": "122",
     "name": "Kecleon",
@@ -3548,6 +3841,39 @@
         ],
         "damage": "10",
         "text": "Draw a card."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-129",
+    "number": "129",
+    "name": "Komala",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/129.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/129_hires.png",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slumbering Smack",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Both Active Pokémon are now Asleep. During your next turn, attacks used by this Pokémon do 100 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
       }
     ],
     "abilities": []
@@ -4065,6 +4391,22 @@
     ]
   },
   {
+    "id": "sv9-149",
+    "number": "149",
+    "name": "Iris's Fighting Spirit",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/149.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/149_hires.png",
+    "rules": [
+      "You can use this card only if you discard another card from your hand.  Draw cards until you have 6 cards in your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv9-152",
     "number": "152",
     "name": "N's Castle",
@@ -4446,6 +4788,47 @@
     ]
   },
   {
+    "id": "sv9-174",
+    "number": "174",
+    "name": "Mamoswine ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/174.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/174_hires.png",
+    "hp": 340,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Piloswine",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rumbling March",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "180+",
+        "text": "This attack does 40 more damage for each Stage 2 Pokémon on your Bench."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mammoth Hauler",
+        "text": "Once during your turn, you may search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-176",
     "number": "176",
     "name": "Hop's Zacian ex",
@@ -4536,6 +4919,66 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-178",
+    "number": "178",
+    "name": "Dudunsparce ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/178.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/178_hires.png",
+    "hp": 270,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Dunsparce",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tenacious Tail",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each of your opponent's Pokémon ex in play."
+      },
+      {
+        "name": "Destructive Drill",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-180",
+    "number": "180",
+    "name": "Iris's Fighting Spirit",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/180.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/180_hires.png",
+    "rules": [
+      "You can use this card only if you discard another card from your hand.  Draw cards until you have 6 cards in your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "sv9-182",
