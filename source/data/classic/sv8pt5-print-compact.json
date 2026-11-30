@@ -3563,6 +3563,22 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-93",
+    "number": "93",
+    "name": "Amarys",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/93.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/93_hires.png",
+    "rules": [
+      "Draw 4 cards. At the end of this turn, if you have 5 or more cards in your hand, discard your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv8pt5-94",
     "number": "94",
     "name": "Area Zero Underdepths",
@@ -3838,6 +3854,22 @@
     ]
   },
   {
+    "id": "sv8pt5-111",
+    "number": "111",
+    "name": "Haban Berry",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/111.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/111_hires.png",
+    "rules": [
+      "If the Pokémon this card is attached to is damaged by an attack from your opponent's Dragon Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
     "id": "sv8pt5-112",
     "number": "112",
     "name": "Janine's Secret Art",
@@ -3882,6 +3914,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv8pt5/114_hires.png",
     "rules": [
       "Shuffle your hand into your deck. Then, draw 4 cards. If your opponent has 3 or fewer Prize cards remaining, draw 8 cards instead.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-115",
+    "number": "115",
+    "name": "Larry's Skill",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/115.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/115_hires.png",
+    "rules": [
+      "Discard your hand and search your deck for a Pokémon, a Supporter card, and a Basic Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
@@ -4157,6 +4205,22 @@
     ]
   },
   {
+    "id": "sv8pt5-132",
+    "number": "132",
+    "name": "Amarys",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/132.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/132_hires.png",
+    "rules": [
+      "Draw 4 cards. At the end of this turn, if you have 5 or more cards in your hand, discard your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv8pt5-133",
     "number": "133",
     "name": "Atticus",
@@ -4249,6 +4313,22 @@
     "imageLarge": "https://images.pokemontcg.io/sv8pt5/138_hires.png",
     "rules": [
       "Discard a Special Energy from each of your opponent's Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-139",
+    "number": "139",
+    "name": "Larry's Skill",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/139.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/139_hires.png",
+    "rules": [
+      "Discard your hand and search your deck for a Pokémon, a Supporter card, and a Basic Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play only 1 Supporter card during your turn."
     ]
   },
@@ -5293,6 +5373,22 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv8pt5-170",
+    "number": "170",
+    "name": "Amarys",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/170.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/170_hires.png",
+    "rules": [
+      "Draw 4 cards. At the end of this turn, if you have 5 or more cards in your hand, discard your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "sv8pt5-171",
