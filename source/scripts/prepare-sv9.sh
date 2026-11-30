@@ -3,5 +3,5 @@ set -eu
 cd "$(dirname "$0")/.."
 sh scripts/prepare-sv8pt5.sh
 node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-journey-together.js
-node --test tests/v07856-journey-together-stage1.test.cjs tests/v07857-journey-together-stage2.test.cjs tests/v07860-journey-together-stage3.test.cjs
+node --test tests/v07856-journey-together-stage1.test.cjs tests/v07857-journey-together-stage2.test.cjs tests/v07860-journey-together-stage3.test.cjs tests/v07861-journey-together-stage4.test.cjs
 node scripts/audit-classic-set.cjs --set sv9 --no-cpu --strict-smoke --no-write
