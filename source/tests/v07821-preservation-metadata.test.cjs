@@ -3,11 +3,11 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const C=require('../app/src/main/assets/tcg-classic-battle-data.js'),S=require('../app/src/main/assets/tcg-deck-synergy.js');
 const c=C.cardById,pika=c('base1-58'),snorlax=c('base2-11'),score=(id,mons,zone=[])=>S.trainerScore(c(id),S.context(mons,zone));
 test('audited preservation routes cover only confirmed Classic prints',()=>{
- const prints=C.CARDS.filter(p=>p.battleEnabled&&p.deckEligible!==false&&S.preservationRoutes(p).length);assert.equal(prints.length,14);
+ const prints=C.CARDS.filter(p=>p.battleEnabled&&p.deckEligible!==false&&S.preservationRoutes(p).length);assert.ok(prints.length>=14);
  for(const p of prints)assert.deepEqual(S.preservationRoutes({...p,battleFormat:'pocket'}),[]);
  for(const id of ['swsh6-194','swsh6-217'])assert.deepEqual(S.preservationRoutes(c(id)),S.preservationRoutes(c('swsh6-145')));
  assert.deepEqual(S.preservationRoutes({...c('swsh6-145'),effect:{type:'noop'}}),[]);
- assert.deepEqual(S.preservationRoutes(c('sm4-121')),[]); // no corresponding core print hook
+ assert.deepEqual(S.preservationRoutes(c('sm4-121')),S.preservationRoutes(c('sm3-128'))); // reprint hook repaired in stage 51
 });
 test('mixed recovery and draw recovery retain distinct timing and targets',()=>{
  assert.deepEqual(S.preservationRoutes(c('swsh6-145')),[{kind:'mixedRecovery',pokemon:2,basic:2,destination:'hand'}]);

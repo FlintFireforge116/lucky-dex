@@ -344,8 +344,12 @@
   if(card.name==='Roark'&&e.type==='sequence'&&parts.length===2&&parts[0].type==='draw'&&parts[0].amount===2&&pick(parts[1],'energy',1,true))return [{kind:'drawRecovery',draw:2,basic:1,destination:'hand'}];
   if(card.name==='Letter of Encouragement'&&e.type==='searchChosen'&&e.source==='deck'&&e.amount===3&&e.filter?.kind==='energy'&&e.filter.basicEnergy===true&&e.condition?.type==='koLastOpponentTurn')return [{kind:'revengeSupply',basic:3,trigger:'koLastOpponentTurn',destination:'hand'}];
   if(tool&&card.id==='sv5-151'&&e.type==='sm7Rule'&&e.rule==='sv5HeavyBaton')return [{kind:'preserveEnergy',basic:3,holder:'knockedOutActive',recipient:'teammate',retreat:4,trigger:'opponentAttackDamage'}];
-  if(tool&&card.id==='sm3-128'&&e.type==='sm3Rule'&&e.rule==='wishfulBaton')return [{kind:'preserveEnergy',basic:3,holder:'knockedOutActive',recipient:'bench',trigger:'opponentAttackDamage'}];
+  if(tool&&['sm3-128','sm4-121'].includes(card.id)&&e.type==='sm3Rule'&&e.rule==='wishfulBaton')return [{kind:'preserveEnergy',basic:3,holder:'knockedOutActive',recipient:'bench',trigger:'opponentAttackDamage'}];
   if(tool&&['bw4-87','xy5-128','sm1-118','swsh5-126','swsh5-180'].includes(card.id)&&card.name==='Exp. Share')return [{kind:'preserveEnergy',basic:1,holder:'bench',recipient:'holder',trigger:'opponentAttackDamage'}];
+  if(tool&&card.id==='sv1-174'&&e.type==='triggeredEffect'&&e.event==='teammateKnockedOut'&&e.effect?.type==='lentalRule'&&e.effect.rule==='sv1:expShare')return [{kind:'preserveEnergy',basic:1,holder:'bench',recipient:'holder',trigger:'opponentAttackDamage'}];
+  if(tool&&card.id==='neo4-93'&&e.type==='triggeredEffect'&&e.event==='knockedOut'&&e.effect?.rule==='destiny:expAll')return [{kind:'preserveEnergy',basic:1,holder:'bench',recipient:'holder',trigger:'opponentAttackDamage',discardTool:true}];
+  if(tool&&card.id==='ex6-91'&&e.type==='neoRule'&&e.rule==='ex6:trainer:91')return [{kind:'preserveEnergy',basic:1,holder:'bench',recipient:'holder',trigger:'opponentAttackDamage',discardTool:true,nonExRecipient:true}];
+  if(tool&&card.id==='ecard2-135'&&e.type==='neoRule'&&e.rule==='aquapolis:timeShardPassive')return [{kind:'rescueEnergy',basic:2,destination:'hand',trigger:'opponentAttackDamage'}];
   if(tool&&card.name==='Vengeful Punch'&&e.type==='triggeredEffect'&&e.event==='knockedOut'&&e.opponentAttackOnly&&e.effect?.rule==='sv3VengefulPunch')return [{kind:'revengeCounters',amount:40,trigger:'opponentAttackDamage'}];
   if(tool&&card.name==='Lucky Helmet'&&e.type==='triggeredEffect'&&e.event==='damagedByAttack'&&e.activeOnly&&e.opponentAttackOnly&&e.effect?.type==='draw'&&e.effect.amount===2)return [{kind:'hitDraw',draw:2,trigger:'opponentAttackDamage',activeOnly:true}];
   return [];
@@ -360,11 +364,12 @@
   if(r.kind==='revengeSupply')return types.size&&mons.some(usable)?12:0;
   if(r.kind==='revengeCounters')return 15;
   if(r.kind==='hitDraw')return 12; // conditional, not opening draw
+  if(r.kind==='rescueEnergy')return mons.some(usable)?11:0; // hand recovery, not immediate attachment
   if(r.kind==='preserveEnergy'){
    // Distinct deck slots, not necessarily distinct species: two copies can
    // occupy separate board positions. Dynamic retreat modifiers are possible.
-   const pairs=mons.some((p,i)=>usable(p)&&(!r.retreat||Number(p.retreat)===r.retreat)&&mons.some((q,j)=>i!==j&&usefulTypes(q).some(t=>usefulTypes(p).includes(t))));
-   return pairs?(r.basic===3?20:14):0;
+   const pairs=mons.some((p,i)=>usable(p)&&(!r.retreat||Number(p.retreat)===r.retreat)&&mons.some((q,j)=>i!==j&&(!r.nonExRecipient||!q.pokemonEx&&!q.isEx&&!/^(?:Dark |Rocket's |Team Aqua's |Team Magma's |Brock's |Misty's |Lt\. Surge's |Erika's |Koga's |Blaine's |Sabrina's |Giovanni's )/.test(q.name||""))&&usefulTypes(q).some(t=>usefulTypes(p).includes(t))));
+   return pairs?(r.basic===3?20:r.discardTool?9:14):0;
   }
   return 0;
  }

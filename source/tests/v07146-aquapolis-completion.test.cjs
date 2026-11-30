@@ -76,7 +76,7 @@ test('Android, JavaScript and both visible version labels always agree',()=>{
  const gradle=fs.readFileSync(path.resolve(A,'../../../build.gradle'),'utf8'),html=fs.readFileSync(path.join(A,'index.html'),'utf8'),js=fs.readFileSync(path.join(A,'app-v0167.js'),'utf8');
  const version=/versionName '([^']+)'/.exec(gradle)?.[1],code=Number(/versionCode (\d+)/.exec(gradle)?.[1]);
  assert.match(version||'',/^0\.69\.\d+$/);
- assert.equal(code,6980+Number(version.split('.').at(-1)),'versionCode sequence must stay in sync');
+ assert.equal(code,7000+Number(version.split('.').at(-1)),'versionCode sequence must stay in sync');
  assert.ok(js.includes("window.__LUCKYDEX_BUILD='"+version+"'"));
  assert.equal(html.split('v'+version).length-1,2);
 });

@@ -8,7 +8,7 @@
     "pokemon": 12605,
     "trainer": 2134,
     "energy": 208,
-    "withRoutes": 2038,
+    "withRoutes": 2043,
     "withOwnerContract": 24,
     "withTargetContract": 207,
     "withBoardChecks": 315,
@@ -18,9 +18,9 @@
     "withSelection": 29,
     "withModifier": 79,
     "withTradeoff": 12,
-    "withPreservation": 14,
+    "withPreservation": 19,
     "trainerWithoutRoles": 447,
-    "nontrivialWithoutRoutes": 11549
+    "nontrivialWithoutRoutes": 11544
   },
   "sets": {
     "base1": {
@@ -271,9 +271,9 @@
       "pokemon": 152,
       "trainer": 24,
       "energy": 6,
-      "withRoutes": 14,
+      "withRoutes": 15,
       "trainerWithoutRoles": 8,
-      "nontrivialWithoutRoutes": 161
+      "nontrivialWithoutRoutes": 160
     },
     "ecard3": {
       "eligible": 182,
@@ -397,9 +397,9 @@
       "pokemon": 99,
       "trainer": 16,
       "energy": 1,
-      "withRoutes": 0,
+      "withRoutes": 1,
       "trainerWithoutRoles": 1,
-      "nontrivialWithoutRoutes": 112
+      "nontrivialWithoutRoutes": 111
     },
     "ex7": {
       "eligible": 111,
@@ -514,9 +514,9 @@
       "pokemon": 98,
       "trainer": 14,
       "energy": 1,
-      "withRoutes": 7,
+      "withRoutes": 8,
       "trainerWithoutRoles": 7,
-      "nontrivialWithoutRoutes": 98
+      "nontrivialWithoutRoutes": 97
     },
     "pl1": {
       "eligible": 84,
@@ -622,9 +622,9 @@
       "pokemon": 108,
       "trainer": 14,
       "energy": 4,
-      "withRoutes": 19,
+      "withRoutes": 20,
       "trainerWithoutRoles": 5,
-      "nontrivialWithoutRoutes": 89
+      "nontrivialWithoutRoutes": 88
     },
     "sm5": {
       "eligible": 178,
@@ -712,9 +712,9 @@
       "pokemon": 209,
       "trainer": 47,
       "energy": 0,
-      "withRoutes": 41,
+      "withRoutes": 42,
       "trainerWithoutRoles": 4,
-      "nontrivialWithoutRoutes": 176
+      "nontrivialWithoutRoutes": 175
     },
     "sv2": {
       "eligible": 277,
@@ -3617,10 +3617,8 @@
     },
     "lentalRule:sv1:expShare": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "sv1-174"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "lentalRule:sv1:fireOff": {
       "prints": 4,
@@ -4428,10 +4426,8 @@
     },
     "neoRule:aquapolis:timeShardPassive": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "ecard2-135"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:aquapolis:townVolunteers": {
       "prints": 1,
@@ -8072,10 +8068,8 @@
     },
     "neoRule:destiny:expAll": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "neo4-93"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:destiny:explosiveEvolution": {
       "prints": 1,
@@ -24864,10 +24858,8 @@
     },
     "neoRule:ex6:trainer:91": {
       "prints": 1,
-      "printsWithAnyRoute": 0,
-      "reviewExamples": [
-        "ex6-91"
-      ]
+      "printsWithAnyRoute": 1,
+      "reviewExamples": []
     },
     "neoRule:ex6:trainer:92": {
       "prints": 1,
@@ -34337,10 +34329,8 @@
     },
     "sm3Rule:wishfulBaton": {
       "prints": 2,
-      "printsWithAnyRoute": 1,
-      "reviewExamples": [
-        "sm4-121"
-      ]
+      "printsWithAnyRoute": 2,
+      "reviewExamples": []
     },
     "sm4Rule:amazingPlea": {
       "prints": 1,
@@ -42122,11 +42112,11 @@
     },
     "triggeredEffect": {
       "prints": 17,
-      "printsWithAnyRoute": 7,
+      "printsWithAnyRoute": 9,
       "reviewExamples": [
-        "neo4-93",
         "neo4-97",
-        "dp4-97"
+        "dp4-97",
+        "dp4-99"
       ]
     },
     "trimHand": {

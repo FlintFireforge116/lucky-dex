@@ -3059,7 +3059,7 @@
           // SM3 Wishful Baton: only a defending Active KO by attack damage,
           // only Basic Energy, only one receiving Bench Pokémon. The knockout
           // pauses until owner selects how many units (up to three) to move.
-          if(!slot._sm3WishfulBatonResolved&&activeToolsOf(state,slot).some(r=>r.cardId==='sm3-128')&&
+          if(!slot._sm3WishfulBatonResolved&&activeToolsOf(state,slot).some(r=>['sm3-128','sm4-121'].includes(r.cardId))&&
              s.bench.length&&Object.values(slot.energy||{}).some(n=>Number(n)>0)){
             slot._sm3WishfulBatonResolved=true;
             const count=Math.min(3,Object.values(slot.energy).reduce((sum,n)=>sum+Math.max(0,Number(n||0)),0));
