@@ -3,8 +3,8 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/sv8pt5.json",
   "sourceBlobSha": "5acd25a6deebb8818ffc96a3b6574753ddde20d2",
   "sourcePrintCount": 180,
-  "registeredPrintCount": 147,
+  "registeredPrintCount": 159,
   "partial": true,
-  "compactSha256": "0279a978d0e76d0de71e3e73e6b885447e1e3f7a6f77b8c5b438044e8e92a950",
+  "compactSha256": "ba03dcf93e9827b59ee57dec1f33b6a2298a42a6b8f10db78b3305cad0e95ccc",
   "sourceTransferNote": "Canonical JSON retrieved via GitHub contents API; selected rows transcribed from returned projection. Free cost normalized to empty array. Remaining prints not registered."
 }

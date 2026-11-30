@@ -243,6 +243,9 @@ function runSmokes(cards,{data,core,opponents}){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
       const setSlot=(p,id)=>{p.cardId=id;p.stack=[id];};
       if(card.name==='Briar')enemy.prizes=enemy.prizes.slice(0,2);
+      if(card.name==='Max Rod'){own.discard.push({cardId:'sv8pt5-1',uid:'audit-rod-pokemon'});own.energyDiscard={Water:2};}
+      if(card.name==='Treasure Tracker')own.deck.unshift({cardId:'sv8pt5-95',uid:'audit-treasure-tool'});
+      if(card.name==='Roto-Stick')own.deck.unshift({cardId:'sv8pt5-96',uid:'audit-roto-supporter'});
       if(card.name==='Glass Trumpet'){setSlot(own.active,'sv7-128');setSlot(own.bench[0],'sv7-113');own.energyDiscard={Water:2};}
       if(card.name==="Ogre's Mask"){setSlot(own.bench[0],'sv8pt5-12');own.discard.push({cardId:'sv8pt5-17',uid:'audit-ogre-mask'});}
       if(card.name==="Professor Sada's Vitality"){setSlot(own.bench[0],'sv8pt5-65');own.energyDiscard={Psychic:1};}

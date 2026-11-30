@@ -185,6 +185,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-6",
+    "number": "6",
+    "name": "Leafeon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/6.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/6_hires.png",
+    "hp": 270,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Verdant Storm",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Energy attached to all of your opponent's Pokémon."
+      },
+      {
+        "name": "Moss Agate",
+        "cost": [
+          "Grass",
+          "Fire",
+          "Water"
+        ],
+        "damage": "230",
+        "text": "Heal 100 damage from each of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-7",
     "number": "7",
     "name": "Cottonee",
@@ -451,6 +497,52 @@
         ],
         "damage": "90+",
         "text": "If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 90 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-14",
+    "number": "14",
+    "name": "Flareon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/14.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/14_hires.png",
+    "hp": 270,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Burning Charge",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Search your deck for up to 2 Basic Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Carnelian",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "280",
+        "text": "During your next turn, this Pokémon can't attack."
       }
     ],
     "abilities": []
@@ -2922,6 +3014,42 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-82",
+    "number": "82",
+    "name": "Lugia ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/82.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/82_hires.png",
+    "hp": 220,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hyper Whirlpool",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "Flip a coin until you get tails. For each heads, discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-83",
     "number": "83",
     "name": "Buneary",
@@ -3281,6 +3409,70 @@
     ]
   },
   {
+    "id": "sv8pt5-96",
+    "number": "96",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/96.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/96_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-97",
+    "number": "97",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/97.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/97_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-98",
+    "number": "98",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/98.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/98_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-99",
+    "number": "99",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/99.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/99_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "id": "sv8pt5-100",
     "number": "100",
     "name": "Briar",
@@ -3508,6 +3700,24 @@
     ]
   },
   {
+    "id": "sv8pt5-116",
+    "number": "116",
+    "name": "Max Rod",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/116.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/116_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Put up to 5 in any combination of Pokémon and Basic Energy cards from your discard pile into your hand.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv8pt5-117",
     "number": "117",
     "name": "Maximum Belt",
@@ -3674,6 +3884,22 @@
     ]
   },
   {
+    "id": "sv8pt5-127",
+    "number": "127",
+    "name": "Roto-Stick",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv8pt5/127.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/127_hires.png",
+    "rules": [
+      "Look at the top 4 cards of your deck. You may reveal any number of Supporter cards you find there and put them into your hand. Shuffle the other cards back into your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "sv8pt5-128",
     "number": "128",
     "name": "Scoop Up Cyclone",
@@ -3723,6 +3949,24 @@
     "imageLarge": "https://images.pokemontcg.io/sv8pt5/130_hires.png",
     "rules": [
       "You can use this card only if you discard another card from your hand.    Search your deck for up to 2 Future Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv8pt5-131",
+    "number": "131",
+    "name": "Treasure Tracker",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "ACE SPEC"
+    ],
+    "rarity": "ACE SPEC Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/131.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/131_hires.png",
+    "rules": [
+      "You can't have more than 1 ACE SPEC card in your deck.",
+      "Search your deck for up to 5 Pokémon Tool cards, reveal them, and put them into your hand. Then, shuffle your deck.",
       "You may play any number of Item cards during your turn."
     ]
   },
@@ -3887,6 +4131,52 @@
     ]
   },
   {
+    "id": "sv8pt5-144",
+    "number": "144",
+    "name": "Leafeon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/144.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/144_hires.png",
+    "hp": 270,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Verdant Storm",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "This attack does 60 damage for each Energy attached to all of your opponent's Pokémon."
+      },
+      {
+        "name": "Moss Agate",
+        "cost": [
+          "Grass",
+          "Fire",
+          "Water"
+        ],
+        "damage": "230",
+        "text": "Heal 100 damage from each of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-145",
     "number": "145",
     "name": "Teal Mask Ogerpon ex",
@@ -3928,6 +4218,52 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "sv8pt5-146",
+    "number": "146",
+    "name": "Flareon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/146.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/146_hires.png",
+    "hp": 270,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Burning Charge",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Search your deck for up to 2 Basic Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Carnelian",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "280",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8pt5-147",
