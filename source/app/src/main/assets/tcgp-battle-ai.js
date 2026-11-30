@@ -456,7 +456,7 @@
   function publicPosition(state,side){
     const masked=count=>Array.from({length:count},(_,i)=>({uid:'unknown-'+i,cardId:'BASIC-POKE-BALL'}));
     const view={...state,rngState:123456789,log:[],sides:{}};
-    delete view.playerDeck;delete view.deckMetadata;
+    delete view.playerDeck;delete view.opponentDeck;delete view.deckMetadata;
     for(const id of ['player','opponent']){const s=state.sides[id];view.sides[id]={...s,deck:masked(s.deck.length),hand:id===side?s.hand:masked(s.hand.length)};}
     return clone(view);
   }
@@ -783,8 +783,15 @@
     }
     return candidates.sort((a,b)=>b.score-a.score)[0]?.action||null;
   }
+  // Random Battle's difficulty describes the opponent roster, not its intelligence.
+  // Raw engine fixtures, the human side and fixed Solo challenges retain explicit levels.
+  function tacticalDifficulty(state,side,difficulty){
+    const requested=String(difficulty||'Beginner');
+    if(!DIFFICULTIES.includes(requested))throw new Error('Unknown AI difficulty: '+difficulty);
+    return state?.format==='pocket'&&side==='opponent'&&state.opponentTacticalDifficulty==='Expert'?'Expert':requested;
+  }
   function chooseAction(state,side,difficulty,actionCount){
-    const level=DIFFICULTIES.indexOf(String(difficulty||'Beginner'));if(level<0)throw new Error('Unknown AI difficulty: '+difficulty);
+    const level=DIFFICULTIES.indexOf(tacticalDifficulty(state,side,difficulty));
     const legal=core.legalActions(state,side).filter(action=>{
       if(action.type==='swsh10GrantRecover'){const b=state.sides[side];return !b.supporterUsed&&b.swsh10GrantTurn!==state.turnNumber&&!b.hand.some(x=>data.cardById(x.cardId)?.name==='Grant')&&b.hand.length>=3&&effects.effectiveTypes(state,side,b.active,data.cardById).includes('Fighting');}
       if(state.format==='classic'&&uselessDoubleColorless(state,side,action))return false;
@@ -1482,5 +1489,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
