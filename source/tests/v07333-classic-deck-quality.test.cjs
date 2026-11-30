@@ -21,6 +21,11 @@ if(!require('../app/src/main/assets/tcg-classic-stellar-crown.js').SET.complete)
 if(!require('../app/src/main/assets/tcg-classic-surging-sparks.js').SET.complete)mixedOnlyCatalogues.add('sv8');
 // Prismatic Evolutions has its own mixed-set and standalone-rejection gate until completion.
 if(!require('../app/src/main/assets/tcg-classic-prismatic-evolutions.js').SET.complete)mixedOnlyCatalogues.add('sv8pt5');
+// Explicitly incomplete registered expansions are mixed-only. Discover them from
+// metadata rather than adding a new exception for every staged release. The
+// paired test below proves the restriction on both player and CPU surfaces.
+const incompleteCatalogues=classic.SETS.filter(s=>s.complete===false&&builder.SET_IDS.includes(s.id));
+for(const set of incompleteCatalogues)mixedOnlyCatalogues.add(set.id);
 function ownedFor(set){return classic.CARDS.filter(c=>c.setId===set&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));}
 function trainerCounts(ids){
  const byName=new Map();
@@ -76,6 +81,36 @@ test('Forbidden Light generated deck catalogue is tested after its official SHA-
  assert.match(gradle,/tasks\.register\('generateSM6ForApk'/);
  assert.match(gradle,/tasks\.register\('auditSM6ForApk'/);
  assert.match(gradle,/dependsOn tasks\.named\('generateSM6ForApk'\)/);
+});
+
+test('explicitly incomplete registered sets reject standalone decks and stay legal in mixed pools',()=>{
+ const cpu=require('../app/src/main/assets/tcg-classic-opponents.js');
+ for(const set of incompleteCatalogues){
+  const local=ownedFor(set.id);
+  if(!local.length&&emptyLocalCatalogues.has(set.id))continue; // generated stubs have post-generation gates
+  assert.ok(local.length,`${set.id}: incomplete registration must expose playable cards`);
+  const focus=local.map(row=>classic.cardById(row.gameplayId)).find(c=>c.kind==='pokemon'&&c.stage==='Basic'&&c.attacks?.length);
+  assert.ok(focus,`${set.id}: playable Basic for mixed-pool audit`);
+  const type=focus.types[0];
+  const companion=classic.SETS.find(s=>s.id!==set.id&&s.complete===true&&builder.SET_IDS.includes(s.id)&&ownedFor(s.id).length>=30);
+  assert.ok(companion,`${set.id}: complete mixed-pool companion`);
+  const sets=[set.id,companion.id],owned=sets.flatMap(ownedFor);
+  for(const [style,randomSeed] of [['competitive',3],['random',24]]){
+   const rejected=builder.buildDeck(local,{sets:[set.id],style,randomSeed,types:[type]});
+   assert.equal(rejected.ok,false,`${set.id}/${style}: standalone must be rejected until complete`);
+   assert.match(rejected.errors.join(' '),/partially implemented|another set/i);
+   const result=builder.buildDeck(owned,{sets,style,randomSeed,types:[type],focusCardId:focus.id});
+   assertDeckQuality(result,owned,`${set.id}+${companion.id}/${style}`);
+   assert.ok(result.cards.includes(focus.id),'mixed deck retains selected print');
+   assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)),'mixed deck respects set filter');
+  }
+  const rejected=cpu.generate({sets:[set.id],type,seed:42});
+  assert.equal(rejected.ok,false,`${set.id}: CPU standalone must be rejected`);
+  assert.match(rejected.error,/partially implemented|another set/i);
+  const mixed=cpu.generate({sets,type,seed:42});
+  assertDeckQuality(mixed,owned,`${set.id}+${companion.id}/CPU`);
+  assert.ok(mixed.cards.every(id=>sets.includes(classic.cardById(id).setId)),'mixed CPU respects set filter');
+ }
 });
 
 test('all locally populated Classic sets generate legal, Energy-compatible, usable 30-card decks under two styles',()=>{

@@ -7017,3 +7017,6 @@ Validation: 15/15 new focused tests, 281 effects accepted; strict PRE smoke 480/
 
 === v0.69.856 — JOURNEY TOGETHER STAGE 1 ===
 29/190 prints registered; source pinned to 77197df251c2c6d8ef24dfcecaf3752f1e29568a. Shared exact-text compiler, explicit existing coin and damage-counter handlers. Wailord has optional Water payoff metadata. Mixed-set deck/CPU selection enabled; standalone remains gated until complete. Trainer-owner archetype rules deferred; no new engine mechanics or CPU changes.
+
+=== v0.69.858 — JOURNEY TOGETHER CI RECOVERY ===
+Recovery-only overlay targets v856 (29/190); do not apply v857 first. GitHub run 46506426022 failed auditSM1ForApk because the historical global standalone quality audit omitted incomplete sv9. Discover explicitly incomplete registered sets from Classic SET metadata and test actual standalone rejection plus legal mixed player and CPU decks; automatically resume standalone auditing when complete. No gameplay, card registration or CPU changes. Always run the global cross-era deck-quality gate in addition to recent Classic and tactical gates when staging new sets. Exact failed five-file gate passed locally (52/52); generated-catalogue preparation and Android compilation not run locally.
