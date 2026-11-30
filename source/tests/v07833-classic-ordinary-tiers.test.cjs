@@ -9,3 +9,24 @@ test('both lower tiers exclude every multi-Prize eligible Pokémon and preserve 
  assert.equal(O.deckPolicy('Beginner').preferBasics,true);assert.equal(O.deckPolicy('Intermediate').preferBasics,false);
 });
 test('Intermediate rarity restriction cannot rescue a multi-Prize opponent',()=>{const r=O.generate({difficulty:'Intermediate',type:'Colorless',sets:['swsh9'],rarityFocus:'ultra',basicOnly:true,seed:11});if(r.ok){assert.ok(C.validateDeck(r.cards).ok);assert.ok(O.deckMatchesDifficulty(r.cards,'Intermediate'));assert.ok(r.cards.every(id=>C.cardById(id).kind!=='pokemon'||C.prizeValue(C.cardById(id))===1));}else assert.match(r.error,/Intermediate/);});
+test('restricted Fire pools with GX evolution endpoints can fall back to legal ordinary Intermediate Basics',()=>{
+ const D=require(A+'tcg-classic-decks.js');
+ for(const sid of ['sm115','sma'])for(const seed of [3,17,59]){
+  const r=O.generate({sets:[sid],type:'Fire',difficulty:'Intermediate',seed});
+  assert.ok(r.ok,r.error);assert.equal(r.deckDifficulty,'Intermediate');assert.equal(r.tacticalDifficulty,O.TACTICAL_LEVEL);
+  assert.equal(r.type,'Fire');assert.deepEqual(r.sets,[sid]);assert.equal(r.basicOnly,false);assert.equal(r.generatedBasicOnly,true);
+  assert.equal(r.cards.length,30);assert.ok(C.validateDeck(r.cards).ok);assert.ok(O.deckMatchesDifficulty(r.cards,'Intermediate'));
+  assert.ok(r.cards.every(id=>{const c=C.cardById(id);return c.setId===sid&&c.battleEnabled&&(c.kind!=='pokemon'||c.stage==='Basic'&&C.prizeValue(c)===1);}));
+  assert.ok(r.cards.some(id=>C.cardById(id).types?.includes('Fire')));assert.deepEqual(D.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes,[]);
+  assert.equal(U.classicOpponentStartError(r,{difficulty:'Intermediate'}),null);
+ }
+});
+test('a sparse-pool retry preserves explicit filters and never escalates the tier',()=>{
+ for(const sid of ['sm115','sma']){
+  const options={sets:[sid],type:'Fire',difficulty:'Intermediate',rarityFocus:'ultra',seed:3};
+  const r=O.generate(options);
+  if(r.ok){assert.ok(O.deckMatchesDifficulty(r.cards,'Intermediate'));assert.deepEqual(r.sets,[sid]);assert.equal(r.rarityFocus,'ultra');assert.equal(r.type,'Fire');assert.equal(r.deckDifficulty,'Intermediate');}
+  else assert.match(r.error,/Intermediate/);
+ }
+ const r=O.generate({sets:[],type:'Fire',difficulty:'Intermediate',seed:3});assert.equal(r.ok,false);assert.match(r.error,/Select at least one set/);
+});

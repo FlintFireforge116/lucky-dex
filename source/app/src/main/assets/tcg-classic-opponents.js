@@ -148,6 +148,13 @@
    const preferred=policy.preferBasics&&!options.basicOnly;
    let result=generateWithPolicy({...options,policy,basicOnly:preferred||options.basicOnly===true,preferred});
    if(!result.ok&&preferred)result=generateWithPolicy({...options,policy,basicOnly:false,preferred:false});
+   // Restricted ordinary-card pools may have no complete evolution endpoints
+   // (e.g. Hidden Fates Fire, whose Stage 2 is GX). A legal Basic-only deck
+   // is preferable to an unavailable Intermediate opponent. Keep all user
+   // filters and the same Intermediate eligibility predicate/tactical policy.
+   if(!result.ok&&policy.difficulty==='Intermediate'&&!options.basicOnly){
+     result=generateWithPolicy({...options,policy,basicOnly:true,preferred:true});
+   }
    if(!result.ok)return result;
    // One extra seeded legal build with the SAME selected type and filters.
    // Preserve the Beginner Basic-only preference or its existing fallback.
