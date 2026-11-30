@@ -27,12 +27,44 @@
   }
   const CPU_CARD_POOL=data.CARDS.filter(c=>c.battleEnabled&&!c.loaner&&c.kind!=='energy')
     .map(c=>({gameplayId:c.id,quantity:2,battleEnabled:true}));
-  function customRandomOpponent(options={}){
+  // Difficulty is a hard roster constraint, independent of artwork rarity or stage.
+  // In Pocket a Mega ex awards three points, including Basic Mega Pokémon.
+  function allowedForDifficulty(card,difficulty){
+    if(!DIFFICULTIES.includes(difficulty)||!card?.battleEnabled)return false;
+    if(card.kind==='trainer')return true;
+    if(card.kind!=='pokemon')return false;
+    if(difficulty==='Beginner')return (card.points||1)===1&&!/\bex$/i.test(card.name)&&!/^Mega\s/i.test(card.name);
+    if(difficulty==='Intermediate')return (card.points||1)<=2&&!/^Mega\s/i.test(card.name);
+    return true;
+  }
+  function deckMatchesDifficulty(cards,difficulty,basicOnly=false){
+    return Array.isArray(cards)&&cards.length===20&&cards.every(id=>{const c=data.cardById(id);return allowedForDifficulty(c,difficulty)&&(!basicOnly||c.kind!=='pokemon'||c.stage==='Basic');});
+  }
+  function buildGeneratedOpponent(difficulty,options={},rows=CPU_CARD_POOL){
+    if(!DIFFICULTIES.includes(difficulty))return {ok:false,error:'Unknown Pocket opponent difficulty.'};
     const rank=Math.max(0,Math.min(4,Number(options.cpuRarityFocus)||0));
     const basicOnly=options.cpuBasicOnly===true,theme=decks.THEMES.some(t=>t.id===options.cpuTheme)?options.cpuTheme:'any';
-    if(!rank&&!basicOnly&&theme==='any')return null;
-    const result=decks.buildQuickDeck(CPU_CARD_POOL,{style:'random',rarityFocus:rank,basicOnly,theme,randomSeed:Number(options.seed)||Date.now()});
-    if(!result?.ok)throw new Error('No valid Pocket CPU deck for that rarity focus. Try another tier or disable Basic-only.');
+    const eligible=rows.filter(row=>allowedForDifficulty(data.cardById(row.gameplayId),difficulty));
+    // Beginner tries a Basic-only pool first, but may use ordinary evolution
+    // lines if the explicit rarity/theme is incompatible. Never relax the tier
+    // or an explicit Basic-only selection, including on scarcity fallbacks.
+    const attempts=basicOnly?[true]:difficulty==='Beginner'?[true,false]:[false];
+    for(const basics of attempts){
+      const pool=basics?eligible.filter(row=>{const c=data.cardById(row.gameplayId);return c.kind!=='pokemon'||c.stage==='Basic';}):eligible;
+      const result=decks.buildQuickDeck(pool,{style:'random',rarityFocus:rank,basicOnly:basics,theme,randomSeed:Number.isFinite(Number(options.seed))?Number(options.seed):Date.now()});
+      if(!result?.ok||!deckMatchesDifficulty(result.cards,difficulty,basics))continue;
+      const valid=decks.validateLoanerDeck(result.cards,result.energyTypes);
+      if(!valid.ok||!valid.energyValid||valid.unpowerable.length||valid.missingEnergyTypes.length||valid.warnings.some(w=>w.code==='orphan'))continue;
+      return {...result,deckDifficulty:difficulty};
+    }
+    return {ok:false,error:`No valid ${difficulty} Pocket CPU deck matches those filters. Try another rarity or strategy, disable Basic-only, or choose a higher difficulty.`};
+  }
+  function customRandomOpponent(options,difficulty){
+    const rank=Math.max(0,Math.min(4,Number(options.cpuRarityFocus)||0));
+    const basicOnly=options.cpuBasicOnly===true,theme=decks.THEMES.some(t=>t.id===options.cpuTheme)?options.cpuTheme:'any';
+    if(!options.generateOpponent&&!rank&&!basicOnly&&theme==='any')return null;
+    const result=buildGeneratedOpponent(difficulty,options);
+    if(!result.ok)throw new Error(result.error);
     return result;
   }
   function randomRecipeFor(difficulty,seed){const pool=officialRecipes.filter(r=>r.difficulty===difficulty&&validOfficial(r));if(!pool.length)return null;const n=((((Number(seed)||0)>>>0)*1664525+1013904223)>>>0);return pool[n%pool.length];}
@@ -50,16 +82,17 @@
   let lastIssued=0;
   function createBattle(options){
     const opts=options||{},challenge=challengeById(opts.challengeId||CHALLENGES[0].id);if(!challenge)throw new Error('Unknown Pocket Solo challenge.');
-    const testMode=opts.testMode===true,generatedOpponent=challenge.randomPool&&!Array.isArray(opts.opponentDeck)?customRandomOpponent(opts):null,opponentRecipe=challenge.randomPool&&!Array.isArray(opts.opponentDeck)&&!generatedOpponent?randomRecipeFor(challenge.difficulty,opts.seed):null;
-    if(challenge.randomPool&&!testMode&&!opponentRecipe&&!generatedOpponent)throw new Error('No valid official Random Battle deck for '+challenge.difficulty+'.');
+    const testMode=opts.testMode===true,override=testMode&&Array.isArray(opts.opponentDeck),generatedOpponent=challenge.randomPool&&!override?customRandomOpponent(opts,challenge.difficulty):null,opponentRecipe=challenge.randomPool&&!override&&!generatedOpponent?randomRecipeFor(challenge.difficulty,opts.seed):null;
+    if(challenge.randomPool&&!override&&!opponentRecipe&&!generatedOpponent)throw new Error('No valid official Random Battle deck for '+challenge.difficulty+'.');
     const cpuDeck=testMode&&Array.isArray(opts.opponentDeck)?opts.opponentDeck.slice():(generatedOpponent?generatedOpponent.cards.slice():opponentRecipe?opponentRecipe.cards.slice():challenge.deck.slice());
     const cpuEnergy=testMode&&Array.isArray(opts.opponentDeck)?(opts.opponentEnergyTypes||decks.analyzeDeck(cpuDeck).recommendedEnergyTypes):(generatedOpponent?generatedOpponent.energyTypes.slice():opponentRecipe?opponentRecipe.energyTypes.slice():challenge.energyTypes);
+    if(generatedOpponent&&(generatedOpponent.deckDifficulty!==challenge.difficulty||!deckMatchesDifficulty(cpuDeck,challenge.difficulty,opts.cpuBasicOnly===true)))throw new Error('Generated Pocket opponent does not match the requested difficulty.');
     const valid=decks.validateLoanerDeck(cpuDeck,cpuEnergy);
     if(!valid.ok||!valid.energyValid||valid.unpowerable.length||valid.missingEnergyTypes.length||valid.warnings.some(w=>w.code==='orphan'))throw new Error('CPU deck has illegal cards, incomplete evolution lines or incompatible Energy.');
     const playerDeck=Array.isArray(opts.playerDeck)?opts.playerDeck.slice():data.BEGINNER_IVYSAUR_DECK.slice();
     const battle=core.createBattle({playerDeck,opponentDeck:cpuDeck,seed:opts.seed,firstSide:opts.firstSide||defaultFirstSide(opts.seed),playerEnergyType:opts.playerEnergyType,playerEnergyTypes:opts.playerEnergyTypes,opponentEnergyType:cpuEnergy[0],opponentEnergyTypes:cpuEnergy,manualPlayerSetup:!!opts.manualPlayerSetup});
     const issuedAt=lastIssued=Math.max(Date.now(),lastIssued+1);
-    return Object.assign(battle,{challengeId:challenge.id,difficulty:challenge.difficulty,battleId:'solo:'+issuedAt+':'+Math.random().toString(36).slice(2,10),issuedAt,testMode,playerDeck,opponentDeck:cpuDeck,opponentRecipeId:opponentRecipe?.id||challenge.recipeId||null,opponentRecipeName:generatedOpponent?.strategy||opponentRecipe?.name||challenge.name,deckMetadata:{id:opts.playerDeckId||null,name:opts.playerDeckName||null,energyTypes:battle.sides.player.energyTypes.slice()}});
+    return Object.assign(battle,{challengeId:challenge.id,difficulty:challenge.difficulty,battleId:'solo:'+issuedAt+':'+Math.random().toString(36).slice(2,10),issuedAt,testMode,playerDeck,opponentDeck:cpuDeck,opponentRecipeId:opponentRecipe?.id||challenge.recipeId||null,opponentDeckDifficulty:generatedOpponent?.deckDifficulty||null,opponentRecipeName:generatedOpponent?.strategy||opponentRecipe?.name||challenge.name,deckMetadata:{id:opts.playerDeckId||null,name:opts.playerDeckName||null,energyTypes:battle.sides.player.energyTypes.slice()}});
   }
-  return {DIFFICULTIES,CHALLENGES,challengeById,difficultyProgress,isUnlocked,getChallengeProgress,createBattle};
+  return {DIFFICULTIES,CHALLENGES,challengeById,difficultyProgress,isUnlocked,getChallengeProgress,allowedForDifficulty,deckMatchesDifficulty,buildGeneratedOpponent,createBattle};
 });
