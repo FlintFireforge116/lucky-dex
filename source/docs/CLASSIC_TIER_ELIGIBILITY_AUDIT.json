@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "scope": "Post-v823 construction sample; historical decks not modified; no win-rate claims",
+  "rows": [
+    {
+      "options": {
+        "difficulty": "Beginner",
+        "type": "Fighting",
+        "sets": [
+          "xy10",
+          "xy11",
+          "xy12"
+        ],
+        "seed": 901
+      },
+      "ok": true,
+      "anchor": "xy12-54",
+      "basicSlots": 6,
+      "pokemonSlots": 6,
+      "prizeSlots": {
+        "1": 6
+      },
+      "energyTypes": [
+        "Fighting"
+      ],
+      "cards": [
+        "xy12-54",
+        "xy12-54",
+        "xy12-54",
+        "xy12-54",
+        "xy10-75",
+        "xy10-75",
+        "xy10-115",
+        "xy10-115",
+        "xy10-111",
+        "xy10-111a",
+        "xy12-79",
+        "xy12-84",
+        "xy10-103",
+        "xy11-114",
+        "xy10-107",
+        "xy10-113",
+        "xy12-83",
+        "xy12-87",
+        "xy12-85",
+        "xy10-97",
+        "xy12-88",
+        "xy11-105",
+        "xy12-77",
+        "xy11-103",
+        "xy10-113",
+        "xy10-109",
+        "xy10-94",
+        "xy10-98",
+        "xy12-76",
+        "xy12-78"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Beginner",
+        "type": "Psychic",
+        "sets": [
+          "sm9",
+          "sm10",
+          "sm11",
+          "sm12"
+        ],
+        "seed": 902
+      },
+      "ok": true,
+      "anchor": "sm11-92",
+      "basicSlots": 6,
+      "pokemonSlots": 6,
+      "prizeSlots": {
+        "1": 6
+      },
+      "energyTypes": [
+        "Psychic"
+      ],
+      "cards": [
+        "sm11-92",
+        "sm11-92",
+        "sm11-92",
+        "sm11-92",
+        "sm12-97",
+        "sm12-97",
+        "sm11-192",
+        "sm12-201",
+        "sm12-196",
+        "sm12-202",
+        "sm11-186",
+        "sm9-152",
+        "sm11-206",
+        "sm11-200",
+        "sm11-209",
+        "sm12-192",
+        "sm11-198",
+        "sm12-197",
+        "sm12-206",
+        "sm12-205",
+        "sm11-209",
+        "sm9-146",
+        "sm11-187",
+        "sm12-195",
+        "sm10-182",
+        "sm11-198",
+        "sm9-136",
+        "sm11-211",
+        "sm10-170",
+        "sm10-166"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Intermediate",
+        "type": "Grass",
+        "sets": [
+          "xy10",
+          "xy11",
+          "xy12",
+          "sm9",
+          "sm10",
+          "sm11",
+          "sm12"
+        ],
+        "seed": 903
+      },
+      "ok": true,
+      "anchor": "sm9-7",
+      "basicSlots": 8,
+      "pokemonSlots": 13,
+      "prizeSlots": {
+        "1": 13
+      },
+      "energyTypes": [
+        "Grass"
+      ],
+      "cards": [
+        "sm9-6",
+        "sm9-7",
+        "sm9-6",
+        "sm9-7",
+        "sm9-6",
+        "sm9-7",
+        "sm9-6",
+        "xy11-1",
+        "xy11-2",
+        "xy11-1",
+        "xy11-2",
+        "sm11-20",
+        "sm11-20",
+        "sm12-196",
+        "xy10-107",
+        "sm11-204",
+        "sm11-186",
+        "sm9-152",
+        "xy12-88",
+        "xy10-111",
+        "sm10-165",
+        "sm11-192",
+        "sm9-153",
+        "sm11-187",
+        "sm11-209",
+        "sm12-206",
+        "sm9-136",
+        "sm9-146",
+        "xy12-88",
+        "xy12-78"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Intermediate",
+        "type": "Water",
+        "sets": [
+          "swsh9",
+          "swsh10",
+          "swsh11",
+          "swsh12",
+          "swsh12pt5"
+        ],
+        "seed": 904
+      },
+      "ok": true,
+      "anchor": "swsh11-34",
+      "basicSlots": 8,
+      "pokemonSlots": 13,
+      "prizeSlots": {
+        "1": 11,
+        "2": 2
+      },
+      "energyTypes": [
+        "Water"
+      ],
+      "cards": [
+        "swsh12pt5-29",
+        "swsh11-34",
+        "swsh12pt5-29",
+        "swsh11-34",
+        "swsh12pt5-29",
+        "swsh11-34",
+        "swsh12pt5-29",
+        "swsh9-42",
+        "swsh9-43",
+        "swsh9-42",
+        "swsh9-43",
+        "swsh12pt5-37",
+        "swsh12pt5-37",
+        "swsh10-147",
+        "swsh9-130",
+        "swsh12pt5-131",
+        "swsh9-132",
+        "swsh9-141",
+        "swsh12pt5-145",
+        "swsh11-153",
+        "swsh10-154",
+        "swsh12pt5-144",
+        "swsh12pt5-129",
+        "swsh9-135",
+        "swsh9-139",
+        "swsh12pt5-127",
+        "swsh12-167",
+        "swsh12pt5-142",
+        "swsh9-146",
+        "swsh9-136"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Advanced",
+        "type": "Fighting",
+        "sets": [
+          "xy10",
+          "xy11",
+          "xy12"
+        ],
+        "seed": 905
+      },
+      "ok": true,
+      "anchor": "xy10-54",
+      "basicSlots": 8,
+      "pokemonSlots": 10,
+      "prizeSlots": {
+        "1": 6,
+        "2": 4
+      },
+      "energyTypes": [
+        "Fighting"
+      ],
+      "cards": [
+        "xy10-54",
+        "xy10-54",
+        "xy10-54",
+        "xy10-54",
+        "xy10-36",
+        "xy12-56",
+        "xy10-36",
+        "xy12-56",
+        "xy10-53",
+        "xy10-53",
+        "xy10-115",
+        "xy10-115",
+        "xy10-108",
+        "xy10-108",
+        "xy10-111",
+        "xy10-111a",
+        "xy12-79",
+        "xy12-84",
+        "xy10-103",
+        "xy11-114",
+        "xy10-113",
+        "xy10-107",
+        "xy12-83",
+        "xy12-87",
+        "xy12-85",
+        "xy10-97",
+        "xy12-88",
+        "xy11-105",
+        "xy12-77",
+        "xy11-103"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Expert",
+        "type": "Psychic",
+        "sets": [
+          "sm9",
+          "sm10",
+          "sm11",
+          "sm12"
+        ],
+        "seed": 906
+      },
+      "ok": true,
+      "anchor": "sm11-71",
+      "basicSlots": 8,
+      "pokemonSlots": 10,
+      "prizeSlots": {
+        "1": 4,
+        "3": 6
+      },
+      "energyTypes": [
+        "Psychic"
+      ],
+      "cards": [
+        "sm11-71",
+        "sm11-71",
+        "sm11-71",
+        "sm11-71",
+        "sm11-73",
+        "sm11-74",
+        "sm11-73",
+        "sm11-74",
+        "sm12-75",
+        "sm12-75",
+        "sm12-196",
+        "sm11-191",
+        "sm12-206",
+        "sm11-192",
+        "sm12-201",
+        "sm12-205",
+        "sm12-202",
+        "sm11-209",
+        "sm12-192",
+        "sm11-198",
+        "sm11-186",
+        "sm9-152",
+        "sm10-187",
+        "sm11-206",
+        "sm11-209",
+        "sm9-146",
+        "sm11-198",
+        "sm9-136",
+        "sm12-198",
+        "sm12-195"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Beginner",
+        "type": "Fighting",
+        "seed": 907
+      },
+      "ok": true,
+      "anchor": "sm8-115",
+      "basicSlots": 6,
+      "pokemonSlots": 6,
+      "prizeSlots": {
+        "1": 6
+      },
+      "energyTypes": [
+        "Fighting"
+      ],
+      "cards": [
+        "sm8-115",
+        "sm8-115",
+        "sm8-115",
+        "sm8-115",
+        "sm75-55",
+        "sm75-55",
+        "ex11-104",
+        "base1-96",
+        "base1-96",
+        "sm7-148",
+        "hgss1-97",
+        "sv4-173",
+        "sv5-144",
+        "sm10-179",
+        "sv3-194",
+        "sv6-156",
+        "swsh3-159",
+        "bw1-99",
+        "swsh10-144",
+        "sm10-179",
+        "swsh10-154",
+        "sm3-128",
+        "base1-88",
+        "swsh10-156",
+        "ex7-84",
+        "sv5-158",
+        "ex10-83",
+        "ex6-101",
+        "sm6-106",
+        "sm8-184"
+      ],
+      "issues": []
+    },
+    {
+      "options": {
+        "difficulty": "Intermediate",
+        "type": "Fire",
+        "seed": 908
+      },
+      "ok": true,
+      "anchor": "swsh1-34",
+      "basicSlots": 7,
+      "pokemonSlots": 14,
+      "prizeSlots": {
+        "1": 12,
+        "2": 2
+      },
+      "energyTypes": [
+        "Fire"
+      ],
+      "cards": [
+        "swsh1-30",
+        "swsh1-32",
+        "swsh1-34",
+        "swsh1-30",
+        "swsh1-32",
+        "swsh1-34",
+        "swsh1-30",
+        "swsh1-34",
+        "swsh1-30",
+        "neo3-53",
+        "sv6-29",
+        "neo3-53",
+        "sv6-29",
+        "sm6-109",
+        "sm10-189",
+        "sm10-189",
+        "ex11-104",
+        "base1-76",
+        "base1-76",
+        "gym2-124",
+        "neo3-53",
+        "hgss1-97",
+        "sm7-148",
+        "ex3-85",
+        "swsh1-163",
+        "base1-91",
+        "sm1-123",
+        "hgss1-98",
+        "swsh1-183",
+        "swsh1-181"
+      ],
+      "issues": []
+    }
+  ]
+}
