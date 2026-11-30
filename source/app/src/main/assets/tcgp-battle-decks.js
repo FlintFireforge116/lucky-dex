@@ -35,6 +35,44 @@
   function walkEffects(effect,fn){if(!effect||typeof effect!=='object')return;fn(effect);for(const e of Array.isArray(effect.effects)?effect.effects:[])walkEffects(e,fn);for(const key of ['heads','tails','effect'])if(effect[key]&&typeof effect[key]==='object')walkEffects(effect[key],fn);}
   function cardEffects(card){return [card?.effect,...(card?.attacks||[]).map(a=>a.effect),...[].concat(card?.abilities||card?.ability||[]).map(a=>a.effect)];}
   function cardConditions(card){const out=new Map();for(const e of cardEffects(card))walkEffects(e,e=>{const c=e.condition;if(c)out.set(JSON.stringify(c),c);});return [...out.values()];}
+  // Use executable conditions, not card-name guesses or printed text parsing.
+  function pocketNamedPartners(card){
+    const required=new Set(),optional=new Set(),discard=new Set();
+    for(const attack of card?.attacks||[])walkEffects(attack.effect,e=>{
+      const c=e.condition;if(!c||c.side==='opponent')return;
+      if(c.type==='pokemonPresentAll'&&e.type==='attackRequirement')for(const n of c.names||[])required.add(data.normalizeName(n));
+      if(c.type==='pokemonPresent'&&c.filter?.name)for(const n of [].concat(c.filter.name))optional.add(data.normalizeName(n));
+      if(c.type==='discardContains'&&c.filter?.name)for(const n of [].concat(c.filter.name))discard.add(data.normalizeName(n));
+    });
+    return {required:[...required],optional:[...optional],discard:[...discard]};
+  }
+  function pocketToolRecipient(tool,pokemon){
+    // Reuse the same static identity fields used by the existing builder.
+    // Dynamic board conditions remain possible, not guaranteed.
+    const check=e=>!e||(!e.filter||Object.entries(e.filter).every(([k,v])=>{
+      if(k==='subtype')return [].concat(v).some(t=>data.hasType(pokemon,t));
+      if(k==='tag')return [].concat(v).some(t=>(pokemon.tags||[]).includes(t));
+      if(k==='name'||k==='stage')return [].concat(v).includes(pokemon[k]);
+      return true;
+    }))&&(e.type!=='sequence'||(e.effects||[]).every(check));
+    return tool?.trainerType==='Tool'&&check(tool.effect);
+  }
+  function pocketConditionalSupport(roster){
+    const cards=roster.filter(Boolean),names=cards.map(c=>data.normalizeName(c.name));
+    const pokemon=cards.filter(c=>c.kind==='pokemon'),trainers=cards.filter(c=>c.kind==='trainer');
+    let bonus=0,penalty=0;const missingRequired=[];
+    for(const card of new Map(pokemon.map(c=>[c.id,c])).values())for(const attack of card.attacks||[])walkEffects(attack.effect,e=>{
+      const c=e.condition;if(!c||c.side==='opponent')return;
+      const ownName=data.normalizeName(card.name),hasOther=n=>names.filter(x=>x===data.normalizeName(n)).length>(data.normalizeName(n)===ownName?1:0);
+      const amount=Math.min(20,Math.max(0,Number(e.amount)||0)*.22),support=({selfHasTool:'Tool',supporterPlayed:'Supporter',stadiumInPlay:'Stadium'})[c.type];
+      if(c.type==='pokemonPresentAll'&&e.type==='attackRequirement'){
+        const missing=(c.names||[]).filter(n=>!hasOther(n));if(missing.length)missingRequired.push({cardId:card.id,attack:attack.name,names:missing});else bonus+=12;
+      }else if(c.type==='pokemonPresent'&&c.filter?.name){if([].concat(c.filter.name).some(hasOther))bonus+=amount;else penalty+=amount;}
+      else if(c.type==='discardContains'&&c.filter?.name){if([].concat(c.filter.name).some(hasOther))bonus+=amount*.5;else penalty+=amount;}
+      else if(support){const count=trainers.filter(t=>t.trainerType===support&&(!c.cardId||t.id===c.cardId)&&(support!=='Tool'||pocketToolRecipient(t,card))).length;if(count)bonus+=amount*Math.min(1,count/(support==='Supporter'?4:2));else penalty+=amount;}
+    });
+    return {bonus,penalty,missingRequired,score:bonus-penalty};
+  }
   function statusNeeds(card){return cardConditions(card).filter(c=>['opponentStatus','selfStatus'].includes(c.type));}
   function inflicts(card,status,target='opponentActive'){let found=false;for(const e of cardEffects(card))walkEffects(e,e=>{if(e.type==='status'&&(!status||e.status===status)&&(e.target||'opponentActive')===target)found=true;});return found;}
   function selfGeneratedTypes(card){const found=new Set();for(const a of card?.abilities||[card?.ability].filter(Boolean))if(a.type==='activated'&&!a.benchOnly)walkEffects(a.effect,e=>{if(e.type==='attachEnergy'&&['self','selfActive'].includes(e.target)&&!e.condition)found.add(e.energyType);});return found;}
@@ -284,9 +322,21 @@
         for(const x of missing)add(x);
       }
       const mainEndpoint=core[core.length-1]||seed.card,primaryFamily=familyRoot(seed.card),randomPartnerMaxLine=style==='random'?(core.length>=3?2:1):Infinity;
+      const namedPartners=opponentAnchorLimit?pocketNamedPartners(mainEndpoint):{required:[],optional:[],discard:[]};
+      const namedPokemonPartner=c=>[...namedPartners.required,...namedPartners.optional,...namedPartners.discard].includes(data.normalizeName(c.name));
+      // Mandatory multi-family attacks (Mesprit) can use exactly their named
+      // partners. Keep the existing copy, Energy, rarity and tier restrictions.
+      let requiredComplete=true;
+      for(const name of namedPartners.required){
+        if(cards.some(id=>data.normalizeName(data.cardById(id).name)===name))continue;
+        const candidate=pool.filter(r=>r.card.kind==='pokemon'&&data.normalizeName(r.card.name)===name&&preferredPokemon(r.card,rarityFocus,basicOnly)&&compatible(r.card)).sort((a,b)=>value(b.card)-value(a.card)||a.card.id.localeCompare(b.card.id)).find(r=>{const bundle=line(r.card);return bundle&&cards.filter(id=>data.cardById(id).kind==='pokemon').length+lineMissingCount(r.card)<=seed.budget&&addLine(r.card);});
+        if(!candidate){requiredComplete=false;break;}
+      }
+      if(!requiredComplete)continue;
+
       const coreNamedAttackSynergies=new Set();for(const c of core)for(const a of c.attacks||[])walkEffects(a.effect,e=>{if(e.type==='namedAttackCountDamage'&&e.attackName)coreNamedAttackSynergies.add(data.normalizeName(e.attackName));});
       const directNamedAttackPartner=c=>coreNamedAttackSynergies.size&&(c.attacks||[]).some(a=>coreNamedAttackSynergies.has(data.normalizeName(a.name)));
-      const randomPartnerAllowed=c=>style!=='random'||familyRoot(c)===primaryFamily||((!truncatedAutoEndpoint(c)||directNamedAttackPartner(c))&&(line(c)?.length||Infinity)<=randomPartnerMaxLine);
+      const randomPartnerAllowed=c=>style!=='random'||familyRoot(c)===primaryFamily||((!truncatedAutoEndpoint(c)||directNamedAttackPartner(c)||namedPokemonPartner(c))&&(line(c)?.length||Infinity)<=(namedPokemonPartner(c)?seed.budget:randomPartnerMaxLine));
       // Build Around Card is stricter than a general competitive build: the
       // chosen family is the deck identity. A secondary family may be a Basic
       // or one-step support package, but never another full Stage 2/Mega engine.
@@ -297,8 +347,8 @@
       const research=data.cardById('P-A-007');if(research&&owned.get(research.id))while(add(research)){}
       const strategyWarnings=[];
       for(const condition of cardConditions(seed.card)){
-        const type=({selfHasTool:'Tool',stadiumInPlay:'Stadium',supporterPlayed:'Supporter'})[condition.type];if(!type||cards.some(id=>data.cardById(id).trainerType===type))continue;
-        const support=pool.filter(r=>r.card.kind==='trainer'&&r.card.trainerType===type).sort((a,b)=>Number(b.card.effect?.type==='draw')-Number(a.card.effect?.type==='draw')||a.card.id.localeCompare(b.card.id)).find(r=>add(r.card));
+        const type=({selfHasTool:'Tool',stadiumInPlay:'Stadium',supporterPlayed:'Supporter'})[condition.type];if(!type||cards.some(id=>{const t=data.cardById(id);return t.trainerType===type&&(!opponentAnchorLimit||(!condition.cardId||t.id===condition.cardId)&&(type!=='Tool'||pocketToolRecipient(t,seed.card)));}))continue;
+        const support=pool.filter(r=>r.card.kind==='trainer'&&r.card.trainerType===type&&(!opponentAnchorLimit||(!condition.cardId||r.card.id===condition.cardId)&&(type!=='Tool'||pocketToolRecipient(r.card,seed.card)))).sort((a,b)=>Number(b.card.effect?.type==='draw')-Number(a.card.effect?.type==='draw')||a.card.id.localeCompare(b.card.id)).find(r=>add(r.card));
         if(!support)strategyWarnings.push({code:'conditional-support',message:`No owned ${type} enabler for ${seed.card.name}.`});
       }
       for(const condition of statusNeeds(seed.card).filter(c=>c.type==='opponentStatus')){
@@ -329,7 +379,7 @@
         return bonus;
       };
       const affinityCache=new Map();
-      const affinity=c=>{if(affinityCache.has(c.id))return affinityCache.get(c.id);const structural=coreNames.has(data.normalizeName(c.name))?100:coreNames.has(data.normalizeName(c.evolvesFrom))?55:(profilesByCard.get(c.id)||[]).some(t=>primary.includes(t))?24:types(c).some(t=>types(seed.card).includes(t))?16:types(c).includes('Colorless')?2:0,result=structural+namedAttackAffinity(c)+energyPayoffAffinity(c)+synergy.pokemonThemeScore(c,theme)*1.6;affinityCache.set(c.id,result);return result;};
+      const affinity=c=>{if(affinityCache.has(c.id))return affinityCache.get(c.id);const structural=coreNames.has(data.normalizeName(c.name))?100:coreNames.has(data.normalizeName(c.evolvesFrom))?55:(profilesByCard.get(c.id)||[]).some(t=>primary.includes(t))?24:types(c).some(t=>types(seed.card).includes(t))?16:types(c).includes('Colorless')?2:0,result=structural+(namedPokemonPartner(c)?110:0)+namedAttackAffinity(c)+energyPayoffAffinity(c)+synergy.pokemonThemeScore(c,theme)*1.6;affinityCache.set(c.id,result);return result;};
       // Competitive filler must earn the setup cost of a second evolution line.
       // Generic same-Energy partners may be standalone Basics, but Stage 1/2
       // packages are reserved for explicit mechanic/energy synergy. This keeps
@@ -339,7 +389,7 @@
         if(namedAttackAffinity(c)>0||energyPayoffAffinity(c)>0||synergy.pokemonThemeScore(c,theme)>0)return true;
         const bundle=line(c);return !!bundle&&bundle.length===1;
       };
-      const pokemon=pool.filter(r=>r.card.kind==='pokemon'&&(!rarityFocus&&!basicOnly||preferredPokemon(r.card,rarityFocus,basicOnly)||familyRoot(r.card)===primaryFamily)&&compatible(r.card)&&!strandedBasic(r.card)&&(familyRoot(r.card)===primaryFamily||!truncatedAutoEndpoint(r.card)||directNamedAttackPartner(r.card))).sort((a,b)=>affinity(b.card)-affinity(a.card)||value(b.card)-value(a.card)||a.card.id.localeCompare(b.card.id));
+      const pokemon=pool.filter(r=>r.card.kind==='pokemon'&&(!opponentAnchorLimit||familyRoot(r.card)===primaryFamily||pocketNamedPartners(r.card).required.every(name=>cards.some(id=>data.normalizeName(data.cardById(id).name)===name)))&&(!rarityFocus&&!basicOnly||preferredPokemon(r.card,rarityFocus,basicOnly)||familyRoot(r.card)===primaryFamily)&&compatible(r.card)&&!strandedBasic(r.card)&&(familyRoot(r.card)===primaryFamily||!truncatedAutoEndpoint(r.card)||directNamedAttackPartner(r.card)||namedPokemonPartner(r.card))).sort((a,b)=>affinity(b.card)-affinity(a.card)||value(b.card)-value(a.card)||a.card.id.localeCompare(b.card.id));
       const pokemonTotal=()=>cards.map(data.cardById).filter(c=>c?.kind==='pokemon').length;
       const familyKeys=()=>new Set(cards.map(data.cardById).filter(c=>c?.kind==='pokemon').map(familyRoot));
       // Pick one gameplay endpoint per family and copy the whole evolution line
@@ -347,6 +397,7 @@
       // + 2 Gholdengo because every endpoint in the same species family looked
       // independently attractive.
       const familyEndpointChoice=new Map([[primaryFamily,mainEndpoint.id]]);
+      for(const id of cards){const c=data.cardById(id);if(namedPartners.required.includes(data.normalizeName(c.name)))familyEndpointChoice.set(familyRoot(c),c.id);}
       function addCoherentLine(c,maxPokemon=seed.budget){
         const family=familyRoot(c),chosen=familyEndpointChoice.get(family);if(chosen&&chosen!==c.id)return false;
         const bundle=line(c);if(!bundle)return false;let added=false;
@@ -357,6 +408,10 @@
           for(const x of missing)add(x);added=cards.includes(c.id);
         }
         if(added&&!chosen)familyEndpointChoice.set(family,c.id);return added;
+      }
+      if(opponentAnchorLimit&&familyKeys().size<2){
+        const partner=pokemon.find(r=>namedPokemonPartner(r.card)&&familyRoot(r.card)!==primaryFamily&&partnerAllowed(r.card)&&pokemonTotal()+lineMissingCount(r.card)<=seed.budget);
+        if(partner)addCoherentLine(partner.card,seed.budget);
       }
       // For a requested dual-Energy deck, deliberately add one compact partner package
       // that makes the second Energy type meaningful instead of merely configuring it.
@@ -460,7 +515,7 @@
           let total=score*weight;for(const child of Array.isArray(e.effects)?e.effects:[])total+=scoreEffect(child,weight);
           if(e.effect&&typeof e.effect==='object')total+=scoreEffect(e.effect,weight);return total;
         }
-        let score=scoreEffect(c.effect);if(c.trainerType==='Stadium')score-=4;score+=Math.min(100,Math.max(0,relevance-8))*.42;return dead?-1000:score;
+        let score=scoreEffect(c.effect);if(c.trainerType==='Stadium')score-=4;score+=Math.min(100,Math.max(0,relevance-8))*.42;if(opponentAnchorLimit&&!dead){const name=data.normalizeName(c.name);if(namedPartners.discard.includes(name))score+=16;}return dead?-1000:score;
       }
       let scoredTrainers=pool.filter(r=>r.card.kind==='trainer'&&r.card.effect?.type!=='playFossil').map(r=>({...r,utility:trainerValue(r.card)})).sort((a,b)=>b.utility-a.utility||a.card.id.localeCompare(b.card.id));
       if(style==='random'&&randomFloat){
@@ -516,16 +571,18 @@
       const pokemonN=selected.filter(c=>c.kind==='pokemon').length,trainerN=20-pokemonN,families=familyKeys().size;
       const basicsShape=basics>=2&&basics<=4?30:basics===1?-80:Math.max(0,30-(basics-4)*10);
       const trainerShape=trainerN>=12&&trainerN<=16?20:trainerN>=10?10:Math.max(-30,10-(10-trainerN)*8);
-      const familyShape=families===1?20:families===2?15:-(families-2)*80;
+      const familyShape=families===1?20:families===2?15:opponentAnchorLimit&&namedPartners.required.length>=2&&families<=1+namedPartners.required.length?10:-(families-2)*80;
+      const conditionalSupport=opponentAnchorLimit?pocketConditionalSupport(selected):null;
+      if(conditionalSupport?.missingRequired.length)continue;
       const compositionBonus=basicsShape+trainerShape+familyShape;
       const evaluation={legality:1,energyViability:1,evolutionCompleteness:1,setupConsistency:Math.min(5,basics)*5+evolutions*2,synergy:value(seed.card),attackerAvailability:selected.filter(c=>c.kind==='pokemon').reduce((s,c)=>s+value(c),0),trainerSupport,compositionBonus,deadCardRisk:Math.max(0,basics-5)*14};
       const score=evaluation.setupConsistency+evaluation.synergy+evaluation.attackerAvailability+trainerSupport+compositionBonus-evaluation.deadCardRisk-primary.length*18;
-      const baseScore=score-strategyWarnings.length*80,officialArchetypePrior=style==='competitive'?Math.max(0,Math.min(60,Number(library?.archetypePrior?.(cards,primary))||0)):0;
+      const baseScore=score+(conditionalSupport?.score||0)-strategyWarnings.length*80,officialArchetypePrior=style==='competitive'?Math.max(0,Math.min(60,Number(library?.archetypePrior?.(cards,primary))||0)):0;
       const thematicCount=selected.filter(c=>c.kind==='pokemon'&&synergy.pokemonThemeScore(c,theme)>0).length;
       const thematicSupport=selected.filter(c=>c.kind==='trainer'&&synergy.trainerScore(c,synergy.context(selected.filter(x=>x.kind==='pokemon'),primary,theme))>=55).length;
       const finalScore=baseScore+officialArchetypePrior+(theme==='any'?0:thematicCount*90+Math.min(3,thematicSupport)*14);
       const plan=synergy.report(selected,primary,theme);
-      const candidate={ok:true,cards,energyTypes:primary,errors:[],warnings:[...analysis.warnings,...strategyWarnings,...plan.warnings.map(message=>({message}))],plan,strategy:`${style==='random'?'Random viable':'Competitive'} · ${theme!=='any'?synergy.THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus?FOCUS_RARITIES.find(r=>r.rank===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${primary.join(' / ')} · ${seed.card.name} core · ${selected.filter(c=>c.kind==='pokemon').length} Pokémon / ${selected.filter(c=>c.kind==='trainer').length} Trainers`,focusCardId:seed.card.id,archetypeKey:data.normalizeName(core[0]?.name||seed.card.name),score:finalScore,baseScore,officialArchetypePrior,evaluation};
+      const candidate={ok:true,cards,energyTypes:primary,errors:[],warnings:[...analysis.warnings,...strategyWarnings,...plan.warnings.map(message=>({message}))],plan,strategy:`${style==='random'?'Random viable':'Competitive'} · ${theme!=='any'?synergy.THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus?FOCUS_RARITIES.find(r=>r.rank===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${primary.join(' / ')} · ${seed.card.name} core · ${selected.filter(c=>c.kind==='pokemon').length} Pokémon / ${selected.filter(c=>c.kind==='trainer').length} Trainers`,focusCardId:seed.card.id,archetypeKey:data.normalizeName(core[0]?.name||seed.card.name),score:finalScore,baseScore,officialArchetypePrior,evaluation,...(conditionalSupport?{conditionalSupport}: {})};
       if(style==='random'){
         if(opponentAnchorLimit){opponentCandidates.push(candidate);if(opponentCandidates.length>=opponentAnchorLimit)return chooseOpponent();continue;}
         candidate.candidatesEvaluated=candidatesEvaluated;candidate.alternativesAvailable=seeds.length;candidate.buildStyle=style;return candidate;
@@ -597,5 +654,5 @@
     return {ok:true,errors:[],warnings:analyzeDeck(cards,energyTypes).warnings,deck:saved};
   }
 
-  return {BATTLE_DEFAULTS,LOANER_PLAYER_DECK,ENERGY_TYPES,THEMES,FOCUS_RARITIES,gameplayRarityRank,preferredPokemon,deckEnergyTypes,analyzeDeck,ensureBattleState,copyLimitKey,validateDeck,validateLoanerDeck,buildQuickDeck,buildDeckAsync,buildTestSetup,saveDeck};
+  return {BATTLE_DEFAULTS,LOANER_PLAYER_DECK,ENERGY_TYPES,THEMES,FOCUS_RARITIES,gameplayRarityRank,preferredPokemon,pocketNamedPartners,pocketConditionalSupport,deckEnergyTypes,analyzeDeck,ensureBattleState,copyLimitKey,validateDeck,validateLoanerDeck,buildQuickDeck,buildDeckAsync,buildTestSetup,saveDeck};
 });
