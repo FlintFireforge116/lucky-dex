@@ -31921,7 +31921,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     // Steam Siege Sonic Vision: ability suppression must restore printed attack costs.
     if(state?.format==='classic'&&slot?.cardId==='xy11-7'&&!abilitiesSuppressed(state,side,slot,cardById)&&
        (state.sides[side]?.hand||[]).length===4)return '';
-    if(state?.format==='classic'&&slot?.cardId==='hgss4-98'&&!abilitiesSuppressed(state,side,slot,cardById)&&
+    if(state?.format==='classic'&&(slot?.cardId==='hgss4-98'||(slot?.cardId==='sv9-128'&&attack?.name==='Frightening Howl'))&&!abilitiesSuppressed(state,side,slot,cardById)&&
        (state.sides[side]?.hand||[]).length===(state.sides[side==='player'?'opponent':'player']?.hand||[]).length)return '';
     if(state?.format==='classic'&&Number(slot?.hgss4HeadwindUntil||0)>=Number(state.turnNumber))
       return String(attack?.cost||'')+'CC';

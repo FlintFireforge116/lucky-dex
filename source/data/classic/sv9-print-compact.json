@@ -33,6 +33,72 @@
     "abilities": []
   },
   {
+    "id": "sv9-2",
+    "number": "2",
+    "name": "Metapod",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/2.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/2_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Caterpie",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Harden",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks if that damage is 60 or less."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-3",
+    "number": "3",
+    "name": "Butterfree",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/3.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/3_hires.png",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Metapod",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scale Hurricane",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "60×",
+        "text": "Flip 4 coins. This attack does 60 damage for each heads. If at least 2 of them are heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-4",
     "number": "4",
     "name": "Paras",
@@ -1575,6 +1641,49 @@
     "abilities": []
   },
   {
+    "id": "sv9-53",
+    "number": "53",
+    "name": "Iono's Bellibolt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/53.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/53_hires.png",
+    "hp": 280,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Tadbulb",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Electric Streamer",
+        "text": "As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-54",
     "number": "54",
     "name": "Iono's Wattrel",
@@ -1810,6 +1919,48 @@
     "abilities": []
   },
   {
+    "id": "sv9-63",
+    "number": "63",
+    "name": "Metagross",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/63.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/63_hires.png",
+    "hp": 170,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Metang",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Wrack Down",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "60",
+        "text": ""
+      },
+      {
+        "name": "Conjoined Beams",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "130+",
+        "text": "If Beldum and Metang are on your Bench, this attack does 150 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-65",
     "number": "65",
     "name": "Oricorio",
@@ -1879,6 +2030,51 @@
         ],
         "damage": "",
         "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-69",
+    "number": "69",
+    "name": "Mimikyu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/69.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/69_hires.png",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mischievous Hands",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose 2 of your opponent's Pokémon and put 3 damage counters on each of them."
+      },
+      {
+        "name": "Ghostly Trip",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Your opponent's Active Pokémon is now Confused."
       }
     ],
     "abilities": []
@@ -2399,6 +2595,48 @@
     "abilities": []
   },
   {
+    "id": "sv9-84",
+    "number": "84",
+    "name": "Rockruff",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/84.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/84_hires.png",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dig It Up",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Look at the top card of your deck. You may discard that card."
+      },
+      {
+        "name": "Stampede",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-86",
     "number": "86",
     "name": "Hop's Silicobra",
@@ -2793,6 +3031,49 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv9-99",
+    "number": "99",
+    "name": "Pangoro",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/99.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/99_hires.png",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Pancham",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Torment",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": "Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack."
+      },
+      {
+        "name": "Power Tackle",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't attack."
       }
     ],
     "abilities": []
@@ -3380,6 +3661,49 @@
     "abilities": []
   },
   {
+    "id": "sv9-115",
+    "number": "115",
+    "name": "Druddigon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/115.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/115_hires.png",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon's Fury",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Attach a Basic Fire Energy card from your discard pile to 1 of your Dragon Pokémon."
+      },
+      {
+        "name": "Slashing Claw",
+        "cost": [
+          "Fire",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-116",
     "number": "116",
     "name": "N's Reshiram",
@@ -3844,6 +4168,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-128",
+    "number": "128",
+    "name": "Noivern",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/128.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/128_hires.png",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Noibat",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Frightening Howl",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tuning Echo",
+        "text": "If you have the same number of cards in your hand as your opponent, ignore all Energy in the cost of Frightening Howl used by this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-129",
@@ -4788,6 +5153,49 @@
     ]
   },
   {
+    "id": "sv9-172",
+    "number": "172",
+    "name": "Iono's Bellibolt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv9/172.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/172_hires.png",
+    "hp": 280,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Tadbulb",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Electric Streamer",
+        "text": "As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-174",
     "number": "174",
     "name": "Mamoswine ex",
@@ -5023,6 +5431,49 @@
     ]
   },
   {
+    "id": "sv9-183",
+    "number": "183",
+    "name": "Iono's Bellibolt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv9/183.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/183_hires.png",
+    "hp": 280,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Tadbulb",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Electric Streamer",
+        "text": "As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-186",
     "number": "186",
     "name": "Hop's Zacian ex",
@@ -5113,5 +5564,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-188",
+    "number": "188",
+    "name": "Iono's Bellibolt ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv9/188.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/188_hires.png",
+    "hp": 280,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Iono's Tadbulb",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Electric Streamer",
+        "text": "As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon.",
+        "type": "Ability"
+      }
+    ]
   }
 ]
