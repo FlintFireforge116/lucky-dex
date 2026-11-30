@@ -3,8 +3,22 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/sv8pt5.json",
   "sourceBlobSha": "5acd25a6deebb8818ffc96a3b6574753ddde20d2",
   "sourcePrintCount": 180,
-  "registeredPrintCount": 159,
+  "registeredPrintCount": 166,
   "partial": true,
-  "compactSha256": "ba03dcf93e9827b59ee57dec1f33b6a2298a42a6b8f10db78b3305cad0e95ccc",
-  "sourceTransferNote": "Canonical JSON retrieved via GitHub contents API; selected rows transcribed from returned projection. Free cost normalized to empty array. Remaining prints not registered."
+  "compactSha256": "d56aea9d424f92663e9a9add506240221b222bec1a8c30a6a0cf92474a202125",
+  "sourceTransferNote": "Canonical JSON retrieved via GitHub contents API; selected rows transcribed from returned projection. Free cost normalized to empty array. Remaining prints not registered.",
+  "metadataOverrides": {
+    "sv8pt5-92": {
+      "subtypes": [
+        "Basic",
+        "Tera",
+        "ex"
+      ],
+      "reason": "Pinned source omits Tera; printed classification independently confirmed by Limitless and Serebii. Match mechanically identical PRE 169 and 180.",
+      "references": [
+        "https://limitlesstcg.com/cards/en/PRE/92",
+        "https://www.serebii.net/card/prismaticevolutions/092.shtml"
+      ]
+    }
+  }
 }

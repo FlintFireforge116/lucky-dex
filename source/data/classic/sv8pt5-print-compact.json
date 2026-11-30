@@ -881,6 +881,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-23",
+    "number": "23",
+    "name": "Vaporeon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/23.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/23_hires.png",
+    "hp": 280,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Severe Squall",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 60 damage to each of your opponent's Pokémon ex. This attack's damage isn't affected by Weakness or Resistance."
+      },
+      {
+        "name": "Aquamarine",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "280",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-24",
     "number": "24",
     "name": "Suicune",
@@ -1462,6 +1508,53 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "sv8pt5-41",
+    "number": "41",
+    "name": "Sylveon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/41.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/41_hires.png",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magical Charm",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 100 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Angelite",
+        "cost": [
+          "Water",
+          "Lightning",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Choose 2 of your opponent's Benched Pokémon. Shuffle those Pokémon and all attached cards into your opponent's deck. If 1 of your Pokémon used Angelite during your last turn, this attack can't be used."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8pt5-42",
@@ -2190,6 +2283,53 @@
         ],
         "damage": "140",
         "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-60",
+    "number": "60",
+    "name": "Umbreon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/60.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/60_hires.png",
+    "hp": 280,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Moon Mirage",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      },
+      {
+        "name": "Onyx",
+        "cost": [
+          "Lightning",
+          "Psychic",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Discard all Energy from this Pokémon, and take a Prize card."
       }
     ],
     "abilities": []
@@ -3377,6 +3517,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-92",
+    "number": "92",
+    "name": "Terapagos ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/92.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/92_hires.png",
+    "hp": 230,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Unified Beatdown",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "If you go second, you can't use this attack during your first turn. This attack does 30 damage for each of your Benched Pokémon."
+      },
+      {
+        "name": "Crown Opal",
+        "cost": [
+          "Grass",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "180",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic non-Colorless Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-94",
     "number": "94",
     "name": "Area Zero Underdepths",
@@ -4358,6 +4544,52 @@
     "abilities": []
   },
   {
+    "id": "sv8pt5-149",
+    "number": "149",
+    "name": "Vaporeon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/149.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/149_hires.png",
+    "hp": 280,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Severe Squall",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 60 damage to each of your opponent's Pokémon ex. This attack's damage isn't affected by Weakness or Resistance."
+      },
+      {
+        "name": "Aquamarine",
+        "cost": [
+          "Fire",
+          "Water",
+          "Lightning"
+        ],
+        "damage": "280",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv8pt5-151",
     "number": "151",
     "name": "Palafin ex",
@@ -4486,6 +4718,53 @@
         ],
         "damage": "120",
         "text": "If your opponent's Pokémon is Knocked Out by damage from this attack, take 1 more Prize card."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv8pt5-156",
+    "number": "156",
+    "name": "Sylveon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/156.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/156_hires.png",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magical Charm",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 100 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Angelite",
+        "cost": [
+          "Water",
+          "Lightning",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Choose 2 of your opponent's Benched Pokémon. Shuffle those Pokémon and all attached cards into your opponent's deck. If 1 of your Pokémon used Angelite during your last turn, this attack can't be used."
       }
     ],
     "abilities": []
@@ -4661,6 +4940,53 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "sv8pt5-161",
+    "number": "161",
+    "name": "Umbreon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv8pt5/161.png",
+    "imageLarge": "https://images.pokemontcg.io/sv8pt5/161_hires.png",
+    "hp": 280,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Moon Mirage",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      },
+      {
+        "name": "Onyx",
+        "cost": [
+          "Lightning",
+          "Psychic",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Discard all Energy from this Pokémon, and take a Prize card."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "sv8pt5-162",
