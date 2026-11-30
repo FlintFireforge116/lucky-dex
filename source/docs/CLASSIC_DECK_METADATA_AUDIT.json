@@ -8,7 +8,7 @@
     "pokemon": 12605,
     "trainer": 2134,
     "energy": 208,
-    "withRoutes": 2005,
+    "withRoutes": 2019,
     "withOwnerContract": 24,
     "withTargetContract": 207,
     "withBoardChecks": 315,
@@ -16,9 +16,9 @@
     "withMobility": 376,
     "withKnockout": 60,
     "withSelection": 29,
-    "withModifier": 65,
-    "trainerWithoutRoles": 471,
-    "nontrivialWithoutRoutes": 11581
+    "withModifier": 79,
+    "trainerWithoutRoles": 462,
+    "nontrivialWithoutRoutes": 11567
   },
   "sets": {
     "base1": {
@@ -296,9 +296,9 @@
       "pokemon": 124,
       "trainer": 16,
       "energy": 5,
-      "withRoutes": 2,
+      "withRoutes": 3,
       "trainerWithoutRoles": 0,
-      "nontrivialWithoutRoutes": 132
+      "nontrivialWithoutRoutes": 131
     },
     "ex11": {
       "eligible": 114,
@@ -647,9 +647,9 @@
       "pokemon": 142,
       "trainer": 43,
       "energy": 2,
-      "withRoutes": 12,
-      "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 166
+      "withRoutes": 14,
+      "trainerWithoutRoles": 12,
+      "nontrivialWithoutRoutes": 164
     },
     "sm75": {
       "eligible": 80,
@@ -665,18 +665,18 @@
       "pokemon": 192,
       "trainer": 47,
       "energy": 1,
-      "withRoutes": 32,
-      "trainerWithoutRoles": 9,
-      "nontrivialWithoutRoutes": 200
+      "withRoutes": 34,
+      "trainerWithoutRoles": 7,
+      "nontrivialWithoutRoutes": 198
     },
     "sm9": {
       "eligible": 198,
       "pokemon": 155,
       "trainer": 43,
       "energy": 0,
-      "withRoutes": 18,
+      "withRoutes": 19,
       "trainerWithoutRoles": 14,
-      "nontrivialWithoutRoutes": 170
+      "nontrivialWithoutRoutes": 169
     },
     "sma": {
       "eligible": 94,
@@ -782,9 +782,9 @@
       "pokemon": 79,
       "trainer": 18,
       "energy": 0,
-      "withRoutes": 15,
-      "trainerWithoutRoles": 2,
-      "nontrivialWithoutRoutes": 74
+      "withRoutes": 16,
+      "trainerWithoutRoles": 1,
+      "nontrivialWithoutRoutes": 73
     },
     "sv7": {
       "eligible": 175,
@@ -800,9 +800,9 @@
       "pokemon": 207,
       "trainer": 43,
       "energy": 2,
-      "withRoutes": 55,
-      "trainerWithoutRoles": 7,
-      "nontrivialWithoutRoutes": 170
+      "withRoutes": 59,
+      "trainerWithoutRoles": 3,
+      "nontrivialWithoutRoutes": 166
     },
     "swsh1": {
       "eligible": 216,
@@ -827,9 +827,9 @@
       "pokemon": 177,
       "trainer": 39,
       "energy": 1,
-      "withRoutes": 20,
+      "withRoutes": 23,
       "trainerWithoutRoles": 15,
-      "nontrivialWithoutRoutes": 169
+      "nontrivialWithoutRoutes": 166
     },
     "swsh12": {
       "eligible": 215,
@@ -3905,7 +3905,7 @@
     },
     "modifier": {
       "prints": 673,
-      "printsWithAnyRoute": 245,
+      "printsWithAnyRoute": 259,
       "reviewExamples": [
         "base1-84",
         "base2-1",

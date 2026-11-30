@@ -206,9 +206,61 @@
  // Positive, directly executable Trainer modifiers. Unknown conditions and
  // special handlers stay on their existing scoring path until individually audited.
  const modifierStats=new Set(['attackDamage','attackDamageActiveOnly','damageReduction','maxHp']);
+ // Explicitly audited stateful modifiers. Do not equate a potential
+ // activation with an unconditional damage bonus or a legal manual restriction.
+ function conditionalModifierRoute(card,e,tool,stadium){
+  let activation=null;
+  const c=e.condition||{},self=tool&&(!e.scope||e.scope==='self')&&e.duration==='whileInPlay';
+  if(e.type!=='modifier')return null;
+  if(self&&card.name==='Solid Rage'&&e.stat==='attackDamage'&&e.ex10SolidRage===true&&e.amount===20)activation='behind';
+  if(self&&card.name==='Hustle Belt'&&e.stat==='attackDamage'&&c.type==='sm7Hustle'&&e.amount===60)activation='lowHP';
+  if(self&&card.name==='Buff Padding'&&e.stat==='maxHp'&&c.type==='sm9RetreatFour'&&e.amount===50)activation='retreatFour';
+  if(self&&card.name==='Binding Mochi'&&e.stat==='attackDamageActiveOnly'&&c.type==='selfStatus'&&c.status==='poison'&&e.amount===40)activation='selfPoison';
+  if(self&&card.name==='Counter Gain'&&e.stat==='attackCostColorless'&&c.type==='ownPrizesMore'&&e.amount===-1)activation='behindCost';
+  if(card.name==='Fantina'&&e.stat==='damageReduction'&&e.scope==='team'&&e.duration==='opponentTurn'&&c.type==='swsh11LostAtLeast'&&c.amount===10&&e.opponentFilter?.tag==='pokemon-v'&&e.amount===120)activation='lostTen';
+  if(stadium&&card.name==='Gravity Mountain'&&e.stat==='maxHp'&&e.scope==='both'&&e.duration==='whileInPlay'&&e.filter?.stage==='Stage 2'&&e.amount===-30)activation='stageTwoCounter';
+  if(!activation)return null;
+  return {stat:e.stat,amount:e.amount,scope:e.scope||'self',duration:e.duration,filter:e.filter||{},condition:e.condition||null,opponentFilter:e.opponentFilter||null,opponentRestricted:!!e.opponentFilter,behindOnPrizes:['behind','behindCost'].includes(activation),symmetric:stadium,tool,activation};
+ }
+ // Count only executable self-status sources. Opponent poison, removal and
+ // damage payoffs are not enablers. Capsule and switch targets are real cards.
+ function directSelfPoison(e){
+  if(!e||typeof e!=='object')return false;
+  if(e.type==='status'&&e.status==='poison'&&['self','selfActive'].includes(e.target))return true;
+  if(e.rule==='sm9SearchAttach'&&e.sourceSelf&&e.poisonAfterAttach)return true;
+  return [e.effect,e.heads,e.tails,...(Array.isArray(e.effects)?e.effects:[])].some(directSelfPoison);
+ }
+ function poisonRecipient(mon,ctx){
+  if((mon.attacks||[]).some(a=>directSelfPoison(a.effect)))return true;
+  // These printed abilities have specific prerequisites. Pecharunt cannot
+  // switch to itself; Parasect also inflicts sleep, so it is not a clean source.
+  if(ctx.pokemon.some(p=>p.name==='Pecharunt ex'&&p.id!==mon.id&&mon.name!=='Pecharunt ex'&&mon.types?.includes('Darkness')&&(p.abilities||[]).some(a=>directSelfPoison(a.effect))))return true;
+  if(ctx.pokemon.some(p=>p.name==='Brute Bonnet'&&(p.abilities||[]).some(a=>a.effect?.condition?.type==='sv4AttachedAncientCapsule'&&directSelfPoison(a.effect)))&&(ctx.selectedTrainers||[]).some(t=>t.name==='Ancient Booster Energy Capsule'))return true;
+  return (mon.abilities||[]).some(a=>!a.effect?.condition&&directSelfPoison(a.effect)&&mon.name!=='Pecharunt ex');
+ }
+ function lostSetupSources(ctx){
+  // Selected physical copies are potential producers, not actual Lost Zone cards.
+  const own=e=>e&&(e.rule==='swsh11Colress'||e.rule==='swsh11FlowerSelecting'||e.rule==='swsh11AbyssSeeking'||e.rule==='swsh11LostVacuum'||e.rule==='sm8LostCards'&&e.side==='self');
+  return [...ctx.pokemon,...(ctx.selectedTrainers||[])].filter(c=>own(c.effect)||(c.attacks||[]).some(a=>own(a.effect))||(c.abilities||[]).some(a=>own(a.effect))).length;
+ }
+ function conditionalModifierScore(card,ctx,r,fx){
+  const recipients=ctx.pokemon.filter(mon=>!r.tool||fx.usefulToolRecipient(card,mon));
+  const fraction=pred=>recipients.filter(pred).length/Math.max(1,ctx.pokemon.length);
+  switch(r.activation){
+   case 'behind':return 5*fraction(mon=>['Stage 1','Stage 2'].includes(mon.stage)&&!mon.pokemonEx);
+   case 'lowHP':return 6*fraction(mon=>Number(mon.hp)>30);
+   case 'retreatFour':return 20*fraction(mon=>Number(mon.retreat)===4)-8*(recipients.every(mon=>Number(mon.retreat)!==4)?1:0);
+   case 'selfPoison':return 2+18*fraction(mon=>poisonRecipient(mon,ctx));
+   case 'behindCost':return 6*fraction(mon=>metadata(mon).attackCosts.some(a=>a.units.Colorless>0));
+   case 'lostTen':return Math.min(5,lostSetupSources(ctx))*1.2-8*(lostSetupSources(ctx)===0?1:0);
+   case 'stageTwoCounter':return 3-24*fraction(mon=>mon.stage==='Stage 2');
+   default:return 0;
+  }
+ }
  function modifierRoutes(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return [];
   const e=card.effect||{},tool=toolKinds.has(card.trainerType),stadium=card.trainerType==='Stadium';
+  const conditional=conditionalModifierRoute(card,e,tool,stadium);if(conditional)return [conditional];
   if(card.id==='ex10-83'||e.type!=='modifier'||!modifierStats.has(e.stat)||!Number.isFinite(e.amount)||e.amount<=0)return [];
   if(tool&&(!e.scope||e.scope==='self')&&e.duration==='whileInPlay'||stadium&&e.scope==='both'&&e.duration==='whileInPlay'||!tool&&!stadium&&e.scope==='team'&&['turn','opponentTurn'].includes(e.duration)){}else return [];
   const allowed=new Set(['type','stat','amount','scope','duration','filter','opponentFilter','sm2ChoiceBand','condition','sv1DefianceBand']);
@@ -227,6 +279,7 @@
   if(!routes.length||!ctx.pokemon.length)return 0;
   const fx=root?.LuckyDexTCGPBattleEffects||(typeof module==='object'&&module.exports?require('./tcgp-battle-effects.js'):null);
   if(!fx)return 0;
+  if(routes[0].activation)return conditionalModifierScore(card,ctx,routes[0],fx);
   return Math.max(0,...routes.map(r=>{
    const recipients=ctx.pokemon.filter(mon=>modifierRecipient(r,mon,card,fx));
    if(!recipients.length)return 0;
@@ -265,6 +318,7 @@
   const mons=ctx.pokemon,trainers=ctx.selectedTrainers||[];
   const hasAbility=p=>!!(p.abilities?.length||p.ability);
   if(req.tool){
+   if(card.id==='ex10-92'&&!mons.some(p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx))return false;
    if(trainers.some(t=>boardRequirement(t)?.blocks==='tools')||mons.some(p=>['xy6-31','xy8-94'].includes(p.id)))return false;
    const species=fx.spiritLinkSpecies(card);
    return (!species||mons.some(p=>fx.spiritLinkEvolution(card,p)))&&mons.some(p=>fx.usefulToolRecipient(card,p)&&(!req.filter||fx.matchesFilter(p,req.filter)));
@@ -532,6 +586,7 @@
    // Exact modifier recipient filters supersede broad printed text inference,
    // especially gloves whose type refers to the opponent, not the holder.
    energyTypes.clear();stages.clear();
+   if(modifiers[0].activation)roles.clear(); // avoid misleading generic retreat/stall/damage bonuses
    roles.add('modifier-support');
   }
   const attackCosts=(card.attacks||[]).map(a=>{const symbols=Array.isArray(a.cost)?a.cost:typeof a.cost==='string'?[...a.cost]:[];const units={};for(const symbol of symbols){const type=COST_TYPES[symbol]||symbol;units[type]=(units[type]||0)+1;}return {name:a.name,units,total:symbols.length};});
