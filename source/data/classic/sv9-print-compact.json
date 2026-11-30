@@ -142,6 +142,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-7",
+    "number": "7",
+    "name": "Lilligant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/7.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/7_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Petilil",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spinning Attack",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sunny Day",
+        "text": "Attacks used by your Grass Pokémon and Fire Pokémon do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-9",
     "number": "9",
     "name": "Karrablast",
@@ -430,6 +471,40 @@
     "abilities": []
   },
   {
+    "id": "sv9-17",
+    "number": "17",
+    "name": "Floragato",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/17.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/17_hires.png",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Sprigatito",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magical Leaf",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage, and heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-19",
     "number": "19",
     "name": "Nymble",
@@ -563,6 +638,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-24",
+    "number": "24",
+    "name": "Blaziken ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/24.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/24_hires.png",
+    "hp": 320,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Combusken",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smolder-sault",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Seething Spirit",
+        "text": "Once during your turn, you may attach a Basic Energy card from your discard pile to 1 of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-25",
@@ -761,6 +877,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-31",
+    "number": "31",
+    "name": "Volcanion ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/31.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/31_hires.png",
+    "hp": 220,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scorching Cyclone",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scalding Steam",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Burned.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-32",
@@ -1765,6 +1923,48 @@
     "abilities": []
   },
   {
+    "id": "sv9-73",
+    "number": "73",
+    "name": "Grimmsnarl",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/73.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/73_hires.png",
+    "hp": 170,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Morgrem",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shadowy Knot",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+      },
+      {
+        "name": "Mega Punch",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-74",
     "number": "74",
     "name": "Milcery",
@@ -1796,6 +1996,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-75",
+    "number": "75",
+    "name": "Alcremie ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv9/75.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/75_hires.png",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Milcery",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Whipped Shot",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Confectionary Gift",
+        "text": "Once during your turn, you may heal 30 damage from 1 of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "sv9-76",
@@ -3086,6 +3328,48 @@
     "abilities": []
   },
   {
+    "id": "sv9-123",
+    "number": "123",
+    "name": "Tropius",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/123.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/123_hires.png",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Fruit Bearing",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a card from your hand. If you do, draw 3 cards."
+      },
+      {
+        "name": "Gust",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv9-124",
     "number": "124",
     "name": "Audino",
@@ -3466,6 +3750,47 @@
     "abilities": []
   },
   {
+    "id": "sv9-136",
+    "number": "136",
+    "name": "Hop's Dubwool",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv9/136.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/136_hires.png",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Hop's Wooloo",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Defiant Horn",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "sv9-137",
     "number": "137",
     "name": "Cramorant",
@@ -3617,5 +3942,85 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv9-143",
+    "number": "143",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/143.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/143_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv9-144",
+    "number": "144",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/144.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/144_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv9-145",
+    "number": "145",
+    "name": "Black Belt's Training",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/145.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/145_hires.png",
+    "rules": [
+      "During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv9-155",
+    "number": "155",
+    "name": "Professor's Research",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv9/155.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/155_hires.png",
+    "rules": [
+      "Discard your hand and draw 7 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv9-158",
+    "number": "158",
+    "name": "Super Potion",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv9/158.png",
+    "imageLarge": "https://images.pokemontcg.io/sv9/158_hires.png",
+    "rules": [
+      "Heal 60 damage from 1 of your Pokémon. If you healed any damage in this way, discard an Energy from that Pokémon.",
+      "You may play any number of Item cards during your turn."
+    ]
   }
 ]
