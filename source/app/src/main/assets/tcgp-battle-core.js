@@ -1072,7 +1072,7 @@
       const i=cost.lastIndexOf('C');if(i>=0)cost=cost.slice(0,i)+cost.slice(i+1);
     }
     const typed={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',Y:'Fairy',C:'Colorless'};for(const [symbol,name] of Object.entries(typed)){const typedAmount=Math.floor(effects.modifierAmount(state,side,slot,'attackCost'+name,data.cardById));if(typedAmount>0)cost+=symbol.repeat(typedAmount);let remove=Math.max(0,-typedAmount);for(let i=cost.length-1;i>=0&&remove;i--)if(cost[i]===symbol){cost=cost.slice(0,i)+cost.slice(i+1);remove--;}}const amount=effects.modifierAmount(state,side,slot,'attackCost',data.cardById);if(amount>=0)cost+='C'.repeat(Math.floor(amount));else {let remove=-Math.floor(amount);for(let i=cost.length-1;i>=0&&remove;i--)if(cost[i]==='C'){cost=cost.slice(0,i)+cost.slice(i+1);remove--;}}
-    if(state.format==='classic'&&cost.length&&data.cardById(slot?.cardId)?.tera&&activeToolsOf(state,slot).some(r=>r.cardId==='sv7-142')){
+    if(state.format==='classic'&&cost.length&&data.cardById(slot?.cardId)?.tera&&activeToolsOf(state,slot).some(r=>['sv7-142','sv8pt5-129'].includes(r.cardId))){
       const options=[...new Set([...cost].map((_,i)=>cost.slice(0,i)+cost.slice(i+1)))],en=effectiveEnergy(state,side,slot);
       const preferred=cost.includes('C')?cost.replace('C',''):options[0];
       return (effects.canPayCost(en,preferred)?preferred:options.find(c=>effects.canPayCost(en,c)))??preferred;
@@ -3338,7 +3338,7 @@
     if(state?.format!=='classic'||!state.sides)return false;
     const active=activeStadium(state)?.cardId==='xy6-89';
     const parallel=activeStadium(state)?.cardId==='xy8-145';
-    const area=['sv7-131','sv7-174'].includes(activeStadium(state)?.cardId);
+    const area=['sv7-131','sv7-174','sv8pt5-94'].includes(activeStadium(state)?.cardId);
     if(area)state.sv7AreaOwner=state.stadium.ownerSide||'player';
     const collapsed=['swsh9-137','swsh11-215'].includes(activeStadium(state)?.cardId);
     const limitedSide=parallel?state.stadium.xy8BenchSide:null;
@@ -5190,6 +5190,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     const turnOfAction=state.turnNumber;
     const sm11Attachments=effects.sm11ReturnSnapshot(state,data.cardById);
     const sv65Recovery=effects.sv65RecoverySnapshot(state);
+    // Public, per-Pokemon denial history. Opponent-caused loss only; no hidden
+    // cards, no self-paid attack/retreat costs, and no KO/removed slot records.
+    const origin=state.phase==='effectChoice'?(state.pendingChoice?.originSide||side):side;
+    const deniedOwner=origin==='player'?'opponent':'player';
+    const attachedCards=p=>Object.values(p.energy||{}).reduce((n,v)=>n+Math.max(0,Number(v)||0),0)+(p.specialEnergy||[]).length;
+    const denialBefore=state.format==='classic'?new Map(pokemonOn(state.sides[deniedOwner]).map(p=>[p.uid,attachedCards(p)])):null;
     const result=applyActionRaw(state,side,action);
     if(['sv6-149','sv8pt5-108'].includes(state.stadium?.cardId))effects.applyContinuousRules(state,data.cardById);
     if(sporesSource&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===sporesSource&&state.turnNumber===turnOfAction)state.pendingChoice.swsh12SporesSource=sporesSource;
@@ -5274,7 +5280,15 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(state.sm11LazyEnd){const pending=state.sm11LazyEnd;if(state.turnNumber!==pending.turn||state.phase==='finished')delete state.sm11LazyEnd;else if(state.phase==='battle'&&state.activeSide===pending.side){delete state.sm11LazyEnd;endTurn(state);}}
     if(state.phase==='battle')sv6ZeroOffer(state,null,null);
     enforceHandLimit(state);
-    reconcileSkyField(state);return result;
+    reconcileSkyField(state);
+    if(denialBefore)for(const p of pokemonOn(state.sides[deniedOwner])){
+      if(denialBefore.has(p.uid)&&attachedCards(p)<denialBefore.get(p.uid)){
+        const turns=(p.cpuDenialTurns||[]).filter(t=>turnOfAction-t<=6);
+        if(!turns.includes(turnOfAction))turns.push(turnOfAction);
+        p.cpuDenialTurns=turns.slice(-3);
+      }
+    }
+    return result;
   }
   function applyAction(state,side,action){
     const rc=rerollContext(state,side,action),source=rc&&effects.coinRerollSource?.(state,rc.ownerSide,rc.scope,rc.subject,data.cardById);

@@ -239,6 +239,18 @@ function runSmokes(cards,{data,core,opponents}){
     }
     // Both reprinted search Items require an actual discard payment.
     if(card.setId==='sv8pt5'&&['Earthen Vessel','Techno Radar'].includes(card.name)){const own=s.sides[side];own.hand.push({cardId:'sv8pt5-1',uid:'audit-search-payment'});if(card.name==='Techno Radar')own.deck.unshift({cardId:'sv8pt5-31',uid:'audit-future-target'});}
+    if(card.setId==='sv8pt5'&&card.kind==='trainer'){
+      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
+      const setSlot=(p,id)=>{p.cardId=id;p.stack=[id];};
+      if(card.name==='Briar')enemy.prizes=enemy.prizes.slice(0,2);
+      if(card.name==='Glass Trumpet'){setSlot(own.active,'sv7-128');setSlot(own.bench[0],'sv7-113');own.energyDiscard={Water:2};}
+      if(card.name==="Ogre's Mask"){setSlot(own.bench[0],'sv8pt5-12');own.discard.push({cardId:'sv8pt5-17',uid:'audit-ogre-mask'});}
+      if(card.name==="Professor Sada's Vitality"){setSlot(own.bench[0],'sv8pt5-65');own.energyDiscard={Psychic:1};}
+      if(card.name==='Atticus')enemy.active.conditions.poison=true;
+      if(card.name==='Giacomo')enemy.active.specialEnergy=[{cardId:'sv2-190',uid:'audit-giacomo-special'}];
+      if(card.name==='Mela'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
+      if(card.name==='Ortega')enemy.hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
+    }
     if(card.id==='sv8-59'){const own=s.sides[side];own.energyDiscard.Lightning=3;}
     if(card.id==='sv8-190'){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
     if(card.id==='sv8-96'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv8-116';own.bench[0].stack=['sv8-116'];own.bench[0].damage=30;}

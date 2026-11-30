@@ -356,7 +356,7 @@
   // confirmed shared Scoop Net handler, keeping its printed differences.
   if(e.type==='sm7Rule'&&e.rule==='swsh2ScoopNet'){
    if(['swsh2-165','swsh2-207'].includes(card.id)&&!e.allowRuleBox&&!e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'discard',excludeVAndGX:true,needsBackup:true}];
-   if(['sv4-171','sv4-240','sv4-257'].includes(card.id)&&e.allowRuleBox&&!e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'discard',needsBackup:true}];
+   if(['sv4-171','sv4-240','sv4-257','sv8pt5-121'].includes(card.id)&&e.allowRuleBox&&!e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'discard',needsBackup:true}];
    if(card.id==='sv6-162'&&e.allowRuleBox&&e.returnAttachments)return [{kind:'boardReturn',destination:'hand',attachments:'hand',needsBackup:true}];
   }
   if(['base1-78','base6-104'].includes(card.id)&&e.type==='scoopUp'&&e.target==='selfPokemon')return [{kind:'boardReturn',destination:'hand',attachments:'discard',basicOnlyReturn:true,needsBackup:true}];
@@ -406,7 +406,7 @@
   const e=card.effect||{};
   if(card.trainerType==='Stadium'){
    // Area Zero's executable bench rule is keyed by print in battle-core.
-   if(['sv7-131','sv7-174'].includes(card.id)&&e.type==='noop')return {filter:{tera:true}};
+   if(['sv7-131','sv7-174','sv8pt5-94'].includes(card.id)&&e.type==='noop')return {filter:{tera:true}};
    // Only single, unconditional, typed Stadium actions: no cost, choice,
    // timing or stateful filter inference. Match the actual roster, not Zone.
    const action=e.type==='stadiumAction'?e.effect:null;
@@ -493,7 +493,8 @@
    'sm10-164':['sm10BeastBringer','ultraBeast','prize-support'], 'sm10-229':['sm10BeastBringer','ultraBeast','prize-support'],
    'sm12-185':['sm12Beastite','ultraBeast','damage'], 'sm10-188':['sm10Kartenvoy','ultraBeast','attack-support'],
    'sm11-209':['sm11TagSwitch','tagTransfer','energy-transfer'], 'sm11-254':['sm11TagSwitch','tagTransfer','energy-transfer'],
-   'sv6-159':['sv6OgreMask','ogreExchange','board-exchange']
+   'sv6-159':['sv6OgreMask','ogreExchange','board-exchange'],
+   'sv8pt5-118':['sv6OgreMask','ogreExchange','board-exchange']
  });
  function trainerTargetRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;

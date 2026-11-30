@@ -129,7 +129,25 @@
     // Both formats pay printed attack costs through the same engine.
     // Pocket also needs to charge expensive attacks after a cheap move is ready.
     const progress=Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(state,side,slot,after));
-    return progress+(active?15:5)-effects.totalEnergy(beforeEnergy)*2+(hasAttack?4:-10)+synergyBonus;
+    // Repeated opponent disruption suggests charging a viable backup. Keep an
+    // immediately useful attack and don't redirect into an unusable Bench.
+    let denialPenalty=0;
+    if(state.format==='classic'&&active){
+      const losses=(slot.cpuDenialTurns||[]).filter(t=>state.turnNumber-t<=6).length;
+      const immediate=attacks.some(a=>effects.canPayCost(afterEnergy,a.cost)&&Number(a.damage||0)>0);
+      if(losses>=2&&!immediate&&progress>0){
+        const backup=s.bench.some(p=>{
+          const next={...p,energy:{...(p.energy||{})},specialEnergy:[...(p.specialEnergy||[])]};
+          if(action.type==='attach'&&energyType)next.energy[energyType]=Number(next.energy[energyType]||0)+1;
+          else if(handCard?.basicEnergy)next.energy[handCard.subtype]=Number(next.energy[handCard.subtype]||0)+1;
+          else if(handCard?.specialEnergy||handCard?.holonEnergyPokemon)next.specialEnergy.push(after.specialEnergy.at(-1));
+          const before=core.effectiveEnergy(state,side,p),end=core.effectiveEnergy(state,side,next);
+          return Math.max(classicAttachmentProgress(data.cardById(p.cardId)?.attacks||[],before,end),visibleEvolutionProgress(state,side,p,next))>0;
+        });
+        if(backup)denialPenalty=losses>=3?80:55;
+      }
+    }
+    return progress+(active?15:5)-effects.totalEnergy(beforeEnergy)*2+(hasAttack?4:-10)+synergyBonus-denialPenalty;
   }
   // Audited fixed-type, one-unit acceleration. Unlike a manual attachment,
   // this spends the source specified by the ability, not the Energy Zone.
@@ -1607,6 +1625,14 @@
     if(state.format==='classic'&&state.phase==='battle'&&['attack','endTurn','retreat','ability'].includes(selected.type)){
       const candidates=legal.filter(a=>a.type==='ability'&&(selected.type!=='ability'||a.cardId===selected.cardId&&a.target===selected.target&&a.benchIndex===selected.benchIndex&&a.abilityIndex===selected.abilityIndex)).map(a=>({a,spec:accelerationSpec(abilityEffect(data.cardById(a.cardId),a.abilityIndex))})).filter(x=>x.spec&&!x.spec.heal&&!x.spec.drawAfter&&!x.spec.condition).map(x=>({...x,value:accelerationValue(state,side,x.a,x.spec)})).sort((a,b)=>b.value-a.value);
       if(candidates[0]?.value>0)return candidates[0].a;
+    }
+    // The final choice must respect observed denial even when a search branch
+    // ranked the exposed Active highly; compare only the same Energy resource.
+    if(state.format==='classic'&&['attach','attachSpecial'].includes(selected.type)&&selected.target==='active'&&
+       (state.sides[side].active?.cpuDenialTurns||[]).filter(t=>state.turnNumber-t<=6).length>=2){
+      const alternatives=legal.filter(a=>a.type===selected.type&&a.handIndex===selected.handIndex&&a.target==='bench');
+      alternatives.sort((a,b)=>attachScore(b,state,side)-attachScore(a,state,side));
+      if(alternatives.length&&attachScore(alternatives[0],state,side)>attachScore(selected,state,side)+25)return alternatives[0];
     }
     // Expert's two-ply simulation can sometimes pick a legal Holon attachment
     // solely for its Colorless supply and overlook a printed Body payoff on

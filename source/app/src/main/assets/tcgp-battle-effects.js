@@ -388,7 +388,7 @@
     return amount;
   }
   function usefulToolRecipient(tool,pokemon){
-    if(tool?.id==='sv7-142')return !!pokemon?.tera;
+    if(['sv7-142','sv8pt5-129'].includes(tool?.id))return !!pokemon?.tera;
     if(!pokemon)return false;
     if(['sv4-166','sv4-265'].includes(tool?.id))return !swsh5RuleBox(pokemon);
     if(['sv4-159','sv5-140'].includes(tool?.id))return !!pokemon.ancient;
@@ -32210,7 +32210,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(state?.format==='classic'&&slot&&attacker&&activeStadium(state,slot,cardById)?.cardId==='sv6pt5-60'&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!swsh5RuleBox(cardById(slot.cardId))){const source=cardById(attacker.cardId);if(source?.pokemonV||source?.pokemonEx&&!source?.pokemonEX)return {type:'preventDamage',reason:'Neutralization Zone',effects:false};}
 
     if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-20','sv6-171'].includes(slot?.cardId)&&state.sides[side]?.bench?.includes(slot)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Storehouse Hideaway',effects:true};
-    if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-112','sv6-199','sv6-215','sv8pt5-58'].includes(slot?.cardId)&&sv6HasAbility(state,side==='player'?'opponent':'player',attacker,cardById)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Cornerstone Stance',effects:false};
+    if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-112','sv6-199','sv6-215','sv8pt5-58','sv8pt5-160'].includes(slot?.cardId)&&sv6HasAbility(state,side==='player'?'opponent':'player',attacker,cardById)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Cornerstone Stance',effects:false};
     if(state?.format==='classic'&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv5-24'&&!abilitiesSuppressed(state,side,p,cardById)))return {type:'preventDamage',reason:'Spherical Shield',effects:true};
     // Tera is a printed rule, not an Ability; protects either side's Bench from attack damage only.
     if(state?.format==='classic'&&attacker&&cardById(slot?.cardId)?.tera&&state.sides[side]?.bench?.includes(slot))return {type:'preventDamage',reason:'Tera',effects:false};
