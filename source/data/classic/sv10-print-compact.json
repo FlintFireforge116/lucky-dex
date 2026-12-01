@@ -698,5 +698,759 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv10-37",
+    "number": "37",
+    "name": "Team Rocket's Houndour",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/37.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/37_hires.png",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Steady Firebreathing",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-38",
+    "number": "38",
+    "name": "Team Rocket's Houndoom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/38.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/38_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Team Rocket's Houndour",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cruel Coal",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Burned and Confused."
+      },
+      {
+        "name": "Scorching Fire",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-40",
+    "number": "40",
+    "name": "Torchic",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/40.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/40_hires.png",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw a card."
+      },
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-41",
+    "number": "41",
+    "name": "Combusken",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/41.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/41_hires.png",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Torchic",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Double Kick",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "Flip 2 coins. This attack does 40 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-46",
+    "number": "46",
+    "name": "Misty's Staryu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/46.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/46_hires.png",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bubble Beam",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-52",
+    "number": "52",
+    "name": "Cynthia's Feebas",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/52.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/52_hires.png",
+    "hp": 30,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Undulate",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-54",
+    "number": "54",
+    "name": "Clamperl",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/54.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/54_hires.png",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shell Press",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": "During your opponent's next turn, this Pokémon takes 10 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-57",
+    "number": "57",
+    "name": "Buizel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/57.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/57_hires.png",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tail Whap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Wave Splash",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-58",
+    "number": "58",
+    "name": "Floatzel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/58.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/58_hires.png",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Buizel",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Whirlpool",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Discard an Energy from your opponent's Active Pokémon."
+      },
+      {
+        "name": "Aqua Slash",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "During your next turn, this Pokémon can't attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-59",
+    "number": "59",
+    "name": "Snover",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/59.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/59_hires.png",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Light Punch",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Icicle",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-62",
+    "number": "62",
+    "name": "Arrokuda",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/62.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/62_hires.png",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
+        "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-63",
+    "number": "63",
+    "name": "Barraskewda",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/63.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/63_hires.png",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Arrokuda",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sharp Fin",
+        "cost": [
+          "Water"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Dive",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "60",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-64",
+    "number": "64",
+    "name": "Cetoddle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/64.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/64_hires.png",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Frost Smash",
+        "cost": [
+          "Water",
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-68",
+    "number": "68",
+    "name": "Electabuzz",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/68.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/68_hires.png",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electroslug",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-71",
+    "number": "71",
+    "name": "Ethan's Pichu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/71.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/71_hires.png",
+    "hp": 30,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Zapping Draw",
+        "cost": [],
+        "damage": "30",
+        "text": "Draw a card."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-72",
+    "number": "72",
+    "name": "Team Rocket's Mareep",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/72.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/72_hires.png",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Procurement",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Tiny Bolt",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-73",
+    "number": "73",
+    "name": "Team Rocket's Flaaffy",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/73.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/73_hires.png",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Team Rocket's Mareep",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunder Shock",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-75",
+    "number": "75",
+    "name": "Electrike",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/75.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/75_hires.png",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Tiny Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-79",
+    "number": "79",
+    "name": "Team Rocket's Drowzee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/79.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/79_hires.png",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hypnotic Ray",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10",
+        "text": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-85",
+    "number": "85",
+    "name": "Team Rocket's Chingling",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/85.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/85_hires.png",
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Chiming Commotion",
+        "cost": [],
+        "damage": "",
+        "text": "Discard a random card from your opponent's hand."
+      }
+    ],
+    "abilities": []
   }
 ]
