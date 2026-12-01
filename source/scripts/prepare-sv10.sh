@@ -3,5 +3,5 @@ set -eu
 cd "$(dirname "$0")/.."
 sh scripts/prepare-sv9.sh
 node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-destined-rivals.js
-node --test tests/v07872-destined-rivals-stage1.test.cjs tests/v07873-destined-rivals-stage2.test.cjs tests/v07874-destined-rivals-stage3.test.cjs
+node --test tests/v07872-destined-rivals-stage1.test.cjs tests/v07873-destined-rivals-stage2.test.cjs tests/v07874-destined-rivals-stage3.test.cjs tests/v07875-destined-rivals-stage4.test.cjs
 node scripts/audit-classic-set.cjs --set sv10 --no-cpu --strict-smoke --no-write
