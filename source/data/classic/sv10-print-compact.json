@@ -475,6 +475,49 @@
     "abilities": []
   },
   {
+    "id": "sv10-26",
+    "number": "26",
+    "name": "Teal Mask Ogerpon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/26.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/26_hires.png",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Grass Kagura",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Basic Grass Energy card and attach it to 1 of your Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Ogre's Hammer",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "During your next turn, this Pokémon can't use Ogre's Hammer."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "sv10-27",
     "number": "27",
     "name": "Growlithe",
@@ -929,6 +972,81 @@
         ],
         "damage": "20",
         "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-47",
+    "number": "47",
+    "name": "Misty's Starmie",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/47.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/47_hires.png",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Misty's Staryu",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Abrupt Flash",
+        "cost": [
+          "Water"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon evolved from Misty's Staryu during this turn, this attack does 80 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-50",
+    "number": "50",
+    "name": "Misty's Lapras",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/50.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/50_hires.png",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Swim Together",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Misty's Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Surf",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
       }
     ],
     "abilities": []
@@ -1875,6 +1993,91 @@
     "abilities": []
   },
   {
+    "id": "sv10-103",
+    "number": "103",
+    "name": "Cynthia's Gabite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/103.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/103_hires.png",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cynthia's Gible",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragonslice",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Champion's Call",
+        "text": "Once during your turn, you may search your deck for a Cynthia's Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-104",
+    "number": "104",
+    "name": "Cynthia's Garchomp ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/104.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/104_hires.png",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cynthia's Gabite",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Dive",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "100",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      },
+      {
+        "name": "Draconic Buster",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "260",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
     "id": "sv10-105",
     "number": "105",
     "name": "Hippopotas",
@@ -2260,6 +2463,56 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv10-119",
+    "number": "119",
+    "name": "Team Rocket's Nidoking ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/119.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/119_hires.png",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Nidorino",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tainted Horn",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 8 damage counters on that Pokémon instead of 1."
+      },
+      {
+        "name": "Kingly Impact",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "240",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
   },
   {
     "id": "sv10-120",
@@ -3050,5 +3303,747 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "sv10-183",
+    "number": "183",
+    "name": "Yanma",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/183.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/183_hires.png",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Whirlwind",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      {
+        "name": "Razor Wing",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-184",
+    "number": "184",
+    "name": "Cynthia's Roserade",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/184.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/184_hires.png",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Cynthia's Roselia",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Leaf Step",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cheer On to Glory",
+        "text": "Attacks used by your Cynthia's Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-189",
+    "number": "189",
+    "name": "Rapidash",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/189.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/189_hires.png",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ponyta",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Mane",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hurried Gait",
+        "text": "Once during your turn, you may draw a card.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-191",
+    "number": "191",
+    "name": "Team Rocket's Houndoom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/191.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/191_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Team Rocket's Houndour",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cruel Coal",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Burned and Confused."
+      },
+      {
+        "name": "Scorching Fire",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-194",
+    "number": "194",
+    "name": "Misty's Lapras",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/194.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/194_hires.png",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Swim Together",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Misty's Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Surf",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-195",
+    "number": "195",
+    "name": "Clamperl",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/195.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/195_hires.png",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shell Press",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": "During your opponent's next turn, this Pokémon takes 10 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-196",
+    "number": "196",
+    "name": "Electrike",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/196.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/196_hires.png",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Tiny Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-200",
+    "number": "200",
+    "name": "Team Rocket's Murkrow",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/200.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/200_hires.png",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Deceit",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Torment",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-203",
+    "number": "203",
+    "name": "Team Rocket's Meowth",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/203.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/203_hires.png",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Paw-cket Pilfer",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose a random card from your opponent's hand. Your opponent reveals that card and shuffles it into their deck."
+      },
+      {
+        "name": "Fury Swipes",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "Flip 3 coins. This attack does 20 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-204",
+    "number": "204",
+    "name": "Kangaskhan",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/204.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/204_hires.png",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Dizzy Punch",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90×",
+        "text": "Flip 2 coins. This attack does 90 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-215",
+    "number": "215",
+    "name": "Cynthia's Garchomp ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/215.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/215_hires.png",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cynthia's Gabite",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Dive",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "100",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      },
+      {
+        "name": "Draconic Buster",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "260",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv10-216",
+    "number": "216",
+    "name": "Team Rocket's Nidoking ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/216.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/216_hires.png",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Nidorino",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tainted Horn",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 8 damage counters on that Pokémon instead of 1."
+      },
+      {
+        "name": "Kingly Impact",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "240",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv10-218",
+    "number": "218",
+    "name": "Arven's Mabosstiff ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/218.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/218_hires.png",
+    "hp": 270,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Arven's Maschiff",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vigorous Tackle",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon has no damage counters on it, this attack does 120 more damage."
+      },
+      {
+        "name": "Boss Headbutt",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "During your next turn, this Pokémon can't use Boss Headbutt."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv10-232",
+    "number": "232",
+    "name": "Cynthia's Garchomp ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/232.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/232_hires.png",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cynthia's Gabite",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Dive",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "100",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      },
+      {
+        "name": "Draconic Buster",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "260",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv10-233",
+    "number": "233",
+    "name": "Team Rocket's Nidoking ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/233.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/233_hires.png",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Nidorino",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tainted Horn",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 8 damage counters on that Pokémon instead of 1."
+      },
+      {
+        "name": "Kingly Impact",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "240",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv10-235",
+    "number": "235",
+    "name": "Arven's Mabosstiff ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/235.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/235_hires.png",
+    "hp": 270,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Arven's Maschiff",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vigorous Tackle",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon has no damage counters on it, this attack does 120 more damage."
+      },
+      {
+        "name": "Boss Headbutt",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "During your next turn, this Pokémon can't use Boss Headbutt."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
+  },
+  {
+    "id": "sv10-241",
+    "number": "241",
+    "name": "Cynthia's Garchomp ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv10/241.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/241_hires.png",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cynthia's Gabite",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Dive",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "100",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      },
+      {
+        "name": "Draconic Buster",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "260",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "rules": [
+      "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+    ]
   }
 ]
