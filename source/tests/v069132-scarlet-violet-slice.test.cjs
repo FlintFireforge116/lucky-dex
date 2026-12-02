@@ -49,6 +49,8 @@ test('SV1-only CPU can build legal 30-card decks for several types',()=>{
 });
 test('basic-ex and alt-ex give two Prizes on KO',()=>{
  let s=core.createBattle({format:'classic',playerDeck:draft,opponentDeck:draft,seed:8,firstSide:'player',playerEnergyTypes:['Fire'],opponentEnergyTypes:['Fire']});
+ // A fully evolved, powered attacker makes this a mid-match knockout.
+ s.turnNumber=5;s.sides.player.turnCount=3;s.sides.opponent.turnCount=2;
  s.sides.player.active.cardId='sv1-32';s.sides.player.active.stack=['sv1-30','sv1-32'];s.sides.player.active.energy.Fire=3;
  s.sides.opponent.active.cardId='sv1-224';s.sides.opponent.active.stack=['sv1-30','sv1-224'];s.sides.opponent.active.damage=260;
  const attack=core.legalActions(s,'player').find(a=>a.type==='attack'&&a.attackIndex===0);
