@@ -3862,54 +3862,209 @@ const DESIGN=[
     "name": "Flying Pikachu",
     "kind": "pokemon",
     "rarity": "Rare",
-    "designStatus": "pending",
+    "designStatus": "specified",
     "category": "delta",
     "course": "Cave",
     "species": "Pikachu",
     "deltaSpecies": true,
-    "number": "69"
+    "number": "69",
+    "battleReady": true,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 90,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Dive Bomb",
+        "cost": "C",
+        "damage": 20,
+        "damageText": null,
+        "text": "You may discard an Energy from this Pokémon or, through Frozen Friend, your Benched Articuno. If you do, your opponent’s Active Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "snap99DiveBomb"
+        }
+      },
+      {
+        "name": "Jet Blast",
+        "cost": "W",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip a coin for each Energy attached to this Pokémon, including Energy available through Frozen Friend. For each heads, choose 1 of your opponent’s Pokémon and do 20 damage to it.",
+        "effect": {
+          "type": "snap99JetBlast"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Frozen Friend",
+        "text": "This Pokémon may use Energy attached to your Benched Articuno as if that Energy were attached to this Pokémon when using its attacks.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false
   },
   {
     "id": "SNAP99-mystery-magnemite",
     "artKey": "mystery-magnemite",
-    "name": "??? — Magnemite",
+    "name": "??? — Supersonic",
     "kind": "pokemon",
     "rarity": "Rare",
-    "designStatus": "pending",
+    "designStatus": "specified",
     "category": "mystery",
     "species": "Magnemite",
     "course": "Tunnel",
     "stage": "Basic",
-    "notes": "Verify photographic eligibility and shared Mystery Pokémon identity.",
-    "number": "70"
+    "number": "70",
+    "battleReady": true,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "−30",
+    "attacks": [
+      {
+        "name": "Supersonic",
+        "cost": "MC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Your opponent’s Active Pokémon is now Confused. This attack does 30 more damage for each other Pokémon named ??? — Supersonic in play.",
+        "effect": {
+          "type": "snap99Supersonic"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sonic Barrier",
+        "text": "Prevent all effects of attacks, Abilities and Trainer cards done to this Pokémon, except damage.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false
   },
   {
     "id": "SNAP99-mystery-vileplume",
     "artKey": "mystery-vileplume",
-    "name": "??? — Vileplume",
+    "name": "??? — Poison Cloud",
     "kind": "pokemon",
     "rarity": "Rare",
-    "designStatus": "pending",
+    "designStatus": "specified",
     "category": "mystery",
     "species": "Vileplume",
     "course": "River",
     "stage": "Basic",
-    "notes": "Verify photographic eligibility and shared Mystery Pokémon identity.",
-    "number": "71"
+    "number": "71",
+    "battleReady": true,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 130,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Intense Fumes",
+        "cost": "DDD",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If your opponent’s Active Pokémon is Poisoned, this attack does 80 more damage.",
+        "effect": {
+          "type": "statusDamage",
+          "status": "poison",
+          "amount": 80
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Smog",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent’s Active Pokémon is Poisoned.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false
   },
   {
     "id": "SNAP99-mystery-porygon",
     "artKey": "mystery-porygon",
-    "name": "??? — Porygon",
+    "name": "??? — Camouflage",
     "kind": "pokemon",
     "rarity": "Rare",
-    "designStatus": "pending",
+    "designStatus": "specified",
     "category": "mystery",
     "species": "Porygon",
     "course": "River",
     "stage": "Basic",
-    "notes": "Verify photographic eligibility and shared Mystery Pokémon identity.",
-    "number": "72"
+    "number": "72",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Unknown Barrage",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adaptive Camouflage",
+        "text": "Once during your turn, choose a Pokémon type. Until you use this Ability again, this Pokémon is that type instead of Colorless.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "snap99AdaptiveCamouflage"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false
   },
   {
     "id": "SNAP99-egg-zapdos",
@@ -3983,11 +4138,32 @@ const DESIGN=[
     "name": "Articuno's Egg",
     "kind": "trainer",
     "rarity": "Uncommon",
-    "designStatus": "pending",
+    "designStatus": "specified",
     "category": "egg",
     "course": "Cave",
-    "notes": "Fossil-like classification and exact hatch rules require confirmation.",
-    "number": "75"
+    "number": "75",
+    "battleReady": true,
+    "trainerType": "Item",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "attacks": [],
+    "abilities": [],
+    "effect": {
+      "type": "playFossil",
+      "hp": 40,
+      "subtype": "Colorless",
+      "canRetreat": false,
+      "noPrize": true,
+      "countsAsKnockout": false,
+      "statusImmune": true,
+      "discardable": true
+    },
+    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Freeze Burn: When this Egg evolves into Articuno, your opponent’s Active Pokémon becomes Paralyzed and Burned. At the end of that Pokémon’s owner’s turn during Pokémon Checkup, flip 2 coins. If both are heads, it recovers from Paralysis."
   },
   {
     "id": "SNAP99-sign-1",
@@ -4570,6 +4746,119 @@ const DESIGN=[
     "effect": {
       "type": "snap99Torment"
     }
+  },
+  {
+    "id": "SNAP99-todd",
+    "artKey": "todd",
+    "name": "Todd Snap",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Supporter",
+    "number": "104",
+    "battleReady": true,
+    "text": "Draw a card for each of your opponent’s Benched Pokémon.",
+    "effect": {
+      "type": "fieldCountDraw",
+      "side": "opponent",
+      "benchOnly": true,
+      "filter": {}
+    }
+  },
+  {
+    "id": "SNAP99-fallen-logs",
+    "artKey": "fallen-logs",
+    "name": "Fallen Logs",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Stadium",
+    "number": "105",
+    "battleReady": true,
+    "text": "Prevent all effects of attacks used by either player done to their opponent’s Active Pokémon, except damage.",
+    "effect": {
+      "type": "noop"
+    }
+  },
+  {
+    "id": "SNAP99-reflecting-pool",
+    "artKey": "reflecting-pool",
+    "name": "Reflecting Pool",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Stadium",
+    "number": "106",
+    "battleReady": true,
+    "text": "Once during each player’s turn, that player may draw cards until they have the same number of cards in their hand as their opponent.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "drawToHandSize",
+        "matchSide": "opponent"
+      }
+    }
+  },
+  {
+    "id": "SNAP99-fighting-magmar",
+    "artKey": "fighting-magmar",
+    "name": "Fighting Magmar",
+    "kind": "trainer",
+    "rarity": "ACE SPEC Rare",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "107",
+    "battleReady": true,
+    "text": "Choose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against the chosen opposing Pokémon as if both were Active Pokémon. You must have enough Energy to use the attack. Your turn ends after the attack resolves.",
+    "effect": {
+      "type": "snap99FightingMagmar"
+    },
+    "aceSpec": true,
+    "maxDeckCopies": 1,
+    "implementationNote": "Uses a temporary attack-only positional projection; the ordinary attack resolver, choices and Energy payments run before returning to real positions and resolving Knock Outs. Explicit repeat-attack effects are excluded in this playtest."
+  },
+  {
+    "id": "SNAP99-mystery-ditto",
+    "artKey": "mystery-ditto",
+    "category": "mystery",
+    "species": "Ditto",
+    "course": "Valley",
+    "number": "108",
+    "name": "??? — Transform",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [],
+    "abilities": [
+      {
+        "name": "Transforming",
+        "text": "Once during your turn, you may evolve this Pokémon into any Stage 1 or Stage 2 Pokémon from your hand. You cannot use this Ability on your first turn or the turn this Pokémon was put into play.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "snap99Transforming"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});

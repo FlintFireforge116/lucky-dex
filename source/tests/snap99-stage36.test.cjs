@@ -7,8 +7,8 @@ function scene(side,id,foeId='sv8-133'){const foe=side==='player'?'opponent':'pl
 function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
 const choose=(s,pred)=>act(s,s.choiceSide,a=>a.type==='effectChoice'&&pred(a));
 const evaluation='SNAP99-evaluation',tree='SNAP99-sign-4',cosmic='SNAP99-cosmic-4';
-test('all 98 completed prints registered, exactly five unfinished slots gated',()=>{
- assert.equal(snap.CARDS.length,98);assert.equal(snap.CARDS.filter(c=>c.category==='main').length,63);assert.deepEqual(snap.DESIGN.filter(c=>!c.battleReady).map(c=>c.id),['SNAP99-delta-6','SNAP99-mystery-magnemite','SNAP99-mystery-vileplume','SNAP99-mystery-porygon','SNAP99-egg-articuno']);
+test('108 prints registered; all completed slots enabled',()=>{
+ assert.equal(snap.CARDS.length,108);assert.equal(snap.CARDS.filter(c=>c.category==='main').length,63);assert.deepEqual(snap.DESIGN.filter(c=>!c.battleReady).map(c=>c.id),[]);
  for(const id of [evaluation,tree,cosmic]){const c=data.cardById(id);assert.ok(c?.battleEnabled&&c.deckEligible);assert.ok(c.text);assert.ok(effects.supportsEffect(c.effect));}
  assert.equal(data.cardById(evaluation).maxDeckCopies,1);assert.equal(data.cardById(evaluation).aceSpec,true);assert.equal(data.cardById(cosmic).text,data.cardById(tree).text);
 });
