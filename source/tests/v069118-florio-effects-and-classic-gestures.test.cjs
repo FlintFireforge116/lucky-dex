@@ -9,7 +9,9 @@ const uiSource=fs.readFileSync(path.join(assets,'tcgp-battle-ui.js'),'utf8');
 const css=fs.readFileSync(path.join(assets,'tcgp-battle.css'),'utf8');
 function battle(){
  const state=core.createBattle({format:'classic',playerDeck:decks.LOANER_DECK.slice(),opponentDeck:decks.LOANER_DECK.slice(),playerEnergyTypes:['Water','Grass'],opponentEnergyTypes:['Darkness','Fire'],seed:8127,firstSide:'player'});
- state.phase='battle';state.activeSide='player';state.sides.player.turnCount=3;return state;
+ // These fixtures exercise card effects mid-match, after the opening-turn attack restriction.
+ state.phase='battle';state.activeSide='player';state.turnNumber=5;
+ state.sides.player.turnCount=3;state.sides.opponent.turnCount=2;return state;
 }
 function slot(id,uid){return core.makePokemonSlot(id,0,uid);}
 test('Predator Plunge condition depends on attached Water Energy, not Darkness Energy',()=>{
