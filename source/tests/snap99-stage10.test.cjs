@@ -33,3 +33,8 @@ for(const side of ['player','opponent']){
  test(side+' Waterfall permits skipping after Zip Up',()=>{const {s,us}=scene(side,'SNAP99-014');us.active.energy={};us.hand=[];us.deck=[ref('gym1-132','water'),ref('gym1-128','fire')];us.energySupply=[];us.bench[0]={...core.makePokemonSlot('SNAP99-054',1,'duck'),benchSlot:0};play(s,side,us,'waterfall');act(s,side,a=>a.type==='ability'&&a.cardId==='SNAP99-014');act(s,side,a=>a.type==='effectChoice'&&a.choiceBenchIndex===0);assert.equal(s.choiceSide,side);act(s,side,a=>a.type==='effectChoice'&&a.choiceSkip);assert.ok(!us.hand.some(r=>r.uid==='water'));assert.equal(s.phase,'battle');assert.ok(us.deck.some(r=>r.uid==='water'));});
  test(side+' Waterfall supports the existing Basic Energy supply search',()=>{const {s,us}=scene(side,'SNAP99-078');us.hand=[];us.deck=[ref('gym1-128','fire')];us.energySupply=['Water','Fire'];us.bench[0]={...core.makePokemonSlot('SNAP99-054',1,'duck'),benchSlot:0};play(s,side,us,'waterfall');act(s,side,a=>a.type==='retreat');assert.equal(s.choiceSide,side);act(s,side,a=>a.type==='effectChoice'&&a.choiceOption===0);assert.ok(us.hand.some(r=>data.cardById(r.cardId)?.basicEnergy&&data.cardById(r.cardId)?.subtype==='Water'));assert.deepEqual(us.energySupply,['Fire']);});
 }
+
+test('Waterfall catalogue registers its actual movement-triggered optional Basic Water search',()=>{
+ const card=data.cardById('SNAP99-waterfall');assert.equal(card.effect.type,'triggeredEffect');assert.equal(card.effect.event,'snap99WaterfallEntry');
+ assert.ok(effects.supportsEffect(card.effect));assert.deepEqual(card.effect.effect,{type:'searchChosen',source:'deck',amount:1,filter:{kind:'energy',basicEnergy:true,subtype:'Water'},optional:true});
+});

@@ -4163,7 +4163,19 @@ const DESIGN=[
     "battleReady": true,
     "text": "Whenever either player’s Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.",
     "effect": {
-      "type": "noop"
+      "type": "triggeredEffect",
+      "event": "snap99WaterfallEntry",
+      "effect": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "energy",
+          "basicEnergy": true,
+          "subtype": "Water"
+        },
+        "optional": true
+      }
     }
   },
   {

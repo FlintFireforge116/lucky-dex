@@ -2593,7 +2593,8 @@
     while(state.snap99WaterfallQueue?.length){const q=state.snap99WaterfallQueue.shift(),ss=state.sides[q.side];
       if(ss.hand.length>=Number(ss.handLimit??10))continue;
       if(!ss.deck.some(r=>{const c=data.cardById(r.cardId);return c?.basicEnergy&&c.subtype==='Water';})&&!(ss.energySupply||[]).includes('Water'))continue;
-      effects.applyEffect({type:'searchChosen',source:'deck',amount:1,filter:{kind:'energy',basicEnergy:true,subtype:'Water'},optional:true},{...effectContext(state,q.side,{},findSlotByUid(state,q.side,q.uid)),isStadium:true});
+      // The queued movement event uses the Stadium's registered effect, not a second hidden search definition.
+      effects.applyPersistentEvent(data.cardById('SNAP99-waterfall')?.effect,'snap99WaterfallEntry',{...effectContext(state,q.side,{},findSlotByUid(state,q.side,q.uid)),isStadium:true});
       if(state.phase==='effectChoice'){Object.assign(state.pendingChoice,{resume:'knockout',koResume:resume||null,koCause:cause||null,prompt:'Waterfall — take a Basic Water Energy?'});return true;}
     }return false;
   }
