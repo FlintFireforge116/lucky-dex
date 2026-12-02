@@ -1,0 +1,9 @@
+# SNAP99 Stage 26 — Historical unlimited coin-flip compatibility
+
+95/103 battle-enabled cards; all 63 main Pokémon enabled. Evaluation and both Cubone Tree prints remain gated. Existing identifiers, master notebook and pending-design register unchanged.
+
+- Route 21 legacy coin-sequence handlers through the existing repeatHeads resolver instead of silently truncating a genuine until-tails streak. Includes Needle Storm, Spiral Wave, EX Legend Maker Continuous Tumble/Iron Tail, Holon Phantoms Iron Head, EX Deoxys Spiral Rush, Unown X Hidden Power, and support/choice effects including Energy Milk, Sea Spray, Whimsy Draw, Speed Gain, Hyper Whirlpool, Continuous Crush and Ramming Strike. Keep genuine RNG and existing coin modifiers; record the full sequence including terminal tails for the Evaluation report. Removed an unused bounded Crystal Guardians helper.
+- Fixed-count coin attacks remain unchanged. The existing 1024-iteration deterministic fault guard throws rather than accepting a truncated damage score. It is not a successful score ceiling. Test-only scripted sequences beyond former caps (up to 115 heads) and genuine seeded Evaluation outcomes on both battle sides. No changes to damage amounts per heads or card design.
+- Remaining audit: resource-limited legacy discard paths, until-heads effects, other custom coin/reflip logs, fixed-count effects with dynamic bounds, old bespoke scoring events and hidden-zone-sensitive choices. Some historical cards may still lack full scoring or rarity coverage. No production activation, Cubone Tree change, APK build or exhaustive historical regression in this patch.
+
+Validation: 652 previous Snap tests + 22 initial Stage 26 tests + 139 selected existing regression tests = 813/813 passed. Six additional new support-effect tests passed in a separate complete 28/28 Stage 26 run (819 distinct tests passed across the two runs).

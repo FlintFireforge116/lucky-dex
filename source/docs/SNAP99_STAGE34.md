@@ -1,0 +1,16 @@
+# SNAP99 Stage 34 — historical exact-discard and guarded KO continuations
+
+Requires exact Stage 33 source. Catalogue unchanged: 95/103 battle-enabled; all 63 original species enabled. Both Cubone Tree prints and Evaluation remain gated. No version bump or master notebook edits.
+
+## Changes
+- Reuse the Stage 32/33 exact-payment escrow for selected post-damage discard events. Land's Judgment (both Landorus-EX prints), Flygon Flying Beatdown and Galvantula Discharge preserve the selected payment, printed attack damage, follow-up effect and physical Special Energy identity. The recovery prompt does not rerun damage or payment. The original typed-energy eligibility of these historical handlers is retained; this is not a complete audit of their printed Energy-provider rules.
+- Palkia Transback (DP and Great Encounters prints), Night Pokémon Center, and Miltank Max Milk reuse the shared whole-slot recovery choice. Transback's heads and Night Pokémon Center's two tails remain committed; returning the defending stack to deck still does not award a Prize. Max Milk heals the chosen Pokémon while discarding only the attacker's Energy.
+- The generic healing-and-discard effect used by Dachsbun ex Time to Chow Down groups the actual healed Evolution Pokémon and retains their UIDs. The recovery choice does not repeat healing, affect unharmed/Basic targets or consume the ability twice.
+- Route additional existing attached-only discard helpers through Cubone Tree (Ruby & Sapphire Critical Move, EX Holon Phantoms detach-to-discard, BW5/BW7/BW8 source removal, XY2/XY3/XY4/XY5 source removal, XY8 Energy exchange, Ultra Prism Lunar Payback, Florio Basic Energy combinations). Existing movement/return-to-deck/hand-discard paths are not converted. Single-card helper integrations do not yet group every legacy multi-card sequence.
+- Ordinary single own-turn Knock Outs with a failed surviveCoin guard retain that result through the existing serialized recovery prompt. A successful guard does not offer recovery. The returnToHand KO guard now uses the standard attachment/underlying-stack discard function while retaining the rescued top card; this also fixes missing Basic Energy discard ledger entries for Rocket's Moltres Rebirth outside Cubone Tree battles. Other guarded/alternative-zone or complex simultaneous KO cases still require auditing.
+
+## Verification
+48/48 new Stage 34 tests, 974/974 cumulative Snap tests, 272/277 selected historical regression tests. All five historical failures were reproduced on exact Stage 33 (three old Florio action-availability tests, one outdated Gym Heroes UI assertion, one Ruby & Sapphire Prize test). New tests cover both sides, standard/cosmic fixture Stadiums, exact payment and physical UID choices, committed coin outcomes, failed and successful survival guards, return-card KO guard fixtures, actual Rebirth without Cubone Tree, save/restore and Prize preservation. Test-only guard fixtures are not a claim of compatibility with every historical prevention effect.
+
+## Boundaries
+Cubone Tree remains gated pending remaining bespoke/legacy multi-card discard sequences, own-turn Special Energy expiry, complex rescue effects, other conditional destinations and group KO continuations. Evaluation unchanged. No Android UI, APK, release build or CI verification.

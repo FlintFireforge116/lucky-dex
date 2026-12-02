@@ -1,0 +1,44 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const effects=require('../app/src/main/assets/tcgp-battle-effects'),snap=require('../app/src/main/assets/tcg-classic-snap99'),data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core');
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+const ref=(cardId,uid)=>({cardId,uid});
+function scene(side,id,foeId='sv8-133'){const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:['Fighting','Fire'],opponentEnergyTypes:['Fighting','Fire']});s.phase='battle';s.activeSide=side;s.turnNumber=8;for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=core.makePokemonSlot(who===side?id:foeId,1,who+'a');b.active.energy={Grass:4,Lightning:4,Fire:4,Water:4,Darkness:4,Psychic:4,Fighting:4};b.bench=[{...core.makePokemonSlot('sv1-36',1,who+'b'),benchSlot:0}];}return {s,foe,us:s.sides[side],them:s.sides[foe]};}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s){for(let i=0;i<80&&s.phase==='effectChoice';i++)act(s,s.choiceSide,a=>a.type==='effectChoice'&&!a.choiceSkip);assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,i,pred=()=>true){act(s,side,a=>a.type==='attack'&&a.attackIndex===i&&pred(a));finish(s);}
+function bench(b,id,i,uid){const p={...core.makePokemonSlot(id,1,uid),benchSlot:i};b.bench.push(p);return p;}
+const flute=(s,side,us)=>{us.hand.push(ref('SNAP99-flute','flute'));act(s,side,a=>a.type==='trainer'&&a.cardId==='SNAP99-flute');};
+const countEnergy=p=>Object.values(p.energy||{}).reduce((a,b)=>a+b,0)+(p.specialEnergy||[]).length;
+const play=(s,side,us,id,pred=()=>true)=>{us.hand.push(ref('SNAP99-'+id,id+'-'+us.hand.length));act(s,side,a=>a.type==='trainer'&&a.cardId==='SNAP99-'+id&&pred(a));};
+const settle=s=>{for(let i=0;i<40&&['effectChoice','prizeChoice','promote'].includes(s.phase);i++){const who=s.choiceSide||s.prizeSide||s.promotionSide||s.pendingPrizeClaims?.[0]?.side;const actions=core.legalActions(s,who);assert.ok(actions.length,JSON.stringify({phase:s.phase,who}));core.applyAction(s,who,actions.find(a=>!a.choiceSkip)||actions[0]);}assert.ok(!['effectChoice','prizeChoice','promote'].includes(s.phase));};
+const open=(side,id,foe='SNAP99-130')=>{const x=scene(side,id,foe);x.s.turnNumber=1;x.us.turnCount=1;x.them.turnCount=0;x.us.hand=[];return x;};
+const attacks=(s,side)=>core.legalActions(s,side).filter(a=>a.type==='attack');
+
+
+const choose=(s,pred)=>act(s,s.choiceSide,a=>a.type==='effectChoice'&&pred(a));
+function fixture(side,id,cosmic=false){const x=scene(side,id,'SNAP99-130');x.s.stadium={cardId:cosmic?'SNAP99-cosmic-4':'SNAP99-sign-4',uid:'tree',ownerSide:side};x.us.hand=[];x.us.energyDiscard={};return x;}
+function begin(s,side,i){act(s,side,a=>a.type==='attack'&&a.attackIndex===i);}
+function recovered(us){return us.hand.filter(r=>data.cardById(r.cardId)?.basicEnergy&&data.cardById(r.cardId)?.subtype==='Grass').length;}
+
+function assertRecovery(us,pick){assert.equal(recovered(us),pick?0:1);assert.equal(us.energyDiscard.Grass,pick?2:1);assert.equal(us.hand.filter(r=>r.uid==='rainbow').length,pick?1:0);assert.equal(us.discard.filter(r=>r.uid==='rainbow').length,pick?0:1);assert.equal(us.snap99CuboneTurn,8);}
+function prompt(s,side){assert.equal(s.phase,'effectChoice');assert.equal(s.choiceSide,side);assert.match(s.pendingChoice.prompt,/Cubone Tree/);assert.deepEqual(core.legalActions(s,side).map(a=>a.choiceLabel),['Basic Grass Energy','Rainbow Energy']);}
+for(const side of ['player','opponent'])for(const pick of [0,1]){
+ test(`${side} Egg removal can choose ${pick?'physical Rainbow':'Basic Grass'} without Prize`,()=>{
+  const {s,us,them}=fixture(side,'SNAP99-078',!!pick);const p=bench(us,'SNAP99-egg-zapdos',1,'egg');p.energy={Grass:2,Fire:1};p.specialEnergy=[ref('ex1-95','rainbow')];const prizes=them.prizes.length;act(s,side,a=>a.type==='discardFossil'&&a.benchIndex===1);prompt(s,side);assert.ok(us.bench.includes(p));assert.equal(recovered(us),0);choose(s,a=>a.choiceOption===pick);settle(s);assertRecovery(us,pick);assert.equal(us.energyDiscard.Fire,1);assert.ok(!us.bench.includes(p));assert.equal(them.prizes.length,prizes);assert.equal(s.log.filter(x=>x.type==='ex16DiscardFossil'&&x.cardId===p.cardId).length,1);assert.equal(us.discard.filter(x=>x.uid==='egg').length,1);
+ });
+ test(`${side} Wash Away can choose ${pick?'physical Rainbow':'Basic Grass'} without repeating coin`,()=>{
+  const {s,us}=fixture(side,'neo4-52',!!pick);const p=us.bench[0];us.active.energy={Water:1};p.damage=20;p.energy={Grass:2,Fire:1};p.specialEnergy=[ref('ex1-95','rainbow')];us.forceFirstCoinHeadTurn=8;begin(s,side,0);choose(s,a=>a.choiceTarget==='bench');prompt(s,side);const coins=s.log.filter(x=>x.type==='coin'&&/washAway/.test(x.reason||'')).length;assert.ok(coins>0);assert.equal(p.damage,20);assert.equal(countEnergy(p),4);choose(s,a=>a.choiceOption===pick);settle(s);assertRecovery(us,pick);assert.equal(p.damage,0);assert.equal(countEnergy(p),0);assert.equal(us.energyDiscard.Fire,1);assert.equal(s.log.filter(x=>x.type==='coin'&&/washAway/.test(x.reason||'')).length,coins);
+ });
+ test(`${side} Super Energy Removal 2 can choose ${pick?'physical Rainbow':'Basic Grass'} without reroll`,()=>{
+  const {s,us}=fixture(side,'SNAP99-078',!!pick);us.dp2ForceTailsUntil=8;us.active.energy={Grass:2,Fire:1};us.active.specialEnergy=[ref('ex1-95','rainbow')];us.hand=[ref('ecard2-134','ser')];act(s,side,a=>a.type==='trainer'&&a.cardId==='ecard2-134');prompt(s,side);const coins=s.log.filter(x=>x.type==='coin'&&/superEnergyRemoval2/.test(x.reason||'')).length;assert.equal(coins,2);assert.equal(countEnergy(us.active),4);choose(s,a=>a.choiceOption===pick);settle(s);assertRecovery(us,pick);assert.equal(countEnergy(us.active),0);assert.equal(us.energyDiscard.Fire,1);assert.equal(s.log.filter(x=>x.type==='coin'&&/superEnergyRemoval2/.test(x.reason||'')).length,2);assert.equal(us.discard.filter(x=>x.uid==='ser').length,1);assert.equal(s.activeSide,side);
+ });
+ test(`${side} ordinary recoil KO can choose ${pick?'physical Rainbow':'Basic Grass'} before Prize`,()=>{
+  const {s,us,them}=fixture(side,'SNAP99-129',!!pick);const p=us.active;p.damage=20;p.energy={Water:1,Grass:2};p.specialEnergy=[ref('ex1-95','rainbow')];const prizes=them.prizes.length,kos=us.knockoutsTaken||0;begin(s,side,0);prompt(s,side);assert.equal(s.pendingChoice.special,'snap99CuboneKO');assert.equal(us.active.uid,p.uid);assert.equal(them.prizes.length,prizes);assert.equal(us.knockoutsTaken||0,kos);const restored=JSON.parse(JSON.stringify(s));choose(s,a=>a.choiceOption===pick);settle(s);assertRecovery(us,pick);assert.equal(us.energyDiscard.Water,1);assert.equal(them.prizes.length,prizes-1);assert.equal(us.knockoutsTaken,kos+1);assert.notEqual(us.active?.uid,p.uid);assert.equal(s.log.filter(x=>x.type==='ko'&&x.side===side).length,1);choose(restored,a=>a.choiceOption===pick);settle(restored);assert.deepEqual(JSON.parse(JSON.stringify(restored)),JSON.parse(JSON.stringify(s)));
+ });
+}
+for(const side of ['player','opponent']){
+ test(side+' duplicate Rainbow Energy choices have distinct labels and UIDs',()=>{const {s,us}=fixture(side,'SNAP99-146');us.active.energy={Fire:4};us.active.specialEnergy=[ref('ex1-95','one'),ref('ex1-95','two')];begin(s,side,0);assert.deepEqual(core.legalActions(s,side).map(a=>a.choiceLabel),['Rainbow Energy (1)','Rainbow Energy (2)']);choose(s,a=>a.choiceOption===1);settle(s);assert.ok(us.hand.some(r=>r.uid==='two'));assert.ok(us.discard.some(r=>r.uid==='one'));});
+ test(side+' Lost Zone Egg removal skips recovery choice',()=>{const {s,us}=fixture(side,'SNAP99-078');const p=bench(us,'SNAP99-egg-zapdos',1,'egg');p.energy={Grass:2};p.specialEnergy=[ref('ex1-95','rainbow')];p.pl1LostZoneOnKO=true;act(s,side,a=>a.type==='discardFossil'&&a.benchIndex===1);assert.notEqual(s.phase,'effectChoice');assert.equal(us.snap99CuboneTurn,undefined);assert.ok(us.lostZone.some(r=>r.uid==='rainbow'));});
+ test(side+' ordinary recoil KO with spent recovery never asks twice',()=>{const {s,us}=fixture(side,'SNAP99-129');us.active.damage=20;us.active.energy={Water:1,Grass:2};us.active.specialEnergy=[ref('ex1-95','rainbow')];us.snap99CuboneTurn=8;begin(s,side,0);assert.notEqual(s.pendingChoice?.special,'snap99CuboneKO');settle(s);assert.equal(recovered(us),0);assert.equal(us.energyDiscard.Grass,2);assert.ok(us.discard.some(r=>r.uid==='rainbow'));});
+}

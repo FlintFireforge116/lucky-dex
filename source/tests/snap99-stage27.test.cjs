@@ -1,0 +1,28 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const effects=require('../app/src/main/assets/tcgp-battle-effects'),snap=require('../app/src/main/assets/tcg-classic-snap99'),data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core');
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+const ref=(cardId,uid)=>({cardId,uid});
+function scene(side,id,foeId='sv8-133'){const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:['Fighting','Fire'],opponentEnergyTypes:['Fighting','Fire']});s.phase='battle';s.activeSide=side;s.turnNumber=8;for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=core.makePokemonSlot(who===side?id:foeId,1,who+'a');b.active.energy={Grass:4,Lightning:4,Fire:4,Water:4,Darkness:4,Psychic:4,Fighting:4};b.bench=[{...core.makePokemonSlot('sv1-36',1,who+'b'),benchSlot:0}];}return {s,foe,us:s.sides[side],them:s.sides[foe]};}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s){for(let i=0;i<80&&s.phase==='effectChoice';i++)act(s,s.choiceSide,a=>a.type==='effectChoice'&&!a.choiceSkip);assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,i,pred=()=>true){act(s,side,a=>a.type==='attack'&&a.attackIndex===i&&pred(a));finish(s);}
+function bench(b,id,i,uid){const p={...core.makePokemonSlot(id,1,uid),benchSlot:i};b.bench.push(p);return p;}
+const flute=(s,side,us)=>{us.hand.push(ref('SNAP99-flute','flute'));act(s,side,a=>a.type==='trainer'&&a.cardId==='SNAP99-flute');};
+const countEnergy=p=>Object.values(p.energy||{}).reduce((a,b)=>a+b,0)+(p.specialEnergy||[]).length;
+const play=(s,side,us,id,pred=()=>true)=>{us.hand.push(ref('SNAP99-'+id,id+'-'+us.hand.length));act(s,side,a=>a.type==='trainer'&&a.cardId==='SNAP99-'+id&&pred(a));};
+const settle=s=>{for(let i=0;i<40&&['effectChoice','prizeChoice','promote'].includes(s.phase);i++){const who=s.choiceSide||s.prizeSide||s.promotionSide||s.pendingPrizeClaims?.[0]?.side;const actions=core.legalActions(s,who);assert.ok(actions.length,JSON.stringify({phase:s.phase,who}));core.applyAction(s,who,actions.find(a=>!a.choiceSkip)||actions[0]);}assert.ok(!['effectChoice','prizeChoice','promote'].includes(s.phase));};
+const open=(side,id,foe='SNAP99-130')=>{const x=scene(side,id,foe);x.s.turnNumber=1;x.us.turnCount=1;x.them.turnCount=0;x.us.hand=[];return x;};
+const attacks=(s,side)=>core.legalActions(s,side).filter(a=>a.type==='attack');
+
+
+const choose=(s,pred)=>act(s,s.choiceSide,a=>a.type==='effectChoice'&&pred(a));
+function fixture(side,id,cosmic=false){const x=scene(side,id,'SNAP99-130');x.s.stadium={cardId:cosmic?'SNAP99-cosmic-4':'SNAP99-sign-4',uid:'tree',ownerSide:side};x.us.hand=[];x.us.energyDiscard={};return x;}
+function begin(s,side,i){act(s,side,a=>a.type==='attack'&&a.attackIndex===i);}
+function recovered(us){return us.hand.filter(r=>data.cardById(r.cardId)?.basicEnergy&&data.cardById(r.cardId)?.subtype==='Grass').length;}
+for(const side of ['player','opponent']){
+ test(side+' Cubone fixture Max Beating recovers the first chosen Grass and counts both payments',()=>{const {s,us,them}=fixture(side,'swsh2-18');us.active.energy={Grass:4,Colorless:1};const target=them.active;begin(s,side,1);choose(s,a=>a.effectEnergyType==='Grass');choose(s,a=>a.effectEnergyType==='Grass');choose(s,a=>a.choiceSkip);finish(s);assert.equal(us.active.energy.Grass,2);assert.equal(us.energyDiscard.Grass,1);assert.equal(recovered(us),1);assert.equal(target.damage,230);});
+ test(side+' Cubone fixture Spill the Tea recovers the selected Special Grass provider, then discards Basic Grass',()=>{const {s,us}=fixture(side,'sv6-22',true);us.active.energy={Grass:1};us.bench[0].energy={Grass:3};us.bench[0].specialEnergy=[ref('ex1-95','rainbow')];begin(s,side,1);choose(s,a=>a.effectSpecialEnergyUid==='rainbow');choose(s,a=>a.choiceTarget==='bench'&&a.effectEnergyType==='Grass');choose(s,a=>a.choiceSkip);finish(s);assert.ok(us.hand.some(r=>r.uid==='rainbow'));assert.equal(us.bench[0].specialEnergy.length,0);assert.equal(us.bench[0].energy.Grass,2);assert.equal(us.energyDiscard.Grass,1);assert.equal(recovered(us),0);});
+ test(side+' Cubone fixture Bellowing Thunder leaves Lightning discard alone, then returns first Grass',()=>{const {s,us,them}=fixture(side,'sv5-218');us.active.energy={Lightning:1,Fighting:1};us.bench[0].energy={Grass:2};const target=them.active;begin(s,side,1);choose(s,a=>a.choiceTarget==='active'&&a.effectEnergyType==='Lightning');choose(s,a=>a.choiceTarget==='bench'&&a.effectEnergyType==='Grass');choose(s,a=>a.choiceTarget==='bench'&&a.effectEnergyType==='Grass');choose(s,a=>a.choiceSkip);finish(s);assert.equal(us.energyDiscard.Lightning,1);assert.equal(us.energyDiscard.Grass,1);assert.equal(recovered(us),1);assert.equal(target.damage,210);});
+ test(side+' Cubone fixture Magma Purge returns Grass from a chosen Bench Pokemon and preserves damage count',()=>{const {s,us,them}=fixture(side,'sv4-93');us.active.energy={Fighting:2,Colorless:1};us.bench[0].energy={Grass:2};const target=them.active;begin(s,side,1);choose(s,a=>a.choiceTarget==='bench'&&a.effectEnergyType==='Grass');choose(s,a=>a.choiceTarget==='bench'&&a.effectEnergyType==='Grass');choose(s,a=>a.choiceSkip);finish(s);assert.equal(us.energyDiscard.Grass,1);assert.equal(recovered(us),1);assert.equal(target.damage,120);});
+}

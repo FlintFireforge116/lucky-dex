@@ -1,0 +1,9 @@
+# SNAP99 Stage 27 — Cubone Tree selected Energy discard compatibility
+
+95/103 battle-enabled cards; all 63 main Pokémon enabled. No new production activation. Existing identifiers, master notebook and pending-design register unchanged.
+
+- Route the existing pre-attack Energy payment selection handlers through the Stage 20 attached-Energy replacement helpers, covering Spiral Burst / Max Burst, Flashing Spear, Max Frost, Spill the Tea, Psy Purge, Extreme Freeze, Dynamic Spark, Cross Breaker, Bellowing Thunder, Magma Purge, Max Lance, Repeated Strike, Max Beating, Fabled Flarebolts, Whisk, Crush and Burn, Explosive Jet and Lava Flow. Existing choice, count, card eligibility and damage calculation remain unchanged. Retain the original deck/energy-supply destination for Floe Return and Lost Zone destination for Mind Blown. No change to hand-discard costs or Energy movement.
+- Tests exercise both sides with Max Beating, Spill the Tea (cosmic print, actual selected Rainbow Energy reference), Bellowing Thunder and Magma Purge. Returning a card to hand instead of discard does not refund attachment or invalidate a selected payment. Non-Grass payments do not consume the replacement allowance.
+- Both Stadium prints still gated: simultaneous multi-card discard prompts, removal/KO and other legacy direct discard paths remain outstanding. This stage does not change Evaluation's scoring or activation; historical event capture is still incomplete. No full historical suite, APK or autonomous CPU validation.
+
+Validation: cumulative Snap + selected Rebel Clash, Evolving Skies, Paradox Rift, Temporal Forces and Twilight Masquerade regression run 1251/1251 passed (680 prior Snap, 8 new Snap, 563 historical). Separate revised Stage 27 run including cosmic fixture 8/8 passed. Both battle orientations tested.

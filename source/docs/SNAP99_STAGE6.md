@@ -1,0 +1,2 @@
+# Stage 6
+Lava Pool, Charmeleon and Charizard enabled. Lava Pool uses existing switch and promotion hooks plus a fallback for other Active replacements. Jump In uses deck selection and existing Fire Energy recovery; Lava Burst uses existing bilateral Bench damage. Growlithe remains gated pending evolution timing confirmation. Historical replacement paths and autonomous CPU not exhaustively tested.

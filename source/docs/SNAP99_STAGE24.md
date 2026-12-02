@@ -1,0 +1,10 @@
+# SNAP99 Stage 24 — Evaluation Supporter routing and recorded score presentation
+
+95/103 battle-enabled cards; all 63 original Pokémon enabled. No new card enabled. Existing IDs, master notebook and unfinished-design register unchanged.
+
+- A still-gated Evaluation has a normal Trainer action route: ordinary legal-action filtering, Supporter payment, hand-play and named Trainer history, existing Trainer prevention and post-Supporter processing. Both sides must have an Active and Bench and known rarity. Legality does not simulate attacks or consume RNG. Reuse the Stage 23 paid resolution for actual scoring and return. Ordinary Evaluation actions execute atomically on a cloned state, so errors cannot spend a card or publish partial results. The original development transaction remains available for tests.
+- Add a recorded-result screen with both Pokémon's card images (if available) and names, ordered SIZE, POSE, TECHNIQUE, SAME POKÉMON, SPECIAL and TOTAL SCORE reveals. Next Score advances one category; Show All skips directly to the recorded total. Expand Technique for each attack's recorded damage, Bench damage, counters, status, Checkup, direct KO and coin outcomes. Display the winner/returned Pokémon or tie. No simulator or RNG calls from the screen.
+- Player and CPU presentation hooks open the modal only on a new Evaluation event. Hold player action cache and CPU scheduling while it is open; dismiss after the total to resume normal mandatory promotion or play. Back first reveals the total, then dismisses. No artwork/audio generated; manual reveal instead of timed animation for now.
+- Ordinary action tests use a test-only isolated catalogue registration, not a change to the shipped catalogue. Keep Evaluation gated until historical scoring/return effects, replacement effects (e.g. Chaos Gym), Supporter triggers and CPU policy are audited. Unknown historical rarity prevents offering the actual Evaluation action. UI markup tested in Node; actual WebView/mobile layout, accessibility/focus behaviour and APK/CI not tested. No Cubone Tree changes in this stage.
+
+Validation: 633 previous Snap tests + 8 Stage 24 tests = 641/641 passed.

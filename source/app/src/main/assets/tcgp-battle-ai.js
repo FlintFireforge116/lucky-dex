@@ -599,7 +599,59 @@
     if(action.type==='retreat')bonus-=level>=2?7:12;
     return bonus;
   }
+  // Evaluation is an ACE SPEC risk decision, not a one-roll projected attack.
+  // Sample only masked public positions and an independent, fixed seed bank.
+  // Never pass the actual battle RNG or an opponent's hidden identities into
+  // an Evaluation forecast, and never reuse a forecast as a committed result.
+  const SNAP99_EVALUATION_SAMPLE_SEEDS=Object.freeze([0x2389bc51,0x8b44cc93,0xc1479ab3,0x51d82f6e,0x781a07c3,0xf9031e85,0x3eac72d9,0xa5cbe461]);
+  function snap99EvaluationRemovalValue(view,side){
+    const board=view.sides[side],slot=board.active,card=data.cardById(slot.cardId);
+    const hp=Math.max(0,core.maxHp(view,side,slot)-Number(slot.damage||0));
+    const readyPower=p=>Math.max(0,...(data.cardById(p.cardId)?.attacks||[]).filter(a=>deficit(p,a,view,side)===0).map(a=>Number(a.damage)||0));
+    const backup=board.bench.filter(Boolean),backupPower=Math.max(0,...backup.map(readyPower));
+    // Losing an already-damaged attacker with a ready backup is less costly
+    // than losing a healthy, invested attacker with no useful replacement.
+    return 22+hp*.28+investment(slot,'classic')*7+Math.max(0,readyPower(slot)-backupPower)*.35+
+      (backupPower===0?18:0)+Math.max(0,data.CLASSIC.prizeValue(card)-1)*8;
+  }
+  function snap99EvaluationEstimate(state,side,action){
+    if(state.format!=='classic'||state.phase!=='battle'||state.activeSide!==side||action?.cardId!=='SNAP99-evaluation')return null;
+    const view=publicPosition(state,side),enemy=foeOf(side);
+    for(const who of ['player','opponent']){
+      const board=view.sides[who];
+      if(!board.active||!board.bench.some(Boolean))return null;
+      board.prizes=(board.prizes||[]).map((r,i)=>r.faceUp?r:{uid:'unknown-prize-'+who+'-'+i,cardId:'BASIC-POKE-BALL'});
+    }
+    // Use the normal paid Supporter route on each disposable public clone.
+    // This includes payment, current turn history, and Trainer prevention.
+    let wins=0,losses=0,ties=0,prevented=0,margin=0;
+    try{
+      const ownCost=snap99EvaluationRemovalValue(view,side),enemyCost=snap99EvaluationRemovalValue(view,enemy);
+      for(const seed of SNAP99_EVALUATION_SAMPLE_SEEDS){
+        const sample=clone(view);sample.rngState=seed;
+        core.applyAction(sample,side,action);
+        const result=sample.snap99EvaluationLast;
+        if(!result||result.turn!==sample.turnNumber||result.playedBy!==side){prevented++;continue;}
+        if(result.loser===enemy)wins++;else if(result.loser===side)losses++;else ties++;
+        margin+=result.reports[side].provisionalTotal-result.reports[enemy].provisionalTotal;
+      }
+      const samples=SNAP99_EVALUATION_SAMPLE_SEEDS.length;
+      return {samples,wins,losses,ties,prevented,winRate:wins/samples,lossRate:losses/samples,meanMargin:margin/samples,ownCost,enemyCost,
+        utility:(wins*enemyCost-losses*ownCost)/samples-12};
+    }catch(error){return null;} // incomplete or unsupported projection: decline, never guess.
+  }
+  function snap99EvaluationWorth(estimate,level){
+    if(!estimate)return false;
+    const minWin=[1,.875,.75,.625][level]??1,maxLoss=[0,.125,.25,.375][level]??0;
+    return estimate.winRate>=minWin&&estimate.lossRate<=maxLoss&&estimate.utility>8;
+  }
   function evaluate(position,action,side,level){
+    if(action.type==='trainer'&&action.cardId==='SNAP99-evaluation'&&!action.swsh4Substitution){
+      const estimate=snap99EvaluationEstimate(position,side,action);
+      // No sampled board is returned to the ordinary two-ply search: it
+      // would falsely treat one hypothetical winner as a certain outcome.
+      return {action,score:snap99EvaluationWorth(estimate,level)?value(position,side,level)+estimate.utility:-Infinity,next:null,projectionUnavailable:true};
+    }
     let next=null;
     try{
       next=clone(position);
@@ -954,6 +1006,7 @@
       if(action.type==='swsh10GrantRecover'){const b=state.sides[side];return !b.supporterUsed&&b.swsh10GrantTurn!==state.turnNumber&&!b.hand.some(x=>data.cardById(x.cardId)?.name==='Grant')&&b.hand.length>=3&&effects.effectiveTypes(state,side,b.active,data.cardById).includes('Fighting');}
       if(state.format==='classic'&&uselessDoubleColorless(state,side,action))return false;
       if(state.format==='classic'&&action.type==='trainer'&&!usefulClassicTrainer(state,side,action))return false;
+      if(level===0&&action.type==='trainer'&&action.cardId==='SNAP99-evaluation'&&!action.swsh4Substitution&&!snap99EvaluationWorth(snap99EvaluationEstimate(state,side,action),level))return false;
       if(state.format!=='classic'||action.type!=='ability')return true;
       const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(source?.cardId),index=Number(action.abilityIndex||0),power=(card?.abilities||[])[index];
       // Powers remain freely repeatable for the human. The CPU may use them
@@ -1593,7 +1646,14 @@
       }
       return legal.find(a=>a.choiceSkip===true&&pending.optional===true)||legal[0];
     }
-    if(level===0)return pocketSequenceSelection(state,side,legal,legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action,null,level);
+    if(level===0){
+      let selected=legal.map((action,index)=>({action,index,score:beginner(action,state,side)})).sort((a,b)=>b.score-a.score||a.index-b.index)[0].action;
+      if(selected.type==='trainer'&&selected.cardId==='SNAP99-evaluation'&&!selected.swsh4Substitution){
+        const view=publicPosition(state,side),winning=legal.find(a=>a.type==='attack'&&projectedKnockout(view,side,a,level)===1000);
+        if(winning)selected=winning;
+      }
+      return pocketSequenceSelection(state,side,legal,selected,null,level);
+    }
     const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level));
     // Prize selection may leave a lethal attack in effectChoice rather than
     // finished. Never let the setup bonus outrank a projected opposing KO.
@@ -1654,6 +1714,10 @@
       if(alternatives.length&&attachScore(alternatives[0],state,side)>attachScore(selected,state,side)+25)
        return alternatives[0];
     }
+    if(selected.type==='trainer'&&selected.cardId==='SNAP99-evaluation'&&!selected.swsh4Substitution){
+      const winning=legal.find(a=>a.type==='attack'&&projectedKnockout(position,side,a,level)===1000);
+      if(winning)return winning;
+    }
     return pocketSequenceSelection(state,side,legal,selected,position,level);
   }
   function runTurn(state,side,difficulty){
@@ -1666,5 +1730,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });

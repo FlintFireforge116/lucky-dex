@@ -14,7 +14,7 @@ function opponentCopy(input,keys){
   for(const key of keys){
     if(!Object.prototype.hasOwnProperty.call(input||{},key))continue;
     const value=input[key];
-    if(key==='opponentSets'&&Array.isArray(value))result[key]=value.filter(x=>typeof x==='string').slice(0,100);
+    if(key==='opponentSets'&&Array.isArray(value))result[key]=[...new Set(value.filter(x=>typeof x==='string'))].slice(0,512);
     else if(typeof value==='string'||typeof value==='boolean'||typeof value==='number')result[key]=value;
   }
   return result;
@@ -24,7 +24,7 @@ function autoOptionsCopy(input){
  const fields=['style','randomType','allowMixedEnergy','rarityFocus','basicOnly','theme','compareCandidates','playtestCandidates'];
  const value={};for(const key of fields)if(['string','boolean'].includes(typeof input[key]))value[key]=input[key];
  if(Array.isArray(input.types))value.types=[...new Set(input.types.filter(x=>typeof x==='string'))];
- if(Array.isArray(input.sets))value.sets=input.sets.filter(x=>typeof x==='string').slice(0,100);
+ if(Array.isArray(input.sets))value.sets=[...new Set(input.sets.filter(x=>typeof x==='string'))].slice(0,512);
  return value;
 }
 function deckCopy(deck){

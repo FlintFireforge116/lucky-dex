@@ -1,0 +1,2411 @@
+POKÉMON SNAP — LUCKYDEX MASTER DESIGN NOTEBOOK
+Revision 5 • Reconstructed 2 December 2026 • Stage 13 baseline
+
+READ THIS FIRST
+This file consolidates the supplied clipboard HTML, using the complete course sheets rather than the incomplete Revision 4 Card Creator Reference. All 63 main Pokémon have been recovered. The source HTML remains the archival record. Preserve card design and stable identifiers. Do not treat a design as implemented merely because its text is complete.
+
+Precedence: latest explicit user correction > completed course/variant sheets > older ideas. The current catalogue describes code status, not permission to override design. This reconstruction intentionally removes the older Zubat devolution option, guaranteed-heads Evaluation proposal, obsolete Deep Sleep attack restriction and old Zapdos Egg reward. Other unresolved interpretations are identified below. No new gameplay code is included in this document.
+
+CONTENTS
+1. Integration specification and Evaluation rules
+2. Complete course sheets: Beach, Tunnel, Volcano, River, Cave, Valley
+3. Rainbow Cloud, Delta Species, Mystery candidates, additional forms and Signs
+4. Environmental Stadiums, Supporters, equipment and Legendary Eggs
+5. Artwork checklist and outstanding design decisions
+6. Stage 13 catalogue register (IDs, rarity, artwork keys and readiness)
+
+
+
+POKÉMON SNAP — LUCKYDEX MASTER INTEGRATION SPECIFICATION — Revision 5 (reconstructed 2 December 2026)
+━━━━━━━━━━━━━━━━━━━━
+PROJECT OBJECTIVE ━━━━━━━━━━━━━━━━━━━━
+Implement a custom Pokémon TCG expansion based on the original Nintendo 64 Pokémon Snap (1999).
+The expansion recreates encounters, behaviours, equipment, secrets, environments and photography mechanics from the original game.
+The accompanying Card Creator Reference contains the individual card designs and should be used alongside this integration specification.
+Do not redesign agreed cards without permission.
+━━━━━━━━━━━━━━━━━━━━ 2. EXPANSION CONTENT ━━━━━━━━━━━━━━━━━━━━
+Main Pokémon: • Beach — 11 • Tunnel — 9 • Volcano — 9 • River — 10 • Cave — 10 • Valley — 13 • Rainbow Cloud — 1
+Total original species: 63.
+Additional cards:
+• Five fully drafted Delta Species Pikachu and one reserved Flying Pikachu slot. • Mystery Pokémon candidates, subject to photographic verification. • Three Legendary Eggs. • Six Pokémon Sign Stadiums and six cosmic reprints. • Environmental Stadiums, Supporters, Items and other forms (see complete card reference).
+Current development catalogue: SNAP99, 95 standard slots and six secret slots; 55 battle-enabled cards at Stage 13. The final roster is subject to reconciliation with the recovered designs. Do not renumber existing IDs or art keys silently.
+All artwork will be personally captured from the original game, preserving its N64 models and atmosphere.
+━━━━━━━━━━━━━━━━━━━━ 3. CRITICAL DEVELOPMENT RULES ━━━━━━━━━━━━━━━━━━━━
+ALWAYS REUSE EXISTING MECHANICS.
+LuckyDex already contains thousands of cards with complex implemented effects. Before developing a new mechanic:
+Search the existing card database for comparable effects.
+Inspect the existing effect handlers.
+Reuse or extend existing functionality wherever possible.
+Avoid implementing duplicate systems.
+Preserve existing card behaviour.
+Add regression tests for both player and CPU.
+Validate the build before packaging.
+Examples of existing mechanics to investigate:
+• Bench expansion and contraction. • Alternative evolution. • Hand-based Abilities. • Dynamic HP modifiers. • Special Condition modifiers. • Energy movement. • Pokémon Tool movement. • Prize card manipulation. • Damage prevention. • Ability suppression. • Fossil Pokémon. • ACE SPEC restrictions. • Additional Stadium interactions. • Attack simulation and CPU damage estimation.
+Do not assume that identical attack names have identical effects.
+Use card identity, effect definitions and underlying species information where appropriate.
+━━━━━━━━━━━━━━━━━━━━ 4. GENERAL EXPANSION RULES ━━━━━━━━━━━━━━━━━━━━
+All main Pokémon are intended to be single-Prize Pokémon unless explicitly stated otherwise.
+No automatic Pokémon ex, V, VMAX or other Rule Box variants.
+Some evolved Pokémon are deliberately printed as Basic Pokémon because their pre-evolutions do not appear in Snap.
+Preserve conventional cross-set evolution compatibility unless a card explicitly requires a special evolution route.
+Do not make the expansion an isolated ecosystem. Generic Trainers, Energy and Pokémon from other expansions should remain compatible.
+Special Pikachu variants are Delta Species.
+Ordinary Pikachu retains its Lightning typing.
+National Pokédex numbers in the design document are not expansion card numbers.
+━━━━━━━━━━━━━━━━━━━━ 5. SHARED ENGINE REQUIREMENTS ━━━━━━━━━━━━━━━━━━━━
+TURN HISTORY
+Track successful card plays from hand, including:
+• Pokémon Food. • Pester Ball. • Poké Flute. • Professor Oak Trainers.
+Track:
+• Individual Pokémon's previous-turn attacks. • Pokémon entering the Bench. • Pokémon entering the Active Spot. • Pokémon Knocked Out during previous turns. • Shared once-per-turn Ability restrictions. • Stadium usage restrictions. • Conditional evolution rewards.
+Searching for or recovering a Trainer does not count as playing it.
+Conditional bonuses do not stack unless explicitly specified.
+DAMAGE AND HP
+Distinguish:
+• Attack damage. • Ability damage. • Damage-counter placement. • Special Condition damage. • Direct Knock Out effects. • Discarding Pokémon from play.
+Dynamic HP modifiers preserve existing damage counters.
+Recalculate maximum HP when relevant Pokémon enter or leave play, or when Abilities become suppressed.
+Resolve Knock Outs caused by reductions in maximum HP.
+Apply normal Weakness, Resistance and damage prevention rules.
+Do not apply Weakness or Resistance to Benched Pokémon.
+Resolve simultaneous damage events before mandatory promotion and Prize handling.
+Friendly Knock Outs award Prizes to the opposing player.
+Discarding a Pokémon from play does not automatically award Prizes.
+ENERGY
+Distinguish actual Energy cards from the amount of Energy they provide.
+Use actual attached cards for:
+• Energy discard effects. • Energy movement. • Energy recovery. • Energy-dependent damage. • Energy-dependent coin flips. • Special Energy requirements.
+Observe attachment restrictions.
+Do not duplicate Energy cards.
+SWITCHING
+Distinguish:
+• Ordinary retreat. • Effect-driven switching. • Promotion after a Knock Out. • Placement directly into the Active Spot. • Returning a Pokémon to hand. • Returning a Pokémon to the deck.
+Preserve applicable restrictions.
+Resolve replacement effects atomically where necessary.
+Never declare a loss during a temporary empty Active Spot if an effect is still resolving a legal replacement.
+━━━━━━━━━━━━━━━━━━━━ 6. IMPORTANT POKÉMON MECHANICS ━━━━━━━━━━━━━━━━━━━━
+BUTTERFREE — KALEIDOSCOPE
+Counts other Pokémon with functioning Kaleidoscope Abilities on both sides.
+Dynamic HP bonus.
+Four allied Butterfree with no opposing copies have 180 HP each.
+Flutter Around requires both coin flips to be heads for the affected opposing Pokémon to attack.
+Normal switching and evolution clear temporary attack effects.
+PIDGEY — WHIRLWIND
+Counts eligible Pidgey with Whirlwind on both sides.
+Preserve cross-set compatibility where the attack identity qualifies.
+PIKACHU — THUNDERING SONG
+Poké Flute activates a fixed +50 attack damage bonus for the current turn.
+Multiple Flutes do not stack the bonus.
+CHANSEY AND EEVEE
+Playful Partnership requires at least one allied Benched Eevee.
+Reduces incoming attack damage by 20.
+Rollout increases from 40 damage per heads to 50 per heads.
+Additional Eevee do not multiply the Ability.
+Eevee's Joyful Jump tracks eligible Chansey placed onto the Bench during the current or previous allied turn.
+KANGASKHAN — PARENTAL IGNORANCE
+Prevents effect-driven switching while Active.
+Does not prevent ordinary retreat or mandatory promotion following a Knock Out.
+Furious Tantrum:
+• Pokémon Food and/or Pester Ball: +50 total. • Poké Flute: −50. • Both categories used: bonuses cancel.
+LAPRAS — SERENE BEAUTY
+Requires three functioning allied copies.
+Basic Water Energy attached to allied Pokémon provides two Water Energy.
+Does not stack beyond this multiplier.
+Submerge moves actual Energy cards and Pokémon Tools after a successful switch.
+Observe Tool limits.
+SNORLAX — DEEP SLEEP
+Preferred latest design uses the actual Asleep Special Condition.
+Snorlax becomes Asleep at the beginning of its turn while Active.
+Do not perform its normal Sleep recovery coin flip during Checkup.
+Poké Flute removes Sleep normally.
+Energetic Dance receives +40 damage if Poké Flute was played that turn.
+Older descriptions of Deep Sleep as an attack restriction are superseded by the actual Asleep condition in the completed card reference.
+KAKUNA — ZIP UP
+Two alternative modes:
+• From hand: return the Active Pokémon and its entire evolution stack and attachments to hand, then place Kakuna Active. • From Active: return Kakuna and attachments to hand, then promote a Benched Pokémon.
+Shared once-per-turn limit across all copies and both modes.
+Support Abilities usable from hand.
+Do not require a free Bench slot for the first mode.
+Respect applicable restrictions on removing Pokémon from play.
+MAGNEMITE — MAGNETIC EVOLUTION
+Discard exactly two other allied Magnemite and their attached cards.
+Evolve the surviving Magnemite using Magneton from hand, or from the deck if none is in hand.
+Overrides normal first-turn and newly played Pokémon evolution restrictions.
+Check that a legal evolution target exists before committing the sacrifice.
+Discarded Magnemite do not award Prizes.
+Mystery Pokémon compatibility requires separate confirmation.
+MAGNETON — METAL PULL
+Shared once-per-turn Ability.
+Searches for Basic Metal Energy and attaches it to a Benched Pokémon.
+Floating Spin moves actual attached Energy cards.
+Deck builder must recognise both Lightning and Metal Energy requirements.
+HAUNTER — HIDDEN ORB
+Prevents opposing card-effect damage and damage-counter placement, except attacks from the opponent's Active Pokémon.
+Does not prevent ordinary Poison or Burn Checkup damage.
+Does not prevent attacks targeting a Benched Haunter.
+ELECTRODE — UNSTABLE CHARGE
+Triggers mandatorily whenever either player plays Pokémon Food or Pester Ball while Electrode is Active.
+Resolve the Item first.
+Electrode takes 120 damage.
+The opposing current Active Pokémon takes 120 damage.
+If Pester Ball moves Electrode to the Bench, the original Electrode still receives the recoil.
+Resolve both damage events as a single group.
+Do not apply Weakness or Resistance.
+This is Ability damage.
+Do not implement as an unconditional self-KO.
+Handle simultaneous Electrode triggers and applicable damage protection.
+CHARMANDER — SYNCHRONISED DANCE
+Poké Flute replaces Group Torment's ordinary damage and effects.
+The attack causes Confusion and discards opposing Energy for each functioning allied Synchronised Dance Ability.
+Normal attack costs and attack restrictions apply.
+The same opposing Pokémon can be targeted repeatedly if sufficient Energy remains.
+CHARMELEON — JUMP IN
+Requires Lava Pool.
+Alternative evolution through an attack.
+Recycle Basic Fire Energy from the discard only after successful evolution.
+Compatible cross-set evolution targets are permitted.
+GROWLITHE — EXTREME HEAT
+Requires Lava Pool.
+Searches for and evolves into a compatible Pokémon.
+Stage 7 uses normal evolution timing for Extreme Heat; retain this provisional choice unless explicitly revised.
+MAGMAR — FIGHT FOR TERRITORY
+Flamethrower can target an allied Benched Pokémon.
+Targeting Charmander replaces damage with evolution into Charmeleon.
+Targeting Magmar replaces damage with a direct Knock Out.
+Other eligible friendly targets receive normal attack damage.
+The attacking Magmar still discards all attached Energy.
+DRAGONITE — WHIRLPOOL DWELLER
+Whirlpool must be present for voluntary entry into the Active Spot.
+Mandatory promotion must remain possible.
+Dragonite is a standalone Basic. See complete Valley sheet for setup and mandatory replacement exceptions.
+MEW — PSYCHIC BUBBLE
+Protective shield mechanic.
+Prevent incoming attack damage and break the shield.
+Shield destruction produces retaliation damage.
+Lost Bubble can regenerate the shield.
+Shield Launch sacrifices the shield offensively.
+See the recovered full Rainbow Cloud sheet for shield initialization, damage classification and reset rules.
+━━━━━━━━━━━━━━━━━━━━ 7. LEGENDARY BIRDS AND EGGS ━━━━━━━━━━━━━━━━━━━━
+LEGEND CALL
+Shared Ability belonging to Zapdos, Moltres and Articuno.
+Allows direct placement onto the Bench from hand without evolution.
+Allows participation in setup as though Basic.
+The Pokémon remains Stage 1 for other mechanics.
+Do not allow Legend Call to displace an occupied Active Pokémon.
+The deck builder and CPU must recognise these Pokémon as valid setup options.
+LEGENDARY EGGS
+Three fossil-like 40 HP Pokémon/Trainer cards:
+• Zapdos's Egg. • Moltres's Egg. • Articuno's Egg.
+Reuse the existing fossil implementation where suitable.
+Each Egg evolves into its corresponding Legendary Bird.
+The Egg route must provide an additional reward compared with Legend Call.
+Recovered hatching reward concepts:
+ZAPDOS
+40 damage to every opposing Pokémon.
+ARTICUNO
+Inflict Burn and Paralysis.
+Modified Paralysis recovery involving two coin flips.
+Burn places two damage counters.
+MOLTRES
+Discard opposing non-Fire Energy and other eligible attached cards.
+Exact hatching requirements, targets, timing and Moltres attachment scope require confirmation against the completed Egg card wording.
+The older proposed Zapdos Energy-attachment reward should not be automatically combined with the later damage reward.
+━━━━━━━━━━━━━━━━━━━━ 8. MYSTERY POKÉMON ━━━━━━━━━━━━━━━━━━━━
+Mystery Pokémon are based on photographs Professor Oak genuinely cannot identify.
+Candidates:
+• ??? — Magnemite. • ??? — Vileplume. • ??? — Porygon.
+All are intended to be Basic Pokémon with a shared Mystery Pokémon designation.
+Confirm photographic eligibility before including each card.
+Do not automatically classify concealed Pokémon as Mystery Pokémon.
+Define separately:
+• Printed card name. • Underlying species identity. • Evolution compatibility. • Deck copy limits. • Mystery Pokémon synergy. • Interaction with ordinary species-specific effects.
+Do not create unintended generic ??? interactions through name matching.
+━━━━━━━━━━━━━━━━━━━━ 9. STADIUM MECHANICS ━━━━━━━━━━━━━━━━━━━━
+POKÉMON SIGN STADIUMS
+Six named Stadiums:
+• Kingler Rock. • Pinsir Shadow. • Koffing Smoke. • Cubone Tree. • Mewtwo Constellation. • Mt. Dugtrio.
+Each supports its corresponding course's Pokémon type.
+Each receives a cosmic alternate-art version.
+Alternate art retains the original gameplay identity.
+PROFESSOR OAK'S DISCOVERY
+Supporter.
+Allows a second, differently named Pokémon Sign Stadium to enter play alongside an existing Sign Stadium.
+Rules:
+• Maximum two Stadiums. • Both must be Pokémon Signs. • Their identities must differ. • Both effects apply simultaneously. • Both players receive applicable benefits. • Alternate artwork does not bypass duplicate restrictions. • Ordinary placement of a new Stadium discards both existing Stadiums. • Removing one Sign does not automatically remove the other.
+Searching the deck for the additional Sign is the recommended implementation.
+Stage 12 uses a search of the deck for the second Sign, as in the recovered card reference.
+PROFESSOR OAK'S LABORATORY
+Once during each player's turn, that player may search their deck for one Pokémon and put it into their hand.
+If they played an eligible Professor Oak Trainer that turn, they may search for up to two Pokémon instead.
+Shuffle the deck afterwards.
+Track Stadium usage per player.
+Confirm which Professor Oak Trainer identities qualify.
+WHIRLPOOL
+Once during each player's turn, that player may shuffle one Water Pokémon or Basic Water Energy from their discard pile into their deck.
+Supports Staryu, Starmie and Dragonite.
+LAVA POOL
+Whenever a non-Fire Pokémon enters the Active Spot, it becomes Burned.
+Triggers after switching, retreating, placement and mandatory promotion.
+Does not automatically Burn Pokémon already Active when the Stadium enters play.
+Standardise references to Lava Pool.
+Lava Pit is the obsolete working name.
+WATERFALL
+Whenever an allied Water Pokémon moves from the Bench into the Active Spot, its owner may search their deck for Basic Water Energy and put it into their hand.
+Shuffle afterwards.
+Initially allow multiple triggers per turn.
+Test repeated switching loops before introducing a limit.
+━━━━━━━━━━━━━━━━━━━━ 10. EQUIPMENT AND TRAINERS ━━━━━━━━━━━━━━━━━━━━
+POKÉMON FOOD
+Reuse the existing Fluffruit healing effect.
+Inspect the actual Fluffruit implementation to obtain the correct healing amount and restrictions.
+Pokémon Food remains a distinct card identity.
+PESTER BALL
+Discard one Energy from the opponent's Active Pokémon, then the opponent chooses one of their Benched Pokémon to switch into the Active Spot.
+Stage 5 provisionally permits switching even without a successful Energy discard; confirmation remains open.
+POKÉ FLUTE
+Remove all Special Conditions from the user's Active Pokémon.
+May be played even if no Special Conditions are present.
+Successful play must activate named Pokémon synergies.
+DASH ENGINE
+Allows the first player to attack during their first turn.
+Does not automatically bypass Energy costs or unrelated attack restrictions.
+ZERO-ONE
+Inspect the top five cards of the player's deck and reorder them.
+CAMERA
+Search the deck for a Pokémon and put it into hand.
+ALBUM
+Recover a Pokémon from the deck or discard pile into the hand.
+GOAL GATE
+Recover a Trainer card from the discard pile.
+Dash Engine is an Item per the original approved notes. ZERO-ONE, Snap Camera, Pokémon Album and Goal Gate are provisionally Items in Stage 11.
+━━━━━━━━━━━━━━━━━━━━ 11. PROFESSOR OAK'S EVALUATION ━━━━━━━━━━━━━━━━━━━━
+SIGNATURE ACE SPEC SUPPORTER
+Inspired directly by Professor Oak's original Pokémon Snap photo scoring system.
+The mechanic functions like a Pokémon Contest inside a TCG battle.
+Both Active Pokémon demonstrate their capabilities in the current battlefield.
+The performances are evaluated across five categories.
+The lower-scoring Pokémon is removed from play and shuffled into its owner's deck.
+CARD RESTRICTIONS
+• ACE SPEC Supporter. • Maximum one ACE SPEC card in a deck, across the entire existing ACE SPEC pool. • Both players must have at least one Benched Pokémon. • Normal Supporter play restrictions apply.
+RESOLUTION
+Validate the card's play requirements.
+Commit the Supporter play.
+Snapshot the current battlefield.
+Evaluate the first Active Pokémon.
+Evaluate the opposing Active Pokémon.
+Compare total scores.
+Return the lower-scoring Active Pokémon, its complete evolution stack and all attached cards to its owner's deck.
+Shuffle the affected deck.
+Resolve mandatory promotion.
+If tied, neither Pokémon is removed.
+No Prize cards are awarded.
+Damage counters, Special Conditions and temporary effects associated with the removed Pokémon are cleared normally.
+The Supporter is consumed even if the player loses or the result is tied.
+━━━━━━━━━━━━━━━━━━━━ 12. EVALUATION SCORING ━━━━━━━━━━━━━━━━━━━━
+Starting point values below are provisional balance constants.
+Store them centrally so they can be adjusted without rewriting the simulator.
+SIZE
+1 point per remaining HP.
+Use actual current HP.
+Include HP modifiers and existing damage counters.
+Do not use printed base HP alone.
+POSE
+20 points per printed Energy requirement across all printed attacks.
+Example:
+Attack 1 costs two Energy. Attack 2 costs three Energy.
+Combined Pose score: 100.
+Actual attached Energy does not change Pose.
+TECHNIQUE
+Combined performance of each independently simulated attack.
+Include:
+• Attack damage. • Damage-counter placement. • Special Conditions. • One Poison/Burn Checkup tick. • Successful instant Knock Out effects. • Applicable attack damage modifiers. • Damage dealt to opposing Benched Pokémon.
+SAME POKÉMON
+30 points for each matching allied Benched Pokémon.
+Use underlying Pokémon identity and agreed species-matching rules.
+Do not count opposing Bench Pokémon.
+SPECIAL
+Points based on the actual card print's rarity.
+Provisional values:
+• Common: 0 • Uncommon: 20 • Rare: 40 • Double Rare: 60 • Ultra Rare / Illustration Rare: 80 • Special Illustration Rare: 100 • Secret Rare: 120
+Reuse LuckyDex's canonical rarity system.
+Map historical rarities appropriately.
+Rarer alternate artwork is intentionally allowed to receive a higher Evaluation score despite identical ordinary battle mechanics.
+TOTAL SCORE
+Size + Pose + Technique + Same Pokémon + Special.
+━━━━━━━━━━━━━━━━━━━━ 13. TECHNIQUE SIMULATOR ━━━━━━━━━━━━━━━━━━━━
+CRITICAL REQUIREMENT
+Reuse LuckyDex's existing battle engine and attack resolution wherever possible.
+Do not create a second independent implementation of thousands of attacks.
+The Evaluation simulator should operate on isolated battlefield snapshots.
+Every printed attack is demonstrated independently.
+Each demonstration starts with the same original battlefield conditions.
+Neither Pokémon's earlier demonstration may modify the starting state of another demonstration.
+Simulate the Pokémon from its owner's perspective, with the correct opposing Active Pokémon.
+Use normal attack resolution and relevant immediate Checkup mechanics.
+Do not grant either side a full additional interactive turn in the real battle.
+ACTUAL RANDOMNESS
+All coin flips must be genuine random outcomes.
+Do not assume heads.
+Do not assume maximum damage.
+Do not substitute expected damage for the actual performance.
+For attacks that flip until tails:
+Continue flipping naturally until the first tails occurs.
+No artificial five-head limit.
+No artificial damage ceiling.
+Apply existing legitimate coin-flip modifiers and reflip mechanics where appropriate.
+This supersedes all previous maximum-damage and guaranteed-heads proposals.
+ENERGY REQUIREMENTS — AGREED SOLUTION
+Bypass the printed Energy affordability requirement when demonstrating an attack.
+Do not attach imaginary Energy.
+Do not temporarily fill the Pokémon with Energy.
+Do not grant infinite Energy.
+Preserve actual Energy attachments for all damage calculations and secondary effects.
+Examples:
+An attack costing three Energy may be demonstrated even if no Energy is attached.
+An attack dealing 60 damage for each attached Energy deals damage based on the actual attached Energy.
+An attack flipping one coin per attached Energy performs exactly that many flips.
+An attack receiving bonus damage for additional Energy beyond its printed requirements only receives the bonus for genuinely attached excess Energy.
+An attack receiving extra damage for discarding Energy only receives that bonus if the required Energy can actually be discarded.
+Mandatory printed effect requirements still apply.
+The affordability bypass must not silently waive other conditional requirements.
+Actual attached cards may be discarded or moved inside the isolated simulation.
+The real battlefield remains unchanged.
+CURRENT BATTLEFIELD CONDITIONS
+Use actual:
+• Remaining HP. • Damage counters. • Attached Energy. • Attached Tools. • Pokémon on both Benches. • Stadium effects. • Ability effects. • Ability suppression. • Special Conditions. • Previous-turn history. • Current-turn history. • Weakness. • Resistance. • Damage prevention. • Other applicable modifiers.
+Do not invent missing Benched Pokémon.
+Do not invent prior attacks.
+Do not invent missing Stadiums.
+Do not invent Energy attachments.
+If a conditional effect's requirements are not satisfied, it does not occur.
+If an attack is prevented by an applicable Special Condition or other valid restriction, resolve that prevention normally.
+Only printed Energy affordability is deliberately bypassed.
+━━━━━━━━━━━━━━━━━━━━ 14. TECHNIQUE POINT VALUES ━━━━━━━━━━━━━━━━━━━━
+ATTACK DAMAGE
+1 point per damage dealt to opposing Pokémon.
+Count attack damage to the opposing Active and Bench.
+Count calculated final damage even when it exceeds the target's remaining HP.
+Apply Weakness, Resistance and prevention normally.
+DAMAGE COUNTERS
+10 points per damage counter placed on opposing Pokémon.
+Damage-counter placement must contribute equally to equivalent damage.
+Do not apply Weakness or Resistance to damage-counter placement.
+Avoid counting the same damage event twice.
+POISON
+Award points equal to one Poison Checkup tick caused by the simulated attack.
+Use the actual Poison damage-counter amount.
+Include relevant Tools, Abilities, Stadiums and modified Poison effects.
+Example:
+Normal Poison = 10 points.
+Poison placing five damage counters = 50 points.
+Poison placing fifteen damage counters = 150 points.
+BURN
+Award points equal to one actual Burn Checkup tick caused by the attack.
+Use the applicable Burn damage amount and modifiers.
+Normal Burn = 20 points.
+Resolve genuine recovery coin flips and correct Checkup ordering.
+Do not award multiple turns of hypothetical future damage.
+CONFUSION
+Proposed starting bonus: 30 points.
+PARALYSIS
+Proposed starting bonus: 30 points.
+SLEEP
+Proposed starting bonus: 20 points.
+INSTANT KNOCK OUT
+Proposed starting bonus: 50 points for a successfully resolved direct Knock Out effect.
+An ordinary damage-based Knock Out does not receive this extra bonus.
+The bonus should remain relatively small.
+SPECIAL CONDITION RESTRICTIONS
+Only reward successfully inflicted, reapplied or modified conditions attributable to the demonstrated attack.
+Existing Poison or Burn unrelated to the attack must not automatically generate additional points for every demonstration.
+If protection prevents a Special Condition from being inflicted, no corresponding bonus is awarded.
+If a conditional Poison or Burn effect fails, no Checkup damage is generated from that effect.
+FRIENDLY DAMAGE
+Damage and damage counters inflicted on allied Pokémon do not contribute positive Technique points.
+Do not subtract points for friendly damage unless a later balancing decision introduces a penalty.
+OPTIONAL FUTURE UTILITY BONUSES
+Not yet approved for implementation.
+Possible future values:
+• Full attack damage prevention: 40. • Category-specific damage prevention: 20. • Attack prevention: 30. • Healing: 0.5 per HP healed. • Opposing Energy discard: 20 per card. • Energy acceleration: 15 per card. • Forced opposing switch: 15. • Card search: 10 per card.
+Do not enable these additional bonuses without explicit approval.
+━━━━━━━━━━━━━━━━━━━━ 15. EVALUATION STATE ISOLATION ━━━━━━━━━━━━━━━━━━━━
+The actual battle must never be modified by demonstration attacks.
+No actual:
+• Energy expenditure. • Damage. • Healing. • Special Condition changes. • Knock Outs. • Prize awards. • Card draws. • Discarding. • Evolution. • Switching. • Stadium replacement. • Ability usage. • Tool removal. • Deck searching. • Deck shuffling. • Turn advancement.
+Only the final Evaluation outcome modifies the live board.
+The simulator may perform these actions within an isolated copy when required for accurate resolution.
+Capture damage and successful effect events for scoring.
+Prevent simulated game-over conditions from terminating the actual battle.
+Every attack starts from the same initial snapshot.
+Do not restore or rewind the real battle after mutating it.
+Use isolated state from the beginning.
+Keep random state handling safe:
+• The committed Evaluation must produce real random outcomes. • The player cannot reroll by previewing the card. • The CPU cannot inspect future actual outcomes. • Simulation must not accidentally overwrite live battle RNG state.
+Record the demonstrated attacks, coin outcomes, damage and status contributions for display and debugging.
+Handle attacks requiring player choices using a defined, legal and consistent demonstration policy.
+Do not expose hidden opponent cards through the Evaluation interface.
+Exact choice-selection policy for ambiguous attacks remains to be finalised.
+━━━━━━━━━━━━━━━━━━━━ 16. EVALUATION PRESENTATION ━━━━━━━━━━━━━━━━━━━━
+Create a dedicated Evaluation interface inspired by the original Pokémon Snap scoring screen.
+Display both Active Pokémon side by side.
+Reveal categories sequentially:
+SIZE POSE TECHNIQUE SAME POKÉMON SPECIAL TOTAL SCORE
+Technique should provide an expandable or visible breakdown:
+• Attack name. • Coin-flip outcomes. • Attack damage. • Bench damage. • Damage counters. • Special Conditions. • Poison/Burn Checkup damage. • Instant Knock Out bonus.
+Display which Pokémon wins.
+Display the resulting removal or tie.
+Use original-game-inspired visual presentation and appropriate available sound assets.
+Provide an option to accelerate or skip animations without changing the result.
+The result must come from one committed simulation, not from rerunning attacks whenever the interface refreshes.
+━━━━━━━━━━━━━━━━━━━━ 17. CPU AND DECK BUILDER ━━━━━━━━━━━━━━━━━━━━
+Integrate the expansion into the existing synergy-aware deck builder.
+Recognise:
+• Butterfree swarm. • Pidgey swarm. • Chansey/Eevee. • Lapras Water Energy acceleration. • Magnemite/Magneton fusion. • Electrode Item interactions. • Electabuzz/Pinsir Shadow. • Charmander Energy disruption. • Lava Pool evolution decks. • Legendary Egg decks. • Whirlpool decks. • Mystery Pokémon. • Two-Sign Stadium decks. • Evaluation-focused decks.
+Include required Trainer cards and Stadiums.
+Include both primary and secondary Energy requirements.
+Do not produce a Lightning-only Energy pool for Pokémon requiring Metal or Water Energy.
+Respect all selected Pokémon types in deck generation.
+Recognise alternative evolution routes and legal setup options.
+Respect ACE SPEC deck restrictions.
+EVALUATION CPU
+The CPU should evaluate the likelihood of winning before playing Professor Oak's Evaluation.
+It may use deterministic estimates, probabilities or independent hypothetical samples.
+It must not know the random outcomes of the actual committed Evaluation beforehand.
+Consider:
+• Both current HP values. • Actual attached Energy. • Current Bench composition. • Applicable status effects. • Attack variance. • Rarity. • Potential Technique score. • Value of the opposing Active Pokémon. • Value of its own Active Pokémon. • Available replacements. • Risk of losing the Evaluation. • Alternative Supporter plays.
+The CPU may take calculated risks appropriate to its difficulty level.
+Do not play the Supporter blindly.
+━━━━━━━━━━━━━━━━━━━━ 18. REQUIRED EVALUATION TESTS ━━━━━━━━━━━━━━━━━━━━
+• Both players have a Bench. • Either player lacks a Bench. • ACE SPEC deck restriction. • Lower-scoring player Pokémon removed. • Lower-scoring CPU Pokémon removed. • Tied Evaluation. • Entire evolution stack returned. • All attached cards returned. • No Prize cards awarded. • Mandatory promotion. • Current HP versus base HP. • Dynamic HP modifiers. • Rarity differences between alternate artwork. • Multiple printed attacks. • Attack costs bypassed. • Zero attached Energy. • Attached-Energy scaling. • Excess-Energy scaling. • Energy discard-dependent bonuses. • Fixed coin-flip attacks. • Unlimited coin-flip attacks ending naturally. • Coin-flip modifiers. • Damage-counter placement. • Bench damage. • Friendly damage excluded. • Weakness and Resistance. • Damage prevention. • Ability suppression. • Stadium effects. • Unmet conditional effects. • Confusion. • Sleep. • Paralysis. • Ordinary Poison. • Modified Poison. • Ordinary Burn. • Modified Burn. • One Checkup tick only. • Successful direct Knock Out. • Failed conditional Knock Out. • No live battlefield mutation. • No hidden information leakage. • No advance knowledge of RNG by CPU. • Independent attack snapshots. • No duplicate simulation from interface refresh.
+━━━━━━━━━━━━━━━━━━━━ 19. REMAINING DESIGN CONFIRMATIONS ━━━━━━━━━━━━━━━━━━━━
+Do not invent missing card effects.
+Remaining genuine gaps after recovery:
+• Flying Pikachu / Articuno-riding variant final effect. • Mystery photographic eligibility and any unfinished variants. • Fallen Logs and Reflecting Pool general effects. • Fighting Magmar clash policy. • Articuno Egg modified Paralysis recovery details. • Evaluation final balance constants and choice-selection policy. • Optional utility Technique bonuses remain unapproved. • Catalogue additions and slot assignment require reconciliation.
+━━━━━━━━━━━━━━━━━━━━ 20. IMPLEMENTATION ORDER ━━━━━━━━━━━━━━━━━━━━
+Audit existing engine functionality.
+Integrate straightforward Pokémon and Trainers.
+Implement shared history tracking.
+Implement special Pokémon interactions.
+Implement Legendary Eggs and Legend Call.
+Implement multiple Sign Stadiums.
+Implement Mystery Pokémon compatibility.
+Implement Evaluation simulation.
+Integrate Evaluation presentation.
+Integrate CPU behaviour.
+Integrate deck builder archetypes.
+Run full regression testing.
+Perform cross-set balance testing.
+Finalise expansion packaging.
+Do not sacrifice existing game stability to implement this expansion.
+Reuse existing mechanics wherever possible.
+END OF GPT INTEGRATION SPECIFICATION.
+
+
+
+COMPLETE COURSE SHEETS
+
+
+POKÉMON SNAP — BEACH
+LUCKYDEX CUSTOM EXPANSION
+Final card design sheet — 11 main Pokémon
+The gameplay text below is ready to copy into the card maker. All cards are Basic Pokémon with no Rule Box and award 1 Prize card when Knocked Out. The numbers are National Pokédex numbers, not final expansion numbers. Special Pikachu and other encounter variants will be designed separately.
+ENERGY KEY: [C] Colourless | [L] Lightning | [G] Grass | [W] Water | [F] Fighting | [R] Fire
+A dash in the damage field means no printed damage, not an attack that deals damage equal to 0.
+━━━━━━━━━━━━━━━━━━━━
+#012 BUTTERFREE
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 90
+Ability — Kaleidoscope
+This Pokémon gets +30 HP for each other Pokémon in play (both yours and your opponent’s) that has the Kaleidoscope Ability.
+[C][C] Flutter Around
+Damage: —
+During your opponent’s next turn, if the Defending Pokémon tries to attack, your opponent flips 2 coins. If either of them is tails, that attack does nothing.
+[C][C][C] Wing Beat
+Damage: 90
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#016 PIDGEY
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 50
+[C] Whirlwind
+Damage: 10+
+This attack does 10 more damage for each other Pidgey in play with Whirlwind (both yours and your opponent’s). Your opponent’s Active Pokémon is now Confused.
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#025 PIKACHU
+━━━━━━━━━━━━━━━━━━━━
+Type: Lightning
+Stage: Basic
+HP: 70
+Ability — Thundering Song
+If you played a Poké Flute card from your hand during this turn, attacks used by this Pokémon do 50 more damage to your opponent’s Active Pokémon (before applying Weakness and Resistance).
+[L][L] Thunder Jolt
+Damage: 30
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#052 MEOWTH
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 60
+[C] Jump Out
+Damage: —
+Choose 1 Energy card or Pokémon Tool attached to 1 of your opponent’s Pokémon and put it into your opponent’s hand.
+[C][C] Victory Dance
+Damage: —
+If any of your opponent’s Pokémon were Knocked Out during your last turn, look at all of your face-down Prize cards. You may switch 1 card from your hand with 1 of those Prize cards. Then, put your Prize cards back face down.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#084 DODUO
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 80
+[C][C] Squawk
+Damage: —
+Choose a random card from your opponent’s hand and put it on the bottom of their deck.
+[C][C][C] Trample
+Damage: —
+This attack does 20 damage to each of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#113 CHANSEY
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 120
+Ability — Playful Partnership
+If you have any Eevee on your Bench, this Pokémon takes 20 less damage from attacks from your opponent’s Active Pokémon (after applying Weakness and Resistance), and its Rollout attack does 10 more damage for each heads.
+[C][C][C] Joyful Egg
+Damage: —
+Discard all Energy from this Pokémon. For each Energy card you discarded in this way, heal 10 damage from each of your Pokémon.
+[C][C][C][C] Rollout
+Damage: 40×
+Flip 5 coins. This attack does 40 damage for each heads.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#115 KANGASKHAN
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 120
+Ability — Parental Ignorance
+While this Pokémon is in the Active Spot, it can’t be switched with a Benched Pokémon by effects of attacks, Abilities, or Trainer cards (either yours or your opponent’s).
+[C][C][C] Furious Tantrum
+Damage: 110+
+If you played a Pokémon Food or Pester Ball card from your hand during this turn, this attack does 50 more damage. If you played a Poké Flute card from your hand during this turn, this attack does 50 less damage.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#123 SCYTHER
+━━━━━━━━━━━━━━━━━━━━
+Type: Grass
+Stage: Basic
+HP: 100
+[G][C] Lawn Scythe
+Damage: 30
+Discard an Energy from your opponent’s Active Pokémon. If you discarded a Grass Energy card in this way, you may discard 1 more Grass Energy card from that Pokémon.
+[C][C][C] Double Slash
+Damage: 50×
+Flip 2 coins. This attack does 50 damage for each heads.
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#131 LAPRAS
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 100
+Ability — Serene Beauty
+If you have at least 3 Pokémon with the Serene Beauty Ability in play, each Basic Water Energy attached to your Pokémon provides 2 Water Energy. The effect of Serene Beauty doesn’t stack.
+[W][W] Submerge
+Damage: —
+Switch this Pokémon with 1 of your Benched Pokémon. If you do, you may move any number of Energy cards and Pokémon Tools from this Pokémon to the new Active Pokémon. (You can’t move a Pokémon Tool if doing so would exceed that Pokémon’s Pokémon Tool limit.)
+[W][W][W] Water Jet
+Damage: 70
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#133 EEVEE
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 60
+[C] Chansey Chase
+Damage: —
+Search your deck for a Basic Chansey and put it onto your Bench. Then, shuffle your deck.
+[C][C] Joyful Jump
+Damage: 30
+If you put any Chansey onto your Bench during this turn or your last turn, you may attach an Energy card from your discard pile to 1 of those Chansey that is still on your Bench.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#143 SNORLAX
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 170
+Ability — Deep Sleep
+At the beginning of your turn, if this Pokémon is in the Active Spot, it is now Asleep. Do not flip a coin for this Pokémon's Asleep Special Condition during Pokémon Checkup.
+[C][C][C][C] Energetic Dance
+Damage: 120
+Flip a coin. If heads, put an Item card from your discard pile into your hand. +40 if poke flute was used
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+DESIGN AND IMPLEMENTATION NOTES
+(Not printed on the cards)
+━━━━━━━━━━━━━━━━━━━━
+• All HP and damage figures use the agreed initial balancing pass. These designs are finished for artwork and card layout; playtesting can still justify later balance changes. Final rarity, expansion numbers and artwork are reserved until the entire expansion is assembled.
+• Weakness, Resistance and Retreat Costs are newly assigned design decisions, using conventional TCG patterns. Doduo is assumed to be a Colourless Basic. Butterfree is deliberately a Basic rather than Stage 2.
+• Kaleidoscope counts other Pokémon on either side of the field whose Kaleidoscope Ability is functioning. Recalculate maximum HP when an eligible Pokémon enters or leaves play or its Ability is suppressed. Preserve damage counters and resolve any resulting Knock Outs. With four functioning copies on one side and none opposite, each has 180 HP.
+• Flutter Around affects the Defending Pokémon only, and expires after the opponent’s next turn. It is not permanent immunity. Ordinary switching and evolution clear attack effects according to the game’s normal rules. Both coins must be heads for the attack to proceed.
+• Whirlwind counts other Pidgey with Whirlwind, on both sides, including eligible cross-set prints; the exact-name-only older draft is superseded. Trample deals attack damage, not damage counters; normal Bench protection applies.
+• Thundering Song is conditional on a Poké Flute being played that turn; multiple Flutes do not multiply the +50 bonus. Thunder Jolt has no recoil effect by design.
+• Jump Out can target Active or Benched Pokémon but cannot remove evolution cards. Victory Dance exchanges cards without awarding a Prize; it requires a Knock Out of an opposing Pokémon on the user's previous turn, not the opponent's turn.
+• Playful Partnership is not cumulative with multiple Eevee. Rollout is 40 per heads normally and 50 per heads with an Eevee on the Bench. Joyful Egg counts physical Energy cards, not the amount of Energy they provide.
+• Parental Ignorance prevents effect-driven switching but does not prevent ordinary retreat or mandatory replacement following a Knock Out. It is not immunity to other effects that remove a Pokémon from play. Furious Tantrum receives +50 total from Food and/or Pester Ball, not +50 per Item; Flute independently subtracts 50. Base 110, bonus 160, penalty 60, both 110.
+• Lawn Scythe targets the opposing Active Pokémon. A second discarded card must be Grass Energy, and is optional. Double Slash has a maximum of 100 damage.
+• Serene Beauty requires three functioning copies on the same player's field, including the source. Opponent’s Lapras do not contribute. Basic Water Energy supplies WW while active, but one physical card remains one card when discarded. Submerge transfers selected attached cards after switching, respecting Tool limits. It does not transfer damage counters, Special Conditions or evolution cards.
+• Chansey Chase needs Bench space. Joyful Jump can recover Energy to an eligible Chansey placed onto the Bench this turn or the user's last turn, including via Chansey Chase. If multiple eligible Chansey remain, choose one. If none remain, only deal the printed damage.
+• Deep Sleep uses the actual Asleep Special Condition at the beginning of the owner’s turn while Active, without the normal Sleep Checkup coin flip. Poké Flute removes it normally; Energetic Dance gains +40 that turn and may recover an Item on heads. Ordinary attack restrictions still apply.
+• Equipment references use the future original Snap Trainer cards: Pokémon Food, Pester Ball and Poké Flute. These need matching names and actual play-history tracking in LuckyDex. Multiple uses do not stack these specific conditional damage bonuses.
+• Preserve compatibility with ordinary Pokémon and Energy from other expansions. Test the passive effects, switching restrictions, coin outcomes, attachment transfers, Prize swaps and both player and CPU use.
+END OF BEACH — MAIN POKÉMON
+
+POKÉMON SNAP — TUNNEL
+LUCKYDEX CUSTOM EXPANSION
+Final card design sheet — 9 main Pokémon
+Printable gameplay text follows. National Pokédex numbers are used until final expansion numbering and rarities are assigned. These are single-Prize Pokémon with no Rule Box. The values are design-final for the notebook, subject to eventual whole-set gameplay testing. Special Pikachu Delta Species, ??? variants and Legendary Eggs are separate designs.
+ENERGY KEY: [C] Colourless | [G] Grass | [L] Lightning | [F] Fighting | [M] Metal | [D] Darkness
+A dash in the damage field means no printed damage, not an attack that deals damage equal to 0.
+━━━━━━━━━━━━━━━━━━━━
+#014 KAKUNA
+━━━━━━━━━━━━━━━━━━━━
+Type: Grass
+Stage: Basic
+HP: 80
+Ability — Zip Up
+Once during your turn, you may use 1 of the following effects:
+• If this card is in your hand, put your Active Pokémon and all cards attached to it into your hand. Then, put this card into the Active Spot.
+• If this Pokémon is in the Active Spot and you have a Benched Pokémon, put this Pokémon and all cards attached to it into your hand. Then, switch in 1 of your Benched Pokémon to the Active Spot.
+You can't use more than 1 Zip Up Ability during your turn.
+[G][G] Thread Drop
+Damage: 20
+This attack's damage isn't affected by Weakness or Resistance.
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#050 DIGLETT
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Basic
+HP: 50
+[F] Burrow
+Damage: —
+During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon.
+[F][F] Corkscrew Dig
+Damage: —
+This attack does 40 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Grass ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#051 DUGTRIO
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Stage 1
+Evolves from: Diglett
+HP: 130
+[F][F][F] Magnitude
+Damage: 50+
+This attack does 50 more damage for each Dugtrio on your Bench and 20 more damage for each Diglett on your Bench.
+Weakness: Grass ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#081 MAGNEMITE
+━━━━━━━━━━━━━━━━━━━━
+Type: Lightning
+Stage: Basic
+HP: 60
+Ability — Magnetic Evolution
+Once during your turn, if you have at least 2 other Magnemite in play, you may discard 2 of your other Magnemite and all cards attached to them. If you do, evolve this Pokémon by putting a Magneton from your hand onto it. If you have no Magneton in your hand, search your deck for a Magneton, put it onto this Pokémon to evolve it, then shuffle your deck. You may use this Ability even during your first turn or the turn you put this Pokémon into play.
+[L] Electric Zap
+Damage: 10
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#082 MAGNETON
+━━━━━━━━━━━━━━━━━━━━
+Type: Lightning
+Stage: Stage 1
+Evolves from: Magnemite
+HP: 100
+Ability — Metal Pull
+Once during your turn, you may search your deck for a Basic Metal Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck. You can't use more than 1 Metal Pull Ability during your turn.
+[L][M][C] Floating Spin
+Damage: 90
+You may move any amount of Energy from your Pokémon to your other Pokémon in any way you like.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#093 HAUNTER
+━━━━━━━━━━━━━━━━━━━━
+Type: Darkness
+Stage: Basic
+HP: 90
+Ability — Hidden Orb
+Prevent all damage and the placement of damage counters on this Pokémon by effects of your opponent's cards, except by attacks from your opponent's Active Pokémon.
+[D] Scary Face
+Damage: —
+You may switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, this attack does 20 damage to the new Active Pokémon.
+[D][D][D] Shadow Slash
+Damage: 70
+You may switch this Pokémon with 1 of your Benched Pokémon.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#101 ELECTRODE
+━━━━━━━━━━━━━━━━━━━━
+Type: Lightning
+Stage: Basic
+HP: 90
+Ability — Unstable Charge
+Whenever either player plays a Pokémon Food or Pester Ball card from their hand while this Pokémon is in the Active Spot, after that card's effect, this Pokémon does 120 damage to itself and 120 damage to your opponent's Active Pokémon. (Don't apply Weakness and Resistance for this damage.)
+[L][C][C] Rolling Charge
+Damage: 80
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: None
+━━━━━━━━━━━━━━━━━━━━
+#125 ELECTABUZZ
+━━━━━━━━━━━━━━━━━━━━
+Type: Lightning
+Stage: Basic
+HP: 90
+Ability — Light Up
+If Pinsir Shadow is in play, attacks used by this Pokémon do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).
+[C] Grumpy Mutter
+Damage: 0+
+Search your deck for a Pokémon Food or Fluffruit card, reveal it, and put it into your hand. Then, shuffle your deck. If this Pokémon used Grumpy Mutter during your last turn, this attack does 20 more damage.
+[L][L][C] Thunder Slam
+Damage: 70
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#145 ZAPDOS
+━━━━━━━━━━━━━━━━━━━━
+Type: Lightning
+Stage: Stage 1
+Evolves from: Zapdos's Egg
+HP: 150
+Ability — Legend Call
+You may play this Pokémon from your hand onto your Bench without evolving it. You may also put this Pokémon into play as if it were a Basic Pokémon during setup.
+[L] Electric Generator
+Damage: —
+You may search your deck for a Pinsir Shadow card and put it into play. (Discard the Stadium or Stadiums already in play.) If you do, attach up to 2 Basic Lightning Energy cards from your discard pile to this Pokémon. Then, shuffle your deck.
+[L][L][L][L] Thunderous Explosion
+Damage: 140
+This attack also does 30 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.) Discard 2 Energy from this Pokémon.
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION AND BALANCING NOTES
+Not printed on the Pokémon cards
+━━━━━━━━━━━━━━━━━━━━
+KAKUNA — ZIP UP
+• Two modes: hand to Active, or Active to hand followed by a normal Bench promotion.
+• Shared once-per-turn limit across all copies and both modes. This prevents infinite bouncing and repeated healing of an entire evolution line in a single turn.
+• The incoming Kakuna replaces the old Active without requiring a free Bench slot. Returning an evolved Pokémon returns its entire evolution stack and attached cards to hand. Damage and Special Conditions are cleared normally.
+• The return and placement resolve atomically; do not declare a loss during the intermediate empty Active state. Do not bypass an applicable effect that prevents the old Active from leaving play. Cannot use either mode if there is no legal replacement.
+• Zip Up is explicitly an Ability usable from hand, not a conventional in-play Ability. Apply appropriate existing hand-Ability suppression restrictions, if any. No additional Energy attachment or attack is granted.
+• This is a particularly strong healing/recycling engine for mixed sets; test against evolution-trigger abilities, Prize denial and Special Energy recovery.
+DIGLETT
+• Burrow prevents damage from Basic attackers, not damage counters or non-damage effects. Evolution of the attacker can bypass it. Normal removal of attack effects when Diglett leaves the Active Spot still applies.
+• Corkscrew Dig targets any opposing Pokémon, with normal Weakness and Resistance for an Active target only.
+DUGTRIO
+• Magnitude counts exact underlying Diglett and Dugtrio names on the owner's Bench, once per Pokémon; no opposing Bench or Active contribution. Alternate art shares the normal name. No other species qualifies.
+MAGNEMITE — MAGNETIC EVOLUTION
+• The fusion is an optional alternative evolution route, not a compulsory requirement for normal Magnemite evolution. It can be used on later turns too.
+• Exactly two other allied Magnemite are discarded, with their full attached cards; no Prizes are awarded for this discard. The surviving Magnemite evolves normally and retains its attachments and damage.
+• An evolution target must actually be available before the fusion is committed; if hand has Magneton, use it, otherwise search the deck. Cancel without sacrificing the two Magnemite if no eligible target exists.
+• Must be the correct evolution target. First-turn and newly played Pokémon restrictions are explicitly overridden for this route, but not other unrelated evolution restrictions or Ability suppression.
+• Cross-set Magneton that normally evolves from Magnemite is eligible. The future ??? Magnemite's naming/compatibility must be settled before implementation.
+MAGNETON — METAL PULL
+• Interpreted the requested once-only limitation as one use per player's turn, shared across all copies (not once per game).
+• Printed Metal Pull searches the deck for Basic Metal Energy. Stage 8 provisionally allows the existing Basic Energy supply fallback; audit this against the printed design rather than silently rewriting the card.
+• Floating Spin moves actual attached Energy cards, including legal Special Energy; follow existing attachment restrictions and do not duplicate cards or move Tools. Deck builder must consider both Lightning and Metal requirements.
+HAUNTER — HIDDEN ORB
+• Poison-type inspiration represented by Darkness in the existing modern TCG type system. This was a design decision, not a new Poison Energy type.
+• Hidden Orb blocks opposing non-attack damage and damage-counter placement, including direct damaging Trainer/Ability effects, but not all other effects. Active Pokémon's attacks can still hit a Benched Haunter. Normal Poison/Burn damage during Checkup and self-inflicted damage are not blocked. Suppression disables protection.
+• Scary Face has no damage unless a legal switch succeeds; the 20 damage applies to the new Active Pokémon, with usual Active damage modifiers.
+• No Ghost Orb alternate variant. The developed photograph identifies Haunter; reserve ??? variants for photos Oak fails to identify.
+ELECTRODE — UNSTABLE CHARGE
+• Mandatory trigger when an eligible Item is played by either player and Electrode was Active at that moment. Resolve the Item completely first; if Pester Ball moved Electrode to the Bench, Electrode itself still takes the recoil, and the opposing current Active takes the blast. This preserves the Pester Ball interaction instead of allowing it to evade the explosion by switching Electrode away.
+• No trigger from Fluffruit or Poké Flute unless the design is deliberately revised. The Item must actually have been played, not merely searched or copied.
+• Both damage events form one resolution group before knockout/promotion and Prize handling. No attack damage bonuses, Weakness or Resistance. This is Ability damage, not attack damage or damage-counter placement. Respect applicable Ability-damage protection.
+• If the triggering source is removed from play before the trigger resolves, do not damage a replacement as though it were Electrode. If both players had Active Electrode, resolve both valid triggers with normal simultaneous-effect ordering. Test double knockouts and end-of-game conditions.
+• 120 damage normally knocks out the 90 HP Electrode, but HP boosts or protection can change that. Do not implement an unconditional self-KO. A normal one-Prize trade is intended.
+ELECTABUZZ — LIGHT UP
+• Pinsir Shadow is the final notebook's current Stadium name. Cosmic alternate prints share its card identity/effect.
+• Grumpy Mutter tracks this individual Pokémon's previous-turn attack; repeated uses yield a fixed +20, not cumulative scaling. Light Up also applies to Grumpy Mutter's damage when the attack resolves, even if no previous use. Search is separate from damage.
+• Fluffruit is the existing custom Trainer; verify its exact in-game name when integrating. Both that card and Pokémon Food are deliberately eligible here.
+ZAPDOS — LEGEND CALL
+• The Stage 1 label is intentional. Legend Call provides direct hand-to-Bench entry and starting Active/Bench eligibility during setup; no displacement of an occupied Active Spot. It may be promoted or switched in as normal once in play. Do not make it globally count as a Basic Pokémon for Basic-only search, protection or other effects merely because it can start or be played directly. The setup exception must be supported by the deck builder and CPU.
+• It remains a single-Prize Pokémon, with 150 HP and a powerful attack requiring 4 Lightning Energy. The Stage 1 identity and direct entry need dedicated tests, including Ability suppression and legal starting rosters.
+• Zapdos’s Egg provides the separate hatching reward of 40 damage to every opposing Pokémon. The earlier Energy attachment reward is superseded (Electric Generator retains its own Energy recovery).
+• Electric Generator must obey shared Stadium replacement rules, including both slots if Professor Oak's Discovery is active. It cannot add a second Stadium or play a duplicate already in play. The Energy recovery is conditional on successful Stadium placement; no Energy gain from a failed search or illegal Stadium.
+• Thunderous Explosion hits both players' Benches, as a deliberate interpretation of 'each Benched'. Bench damage is separate from the 140 Active damage, and normal Bench attack protection applies. Discard 2 actual attached Energy cards. Test friendly knockouts and opposing Prize awards.
+• If an existing card with the name Electric Generator creates a conflict, distinguish the Pokémon attack from the Trainer by card kind, not by changing the chosen attack name.
+━━━━━━━━━━━━━━━━━━━━
+FUTURE ??? VARIANTS — DESIGN BRIEF
+━━━━━━━━━━━━━━━━━━━━
+A separate variant category based on photographs that Professor Oak cannot identify in the original game. These are distinct cards, with their own attacks, Abilities and artwork, not merely alternate-art reprints.
+Candidates to verify by taking and submitting the exact photographs:
+• ??? (Supersonic Magnemite) — visual interference before it is calmed.
+• ??? (Concealed Vileplume) — sleeping in the spore cloud.
+• ??? (Camouflaged Porygon) — before Pester Ball reveals it.
+• Additional genuinely unidentified photographs, if encountered.
+Do not include Haunter as a ??? variant if the developed photograph identifies it. A concealed appearance alone is not sufficient. Do not assume every candidate actually receives the question-mark label until Oak's evaluation confirms it.
+Decide printed title versus underlying species identity before implementation. Preserve species/evolution compatibility only where intended (particularly Magnetic Evolution). Ensure alternate identities do not accidentally bypass deck copy limits or create generic ??? synergies unintentionally.
+━━━━━━━━━━━━━━━━━━━━
+BALANCE REFERENCE NOTES
+━━━━━━━━━━━━━━━━━━━━
+Surging Sparks Magneton (100 HP): https://limitlesstcg.com/cards/ssp/59
+Pokémon 151 Electrode (90 HP): https://www.serebii.net/card/pokemoncard151/101.shtml
+Pokémon 151 Haunter (80 HP, Stage 1): https://pokemondatabase.com/card/sets/151/093
+Pokémon 151 Zapdos ex (200 HP, two Prizes): https://limitlesstcg.com/cards/MEW/202
+Hidden encounters reference: https://www.pokemon-france.com/en/guides/snap/disguised-and-hidden-pokemon/
+All nine main Tunnel Pokémon are design-complete and battle-enabled at Stage 13. See the later Egg section for recovered rewards and the register for provisional rarity/numbering.
+
+POKÉMON SNAP — VOLCANO
+LUCKYDEX CUSTOM EXPANSION
+Final card design sheet — 9 main Pokémon
+Printable gameplay text follows. National Pokédex numbers are used until final expansion numbering and rarities are assigned. These are single-Prize Pokémon with no Rule Box. The designs are final for the notebook, subject to whole-set gameplay testing. Legendary Eggs, special variants and Stadium designs are separate.
+ENERGY KEY: [R] Fire | [C] Colourless
+A dash in the damage field means no printed damage.
+━━━━━━━━━━━━━━━━━━━━
+#004 CHARMANDER
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Basic
+HP: 50
+Ability — Synchronised Dance
+If you played a Poké Flute card from your hand during this turn, ignore the damage and effect of this Pokémon's Group Torment attack. Instead, your opponent's Active Pokémon is now Confused. For each of your Pokémon in play that has the Synchronised Dance Ability, discard an Energy from 1 of your opponent's Pokémon.
+[C] Call for Family
+Damage: —
+Search your deck for a Charmander and put it onto your Bench. Then, shuffle your deck.
+[R][C] Group Torment
+Damage: 10+
+This attack does 10 more damage for each Charmander on your Bench.
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#005 CHARMELEON
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Stage 1
+Evolves from: Charmander
+HP: 80
+[R] Jump In
+Damage: —
+If Lava Pool isn't in play, this attack does nothing. Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. If you evolved this Pokémon in this way, put all Basic Fire Energy cards from your discard pile into your deck. Then, shuffle your deck.
+[C][C] Slash
+Damage: 40
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#006 CHARIZARD
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Stage 2
+Evolves from: Charmeleon
+HP: 190
+[R][R][R] Flamethrower
+Damage: 90
+[R][R][R][R][C] Lava Burst
+Damage: 120
+If Lava Pool is in play, this attack also does 40 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#037 VULPIX
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Basic
+HP: 60
+[C] Playful Dance
+Damage: —
+Search your deck for an Item card that has an effect that heals damage from a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+[C] Run Away
+Damage: 10
+Switch this Pokémon with 1 of your Benched Pokémon.
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#058 GROWLITHE
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Basic
+HP: 60
+Ability — Extreme Heat
+Once during your turn, if Lava Pool is in play, you may search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck.
+[R][R] Burning Embers
+Damage: 10
+Flip a coin. If heads, your opponent's Active Pokémon is now Burned.
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#059 ARCANINE
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Stage 1
+Evolves from: Growlithe
+HP: 140
+[C] Howl
+Damage: —
+Put a Supporter card from your discard pile into your hand.
+[R][R][R] Scorched Embers
+Damage: 60
+Your opponent's Active Pokémon is now Burned.
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#078 RAPIDASH
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Basic
+HP: 110
+[C][C] Rear
+Damage: 60
+[R][C][C] Stampede
+Damage: 80
+Discard a Pokémon Tool from your opponent's Active Pokémon.
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#126 MAGMAR
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Basic
+HP: 100
+Ability — Fight for Territory
+When this Pokémon uses Flamethrower, you may choose 1 of your Benched Pokémon instead of your opponent's Active Pokémon as the target of that attack. If you choose a Charmander, instead of doing damage to it, search your deck for a Charmeleon and put it onto that Charmander to evolve it. Then, shuffle your deck. If you choose a Magmar, Knock Out that Magmar instead of doing damage to it.
+[R][R][R] Flamethrower
+Damage: 90
+Discard all Energy from this Pokémon.
+Weakness: Water ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#146 MOLTRES
+━━━━━━━━━━━━━━━━━━━━
+Type: Fire
+Stage: Stage 1
+Evolves from: Moltres's Egg
+HP: 150
+Ability — Legend Call
+You may play this Pokémon from your hand onto your Bench without evolving it. You may also put this Pokémon into play as if it were a Basic Pokémon during setup.
+[R][R][R][R] Fiery Explosion
+Damage: 180
+Discard all Energy from this Pokémon.
+[R][R] Fiery Aftermath
+Damage: 60+
+If this Pokémon used Fiery Explosion during your last turn, this attack does 100 more damage.
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION AND BALANCING NOTES
+Not printed on the Pokémon cards
+━━━━━━━━━━━━━━━━━━━━
+CHARMANDER — SYNCHRONISED DANCE
+• Poké Flute is the revised generic Item that cures the Active Pokémon of all Special Conditions and may be played even when there are none. Record its successful use from hand for the current turn.
+• Synchronised Dance replaces Group Torment's damage and normal effect; it is not a separate free Ability action. The printed [R][C] cost still applies and the attack ends the turn normally. No attack damage, even with damage bonuses. Confusion and Energy discard are attack effects, subject to relevant protection.
+• Count the attacking Charmander and all other allied Pokémon with an active Synchronised Dance Ability. Opposing copies do not count; suppressed Abilities do not contribute. If the attacker's Ability is suppressed, use normal Group Torment.
+• For each qualifying source choose an opposing Pokémon with an attached Energy and discard one actual Energy card. The same target can be chosen repeatedly if it still has eligible Energy. Discard as many as possible if fewer eligible cards exist. Damage counters are not placed by this attack.
+• Normal Group Torment counts only allied Benched Charmander. Call for Family needs a legal free Bench slot and a Charmander in the deck. Ordinary name-based cross-set compatibility applies.
+• This is a potentially powerful Energy-control archetype. Test with three or four copies, repeated Flute recovery and the Energy Zone; preserve the user's idea but revisit the cost or discard ceiling if it produces sustained locks.
+CHARMELEON — JUMP IN
+• Assigned a one-Fire attack cost because none was supplied. Lava Pool is a named Stadium condition, including an eventual equivalent alternate-art print. Without Lava Pool the attack has no effect.
+• Evolution by attack is an explicit alternative to the usual evolution timing; allow a legal target from the deck even on the turn this Charmeleon evolved, subject to other evolution restrictions. Normal attack legality and the planned global first-turn attack rule still apply.
+• Recycle all actual Basic Fire Energy cards from the discard pile, only if evolution succeeds. Special Energy cards are not included. Preserve the attachments and damage of the evolving Pokémon; no Energy is attached by this attack. Perform one final shuffle after the search and any successful recycling, even if the discard contains no eligible cards. A failed search still shuffles, but does not recycle Energy.
+• Any legal card that evolves from this Charmeleon can be found, including compatible cross-set Charizard or Charizard ex. This is intentionally not restricted to the Snap print; review high-powered cross-era combinations during testing.
+CHARIZARD — LAVA BURST
+• Flamethrower is deliberately a plain 90-damage attack with no discard cost or secondary effect, unlike Magmar's identically named attack.
+• Lava Burst deals 120 to the opposing Active and, only with Lava Pool present, 40 damage to every Benched Pokémon on both sides. Resolve as a single attack group before KO/promotion; apply normal Bench damage protection and no Bench Weakness/Resistance. Friendly knockouts award Prizes to the opponent as normal.
+• Retained the requested damage and five-Energy cost. 190 HP is chosen near the top of the requested range because this is a fully evolved, single-Prize Pokémon. Monitor whether the costly attack is worthwhile without additional Fire acceleration.
+VULPIX — PLAYFUL DANCE
+• A healing Item is an Item with a printed gameplay effect that heals damage from a Pokémon, regardless of its name. Eligible examples include Pokémon Food, Fluffruit, Potion and conditional healing Items. Do not include Supporters, Stadiums, Tools, or pure Special Condition cures such as Poké Flute unless they also heal damage and are Items.
+• Use effect metadata rather than a fragile name-only list, with explicit mappings for relevant historical cards. Finding an Item is not the same as playing it; search does not trigger effects such as Unstable Charge.
+• Run Away is mandatory switching if a legal Benched Pokémon is available; the 10 damage still happens if there is no legal switch.
+GROWLITHE — EXTREME HEAT
+• Searches a legal evolution from the deck once during the owner's turn while Lava Pool is in play. Unlike Magnetic Evolution, the ability has no explicit first-turn or newly played Pokémon exception; normal evolution timing applies. This was a conservative interpretation of the unspecified timing.
+• Can use compatible Arcanine prints from other expansions, including ex where normally legal. Does not require the evolution card to be in hand. Does not end the turn. Normal Ability suppression and evolution restrictions apply.
+• Check Lava Pool through shared Stadium detection. Lava Pool is an environmental Stadium, not a Pokémon Sign; see its completed effect below.
+ARCANINE / RAPIDASH
+• Howl recovers a Supporter but does not play it or bypass the one-Supporter-per-turn rule. Scorched Embers always Burns if the target is eligible; no coin flip. Keep the printed 60 damage, with attack efficiency a future balance check given the high Energy cost.
+• Rapidash is intentionally Basic because Ponyta was absent from the original Snap. Rear and Stampede keep the requested damage and costs. Stampede removes a Tool after damage, unlike effects that explicitly remove a Tool before calculating damage.
+MAGMAR — FIGHT FOR TERRITORY
+• Flamethrower normally targets the opposing Active Pokémon, but when the Ability is active the player can instead choose an allied Benched Pokémon. Only one target is affected. If the alternate target is neither Charmander nor Magmar, deal the printed 90 damage to it without Weakness/Resistance, subject to Bench damage protection. Do not hit the opposing Active as well.
+• On a Benched Charmander target, replace the damage with evolution from the deck to Charmeleon; do not inflict 90 damage and then attempt evolution. If the search cannot find an eligible Charmeleon, no evolution occurs and the attack still discards all Energy from the attacking Magmar. The special evolution route may bypass normal evolution timing, but not explicit other prohibitions. A Charmeleon evolved from deck does not trigger effects that specifically require evolution from hand.
+• On a Benched Magmar target, replace damage with an explicit effect knockout. No Weakness/Resistance or damage counters. Opponent receives the appropriate Prize(s); do not classify it as attack-damage KO. This deliberate self-sacrifice is optional and is distinct from ordinary damage to other allied targets.
+• All attached Energy is discarded from the attacking Magmar in every mode, even if a special effect fails or a target is protected. Do not discard Energy from the target instead. Apply normal effect resolution, KO and promotion ordering; no new attack allowed after a friendly evolution.
+• This is an unusual target-selection Ability. CPU should favour useful Charmander evolution, normal opposing damage and only intentional allied sacrifice when a meaningful benefit exists. Deck builder must recognise Charmander/Charmeleon support and Fire requirements. Avoid accidental friendly knockouts in automated play.
+MOLTRES — LEGEND CALL
+• Exact same entry/setup rule as the Tunnel Zapdos design. Stage 1 remains its printed stage; it is not globally a Basic Pokémon for other card effects. It may enter the Bench directly from hand and may start Active or Benched in setup; it cannot replace an occupied Active Spot simply by playing from hand.
+• Moltres's Egg is an alternative evolution/hatching route; use Searing Heat in the later Legendary Eggs section.
+• Fiery Explosion discards every attached Energy card, not just four Fire Energy. Fiery Aftermath checks this individual Moltres's attack history from the player's immediately preceding turn. If Fiery Explosion was used, deal 160 damage total; otherwise 60. The printed two-Fire cost still must be paid. The bonus is not cumulative.
+• Weakness/Resistance follow the bird-style convention used for the prior Zapdos design. Moltres is a Fire attacker with Lightning Weakness and Fighting Resistance rather than the ordinary Fire-type Water Weakness. This is an assigned design decision, not a new type rule.
+• The high cost of Explosion followed by full discard makes Aftermath difficult without Energy recovery. This is intentional; test with the Egg and Fire support before adjusting. Do not grant free Energy to make the follow-up happen.
+━━━━━━━━━━━━━━━━━━━━
+VOLCANO SUPPORT — OUTSTANDING DESIGNS
+━━━━━━━━━━━━━━━━━━━━
+Lava Pool — Stadium
+• Confirmed named support condition for Charmeleon, Charizard and Growlithe.
+• Potential interaction with Moltres's Egg.
+• General Stadium effect is now recovered and implemented: see environmental Stadiums below. Koffing Smoke remains Volcano’s Fire-supporting Sign.
+Moltres's Egg — Legendary Egg
+• Intended hatching condition: volcanic heat / entry into lava.
+• Specific trigger and hatching reward remain open. Keep the Egg mechanic consistent across Articuno, Zapdos and Moltres while allowing unique rewards.
+Fighting Magmar variant — optional separate design
+• The regular Magmar already includes the territory and Charmander interactions. Only add a separate variant if it has a distinct mechanical reason to exist.
+━━━━━━━━━━━━━━━━━━━━
+BALANCE REFERENCES
+━━━━━━━━━━━━━━━━━━━━
+Pokémon 151 Magmar (90 HP): https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sv3pt5/126/
+Pokémon 151 Moltres (120 HP): https://www.serebii.net/card/pokemoncard151/146.shtml
+The nine Snap designs intentionally differ from ordinary printed Pokémon because of their encounter-inspired mechanics.  All nine main Volcano Pokémon are battle-enabled at Stage 13. See the environmental Stadium and Egg sections for later designs.
+
+POKÉMON SNAP — RIVER
+LUCKYDEX CUSTOM EXPANSION
+Final card design sheet — 10 main Pokémon (revised)
+Printable gameplay text follows. National Pokédex numbers are used until final expansion numbering and rarities are assigned. These are single-Prize Pokémon with no Rule Box. All ten River designs are ready for the card maker, subject to whole-set testing. The shared Mystery Pokémon (???) rule and Porygon design are approved.
+ENERGY KEY: [G] Grass | [W] Water | [D] Darkness | [C] Colourless
+[0] means no Energy required. A dash in the damage field means no printed damage.
+━━━━━━━━━━━━━━━━━━━━
+#001 BULBASAUR
+━━━━━━━━━━━━━━━━━━━━
+Type: Grass
+Stage: Basic
+HP: 70
+[C] Hide Away
+Damage: —
+Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks. If Fallen Logs is in play, don't flip a coin and apply this effect instead.
+[G][G] Vine Whip
+Damage: 30
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#011 METAPOD
+━━━━━━━━━━━━━━━━━━━━
+Type: Grass
+Stage: Basic
+HP: 90
+Ability — Obstruction
+If you played a Pester Ball card from your hand during your turn, prevent all damage done to your Benched Pokémon during that turn and during your opponent's next turn.
+[G][C] Thread Bash
+Damage: —
+This attack does 40 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#045 VILEPLUME
+━━━━━━━━━━━━━━━━━━━━
+Type: Darkness
+Stage: Basic
+HP: 110
+Ability — Floral Dance
+Once during your turn, if you played a Poké Flute card from your hand during this turn, you may heal 30 damage from each of your Grass Pokémon.
+[G][G][G] Petal Dance
+Damage: 90
+Move all Grass Energy from this Pokémon to your Benched Pokémon in any way you like.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#054 PSYDUCK
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 60
+[W] Sink
+Damage: —
+Draw a card.
+[W][W][C] Water Launch
+Damage: 50+
+If this Pokémon used Sink during your last turn, this attack does 20 more damage.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#060 POLIWAG
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 50
+[W][W] Water Cannonball
+Damage: 20×
+Flip a coin for each Poliwag in play (both yours and your opponent's). This attack does 20 damage for each heads.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#079 SLOWPOKE
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 60
+Ability — Slow Shuffle
+As long as this Pokémon is in the Active Spot, each player can't play more than 1 card from their hand during their turn.
+[W] Tail Fishing
+Damage: —
+Search your deck for a Shellder and a Slowbro that evolves from this Pokémon. If you find both cards, discard that Shellder and put that Slowbro onto this Pokémon to evolve it. Then, shuffle your deck.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#080 SLOWBRO
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Stage 1
+Evolves from: Slowpoke
+HP: 130
+Ability — Shell Protection
+During your opponent's turn immediately after the turn you evolved this Pokémon, this Pokémon takes 60 less damage from attacks from your opponent's Active Pokémon (after applying Weakness and Resistance).
+[W][C][C] Tail Slam
+Damage: 80
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#090 SHELLDER
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 40
+[0] Water Dip
+Damage: —
+Choose either player. Move a Water Energy from 1 of that player's Pokémon to another of their Pokémon.
+[W] Water Spit
+Damage: 10
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#091 CLOYSTER
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Stage 1
+Evolves from: Shellder
+HP: 110
+Ability — Exoskeleton
+This Pokémon takes 40 less damage from all sources (after applying Weakness and Resistance).
+[W][W] Splash
+Damage: —
+Flip 3 coins. For each heads, put a Basic Water Energy card from your discard pile into your deck. Then, shuffle your deck. During your next turn, this Pokémon can't use Splash.
+[W][W][C] Shell Clamp
+Damage: 100
+During your opponent's next turn, this Pokémon has no Exoskeleton Ability.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#137 PORYGON
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 80
+Ability — Pattern Recognition
+Attacks used by your Mystery Pokémon do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). The effect of Pattern Recognition doesn't stack.
+[C][C] Camouflage Explosion
+Damage: 30+
+This attack does 30 more damage for each Mystery Pokémon on your Bench.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+Artwork: Revealed Porygon, not the camouflaged form. The latter is a separate ??? candidate.
+━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION AND BALANCING NOTES (NOT CARD TEXT)
+━━━━━━━━━━━━━━━━━━━━
+BULBASAUR — HIDE AWAY
+• A no-damage attack. Successful coin flip or Fallen Logs in either Stadium slot creates self-protection against attack damage during the next opposing turn, not against all attack effects or damage-counter placement. Do not roll a coin with Fallen Logs present. Check the Stadium at attack resolution; removal later does not retroactively cancel the granted protection.
+• Fallen Logs is a separate Stadium to be designed. No general effect is decided here. Ordinary switching/evolution rules for clearing attack effects apply.
+METAPOD — OBSTRUCTION
+• Metapod is Basic because Caterpie is absent from original Snap.
+• User specified protection 'this turn'. Expanded explicitly to the remainder of the player's turn AND the next opponent's turn so that the protection actually helps against opposing attacks. This also preserves protection from allied attacks such as Charizard's Lava Burst during the player's turn.
+• Passive protection is available while an unsuppressed Obstruction source is in play. Multiple sources do not multiply protection. Track successful Pester Ball play from hand by the controller, not mere search, discard or an opponent's Pester Ball. Protect all allied Benched Pokémon from damage (including allied damage and non-attack direct damage) but not effects that place or move damage counters, Special Conditions or effect knockouts. Check suppression and source presence when damage resolves.
+• Thread Bash can target any one opposing Pokémon; normal Active Weakness and Resistance apply, no Bench Weakness or Resistance. Respect applicable Bench damage protection.
+VILEPLUME — FLORAL DANCE / PETAL DANCE
+• Modern TCG convention: Poison-type design represented by Darkness, but attack costs remain Grass. Fighting Weakness assigned. Deck builder must support Grass Energy even in a Darkness deck and recognise Grass healing targets.
+• Once per turn per Vileplume; multiple unsuppressed copies may activate separately. Playing multiple Flutes does not reset the once-per-turn usage. Heal Grass Pokémon on either allied field position; Vileplume itself is Darkness, so it does not automatically heal itself. A dual-type Grass Pokémon qualifies.
+• Petal Dance moves all attached Grass-providing Energy cards to legal allied Bench recipients if possible. The player chooses distribution; cannot move partial units of an Energy card. If none can legally receive an Energy, keep it attached. No extra attack or normal attachment consumed. Do not move non-Grass Energy cards or discard them. Basic and eligible Special Energy are allowed because the printed text specifies Grass Energy, not Basic Grass Energy.
+PSYDUCK / POLIWAG
+• Water Launch checks this individual Psyduck's attack history during the immediately preceding own turn. 70 total when qualified, no stacking or cross-copy history.
+• Poliwag counts itself and all Poliwag on both sides, including other expansion prints with the exact name. Flip once for each source. No extra damage outside the printed formula. Four allied Poliwag alone yield a maximum of 80 and expected damage of 40; opposing copies also contribute.
+SLOWPOKE — SLOW SHUFFLE
+• Retains the user's broad one-card limit, NOT an Item-only or Trainer-only limitation. Counts voluntarily playing cards from hand: Bench a Pokémon, evolve from hand, play a Trainer, or attach an Energy from hand. The first player still follows the game's normal opening rules. Drawing, discarding, retreating, attacking, activating an Ability, playing a card directly from the deck, and effects moving cards without playing them from hand do not themselves consume the allowance. Mandatory effect resolution is never interrupted by the limit; if an effect explicitly instructs play from hand, finish the already resolving effect. No retroactive undo if Slowpoke arrives after several cards have been played.
+• Maintain each player's count of cards played from hand throughout each own turn even before Slowpoke becomes Active. While an unsuppressed Active Slowpoke is on either side, prevent additional voluntary hand plays once that count reaches one. Both Active Slowpoke copies do not make the limit more restrictive. When no qualifying source remains, normal hand-play rules resume immediately. Energy generated by LuckyDex's Zone is not a card played from hand and is unaffected.
+• WARNING: this is a very strong symmetrical control effect. A first-turn Slowpoke may substantially impede opponent setup. Test first-player setup, retreat, switching, Ability suppression and lock mirrors. If oppressive, the recommended fallback is a limit of one Trainer card per turn (explicitly including Items, Tools, Supporters and Stadiums), rather than all hand plays. That fallback is NOT applied to the printable version.
+• Tail Fishing assigned one Water Energy, as cost was unspecified. Both Shellder and a compatible Slowbro must be found in the deck before discarding the Shellder and evolving. If one is missing, no discard/evolution, but shuffle. The attack is a special evolution route, bypasses ordinary evolution timing when legally attacking, and does not consume a Shellder already in play. A normal evolution from hand remains possible without Shellder. No extra attack on evolving. Existing compatible cross-set Slowbro are eligible; effects requiring evolution from hand do not trigger.
+SLOWBRO — SHELL PROTECTION
+• The phrase 'evolved that turn' was interpreted as protecting against the opponent's next turn immediately after Slowbro evolves on its owner's turn. Otherwise the effect would expire before the opponent could normally attack. Applies whether evolved by Tail Fishing, from hand or another legal evolution effect. Does not persist into later opposing turns. Only damage from opposing Active Pokémon's attacks; damage counters and effect KOs are unaffected. Ability suppression disables protection. No passive permanent shield.
+SHELLDER — WATER DIP
+• Zero Energy attack; still ends the turn and obeys ordinary opening-turn and attack restrictions. Moves exactly one physical attached Energy card providing Water Energy, not an abstract unit of Energy. Basic or eligible Special Energy can qualify. Source and recipient must be distinct, in play, and the Energy must be legally movable to the destination.
+• Choose one side only: move Energy between two of your own Pokémon, or between two of your opponent's Pokémon. Never transfer Energy between players. Respect relevant attack-effect protection and attachment restrictions. If there is no legal pair on either side, the attack does nothing. The player using Water Dip chooses the side, source Energy and recipient.
+• Water Dip is not an Ability, so cannot be repeated in the same turn. Low 40 HP and the need to spend the attack balance its disruption.
+CLOYSTER — EXOSKELETON
+• Deliberately selected 110 HP to compensate for persistent 40 damage reduction. This applies to actual damage from all sources, including attack damage, recoil and direct damage from Trainer or Ability effects, never below zero. It does not protect against effects placing or moving damage counters (including normal Poison/Burn damage counters during Checkup), HP loss or effect KOs. Apply W/R only when normally applicable; then apply reduction. Multiple copies only protect themselves. Respect Ability suppression and any effects ignoring defensive effects.
+• Splash counts heads, recovers up to that many actual Basic Water Energy cards if available, and shuffles once. Restricts the named attack on the next own turn, not all attacks.
+• Shell Clamp assigned [W][W][C] and 100 damage because cost was unspecified. Its drawback disables Exoskeleton during the next opponent's turn. Does not disable unrelated Abilities or other Cloyster. No stacking. Check edge timing around Pokémon Checkup and switching; the disabled interval is the opponent's actual turn, not the adjacent Checkups. The attack-created self-effect clears on ordinary switching/evolution, unless global rules specify otherwise; review any exploit during testing.
+PORYGON / MYSTERY POKÉMON — APPROVED DESIGN
+• Agreed uniform rule: every qualifying ??? is a Basic Pokémon, not a Trainer. This gives all mystery forms HP, attacks and Abilities, enables Bench interactions and lets Porygon recognise them. The cards are distinct from their normal revealed species. They need not transform unless their own effect says so.
+• A visible card name such as '??? — Camouflage', '??? — Supersonic', or another distinct encounter name is preferred. A shared Mystery Pokémon designation in card metadata and printed rule text allows group synergy without treating every ??? as the same name for the deck's normal per-name copy limit. Use unique encounter names and card IDs; do not silently share the normal species' evolution/name compatibility. Decide the visual label and rule-box presentation before making the art. Mystery classification is not a multi-Prize Rule Box by default.
+• Only use variants that Professor Oak actually fails to identify in developed photographs. Verify the initial Magnemite, Vileplume and Porygon candidates using actual game captures; Haunter does not qualify under the user's stated rule. No claim is made that every hidden pose is unidentified.
+• Porygon Ability Pattern Recognition gives a non-stacking +20 to allied Mystery Pokémon's attack damage against opposing Active. Porygon itself is ordinary, not Mystery. Camouflage Explosion rewards allied Mystery Bench slots at +30 each, with no mandatory discard. Retains user's requested camo theme without sacrificing a Pokémon or turning all mystery encounters into Items. The user has approved this design and the shared Mystery Pokémon category.
+• Camouflage as a separate generic Trainer is still optional. Avoid duplicating the same encounter unless it has a distinct role. No final effect assigned.
+━━━━━━━━━━━━━━━━━━━━
+RIVER SUPPORT — OUTSTANDING DESIGNS
+━━━━━━━━━━━━━━━━━━━━
+Fallen Logs — Stadium
+• Enables guaranteed Hide Away on Bulbasaur.
+• General effect remains undecided. Distinct from Cubone Tree, the River Grass-supporting Pokémon Sign.
+Poké Flute — Item (already agreed)
+• Your Active Pokémon recovers from all Special Conditions.
+• Must remain playable even if none are present, to enable Floral Dance, Pikachu, Charmander, Jynx and other musical interactions.
+Pester Ball — Item (previous proposed design)
+• Existing opponent switching and Energy discard concept. Obstruction checks successful play from hand.
+Mystery Pokémon designation — agreed
+• All ??? variants are Basic Pokémon with distinct encounter names and common Mystery Pokémon metadata.
+• Porygon text approved; individual variant designs remain open.
+━━━━━━━━━━━━━━━━━━━━
+BALANCE REFERENCES
+━━━━━━━━━━━━━━━━━━━━
+Pokémon 151 Shellder (70 HP): https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sv3pt5/90
+Pokémon 151 Cloyster (130 HP): https://asia.pokemon-card.com/sg/card-search/detail/10140/
+Journey Together Metapod (90 HP) and Butterfree (120 HP): https://pully.co.uk/play/sets/journey-together/
+Eiscue, example of Basic attack damage prevention: https://asia.pokemon-card.com/sg/card-search/detail/1621/
+Design progress: Beach 11 + Tunnel 9 + Volcano 9 + River 10 = 39 of 63 main species drafted, including approved Porygon.  Rarity, final numbering, Fallen Logs, individual Mystery Pokémon designs, and whole-set balance testing remain pending.
+
+POKÉMON SNAP — CAVE
+LUCKYDEX CUSTOM EXPANSION
+Final card design sheet — 10 main Pokémon + 1 Trainer Item
+Printable gameplay text follows. National Pokédex numbers are used until final set numbering and rarities are assigned. These are single-Prize Pokémon without Rule Boxes. The designs are ready for the notebook and card maker, subject to whole-set gameplay testing. Reflecting Pool, Legendary Eggs and Mystery Pokémon variants will be designed separately.
+ENERGY KEY: [G] Grass | [W] Water | [P] Psychic | [D] Darkness | [C] Colourless
+A dash in the damage field means no printed damage.
+━━━━━━━━━━━━━━━━━━━━
+#039 JIGGLYPUFF
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 80
+Ability — Jigglypuff Rescue
+Once during your turn, if you played a Koffing's Torment card from your hand during this turn, you may search your deck for a Jigglypuff and put it onto your Bench. Then, shuffle your deck. You can't use more than 1 Jigglypuff Rescue Ability each turn.
+[C][C][C] Jigglypuff on Stage
+Damage: 40+
+If you have at least 1 other Pokémon on your Bench that has the Jigglypuff on Stage attack, your opponent's Active Pokémon is now Asleep. If you have at least 2 other Pokémon on your Bench that have that attack, this attack also does 40 more damage.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#041 ZUBAT
+━━━━━━━━━━━━━━━━━━━━
+Type: Darkness
+Stage: Basic
+HP: 50
+[C] Fast Flap
+Damage: 20
+[C][C] Carry Away
+Damage: —
+Flip a coin for each Zubat you have in play. For each heads, you may choose either player and do 1 of the following:
+• Switch the positions of 2 of that player's Pokémon in play.
+• Move an Energy or Pokémon Tool card attached to 1 of that player's Pokémon to another of their Pokémon that can have that card attached.
+• Evolution cards cannot be moved separately. Carry Away must never devolve a Pokémon.
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#070 WEEPINBELL
+━━━━━━━━━━━━━━━━━━━━
+Type: Grass
+Stage: Basic
+HP: 80
+Ability — Precarious Perch
+Once during your turn, if you played a Pester Ball, Pokémon Food, or Fluffruit card from your hand during this turn, you may search your deck for a Victreebel that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck. (You can't use this Ability during your first turn or the turn this Pokémon was put into play.)
+[G][G][C] Spit Up
+Damage: 60
+If Reflecting Pool is in play, apply Weakness and Resistance for this attack as if this Pokémon were a Water Pokémon. Otherwise, your opponent's Active Pokémon is now Poisoned.
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#071 VICTREEBEL
+━━━━━━━━━━━━━━━━━━━━
+Type: Grass
+Stage: Stage 1
+Evolves from: Weepinbell
+HP: 120
+[C][C] Deafening Screech
+Damage: —
+During your opponent's next turn, they can't evolve any of their Pokémon.
+[G][G][G] Vine Lash
+Damage: 120
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#088 GRIMER
+━━━━━━━━━━━━━━━━━━━━
+Type: Darkness
+Stage: Basic
+HP: 70
+Ability — Pester Reaction
+Once during your turn, if you played a Pester Ball card from your hand during this turn, you may evolve this Pokémon with a Muk card from your hand. You may use this Ability during your first turn or the turn this Pokémon was put into play.
+[D] Shrink Down
+Damage: —
+Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.
+[D][D] Poison Latch
+Damage: 20
+Your opponent's Active Pokémon is now Poisoned.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#089 MUK
+━━━━━━━━━━━━━━━━━━━━
+Type: Darkness
+Stage: Stage 1
+Evolves from: Grimer
+HP: 120
+[D][D][D] Corrosive Grab
+Damage: 20
+Choose an Energy or Pokémon Tool card attached to 1 of your opponent's Pokémon and put it in the Lost Zone.
+[D][D][D] Toxic Cloud
+Damage: —
+Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 5 damage counters on that Pokémon instead of 1.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#109 KOFFING
+━━━━━━━━━━━━━━━━━━━━
+Type: Darkness
+Stage: Basic
+HP: 70
+[C][C] Noxious Release
+Damage: —
+Discard a card from your hand and 1 or more Darkness Energy cards from this Pokémon. If you can't discard cards in this way, this attack does nothing. Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 1 additional damage counter on that Pokémon for each Darkness Energy card you discarded in this way.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#124 JYNX
+━━━━━━━━━━━━━━━━━━━━
+Type: Psychic
+Stage: Basic
+HP: 80
+[P] Frozen Melody
+Damage: —
+If you played a Poké Flute card from your hand during this turn, you may choose 1 of your Benched Articuno's Eggs and evolve it with an Articuno card from your hand or deck that evolves from that Pokémon. If you searched your deck in this way, shuffle your deck.
+[W][W] Frost Breath
+Damage: 40
+Your opponent's Active Pokémon is now Paralyzed.
+Weakness: Darkness ×2
+Resistance: Fighting −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#132 DITTO
+━━━━━━━━━━━━━━━━━━━━
+Type: Colourless
+Stage: Basic
+HP: 60
+[C] Patchy Transformation
+Damage: —
+Choose 1 other Pokémon in play (either yours or your opponent's). Until this Pokémon leaves the Active Spot, it has the chosen Pokémon's printed maximum HP, attacks, Abilities, and Retreat Cost instead of its own. This Pokémon's name, type, Weakness, Resistance, Evolution Stage, and Prize value don't change.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#144 ARTICUNO
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Stage 1
+Evolves from: Articuno's Egg
+HP: 150
+Ability — Legend Call
+You may play this Pokémon from your hand onto your Bench without evolving it. You may also put this Pokémon into play as if it were a Basic Pokémon during setup.
+[W][W][W] Frozen Majesty
+Damage: 90+
+If this Pokémon evolved from Articuno's Egg using Frozen Melody, this attack does 60 more damage, and your opponent's Active Pokémon is now Paralyzed.
+Weakness: Lightning ×2
+Resistance: Fighting −30
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+TRAINER — KOFFING'S TORMENT
+━━━━━━━━━━━━━━━━━━━━
+Category: Item
+Artwork: Koffing pursuing Jigglypuff in the Cave.
+You can use this card only if you discard another card from your hand. Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.
+Item rule:
+You may play any number of Item cards during your turn.
+━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION AND BALANCING NOTES
+Not printed on the cards
+━━━━━━━━━━━━━━━━━━━━
+JIGGLYPUFF — JIGGLYPUFF RESCUE / ON STAGE
+• The show is cumulative: no supporting singer = 40 damage; one = 40 plus Sleep; at least two = 80 plus Sleep. A third supporting singer does not grant another damage bonus. Only other Pokémon with this attack on your Bench qualify, matching the user's intended named attack synergy.
+• Rescue is an optional Ability with a shared once-per-turn limit across all copies. It cannot chain through freshly recruited Jigglypuff to fill the Bench from a single Item. A free Bench slot and eligible card are required. Track successful play of Koffing's Torment from hand that turn.
+• No separate Jigglypuff/Koffing TAG TEAM is required; their shared Trainer replaces that proposal.
+ZUBAT — CARRY AWAY
+• Each heads grants one optional legal movement. The player using Carry Away chooses the side and movement each time; different heads can affect different sides. No cards cross between opposing sides. One Zubat grants one flip, four Zubat grant four flips.
+• Swapping positions moves whole Pokémon stacks with their damage counters, attachments and applicable effects, rather than separating the Basic card from its evolution. Usual Active switching and Special Condition rules apply. Benched positions may also be rearranged. Respect applicable effects that prohibit forced switching.
+• Energy and Tool moves preserve the actual card, including Special Energy, Technical Machines and Spirit Links. Respect valid recipient restrictions and attachment limits; do not replace an existing Tool unless another effect permits it. Any legacy attached card category that is movable and has a legal destination should be supported by the same movement handler; the printed Energy/Tool wording covers the named examples.
+• USER CORRECTION (latest): NO DEVOLUTION. Never move or remove an Evolution card independently, move a top Evolution onto a different stack, or separate any part of an evolution stack. Move complete Pokémon stacks and legal attached cards only. Apply ordinary switching rules; add regression tests proving both stacks remain intact.
+• No transfers between players or movement of cards in hand, discard, deck, Prizes, shared Stadium, Energy Zone, markers or counters. Whole Pokémon stacks retain their own damage and attachments when their positions change, subject to ordinary switching rules.
+• This is a high-priority interactive UI and CPU test case. Test multi-step selection, cancellation of unused moves, valid destinations, automatic effects, knockouts and attachments that change HP. Starting HP kept at 50 because the effect is so powerful.
+WEEPINBELL — PRECARIOUS PERCH / SPIT UP
+• Ability name selected to reflect its precarious position beside the pool. The three eligible Items are deliberately interchangeable triggers. The evolution is optional, from deck, and retains normal evolution timing, matching Growlithe's Extreme Heat precedent. The Ability does not consume an attack.
+• Confirm the exact existing Fluffruit card name when integrating.
+• Reflecting Pool changes only the damage type of Spit Up to Water for Weakness and Resistance. Weepinbell stays Grass for deck construction, Energy cost, targeting, type-dependent support and other effects. With the Stadium, Spit Up does not Poison; without it, the attack uses its normal Grass damage and Poisons. Reflecting Pool's general Stadium effect is not yet designed.
+VICTREEBEL — DEAFENING SCREECH
+• Applies to the opposing player for their next turn, not merely their current Active Pokémon. Covers evolution from hand, Trainer cards, Abilities and attacks unless an effect explicitly overrides the lock. Switching the defending Pokémon does not remove this player-level restriction. Direct placement of a Stage 1 without evolving (Legend Call) is not evolution.
+GRIMER — PESTER REACTION
+• 70 HP chosen because no range was supplied. Pester Ball enables the evolution Ability; Muk comes from hand rather than the deck, since a deck search was not requested. The Ability explicitly permits evolution on your first turn or the turn Grimer enters play. This timing exception is a design decision made to give Pester Reaction a genuine advantage over ordinary hand evolution. It does not override other effects that prohibit evolution, such as Deafening Screech.
+• Shrink Down protects Grimer during the next opponent's turn from attack damage, not damage counters or other attack effects.
+MUK / KOFFING — POISON AND LOST ZONE
+• Corrosive Grab chooses an attached Energy or Tool on any opposing Pokémon. Evolution cards are not attached cards for this effect. The target goes to its owner's Lost Zone, not discard, and is not recoverable by normal discard recovery. No valid attached card does not prevent the 20 damage.
+• Toxic Cloud replaces the normal Poison rate with 5 damage counters at each Checkup. Noxious Release sets Poison to 1 plus the number of Darkness Energy cards actually discarded. Neither is a separate damage attack, nor a permanent increase to all future Poison on the target. Replacing or clearing Poison resets its associated rate. Existing additional Poison modifiers apply according to the shared engine rules; don't stack the old and new base rate.
+• Noxious Release requires both a separate hand card and at least one attached Darkness-providing Energy card. Select the Energy cards to discard; count physical cards, not the number of Darkness Energy units provided. Cannot resolve the Poison effect with partial payment. The 2 Colourless attack requirement must be met before paying the discard effect.
+JYNX / ARTICUNO — LEGENDARY EGG
+• Frozen Melody given a cost of one Psychic Energy. It may hatch one allied Benched Articuno's Egg from hand or deck. The attack itself is the special evolution permission and does not consume a second attack. No successful hatch means no Frozen Melody bonus later.
+• Articuno has exactly the same Legend Call wording as the prior Zapdos and Moltres designs: direct hand-to-Bench entry and Basic-like starting eligibility without making it a Basic for other effects. Stage 1 and one Prize are retained. No displacement of an occupied Active Spot.
+• Frozen Melody sets a marker on the specific newly evolved Articuno. Frozen Majesty remains 150 damage plus guaranteed Paralysis for that Pokémon while it remains in that evolved form in play. It is 90 damage with no Paralysis if it entered through Legend Call or any other hatching method. Switching to the Bench does not clear the marker. Leaving play or devolving does. A Ditto copying the attack does not inherit this marker.
+• Articuno’s Egg grants its separate Freeze Burn hatching reward under the later Egg design. Frozen Melody adds its specific persistent Frozen Majesty marker; Jynx is not required for ordinary Egg evolution. No extra Energy reward is approved.
+• Both Frost Breath and the hatched Frozen Majesty can repeatedly Paralyze at their printed costs. Test carefully with switching restrictions, Energy acceleration and cross-set cards; the costs and effects were retained as requested. If it becomes an oppressive lock, consider a next-turn attack restriction rather than removing the thematic hatching reward.
+DITTO — PATCHY TRANSFORMATION
+• The attack can copy any other Pokémon in play, including opposing Pokémon and Rule Box Pokémon. Ditto stays a single-Prize Basic Colourless Pokémon with its original name, Weakness and Resistance. It does not inherit a Rule Box, type, evolution status, attached cards, existing damage, special conditions, once-per-game resources or temporary effects.
+• Copy the selected card's printed HP, attacks, Abilities and Retreat Cost as a snapshot, not continually changing values. Copying a transformed Ditto uses its underlying printed card, not a nested transformation state. Copied attacks still require their printed Energy costs and obey their ordinary conditions. Ability suppression applies to the copied Abilities as normal. Shared once-per-turn and once-per-game limits remain shared; transformation does not refresh them.
+• Transformation lasts until Ditto leaves the Active Spot (including retreat, switching, return to hand or knockout). It then restores its original printed values. Keep damage counters throughout, so reverting to 60 HP can cause a knockout. The new HP is not a heal. Resolve HP changes and knockouts using the engine's normal ordering. This duration was chosen as a balancing safeguard and is not specified in the original design brief; review if the user wants persistent transformation instead.
+• Copying 300+ HP multi-Prize Pokémon as a one-Prize attacker is a major mixed-set balance risk. Retaining the original type and Energy requirements, spending an attack to transform, and resetting on leaving Active provide counterplay. Further restrictions only if actual testing demonstrates a problem.
+• Proposed separate Mystery Pokémon: ??? — Mid-Transformation. If the original developed photograph is genuinely unidentified by Oak, design a Basic Mystery Pokémon that can evolve into any Stage 1 or Stage 2. This is not an Ability on normal Ditto. Decide evolution timing, Rule Box eligibility and Prize rules for the Mystery variant separately; don't silently import those rules into the base card. Its eligibility is pending the user's screenshot test.
+KOFFING'S TORMENT
+• Item, not TAG TEAM. Discard another hand card as the cost. The user of the Item chooses their own replacement; the opponent chooses theirs. Both players must have a legal switch available before playing the Item; no discard payment if the card cannot be played. Respect existing forced-switch protections. This is not a gust effect that allows choosing the opponent's replacement.
+• Track successful play from hand for Jigglypuff Rescue; no Koffing or Jigglypuff in play is required to use the Item itself. This lets it work as a generic switching Item in mixed sets.
+━━━━━━━━━━━━━━━━━━━━
+DESIGN DECISIONS STILL TO REVIEW
+━━━━━━━━━━━━━━━━━━━━
+• Grimer's Pester Reaction permits early evolution from hand. Review the chosen timing exception during balance testing.
+• Carry Away's broad in-play movement needs a dedicated legal-movement selector, not a generic arbitrary card drag system.
+• Ditto's Active-only transformation duration and one-Prize interaction with powerful Rule Box Pokémon require playtesting.
+• Reflecting Pool, Articuno's Egg, and the Mystery Ditto variant remain separate future designs.
+• See the current register for provisional rarity, numbering and implementation status; artwork and whole-set testing remain outstanding.
+Reference for comparative HP: Pokémon 151 Ditto (60 HP), https://www.serebii.net/card/pokemoncard151/132.shtml
+Reference for normal devolution conventions: https://bulbapedia.bulbagarden.net/wiki/Devolution
+Cave: 10 main Pokémon drafted plus Koffing's Torment.
+
+POKÉMON SNAP — VALLEY
+LUCKYDEX CUSTOM EXPANSION
+Final card design sheet — 13 main Pokémon
+Printable gameplay text follows. National Pokédex numbers are used until final set numbering and rarities are assigned. These are single-Prize Pokémon without Rule Boxes. Designs are ready for the notebook and card maker, subject to whole-set gameplay testing. Whirlpool and Waterfall effects appear in the environmental Stadium section.
+ENERGY KEY: [W] Water | [F] Fighting | [P] Psychic | [C] Colourless
+A dash in the damage field means no printed damage.
+━━━━━━━━━━━━━━━━━━━━
+#007 SQUIRTLE
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 60
+[W] Withdraw
+Damage: —
+Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.
+[W][W] Shell Smash
+Damage: 40
+If this Pokémon used Withdraw during your last turn, switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#027 SANDSHREW
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Basic
+HP: 60
+Ability — Subterranean Hole
+As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon.
+[F][F] Magnitude
+Damage: 30+
+This attack does 20 more damage for each other Pokémon in play (both yours and your opponent's) that has the Subterranean Hole Ability. This attack also does 10 damage to each of those Pokémon. This additional damage isn't prevented by Subterranean Hole. (Don't apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Grass ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#028 SANDSLASH
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Stage 1
+Evolves from: Sandshrew
+HP: 120
+Ability — Subterranean Hole
+As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon.
+[F][F][F] Earthquake
+Damage: 60+
+This attack does 30 more damage for each other Pokémon in play (both yours and your opponent's) that has the Subterranean Hole Ability.
+Weakness: Grass ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#056 MANKEY
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Basic
+HP: 70
+[F] Rage
+Damage: 10+
+This attack does 10 more damage for each damage counter on this Pokémon.
+[F][F][F] Punch Away
+Damage: 30
+Damage from this attack can't be prevented. Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)
+Weakness: Psychic ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#074 GEODUDE
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Basic
+HP: 80
+[F] Rock Throw
+Damage: 20
+[F][F] Boulder Crush
+Damage: 40
+This attack also does 10 damage to each Benched Pokémon (both yours and your opponent's). Damage from this attack can't be prevented. (Don't apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Grass ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+#075 GRAVELER
+━━━━━━━━━━━━━━━━━━━━
+Type: Fighting
+Stage: Stage 1
+Evolves from: Geodude
+HP: 130
+[F][F][F] Rock Concert
+Damage: 40+
+If you played a Poké Flute card from your hand during this turn, this attack does 40 more damage for each Graveler on your Bench.
+Weakness: Grass ×2
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#118 GOLDEEN
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 40
+[W] Graceful Leap
+Damage: —
+Discard a card from your hand. If you do, draw 2 cards.
+[W][W] Water Splash
+Damage: 30
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#120 STARYU
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 60
+Ability — Whirlpool Dive
+Once during your turn, if Whirlpool is in play, you may evolve this Pokémon with a Starmie card from your hand. If you do, attach a Basic Water Energy card from your discard pile to that Pokémon. (You can't use this Ability during your first turn or the turn this Pokémon was put into play.)
+[C] Revolving Confusion
+Damage: —
+Flip a coin for each Staryu you have in play. If any of them are heads, your opponent's Active Pokémon is now Confused. During your opponent's next turn, prevent all damage done to this Pokémon by attacks if you flipped at least 1 heads.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#121 STARMIE
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Stage 1
+Evolves from: Staryu
+HP: 120
+[P][P][W] Rainbow Gem
+Damage: 50
+This attack's damage isn't affected by Weakness or Resistance.
+[W][W][W] Rapid Spin
+Damage: 50+
+This attack does 30 more damage for each Starmie on your Bench.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: None
+━━━━━━━━━━━━━━━━━━━━
+#129 MAGIKARP
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Basic
+HP: 30
+[W] Upstream Leap
+Damage: —
+If Waterfall is in play, heal all damage from this Pokémon. Search your deck for a Gyarados that evolves from this Pokémon and put it onto this Pokémon to evolve it. If you evolved this Pokémon in this way, for each 10 damage you healed with this attack, search your deck for a Basic Water Energy card and attach it to that Pokémon. Then, shuffle your deck. If Waterfall isn't in play, this attack does 10 damage to your opponent's Active Pokémon and 10 damage to this Pokémon.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#130 GYARADOS
+━━━━━━━━━━━━━━━━━━━━
+Type: Water
+Stage: Stage 1
+Evolves from: Magikarp
+HP: 200
+[W][W] Dragon Spit
+Damage: 60
+Discard a Water Energy from this Pokémon.
+[W][W][W][W] Furious Rage
+Damage: 120+
+If this Pokémon evolved from Magikarp with the Upstream Leap attack during your last turn, this attack does 80 more damage.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C][C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+#147 DRATINI
+━━━━━━━━━━━━━━━━━━━━
+Type: Dragon
+Stage: Basic
+HP: 60
+[W] Aquatic Flip
+Damage: 20
+You may switch this Pokémon with 1 of your Benched Pokémon.
+Weakness: None
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+#149 DRAGONITE
+━━━━━━━━━━━━━━━━━━━━
+Type: Dragon
+Stage: Basic
+HP: 200
+Ability — Whirlpool Dweller
+This Pokémon can't enter the Active Spot unless Whirlpool is in play. If you have no other Pokémon that can be put into the Active Spot when you are required to put a Pokémon there, you may put this Pokémon into the Active Spot instead.
+[C][C][C] Victorious Emerge
+Damage: 140
+You can use this attack only if this Pokémon moved from your Bench to the Active Spot during this turn. If your opponent's Active Pokémon is Knocked Out by damage from this attack, take 1 more Prize card. Discard all Energy from this Pokémon.
+[C][C][C] Soar Above
+Damage: 80
+Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.
+Weakness: None
+Resistance: None
+Retreat Cost: [C][C][C]
+━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION AND BALANCING NOTES
+Not printed on the cards
+━━━━━━━━━━━━━━━━━━━━
+SQUIRTLE — WITHDRAW / SHELL SMASH
+• Shell Smash refers to the same Pokémon using Withdraw during its controller's immediately preceding turn, not whether the coin was heads. The forced switch occurs after damage, only if the defending Active survives and a legal replacement exists. The opponent chooses their replacement. Normal knockout promotion is not an additional forced switch.
+• Withdraw protects only from attack damage during the next opposing turn, not damage-counter placement or other effects. Use the shared temporary attack protection and previous-attack tracking mechanics.
+SANDSHREW / SANDSLASH — SUBTERRANEAN HOLE
+• Identical Ability on both cards. Protects a Benched Pokémon from damage from any source, including friendly damage, not from damage-counter placement, direct knockout effects, or other non-damage effects. This distinction follows the existing damage versus damage-counter convention. Active Pokémon are not protected.
+• Magnitude and Earthquake count other Pokémon on both sides that currently have Subterranean Hole, excluding the attacker itself. Count the top Pokémon, not cards buried in evolution stacks. For consistency, a suppressed Ability does not qualify until restored. Counting both sides and excluding the attacker are chosen interpretations of the original 'any Pokémon' wording.
+• Magnitude deals its normal Active damage plus 10 to every counted Pokémon. An opposing Active with Subterranean Hole receives the additional 10 as well; apply its normal Weakness and Resistance for damage to the Active. The 10 damage to each Benched Pokémon ignores Weakness and Resistance. Explicitly bypass Subterranean Hole for the additional damage, but respect other applicable prevention and reduction effects. Snapshot eligible Pokémon before resolving damage; process damage and knockouts in the shared attack-resolution sequence. Friendly knockouts award the opponent the appropriate Prizes. Earthquake has no additional damage to the qualifying Pokémon.
+• Example: with three other qualifying Pokémon, Magnitude deals 90 base Active damage and 10 to each of those three; Earthquake deals 150 base Active damage with no collateral damage. Mirror matches can produce much larger damage. Test in mixed decks before adjusting the coefficients.
+MANKEY / GEODUDE — DAMAGE PREVENTION
+• Punch Away and Boulder Crush explicitly bypass damage prevention, including coin-based attack shields, Subterranean Hole, and similar protection. They do not automatically ignore Weakness, Resistance, damage reduction or other attack effects. This preserves the user's distinction between prevention and ordinary damage modifiers. Respect switching restrictions; Mankey's damage still resolves if there is no legal opposing switch.
+• Boulder Crush hits both Benches, including allied underground Pokémon. Its prevention bypass applies to the main hit and all additional damage. Rage counts damage counters on the attacking Mankey, not damage received on the previous turn.
+GRAVELER — ROCK CONCERT
+• Track successful Poké Flute play from hand during the current turn. Count only your Benched Graveler, regardless of artwork; each contributes 40 once. No Flute means 40 damage. Under an ordinary four-copy deck limit, three Benched Graveler yield 160 damage. Multiple Flutes do not multiply the bonus.
+GOLDEEN — GRACEFUL LEAP
+• Discard one hand card to draw two; no draw if no card can be discarded. The attack ends the turn as usual. Its low HP is deliberate.
+STARYU / STARMIE — WHIRLPOOL DIVE
+• Whirlpool Dive is an optional evolution Ability using a compatible Starmie from hand, rather than a deck search, because the source of the evolution was unspecified. Normal evolution timing applies, following Growlithe and Weepinbell. If successfully evolved, recover one Basic Water Energy from discard onto the resulting Starmie if available. The evolution is not blocked merely because the discard has no eligible Energy. The Stadium enables the extra Energy reward; normal hand evolution remains possible without it.
+• Revolving Confusion flips once per allied Staryu, including the attacker, and grants both effects if any heads occur. Multiple heads do not multiply effects. Protect only the attacking Staryu until the end of the next opposing turn; use normal switching/evolution rules for temporary effects.
+• Rainbow Gem deliberately requires Psychic as well as Water Energy. It ignores Weakness and Resistance, not damage-prevention Abilities. Rapid Spin counts allied Benched Starmie, not Staryu or opposing Starmie. No automatic switching effect was added despite the attack name. Starmie has free retreat.
+• Deck generation must recognise the Psychic requirement on a Water Pokémon and provide a usable Energy mix, as well as the Staryu evolution line and Whirlpool synergy. Preserve the user's multi-type Energy requirements rather than silently changing the cost to Water.
+MAGIKARP / GYARADOS — UPSTREAM LEAP
+• When Waterfall is present, heal actual damage from Magikarp before evolving, then search the deck for a legal Gyarados. The attack grants special evolution timing, including the turn Magikarp entered play if attacking is otherwise legal. It does not bypass a separate evolution prohibition. Healing remains even if no Gyarados can be found. If evolution fails, do not attach Energy or grant the bonus marker. Shuffle after the deck search. The attached Energy is Basic Water Energy, one physical card per 10 actual damage healed, limited by available deck cards. There is no arbitrary extra cap; an ordinary 30 HP Magikarp can heal at most 20 damage and gain two Energy. HP modifiers may increase that number and should be tested.
+• Without Waterfall, no healing, evolution or acceleration takes place. Deal 10 to the opponent's Active and 10 recoil to Magikarp. Apply ordinary damage and knockout rules.
+• Furious Rage bonus refers to the immediately preceding turn because Upstream Leap is an attack and ends the current turn. The original 'this turn' bonus would normally be unusable. A successful hatch/evolution marker belongs to the resulting Pokémon and expires after its controller's next turn, whether used or not. It is not granted by ordinary evolution, merely playing Waterfall, or copying an attack. Leaving play or devolving clears it. Switching to the Bench and back does not erase the marker within its valid window. The Stadium need not remain in play once the evolution succeeds.
+• Example: Magikarp has one Water Energy and 20 damage. Upstream Leap heals 20, evolves into Gyarados, and attaches two Basic Water Energy. It now has three Water Energy; one more attachment on the following turn enables Furious Rage for 200 damage. Dragon Spit remains the cheaper attack, but discards a Water Energy.
+DRATINI — AQUATIC FLIP
+• 'May retreat' implemented as an optional attack-driven switch, with no additional retreat payment. It is not the ordinary once-per-turn manual retreat action. Respect effects that prohibit switching. No Dragonair evolution line or Dragonite evolution requirement is added. Modern Dragon typing with no Weakness or Resistance is the chosen convention.
+DRAGONITE — WHIRLPOOL DWELLER / VICTORIOUS EMERGE
+• Standalone Basic; no Dragonair required. Single Prize, no Rule Box. 200 HP chosen at the low end of the supplied range because of the extra-Prize attack and generic Colourless costs.
+• Whirlpool Dweller blocks voluntary and forced entry to the Active Spot while the Ability is effective and Whirlpool is absent. Check legal destinations for both players' switching effects. It also blocks choosing Dragonite as starting Active when another eligible Basic is available. If there is no alternative eligible Pokémon at initial setup or mandatory promotion, permit Dragonite as a last-resort exception so the game cannot deadlock. Do not grant an automatic loss or redraw merely because Dragonite is the only available Basic. This includes forced replacement when the Active leaves play and no other eligible Pokémon remains.
+• A Dragonite already Active stays there if Whirlpool leaves play. An Ability-suppressed Dragonite can enter Active without Whirlpool, subject to ordinary rules; restoring the Ability does not eject it. Stadium detection uses the shared in-play Stadium state, not only the last Stadium played. No new effects for Whirlpool itself are added here.
+• Victorious Emerge requires an actual Bench-to-Active transition during the controller's current turn. A retreat, legal switch, or other legal promotion from Bench qualifies. Starting Active, entering Active directly from hand, or promotion during the opponent's turn does not qualify. Track by Pokémon instance and controller turn, not name. The extra Prize applies only when the opposing Active is Knocked Out by this attack's damage, not Poison, damage-counter placement, an unrelated knockout, or the mere act of using the attack. Shared Prize modifiers apply normally. Discard all attached Energy after attacking even if the attack deals no damage or fails to knock out the target, subject to normal attack resolution. No Energy is discarded if the attack cannot legally be declared.
+• The Bench-entry restriction and full Energy discard are important safeguards, but extra Prizes on a high-HP single-Prize Basic with generic Energy requirements remain a major mixed-set balance risk. Test switching engines, Ability suppression, Energy acceleration and other extra-Prize effects. Consider limiting the bonus only if playtesting demonstrates that the current design is too powerful.
+• Soar Above uses the shared coin-based attack damage shield; it has no requirement to have entered Active this turn.
+━━━━━━━━━━━━━━━━━━━━
+DESIGN DECISIONS STILL TO REVIEW
+━━━━━━━━━━━━━━━━━━━━
+• Whirlpool and Waterfall general effects are specified in the environmental Stadium section below.
+• Magnitude/Earthquake count other qualifying Pokémon on both sides, not the attacker. Magnitude explicitly pierces Subterranean Hole, while Earthquake does no collateral damage. Review mirror-match scaling during testing.
+• Staryu evolves from hand using normal evolution timing and receives a Basic Water Energy from discard; this is the selected interpretation where no search source was specified.
+• Furious Rage bonus moved to the turn after Upstream Leap so it is actually usable; the 80 bonus is unchanged.
+• Aquatic Flip is a free attack-driven switch. Victorious Emerge requires a Bench-to-Active move on the current player's turn and grants an extra Prize only for its own attack-damage knockout.
+• Weakness, Resistance, Retreat Costs and HP values within supplied ranges have been assigned as design defaults. All are subject to whole-set testing.
+• See the current register for provisional rarity, numbering and implementation status; artwork and whole-set testing remain outstanding.
+Valley: 13 main Pokémon designed. The complete Rainbow Cloud sheet follows.
+
+POKÉMON SNAP — RAINBOW CLOUD, SPECIAL VARIANTS AND SIGN STADIUMS
+LUCKYDEX CUSTOM EXPANSION
+Card design sheet — 1 main Pokémon, 5 Delta Species, 3 candidate Mystery Pokémon, 1 additional form, 1 Item and 6 Sign Stadiums
+Printable gameplay text follows. Final set numbers and rarities remain unassigned. All Pokémon here are single-Prize Basics without Rule Boxes. Mystery Pokémon entries are design drafts pending verification of the original developed photographs.
+ENERGY KEY: [G] Grass | [R] Fire | [W] Water | [L] Lightning | [P] Psychic | [F] Fighting | [D] Darkness | [M] Metal | [C] Colourless
+A dash in the damage field means no printed damage.
+━━━━━━━━━━━━━━━━━━━━
+RAINBOW CLOUD
+━━━━━━━━━━━━━━━━━━━━
+#151 MEW
+Type: Psychic
+Stage: Basic
+HP: 110
+Ability — Psychic Bubble
+When you put this Pokémon into play, it gains a Psychic Bubble. If this Pokémon would take damage from an opponent's attack while it has a Psychic Bubble, prevent that damage, remove its Psychic Bubble and do 40 damage to the Attacking Pokémon.
+[P][P] Lost Bubble
+Damage: —
+Flip a coin. If heads, this Pokémon gains a Psychic Bubble.
+[P][P][P] Shield Launch
+Damage: 120
+You can use this attack only if this Pokémon has a Psychic Bubble. Remove its Psychic Bubble.
+Weakness: Darkness ×2
+Resistance: Fighting −30
+Retreat Cost: 0
+━━━━━━━━━━━━━━━━━━━━
+SPECIAL DELTA SPECIES
+━━━━━━━━━━━━━━━━━━━━
+SURFING PIKACHU δ — BEACH
+Type: Water
+Stage: Basic
+HP: 90
+Ability — Rad Moves
+Damage from this Pokémon's attacks isn't affected by Weakness or Resistance.
+[W][W] Surf's Up
+Damage: 60
+This attack also does 10 damage to each Benched Pokémon (both yours and your opponent's).
+[L][L][L] Righteous Thunder
+Damage: 100+
+Your opponent's Active Pokémon is now Paralyzed. If you played a Poké Flute card from your hand during this turn, this attack does 30 more damage.
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+STUMP PIKACHU δ — BEACH
+Type: Grass
+Stage: Basic
+HP: 90
+Ability — Stump Buddy
+If you have another Pokémon with the Stump Buddy Ability in play, damage from this Pokémon's attacks is doubled (before applying Weakness and Resistance). The effect of this Ability doesn't stack.
+[G][C] Pikachu Dash
+Damage: —
+Switch this Pokémon with 1 of your Benched Pokémon. If the new Active Pokémon has the Stump Buddy Ability, you may move any number of Energy and Pokémon Tools from this Pokémon to your new Active Pokémon.
+[G][L][L] Nature's Spark
+Damage: 60+
+Your opponent's Active Pokémon is now Paralyzed. If you played a Poké Flute card from your hand during this turn, this attack does 30 more damage.
+Weakness: Fire ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+SPEED PIKACHU δ — RIVER
+Type: Colourless
+Stage: Basic
+HP: 90
+Ability — Surge Dash
+If this Pokémon has any Lightning Energy attached, it can attack during your first turn, even if you go first. If it is your Active Pokémon and has any Lightning Energy attached, whenever your opponent's Active Pokémon tries to attack, your opponent flips a coin. If tails, that attack doesn't happen.
+[C][C] Quick Attack
+Damage: 30
+You may switch this Pokémon with 1 of your Benched Pokémon.
+[C][C][C] Lightning Fast
+Damage: —
+Put 10 damage counters on your opponent's Pokémon in any way you like.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: 0
+━━━━━━━━━━━━━━━━━━━━
+BALLOON PIKACHU δ — CAVE
+Type: Colourless
+Stage: Basic
+HP: 90
+Ability — Delightful Floating
+Prevent all damage done to this Pokémon by attacks from your opponent's Fighting Pokémon.
+[C][C] Balloon Drop
+Damage: —
+This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
+Weakness: Lightning ×2
+Resistance: None
+Retreat Cost: 0
+━━━━━━━━━━━━━━━━━━━━
+PIKACHU ON A BALL δ — TUNNEL
+Type: Metal
+Stage: Basic
+HP: 90
+Ability — Circus Ride
+As often as you like during your turn, you may move Energy from this Pokémon to 1 of your Benched Electrode, or from 1 of your Benched Electrode to this Pokémon.
+[L][L][L] Electric Explosion
+Damage: 60+
+You may discard 1 of your Benched Electrode and all cards attached to it. If you do, this attack does 120 more damage.
+Weakness: Fire ×2
+Resistance: Grass −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+MYSTERY POKÉMON — CANDIDATE DESIGNS
+━━━━━━━━━━━━━━━━━━━━
+The shared Mystery Pokémon designation is approved. Use distinct names prefixed by ???, with the underlying species recorded as metadata. Each is a Basic Pokémon. The card names below are proposals; eligibility depends on whether the actual photograph is unidentified by Oak. No assumption that all obscured Pokémon qualify.
+??? — SUPERSONIC (Magnemite)
+Type: Metal
+Stage: Basic — Mystery Pokémon
+HP: 60
+Ability — Sonic Barrier
+Prevent all effects of attacks, Abilities and Trainer cards done to this Pokémon, except damage.
+[M][C] Supersonic
+Damage: 30+
+Your opponent's Active Pokémon is now Confused. This attack does 30 more damage for each other Pokémon named ??? — Supersonic in play (both yours and your opponent's).
+Weakness: Fire ×2
+Resistance: Grass −30
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+??? — CAMOUFLAGE (Porygon)
+Type: Colourless
+Stage: Basic — Mystery Pokémon
+HP: 80
+Ability — Adaptive Camouflage
+Once during your turn, you may choose a Pokémon type. Until you use this Ability again, this Pokémon is that type instead of Colourless.
+[C][C] Unknown Barrage
+Damage: 40
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+??? — MID-TRANSFORMATION (Ditto)
+PROVISIONAL — artwork and final mechanics pending
+Type: Colourless
+Stage: Basic — Mystery Pokémon
+HP: 60
+Ability — Unfinished Transformation
+Once during your turn, you may put any Stage 1 or Stage 2 Pokémon from your hand onto this Pokémon to evolve it. You can't use this Ability during your first turn or during the turn this Pokémon was put into play.
+No attack proposed yet.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C]
+━━━━━━━━━━━━━━━━━━━━
+OTHER SPECIAL FORMS AND TRAINERS
+━━━━━━━━━━━━━━━━━━━━
+BALL CHANSEY — BEACH
+Type: Colourless
+Stage: Basic
+HP: 130
+[C][C] Defence Curl
+Damage: —
+During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).
+[C][C][C][C] Ball Bounce
+Damage: 50×
+Flip 4 coins. This attack does 50 damage for each heads.
+Weakness: Fighting ×2
+Resistance: None
+Retreat Cost: [C][C]
+━━━━━━━━━━━━━━━━━━━━
+FIGHTING MAGMAR — VOLCANO
+Trainer — Item
+PROPOSED simplified clash rule; full attack-resolution alternative remains open.
+Each player chooses 1 of their Benched Pokémon and 1 of that Pokémon's attacks that has a printed damage number and for which it has enough Energy attached. Those Pokémon each do damage to the other equal to the printed base damage of the chosen attack. This damage is done at the same time. Don't apply Weakness or Resistance or any other effects of those attacks.
+You may play any number of Item cards during your turn.
+━━━━━━━━━━━━━━━━━━━━
+SIX POKÉMON SIGN STADIUMS
+━━━━━━━━━━━━━━━━━━━━
+All six have the shared Pokémon Sign designation. They affect both players. Oak's Discovery will provide a separate rule permitting two different Signs in play. Standard Stadium rules apply unless that card specifically changes them.
+KINGLER ROCK — BEACH
+Trainer — Stadium — Pokémon Sign
+Attacks used by Water Pokémon (both yours and your opponent's) cost [C] less.
+━━━━━━━━━━━━━━━━━━━━
+PINSIR SHADOW — TUNNEL
+Trainer — Stadium — Pokémon Sign
+Once during each player's turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, attacks used by that Pokémon do 10 more damage to their opponent's Active Pokémon during this turn (before applying Weakness and Resistance).
+━━━━━━━━━━━━━━━━━━━━
+KOFFING SMOKE — VOLCANO
+Trainer — Stadium — Pokémon Sign
+Whenever a player's Active Pokémon with any Fire Energy attached uses an attack, that player flips a coin. If heads, their opponent's Active Pokémon is now Burned and Poisoned.
+━━━━━━━━━━━━━━━━━━━━
+CUBONE TREE — RIVER
+Trainer — Stadium — Pokémon Sign
+The first time during each player's turn that a Grass Energy card would be discarded from that player's Pokémon, that player puts that Energy card into their hand instead of the discard pile.
+━━━━━━━━━━━━━━━━━━━━
+MEWTWO CONSTELLATION — CAVE
+Trainer — Stadium — Pokémon Sign
+When applying Weakness and Resistance for damage from attacks used by Psychic Pokémon (both yours and your opponent's), treat those attacks as both Psychic and Fighting type.
+━━━━━━━━━━━━━━━━━━━━
+MT. DUGTRIO — VALLEY
+Trainer — Stadium — Pokémon Sign
+Fighting Pokémon (both yours and your opponent's) take 20 less damage from attacks used by their opponent's Active Pokémon (after applying Weakness and Resistance).
+Standard Stadium reminder (subject to Oak's Discovery): You may play only 1 Stadium card during your turn. Put it next to the Active Spot. Discard it if another Stadium comes into play. If a Stadium with the same name is in play, you can't play this card.
+━━━━━━━━━━━━━━━━━━━━
+IMPLEMENTATION AND BALANCING NOTES — NOT PRINTED ON CARDS
+━━━━━━━━━━━━━━━━━━━━
+MEW
+• Psychic Bubble is an individual in-play shield flag, not a stackable buff. Initialise on entering play, including setup; switching between Active and Bench does not reset it. Returning Mew to hand or otherwise leaving play clears the old instance; a newly played Mew gains a fresh shield.
+• Only consume the shield when otherwise positive incoming opposing attack damage would actually be dealt, after relevant damage modifiers and other prevention. Damage counters, Special Conditions and non-attack damage bypass the shield. It protects a Benched Mew as well.
+• The 40 damage is Ability damage, not an attack and not damage-counter placement. Apply relevant non-attack damage prevention; no Weakness/Resistance. Resolve once for the hit and process simultaneous knockouts consistently. No reflection loops.
+• Lost Bubble can only restore one shield, never accumulate them. Shield Launch consumes the shield on successful attack resolution even if its damage is prevented. A failed attack attempt does not consume it. Ability suppression disables shield protection and initial creation while suppressed; an existing flag remains dormant and can be used by Shield Launch if present. Test whether this interaction is desirable.
+• Chosen stats: 110 HP, free retreat, Shield Launch [P][P][P]. These were not specified by the designer. No rarity chosen yet; flagship Secret Rare is a possibility.
+DELTA SPECIES
+• All five special Pikachu have 90 HP, distinct printed names and normal single-Prize rules. Delta Species is a designation, not a separate Energy type. Ordinary Pikachu remains Lightning. Distinct card names use separate four-copy limits unless the eventual custom rules explicitly change that.
+• Surf's Up hits both Benches as a proposed interpretation of 'each benched'. Rad Moves affects damage calculations only. Righteous Thunder spelling standardised from the draft; guaranteed Paralysis and Flute bonus preserved.
+• Stump Buddy requires at least one other unsuppressed source controlled by the same player, not exactly one. Only this Pokémon's damage is doubled; the 30 Flute bonus is added before doubling, giving 180 damage with the pair and Flute. No compounding for extra copies. Pikachu Dash moves Energy/Tools, not the actual Pokémon or evolution cards; obey attachment limits. Attack has no damage, as none specified.
+• Surge Dash is an explicit first-player-first-turn attack exception when Lightning Energy is attached; it does not grant an extra attack, Energy attachment or a bypass of Special Conditions. The accuracy check only applies when Speed Pikachu is Active with qualifying Energy. Check before attack resolution, using ordinary failed-attack rules. Lightning Fast distributes counters, not damage. First-turn restriction remains a separate global engine task.
+• Delightful Floating is damage immunity to opposing Fighting attackers, not immunity to damage counters, status, gust or all attack effects. Free retreat and Lightning Weakness selected as thematic balancing choices. Reassess against Fighting decks if necessary.
+• Circus Ride may move Energy repeatedly in either direction to/from Benched Pokémon named Electrode. Electric Explosion discards the entire selected Electrode stack and attachments, does not knock it out, does not award a Prize, and does not trigger Unstable Charge. Cost must be met by Pikachu before the attack, not by Energy on the discarded Electrode. Keep the 180 damage ceiling and test the discard cost.
+• Paralysis on Surfing and Stump Pikachu is preserved as requested, but repeated guaranteed Paralysis is a major playtest risk, particularly with Pinsir Shadow. Possible later adjustment: a coin flip or a once-per-target restriction, not applied in this draft.
+MYSTERY POKÉMON
+• Shared designation approved previously with ordinary Porygon's Pattern Recognition and Camouflage Explosion; do not change that card. These three proposed names are distinct, allowing clear deck limits and targeting. Actual eligibility requires the user's developed photos showing unidentified Pokémon; an obscured subject is not sufficient on its own. Supersonic, Camouflage and Mid-Transformation are candidates. Spore Cloud Vileplume is another candidate with no completed effect design. No Ghost Orb Haunter; identified photos remain in the main roster.
+• Sonic Barrier blocks effects targeted at or applied to this Pokémon, including beneficial ones, except actual damage. Damage-counter placement is an effect, not damage. Normal hand-play attachment/evolution/retreat, game-rule knockouts and mandatory promotion are not card effects; suppression and global effects require explicit engine tests. Treat effects from its own cards the same way; the attack's effects on the opponent still work. The [M][C] cost is proposed. Test whether blanket immunity is too strong.
+• Adaptive Camouflage can select any supported Pokémon type, including Dragon, once per turn per copy. The choice persists through switching until changed or leaving play. Ability suppression restores printed Colourless typing while suppressed; the stored type returns when restored. Weakness, Resistance and attack Energy costs do not change. This is a type change, not an additional type. The Ability name, HP and timing were selected for this draft.
+• Unfinished Transformation uses a normal evolution stack, retaining damage and attachments and clearing Special Conditions as evolution normally does. Allows any Stage 1 or Stage 2, including Rule Box Pokémon; the resulting Pokémon uses its own Prize value. This is intentionally broad and a major balance risk. Normal first-turn and just-played timing preserved; no card search. Once transformed, the Mystery designation is lost unless the new card has it. No extra attack invented. Candidate only, pending actual photo and design approval.
+OTHER FORMS
+• Ball Chansey has 130 HP and distinct name; it does not automatically count as a Pokémon named Chansey for Eevee's exact-name effects. If intended otherwise, explicitly update those effects later. Defence Curl reduction applies to attack damage, not damage counters.
+• Fighting Magmar is a proposed symmetric Bench clash rather than two full attacks. Both sides need an eligible Benched Pokémon and an attack with a numerical base damage value (including a positive printed base such as 30+; ignore the bonus; exclude × and damage-less attacks). Both choose their own fighter and attack before resolving damage; the active player chooses first. Costs must be met, but do not pay extra costs or resolve attack effects. Respect damage prevention and relevant incoming damage reduction; no Weakness/Resistance or ordinary attack bonuses. This is Item damage, not a normal attack; it does not end the turn or count as using an attack. Resolve all damage then simultaneous knockouts and Prizes. If a full attack exchange is preferred, that needs a separate rule specification and is NOT silently assumed here.
+• Jigglypuff's Stage Show is already represented by Jigglypuff on Stage; no duplicate. Other optional variants remain undecided. Ekans omitted unless authentic surviving artwork is found. All 63 released Pokémon are now drafted.
+SIGN STADIUMS
+• Kingler Rock reduces only printed Colourless attack requirements, never below zero. No minimum Water Energy attachment condition retained, as the final user wording omitted it. Broad Water-type support, not limited to Snap.
+• Pinsir Shadow: optional once per player turn, Basic Lightning Energy from discard to the current Active (any type); the +10 applies to that recipient only for the turn. Do not allow re-use by removing/replaying it in the same turn. This provides acceleration every turn in the main TCG and is one of the strongest Signs; playtest with the other Lightning engines. The once-per-turn limit and Basic restriction are explicit design choices.
+• Koffing Smoke: qualifying attack is successfully used, not an attempt stopped by Sleep/Paralysis/accuracy. Apply Burn and Poison to the attacked Active after attack effects, before knockout/promotion; do not transfer to a new Active brought in after a knockout. If the attack itself switches the opponent's Active, target the original attacked Pokémon only if still Active and eligible for Special Conditions. Standard Poison counters unless an attack sets a different severity; do not downgrade an existing stronger Poison. Status application from the Stadium is not attack damage.
+• Cubone Tree: applies to the first Grass-providing Energy card discarded from a Pokémon during each player's own turn, not to deck mill or discards from hand. If multiple are discarded at once, player chooses one to recover; other cards go to discard. A card sent to hand instead still satisfies an attack's discard cost. No repeated recovery if Sign leaves and returns that turn. The attached-only scope is a proposed balancing clarification.
+• Mewtwo Constellation: treat Psychic attack damage as dual Psychic/Fighting for Weakness and Resistance; do not deal damage twice. Apply matching Weakness once, then matching Resistance once. No effect on counters, effects, Energy costs or the attacking Pokémon's actual type. Bench damage normally ignores Weakness and Resistance. For example, 90 damage against Fighting Weakness becomes 180; against Psychic Resistance −30 becomes 60; against both, 150. This is a proposed precise interpretation of 'also deal fighting damage'.
+• Mt. Dugtrio follows established post-Weakness/Resistance damage reduction timing. Applies to Fighting Pokémon in either position, against attacks from the opposing Active; no reduction of damage counters, Special Conditions or non-attack damage. Damage floors at zero. Official precedent: Lake Acuity (Lost Origin 160) https://asia.pokemon-card.com/my/card-search/detail/2757/ .
+• Oak’s Discovery dual-Sign support is implemented in Stage 12; see its shared Stadium rules. Further historical removal auditing remains outstanding.
+• These are recovered design-stage notes; current battle readiness is shown in the catalogue register. Weakness, Resistance, Retreat Costs, unspecified attack costs and HP within suggested ranges are balancing proposals. Final set numbering and rarities remain outstanding.
+
+
+
+ENVIRONMENTAL STADIUMS, SUPPORTERS AND EQUIPMENT
+
+
+━━━━━━━━━━━━━━━━━━━━ ENVIRONMENTAL STADIUMS ━━━━━━━━━━━━━━━━━━━━
+── PROFESSOR OAK'S LABORATORY ──
+Trainer — Stadium
+Once during each player's turn, that player may search their deck for a Pokémon, reveal it, and put it into their hand.
+If that player played a Professor Oak Trainer card from their hand during this turn, they may search for up to 2 Pokémon instead.
+Then, that player shuffles their deck.
+Artwork: Oak's original laboratory.
+── WHIRLPOOL ──
+Trainer — Stadium
+Once during each player's turn, that player may shuffle a Water Pokémon or a Basic Water Energy card from their discard pile into their deck.
+Artwork: Valley whirlpool.
+── LAVA POOL ──
+Trainer — Stadium
+Whenever either player's Pokémon moves into the Active Spot, if that Pokémon is not a Fire Pokémon, it is now Burned.
+Artwork: Volcano lava pool.
+── WATERFALL ──
+Trainer — Stadium
+Whenever either player's Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.
+Artwork: Valley waterfall.
+━━━━━━━━━━━━━━━━━━━━ SUPPORTERS ━━━━━━━━━━━━━━━━━━━━
+── PROFESSOR OAK'S DISCOVERY ──
+Trainer — Supporter
+If a Pokémon Sign Stadium is in play, you may search your deck for a different Pokémon Sign Stadium and put it into play alongside that Stadium. Then, shuffle your deck.
+Both Stadiums remain in play and their effects apply simultaneously. Whenever either player plays a new Stadium normally, discard both of those Stadiums.
+Artwork: Professor Oak's hut in the Valley.
+── PROFESSOR OAK'S EVALUATION ──
+Trainer — Supporter ACE SPEC
+You can use this card only if both players have at least 1 Benched Pokémon.
+Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner's deck.
+If both Pokémon have the same Evaluation score, neither Pokémon is removed.
+ACE SPEC RULE
+You can't have more than 1 ACE SPEC card in your deck.
+Artwork: Professor Oak evaluating a photograph.
+Suggested extra information panel:
+Size — Current HP. Pose — Combined attack Energy costs. Technique — Demonstrated attack performance. Same Pokémon — Matching Benched Pokémon. Special — Card rarity.
+The detailed scoring system will be explained through LuckyDex's Evaluation interface rather than printed in full on the card.
+━━━━━━━━━━━━━━━━━━━━ EQUIPMENT AND ITEMS ━━━━━━━━━━━━━━━━━━━━
+── POKÉ FLUTE ──
+Trainer — Item
+Your Active Pokémon recovers from all Special Conditions.
+You may play this card even if your Active Pokémon has no Special Conditions.
+Artwork: Original Poké Flute.
+── PESTER BALL ──
+Trainer — Item
+Discard an Energy from your opponent's Active Pokémon. Then, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.
+Artwork: Original Pester Ball.
+Confirm whether the switch requires a successful Energy discard.
+── POKÉMON FOOD ──
+Trainer — Item
+Use the same healing effect as the existing Fluffruit card.
+Artwork: Original Pokémon Food.
+Copy exact healing amount from Fluffruit before creating the card.
+── DASH ENGINE ──
+Effect:
+If you go first, you may play this card during your first turn to allow your Active Pokémon to attack during that turn.
+Artwork: ZERO-ONE using its Dash Engine.
+Category: Item (confirmed in recovered Dash Engine notes; other equipment Items are provisional as documented below).
+── ZERO-ONE ──
+Effect:
+Look at the top 5 cards of your deck and put them back in any order.
+Artwork: ZERO-ONE vehicle.
+Category: Item (confirmed in recovered Dash Engine notes; other equipment Items are provisional as documented below).
+── CAMERA ──
+Effect:
+Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+Artwork: Original camera.
+Confirm final Trainer category and restrictions.
+── ALBUM ──
+Effect:
+Search your deck or discard pile for a Pokémon, reveal it, and put it into your hand. If you searched your deck, shuffle it.
+Artwork: Original photo album.
+Confirm final Trainer category and restrictions.
+── GOAL GATE ──
+Effect:
+Put a Trainer card from your discard pile into your hand.
+Artwork: Original course exit.
+Confirm final Trainer category and restrictions.
+
+
+EQUIPMENT IMPLEMENTATION NOTES (Stage 13)
+Pokémon Food: 20 HP healing, reusing existing Fluffruit. Dash Engine: Item, only playable by the first player on their first turn; allows that turn’s attack, but does not bypass Energy or unrelated restrictions. The global opening restriction and existing exceptions need auditing before activation.
+ZERO-ONE, Snap Camera, Pokémon Album and Goal Gate are implemented as Items provisionally. Goal Gate cannot recover the just-played copy. Pester Ball’s switch remains independent of Energy discard provisionally. These are existing implementation choices, not new designer approvals.
+
+LEGENDARY EGGS — RECOVERED FINAL CONCEPTS
+All three are 40 HP fossil-like Trainers that evolve into the respective Stage 1 bird. Ordinary fossil handling is intended; do not assume the older proposed zero-Prize rule. Normal evolution is a valid hatching route; Jynx is a special bonus route, not a requirement. Exact fossil rules must follow existing engine conventions.
+• Zapdos’s Egg — Thunderstorm: deal 40 damage to every opposing Pokémon on hatching.
+• Moltres’s Egg — Searing Heat: discard all non-Fire Energy and other eligible attached cards from every opposing Pokémon. Stage 9 provisionally preserves Special Energy supplying Fire. Never remove evolution cards merely as attachments.
+• Articuno’s Egg — Freeze Burn: inflict Paralysis and Burn on the opposing Active. Flip two coins instead for Paralysis recovery, and apply two damage counters for Burn. Exact recovery success condition and timing require clarification; do not invent them. Frozen Melody separately grants the resulting Articuno its Frozen Majesty bonus.
+
+COSMIC SIGN COLLECTION
+All six regular Sign Stadiums have matching Secret Rare cosmic reprints with identical names and gameplay. Use Rainbow Cloud backgrounds. Existing catalogue reserves 096–101.
+
+ADDITIONAL RECOVERED DESIGN DECISIONS AND GAPS
+• Koffing’s Torment and Ball Chansey have complete designs but no slot in the current 101-card catalogue. Preserve existing IDs and reserve new stable IDs only when implementing an explicit roster reconciliation. Do not silently drop these cards.
+• Fighting Magmar has a proposed symmetric Bench clash, but the full attack alternative is unresolved; keep gated. No slot yet.
+• Five Delta Species have complete wording. The sixth slot, Flying Pikachu (possible Water/Ice Articuno-riding variant), has no completed attack/Ability design.
+• Mystery candidates: Magnemite/Supersonic and Porygon/Camouflage have drafted effects; Ditto/Mid-Transformation is provisional and has no slot; Vileplume/Spore Cloud has a reserved slot but no completed effect. Verify genuine unidentified photographs before enabling them. Keep distinct printed names and underlying species metadata separate.
+• Fallen Logs and Reflecting Pool have named Pokémon synergies, but their independent Stadium effects remain unspecified. Do not fabricate those effects or activate incomplete Stadiums. Bulbasaur and Weepinbell can still use their ordinary attack branches.
+• Ekans is optional and currently excluded. Todd Snap has no final effect; Todd’s Expedition was declined. Other speculative cards stay unapproved.
+• Recovered raw notes contain a proposed guaranteed-heads/maximum-damage Evaluation with five-head limit. Superseded by actual RNG and natural flip-until-tails termination in the integration specification above. No utility points without approval.
+• Zubat: no devolution, no top Evolution transfer. Keep all evolution stacks intact; moving eligible attachments and whole stacks is fine.
+• Growlithe normal evolution timing, Pester Ball without Energy, and Stage 8 Metal Pull supply fallback remain recorded provisional choices. The latter differs from the printed deck-search instruction.
+• Before release: audit existing first-turn exceptions, CPU and deck builder, historical damage/switching/Stadium handlers, unresolved baseline regressions, and run full APK/CI testing. No claim that these are complete.
+
+ARTWORK AND ARCHETYPE REFERENCE
+
+
+━━━━━━━━━━━━━━━━━━━━
+Beach / Water — Kingler Rock, Surfing Pikachu, Lapras, aquatic support.
+Tunnel / Lightning — Pinsir Shadow, Magnemite, Magneton, Electrode, Pikachu, Zapdos.
+Volcano / Fire — Koffing Smoke, Charmander family, Magmar, Growlithe, Arcanine, Moltres.
+River / Grass — Cubone Tree, Bulbasaur, Metapod, Vileplume, healing and concealment.
+Cave / Psychic — Mewtwo Constellation, Haunter, Jynx, Ditto, Mew and status effects.
+Valley / Fighting — Mt. Dugtrio, Mankey, Geodude, Graveler, Sandshrew and Sandslash.
+Whirlpool / Water-Dragon — Staryu, Starmie, Dragonite, aquatic partners.
+Legendary Eggs — Jynx, Pikachu, volcanic triggers and three birds.
+Poké Flute — Snorlax, Vileplume, Graveler, Jynx and other individual responses.
+Photography — Todd, Oak, Pokémon Album, Pokémon Report, Best Shot.
+Dual Signs — Oak's Discovery and two complementary types (e.g. Water/Lightning or Fire/Grass).
+━━━━━━━━━━━━━━━━━━━━
+15. ARTWORK CAPTURE CHECKLIST
+━━━━━━━━━━━━━━━━━━━━
+Capture multiple clean screenshots of each Pokémon, sign and menu. Prefer lossless high-resolution renderer captures over low-resolution in-game photo exports or compressed video. Preserve original models, colours and environments. No New Pokémon Snap imagery for this set.
+BEACH
+□ Entrance, Kingler Rock, ocean/Lapras, surfboard, sleeping/dancing Snorlax, Meowth ledge, long grass/Scyther, stump Pikachu, Eevee/Chansey, Pidgey Gust, Goal Gate.
+TUNNEL
+□ Entrance, rolling/exploding Electrode, Pikachu on a Ball, Kakuna, machinery, Zapdos Egg and hatching, powered Tunnel, Haunter orb, Diglett/Pikachu, Pinsir Shadow, Magnemite interference and Magneton fusion, Volcano route.
+VOLCANO
+□ Lava fields, Rapidash, Vulpix, Charmander groups, Magmar/Charmander, fighting Magmar, Moltres Egg and hatching, craters, Growlithe/Arcanine, Charmeleon in lava, Charizard emergence, Koffing Smoke.
+RIVER
+□ Entrance, Poliwag, Bulbasaur logs, Shellder fishing spot, Slowpoke evolution, Vileplume spore cloud/dance, Cubone Tree, Metapod, Psyduck jumping, camouflaged and revealed Porygon, Speed Pikachu, Cave switch.
+CAVE
+□ Grimer ledges, Muk evolution, Zubat/Pikachu, disguised Ditto, Koffing/Jigglypuff, Weepinbell pool and Victreebel, Mewtwo Constellation, frozen egg, Jynx dancing, Articuno hatching, Balloon Pikachu, Pikachu riding Articuno, Stage Show.
+VALLEY
+□ Squirtle shells, Mt. Dugtrio, rock walls/Geodude, Sandshrew/Sandslash, dancing Graveler, Mankey/Magikarp, waterfall/Gyarados, rapids, Staryu circling ZERO-ONE, Starmie evolution, Whirlpool/Dragonite, Squirtle/Mankey, floodgate, Oak's hut/discovery.
+RAINBOW CLOUD
+□ Cosmic environment, rainbow path, intact Mew shield, shield breaking, unshielded Mew, final pose, backgrounds for six cosmic Signs.
+LAB / MENUS / EQUIPMENT
+□ Title screen, Oak, lab, Todd, Course Select, Photo Check, Report, Album, Best Shot, Gallery, Sign Report, evaluation, Challenge Mode, camera, Pokémon Food, Pester Ball, Poké Flute, ZERO-ONE, Dash Engine, Goal Gate.
+━━━━━━━━━━━━━━━━━━━━
+
+• Test both player and CPU; run existing cross-era, Classic and tactical regression gates; update master implementation notes.
+• Do not implement speculative designs until approved.
+━━━━━━━━━━━━━━━━━━━━
+17. REFERENCES / ARTWORK TOOLS
+━━━━━━━━━━━━━━━━━━━━
+Card maker:
+https://pokecardmaker.net/
+Snap64Recomp (original N64 native PC port):
+https://github.com/JackandBeans/Snap64Recomp
+High-resolution screenshot gallery:
+https://github.com/JackandBeans/Snap64Recomp/blob/main/docs/SCREENSHOTS.md
+Previously discussed HD texture demonstration:
+https://www.youtube.com/watch?v=HX7HVWHMAIo
+1440p playthrough reference:
+https://www.youtube.com/watch?v=qNHJf6Xhgjg
+Original IGN equipment reference (previously inaccessible):
+https://guidesmedia.ign.com/guides/2335/equipt.html
+Original game reference:
+https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Snap
+Original image archive:
+https://archives.bulbagarden.net/wiki/Category:Pok%C3%A9mon_Snap
+Walkthrough:
+https://www.serebii.net/snap/
+Artwork plan: use the personally owned original game dump. Verify compatibility of enhancements/texture packs with the chosen renderer. Try Photo Detail and direct renderer captures for the cleanest source art.
+━━━━━━━━━━━━━━━━━━━━
+18. WORKING NOTES / NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━
+□ Implement remaining recovered course designs.
+□ Resolve outstanding Egg and variant details.
+□ Finish Cubone Tree and audit dual-Stadium compatibility.
+
+
+
+STAGE 13 CATALOGUE REGISTER
+Source: current local tcg-classic-snap99.js; this is a snapshot of development metadata, not a new roster decision.
+Number | Name | Card ID | Rarity | Future artwork filename | Battle status
+
+1 | Butterfree | SNAP99-012 | Uncommon | SNAP99-012.webp | Enabled
+
+2 | Pidgey | SNAP99-016 | Common | SNAP99-016.webp | Enabled
+
+3 | Pikachu | SNAP99-025 | Common | SNAP99-025.webp | Enabled
+
+4 | Meowth | SNAP99-052 | Common | SNAP99-052.webp | Enabled
+
+5 | Doduo | SNAP99-084 | Common | SNAP99-084.webp | Enabled
+
+6 | Chansey | SNAP99-113 | Rare | SNAP99-113.webp | Enabled
+
+7 | Kangaskhan | SNAP99-115 | Rare | SNAP99-115.webp | Enabled
+
+8 | Scyther | SNAP99-123 | Uncommon | SNAP99-123.webp | Enabled
+
+9 | Lapras | SNAP99-131 | Uncommon | SNAP99-131.webp | Enabled
+
+10 | Eevee | SNAP99-133 | Common | SNAP99-133.webp | Enabled
+
+11 | Snorlax | SNAP99-143 | Uncommon | SNAP99-143.webp | Enabled
+
+12 | Kakuna | SNAP99-014 | Common | SNAP99-014.webp | Enabled
+
+13 | Diglett | SNAP99-050 | Common | SNAP99-050.webp | Enabled
+
+14 | Dugtrio | SNAP99-051 | Uncommon | SNAP99-051.webp | Enabled
+
+15 | Magnemite | SNAP99-081 | Common | SNAP99-081.webp | Enabled
+
+16 | Magneton | SNAP99-082 | Uncommon | SNAP99-082.webp | Enabled
+
+17 | Haunter | SNAP99-093 | Uncommon | SNAP99-093.webp | Enabled
+
+18 | Electrode | SNAP99-101 | Rare | SNAP99-101.webp | Enabled
+
+19 | Electabuzz | SNAP99-125 | Common | SNAP99-125.webp | Enabled
+
+20 | Zapdos | SNAP99-145 | Rare | SNAP99-145.webp | Enabled
+
+21 | Charmander | SNAP99-004 | Common | SNAP99-004.webp | Enabled
+
+22 | Charmeleon | SNAP99-005 | Uncommon | SNAP99-005.webp | Enabled
+
+23 | Charizard | SNAP99-006 | Rare | SNAP99-006.webp | Enabled
+
+24 | Vulpix | SNAP99-037 | Common | SNAP99-037.webp | Enabled
+
+25 | Growlithe | SNAP99-058 | Common | SNAP99-058.webp | Enabled
+
+26 | Arcanine | SNAP99-059 | Uncommon | SNAP99-059.webp | Enabled
+
+27 | Rapidash | SNAP99-078 | Uncommon | SNAP99-078.webp | Enabled
+
+28 | Magmar | SNAP99-126 | Common | SNAP99-126.webp | Enabled
+
+29 | Moltres | SNAP99-146 | Rare | SNAP99-146.webp | Enabled
+
+30 | Bulbasaur | SNAP99-001 | Common | SNAP99-001.webp | Gated
+
+31 | Metapod | SNAP99-011 | Common | SNAP99-011.webp | Gated
+
+32 | Vileplume | SNAP99-045 | Rare | SNAP99-045.webp | Gated
+
+33 | Psyduck | SNAP99-054 | Common | SNAP99-054.webp | Enabled
+
+34 | Poliwag | SNAP99-060 | Common | SNAP99-060.webp | Gated
+
+35 | Slowpoke | SNAP99-079 | Common | SNAP99-079.webp | Gated
+
+36 | Slowbro | SNAP99-080 | Uncommon | SNAP99-080.webp | Gated
+
+37 | Shellder | SNAP99-090 | Common | SNAP99-090.webp | Gated
+
+38 | Cloyster | SNAP99-091 | Uncommon | SNAP99-091.webp | Gated
+
+39 | Porygon | SNAP99-137 | Common | SNAP99-137.webp | Gated
+
+40 | Jigglypuff | SNAP99-039 | Common | SNAP99-039.webp | Gated
+
+41 | Zubat | SNAP99-041 | Common | SNAP99-041.webp | Gated
+
+42 | Weepinbell | SNAP99-070 | Common | SNAP99-070.webp | Gated
+
+43 | Victreebel | SNAP99-071 | Uncommon | SNAP99-071.webp | Gated
+
+44 | Grimer | SNAP99-088 | Common | SNAP99-088.webp | Gated
+
+45 | Muk | SNAP99-089 | Uncommon | SNAP99-089.webp | Gated
+
+46 | Koffing | SNAP99-109 | Common | SNAP99-109.webp | Gated
+
+47 | Jynx | SNAP99-124 | Uncommon | SNAP99-124.webp | Gated
+
+48 | Ditto | SNAP99-132 | Rare | SNAP99-132.webp | Gated
+
+49 | Articuno | SNAP99-144 | Rare | SNAP99-144.webp | Gated
+
+50 | Squirtle | SNAP99-007 | Common | SNAP99-007.webp | Gated
+
+51 | Sandshrew | SNAP99-027 | Common | SNAP99-027.webp | Gated
+
+52 | Sandslash | SNAP99-028 | Uncommon | SNAP99-028.webp | Gated
+
+53 | Mankey | SNAP99-056 | Common | SNAP99-056.webp | Gated
+
+54 | Geodude | SNAP99-074 | Common | SNAP99-074.webp | Gated
+
+55 | Graveler | SNAP99-075 | Uncommon | SNAP99-075.webp | Gated
+
+56 | Goldeen | SNAP99-118 | Common | SNAP99-118.webp | Gated
+
+57 | Staryu | SNAP99-120 | Common | SNAP99-120.webp | Gated
+
+58 | Starmie | SNAP99-121 | Rare | SNAP99-121.webp | Gated
+
+59 | Magikarp | SNAP99-129 | Common | SNAP99-129.webp | Gated
+
+60 | Gyarados | SNAP99-130 | Rare | SNAP99-130.webp | Gated
+
+61 | Dratini | SNAP99-147 | Common | SNAP99-147.webp | Gated
+
+62 | Dragonite | SNAP99-149 | Rare | SNAP99-149.webp | Gated
+
+63 | Mew | SNAP99-151 | Rare | SNAP99-151.webp | Enabled
+
+64 | Surfing Pikachu | SNAP99-delta-1 | Rare | SNAP99-delta-1.webp | Gated
+
+65 | Stump Pikachu | SNAP99-delta-2 | Rare | SNAP99-delta-2.webp | Gated
+
+66 | Pikachu on a Ball | SNAP99-delta-3 | Rare | SNAP99-delta-3.webp | Gated
+
+67 | Speed Pikachu | SNAP99-delta-4 | Rare | SNAP99-delta-4.webp | Gated
+
+68 | Balloon Pikachu | SNAP99-delta-5 | Rare | SNAP99-delta-5.webp | Gated
+
+69 | Flying Pikachu | SNAP99-delta-6 | Rare | SNAP99-delta-6.webp | Gated
+
+70 | ??? — Magnemite | SNAP99-mystery-magnemite | Rare | SNAP99-mystery-magnemite.webp | Gated
+
+71 | ??? — Vileplume | SNAP99-mystery-vileplume | Rare | SNAP99-mystery-vileplume.webp | Gated
+
+72 | ??? — Porygon | SNAP99-mystery-porygon | Rare | SNAP99-mystery-porygon.webp | Gated
+
+73 | Zapdos's Egg | SNAP99-egg-zapdos | Uncommon | SNAP99-egg-zapdos.webp | Enabled
+
+74 | Moltres's Egg | SNAP99-egg-moltres | Uncommon | SNAP99-egg-moltres.webp | Enabled
+
+75 | Articuno's Egg | SNAP99-egg-articuno | Uncommon | SNAP99-egg-articuno.webp | Gated
+
+76 | Kingler Rock | SNAP99-sign-1 | Uncommon | SNAP99-sign-1.webp | Enabled
+
+77 | Pinsir Shadow | SNAP99-sign-2 | Uncommon | SNAP99-sign-2.webp | Enabled
+
+78 | Koffing Smoke | SNAP99-sign-3 | Uncommon | SNAP99-sign-3.webp | Enabled
+
+79 | Cubone Tree | SNAP99-sign-4 | Uncommon | SNAP99-sign-4.webp | Gated
+
+80 | Mewtwo Constellation | SNAP99-sign-5 | Uncommon | SNAP99-sign-5.webp | Enabled
+
+81 | Mt. Dugtrio | SNAP99-sign-6 | Uncommon | SNAP99-sign-6.webp | Enabled
+
+82 | Professor Oak's Laboratory | SNAP99-lab | Uncommon | SNAP99-lab.webp | Enabled
+
+83 | Whirlpool | SNAP99-whirlpool | Uncommon | SNAP99-whirlpool.webp | Enabled
+
+84 | Lava Pool | SNAP99-lava | Uncommon | SNAP99-lava.webp | Enabled
+
+85 | Waterfall | SNAP99-waterfall | Uncommon | SNAP99-waterfall.webp | Enabled
+
+86 | Professor Oak's Discovery | SNAP99-discovery | Uncommon | SNAP99-discovery.webp | Enabled
+
+87 | Professor Oak's Evaluation | SNAP99-evaluation | ACE SPEC Rare | SNAP99-evaluation.webp | Gated
+
+88 | Pokémon Food | SNAP99-food | Uncommon | SNAP99-food.webp | Enabled
+
+89 | Pester Ball | SNAP99-pester | Uncommon | SNAP99-pester.webp | Enabled
+
+90 | Poké Flute | SNAP99-flute | Uncommon | SNAP99-flute.webp | Enabled
+
+91 | Dash Engine | SNAP99-dash | Uncommon | SNAP99-dash.webp | Gated
+
+92 | ZERO-ONE | SNAP99-zero-one | Uncommon | SNAP99-zero-one.webp | Enabled
+
+93 | Snap Camera | SNAP99-camera | Uncommon | SNAP99-camera.webp | Enabled
+
+94 | Pokémon Album | SNAP99-album | Uncommon | SNAP99-album.webp | Enabled
+
+95 | Goal Gate | SNAP99-goal | Uncommon | SNAP99-goal.webp | Enabled
+
+96 | Kingler Rock (Cosmic) | SNAP99-cosmic-1 | Secret Rare | SNAP99-cosmic-1.webp | Enabled
+
+97 | Pinsir Shadow (Cosmic) | SNAP99-cosmic-2 | Secret Rare | SNAP99-cosmic-2.webp | Enabled
+
+98 | Koffing Smoke (Cosmic) | SNAP99-cosmic-3 | Secret Rare | SNAP99-cosmic-3.webp | Enabled
+
+99 | Cubone Tree (Cosmic) | SNAP99-cosmic-4 | Secret Rare | SNAP99-cosmic-4.webp | Gated
+
+100 | Mewtwo Constellation (Cosmic) | SNAP99-cosmic-5 | Secret Rare | SNAP99-cosmic-5.webp | Enabled
+
+101 | Mt. Dugtrio (Cosmic) | SNAP99-cosmic-6 | Secret Rare | SNAP99-cosmic-6.webp | Enabled
+
+
+Catalogue slots: 101. Battle-enabled: 55. Gated: 46.
+END OF RECONSTRUCTED MASTER NOTEBOOK.
+
+━━━━━━━━━━━━━━━━━━━━
+STAGE 36 — PLAYABLE DEVELOPMENT HANDOFF
+━━━━━━━━━━━━━━━━━━━━
+The earlier catalogue register above is a historical design snapshot. The live source catalogue is authoritative for battle readiness: 98/103 planned prints are battle-enabled, including all 63 original photographed species, all six Sign Stadiums and their six cosmic reprints, and Professor Oak's Evaluation. Both Cubone Tree prints and Evaluation are now available through ordinary Classic play and deck validation, not temporary fixtures.
+Five deliberately unfinished slots remain gated: Flying Pikachu, ??? — Magnemite, ??? — Vileplume, ??? — Porygon, and Articuno's Egg. Other unassigned concepts are still design notes, not added cards. Original design wording, unresolved decisions and art requirements remain preserved.
+This is a playtesting handoff, not certification of every historical card pairing. Rare nested legacy discard effects may still recover automatically in handler order; some bespoke historical attacks may require further Evaluation scoring fixes. Evaluation uses a provisional deterministic choice policy and rejects unknown rarity or incomplete demonstrations atomically. Art, Android rendering and APK/CI release remain unverified. Fix newly discovered edge cases through playtesting rather than keeping completed designs gated indefinitely.
+
+
+=== v0.69.877 PLAYTEST HANDOFF ===
+98/103 prints enabled; five unfinished designs remain gated. SNAP99 now appears in the shared Classic player and CPU expansion selectors as Pokemon Island (N64 Snap). Test Lab supplies the enabled prints without awarding collection cards. See docs/SNAP99_PLAYTEST_v069877.md for verification and playtesting boundaries.

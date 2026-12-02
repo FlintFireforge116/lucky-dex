@@ -1,0 +1,7 @@
+# SNAP99 Stage 28 — Cubone Tree simultaneous self-discard selection
+
+95/103 battle-enabled cards; all 63 main Pokémon enabled. Both Cubone Tree prints and Evaluation remain gated. Master notebook and pending-design register unchanged.
+
+- Generic after-damage `discardEnergyCard` effects that discard all Energy from the attacking Pokémon now offer a mandatory recovery choice when Cubone Tree is active, the owner has not used its turn allowance, and multiple distinct eligible Grass providers exist. Reuse the ordinary option effect-choice continuation. The selection returns one actual Special Energy reference or one Basic Grass Energy, then the standard handler discards all remaining eligible Energy. Damage is not resolved again. Basic Grass cards represented as identical counts do not require a redundant prompt. Both Stadium slots and both prints share the allowance.
+- Both orientations tested using Fiery Explosion: Basic versus Rainbow selection, exact selected physical Special Energy reference, ordinary discards without the Sign, already-used allowance, identical Basic Grass cards and second Stadium slot.
+- Scope intentionally limited to generic after-damage all-Energy self-discard. Pre-damage costs, multi-target simultaneous discards, KO/removal and legacy bespoke paths still require audit. Duplicate Special Energy names may appear as identical labels even though the underlying choices have distinct UIDs. No change to Evaluation or production gates. No full historical suite, mobile rendering, APK/CI or autonomous CPU validation.

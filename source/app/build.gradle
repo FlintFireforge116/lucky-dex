@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7876
-        versionName '0.69.876'
+        versionCode 7877
+        versionName '0.69.877'
     }
 
     signingConfigs {
@@ -2065,4 +2065,15 @@ tasks.register('smokeDestinedRivalsForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('smokeDestinedRivalsForApk')
+}
+
+// SNAP99 playtest: retain every existing APK audit; add the cumulative Snap gate.
+tasks.register('auditSnap99ForApk', Exec) {
+    workingDir rootProject.projectDir
+    def snapTests = rootProject.fileTree('tests') { include 'snap99-*.test.cjs' }.files.sort { it.name }.collect { it.absolutePath }
+    if (snapTests.size() != 37) throw new GradleException('Missing SNAP99 playtest regression files (expected 37)')
+    commandLine(['node', '--test', '--test-concurrency=2'] + snapTests)
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditSnap99ForApk')
 }

@@ -1,0 +1,12 @@
+# SNAP99 Stage 23 — Committed Evaluation transaction
+
+95/103 battle-enabled cards; all 63 original Pokémon enabled. No new card enabled. All pending designs and the master notebook remain unchanged.
+
+## Evaluation
+- Add development-only `snap99EvaluationCommit(state, side)`: require a Classic battle on the caller's turn, an Active and a Bench on both sides, the Supporter in hand, and an unused Supporter allowance. Check basic hand-play and Trainer/Supporter locks. Consume the card and record named Trainer and Supporter history before evaluating both sides.
+- Draw a separate nonzero seed per printed attack from the transaction's battle RNG stream. Existing independent attack snapshots consume only their substreams. Commit the advanced RNG state with the result; no caller-supplied seeds, scores or rerolls in the resolver. Unknown rarity or unresolved demonstrations abort without publishing any state changes.
+- Compare both totals, return the lower-scoring Active's entire evolution stack, attached Energy and Trainers to the deck, shuffle, and invoke existing mandatory promotion/KO resolution. No Prize is awarded for the removal itself. A tie removes neither Pokémon but consumes the Supporter. Ordinary promotion resumes the original turn. Basic Energy counts use the existing zone-generated reference convention; foreign-owned attachments return to their own owner's deck. The latter interpretation is provisional. Remaining field HP-dependent KOs can still resolve normally.
+- Store one public score breakdown with card identities, category scores, attack results, coin outcomes, winner and loser, without simulation snapshots, hidden hand/deck references or seeds. Return a separate copy so presentation cannot accidentally mutate the recorded result. UI can subsequently read the report without running attacks again.
+- Development transaction only: not a legal action or CPU option. It conservatively disallows any further Supporter that turn, and does not yet pass through all ordinary Supporter restrictions, substitution, trigger, ACE SPEC deck validation and historical return protection paths. Need normal Trainer integration, public scoring screen, CPU probability-based decision policy, missing historical rarity metadata, exhaustive Technique event coverage and choice-policy review before enabling. No new Cubone Tree changes in this batch.
+
+Validation: 14 new tests (both battle sides) and all 619 previous Snap tests pass: 633/633. Full historical regression suite, APK/CI and mobile UI remain untested.

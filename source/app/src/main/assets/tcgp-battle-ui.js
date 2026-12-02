@@ -180,6 +180,7 @@
     if(action.type==='setupBench')return`BENCH · ${cardName(action.cardId)}`;
     if(action.type==='setupReady')return'READY';
     if(action.type==='sm7FallingStar')return'FALLING STAR · PLAY MINIOR AS ACTIVE';
+    if(action.type==='snap99ZipHand')return 'ZIP UP · RETURN ACTIVE AND PLAY KAKUNA';
     if(action.type==='swsh8Pitch')return 'PITCH A PYUKUMUKU · PUT ON DECK BOTTOM AND DRAW';
     if(action.type==='bw7Busybody')return'BUSYBODY · REVEAL AUDINO, HEAL 10 AND REMOVE A CONDITION';
     if(action.type==='sm11ElectricSwamp')return 'ELECTRIC SWAMP · PLAY ONTO BENCH';
@@ -237,6 +238,10 @@
     if(entry.type==='coin'&&entry.reason==='Slimy Room')return`Slimy Room · ${entry.heads?'HEADS — attach Energy':'TAILS — discard Energy'}`;
     if(entry.type==='sm11QuizReveal')return `Quiz: ${cardName(entry.cardId)} · guessed ${entry.guess} · ${entry.correct?'correct':'incorrect'} · ${entry.drawSide==='player'?'you draw':'CPU draws'} up to 4 cards`;
     if(entry.type==='sm11AttachmentReturned')return `${cardName(entry.cardId)} returned to ${who==='You'?'your':'CPU’s'} hand`;
+    if(entry.type==='snap99Bubble')return `${who}’s Psychic Bubble broke — prevented ${entry.prevented} damage; returned ${entry.retaliation} damage`;
+    if(entry.type==='snap99Transform')return `${who}’s Ditto transformed into ${cardName(entry.cardId)}`;
+    if(entry.type==='snap99BubbleRestored')return `${who} restored Psychic Bubble`;
+    if(entry.type==='snap99PublicReveal')return`${who} revealed ${cardName(entry.cardId)} from the deck`;
     if(entry.type==='effectChoice')return`${who} resolved a card effect`;
     if(entry.type==='retreat'){const count=Object.values(entry.spentEnergy||{}).reduce((n,v)=>n+Number(v||0),0)+Number(entry.spentSpecialEnergy||0);return`${who} retreated ${cardName(entry.cardId)} → ${cardName(entry.toCardId)} · ${count?`discarded ${count} Energy for Retreat`:'free Retreat (no Energy discarded)'}`;}
     if(entry.type==='attack')return`${who} used ${entry.attack} · ${Number(entry.damage||0)} damage${entry.damageReason?` · ${entry.damageReason}`:''}`;
@@ -253,6 +258,7 @@
   function eventForAction(action,side,beforeLogLength){
     if(!action||!currentBattle)return'';
     const added=currentBattle.log.slice(Number(beforeLogLength||0));
+    const snapReveal=added.find(entry=>entry.type==='snap99PublicReveal');if(snapReveal)return actionEventText(snapReveal);
     const quiz=added.find(entry=>entry.type==='sm11QuizReveal');if(quiz)return actionEventText(quiz);
     const attack=added.find(entry=>entry.type==='attack');
     if(attack){
@@ -681,7 +687,7 @@
     if(!side)return null;
     if(['discard','stadium','tool-active','tool-bench'].includes(probe.zone)){
       const slot=probe.zone==='tool-active'?side.active:probe.zone==='tool-bench'?(core.benchSlotAt?core.benchSlotAt(side,probe.index):side.bench?.[probe.index]):null;
-      const ref=probe.zone==='discard'?side.discard?.[probe.index]:probe.zone==='stadium'?state.stadium:slotTools(slot)[Number(probe.toolIndex||0)];
+      const ref=probe.zone==='discard'?side.discard?.[probe.index]:probe.zone==='stadium'?(Number(probe.index)===1?state.snap99SecondStadium:state.stadium):slotTools(slot)[Number(probe.toolIndex||0)];
       if(!ref)return null;const card=data.cardById(ref.cardId);return {spec:probe,sideName,zone:probe.zone,slot:null,ref,card,title:card?.name||ref.cardId,subtitle:probe.zone==='stadium'?'Stadium in play':slot?'Attached Pokémon Tool':`${sideName==='player'?'Your':'CPU'} discard pile`};
     }
     if(probe.zone==='hand'){
@@ -935,7 +941,7 @@
   function liveCardHtml(slot,opts){
     const settings=opts||{},compact=!!settings.compact,side=settings.side||'player',zone=settings.zone||'active',index=Number(settings.index||0),showActions=settings.showActions!==false,energyAttrs=energyTargetAttrs(side,zone,index),dropAttrs=cardDropAttrs(side,zone,index);
     if(!slot)return `<div data-board-slot="${side}-${zone}-${index}" class="tcgp-live-card-wrap ${compact?'compact':''}" ${dropAttrs}><button type="button" class="tcgp-live-card ${compact?'compact ':''}empty" ${inspectAttrs(side,zone,index)} ${energyAttrs}><span>${zone==='active'?'ACTIVE':'BENCH '+(index+1)}</span></button></div>`;
-    const info=hpInfo(slot,side),card=info.card,art=cardArtUrl(slot.cardId,side),conditions=Object.keys(slot.conditions||{}).filter(key=>slot.conditions[key]).map(key=>key.toUpperCase()).join(' · '),interactionAttrs=pokemonInteractionAttrs(side,zone,index,slot);
+    const info=hpInfo(slot,side),card=info.card,art=cardArtUrl(slot.cardId,side),conditions=[...Object.keys(slot.conditions||{}).filter(key=>slot.conditions[key]).map(key=>key.toUpperCase()),...(slot.cardId==='SNAP99-151'?[effects.snap99BubbleIntact(slot)?'BUBBLE INTACT':'BUBBLE BROKEN']:[]),...(slot.snap99TransformCard?['COPIED: '+cardName(slot.snap99TransformCard)]:[])].join(' · '),interactionAttrs=pokemonInteractionAttrs(side,zone,index,slot);
     return `<div data-board-slot="${boardSlotKey(side,zone,index)}" class="tcgp-live-card-wrap ${compact?'compact':''}" ${dropAttrs} ${side==='player'&&currentBattle?.format==='classic'?interactionAttrs:''}><button type="button" class="tcgp-live-card ${compact?'compact':''}" ${interactionAttrs} ${energyAttrs}>${art?`<img src="${esc(art)}" alt="${esc(card?.name||slot.cardId)}">`:''}<span class="tcgp-live-hp">${info.left}</span>${conditions?`<span class="tcgp-live-condition">${esc(conditions)}</span>`:''}${liveAttachedEnergyHtml(info)}<span class="tcgp-live-name">${esc(card?.name||slot.cardId)}</span></button>${liveToolMiniCardsHtml(side,zone,index,slot,compact)}${showActions?livePokemonActionsHtml(side,zone,index):''}</div>`;
   }
   function liveBenchHtml(sideName,bench){
@@ -965,7 +971,7 @@
     return `<div data-hand-side="opponent" class="tcgp-live-hand-backs ${reveal?'is-revealed':''}" style="--back-count:${visible}" aria-label="Opponent hand ${side.hand.length} cards${reveal?', revealed by Clairvoyance':''}">${backs}<b>${side.hand.length}</b></div>`;
   }
   function centerHandActionIndices(actions,handIndex){
-    const allowed=new Set(['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp']);
+    const allowed=new Set(['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp']);
     const index=Number(handIndex);
     return (actions||[]).map((action,actionIndex)=>({action,actionIndex})).filter(row=>allowed.has(row.action?.type)&&Number(row.action?.handIndex)===index).map(row=>row.actionIndex);
   }
@@ -987,7 +993,7 @@
       // were dropped onto, so healing / Tool / similar plays need no chooser.
       const untargetedTrainer=zone==='active'?find(action=>action.type==='trainer'&&action.target==null&&action.effectTarget==null):-1;
       if(untargetedTrainer>=0)return untargetedTrainer;
-      if(zone==='active'){const busybody=find(action=>['swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type));if(busybody>=0)return busybody;return find(action=>action.type==='evolve'&&action.target==='active');}
+      if(zone==='active'){const busybody=find(action=>['snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type));if(busybody>=0)return busybody;return find(action=>action.type==='evolve'&&action.target==='active');}
       if(zone==='bench'){
         const occupied=core?.benchSlotAt?core.benchSlotAt(player,benchIndex):player.bench?.[benchIndex];
         if(occupied)return find(action=>action.type==='evolve'&&action.target==='bench'&&Number(action.benchIndex)===benchIndex);
@@ -1043,6 +1049,24 @@
       return `<div class="tcgp-live-reveal-card" aria-label="${esc(name)}">${art?`<img src="${esc(art)}" alt="${esc(name)}">`:`<span>${esc(name)}</span>`}<small>${esc(name)}</small></div>`;};
     return `<div class="tcgp-live-overlay"><button class="tcgp-live-overlay-scrim" type="button" data-tcgp-action="close-hand-reveal" aria-label="Close revealed hand"></button><section class="tcgp-live-sheet tcgp-live-reveal-sheet" role="dialog" aria-modal="true" aria-label="${prizes?esc(prizeReason+': your Prize cards'):'Unown Tell revealed opponent hand'}"><div class="tcgp-live-sheet-head"><div><small>${prizes?esc(prizeReason.toUpperCase()):'UNOWN [T] · TELL · HEADS'}</small><h3>${prizes?'Your Prize cards':"Opponent's hand"} (${cards.length})</h3></div><button type="button" class="tcgp-live-sheet-close" data-tcgp-action="close-hand-reveal" aria-label="Close">×</button></div><p class="tcgp-live-play-hint">${prizes?'These are your Prize cards in order. They remain face down and are not revealed to the opponent.':"These are the opponent's current hand cards at the moment of the coin flip. Your hand has also been shown to the opponent."}</p><div class="tcgp-live-reveal-grid">${cards.length?cards.map(tile).join(''):'<p>Opponent has no cards in hand.</p>'}</div><button type="button" class="tcgp-battle-action" data-tcgp-action="close-hand-reveal">CONTINUE BATTLE</button></section></div>`;
   }
+  // Presentation reads the committed report only. No simulator or RNG calls.
+  const evaluationCategories=[['size','SIZE'],['pose','POSE'],['technique','TECHNIQUE'],['same','SAME POKÉMON'],['special','SPECIAL'],['provisionalTotal','TOTAL SCORE']];
+  let evaluationReveal=0;
+  function evaluationReportFromLogs(state,entries){
+    const report=state?.snap99EvaluationLast;
+    return report?.reports?.player&&report?.reports?.opponent&&(entries||[]).some(e=>e.type==='snap99Evaluation')?report:null;
+  }
+  function evaluationScreenHtml(report,reveal){
+    if(!report?.reports?.player||!report?.reports?.opponent)return '';
+    const n=Math.min(6,Math.max(0,Number(reveal)||0)),sides=['player','opponent'];
+    const heading=side=>{const r=report.reports[side],name=cardName(r.cardId),art=cardArtUrl(r.cardId,side);return `<div class="snap99-eval-subject"><small>${side==='player'?'YOUR POKÉMON':'OPPONENT'}</small>${art?`<img src="${esc(art)}" alt="${esc(name)}">`:''}<strong>${esc(name)}</strong></div>`;};
+    const rows=evaluationCategories.map(([key,label],i)=>`<div class="snap99-eval-row${i===5?' total':''}"><b>${n>i?esc(report.reports.player[key]):'—'}</b><span>${label}</span><b>${n>i?esc(report.reports.opponent[key]):'—'}</b></div>`).join('');
+    const breakdown=n>=3?`<details class="snap99-eval-details"><summary>Technique · attack demonstrations</summary>${sides.map(side=>`<h4>${esc(cardName(report.reports[side].cardId))}</h4>${(report.reports[side].demonstrations||[]).map(d=>{const t=d.technique||{},coins=(d.coins||[]).flatMap(c=>c.results||[]).map(h=>h?'H':'T').join(' '),checkup=(d.checkupCoins||[]).flatMap(c=>c.results||[]).map(h=>h?'H':'T').join(' ');return `<div class="snap99-eval-attack"><b>${esc(d.attack)} · ${esc(t.total??0)} pts</b><small>${d.available?'Damage '+Number(t.damage||0)+' · Bench '+Number(t.benchDamage||0)+' · Counters '+Number(t.counters||0)+' · Conditions '+Number(t.conditions||0)+' · Checkup '+Number(t.checkup||0)+' · Direct KO '+Number(t.directKO||0):'Attack unavailable'}${coins?' · Coins '+esc(coins):''}${checkup?' · Checkup coins '+esc(checkup):''}</small></div>`;}).join('')}`).join('')}</details>`:'';
+    const outcome=n===6?`<p class="snap99-eval-result" role="status">${report.loser?`${esc(cardName(report.reports[report.winner].cardId))} wins! ${esc(cardName(report.reports[report.loser].cardId))} returns to its owner's deck. No Prize awarded for the removal.`:'Tie! Neither Pokémon is removed.'}</p>`:'';
+    return `<div class="tcgp-live-overlay snap99-eval-overlay"><div class="tcgp-live-overlay-scrim"></div><section class="tcgp-live-sheet snap99-eval-sheet" role="dialog" aria-modal="true" aria-label="Professor Oak's Evaluation"><header><small>POKÉMON SNAP · PHOTO CHECK</small><h3>Professor Oak's Evaluation</h3></header><div class="snap99-eval-subjects">${sides.map(heading).join('')}</div><div class="snap99-eval-scores" aria-live="polite">${rows}</div>${breakdown}${outcome}<div class="snap99-eval-actions">${n<6?'<button type="button" class="tcgp-battle-action" data-tcgp-action="evaluation-next">NEXT SCORE</button><button type="button" class="tcgp-battle-action secondary" data-tcgp-action="evaluation-skip">SHOW ALL</button>':'<button type="button" class="tcgp-battle-action" data-tcgp-action="evaluation-close">CONTINUE BATTLE</button>'}</div></section></div>`;
+  }
+  function openEvaluationFromLogs(entries){if(!evaluationReportFromLogs(currentBattle,entries))return false;evaluationReveal=0;battleOverlay='evaluation';cpuPending=false;renderBattle();return true;}
+  function closeEvaluation(){if(battleOverlay!=='evaluation')return; if(evaluationReveal<6){evaluationReveal=6;renderBattle();return;}battleOverlay=null;renderBattle();if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();}
   function liveEnergySourceHtml(side){
     const available=currentBattle?.phase==='battle'&&currentBattle?.activeSide==='player'&&!cpuPending&&side.energyAvailable&&!side.energyUsed;
     const energyType=side.energyType||side.energyTypes?.[0]||'Grass',next=side.nextEnergyType||side.energySupply?.[0]||energyType,third=side.energySupply?.[1]||null;
@@ -1157,7 +1181,7 @@
     const buttons=rows.map(({index,action})=>{const copy=copiedAttackOption(action,currentBattle,'player'),id=copy?.source?.id||action.cardId||action.choiceCardId||(action.target==='bench'?core.benchSlotAt(currentBattle.sides.player,action.benchIndex)?.cardId:null),art=id?cardArtUrl(id,copy?.sourceSide||'player'):'';return `<button class="tcgp-live-context-card${copy?' is-copy-attack':''}" type="button" data-tcgp-action="battle-action" data-action-index="${index}">${art?`<img src="${esc(art)}" alt="">`:''}<span>${esc(actionLabel(action,currentBattle,'player'))}</span></button>`;}).join('');
     return `<div class="tcgp-live-context-centre" role="dialog" aria-label="Choose a play"><div class="tcgp-live-context-head"><b>Choose a play</b><button type="button" data-tcgp-action="close-overlay">×</button></div><div class="tcgp-live-context-rail">${buttons}</div></div>`;
   }
-  function handActionIndices(handIndex){return battleActionCache.map((action,index)=>({action,index})).filter(({action})=>Number(action.handIndex)===Number(handIndex)&&['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type)).map(({index})=>index);}
+  function handActionIndices(handIndex){return battleActionCache.map((action,index)=>({action,index})).filter(({action})=>Number(action.handIndex)===Number(handIndex)&&['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type)).map(({index})=>index);}
   function openHandActions(handIndex){
     if(!currentBattle?.sides?.player?.hand?.[handIndex]||battlePresentationBusy)return;
     battleHandIndex=Number(handIndex);battleInspect=null;battleOverlay='hand-actions';renderBattle();
@@ -1225,17 +1249,17 @@
     const options=battleActionCache.map((action,index)=>action?.type==='effectChoice'&&action.choiceOption!=null?`<button type="button" class="tcgp-battle-action tcgp-energy-choice-button" data-tcgp-action="battle-action" data-action-index="${index}">${energyIconHtml(action.choiceLabel,{className:'current'})} <span>${esc(action.choiceLabel)}</span></button>`:'').filter(Boolean).join('');
     return `<div class="tcgp-live-overlay tcgp-energy-ark-choice"><div class="tcgp-live-overlay-scrim"></div><section class="tcgp-live-sheet tcgp-live-action-sheet"><div class="tcgp-live-sheet-head"><div><small>ENERGY ARK</small><h3>${esc(pending.prompt||'Choose Energy from the supply')}</h3></div></div><div class="tcgp-live-actions">${options}</div></section></div>`;
   }
-  function stadiumSlotModel(state,actions,side){
-    const viewer=side||'player',stadium=state?.stadium||null,sideState=state?.sides?.[viewer]||{},actionIndex=(actions||[]).findIndex(action=>action?.type==='stadiumAction');
+  function stadiumSlotModel(state,actions,side,index=0){
+    const viewer=side||'player',stadium=(index===1?state?.snap99SecondStadium:state?.stadium)||null,sideState=state?.sides?.[viewer]||{},actionIndex=(actions||[]).findIndex(action=>action?.type==='stadiumAction'&&!!action.snap99Second===(index===1));
     if(!stadium)return {cardId:null,ownerSide:null,actionIndex:-1,status:'EMPTY',canActivate:false};
-    const used=sideState.stadiumActionUsedTurn===state.turnNumber&&sideState.stadiumActionUsedUid===stadium.uid;
+    const used=sideState.stadiumActionUsedTurn===state.turnNumber&&sideState.stadiumActionUsedUid===stadium.uid||sideState.snap99StadiumUsed?.[data.cardById(stadium.cardId)?.reprintOf||stadium.cardId]===state.turnNumber;
     return {cardId:stadium.cardId,ownerSide:stadium.ownerSide,actionIndex,status:actionIndex>=0?'ACTIVATE':used?'USED':'IN PLAY',canActivate:actionIndex>=0};
   }
   function liveStadiumSlotHtml(){
-    const model=stadiumSlotModel(currentBattle,battleActionCache,'player');
+    return [0,1].map(index=>{const model=stadiumSlotModel(currentBattle,battleActionCache,'player',index);
     if(!model.cardId)return '';
     const card=data.cardById(model.cardId),art=cardArtUrl(model.cardId,model.ownerSide),used=model.status==='USED';
-    return `<div class="tcgp-live-stadium-slot" data-stadium-slot="1"><button type="button" class="tcgp-live-stadium-card${used?' used':''}" ${inspectAttrs(model.ownerSide||'player','stadium',0)} aria-label="Inspect Stadium ${esc(card?.name||model.cardId)}">${art?`<img src="${esc(art)}" alt="${esc(card?.name||model.cardId)}">`:`<span>${esc(String(card?.name||model.cardId).slice(0,1))}</span>`}</button>${model.canActivate?`<button type="button" class="tcgp-live-stadium-activate" data-tcgp-action="battle-action" data-action-index="${model.actionIndex}">ACTIVATE</button>`:''}</div>`;
+    return `<div class="tcgp-live-stadium-slot" data-stadium-slot="${index+1}"><button type="button" class="tcgp-live-stadium-card${used?' used':''}" ${inspectAttrs(model.ownerSide||'player','stadium',index)} aria-label="Inspect Stadium ${esc(card?.name||model.cardId)}">${art?`<img src="${esc(art)}" alt="${esc(card?.name||model.cardId)}">`:`<span>${esc(String(card?.name||model.cardId).slice(0,1))}</span>`}</button>${model.canActivate?`<button type="button" class="tcgp-live-stadium-activate" data-tcgp-action="battle-action" data-action-index="${model.actionIndex}">ACTIVATE</button>`:''}</div>`;}).join('');
   }
   function liveMidControlsHtml(turnText,lastLog){
     if(currentBattle?.phase==='setup'){
@@ -1262,9 +1286,9 @@
     if(!currentBattle)return renderHome();
     setBattleLive(true);setScreen('battle');
     const p=currentBattle.sides.player,o=currentBattle.sides.opponent;
-    if(currentBattle.pendingChoice?.special==='chooseClassicPrize')battleOverlay=null;
+    if(currentBattle.pendingChoice?.special==='chooseClassicPrize'&&battleOverlay!=='evaluation')battleOverlay=null;
     const playerCanAct=(currentBattle.phase==='setup'&&currentBattle.setupSide==='player')||(currentBattle.phase==='battle'&&currentBattle.activeSide==='player'&&!cpuPending)||(currentBattle.phase==='promote'&&currentBattle.promotionSide==='player'&&!cpuPending)||(currentBattle.phase==='effectChoice'&&currentBattle.choiceSide==='player'&&!cpuPending);
-    battleActionCache=playerCanAct?core.legalActions(currentBattle,'player'):[];
+    battleActionCache=playerCanAct&&battleOverlay!=='evaluation'?core.legalActions(currentBattle,'player'):[];
     const turnText=currentBattle.phase==='setup'?'SET UP YOUR BOARD':currentBattle.phase==='effectChoice'?(currentBattle.choiceSide==='player'?'MAKE A CHOICE':'CPU CHOOSING'):currentBattle.phase==='promote'?(currentBattle.promotionSide==='player'?'CHOOSE NEW ACTIVE':'CPU CHOOSING ACTIVE'):currentBattle.activeSide==='player'?'YOUR TURN':cpuPending?'CPU PLAYING…':'CPU TURN';
     const lastLog=[...currentBattle.log].reverse().map(logText).find(Boolean)||(currentBattle.phase==='setup'?'Choose an Active Pokémon.':'Battle started');
     const handScroll=el('tcgpBattleContent')?.querySelector('.tcgp-live-hand')?.scrollLeft||0;
@@ -1286,7 +1310,7 @@
         <div class="tcgp-live-player-bench" aria-label="Your Bench">${liveBenchHtml('player',p.bench)}</div>
       </section>
       <section class="tcgp-live-player-bottom" aria-label="Your hand and piles"><div class="tcgp-live-piles mine" aria-label="Your card piles">${livePileHtml('player',p,'discard')}${livePileHtml('player',p,'deck')}</div><div class="tcgp-live-hand" aria-label="Your hand · swipe for more cards">${livePlayerHandHtml(p)}</div>${liveEnergySourceHtml(p)}</section>
-      ${liveEffectChoiceCenterHtml()}${liveInspectOverlayHtml()}${liveContextActionsOverlayHtml()}${liveHandAndEnergyOverlayHtml()}${livePokemonActionsOverlayHtml()}${liveDiscardOverlayHtml()}${livePrizeOverlayHtml()}${liveHandRevealOverlayHtml()}
+      ${liveEffectChoiceCenterHtml()}${liveInspectOverlayHtml()}${liveContextActionsOverlayHtml()}${liveHandAndEnergyOverlayHtml()}${livePokemonActionsOverlayHtml()}${liveDiscardOverlayHtml()}${livePrizeOverlayHtml()}${liveHandRevealOverlayHtml()}${battleOverlay==='evaluation'?evaluationScreenHtml(currentBattle.snap99EvaluationLast,evaluationReveal):''}
     </section>`);
     layoutPlayerHand();const hand=el('tcgpBattleContent')?.querySelector('.tcgp-live-hand');if(hand)hand.scrollLeft=handScroll;
   }
@@ -1378,7 +1402,7 @@
     return !!currentBattle&&((currentBattle.phase==='battle'&&currentBattle.activeSide==='opponent')||(currentBattle.phase==='promote'&&currentBattle.promotionSide==='opponent')||(currentBattle.phase==='effectChoice'&&currentBattle.choiceSide==='opponent'));
   }
   function maybeCpu(){
-    if(!cpuOwnsNextAction()||cpuPending||battlePresentationBusy)return;
+    if(!cpuOwnsNextAction()||cpuPending||battlePresentationBusy||battleOverlay==='evaluation')return;
     cpuActions=0;cpuPending=true;renderBattle();clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,480);
   }
   // A failed AI search must not maroon an otherwise legal match on CPU TURN.
@@ -1400,6 +1424,7 @@
     return legal[0];
   }
   function cpuStep(){
+    if(battleOverlay==='evaluation'){cpuPending=false;return;}
     if(!currentBattle||!cpuOwnsNextAction()){cpuPending=false;renderBattle();return;}
     let chosen=null,anchors=null,before=currentBattle.log.length;const started=Date.now();
     try{chosen=ai.chooseAction(currentBattle,'opponent',currentBattle.format==='classic'?classicOpponents.TACTICAL_LEVEL:(currentChallenge?.difficulty||'Beginner'),cpuActions);}
@@ -1429,6 +1454,7 @@
     const finished=currentBattle?.phase==='finished',again=!finished&&cpuOwnsNextAction();cpuPending=again;battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);renderBattle();
     const continueCpu=()=>{
       releasePrizePresentation();
+      if(openEvaluationFromLogs(added))return;
       if(currentBattle?.phase==='finished'){cpuPending=false;finishBattle();return;}
       if(again){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,cpuRemainingDwellMs(chosen,added,Date.now()-started));}
     };
@@ -1455,6 +1481,7 @@
   function hideHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=true;}
   function back(){
     if(screen==='substitute-lab'){if(root?.LuckyDexSubstituteLab?.handleBack?.())return true;root?.LuckyDexSubstituteLab?.close?.();renderHome(true);return true;}
+    if(screen==='battle'&&battleOverlay==='evaluation'){closeEvaluation();return true;}
     if(screen==='battle'&&battleOverlay){const revealing=battleOverlay==='hand-reveal';if(revealing)battleHandReveal=null;battleOverlay=null;renderBattle();if(revealing){if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();}return true;}
     if(screen==='builder')return requestLeave(()=>renderHome(true));
     if(screen==='classic-builder')return requestLeave(()=>renderHome(true));
@@ -1490,6 +1517,7 @@
     }
     const btn=event.target.closest?.('[data-tcgp-action]');if(!btn)return;const action=btn.dataset.tcgpAction;
     if(Date.now()<handDragSuppressUntil&&(btn.closest?.('[data-tcgp-hand-drag]')||btn.closest?.('[data-tcgp-energy-source]')))return;
+    if(battleOverlay==='evaluation'){if(action==='evaluation-next'){evaluationReveal=Math.min(6,evaluationReveal+1);renderBattle();}else if(action==='evaluation-skip'){evaluationReveal=6;renderBattle();}else if(action==='evaluation-close')closeEvaluation();return;}
     if(action==='zoom-card'){
       const layer=btn.closest('.tcgp-live-overlay')?.querySelector('.tcgp-live-card-zoom');
       if(layer){layer.hidden=false;layer.querySelector('.tcgp-live-card-zoom-close')?.focus();}
@@ -1633,13 +1661,13 @@
   }
 
   function applyActionIndex(actionIndex){
-    const chosen=battleActionCache[Number(actionIndex)];if(!chosen||battlePresentationBusy)return false;
+    const chosen=battleActionCache[Number(actionIndex)];if(!chosen||battlePresentationBusy||battleOverlay==='evaluation')return false;
     battleOverlay=null;battleInspect=null;battleContextActionIndices=[];battlePokemonActionSpec=null;battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;
     const anchors=capturePresentationAnchors(chosen,'player'),before=currentBattle.log.length;
     try{core.applyAction(currentBattle,'player',chosen);}catch(error){console.error('[TCGP Battle] action error',error);toast(error.message||'That play is not legal.');return false;}
     const added=currentBattle.log.slice(before);battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);setBattleEvent(eventForAction(chosen,'player',before));renderBattle();
     const reveal=tellRevealFromLogs(added);
-    const done=()=>{releasePrizePresentation();if(reveal){battleHandReveal=reveal;battleOverlay='hand-reveal';renderBattle();return;}if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();};
+    const done=()=>{releasePrizePresentation();if(openEvaluationFromLogs(added))return;if(reveal){battleHandReveal=reveal;battleOverlay='hand-reveal';renderBattle();return;}if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();};
     try{playBattlePresentation(chosen,'player',anchors,added,done);}
     catch(error){console.warn('[TCGP Battle] player presentation failed; showing result and Prize choice',error);finishBattlePresentation(false);done();}
     return true;
@@ -1771,5 +1799,5 @@
   }
   if(root&&root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
 
-  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,dragPreviewTransform},back};
+  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,dragPreviewTransform},back};
 });

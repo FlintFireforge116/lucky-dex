@@ -28,7 +28,7 @@ const STAPLES=Object.freeze([
  ['base1-83',1], // Maintenance
  ['base1-87',1]  // Pokedex
 ]);
-const SET_IDS=Object.freeze(['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10','ex11','ex12','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','xy9','xy10','xy11','xy12','sm1','sm2','sm3','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh11','swsh12','swsh12pt5','swsh12pt5gg','swshp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10']);
+const SET_IDS=Object.freeze(['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10','ex11','ex12','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','xy9','xy10','xy11','xy12','sm1','sm2','sm3','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh11','swsh12','swsh12pt5','swsh12pt5gg','swshp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','SNAP99']);
 // Darkness and Metal are already Basic Energy types. Deduplicate before rendering
 // archetype chips so each energy type has exactly one toggle.
 // Dragon is a Pokémon type, never a Basic Energy type. Include it as an
@@ -140,7 +140,7 @@ function parentKeys(baseName){const n=classicCardName(baseName);return /^Burmy (
 const RESTORED_FOSSIL_IDS=new Set(['bw3-90','bw3-93','bw5-97','bw10-79','bw10-82','bw10-87','xy10-96','xy10-102','xy10-106','xy11-98','xy11-100']);
 const EVOLUTION_FOSSIL_NAMES=new Set(classic.CARDS.filter(c=>c.kind==='trainer'&&
   (c.effect?.type==='playFossil'||RESTORED_FOSSIL_IDS.has(c.id))&&
-  (c.id==='bw5-97'||c.id.startsWith('xy10-')||c.id.startsWith('xy11-')||/(?:Fossil(?: Lileep)?|Old Amber)$/i.test(classicCardName(c.name)))).map(c=>classicCardName(c.name)));
+  (c.id.startsWith('SNAP99-egg-')||c.id==='bw5-97'||c.id.startsWith('xy10-')||c.id.startsWith('xy11-')||/(?:Fossil(?: Lileep)?|Old Amber)$/i.test(classicCardName(c.name)))).map(c=>classicCardName(c.name)));
 function isEvolutionFossil(card){return !!(card?.kind==='trainer'&&
   (card.effect?.type==='playFossil'||RESTORED_FOSSIL_IDS.has(card.id))&&
   EVOLUTION_FOSSIL_NAMES.has(classicCardName(card.name)));}
@@ -203,7 +203,7 @@ function computeFamilyLine(card,pool,index){
  const finalTypes=new Set(attackTypes(card));
  while(cur.evolvesFrom){
   const parents=index?(index.parents.get(classicCardName(cur.evolvesFrom))||[]).slice():pool.filter(c=>(c.kind==='pokemon'||isEvolutionFossil(c))&&classicEvolutionMatches(c.name,cur.evolvesFrom));
-  if(!parents.length)return [];
+  if(!parents.length)return cur.legendCall?line:[];
   const fit=c=>{
    const needs=attackTypes(c),off=needs.filter(t=>!finalTypes.has(t)).length,
      playable=(c.attacks||[]).some(a=>[...String(a.cost||'')].every(symbol=>symbol==='C'||!CODE_TO_TYPE[symbol]||finalTypes.has(CODE_TO_TYPE[symbol]))),
@@ -301,7 +301,7 @@ function damageValue(card){let best=0;for(const a of card?.attacks||[]){
 // evolution partner or standalone support without per-set deck recipes.
 // Ordinary opening Basics only, matching the engine's isBasic predicate.
 // Special setup exceptions are deliberately not counted by this estimate.
-function openingBasic(card){return card?.kind==='pokemon'&&card.stage==='Basic'&&card.id!=='swsh4-66';}
+function openingBasic(card){return card?.kind==='pokemon'&&(card.stage==='Basic'||card.legendCall===true)&&card.id!=='swsh4-66';}
 function openingBoardProfile(cards){
  const basics=cards.filter(openingBasic).length,n=cards.length,draw=Math.min(7,n);
  const choose=(n,k)=>{if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return v;};

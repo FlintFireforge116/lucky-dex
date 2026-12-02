@@ -36,7 +36,7 @@ for(const stadium of ['SNAPFLORIO-111','SNAPFLORIO-112']){
 test('new GX requirement is Water on opposing Active, including Special Energy',()=>{
  const attacker='SNAPFLORIO-072';
  for(const energy of [{Water:2},{Darkness:2}]){
-  const st=battle();st.sides.player.active=slot(attacker,'gx');st.sides.player.active.energy={Colorless:3};st.sides.opponent.active=slot('SNAPFLORIO-041','magikarp');st.sides.opponent.active.energy=energy;
+  const st=battle();st.turnNumber=5;st.sides.player.active=slot(attacker,'gx');st.sides.player.active.energy={Colorless:3};st.sides.opponent.active=slot('SNAPFLORIO-041','magikarp');st.sides.opponent.active.energy=energy;
   const gx=available(st,'attack').find(a=>a.attackIndex===1);assert.ok(gx);core.applyAction(st,'player',gx);
   assert.equal(st.log.some(l=>l.type==='ko'&&l.side==='opponent'),!!energy.Water);
  }
