@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7884
-        versionName '0.69.884'
+        versionCode 7885
+        versionName '0.69.885'
     }
 
     signingConfigs {
@@ -2130,4 +2130,13 @@ tasks.register('auditDestinedRivalsStage11ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsStage11ForApk')
+}
+
+// Destined Rivals stage 12 — grouped damage, evolution counters and conditional Supporters.
+tasks.register('auditDestinedRivalsStage12ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07885-destined-rivals-stage12.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage12ForApk')
 }

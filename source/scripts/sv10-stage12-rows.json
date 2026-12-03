@@ -1,0 +1,591 @@
+[
+  {
+    "id": "sv10-1",
+    "number": "1",
+    "name": "Ethan's Pinsir",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/1.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/1_hires.png",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vise Grip",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Rallying Horn",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70+",
+        "text": "If any of your Ethan's Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 100 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-23",
+    "number": "23",
+    "name": "Arboliva ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/23.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/23_hires.png",
+    "hp": 310,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dolliv",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Oil Salvo",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Pokémon 6 times. (You can choose the same Pokémon more than once.) For each time you chose a Pokémon, do 20 damage to it. This damage isn't affected by Weakness or Resistance."
+      },
+      {
+        "name": "Aroma Shot",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "This Pokémon recovers from all Special Conditions."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-39",
+    "number": "39",
+    "name": "Ethan's Ho-Oh ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/39.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/39_hires.png",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shining Feathers",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "160",
+        "text": "Heal 50 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Golden Flame",
+        "text": "Once during your turn, you may attach up to 2 Basic Fire Energy cards from your hand to 1 of your Benched Ethan's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-88",
+    "number": "88",
+    "name": "Team Rocket's Dottler",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/88.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/88_hires.png",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Team Rocket's Blipbug",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Disruptive Radar",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Look at the top 5 cards of your opponent's deck and put them back in any order."
+      },
+      {
+        "name": "Super Psy Bolt",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-122",
+    "number": "122",
+    "name": "Team Rocket's Crobat ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/122.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/122_hires.png",
+    "hp": 310,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Golbat",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Assassin's Return",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120",
+        "text": "You may put this Pokémon into your hand. (Discard all cards attached to this Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Biting Spree",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may choose 2 of your opponent's Pokémon and put 2 damage counters on each of them.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-170",
+    "number": "170",
+    "name": "Team Rocket's Archer",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/170.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/170_hires.png",
+    "rules": [
+      "You can use this card only if any of your Team Rocket's Pokémon were Knocked Out during your opponent's last turn.  Each player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-174",
+    "number": "174",
+    "name": "Team Rocket's Giovanni",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/174.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/174_hires.png",
+    "rules": [
+      "Switch your Active Team Rocket's Pokémon with 1 of your Benched Team Rocket's Pokémon. If you do, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-207",
+    "number": "207",
+    "name": "Arboliva ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/207.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/207_hires.png",
+    "hp": 310,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dolliv",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Oil Salvo",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Pokémon 6 times. (You can choose the same Pokémon more than once.) For each time you chose a Pokémon, do 20 damage to it. This damage isn't affected by Weakness or Resistance."
+      },
+      {
+        "name": "Aroma Shot",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "This Pokémon recovers from all Special Conditions."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-209",
+    "number": "209",
+    "name": "Ethan's Ho-Oh ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/209.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/209_hires.png",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shining Feathers",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "160",
+        "text": "Heal 50 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Golden Flame",
+        "text": "Once during your turn, you may attach up to 2 Basic Fire Energy cards from your hand to 1 of your Benched Ethan's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-230",
+    "number": "230",
+    "name": "Ethan's Ho-Oh ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/230.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/230_hires.png",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shining Feathers",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "160",
+        "text": "Heal 50 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Golden Flame",
+        "text": "Once during your turn, you may attach up to 2 Basic Fire Energy cards from your hand to 1 of your Benched Ethan's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-239",
+    "number": "239",
+    "name": "Ethan's Ho-Oh ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv10/239.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/239_hires.png",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shining Feathers",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "160",
+        "text": "Heal 50 damage from each of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Golden Flame",
+        "text": "Once during your turn, you may attach up to 2 Basic Fire Energy cards from your hand to 1 of your Benched Ethan's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-217",
+    "number": "217",
+    "name": "Team Rocket's Crobat ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/217.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/217_hires.png",
+    "hp": 310,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Golbat",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Assassin's Return",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120",
+        "text": "You may put this Pokémon into your hand. (Discard all cards attached to this Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Biting Spree",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may choose 2 of your opponent's Pokémon and put 2 damage counters on each of them.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-234",
+    "number": "234",
+    "name": "Team Rocket's Crobat ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/234.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/234_hires.png",
+    "hp": 310,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Golbat",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Assassin's Return",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120",
+        "text": "You may put this Pokémon into your hand. (Discard all cards attached to this Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Biting Spree",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may choose 2 of your opponent's Pokémon and put 2 damage counters on each of them.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-242",
+    "number": "242",
+    "name": "Team Rocket's Crobat ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv10/242.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/242_hires.png",
+    "hp": 310,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Golbat",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Assassin's Return",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120",
+        "text": "You may put this Pokémon into your hand. (Discard all cards attached to this Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Biting Spree",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may choose 2 of your opponent's Pokémon and put 2 damage counters on each of them.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-223",
+    "number": "223",
+    "name": "Team Rocket's Archer",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/223.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/223_hires.png",
+    "rules": [
+      "You can use this card only if any of your Team Rocket's Pokémon were Knocked Out during your opponent's last turn.  Each player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-225",
+    "number": "225",
+    "name": "Team Rocket's Giovanni",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/225.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/225_hires.png",
+    "rules": [
+      "Switch your Active Team Rocket's Pokémon with 1 of your Benched Team Rocket's Pokémon. If you do, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-238",
+    "number": "238",
+    "name": "Team Rocket's Giovanni",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/238.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/238_hires.png",
+    "rules": [
+      "Switch your Active Team Rocket's Pokémon with 1 of your Benched Team Rocket's Pokémon. If you do, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  }
+]
