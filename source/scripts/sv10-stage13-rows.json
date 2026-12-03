@@ -1,0 +1,702 @@
+[
+  {
+    "id": "sv10-31",
+    "number": "31",
+    "name": "Team Rocket's Moltres ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/31.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/31_hires.png",
+    "hp": 220,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flame Screen",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Evil Incineration",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a Team Rocket's Energy from this Pokémon. If you do, discard your opponent's Active Pokémon and all attached cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-51",
+    "number": "51",
+    "name": "Team Rocket's Articuno",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/51.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/51_hires.png",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Dark Frost",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon has any Team Rocket's Energy attached, this attack does 60 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Repelling Veil",
+        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to your Basic Team Rocket's Pokémon. (Existing effects are not removed. Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-65",
+    "number": "65",
+    "name": "Cetitan ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/65.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/65_hires.png",
+    "hp": 300,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Cetoddle",
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crushing Press",
+        "cost": [
+          "Water",
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "140+",
+        "text": "You may discard a Stadium in play. If you do, this attack does 140 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Snow Camouflage",
+        "text": "Whenever your opponent plays an Item or Supporter card from their hand, prevent all effects of that card done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-70",
+    "number": "70",
+    "name": "Team Rocket's Zapdos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/70.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/70_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Jamming Wing",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "You may move an Energy from your opponent's Active Pokémon to 1 of their Benched Pokémon."
+      },
+      {
+        "name": "Wicked Thunder",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon has any Team Rocket's Energy attached, this attack does 60 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-74",
+    "number": "74",
+    "name": "Team Rocket's Ampharos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/74.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/74_hires.png",
+    "hp": 140,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Team Rocket's Flaaffy",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Head Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Darkest Impulse",
+        "text": "Whenever your opponent plays a Pokémon from their hand to evolve 1 of their Pokémon, put 4 damage counters on that Pokémon. The effect of Darkest Impulse doesn't stack.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-81",
+    "number": "81",
+    "name": "Team Rocket's Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/81.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/81_hires.png",
+    "hp": 280,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Erasure Ball",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "160+",
+        "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-82",
+    "number": "82",
+    "name": "Team Rocket's Wobbuffet",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/82.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/82_hires.png",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Rocket Mirror",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Move all damage counters from 1 of your Benched Team Rocket's Pokémon to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Headbutt Bounce",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-87",
+    "number": "87",
+    "name": "Team Rocket's Mimikyu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/87.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/87_hires.png",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Gemstone Mimicry",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Active Tera Pokémon's attacks and use it as this attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-93",
+    "number": "93",
+    "name": "Ethan's Sudowoodo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/93.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/93_hires.png",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Impound",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "20",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      },
+      {
+        "name": "Try to Imitate",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-140",
+    "number": "140",
+    "name": "Forretress",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/140.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/140_hires.png",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Pineco",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Iron Shake-Up",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "You may move any amount of Metal Energy from your Pokémon to your other Pokémon in any way you like."
+      },
+      {
+        "name": "Hurricane of Needles",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80×",
+        "text": "Flip 4 coins. This attack does 80 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-182",
+    "number": "182",
+    "name": "Team Rocket's Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/182.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/182_hires.png",
+    "rules": [
+      "This card can only be attached to a Team Rocket's Pokémon. If this card is attached to anything other than a Team Rocket's Pokémon, discard this card.  As long as this card is attached to a Pokémon, it provides 2 in any combination of Psychic Energy and Darkness Energy."
+    ]
+  },
+  {
+    "id": "sv10-208",
+    "number": "208",
+    "name": "Team Rocket's Moltres ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/208.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/208_hires.png",
+    "hp": 220,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flame Screen",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Evil Incineration",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a Team Rocket's Energy from this Pokémon. If you do, discard your opponent's Active Pokémon and all attached cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-229",
+    "number": "229",
+    "name": "Team Rocket's Moltres ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/229.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/229_hires.png",
+    "hp": 220,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flame Screen",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Evil Incineration",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a Team Rocket's Energy from this Pokémon. If you do, discard your opponent's Active Pokémon and all attached cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-210",
+    "number": "210",
+    "name": "Cetitan ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/210.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/210_hires.png",
+    "hp": 300,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Cetoddle",
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crushing Press",
+        "cost": [
+          "Water",
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "140+",
+        "text": "You may discard a Stadium in play. If you do, this attack does 140 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Snow Camouflage",
+        "text": "Whenever your opponent plays an Item or Supporter card from their hand, prevent all effects of that card done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-213",
+    "number": "213",
+    "name": "Team Rocket's Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/213.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/213_hires.png",
+    "hp": 280,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Erasure Ball",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "160+",
+        "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-231",
+    "number": "231",
+    "name": "Team Rocket's Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/231.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/231_hires.png",
+    "hp": 280,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Erasure Ball",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "160+",
+        "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-240",
+    "number": "240",
+    "name": "Team Rocket's Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv10/240.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/240_hires.png",
+    "hp": 280,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Erasure Ball",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "160+",
+        "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+        "type": "Ability"
+      }
+    ]
+  }
+]

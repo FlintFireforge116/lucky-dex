@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7885
-        versionName '0.69.885'
+        versionCode 7886
+        versionName '0.69.886'
     }
 
     signingConfigs {
@@ -2139,4 +2139,13 @@ tasks.register('auditDestinedRivalsStage12ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsStage12ForApk')
+}
+
+// Destined Rivals stage 13 — flexible Rocket Energy and shared combat effects.
+tasks.register('auditDestinedRivalsStage13ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07886-destined-rivals-stage13.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage13ForApk')
 }

@@ -393,6 +393,10 @@ function runSmokes(cards,{data,core,opponents}){
       if(['Petal Blade Dance','Hydra Breath'].includes(name))for(let i=0;i<(name==='Hydra Breath'?6:2);i++)own.hand.push({cardId:'base1-99',uid:'audit-sv10-grass-'+i});
       if(name==='Thunder Raid'){enemy.bench[0].cardId='sv10-119';enemy.bench[0].stack=['sv10-119'];}
       if(name==='Dark Awakening'){own.bench[0].cardId='sv10-114';own.bench[0].stack=['sv10-114'];own.deck.unshift({cardId:'sv10-115',uid:'audit-sv10-evo'},{cardId:'sv10-116',uid:'audit-sv10-evo2'});}
+      if(name==='Erasure Ball'){own.benchLimit=5;own.bench=[0,1,2].map(i=>({...core.makePokemonSlot('sv10-125',1,'audit-rocket-'+i),benchSlot:i,energy:{Darkness:1}}));}
+      if(name==='Evil Incineration')own.active.specialEnergy=[{cardId:'sv10-182',uid:'audit-rocket-energy',provides:{Psychic:1,Darkness:1}}];
+      if(name==='Rocket Mirror'){own.bench[0].cardId='sv10-125';own.bench[0].stack=['sv10-125'];own.bench[0].damage=20;}
+      if(name==='Gemstone Mimicry'){enemy.active.cardId='sv6-130';enemy.active.stack=['sv6-130'];}
       if(name==='Hacking'){own.hand.push({cardId:'sv10-59',uid:'audit-hacking-pay'});enemy.hand.push({cardId:'sv10-59',uid:'audit-hacking-target'});}
     }
     if(card.setId==='sv10'&&card.kind==='trainer'){
