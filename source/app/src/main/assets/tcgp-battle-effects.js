@@ -455,7 +455,7 @@
   }
   function globallySuppressedTools(state,cardById,slot){
     if(state?.format!=='classic'||!state.sides)return false;
-    if(xy11WickedWindActive(state)||['sm6-111','sv6-153'].includes(activeStadium(state)?.cardId))return true;
+    if(xy11WickedWindActive(state)||['sm6-111','sv6-153','sv10-243'].includes(activeStadium(state)?.cardId))return true;
     // Evaluate the modern Ability without relying on the very Tool effects
     // that Banette disables. Garbotoxin still works: an attached Tool counts
     // as attached even while its *effect* is suppressed by Banette.

@@ -7094,3 +7094,9 @@ Validation: 18/18 focused tests; 120 effects accepted; strict SV10 smoke 234/234
 === v0.69.876 — DESTINED RIVALS STAGE 5 ===
 23 additional prints enabled (104/244): 26 Teal Mask Ogerpon, 47 Misty's Starmie, 50/194 Misty's Lapras, 103 Cynthia's Gabite, 104/215/232/241 Cynthia's Garchomp ex, 119/216/233 Team Rocket's Nidoking ex; exact alternate-art reprints 183 Yanma, 184 Cynthia's Roserade, 189 Rapidash, 191 Team Rocket's Houndoom, 195 Clamperl, 196 Electrike, 200 Team Rocket's Murkrow, 203 Team Rocket's Meowth, 204 Kangaskhan, 218/235 Arven's Mabosstiff ex. Reuse shared physical Basic Grass deck attachment, evolution-turn conditional bonus, named deck searches, optional draw to six, full Energy discard, and Poison amount 80. Reprint mappings preserve attack/Ability implementations, unique collector identity, image and rarity. Both sides' actual outcomes tested; three featured mixed-set decks legal with required named evolution families. Shared search handler shuffles between picks rather than once at end. Incomplete set remains mixed-only. No battle engine, builder or global CPU changes; existing Snap and deck-builder follow-ups remain outstanding.
 Validation: 16/16 focused tests, 164 effects accepted; strict SV10 smoke 316/316, SV9 smoke 526/526, both zero errors/warnings/review/skips. Exact Gradle gate commands: auditRecentClassicForApk 1816/1816, auditClassicTacticsForApk 275/275, auditSM1ForApk 52/52, zero failures/skips. Manifest unit tests 12/12. Android compilation, full recursive preparation and older assertions outside these gates remain unverified locally. Overlay targets v875 only. Retain all prior manifest entries.
+
+
+[LOCKED] 3 DEC 2026 — TOURNAMENT AND DECK DIVERSITY ROADMAP
+See docs/LUCKYDEX_TOURNAMENTS_AND_CHALLENGES.txt for the agreed long-term direction,
+Dugtrio benchmark and proposed rulesets. Resume standard Classic integration first.
+Do not treat proposed tournament mechanics as implemented or locked rules.

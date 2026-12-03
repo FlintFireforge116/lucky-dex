@@ -1,0 +1,51 @@
+LUCKYDEX — TOURNAMENTS, CHALLENGES AND DECK DIVERSITY ROADMAP
+===========================================================
+Recorded 3 December 2026 | baseline v0.69.878
+Status: future design; not an implemented feature. Standard Classic TCG catalogue integration remains the immediate priority.
+
+[LOCKED] DESIGN PURPOSE
+The purpose of combining decades of Pokémon cards is discovery and nearly endless viable deck-building, not repeatedly generating the same few dozen decks dominated by Megas, Tag Teams, VMAX or other high-stat Rule Box Pokémon. Preserve distinct print identities and card mechanics. Stronger cards need not be artificially weakened, and weaker cards should not be artificially buffed solely to equalise raw power. Give different prints a reason to be used through changing legal environments and meaningful synergy.
+
+[CURRENT] PLAYTEST BENCHMARK (v0.69.878, user-reported)
+A generated Fighting deck was manually refined into a focused single-Prize Snap Magnitude deck. It beat Beginner Psychic/Gastly 5–2 in 16 turns (860 damage dealt, 220 received), then Expert Fairy/Swirlix 5–0 in 14 turns (710 dealt, 110 received). Biggest hit in both matches: Dugtrio Magnitude, 190. The Expert deck included Gardevoir & Sylveon-GX, Gardevoir ex and Slurpuff. CPU used the one-Energy Tag Team attack to accelerate, then used Slurpuff to confuse. Player compensated using search, switching and Energy management. These are observations, not proof of balance or general CPU quality.
+Exact displayed 30-card list (8 Pokémon / 19 Trainers / 3 Special Energy; generated Energy Zone):
+4 Diglett; 4 Dugtrio (old Snap deck); 1 Holon Energy FF; 2 Strong Energy;
+1 Feather Ball; 1 Ryme; 1 Tate & Liza; 1 Bill; 1 Cherish Ball;
+1 Evolution Incense; 1 Korrina; 2 Martial Arts Dojo; 1 Bird Keeper;
+1 Pokémon Retriever; 1 Wishful Baton; 1 Grant; 1 Pokémon Communication;
+1 Eneporter; 1 Potion; 3 Energy Search.
+[CHECK] Resolve exact print IDs from player's saved deck before building a regression fixture. Check Cherish Ball and other target restrictions against the actual implementation; do not assume every Trainer is useful. User observed one generated Scizor was a direct downgrade from the selected Scyther, and roughly 20 Diglett prints were available. Keep alternate prints distinct.
+
+[LOCKED] DECK GENERATION DIRECTION
+- Competitive means coherent and capable, not necessarily Rule Box heavy. Allow a single focused evolution line (e.g. 4/4), multi-line synergy, toolbox or other valid archetypes. Do not add Pokémon for variety at the expense of synergy. Preserve player-selected types, ownership, legality and complete evolution requirements.
+- Score cards relative to permitted card pool and selected anchor; consider cost, damage, abilities, setup, energy, tempo, evolution costs, and compatible support. Avoid strictly inferior evolutions unless an actual requirement or downstream synergy justifies them.
+- Trainers must have compatible recipients/targets; support cards may span any permitted eras. Prefer search/draw, damage stacking, recovery, switching and Energy support suited to the anchor. Preserve diversity across repeated generated decks, without deliberately weakening Expert CPU or forcing randomness into a coherent deck.
+- Eventually use the refined Dugtrio deck as a regression benchmark for focused generation, alongside many other archetypes. Compare efficiency, legal plays and actual battle outcomes, not identical card lists.
+
+[LOCKED] FUTURE TOURNAMENT AND CHALLENGE DIRECTION
+Support deliberately constrained formats, including era-only (Base Set, Scarlet & Violet etc.), expansion-only, Pokémon types, Pokémon count restrictions, Pokémon-only/no Trainers, and random combinations of restrictions. Both CPU and human must obey the same tournament rules unless explicitly labelled as an asymmetric challenge. Collection should become strategically meaningful rather than merely a completion checklist.
+
+[PROPOSED] REUSABLE RULESET ENGINE (details to approve during implementation)
+One shared, serialisable rules contract consumed by the deck validator, builder, CPU, battle engine and UI. Separate card-pool eligibility, deck composition, and in-battle modifiers. Do not implement the same rule repeatedly per tournament. Validate before entry and before generating opponents; no silent relaxation. Persist seed, resolved rules, locked deck and bracket progress. Clearly display legal/illegal reasons, available card count and why any rule combination is impossible.
+Example pools:
+- Era/expansion: Base Set, EX, Diamond & Pearl, Black & White, Scarlet & Violet, Snap-only, Team Rocket-only.
+- Pokémon: single type, exactly N types, no Rule Box, ex-only, no Tag Team, rarity bands, Basics-only, Stage 2 focused, max/min Pokémon, Pokémon-only.
+- Trainer/Energy: no Trainers, Supporters, Stadiums or Tools; no Special Energy; typed Energy rules. Preserve the existing generated Energy Zone adaptation.
+- Battle: no healing, all coin flips heads/tails, no retreating, no Weakness/Resistance, reduced Bench, different Prize/hand sizes, no Abilities.
+- Prefer shared central modifier hooks; coin rules cover attacks, Trainers, status and other coin checks for both sides. All-heads plus until-tails needs a finite, explicitly approved rule or incompatible-combination rejection; no infinite loops. No-healing must cover all actual healing sources, not only Trainer effects. CPU planning must understand these modifiers.
+
+[PROPOSED] CHAOS CUP / RANDOM TOURNAMENT
+Spin three wheels: Pokémon/card-pool restriction, deck restriction, battle modifier. Example: Dark only / no healing / all coin flips tails (no requirement that these exact three occupy fixed wheel categories). Start with a modest compatible pool; combinations expand naturally. Generate rules before deckbuilding. Verify a legal player deck and viable CPU opponents exist, reject contradictory or impossible combinations with a clear reason and bounded retries. No secretly forced illegal cards or dead-end tournaments. Offer a deterministic seed for reproducibility. UI concept only; no UI committed yet.
+
+[PROPOSED] TOURNAMENT PROGRESSION AND REWARDS
+Eight-player elimination example: quarterfinal, semifinal, final; different viable opponents under the same restrictions, escalating difficulty where appropriate. Lock deck once entered; no rebuilding a hard counter between rounds. Save/resume, clear standings, explicit concede/restart. Rewards could include trophies, profile badges, packs, achievements, exclusive variants; balance economy and prevent Test Lab reward farming. Consider tickets later, without changing existing currencies or collection.
+
+[PROPOSED] PERMANENT CHALLENGES / ACHIEVEMENTS
+Back to the Beginning (Base Set win); The Underdog (Expert without Rule Box); Against All Odds (all-tails cup); Pure Pokémon (no Trainers); Forgotten Heroes (pre-2005 attacker); Master of Lental (Snap-only tournament); The Collector (win with 100 different primary attackers); Chaos Champion (25 random cup wins). Exact tracking criteria and rewards to be approved. Distinguish print identity vs species; do not count sandbox/test matches.
+
+[LOCKED] IMPLEMENTATION ORDER
+1. Resume and finish standard Classic TCG integration, using the current live baseline and reuse-first master contract. Fix regressions as encountered.
+2. Use actual playtests to improve anchor generation, diversity and support compatibility; keep new features separate from card integration.
+3. Implement reusable rules contract, legality and CPU/battle hooks before tournament UI; add deterministic outcome tests and real device checks.
+4. Add fixed cups and challenges; then random cups, progression, achievements and rewards.
+No tournament engine or changes to battle rules are authorised by this roadmap alone beyond the agreed direction. Preserve saves, collection, existing battles and the current economy. Update LUCKYDEX_MASTER_RULES.txt to reference this document.

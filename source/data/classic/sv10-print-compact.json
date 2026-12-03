@@ -4045,5 +4045,333 @@
     "rules": [
       "Pokémon ex rule: When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
     ]
+  },
+  {
+    "id": "sv10-11",
+    "number": "11",
+    "name": "Dwebble",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/11.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/11_hires.png",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ascension",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-12",
+    "number": "12",
+    "name": "Crustle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/12.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/12_hires.png",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dwebble",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Superb Scissors",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mysterious Rock Inn",
+        "text": "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-53",
+    "number": "53",
+    "name": "Cynthia's Milotic",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/53.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/53_hires.png",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Cynthia's Feebas",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Split",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "This attack also does 30 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-76",
+    "number": "76",
+    "name": "Manectric",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/76.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/76_hires.png",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Electrike",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Zap Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Flash Impact",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack also does 40 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-91",
+    "number": "91",
+    "name": "Primeape",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/91.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/91_hires.png",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Mankey",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Drag Off",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 30 damage to the new Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-167",
+    "number": "167",
+    "name": "Judge",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/167.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/167_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Each player shuffles their hand into their deck and draws 4 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-186",
+    "number": "186",
+    "name": "Crustle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/186.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/186_hires.png",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Dwebble",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Superb Scissors",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mysterious Rock Inn",
+        "text": "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-222",
+    "number": "222",
+    "name": "Judge",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/222.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/222_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Each player shuffles their hand into their deck and draws 4 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-243",
+    "number": "243",
+    "name": "Jamming Tower",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv10/243.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/243_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Pokémon Tools attached to each Pokémon (both yours and your opponent's) have no effect.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
+  },
+  {
+    "id": "sv10-244",
+    "number": "244",
+    "name": "Levincia",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Hyper Rare",
+    "image": "https://images.pokemontcg.io/sv10/244.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/244_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Once during each player's turn, that player may put up to 2 Basic Lightning Energy cards from their discard pile into their hand.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ]
   }
 ]

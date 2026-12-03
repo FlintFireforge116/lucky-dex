@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7878
-        versionName '0.69.878'
+        versionCode 7879
+        versionName '0.69.879'
     }
 
     signingConfigs {
@@ -2076,4 +2076,13 @@ tasks.register('auditSnap99ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditSnap99ForApk')
+}
+
+// Destined Rivals stage 6: focused outcome and reprint regression gate.
+tasks.register('auditDestinedRivalsStage6ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07879-destined-rivals-stage6.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage6ForApk')
 }
