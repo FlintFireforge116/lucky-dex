@@ -30,6 +30,14 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Early Expert deck regression check
+        run: |
+          node -v
+          node -p "process.versions.icu"
+          node -p "Intl.Collator().resolvedOptions().locale"
+          node -e "const A=require('./source/scripts/audit-expert-opening.cjs'); console.log(JSON.stringify(A.generate(A.cases[0]),null,2))"
+          node --test source/tests/v07815-expert-opening.test.cjs
+
       - name: Test Classic card auditor
         run: node --test source/tests/v07236-classic-card-auditor.test.cjs
 
