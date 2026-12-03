@@ -2,7 +2,7 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/zsv10pt5.json",
   "sourceGitBlob": "4c7fcf1690aa6b515520102aa26d91109dcaadbb",
   "printedTotal": 172,
-  "registeredPrintCount": 99,
-  "compactSha256": "1cc42aad92e2123a79fcd1065a18f04260ae868f18f010126f030c88d2c432d1",
-  "note": "Stage 1 selected metadata transcribed from source; alternate artworks share verified gameplay text."
+  "registeredPrintCount": 142,
+  "compactSha256": "4eeaf7edff3bbe5cb555eff6f0b50a54b43cec50ab38765c1e77e78a6785fc5b",
+  "note": "Stages 1\u20132 selected metadata transcribed from pinned source; alternate artworks share verified gameplay text. Stage 2 selected normalized FNV-1a b6b4e37d."
 }
