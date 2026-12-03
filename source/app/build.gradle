@@ -2071,7 +2071,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 tasks.register('auditSnap99ForApk', Exec) {
     workingDir rootProject.projectDir
     def snapTests = rootProject.fileTree('tests') { include 'snap99-*.test.cjs' }.files.sort { it.name }.collect { it.absolutePath }
-    if (snapTests.size() != 37) throw new GradleException('Missing SNAP99 playtest regression files (expected 37)')
+    if (snapTests.size() != 38) throw new GradleException('Missing SNAP99 playtest regression files (expected 38)')
     commandLine(['node', '--test', '--test-concurrency=2'] + snapTests)
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
