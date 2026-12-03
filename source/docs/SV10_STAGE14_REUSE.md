@@ -1,0 +1,7 @@
+# Destined Rivals stage 14 — v0.69.887
+
+Pinned canonical source: PokemonTCG/pokemon-tcg-data cards/en/sv10.json blob 750a1fa00f22e3df5633c470b24191ec3369b3c0. Registers 11 prints (3, 36, 45, 56, 89, 136, 145, 193, 198, 206, 228), for 239/244. Four reprints share base mechanics.
+
+Reuse search: 21 candidate effects against 17,954 prior cards. Buzzing Boost uses own-turn promotion hooks and typed deck Energy search; Jet Cyclone uses the Cold Cyclone Energy movement handler. Melt Away uses conditional retreat modifiers; Lava Burst and Crescendo Wave extend existing before-damage selection/payment flow. Flustered Leap uses the existing departure and mill helpers. Rocket Brain extends fossil damage-counter movement with a named source filter; CPU moves counters off a damaged Active Rocket onto a nonlethal Bench recipient. Punk Up and X-Boot use typed deck search/attachment with named and type filters. X-Boot is limited to one Psychic and one Metal Energy. Magcargo and Gorebyss previews reflect available payment/attachment counts; AI selection stops on sufficient knockout damage or when choices run out.
+
+Remaining prints intentionally unregistered: 55 Huntail, 113 Team Rocket's Arbok, 150 and 219 Team Rocket's Persian ex, 172 Team Rocket's Bother-Bot. APK build and full historical catalogue regeneration not verified here. Prior five unrelated historical smoke failures not addressed. Focused tests exercise both owners plus CPU Rocket Brain choices and previews; not every nested interaction or complete generated deck is exhaustively verified.

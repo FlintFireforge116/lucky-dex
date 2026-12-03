@@ -8565,5 +8565,451 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "sv10-3",
+    "number": "3",
+    "name": "Yanmega ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/3.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/3_hires.png",
+    "hp": 280,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Yanma",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Jet Cyclone",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "Move 3 Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buzzing Boost",
+        "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may search your deck for up to 3 Basic Grass Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-36",
+    "number": "36",
+    "name": "Ethan's Magcargo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/36.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/36_hires.png",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ethan's Slugma",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lava Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "70×",
+        "text": "Discard up to 5 Fire Energy from this Pokémon. This attack does 70 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Melt Away",
+        "text": "If this Pokémon has no Energy attached, it has no Retreat Cost.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-45",
+    "number": "45",
+    "name": "Misty's Psyduck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/45.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/45_hires.png",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sprinkle Water",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flustered Leap",
+        "text": "Once during your turn, if this Pokémon is on your Bench, you may discard the bottom card of your deck. If you do, discard all cards from this Pokémon and put this Pokémon on top of your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-56",
+    "number": "56",
+    "name": "Gorebyss",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/56.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/56_hires.png",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Clamperl",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crescendo Wave",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Water Energy attached to this Pokémon. Before doing damage, you may attach any number of Basic Water Energy cards from your hand to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-89",
+    "number": "89",
+    "name": "Team Rocket's Orbeetle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/89.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/89_hires.png",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Team Rocket's Dottler",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psychic",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rocket Brain",
+        "text": "As often as you like during your turn, you may move 1 damage counter from 1 of your Team Rocket's Pokémon to another of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-136",
+    "number": "136",
+    "name": "Marnie's Grimmsnarl ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/136.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/136_hires.png",
+    "hp": 320,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Marnie's Morgrem",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shadow Bullet",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "180",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Punk Up",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 5 Basic Darkness Energy cards and attach them to your Marnie's Pokémon in any way you like. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-145",
+    "number": "145",
+    "name": "Steven's Metagross ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/145.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/145_hires.png",
+    "hp": 340,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Steven's Metang",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Metal Stomp",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "X-Boot",
+        "text": "Once during your turn, you may search your deck for a Basic Psychic Energy card, a Basic Metal Energy card, or 1 of each and attach them to your Psychic Pokémon and Metal Pokémon in any way you like. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-193",
+    "number": "193",
+    "name": "Misty's Psyduck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/193.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/193_hires.png",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sprinkle Water",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flustered Leap",
+        "text": "Once during your turn, if this Pokémon is on your Bench, you may discard the bottom card of your deck. If you do, discard all cards from this Pokémon and put this Pokémon on top of your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-198",
+    "number": "198",
+    "name": "Team Rocket's Orbeetle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/198.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/198_hires.png",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Team Rocket's Dottler",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psychic",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rocket Brain",
+        "text": "As often as you like during your turn, you may move 1 damage counter from 1 of your Team Rocket's Pokémon to another of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-206",
+    "number": "206",
+    "name": "Yanmega ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/206.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/206_hires.png",
+    "hp": 280,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Yanma",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Jet Cyclone",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "Move 3 Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buzzing Boost",
+        "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may search your deck for up to 3 Basic Grass Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-228",
+    "number": "228",
+    "name": "Yanmega ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/228.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/228_hires.png",
+    "hp": 280,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Yanma",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Jet Cyclone",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "Move 3 Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buzzing Boost",
+        "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may search your deck for up to 3 Basic Grass Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
   }
 ]

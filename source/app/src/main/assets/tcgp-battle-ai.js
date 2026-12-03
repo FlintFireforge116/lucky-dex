@@ -1011,6 +1011,10 @@
       const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(source?.cardId),index=Number(action.abilityIndex||0),power=(card?.abilities||[])[index];
       // Powers remain freely repeatable for the human. The CPU may use them
       // once per turn so it cannot oscillate Energy/Damage forever.
+      if(power?.name==='Rocket Brain'){
+        const b=state.sides[side],a=b.active;
+        return !!a&&String(data.cardById(a.cardId)?.name||'').startsWith("Team Rocket's ")&&Number(a.damage||0)>=10&&b.bench.some(p=>core.maxHp(state,side,p)-Number(p.damage||0)>10);
+      }
       if(power?.name==='Buzzap Generator'){const board=state.sides[side],enemy=state.sides[foeOf(side)];if(enemy.prizes.length<=1||!board.active||board.active===source||!effects.effectiveTypes(state,side,board.active,data.cardById).includes('Lightning')||attachedCount(board.active)>=3||!(board.energySupply||[]).includes('Lightning')&&!board.deck.some(r=>data.cardById(r.cardId)?.basicEnergy&&data.cardById(r.cardId)?.subtype==='Lightning'))return false;}
       if(power?.effect?.rule==='swsh7RapidConnection'){
         const board=state.sides[side],active=board.active;
@@ -1313,6 +1317,19 @@
     // leakage. Choose from the actual legal set instead.
     if(state.format==='classic'&&state.phase==='effectChoice'){
       const pending=state.pendingChoice||{},rule=String(pending.effect?.rule||'');
+      if(pending.effect?.type==='fossilMoveCounter'&&pending.effect.sourceFilter?.nameContains==="Team Rocket's "){
+        const b=state.sides[side];
+        if(!pending.effect.sourceUid)return legal.find(a=>a.choiceTarget==='active')||legal[0];
+        const score=a=>{const p=slotFor(b,a.choiceTarget,a.choiceBenchIndex);return p&&p!==b.active?core.maxHp(state,side,p)-Number(p.damage||0):-Infinity;};
+        return legal.slice().sort((a,b)=>score(b)-score(a))[0]||legal[0];
+      }
+      if(pending.special==='sm7BeforeAttack'&&['sv10LavaBurst','sv10CrescendoWave'].includes(pending.rule)){
+        const b=state.sides[side],enemy=state.sides[foeOf(side)],stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip),target=enemy.active;
+        const en=core.effectiveEnergy(state,side,b.active),raw=pending.rule==='sv10LavaBurst'?70*Number(pending.count||0):30*(Number(en.Water||0)+Number(en.Miracle||0)+Number(en.Rainbow||0)+(en.__sm5UnitCards||[]).filter(t=>t.includes('Water')).length);
+        const hit=target?effects.attackDamageWithState(state,side,b.active,foeOf(side),target,raw,data.cardById):0;
+        if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];
+        return picks[0]||stop||legal[0];
+      }
       if(rule==='cel25c:darkRay')return legal.find(a=>!a.choiceSkip)||legal[0];
       if(rule==='cel25CryOfDestruction'){
         const enemy=state.sides[foeOf(side)],picks=legal.filter(a=>!a.choiceSkip);

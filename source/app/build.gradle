@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7886
-        versionName '0.69.886'
+        versionCode 7887
+        versionName '0.69.887'
     }
 
     signingConfigs {
@@ -2148,4 +2148,13 @@ tasks.register('auditDestinedRivalsStage13ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsStage13ForApk')
+}
+
+// Destined Rivals stage 14 — energy search, movement and before-damage effects.
+tasks.register('auditDestinedRivalsStage14ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07887-destined-rivals-stage14.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage14ForApk')
 }
