@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7891
-        versionName '0.69.891'
+        versionCode 7892
+        versionName '0.69.892'
     }
 
     signingConfigs {
@@ -2197,4 +2197,13 @@ tasks.register('auditBlackBoltStage3ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditBlackBoltStage3ForApk')
+}
+
+// Black Bolt completion — final cards and set-only deck generation.
+tasks.register('auditBlackBoltCompleteForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07892-black-bolt-complete.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditBlackBoltCompleteForApk')
 }

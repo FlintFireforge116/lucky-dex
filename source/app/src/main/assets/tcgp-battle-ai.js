@@ -330,6 +330,7 @@
     if(!card)return false;
     if(card.id==='cel25c-15_A2')return !state.cel25cOpenPrizes&&(s.prizes.some(r=>!r.faceUp)||foe.prizes.some(r=>!r.faceUp));
     if(action.swsh4Substitution)return s.deck.length>0;
+    if(card.effect?.type==='redistributeEnergy'&&card.effect.toActive)return !!s.active&&s.bench.some(p=>attachedCount(p)>0);
     if(card.effect?.rule==='swsh12QuadStone'){
       const total=slots(s).filter(p=>!effects.healingIsBlocked(state,p,data.cardById)).reduce((n,p)=>n+Number(p.damage||0),0);
       const four=s.hand.filter(r=>r.cardId==='swsh12-163').length>=4;
@@ -1172,6 +1173,14 @@
       if(e.rule==='swsh7ElementChain')return choices.find(a=>!a.choiceSkip&&a.choiceTarget==='active')||choices.find(a=>!a.choiceSkip)||choices[0];
       if(e.rule==='swsh6HiddenClaw')return choices.find(a=>!a.choiceSkip&&e.opts?.[a.choiceOption]?.side===foeOf(side))||choices.find(a=>a.choiceSkip)||choices[0];
       if(['swsh6DiscardAttach','swsh6BlissfulBlast'].includes(e.rule))return choices.find(a=>!a.choiceSkip)||choices[0];
+      if(e.type==='redistributeEnergy'&&e.side==='opponent'){
+        if(e.remaining)return choices.find(a=>a.choiceTarget==='bench')||choices[0];
+        return choices.find(a=>a.choiceTarget==='active')||choices.find(a=>!a.choiceSkip)||choices[0];
+      }
+      if(e.type==='redistributeEnergy'&&e.toActive){
+        if(e.phase==='continue')return choices.find(a=>a.choiceLabel==='Move another Energy')||choices[0];
+        return choices.find(a=>!a.choiceSkip&&a.choiceTarget==='bench')||choices[0];
+      }
       if(e.type==='redistributeEnergy'&&e.optional){
         if(e.phase==='continue')return choices.find(a=>a.choiceLabel==='Done')||choices[0];
         if(e.remaining)return choices.find(a=>a.choiceTarget==='active')||choices[0];
@@ -1278,7 +1287,7 @@
     // Escape resistance stalemates before scoring another futile attack.
     const rescue=usefulRetreatFromResistance(state,side,legal);if(rescue)return rescue;
     const chargedAttack=chargedCoinAttack(state,side,legal);if(chargedAttack)return chargedAttack;
-    if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.effect?.type==='redistributeEnergy'&&state.pendingChoice.effect.phase==='continue'){
+    if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.effect?.type==='redistributeEnergy'&&state.pendingChoice.effect.phase==='continue'&&!state.pendingChoice.effect.toActive){
       const done=legal.find(action=>action.choiceLabel==='Done');if(done)return done;
     }
     // A Classic CPU with no Bench must not pass up a Basic already in hand.

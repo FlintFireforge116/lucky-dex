@@ -25892,38 +25892,36 @@ if(limit>1&&available().length)ask({kind:'option',options:available().map(x=>x.l
         break;
       }
       case 'redistributeEnergy':{
-        const all=pokemonOn(own(ctx)),remaining=effect.remaining||null,
+        const board=effect.side==='opponent'?other(ctx):own(ctx),selectionSide=effect.side==='opponent'?ctx.foeSide:ctx.side,
+          all=pokemonOn(board),remaining=effect.remaining||null,
           skip=ctx.resolvingChoice&&ctx.action?.choiceSkip,
-          specialAllowed=(ref)=>effect.includeSpecialEnergy&&(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.some(t=>attachedSpecialProvidesType(ref,t,all.find(p=>(p.specialEnergy||[]).includes(ref)),ctx.cardById,ctx.state)));
+          specialAllowed=(ref)=>effect.includeSpecialEnergy&&(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.some(t=>attachedSpecialProvidesType(ref,t,all.find(p=>(p.specialEnergy||[]).includes(ref)),ctx.cardById,ctx.state))),
+          destinations=source=>all.filter(p=>p!==source&&(!effect.toActive||p===board.active)&&!protectedFromEffects(p,ctx)),
+          sources=()=>all.filter(p=>(!effect.fromBench||p!==board.active)&&!protectedFromEffects(p,ctx)&&destinations(p).length&&(Object.entries(p.energy||{}).some(([t,n])=>Number(n)>0&&(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.includes(t)))||(p.specialEnergy||[]).some(specialAllowed))),
+          fresh=()=>{const e={...effect};delete e.phase;delete e.remaining;return e;},
+          prompt=()=>{const pool=sources();if(pool.length)ctx.requestChoice?.({kind:'energySource',side:'self',selectionSide,allowedUids:pool.map(p=>p.uid),energyTypes:effect.allowedEnergyTypes,includeSpecial:!!effect.includeSpecialEnergy,optional:!!effect.optional,effect:fresh()});};
         if(skip||effect.phase==='continue'&&ctx.resolvingChoice&&Number(ctx.action?.choiceOption)===1)break;
-        if(ctx.resolvingChoice&&effect.phase==='continue'){
-          if(typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'energySource',side:'self',energyTypes:effect.allowedEnergyTypes,
-            includeSpecial:!!effect.includeSpecialEnergy,optional:!!effect.optional,effect:{type:'redistributeEnergy',allowedEnergyTypes:effect.allowedEnergyTypes,includeSpecialEnergy:effect.includeSpecialEnergy,optional:effect.optional}});
-          break;
-        }
+        if(ctx.resolvingChoice&&effect.phase==='continue'){prompt();break;}
         if(ctx.resolvingChoice){
           if(!remaining){
-            const source=selected(ctx,own(ctx)),type=ctx.action?.effectEnergyType,specialUid=ctx.action?.effectSpecialEnergyUid;
+            const source=selected(ctx,board),type=ctx.action?.effectEnergyType,specialUid=ctx.action?.effectSpecialEnergyUid;
             const special=source?.specialEnergy?.find(ref=>ref.uid===specialUid&&specialAllowed(ref));
-            if(!source||!special&&(!type||Number(source.energy?.[type]||0)<=0||(effect.allowedEnergyTypes&&!effect.allowedEnergyTypes.includes(type))))break;
-            if(typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'pokemon',side:'self',includeActive:true,excludeUids:[source.uid],
-              effect:{...effect,remaining:{sourceUid:source.uid,energyType:type||null,specialUid:special?.uid||null}}});
-            break;
+            if(!sources().includes(source)||!special&&(!type||Number(source.energy?.[type]||0)<=0||(effect.allowedEnergyTypes&&!effect.allowedEnergyTypes.includes(type))))break;
+            const next={...effect,remaining:{sourceUid:source.uid,energyType:type||null,specialUid:special?.uid||null}};
+            if(effect.toActive){applyEffect(next,{...ctx,action:{choiceTarget:'active'},resolvingChoice:true});break;}
+            ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide,includeActive:true,allowedUids:destinations(source).map(p=>p.uid),excludeUids:[source.uid],effect:next});break;
           }
-          const source=all.find(s=>s.uid===remaining.sourceUid),dest=selected(ctx,own(ctx));
-          if(source&&dest&&source!==dest){
+          const source=all.find(s=>s.uid===remaining.sourceUid),dest=selected(ctx,board);let moved=false;
+          if(source&&dest&&destinations(source).includes(dest)&&!protectedFromEffects(source,ctx)){
             const specialIndex=(source.specialEnergy||[]).findIndex(ref=>ref.uid===remaining.specialUid&&specialAllowed(ref));
-            if(remaining.specialUid&&specialIndex>=0){const [ref]=source.specialEnergy.splice(specialIndex,1);dest.specialEnergy=dest.specialEnergy||[];dest.specialEnergy.push(ref);}
-            else if(!remaining.specialUid&&Number(source.energy?.[remaining.energyType]||0)>0){source.energy[remaining.energyType]--;dest.energy[remaining.energyType]=Number(dest.energy[remaining.energyType]||0)+1;}
+            if(remaining.specialUid&&specialIndex>=0){const [ref]=source.specialEnergy.splice(specialIndex,1);dest.specialEnergy=dest.specialEnergy||[];dest.specialEnergy.push(ref);moved=true;}
+            else if(!remaining.specialUid&&Number(source.energy?.[remaining.energyType]||0)>0){source.energy[remaining.energyType]--;dest.energy[remaining.energyType]=Number(dest.energy[remaining.energyType]||0)+1;moved=true;}
           }
-          if(typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'option',side:'self',options:['Move another Energy','Done'],
-            effect:{type:'redistributeEnergy',phase:'continue',allowedEnergyTypes:effect.allowedEnergyTypes,includeSpecialEnergy:effect.includeSpecialEnergy,optional:effect.optional}});
+          const moves=Number(effect.moves||0)+(moved?1:0);
+          if(moved&&(!effect.maxMoves||moves<effect.maxMoves)&&sources().length)ctx.requestChoice?.({kind:'option',side:'self',options:['Move another Energy','Done'],effect:{...fresh(),phase:'continue',moves}});
           break;
         }
-        const movable=all.length>=2&&all.some(s=>Object.entries(s.energy||{}).some(([t,n])=>Number(n)>0&&(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.includes(t)))||(s.specialEnergy||[]).some(specialAllowed));
-        if(movable&&typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'energySource',side:'self',energyTypes:effect.allowedEnergyTypes,
-          includeSpecial:!!effect.includeSpecialEnergy,optional:!!effect.optional,effect});
-        break;
+        prompt();break;
       }
       case 'distributeDiscardEnergyDistinct':{
         const ss=own(ctx),usedTypes=Array.isArray(effect.usedTypes)?effect.usedTypes.slice():[],placed=Number(effect.placed||0);
@@ -32222,6 +32220,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(effect.type==='xy7LiquidBlow')return targetChoices('opponentPokemon',ctx);
     if(effect.type==='selfKoAttachAsEnergy')return ctx.attacker&&pokemonOn(own(ctx)).some(slot=>slot!==ctx.attacker)?[{}]:[];
     if(effect.type==='benchBasicsFromOpponentHand')return (other(ctx).bench||[]).filter(Boolean).length<3&&(other(ctx).hand||[]).some(r=>{const card=ctx.cardById(r.cardId);return card?.kind==='pokemon'&&card?.stage==='Basic';})?[{}]:[];
+    if(effect.type==='redistributeEnergy'&&effect.toActive)return own(ctx).active&&own(ctx).bench.some(p=>p&&!protectedFromEffects(p,ctx)&&(Object.values(p.energy||{}).some(n=>Number(n)>0)||(effect.includeSpecialEnergy&&(p.specialEnergy||[]).length)))?[{}]:[];
     if(['mirrorLastAttackResult','replayAttackResult','reorderTop','redistributeEnergy','redistributeDamage','chooseAttackLock','chooseTypeOverride','tradeHandForDeck','energyRetrieval','multiEnergyRemoval','distributeDiscardEnergyDistinct'].includes(effect.type))return [{}];
     if(effect.type==='optionalDiscardBenchBonus'){const choices=targetChoices('selfBench',ctx).filter(action=>targets('selfBench',{...ctx,action}).some(slot=>matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot)));return [...choices,{choiceSkip:true}];}
     if(effect.type==='moveRandomEnergy'&&effect.source==='opponentBench')return targetChoices('opponentBench',ctx).filter(action=>targets('opponentBench',{...ctx,action}).some(slot=>totalEnergy(slot.energy)>0));

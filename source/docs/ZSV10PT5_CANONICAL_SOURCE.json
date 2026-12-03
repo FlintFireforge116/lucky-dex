@@ -2,7 +2,7 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/zsv10pt5.json",
   "sourceGitBlob": "4c7fcf1690aa6b515520102aa26d91109dcaadbb",
   "printedTotal": 172,
-  "registeredPrintCount": 163,
-  "compactSha256": "c62ead74076ce8120a05cf63023973b73df8160a032a5a5db7d92abdac8ae56e",
-  "note": "Stages 1\u20132 selected metadata transcribed from pinned source; alternate artworks share verified gameplay text. Stage 2 selected normalized FNV-1a b6b4e37d. Stage 3 adds 21 prints; source zsv10pt5-80 has erroneous number 60, normalized to printed 80/86 (cross-checked pokebase.app/pokemon-tcg/cards/antique-cover-fossil-black-bolt-080)."
+  "registeredPrintCount": 172,
+  "compactSha256": "1aa8fb3f2a6feb9630eaf1d584bac6de77514dc03f7a53f2a7c2bdaddec6ca48",
+  "note": "Stages 1\u20132 selected metadata transcribed from pinned source; alternate artworks share verified gameplay text. Stage 2 selected normalized FNV-1a b6b4e37d. Stage 3 adds 21 prints; source zsv10pt5-80 has erroneous number 60, normalized to printed 80/86 (cross-checked pokebase.app/pokemon-tcg/cards/antique-cover-fossil-black-bolt-080). Stage 4 adds the final nine prints."
 }

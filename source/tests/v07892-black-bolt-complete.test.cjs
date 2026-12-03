@@ -1,0 +1,41 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const pre=require('../app/src/main/assets/tcg-classic-black-bolt');
+const data=require('../app/src/main/assets/tcg-classic-battle-data');
+const core=require('../app/src/main/assets/tcgp-battle-core');
+const fx=require('../app/src/main/assets/tcgp-battle-effects');
+const rows=require('../data/classic/zsv10pt5-print-compact.json');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const types=Object.keys(codes).filter(t=>!['Dragon','Colorless'].includes(t));
+const ref=(cardId,uid)=>({cardId,uid});
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+function scene(side,id){
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:types,opponentEnergyTypes:types});
+ s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?id:'sv10-104',who+'a');b.active.energy={};b.bench=[slot('sv10-104',who+'b',0),slot('sv10-104',who+'c',1)];b.hand=[];b.discard=[];b.energySupply=[];b.energyDiscard={};b.deck=Array.from({length:10},(_,i)=>ref('sv1-30',who+'d'+i));}
+ return {s,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
+function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='trainer'&&a.cardId===id);finish(s);}
+const slotId=(n,uid,b)=>slot('zsv10pt5-'+n,uid,b);
+const builder=require('../app/src/main/assets/tcg-classic-deck-builder');
+const opp=require('../app/src/main/assets/tcg-classic-opponents');
+const ai=require('../app/src/main/assets/tcgp-battle-ai');
+const ids=[16,40,41,83,100,120,121,163,170];
+test('all 172 prints complete, final artwork variants match',()=>{assert.equal(pre.SET.complete,true);assert.equal(pre.coverage().registered,172);assert.equal(pre.coverage().battleEnabled,172);assert.deepEqual(rows.map(c=>+c.number),Array.from({length:172},(_,i)=>i+1));for(const n of ids){const c=pre.cardById('zsv10pt5-'+n);assert.ok(c.battleEnabled);assert.equal(c,data.cardById(c.id));}for(const [base,alts] of [[16,[100]],[40,[120]],[41,[121]],[83,[163,170]]])for(const n of alts){const a=pre.cardById('zsv10pt5-'+base),b=pre.cardById('zsv10pt5-'+n);assert.deepEqual(a.attacks,b.attacks);assert.deepEqual(a.abilities,b.abilities);assert.deepEqual(a.effect,b.effect);}});
+for(const side of ['player','opponent']){
+ test(side+' Torrid Scales consumes only Basic Fire from hand, once per turn',()=>{const {s,us,them}=scene(side,'zsv10pt5-100');us.hand=[ref('base1-102','water'),ref('zsv10pt5-86','special')];assert.ok(!core.legalActions(s,side).some(a=>a.type==='ability'));us.hand.push(ref('base1-98','fire'),ref('base1-98','fire2'));act(s,side,a=>a.type==='ability');finish(s);assert.equal(us.hand.length,3);assert.equal(us.energyDiscard.Fire,1);assert.ok(them.active.conditions.burn);assert.ok(!core.legalActions(s,side).some(a=>a.type==='ability'));});
+ test(side+' Slight Shift can move special Energy between opposing Bench and Active',()=>{const {s,us,them}=scene(side,'zsv10pt5-120');us.active.energy={Psychic:1};them.bench[0].specialEnergy=[{cardId:'zsv10pt5-86',uid:'special',provides:{Colorless:1}}];attack(s,side,0,cs=>cs.find(a=>a.effectSpecialEnergyUid==='special')||cs.find(a=>a.choiceTarget==='active'));assert.equal(them.bench[0].specialEnergy.length,0);assert.equal(them.active.specialEnergy[0].uid,'special');});
+ test(side+' Slight Shift can move basic Energy between two opposing Bench slots',()=>{const {s,us,them}=scene(side,'zsv10pt5-40');us.active.energy={Psychic:1};them.bench[0].energy={Fire:2};attack(s,side,0,cs=>cs.find(a=>a.effectEnergyType==='Fire')||cs.find(a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===1));assert.equal(them.bench[0].energy.Fire,1);assert.equal(them.bench[1].energy.Fire,1);});
+ test(side+' N Plan moves at most two cards from Bench to Active',()=>{const {s,us}=scene(side,'zsv10pt5-1');us.bench[0].energy={Fire:2};us.bench[1].specialEnergy=[{cardId:'zsv10pt5-86',uid:'prism',provides:{Colorless:1}}];us.hand=[ref('zsv10pt5-170','plan')];act(s,side,a=>a.type==='trainer'&&a.cardId==='zsv10pt5-170');finish(s,cs=>cs.find(a=>a.effectSpecialEnergyUid==='prism')||cs.find(a=>a.effectEnergyType==='Fire')||cs.find(a=>a.choiceOption===0));assert.equal(us.active.specialEnergy[0].uid,'prism');assert.equal(us.active.energy.Fire,1);assert.equal(us.bench[0].energy.Fire,1);assert.equal(us.bench[1].specialEnergy.length,0);});
+ test(side+' N Plan can stop after one Energy',()=>{const {s,us}=scene(side,'zsv10pt5-1');us.bench[0].energy={Grass:3};us.hand=[ref('zsv10pt5-83','plan')];act(s,side,a=>a.type==='trainer'&&a.cardId==='zsv10pt5-83');finish(s,cs=>cs.find(a=>a.choiceLabel==='Done')||cs.find(a=>a.effectEnergyType==='Grass'));assert.equal(us.active.energy.Grass,1);assert.equal(us.bench[0].energy.Grass,2);});
+ test(side+' Beheeyem Psychic scales with opposing attached Energy',()=>{const {s,us,them}=scene(side,'zsv10pt5-41');us.active.energy={Psychic:3};them.active=slot('zsv10pt5-34','zekrom');them.active.energy={Fire:2};attack(s,side,1);assert.equal(them.active.damage,140);});
+ test(side+' Beheeyem Calm Mind heals forty',()=>{const {s,us}=scene(side,'zsv10pt5-41');us.active.energy={Psychic:1};us.active.damage=70;attack(s,side,0);assert.equal(us.active.damage,30);});
+}
+test('Black Bolt-only decks available for builder and CPU',()=>{const pool=data.CARDS.filter(c=>c.setId==='zsv10pt5'&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));const a=builder.buildDeck(pool,{sets:['zsv10pt5'],types:['Grass'],focusCardId:'zsv10pt5-3',style:'competitive',randomSeed:42});assert.ok(a.ok,JSON.stringify(a.errors));assert.ok(a.cards.includes('zsv10pt5-3'));assert.ok(data.validateDeck(a.cards,pool).ok);for(const difficulty of ['Beginner','Intermediate','Advanced','Expert']){const cpu=opp.generate({sets:['zsv10pt5'],type:'Grass',seed:42,difficulty});assert.ok(cpu.ok,cpu.error);assert.ok(cpu.cards.every(id=>data.cardById(id).setId==='zsv10pt5'));}});
+test('N Plan is not playable without an Energy on the Bench',()=>{const {s,us}=scene('player','zsv10pt5-1');us.active.energy={Fire:2};us.hand=[ref('zsv10pt5-83','plan')];assert.ok(!core.legalActions(s,'player').some(a=>a.type==='trainer'&&a.cardId==='zsv10pt5-83'));});
+test('CPU N Plan chooses two Bench Energy, then stops',()=>{const {s,us}=scene('opponent','zsv10pt5-1');us.bench[0].energy={Fire:3};us.hand=[ref('zsv10pt5-83','plan')];act(s,'opponent',a=>a.type==='trainer'&&a.cardId==='zsv10pt5-83');for(let i=0;i<6&&s.phase==='effectChoice';i++){const a=ai.chooseAction(s,'opponent','Expert',i);assert.ok(a);core.applyAction(s,'opponent',a);}assert.notEqual(s.phase,'effectChoice');assert.equal(us.active.energy.Fire,2);assert.equal(us.bench[0].energy.Fire,1);});
+test('CPU Slight Shift moves away from opposing Active',()=>{const {s,us,them}=scene('opponent','zsv10pt5-40');us.active.energy={Psychic:1};them.active.energy={Metal:2};act(s,'opponent',a=>a.type==='attack'&&a.attackIndex===0);for(let i=0;i<6&&s.phase==='effectChoice';i++){const a=ai.chooseAction(s,'opponent','Expert',i);assert.ok(a);core.applyAction(s,'opponent',a);}assert.notEqual(s.phase,'effectChoice');assert.equal(them.active.energy.Metal,1);assert.equal(them.bench.reduce((n,p)=>n+Number(p.energy.Metal||0),0),1);});

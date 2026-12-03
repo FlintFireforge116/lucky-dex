@@ -590,6 +590,47 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/15_hires.png"
   },
   {
+    "name": "Volcarona",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Larvesta",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Wing",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Torrid Scales",
+        "text": "You must discard a Basic Fire Energy card from your hand in order to use this Ability. Once during your turn, you may make your opponent's Active Pokémon Burned.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-16",
+    "number": "16",
+    "image": "https://images.pokemontcg.io/zsv10pt5/16.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/16_hires.png"
+  },
+  {
     "name": "Panpour",
     "kind": "pokemon",
     "subtypes": [
@@ -1520,6 +1561,92 @@
     "number": "39",
     "image": "https://images.pokemontcg.io/zsv10pt5/39.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/39_hires.png"
+  },
+  {
+    "name": "Elgyem",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Slight Shift",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Move an Energy from 1 of your opponent's Pokémon to another of their Pokémon."
+      },
+      {
+        "name": "Beam",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-40",
+    "number": "40",
+    "image": "https://images.pokemontcg.io/zsv10pt5/40.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/40_hires.png"
+  },
+  {
+    "name": "Beheeyem",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Elgyem",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Calm Mind",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 40 damage from this Pokémon."
+      },
+      {
+        "name": "Psychic",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80+",
+        "text": "This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-41",
+    "number": "41",
+    "image": "https://images.pokemontcg.io/zsv10pt5/41.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/41_hires.png"
   },
   {
     "name": "Golett",
@@ -3032,6 +3159,24 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/82_hires.png"
   },
   {
+    "name": "N's Plan",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Move up to 2 Energy from your Benched Pokémon to your Active Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "zsv10pt5-83",
+    "number": "83",
+    "image": "https://images.pokemontcg.io/zsv10pt5/83.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/83_hires.png"
+  },
+  {
     "name": "Pokégear 3.0",
     "kind": "trainer",
     "subtypes": [
@@ -3592,6 +3737,47 @@
     "number": "99",
     "image": "https://images.pokemontcg.io/zsv10pt5/99.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/99_hires.png"
+  },
+  {
+    "name": "Volcarona",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Larvesta",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Wing",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Torrid Scales",
+        "text": "You must discard a Basic Fire Energy card from your hand in order to use this Ability. Once during your turn, you may make your opponent's Active Pokémon Burned.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-100",
+    "number": "100",
+    "image": "https://images.pokemontcg.io/zsv10pt5/100.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/100_hires.png"
   },
   {
     "name": "Panpour",
@@ -4350,6 +4536,92 @@
     "number": "119",
     "image": "https://images.pokemontcg.io/zsv10pt5/119.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/119_hires.png"
+  },
+  {
+    "name": "Elgyem",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Slight Shift",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Move an Energy from 1 of your opponent's Pokémon to another of their Pokémon."
+      },
+      {
+        "name": "Beam",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-120",
+    "number": "120",
+    "image": "https://images.pokemontcg.io/zsv10pt5/120.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/120_hires.png"
+  },
+  {
+    "name": "Beheeyem",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Elgyem",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Calm Mind",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 40 damage from this Pokémon."
+      },
+      {
+        "name": "Psychic",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80+",
+        "text": "This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-121",
+    "number": "121",
+    "image": "https://images.pokemontcg.io/zsv10pt5/121.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/121_hires.png"
   },
   {
     "name": "Golett",
@@ -5935,6 +6207,24 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/162_hires.png"
   },
   {
+    "name": "N's Plan",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Move up to 2 Energy from your Benched Pokémon to your Active Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "zsv10pt5-163",
+    "number": "163",
+    "image": "https://images.pokemontcg.io/zsv10pt5/163.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/163_hires.png"
+  },
+  {
     "name": "Serperior ex",
     "kind": "pokemon",
     "subtypes": [
@@ -6193,6 +6483,24 @@
     "number": "169",
     "image": "https://images.pokemontcg.io/zsv10pt5/169.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/169_hires.png"
+  },
+  {
+    "name": "N's Plan",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Move up to 2 Energy from your Benched Pokémon to your Active Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "zsv10pt5-170",
+    "number": "170",
+    "image": "https://images.pokemontcg.io/zsv10pt5/170.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/170_hires.png"
   },
   {
     "name": "Victini",

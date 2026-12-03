@@ -393,6 +393,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(name==='V-Force'){own.benchLimit=5;for(let i=own.bench.length;i<5;i++)own.bench.push({...core.makePokemonSlot('zsv10pt5-1',1,'audit-vforce-'+i),benchSlot:i});}
       if(name==='Piercing Drill')enemy.bench[0].damage=10;
       if(name==='Abundant Harvest')own.energyDiscard={Fighting:1};
+      if(card.name==='Volcarona')own.hand.push({cardId:'base1-98',uid:'audit-torrid-fire'});
       if(name==='Dream Calling')own.deck.unshift({cardId:'zsv10pt5-82',uid:'audit-bolt-fennel'});
     }
     // Destined Rivals recovery/healing Items need a real eligible recipient.

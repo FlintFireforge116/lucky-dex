@@ -1,0 +1,9 @@
+# Black Bolt completion — v0.69.892
+
+Adds the remaining nine prints (16, 40, 41, 83, 100, 120, 121, 163, 170), four distinct gameplay cards and five alternate artworks. 172 registered and enabled, set complete. Retains the prior fossil collector-number correction. The existing pinned metadata source is documented in ZSV10PT5_CANONICAL_SOURCE.json.
+
+Reuse: Torrid Scales sequences a required Basic Fire hand discard and opposing Active burn; no Energy Zone payment. Beheeyem's heal and opponent-Energy damage reuse generic handlers. Elgyem and N's Plan extend the shared redistribution effect with optional side, Bench-only source, Active-only destination, and maximum physical card moves. Special Energy retains its physical reference; sources/destinations respect effect protection. N's Plan is unavailable with no movable Bench Energy and can stop early. CPU chooses bounded movements rather than looping. Existing unrestricted redistribution remains available for older cards.
+
+The stage 1 metadata digest still covers its original 99 IDs; its set-only guard assertion now follows the completion flag, and stage 3's minimum coverage assertions allow later additions. The completion tests require all 172 prints exactly and exercise single-set deck generation, both battle sides, and actual CPU choice resolution.
+
+Completed local checks: 88/88 Black Bolt stage tests (including 19 completion tests); 22/22 targeted legacy choice and redistribution tests; Black Bolt strict smoke 510/510, Destined Rivals 682/682, no skips; 172/172 engine-compatible prints; release version check. Three known Meloetta review flags remain. A broader regression run did not complete within the local execution window. Full historical regeneration, APK build and device/WebView testing remain unverified. All existing CI checks retained, plus completion gate. The packaged manifest verifies file consistency, not full historical preparation certification.
