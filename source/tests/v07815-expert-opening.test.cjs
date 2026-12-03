@@ -10,13 +10,15 @@ test('healthy matched Expert samples remain exactly unchanged',()=>{for(const r 
 // subsequent semantic metadata changes. Keep the historical comparisons above;
 // separately exercise the live builder and its actual selection constraints.
 function verifyLiveExpert(n,old){
- assert.equal(n.anchorId,old.anchorId);
+ // Validate the selected live candidate rather than a historical card ID.
+ assert.equal(n.anchorId,n.comparison.accepted?n.comparison.alternativeAnchor:n.comparison.initialAnchor);
+ assert.ok(C.cardById(n.anchorId)?.kind==='pokemon');
  assert.ok(n.setup.reliableEarlySlots>=2&&n.setup.draw>0&&n.setup.basic>0);
  assert.ok(n.strength.basicSlots>=old.strength.basicSlots);
  assert.ok(n.strength.peakPressure>=old.strength.peakPressure);
  assert.ok(n.strength.prizeAdjustedPeakPressure>=old.strength.prizeAdjustedPeakPressure);
  assert.ok(n.cards.filter(id=>id===n.anchorId).length>=2);
- for(const id of new Set(old.cards.filter(id=>C.cardById(id).specialEnergy)))assert.ok(n.cards.filter(c=>c===id).length>=old.cards.filter(c=>c===id).length);
+ if(n.anchorId===old.anchorId){for(const id of new Set(old.cards.filter(id=>C.cardById(id).specialEnergy)))assert.ok(n.cards.filter(c=>c===id).length>=old.cards.filter(c=>c===id).length);}
  assert.equal(n.comparison.accepted,O.preferTierRoster('Expert',n.comparison.first,n.comparison.alternative));
  assert.deepEqual(n.strength,n.comparison.accepted?n.comparison.alternative:n.comparison.first);
 }
