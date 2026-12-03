@@ -1232,7 +1232,7 @@
       }
       // BW Next Destinies Prism: all types only while on a Basic Pokemon;
       // single Colorless elsewhere.  This is one physical Special Energy.
-      if(ref.cardId==='bw4-93'&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
+      if(['bw4-93','zsv10pt5-86'].includes(ref.cardId)&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
         const type=basic?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;continue;}
       // Dragons Exalted Blend Energy: one unrestricted Colorless unit or
       // one unit of one of the four printed types, never four at once.
@@ -1639,6 +1639,7 @@
   function snap99SurgeDash(state,side,slot){return state.format==='classic'&&slot?.cardId==='SNAP99-delta-4'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&Number(effectiveEnergy(state,side,slot).Lightning||0)>0;}
   function openingAttackAllowed(state,side,slot,attack){
     if(state.format!=='classic'||state.turnNumber!==1||state.firstSide!==side)return true;
+    if(slot===state.sides[side].active&&data.cardById(slot?.cardId)?.name==='Meloetta ex'&&data.cardById(slot.cardId)?.setId==='zsv10pt5'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))return true;
     if(/if you go first, you can use this attack (?:on|during) your first turn/i.test(attack?.text||''))return true;
     // Preserve canonical Ultra Prism Fast Raid even in legacy synthetic attack fixtures.
     if(['sm5-140','sm5-158'].includes(data.cardById(slot?.cardId)?.reprintOf||slot?.cardId)&&attack?.name==='Fast Raid')return true;

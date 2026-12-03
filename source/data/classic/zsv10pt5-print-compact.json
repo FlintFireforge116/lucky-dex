@@ -330,6 +330,45 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/8_hires.png"
   },
   {
+    "name": "Karrablast",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stimulated Evolution",
+        "text": "If you have Shelmet in play, this Pokémon can evolve during your first turn or the turn you play it.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-9",
+    "number": "9",
+    "image": "https://images.pokemontcg.io/zsv10pt5/9.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/9_hires.png"
+  },
+  {
     "name": "Foongus",
     "kind": "pokemon",
     "subtypes": [
@@ -403,6 +442,40 @@
     "number": "11",
     "image": "https://images.pokemontcg.io/zsv10pt5/11.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/11_hires.png"
+  },
+  {
+    "name": "Victini",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "V-Force",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "120",
+        "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-12",
+    "number": "12",
+    "image": "https://images.pokemontcg.io/zsv10pt5/12.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/12_hires.png"
   },
   {
     "name": "Darumaka",
@@ -717,6 +790,90 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/21_hires.png"
   },
   {
+    "name": "Tirtouga",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Antique Cover Fossil",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ancient Seaweed",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Item card in your opponent's discard pile."
+      },
+      {
+        "name": "Surf",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-22",
+    "number": "22",
+    "image": "https://images.pokemontcg.io/zsv10pt5/22.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/22_hires.png"
+  },
+  {
+    "name": "Carracosta",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Tirtouga",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Big Bite",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mighty Shell",
+        "text": "Prevent all damage from and effects of attacks done to this Pokémon by your opponent's Pokémon that have any Special Energy attached.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-23",
+    "number": "23",
+    "image": "https://images.pokemontcg.io/zsv10pt5/23.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/23_hires.png"
+  },
+  {
     "name": "Alomomola",
     "kind": "pokemon",
     "subtypes": [
@@ -874,6 +1031,51 @@
     "number": "27",
     "image": "https://images.pokemontcg.io/zsv10pt5/27.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/27_hires.png"
+  },
+  {
+    "name": "Kyurem ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 230,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blizzard Burst",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 10 damage to each of your opponent's Benched Pokémon for each Prize card your opponent has taken. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-28",
+    "number": "28",
+    "image": "https://images.pokemontcg.io/zsv10pt5/28.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/28_hires.png"
   },
   {
     "name": "Emolga",
@@ -1399,6 +1601,46 @@
     "number": "43",
     "image": "https://images.pokemontcg.io/zsv10pt5/43.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/43_hires.png"
+  },
+  {
+    "name": "Meloetta ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 200,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Echoed Voice",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "During your next turn, this Pokémon's Echoed Voice attack does 80 more damage (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Debut Performance",
+        "text": "If you go first, this Pokémon can use attacks during your first turn.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-44",
+    "number": "44",
+    "image": "https://images.pokemontcg.io/zsv10pt5/44.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/44_hires.png"
   },
   {
     "name": "Drilbur",
@@ -1993,6 +2235,39 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/59_hires.png"
   },
   {
+    "name": "Escavalier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Karrablast",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Wild Lances",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "90",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-60",
+    "number": "60",
+    "image": "https://images.pokemontcg.io/zsv10pt5/60.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/60_hires.png"
+  },
+  {
     "name": "Klink",
     "kind": "pokemon",
     "subtypes": [
@@ -2058,6 +2333,47 @@
     "number": "62",
     "image": "https://images.pokemontcg.io/zsv10pt5/62.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/62_hires.png"
+  },
+  {
+    "name": "Klinklang",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 150,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Klang",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gear Coating",
+        "text": "All of your Pokémon that have any Metal Energy attached take 20 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-63",
+    "number": "63",
+    "image": "https://images.pokemontcg.io/zsv10pt5/63.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/63_hires.png"
   },
   {
     "name": "Pawniard",
@@ -2657,6 +2973,49 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/79_hires.png"
   },
   {
+    "name": "Antique Cover Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "attacks": [],
+    "abilities": [
+      {
+        "name": "Protective Cover",
+        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.  At any time during your turn, you may discard this card from play.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "zsv10pt5-80",
+    "number": "80",
+    "image": "https://images.pokemontcg.io/zsv10pt5/80.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/80_hires.png"
+  },
+  {
+    "name": "Energy Coin",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Flip 2 coins. If both of them are heads, search your deck for a Basic Energy card and attach it to 1 of your Pokémon. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "zsv10pt5-81",
+    "number": "81",
+    "image": "https://images.pokemontcg.io/zsv10pt5/81.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/81_hires.png"
+  },
+  {
     "name": "Fennel",
     "kind": "trainer",
     "subtypes": [
@@ -2703,6 +3062,23 @@
     "number": "85",
     "image": "https://images.pokemontcg.io/zsv10pt5/85.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/85_hires.png"
+  },
+  {
+    "name": "Prism Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy.  If this card is attached to a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "zsv10pt5-86",
+    "number": "86",
+    "image": "https://images.pokemontcg.io/zsv10pt5/86.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/86_hires.png"
   },
   {
     "name": "Snivy",
@@ -2990,6 +3366,45 @@
     "number": "93",
     "image": "https://images.pokemontcg.io/zsv10pt5/93.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/93_hires.png"
+  },
+  {
+    "name": "Karrablast",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stimulated Evolution",
+        "text": "If you have Shelmet in play, this Pokémon can evolve during your first turn or the turn you play it.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-94",
+    "number": "94",
+    "image": "https://images.pokemontcg.io/zsv10pt5/94.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/94_hires.png"
   },
   {
     "name": "Foongus",
@@ -3377,6 +3792,90 @@
     "number": "105",
     "image": "https://images.pokemontcg.io/zsv10pt5/105.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/105_hires.png"
+  },
+  {
+    "name": "Tirtouga",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Antique Cover Fossil",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ancient Seaweed",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Item card in your opponent's discard pile."
+      },
+      {
+        "name": "Surf",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-106",
+    "number": "106",
+    "image": "https://images.pokemontcg.io/zsv10pt5/106.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/106_hires.png"
+  },
+  {
+    "name": "Carracosta",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Tirtouga",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Big Bite",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mighty Shell",
+        "text": "Prevent all damage from and effects of attacks done to this Pokémon by your opponent's Pokémon that have any Special Energy attached.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-107",
+    "number": "107",
+    "image": "https://images.pokemontcg.io/zsv10pt5/107.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/107_hires.png"
   },
   {
     "name": "Alomomola",
@@ -4481,6 +4980,39 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/137_hires.png"
   },
   {
+    "name": "Escavalier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Karrablast",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Wild Lances",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "90",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-138",
+    "number": "138",
+    "image": "https://images.pokemontcg.io/zsv10pt5/138.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/138_hires.png"
+  },
+  {
     "name": "Klink",
     "kind": "pokemon",
     "subtypes": [
@@ -4546,6 +5078,47 @@
     "number": "140",
     "image": "https://images.pokemontcg.io/zsv10pt5/140.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/140_hires.png"
+  },
+  {
+    "name": "Klinklang",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Klang",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gear Coating",
+        "text": "All of your Pokémon that have any Metal Energy attached take 20 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-141",
+    "number": "141",
+    "image": "https://images.pokemontcg.io/zsv10pt5/141.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/141_hires.png"
   },
   {
     "name": "Pawniard",
@@ -5129,6 +5702,51 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/156_hires.png"
   },
   {
+    "name": "Kyurem ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 230,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blizzard Burst",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 10 damage to each of your opponent's Benched Pokémon for each Prize card your opponent has taken. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-157",
+    "number": "157",
+    "image": "https://images.pokemontcg.io/zsv10pt5/157.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/157_hires.png"
+  },
+  {
     "name": "Zekrom ex",
     "kind": "pokemon",
     "subtypes": [
@@ -5172,6 +5790,46 @@
     "number": "158",
     "image": "https://images.pokemontcg.io/zsv10pt5/158.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/158_hires.png"
+  },
+  {
+    "name": "Meloetta ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 200,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Echoed Voice",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "During your next turn, this Pokémon's Echoed Voice attack does 80 more damage (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Debut Performance",
+        "text": "If you go first, this Pokémon can use attacks during your first turn.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-159",
+    "number": "159",
+    "image": "https://images.pokemontcg.io/zsv10pt5/159.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/159_hires.png"
   },
   {
     "name": "Excadrill ex",
@@ -5320,6 +5978,51 @@
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/164_hires.png"
   },
   {
+    "name": "Kyurem ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 230,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blizzard Burst",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This attack also does 10 damage to each of your opponent's Benched Pokémon for each Prize card your opponent has taken. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-165",
+    "number": "165",
+    "image": "https://images.pokemontcg.io/zsv10pt5/165.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/165_hires.png"
+  },
+  {
     "name": "Zekrom ex",
     "kind": "pokemon",
     "subtypes": [
@@ -5363,6 +6066,46 @@
     "number": "166",
     "image": "https://images.pokemontcg.io/zsv10pt5/166.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/166_hires.png"
+  },
+  {
+    "name": "Meloetta ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 200,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Echoed Voice",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "During your next turn, this Pokémon's Echoed Voice attack does 80 more damage (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Debut Performance",
+        "text": "If you go first, this Pokémon can use attacks during your first turn.",
+        "type": "Ability"
+      }
+    ],
+    "id": "zsv10pt5-167",
+    "number": "167",
+    "image": "https://images.pokemontcg.io/zsv10pt5/167.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/167_hires.png"
   },
   {
     "name": "Excadrill ex",
@@ -5450,6 +6193,40 @@
     "number": "169",
     "image": "https://images.pokemontcg.io/zsv10pt5/169.png",
     "imageLarge": "https://images.pokemontcg.io/zsv10pt5/169_hires.png"
+  },
+  {
+    "name": "Victini",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "V-Force",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "120",
+        "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "zsv10pt5-171",
+    "number": "171",
+    "image": "https://images.pokemontcg.io/zsv10pt5/171.png",
+    "imageLarge": "https://images.pokemontcg.io/zsv10pt5/171_hires.png"
   },
   {
     "name": "Zekrom ex",

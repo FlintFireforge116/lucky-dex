@@ -390,6 +390,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='zsv10pt5'&&card.kind==='pokemon'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=card.attacks?.[ix]?.name;
       if(name==='Cellular Evolution'||name==='Cellular Ascension'){own.bench[0].cardId='zsv10pt5-37';own.bench[0].stack=['zsv10pt5-37'];own.deck.unshift({cardId:'zsv10pt5-38',uid:'audit-bolt-evo'},{cardId:'zsv10pt5-39',uid:'audit-bolt-evo2'});}
+      if(name==='V-Force'){own.benchLimit=5;for(let i=own.bench.length;i<5;i++)own.bench.push({...core.makePokemonSlot('zsv10pt5-1',1,'audit-vforce-'+i),benchSlot:i});}
       if(name==='Piercing Drill')enemy.bench[0].damage=10;
       if(name==='Abundant Harvest')own.energyDiscard={Fighting:1};
       if(name==='Dream Calling')own.deck.unshift({cardId:'zsv10pt5-82',uid:'audit-bolt-fennel'});
