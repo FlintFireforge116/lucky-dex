@@ -387,6 +387,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.name==='Ortega'&&card.setId==='sv3')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
     if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
+    if(card.id==='rsv10pt5-85')s.sides[side==='player'?'opponent':'player'].active.tool={cardId:'zsv10pt5-79',uid:'audit-tool-scrapper'};
     if(card.setId==='zsv10pt5'&&card.kind==='pokemon'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=card.attacks?.[ix]?.name;
       if(name==='Cellular Evolution'||name==='Cellular Ascension'){own.bench[0].cardId='zsv10pt5-37';own.bench[0].stack=['zsv10pt5-37'];own.deck.unshift({cardId:'zsv10pt5-38',uid:'audit-bolt-evo'},{cardId:'zsv10pt5-39',uid:'audit-bolt-evo2'});}

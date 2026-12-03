@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7893
-        versionName '0.69.893'
+        versionCode 7894
+        versionName '0.69.894'
     }
 
     signingConfigs {
@@ -2211,7 +2211,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // White Flare stage 1 — card metadata, outcome tests and strict smoke audit.
 tasks.register('auditWhiteFlareStage1ForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07893-white-flare-stage1.test.cjs'
+    commandLine 'node', '--test', 'tests/v07893-white-flare-stage1.test.cjs', 'tests/v07894-white-flare-stage2.test.cjs'
 }
 tasks.register('smokeWhiteFlareForApk', Exec) {
     workingDir rootProject.projectDir
