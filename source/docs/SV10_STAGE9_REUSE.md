@@ -1,0 +1,11 @@
+# Destined Rivals Stage 9 — v0.69.882 candidate
+Base: 89cf324739cc42efd1c12bcbd5f426d870409f57, v0.69.881 (user reports successful APK). Pinned source blob verified via the upstream GitHub file API: 750a1fa00f22e3df5633c470b24191ec3369b3c0. 21 selected prints, 157/244 registered after successful installation. No new shared engine handlers.
+
+Reuse ledger:
+- Mow/Heat/Wash/ordinary Rotom (9,43,61,77,197): discardStadium, status, heal selfAll, shuffleRandomHandCard with reveal, toolCountDamage.
+- Rabsca ex (25): draw fromBottom, opponent energyDamage. Misty's Gyarados (49): topDeckCountDamage with discardAll; mill seven physical cards, count only matching Pokemon, not the separate Energy Zone.
+- Annihilape (92): conditional attackDamageActiveOnly passive and nextOwnTurn lock. Hippowdon (106): both sides' damaged Bench via two filtered benchDamage effects.
+- Rocket Muk (124): confusion and retreat lock; statusCountDamage. Rocket Weezing (126,199): fieldCountDamage for each side. Cynthia Spiritomb (129): damageFromDamage on own named Bench plus ignoreWeakness. Raticate (148,202): nested two seeded coinFlip branches with recoil only if both tails.
+- Rocket Porygon2/Z (154,155): discardCountDamage restricted to own named Supporters; Reconstitute uses discardChosenHand, then draw. The whole Porygon line remains incomplete until basic Porygon is added.
+- Arven Sandwich (161): heal 30 then conditional extra 70 with optionalCondition (avoids Stage 8 legality issue). Power Weight (162): filtered maxHp modifier. Spikemuth Gym (169): once-per-turn stadiumAction with named searchChosen. Venture Bomb (179): coinFlip with explicit chosen opposing target or self counter placement.
+- Tests exercise both sides and print identity. Run Stage 9 tests before long suite. Preserve historical and regenerated tactics audits and prior Stage 8 outcome tests. No generated historical catalogue changes in the patch; temporary regeneration worktree isolated. Stage 9 rows were transcribed from the verified pinned source; no complete local app checkout was available in the patch-author environment, so gameplay verification and APK success are not claimed. Installer stops and restores baseline edited files on failure.
