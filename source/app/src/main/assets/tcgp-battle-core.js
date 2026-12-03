@@ -1144,7 +1144,7 @@
     const founja=state.format==='classic'&&activeStadium(state,slot)?.cardId==='SNAPFOUNJA-080'&&data.cardById(slot?.cardId)?.types?.some(t=>t==='Grass'||t==='Darkness')?2:1;
     const factory=state.format==='classic'&&type==='Darkness'&&data.cardById(slot?.cardId)?.name?.includes('Weezing')&&pokemonOn(state.sides[side]).some(p=>p.cardId==='swsh6-96'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))?2:1;
     const serene=state.format==='classic'&&type==='Water'&&pokemonOn(state.sides[side]).filter(p=>data.cardById(p.cardId)?.abilities?.some(a=>a.name==='Serene Beauty')&&!effects.abilitiesSuppressed(state,side,p,data.cardById)).length>=3?2:1;
-    values[type]=Math.max(1,(type==='Grass'?mult||1:1)*meg*founja*factory*serene);
+    values[type]=Math.max(1,Math.max(type==='Grass'?mult||1:1,meg)*founja*factory*serene);
   }return values;}
 
   function miraculousWindActive(state){return state.format==='classic'&&['player','opponent'].some(w=>{const p=state.sides[w].active;return p?.cardId==='neo4-14'&&!p.conditions?.sleep&&!p.conditions?.paralysis&&!p.conditions?.confusion&&!effects.abilitiesSuppressed(state,w,p,data.cardById);});}

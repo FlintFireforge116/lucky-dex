@@ -67,6 +67,50 @@
     "imageLarge": "https://images.pokemontcg.io/me1/2_hires.png"
   },
   {
+    "name": "Mega Venusaur ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 380,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Ivysaur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Jungle Dump",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass",
+          "Grass"
+        ],
+        "damage": "240",
+        "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Solar Transfer",
+        "text": "As often as you like during your turn, you may use this Ability. Move a Basic Grass Energy from 1 of your Pokémon to another of your Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-3",
+    "number": "3",
+    "image": "https://images.pokemontcg.io/me1/3.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/3_hires.png"
+  },
+  {
     "name": "Exeggcute",
     "kind": "pokemon",
     "subtypes": [
@@ -296,6 +340,48 @@
     "number": "9",
     "image": "https://images.pokemontcg.io/me1/9.png",
     "imageLarge": "https://images.pokemontcg.io/me1/9_hires.png"
+  },
+  {
+    "name": "Meganium",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 160,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Bayleef",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Solar Beam",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wild Growth",
+        "text": "Each Basic Grass Energy attached to all of your Pokémon provides GrassGrass Energy. The effect of Wild Growth doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-10",
+    "number": "10",
+    "image": "https://images.pokemontcg.io/me1/10.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/10_hires.png"
   },
   {
     "name": "Shuckle",
@@ -734,6 +820,49 @@
     "number": "24",
     "image": "https://images.pokemontcg.io/me1/24.png",
     "imageLarge": "https://images.pokemontcg.io/me1/24_hires.png"
+  },
+  {
+    "name": "Volcanion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Burned."
+      },
+      {
+        "name": "Backfire",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Put 2 Fire Energy attached to this Pokémon into your hand."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-25",
+    "number": "25",
+    "image": "https://images.pokemontcg.io/me1/25.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/25_hires.png"
   },
   {
     "name": "Scorbunny",
@@ -1291,6 +1420,48 @@
     "imageLarge": "https://images.pokemontcg.io/me1/46_hires.png"
   },
   {
+    "name": "Magnezone",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Magneton",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Upper Spark",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "50+",
+        "text": "If this Pokémon evolved from Magneton during this turn, this attack does 120 more damage."
+      },
+      {
+        "name": "Flashing Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "160",
+        "text": "During your next turn, this Pokémon can't use Flashing Bolt."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-47",
+    "number": "47",
+    "image": "https://images.pokemontcg.io/me1/47.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/47_hires.png"
+  },
+  {
     "name": "Raikou",
     "kind": "pokemon",
     "subtypes": [
@@ -1356,6 +1527,52 @@
     "number": "49",
     "image": "https://images.pokemontcg.io/me1/49.png",
     "imageLarge": "https://images.pokemontcg.io/me1/49_hires.png"
+  },
+  {
+    "name": "Mega Manectric ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 330,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Electrike",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flash Ray",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon."
+      },
+      {
+        "name": "Riotous Blasting",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "200+",
+        "text": "You may discard all Energy from this Pokémon and have this attack do 130 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-50",
+    "number": "50",
+    "image": "https://images.pokemontcg.io/me1/50.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/50_hires.png"
   },
   {
     "name": "Helioptile",
@@ -1505,6 +1722,45 @@
     "imageLarge": "https://images.pokemontcg.io/me1/55_hires.png"
   },
   {
+    "name": "Alakazam",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Kadabra",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Powerful Hand",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Place 2 damage counters on your opponent's Active Pokémon for each card in your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Psychic Draw",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 3 cards.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-56",
+    "number": "56",
+    "image": "https://images.pokemontcg.io/me1/56.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/56_hires.png"
+  },
+  {
     "name": "Jynx",
     "kind": "pokemon",
     "subtypes": [
@@ -1619,6 +1875,49 @@
     "number": "59",
     "image": "https://images.pokemontcg.io/me1/59.png",
     "imageLarge": "https://images.pokemontcg.io/me1/59_hires.png"
+  },
+  {
+    "name": "Mega Gardevoir ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 360,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Kirlia",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Overflowing Wishes",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Mega Symphonia",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-60",
+    "number": "60",
+    "image": "https://images.pokemontcg.io/me1/60.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/60_hires.png"
   },
   {
     "name": "Spoink",
@@ -2895,6 +3194,48 @@
     "imageLarge": "https://images.pokemontcg.io/me1/104_hires.png"
   },
   {
+    "name": "Delibird",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Quick Gift",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for a card and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me1-105",
+    "number": "105",
+    "image": "https://images.pokemontcg.io/me1/105.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/105_hires.png"
+  },
+  {
     "name": "Miltank",
     "kind": "pokemon",
     "subtypes": [
@@ -3064,6 +3405,46 @@
     "imageLarge": "https://images.pokemontcg.io/me1/109_hires.png"
   },
   {
+    "name": "Gumshoos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Yungoos",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Evidence Gathering",
+        "text": "Once during your turn, you may use this Ability. Switch a card from your hand with the top card of your deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-110",
+    "number": "110",
+    "image": "https://images.pokemontcg.io/me1/110.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/110_hires.png"
+  },
+  {
     "name": "Stufful",
     "kind": "pokemon",
     "subtypes": [
@@ -3204,6 +3585,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/116_hires.png"
   },
   {
+    "name": "Mega Signal",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Search your deck for a Mega Evolution Pokémon ex, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-121",
+    "number": "121",
+    "image": "https://images.pokemontcg.io/me1/121.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/121_hires.png"
+  },
+  {
     "name": "Pokémon Center Lady",
     "kind": "trainer",
     "subtypes": [
@@ -3220,6 +3619,24 @@
     "number": "123",
     "image": "https://images.pokemontcg.io/me1/123.png",
     "imageLarge": "https://images.pokemontcg.io/me1/123_hires.png"
+  },
+  {
+    "name": "Premium Power Pro",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "During this turn, attacks used by your Fighting Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-124",
+    "number": "124",
+    "image": "https://images.pokemontcg.io/me1/124.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/124_hires.png"
   },
   {
     "name": "Rare Candy",
@@ -3748,6 +4165,88 @@
     "imageLarge": "https://images.pokemontcg.io/me1/151_hires.png"
   },
   {
+    "name": "Delibird",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Quick Gift",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for a card and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me1-152",
+    "number": "152",
+    "image": "https://images.pokemontcg.io/me1/152.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/152_hires.png"
+  },
+  {
+    "name": "Gumshoos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Yungoos",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Evidence Gathering",
+        "text": "Once during your turn, you may use this Ability. Switch a card from your hand with the top card of your deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-153",
+    "number": "153",
+    "image": "https://images.pokemontcg.io/me1/153.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/153_hires.png"
+  },
+  {
     "name": "Stufful",
     "kind": "pokemon",
     "subtypes": [
@@ -3788,6 +4287,50 @@
     "number": "154",
     "image": "https://images.pokemontcg.io/me1/154.png",
     "imageLarge": "https://images.pokemontcg.io/me1/154_hires.png"
+  },
+  {
+    "name": "Mega Venusaur ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 380,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Ivysaur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Jungle Dump",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass",
+          "Grass"
+        ],
+        "damage": "240",
+        "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Solar Transfer",
+        "text": "As often as you like during your turn, you may use this Ability. Move a Basic Grass Energy from 1 of your Pokémon to another of your Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-155",
+    "number": "155",
+    "image": "https://images.pokemontcg.io/me1/155.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/155_hires.png"
   },
   {
     "name": "Mega Camerupt ex",
@@ -3834,6 +4377,95 @@
     "number": "156",
     "image": "https://images.pokemontcg.io/me1/156.png",
     "imageLarge": "https://images.pokemontcg.io/me1/156_hires.png"
+  },
+  {
+    "name": "Mega Manectric ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 330,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Electrike",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flash Ray",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon."
+      },
+      {
+        "name": "Riotous Blasting",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "200+",
+        "text": "You may discard all Energy from this Pokémon and have this attack do 130 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-158",
+    "number": "158",
+    "image": "https://images.pokemontcg.io/me1/158.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/158_hires.png"
+  },
+  {
+    "name": "Mega Gardevoir ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 360,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Kirlia",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Overflowing Wishes",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Mega Symphonia",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-159",
+    "number": "159",
+    "image": "https://images.pokemontcg.io/me1/159.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/159_hires.png"
   },
   {
     "name": "Mega Lucario ex",
@@ -4078,6 +4710,42 @@
     "imageLarge": "https://images.pokemontcg.io/me1/168_hires.png"
   },
   {
+    "name": "Mega Signal",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Search your deck for a Mega Evolution Pokémon ex, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-171",
+    "number": "171",
+    "image": "https://images.pokemontcg.io/me1/171.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/171_hires.png"
+  },
+  {
+    "name": "Premium Power Pro",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "During this turn, attacks used by your Fighting Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-174",
+    "number": "174",
+    "image": "https://images.pokemontcg.io/me1/174.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/174_hires.png"
+  },
+  {
     "name": "Rare Candy",
     "kind": "trainer",
     "subtypes": [
@@ -4094,6 +4762,93 @@
     "number": "175",
     "image": "https://images.pokemontcg.io/me1/175.png",
     "imageLarge": "https://images.pokemontcg.io/me1/175_hires.png"
+  },
+  {
+    "name": "Mega Venusaur ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 380,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Ivysaur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Jungle Dump",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass",
+          "Grass"
+        ],
+        "damage": "240",
+        "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Solar Transfer",
+        "text": "As often as you like during your turn, you may use this Ability. Move a Basic Grass Energy from 1 of your Pokémon to another of your Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-177",
+    "number": "177",
+    "image": "https://images.pokemontcg.io/me1/177.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/177_hires.png"
+  },
+  {
+    "name": "Mega Gardevoir ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 360,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Kirlia",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Overflowing Wishes",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Mega Symphonia",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-178",
+    "number": "178",
+    "image": "https://images.pokemontcg.io/me1/178.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/178_hires.png"
   },
   {
     "name": "Mega Lucario ex",
@@ -4272,6 +5027,49 @@
     "number": "182",
     "image": "https://images.pokemontcg.io/me1/182.png",
     "imageLarge": "https://images.pokemontcg.io/me1/182_hires.png"
+  },
+  {
+    "name": "Mega Gardevoir ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Mega Hyper Rare",
+    "hp": 360,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Kirlia",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Overflowing Wishes",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Mega Symphonia",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-187",
+    "number": "187",
+    "image": "https://images.pokemontcg.io/me1/187.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/187_hires.png"
   },
   {
     "name": "Mega Lucario ex",

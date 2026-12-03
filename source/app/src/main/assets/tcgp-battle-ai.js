@@ -1012,6 +1012,13 @@
       const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(source?.cardId),index=Number(action.abilityIndex||0),power=(card?.abilities||[])[index];
       // Powers remain freely repeatable for the human. The CPU may use them
       // once per turn so it cannot oscillate Energy/Damage forever.
+      if(power?.name==='Solar Transfer'){
+        const b=state.sides[side],active=b.active;
+        // Only move Basic Grass from the Bench toward a usable Active attack.
+        // Never start a redistribution if the only source is the Active.
+        return !!active&&b.bench.some(p=>Number(p.energy?.Grass||0)>0)&&
+          (data.cardById(active.cardId)?.attacks||[]).some(a=>/[GC]/.test(a.cost)&&!effects.canPayCost(core.effectiveEnergy(state,side,active),a.cost));
+      }
       if(power?.name==='Rocket Brain'){
         const b=state.sides[side],a=b.active;
         return !!a&&String(data.cardById(a.cardId)?.name||'').startsWith("Team Rocket's ")&&Number(a.damage||0)>=10&&b.bench.some(p=>core.maxHp(state,side,p)-Number(p.damage||0)>10);
