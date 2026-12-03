@@ -13,7 +13,7 @@
  if(!classic||!decks||!builder)throw new Error('Classic opponent generation dependencies are missing.');
  const ALL_PLAYABLE=Object.freeze(classic.CARDS.filter(card=>card.battleEnabled&&card.deckEligible!==false).map(card=>Object.freeze({gameplayId:card.id,quantity:card.setId==='pl4'&&(/^AR[1-9]$/.test(String(card.number))||['94','95','96'].includes(String(card.number)))?30:4})));
  const TYPES=builder.ARCHETYPE_TYPES.slice();
- const SETS=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10','ex11','ex12','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','xy9','xy10','xy11','xy12','sm1','sm2','sm3','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh11','swsh12','swsh12pt5','swsh12pt5gg','swshp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','SNAP99'];
+ const SETS=['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8','ex9','ex10','ex11','ex12','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','xy9','xy10','xy11','xy12','sm1','sm2','sm3','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh11','swsh12','swsh12pt5','swsh12pt5gg','swshp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','me1','SNAP99'];
  function pick(seed,size){let x=(Number(seed)||0x9e3779b9)>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%size;}
  function pickType({seed=Date.now(),excludeTypes=[],includeColorless=false}={}){
    const availableTypes=includeColorless?TYPES:decks.ENERGY_TYPES.slice();
@@ -186,12 +186,13 @@
      if(middle&&!alternative.ok)alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+209459)>>>0});
      let second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
      // If the second full-pool Expert build is substantially weaker, diversify
-     // one final candidate by holding out the latest official expansion. This
-     // is a comparison subset only; the first two builds use the full pool.
+     // one final candidate by holding out the latest official expansion in
+     // the comparison pool, including during an incomplete expansion.
      // Keep the same acceptance rule, type, user filters and reported scope.
-     if(policy.difficulty==='Expert'&&!comparisonSets&&(!second||second.score<first.score-5)){
-       const latest=classic.SETS.filter(s=>result.sets.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>a.releaseDate.localeCompare(b.releaseDate)).at(-1);
-       const diverseSets=result.sets.filter(id=>id!==latest?.id);
+     if(policy.difficulty==='Expert'&&(!second||second.score<first.score-5)){
+       const diverseBase=comparisonSets||result.sets;
+       const latest=classic.SETS.filter(s=>diverseBase.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>a.releaseDate.localeCompare(b.releaseDate)).at(-1);
+       const diverseSets=diverseBase.filter(id=>id!==latest?.id);
        if(latest&&diverseSets.length>=20){
          const diverse=generateWithPolicy({...options,sets:diverseSets,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
          const strength=diverse.ok?rosterStrength(diverse.cards,diverse.energyTypes,diverse.selectionReport):null;
@@ -227,6 +228,7 @@
    if(allowed.length===1&&allowed[0]==='sv10'&&!classic.SETS.find(s=>s.id==='sv10')?.complete)return {ok:false,error:'Destined Rivals is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='zsv10pt5'&&!classic.SETS.find(s=>s.id==='zsv10pt5')?.complete)return {ok:false,error:'Black Bolt is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='rsv10pt5'&&!classic.SETS.find(s=>s.id==='rsv10pt5')?.complete)return {ok:false,error:'White Flare is partially implemented. Select another set alongside it.'};
+   if(allowed.length===1&&allowed[0]==='me1'&&!classic.SETS.find(s=>s.id==='me1')?.complete)return {ok:false,error:'Mega Evolution is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='swshp')return {ok:false,error:'SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).'};
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while

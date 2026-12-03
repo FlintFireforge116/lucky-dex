@@ -4568,7 +4568,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // XY printed Mega Evolution rule: when a Pokemon becomes a Mega,
       // the active player's turn ends immediately. Never allow a Mega to
       // evolve and attack in the same turn; no speculative permanent lock.
-      if(state.format==='classic'&&data.cardById(ref.cardId)?.megaEvolution&&!xy4SpiritLink){
+      if(state.format==='classic'&&data.cardById(ref.cardId)?.megaEvolution&&!data.cardById(ref.cardId)?.megaEvolutionEx&&!xy4SpiritLink){
         state.log.push({type:'megaEvolutionEndTurn',side,cardId:ref.cardId});
         if(state.phase==='battle')endTurn(state);
       }

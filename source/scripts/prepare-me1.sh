@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-rsv10pt5.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-mega-evolution.js
+node --test tests/v07896-mega-evolution-stage1.test.cjs
+node scripts/audit-classic-set.cjs --set me1 --no-cpu --strict-smoke --no-write
