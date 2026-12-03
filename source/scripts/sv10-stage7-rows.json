@@ -1,0 +1,484 @@
+[
+  {
+    "id": "sv10-33",
+    "number": "33",
+    "name": "Ethan's Quilava",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/33.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/33_hires.png",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ethan's Cyndaquil",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bonded by the Journey",
+        "text": "Once during your turn, you may search your deck for an Ethan's Adventure card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-34",
+    "number": "34",
+    "name": "Ethan's Typhlosion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/34.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/34_hires.png",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ethan's Quilava",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Buddy Blast",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40+",
+        "text": "This attack does 60 more damage for each Ethan's Adventure card in your discard pile."
+      },
+      {
+        "name": "Steam Artillery",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-42",
+    "number": "42",
+    "name": "Blaziken",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.pokemontcg.io/sv10/42.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/42_hires.png",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Combusken",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Heat Blast",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      },
+      {
+        "name": "Inferno Kick Flurry",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard 2 Energy from this Pokémon. This attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-141",
+    "number": "141",
+    "name": "Skarmory",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/141.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/141_hires.png",
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Roost",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Heal 50 damage from this Pokémon. During your next turn, this Pokémon can't retreat."
+      },
+      {
+        "name": "Metal Claw",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-142",
+    "number": "142",
+    "name": "Steven's Skarmory",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/sv10/142.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/142_hires.png",
+    "hp": 120,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Razor Wing",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Sonic Double",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-165",
+    "number": "165",
+    "name": "Ethan's Adventure",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/165.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/165_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for up to 3 in any combination of Ethan's Pokémon and Basic Fire Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-176",
+    "number": "176",
+    "name": "Team Rocket's Petrel",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/176.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/176_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-178",
+    "number": "178",
+    "name": "Team Rocket's Transceiver",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/178.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/178_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for a Supporter card that has \"Team Rocket\" in its name, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv10-181",
+    "number": "181",
+    "name": "TM Machine",
+    "kind": "trainer",
+    "subtypes": [
+      "Item",
+      "MEGA"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/181.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/181_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for up to 3 Pokémon Tool cards that have \"Technical Machine\" in their name, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "sv10-190",
+    "number": "190",
+    "name": "Ethan's Typhlosion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/190.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/190_hires.png",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ethan's Quilava",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Buddy Blast",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40+",
+        "text": "This attack does 60 more damage for each Ethan's Adventure card in your discard pile."
+      },
+      {
+        "name": "Steam Artillery",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-192",
+    "number": "192",
+    "name": "Blaziken",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/192.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/192_hires.png",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Combusken",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Heat Blast",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      },
+      {
+        "name": "Inferno Kick Flurry",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard 2 Energy from this Pokémon. This attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-221",
+    "number": "221",
+    "name": "Ethan's Adventure",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/221.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/221_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for up to 3 in any combination of Ethan's Pokémon and Basic Fire Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-226",
+    "number": "226",
+    "name": "Team Rocket's Petrel",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/226.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/226_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "sv10-236",
+    "number": "236",
+    "name": "Ethan's Adventure",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.pokemontcg.io/sv10/236.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/236_hires.png",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Search your deck for up to 3 in any combination of Ethan's Pokémon and Basic Fire Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  }
+]

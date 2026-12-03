@@ -1,0 +1,43 @@
+C-ENERGY-TOP-DECK-2026-12 — approved Classic hybrid adaptation (3 December 2026)
+For a single-card self-deck discard which would attach that card if it were a
+specified Energy, use ONE seeded coin in Classic's finite Energy Zone model.
+Heads: preserve the physical draw deck; take one eligible Basic Energy from the
+Zone and attach it to a legal recipient. For a typed effect take the first
+matching unit, not an unrelated top Zone unit. For an unrestricted Energy effect
+take the normal first available Zone unit. Preserve the rest of the Zone order
+and refresh the next-Energy display. If the required Energy or legal recipient
+is unavailable, heads is a spent attempt but creates/discards no card or Energy.
+Tails: discard precisely the actual top physical card, including a physical
+Basic or Special Energy if one exists. Do not attach Energy or award a damage
+bonus dependent on that successful Energy attachment. Empty deck does nothing;
+retain the existing start-of-turn deck-out rule. No secondary search coin.
+Keep once-per-turn, optional activation, legal recipients, printed attack base
+damage, existing damage bonuses, suppression, card ownership, and side parity.
+A heads result never discards a nonmatching Zone Energy, and neither result
+may create Energy or convert a physical Special Energy to Basic Energy.
+
+Applied candidate mappings: Lost Origin Kyurem VMAX swsh11-49 and swsh11-197
+(Glaciated World, Water, chosen friendly Pokemon) and Rhyperior swsh11-91
+(Geo Cannon, unrestricted Energy, self attachment, conditional +100 damage).
+This explicitly supersedes the older SWSH11 Stage 8 sampling/physical-hit
+adaptation. Keep printed card metadata/art unchanged; this is an engine rule.
+The earlier physical-Special-Energy success on tails is no longer valid for
+these exact discard-to-attach effects. Review the adaptation with future cards.
+Do NOT blanket-convert reveal/look-at-top, draw-to-hand, multi-card mills,
+conditional non-Energy rewards, or effects explicitly requiring Special Energy.
+Their printed consequences and prior documented adaptations still apply.
+The read-only audit scripts/audit-top-deck-energy-candidates.cjs lists further
+candidates across the active catalogue; review exact wording, timing and
+existing handler before implementing any other mapping. Candidate count is not
+proof of complete coverage. Test both player and opponent, both coin outcomes,
+matching/nonmatching/exhausted Zone, physical Basic/Special tail, unchanged deck
+on heads, actual card identity, bonus and preview, legal/suppressed target and
+once-per-turn behavior. No changes to Pocket.
+
+BUILD PERFORMANCE NOTE: CI run 47096732624 (879) succeeded; Gradle 18m48s,
+preBuild to assembleDebug approximately 14s. Main bottleneck cumulative
+regressions and catalogue generation. Preserve all checks. Investigate grouping
+compatible Node test processes, parallel independent read-only audit groups,
+content-addressed generator inputs/outputs and separate explicitly labelled
+fast-development APKs versus fully audited release APKs. No workflow or gate
+removed by this gameplay patch. Measure before claiming a speedup.

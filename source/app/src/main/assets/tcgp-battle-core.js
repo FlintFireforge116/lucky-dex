@@ -1536,7 +1536,7 @@
       return {damage:min,text:max>min?`${min}–${max}`:String(min),variable:max>min};
     }
     if(['swsh11Lariat','swsh11GeoCannon'].includes(attack.effect?.rule)){
-      const board=state.sides[side],foe=side==='player'?'opponent':'player',base=Number(attack.damage||0),potential=attack.effect.rule==='swsh11Lariat'||board.energySupply?.length||board.deck.some(r=>data.cardById(r.cardId)?.kind==='energy'),min=effects.outgoingAttackDamage(state,side,source,foe,base,data.cardById),max=effects.outgoingAttackDamage(state,side,source,foe,base+(potential?100:0),data.cardById);
+      const board=state.sides[side],foe=side==='player'?'opponent':'player',base=Number(attack.damage||0),potential=attack.effect.rule==='swsh11Lariat'||board.energySupply?.length,min=effects.outgoingAttackDamage(state,side,source,foe,base,data.cardById),max=effects.outgoingAttackDamage(state,side,source,foe,base+(potential?100:0),data.cardById);
       return {damage:min,text:max>min?`${min}–${max}`:String(min),variable:max>min};
     }
     if(['swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn'].includes(attack.effect?.rule)){

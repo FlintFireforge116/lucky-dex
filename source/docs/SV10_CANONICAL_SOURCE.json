@@ -3,8 +3,8 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/sv10.json",
   "sourceBlobSha": "750a1fa00f22e3df5633c470b24191ec3369b3c0",
   "sourcePrintCount": 244,
-  "registeredPrintCount": 114,
+  "registeredPrintCount": 128,
   "partial": true,
-  "compactSha256": "7203f8c7c6959fee4d19a13c44c68a96f61154b5dc7505f68444be4e363207dd",
-  "sourceTransferNote": "Stages 1–6: selected prints from pinned canonical blob; 130 remaining prints unregistered."
+  "compactSha256": "1ea2e402de1c491cfdaa437a74be5ffdd295383516d172ec0dbe9cdf32216ad9",
+  "sourceTransferNote": "Stages 1–7: selected prints from pinned canonical blob; 116 remaining prints unregistered."
 }

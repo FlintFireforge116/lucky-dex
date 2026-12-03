@@ -1461,7 +1461,7 @@
     if(effect.source==='discard')return false;
     if((effect.type==='searchChosen'||effect.type==='search')&&
        (effect.source||'deck')==='deck'&&
-       (effect.filter?.basicEnergy===true||effect.filter?.kind==='energy'&&effect.filter?.specialEnergy!==true))return true;
+       (effect.filter?.basicEnergy===true||effect.filter?.kind==='energy'&&effect.filter?.specialEnergy!==true||effect.filter?.anyOf?.some(f=>f.kind==='energy'&&f.basicEnergy===true)))return true;
     const refs=[ctx.trainerRef,ctx.attacker].filter(Boolean);
     for(const ref of refs){
       const c=ctx.cardById?.(ref.cardId);
@@ -1603,7 +1603,7 @@
     // offer arbitrary Energy that was never in the physical draw deck.
     const explicitlyEnergy=filter&&(filter.basicEnergy===true||filter.kind==='energy'||
       filter.energyType||filter.subtype&&neoBasicIds[filter.subtype]||
-      typeof filter.name==='string'&&/ Energy$/.test(filter.name));
+      typeof filter.name==='string'&&/ Energy$/.test(filter.name)||filter.anyOf?.some(f=>f.kind==='energy'&&f.basicEnergy===true));
     if(!explicitlyEnergy)return [];
     if(ctx.state.format!=='classic'||!Array.isArray(ss.energySupply))return [];
     return [...new Set(ss.energySupply)].filter(type=>{
@@ -20944,16 +20944,15 @@
         if(r==='swsh11GlaciatedWorld'){
           const legal=()=>pokemonOn(ss).filter(p=>!p.gymEnergyLock&&!primevalLocked(ctx,p));
           if(!res){
-            // Hybrid: sample the zone on heads, otherwise the physical top card.
+            // C-ENERGY-TOP-DECK-2026-12: one coin; heads takes matching Zone Energy,
+            // tails discards the physical top, even if it is an Energy card.
             const heads=coin(ctx);log({type:'coin',reason:'Glaciated World',heads,results:[heads]});
-            let ref=null,type=null;
-            if(heads&&ss.energySupply?.length){type=ss.energySupply.shift();ss.nextEnergyType=ss.energySupply[0]||null;if(type!=='Water'){recordDiscardedEnergy(ss,type,1);break;}}
-            else{ref=ss.deck.shift();if(!ref)break;const c=card(ref);if(c?.kind!=='energy'||!(c.subtype==='Water'||Number(c.effect?.provides?.Water||0)>0)){ss.discard.push(ref);break;}type=c.basicEnergy?'Water':null;}
-            if(!legal().length){if(ref)ss.discard.push(ref);else recordDiscardedEnergy(ss,'Water',1);break;}
-            ask({kind:'pokemon',includeActive:true,allowedUids:legal().map(p=>p.uid)},{ref,energyType:type});break;
+            if(!heads){applyEffect({type:'discardTop',side:'self',amount:1},fresh);break;}
+            if(!ss.energySupply?.includes('Water')||!legal().length)break;
+            ask({kind:'pokemon',includeActive:true,allowedUids:legal().map(p=>p.uid)},{energyType:'Water'});break;
           }
-          const p=selected(ctx,ss);if(!legal().includes(p)){if(effect.ref)ss.discard.push(effect.ref);else recordDiscardedEnergy(ss,'Water',1);break;}
-          if(effect.energyType==='Water')attach(p,'Water');else if(effect.ref){(p.specialEnergy||(p.specialEnergy=[])).push(effect.ref);ctx.onEnergyAttached?.(p,'Water',1,{energyCardId:effect.ref.cardId,fromHand:false});}break;
+          const p=selected(ctx,ss);if(!legal().includes(p))break;
+          if(neoSupplyTake({...ctx,basicEnergyDeckSearch:false},ss,'Water',1))attach(p,'Water');break;
         }
         if(r==='swsh11DarkSwitch'){
           const pool=ss.bench.filter(p=>effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes('Darkness'));
@@ -27317,8 +27316,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(e.type==='sm7Rule'&&e.rule==='swsh11Lariat'){if(ctx.action?.effectSelection==='boost'){damage+=100;pending.push({type:'lock',action:'attack',target:'self',duration:'nextOwnTurn'});}return;}
       if(e.type==='sm7Rule'&&e.rule==='swsh11GeoCannon'){
         const ss=own(ctx),heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Geo Cannon',results:[heads],heads:Number(heads)});
-        if(heads&&ss.energySupply?.length){const type=ss.energySupply.shift();ss.nextEnergyType=ss.energySupply[0]||null;damage+=100;pending.push({...e,energyType:type});}
-        else {const ref=ss.deck.shift();if(ref){const c=ctx.cardById(ref.cardId);if(c?.kind==='energy'){damage+=100;pending.push(c.basicEnergy?{...e,energyType:c.subtype}:{...e,ref});}else ss.discard.push(ref);}}return;
+        if(heads){const type=ss.energySupply?.[0];if(type&&ctx.attacker&&!ctx.attacker.gymEnergyLock&&!primevalLocked(ctx,ctx.attacker)&&neoSupplyTake({...ctx,basicEnergyDeckSearch:false},ss,type,1)){damage+=100;pending.push({...e,energyType:type});}}
+        else {const discarded=mill(ctx,ss,0,1);ctx.state.log.push({type:'discardDeck',side:ctx.side,count:discarded.length});}return;
       }
       if(e.type==='sm7Rule'&&e.rule==='swsh11UpstreamSpirits'){
         const ss=own(ctx),returned=[];let n=0;
@@ -31696,7 +31695,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(!ctx.isAttack&&r==='swsh11MoonParty')return ss.bench.some(p=>ctx.cardById(p.cardId)?.name==='Clefairy'&&!p.gymEnergyLock&&!primevalLocked(ctx,p))&&(ss.deck.some(x=>ctx.cardById(x.cardId)?.basicEnergy&&ctx.cardById(x.cardId)?.subtype==='Psychic')||ss.energySupply?.includes('Psychic'))?[{}]:[];
       if(!ctx.isAttack&&r==='swsh11ArcPhone')return ss.deck.length&&ss.prizes.some(p=>!p.faceUp)?[{}]:[];
       if(!ctx.isAttack&&r==='swsh11DamagePump')return pokemonOn(ss).length>1&&pokemonOn(ss).some(p=>Number(p.damage||0)>=10)?[{}]:[];
-      if(!ctx.isAttack&&r==='swsh11GlaciatedWorld')return ss.deck.length||ss.energySupply?.length?[{}]:[];
+      if(!ctx.isAttack&&r==='swsh11GlaciatedWorld')return ss.deck.length||ss.energySupply?.includes('Water')&&pokemonOn(ss).some(p=>!p.gymEnergyLock&&!primevalLocked(ctx,p))?[{}]:[];
       if(!ctx.isAttack&&r==='swsh11LostVacuum')return ss.hand.filter(x=>x.uid!==(ctx.trainerRef||ctx.action?.trainerRef)?.uid).length>0&&(ctx.state.stadium||[...pokemonOn(ss),...pokemonOn(foe)].some(p=>toolsOf(p).length))?[{}]:[];
       if(!ctx.isAttack&&['swsh11AbyssSeeking','swsh11FlowerSelecting','swsh11Colress','swsh11ToolBox'].includes(r))return ss.deck.length?[{}]:[];
       if(!ctx.isAttack&&r==='swsh10Pickaxe')return ss.deck.length&&ss.bench.some(p=>!p.gymEnergyLock&&!primevalLocked(ctx,p))?[{}]:[];

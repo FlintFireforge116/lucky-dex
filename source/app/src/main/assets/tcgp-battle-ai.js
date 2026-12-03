@@ -483,8 +483,8 @@
         return 200+Math.min(remaining,hit)+(hit>=remaining?100:0)-(boost?50:0);
       }
       if(attack?.effect?.rule==='swsh11GeoCannon'){
-        const me=state.sides[side];const physical=me.deck.length?me.deck.filter(r=>data.cardById(r.cardId)?.kind==='energy').length/me.deck.length:0;
-        damage=50+100*(me.energySupply?.length?0.5+0.5*physical:physical);
+        const me=state.sides[side];
+        damage=50+(me.energySupply?.length?50:0);
       }
       if(attack?.effect?.rule==='swsh11ScrapShort')damage=40+40*state.sides[side].discard.filter(r=>data.cardById(r.cardId)?.trainerType==='Tool').length;
       if(['swsh11MaxFrost','swsh11FloeReturn'].includes(attack?.effect?.rule)){const me=state.sides[side],pool=attack.effect.rule==='swsh11MaxFrost'?[me.active]:slots(me);damage=Number(attack.damage||0)+(attack.effect.rule==='swsh11MaxFrost'?50:40)*pool.reduce((n,p)=>n+Number(p.energy?.Water||0)+(p.specialEnergy||[]).filter(r=>effects.attachedSpecialProvidesType(r,'Water',p,data.cardById,state)).length,0);}
