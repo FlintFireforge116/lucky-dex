@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7881
-        versionName '0.69.881'
+        versionCode 7883
+        versionName '0.69.883'
     }
 
     signingConfigs {
@@ -2103,4 +2103,22 @@ tasks.register('auditDestinedRivalsStage8ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsStage8ForApk')
+}
+
+// Destined Rivals stage 9: shared effects and alternate prints.
+tasks.register('auditDestinedRivalsStage9ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07882-destined-rivals-stage9.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage9ForApk')
+}
+
+// Destined Rivals stage 10: shared effects and alternate prints.
+tasks.register('auditDestinedRivalsStage10ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07883-destined-rivals-stage10.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage10ForApk')
 }

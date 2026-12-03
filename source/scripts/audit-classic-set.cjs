@@ -387,6 +387,13 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.name==='Ortega'&&card.setId==='sv3')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
     if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
+    // Destined Rivals recovery/healing Items need a real eligible recipient.
+    if(card.setId==='sv10'&&card.kind==='trainer'){
+      const own=s.sides[side];
+      if(card.id==='sv10-161')own.active.damage=30;
+      if(card.id==='sv10-164')own.energyDiscard={Fire:2};
+      if(card.id==='sv10-168')own.discard.push({cardId:'sv10-19',uid:'audit-sacred-ash'});
+    }
     if(card.setId==='sv9'&&card.name==="Iris's Fighting Spirit")s.sides[side].hand.push({cardId:'sv9-1',uid:'audit-iris-payment'});
     if(card.setId==='sv9'&&card.name==="N's Zoroark ex"){const own=s.sides[side];own.bench[0].cardId='sv9-97';own.bench[0].stack=['sv9-97'];own.hand.push({cardId:'sv9-1',uid:'audit-trade-payment'});}
     if(card.setId==='sv9'&&card.name==='Ruffian'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active.tool={cardId:'sv9-148',uid:'audit-ruffian-tool'};enemy.active.specialEnergy=[{cardId:'sv9-159',uid:'audit-ruffian-energy',provides:{Colorless:1}}];}
