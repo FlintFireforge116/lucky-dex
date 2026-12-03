@@ -7168,3 +7168,14 @@ WHITE FLARE COMPLETE (v0.69.895): all 173/173 prints battle-enabled, standalone 
 
 MEGA EVOLUTION — me1 stage 1 (v0.69.896)
 78/188 prints registered; all battle enabled. Use shared effect compiler and established attack/ability handlers. Modern Mega Evolution ex: ordinary evolution timing, three Prizes on knockout; distinguish megaEvolutionEx from the historical XY Mega rule which ends the turn. Basic Mega ex can enter play normally. Do not change the historical XY rule. Keep all alternate artworks mechanically identical and keep set-only deck generation gated until complete. Deferred: remaining 110 prints, including Trainer cards and more complex Mega ex mechanics.
+
+
+MEGA EVOLUTION — me1 stage 2 (v0.69.897)
+# Mega Evolution Stage 2 — v0.69.897
+
+38 new prints (28 distinct cards, 10 alternate artwork prints); 116 of 188 registered. The stage-2 canonical metadata checksum is 82caf065 (including the printed Free cost on Tyrogue and Common rarity on Ultra Ball).
+
+Reuses shared search, healing, damage modifiers, coin flips, hand disruption, prize counts, knockout conditions, shared once-per-turn ability usage, Rare Candy and other Trainer effects. Mega Absol, Mawile and Kangaskhan retain the modern three-Prize Mega ex rule. No new core battle-effect handler.
+
+27 focused tests, 227 combined Black Bolt/White Flare/Mega Evolution tests, 336/336 strict smoke scenarios; all 116 prints accepted by the effect validator. Added valid board fixtures for Pokémon Center Lady and Rare Candy. The APK and complete historical regeneration have not been run locally; existing CI gates remain enabled.
+

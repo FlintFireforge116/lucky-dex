@@ -231,7 +231,7 @@ function makeCard(c,set=SET,overrides={}){
    'Attract Customers':{type:'activated',oncePerTurn:true,activeOnly:true,effect:{type:'selectTopToHand',count:6,filter:{kind:'trainer',trainerType:'Supporter'},optional:true}}
   };
   const abilities=c.abilities.map(a=>{const impl=overrides.ability?.(a,c)||abilityEffects[a.name];if(!impl)reasons.push('Unimplemented Ability: '+a.name);return {name:a.name,text:a.text,printedPowerType:'ability',disabledByStatus:false,...(impl||{type:'passive',effect:unsupported})};});
-  const ex=c.subtypes.includes('ex'),energyTypes=[...new Set(c.attacks.flatMap(a=>a.cost).filter(t=>t!=='Colorless'))];
+  const ex=c.subtypes.includes('ex'),energyTypes=[...new Set(c.attacks.flatMap(a=>a.cost).filter(t=>t!=='Colorless'&&t!=='Free'))];
   const roles=[...new Set(attacks.flatMap(a=>/heal/i.test(a.text)?['healing']:/search/i.test(a.text)?['search']:/draw/i.test(a.text)?['draw']:[]))];
   result={...common,kind:'pokemon',stage:c.subtypes.find(t=>['Basic','Stage 1','Stage 2'].includes(t)),hp:c.hp,types:c.types,subtype:c.types[0],evolvesFrom:c.evolvesFrom,retreat:c.retreat,weakness:c.weakness,weaknessValue:c.weaknessValue,resistance:c.resistance,resistanceValue:c.resistanceValue,attacks,abilities,isEx:ex,pokemonEx:ex,ruleBox:ex,tera:c.subtypes.includes('Tera'),points:ex?2:1,prizeCards:ex?2:1,deckMeta:{roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,conditionalAttackEnergyTypes:[],preferredPartners:c.evolvesFrom?[c.evolvesFrom]:[],inflicts:[],payoffs:[]}};
  }else if(c.kind==='trainer'){

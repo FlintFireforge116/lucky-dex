@@ -410,6 +410,12 @@ function runSmokes(cards,{data,core,opponents}){
       if(name==='Gemstone Mimicry'){enemy.active.cardId='sv6-130';enemy.active.stack=['sv6-130'];}
       if(name==='Hacking'){own.hand.push({cardId:'sv10-59',uid:'audit-hacking-pay'});enemy.hand.push({cardId:'sv10-59',uid:'audit-hacking-target'});}
     }
+    if(card.setId==='me1'&&card.kind==='trainer'){
+      const own=s.sides[side];
+      if(card.name==='Pokémon Center Lady')own.active.damage=60;
+      if(card.name==='Ultra Ball'){own.hand.push({cardId:'me1-1',uid:'audit-ultra-pay1'},{cardId:'me1-8',uid:'audit-ultra-pay2'});own.deck.unshift({cardId:'me1-22',uid:'audit-ultra-target'});}
+      if(card.name==='Rare Candy'){own.active=core.makePokemonSlot('me1-82',3,'audit-candy-basic');own.hand.push({cardId:'me1-84',uid:'audit-candy-evo'});}
+    }
     if(card.setId==='sv10'&&card.kind==='trainer'){
       const own=s.sides[side];
       if(card.name==="Team Rocket's Archer"){own.lastKnockoutTurn=s.turnNumber-1;own.lastKnockedOutCardIds=['sv10-125'];}
