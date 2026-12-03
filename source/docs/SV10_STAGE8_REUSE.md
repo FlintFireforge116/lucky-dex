@@ -1,0 +1,8 @@
+# Destined Rivals Stage 8 candidate — 0.69.881
+Baseline 202285053647815e3f8daf0153696cc94a5a2ddd, post-880 Expert audit fix. Eight additional prints, targeting 136/244 registered and playable definitions (108 unregistered); evolution family completeness is a separate deck-builder constraint. Canonical source blob 750a1fa00f22e3df5633c470b24191ec3369b3c0 verified via GitHub. Existing effect handlers only:
+- Abomasnow #60: sm9ExtraEnergy typed cost predicate checks two Grass units, separate from printed WWWC cost; sequence prevents the existing energyDemand shortcut from replacing the printed attack demand with GG. Printed conditional type remains available to synergy metadata.
+- Electivire ex #69/#212: reuse Stage 7 Steven's Skarmory multiTargetDamage for Dual Bolt; High-Voltage Press uses the existing payable extended cost LLCCC to require two extra units.
+- Regirock ex #101/#214: chooseOption with zero/one/up-to-two, attachEnergyFromDiscard uses finite discard recovery (not fresh Zone), Giant Rock uses opponentMatches Stage 2. No new top-deck Energy adaptation.
+- Team Rocket's Nidoqueen #116: pokemonPresent only on friendly Bench, nameContains Nidoking; Nidorina #115 remains unregistered, so no claim of a complete Rocket Nidoqueen evolution line in this set.
+- Emcee's Hype #163/#220: conditional draw with opposing prize threshold; same identity/rarity/art as pinned print, shared mechanics.
+- No historical catalogue or production engine changes, no test removed, no APK claim. Targeted tests, strict set smoke, existing scoped regression gate and pre/post-regeneration tactics checks must pass before the installer seals the release manifest. The local full Gradle build remains unverified.
