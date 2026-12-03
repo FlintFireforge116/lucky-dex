@@ -184,7 +184,22 @@
      let alternative=generateWithPolicy({...options,...(comparisonSets?{sets:comparisonSets}:{}),type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
      if(alternative.ok&&comparisonSets)alternative={...alternative,sets:result.sets.slice()};
      if(middle&&!alternative.ok)alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+209459)>>>0});
-     const second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
+     let second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
+     // If the second full-pool Expert build is substantially weaker, diversify
+     // one final candidate by holding out the latest official expansion. This
+     // is a comparison subset only; the first two builds use the full pool.
+     // Keep the same acceptance rule, type, user filters and reported scope.
+     if(policy.difficulty==='Expert'&&!comparisonSets&&(!second||second.score<first.score-5)){
+       const latest=classic.SETS.filter(s=>result.sets.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>a.releaseDate.localeCompare(b.releaseDate)).at(-1);
+       const diverseSets=result.sets.filter(id=>id!==latest?.id);
+       if(latest&&diverseSets.length>=20){
+         const diverse=generateWithPolicy({...options,sets:diverseSets,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
+         const strength=diverse.ok?rosterStrength(diverse.cards,diverse.energyTypes,diverse.selectionReport):null;
+         if(preferTierRoster(policy.difficulty,first,strength)){
+           alternative={...diverse,sets:result.sets.slice()};second=strength;
+         }
+       }
+     }
      const readiness=middle?{first:openingReadiness(result.cards,result.energyTypes),alternative:alternative.ok?openingReadiness(alternative.cards,alternative.energyTypes):null}:null;
      const accepted=middle?preferReadyRoster(policy.difficulty,{strength:first,readiness:readiness.first},second?{strength:second,readiness:readiness.alternative}:null):preferTierRoster(policy.difficulty,first,second);
      const initialAnchor=result.selectionReport?.anchorId??null;

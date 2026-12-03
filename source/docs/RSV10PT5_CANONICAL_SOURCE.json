@@ -2,7 +2,7 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/rsv10pt5.json",
   "sourceGitBlob": "81f4a49aaaeab1dc239de16dfc99f85ce9cea01f",
   "printedTotal": 173,
-  "registeredPrintCount": 152,
-  "compactSha256": "2be871a77ddc0325ac95f47fe117c3ee7bc9a1b717ed14c04fae47c310c8557c",
-  "note": "Stage 1 normalized metadata FNV-1a dfc310cc (112 prints); Stage 2 FNV-1a 83f92538 (40 additional prints, 20 distinct and 20 artwork variants). Fossil naming/Archen 131 rarity discrepancy still deferred."
+  "registeredPrintCount": 173,
+  "compactSha256": "9cba451cd63ff9ea1cc879d9ca1a11bc2109fae9d080b4ac3b849b8a5c50f4fb",
+  "note": "Stage 1 normalized metadata FNV-1a dfc310cc (112 prints); Stage 2 FNV-1a 83f92538 (40 prints). Completion 21 prints; corrected Archen (50/131) parent spelling Antique Plume Fossil and #131 rarity Illustration Rare (Pok\u00e9mon official Fossil listing and Bulbapedia card entry)."
 }

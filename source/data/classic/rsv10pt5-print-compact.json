@@ -652,6 +652,48 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/17_hires.png"
   },
   {
+    "name": "Chandelure",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 150,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Incendiary Pillar",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "50+",
+        "text": "If you have 10 or more Basic Fire Energy cards in your discard pile, this attack does 100 more damage."
+      },
+      {
+        "name": "Burn It All Up",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "180",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-18",
+    "number": "18",
+    "image": "https://images.pokemontcg.io/rsv10pt5/18.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/18_hires.png"
+  },
+  {
     "name": "Heatmor",
     "kind": "pokemon",
     "subtypes": [
@@ -812,6 +854,45 @@
     "number": "22",
     "image": "https://images.pokemontcg.io/rsv10pt5/22.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/22_hires.png"
+  },
+  {
+    "name": "Samurott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Dewott",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Slash",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30+",
+        "text": "This attack does 50 more damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Torrential Whirlpool",
+        "text": "Once during your turn, you may switch your Active Pokémon with 1 of your Benched Pokémon. If you do, switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-23",
+    "number": "23",
+    "image": "https://images.pokemontcg.io/rsv10pt5/23.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/23_hires.png"
   },
   {
     "name": "Basculin",
@@ -1460,6 +1541,50 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/39_hires.png"
   },
   {
+    "name": "Cofagrigus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Yamask",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Extended Damagriiigus",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Move all damage counters from 1 of your Benched Pokémon to 1 of your opponent's Pokémon."
+      },
+      {
+        "name": "Perplex",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-40",
+    "number": "40",
+    "image": "https://images.pokemontcg.io/rsv10pt5/40.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/40_hires.png"
+  },
+  {
     "name": "Gothita",
     "kind": "pokemon",
     "subtypes": [
@@ -1816,6 +1941,80 @@
     "number": "49",
     "image": "https://images.pokemontcg.io/rsv10pt5/49.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/49_hires.png"
+  },
+  {
+    "name": "Archen",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Antique Plume Fossil",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Acrobatics",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "Flip 2 coins. This attack does 30 more damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-50",
+    "number": "50",
+    "image": "https://images.pokemontcg.io/rsv10pt5/50.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/50_hires.png"
+  },
+  {
+    "name": "Archeops",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Archen",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rock Throw",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ancient Wing",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may devolve 1 of your opponent's evolved Pokémon by putting the highest Stage Evolution card on it into your opponent's hand.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-51",
+    "number": "51",
+    "image": "https://images.pokemontcg.io/rsv10pt5/51.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/51_hires.png"
   },
   {
     "name": "Mienfoo",
@@ -2273,6 +2472,47 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/63_hires.png"
   },
   {
+    "name": "Mandibuzz",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Vullaby",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Look for Prey",
+        "text": "Once during your turn, you may use this Ability. Your opponent reveals their hand, and you put a Basic Pokémon with 70 HP or less that you find there onto your opponent's Bench.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-64",
+    "number": "64",
+    "image": "https://images.pokemontcg.io/rsv10pt5/64.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/64_hires.png"
+  },
+  {
     "name": "Deino",
     "kind": "pokemon",
     "subtypes": [
@@ -2360,6 +2600,50 @@
     "number": "66",
     "image": "https://images.pokemontcg.io/rsv10pt5/66.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/66_hires.png"
+  },
+  {
+    "name": "Hydreigon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dark Bite",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Greedy Eater",
+        "text": "If your opponent's Basic Pokémon is Knocked Out by damage from an attack used by this Pokémon, take 1 more Prize card.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-67",
+    "number": "67",
+    "image": "https://images.pokemontcg.io/rsv10pt5/67.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/67_hires.png"
   },
   {
     "name": "Ferroseed",
@@ -2692,6 +2976,51 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/75_hires.png"
   },
   {
+    "name": "Stoutland",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Herdier",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Odor Sleuth",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. Put a number of cards up to the number of heads from your discard pile into your hand."
+      },
+      {
+        "name": "Special Fang",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If this Pokémon has any Special Energy attached, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-76",
+    "number": "76",
+    "image": "https://images.pokemontcg.io/rsv10pt5/76.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/76_hires.png"
+  },
+  {
     "name": "Bouffalant ex",
     "kind": "pokemon",
     "subtypes": [
@@ -2777,6 +3106,46 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/78_hires.png"
   },
   {
+    "name": "Antique Plume Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "abilities": [
+      {
+        "name": "Plume Protection",
+        "text": "As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks from your opponent's Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.  At any time during your turn, you may discard this card from play.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "rsv10pt5-79",
+    "number": "79",
+    "image": "https://images.pokemontcg.io/rsv10pt5/79.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/79_hires.png"
+  },
+  {
+    "name": "Brave Bangle",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "If the Pokémon this card is attached to doesn't have a Rule Box, the attacks it uses do 30 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance). (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+      "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+    ],
+    "id": "rsv10pt5-80",
+    "number": "80",
+    "image": "https://images.pokemontcg.io/rsv10pt5/80.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/80_hires.png"
+  },
+  {
     "name": "Cheren",
     "kind": "trainer",
     "subtypes": [
@@ -2855,6 +3224,21 @@
     "number": "85",
     "image": "https://images.pokemontcg.io/rsv10pt5/85.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/85_hires.png"
+  },
+  {
+    "name": "Ignition Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "If this card is attached to 1 of your Pokémon, discard it at the end of your turn.  As long as this card is attached to a Pokémon, it provides Colorless Energy.  If this card is attached to an Evolution Pokémon, it provides ColorlessColorlessColorless Energy instead."
+    ],
+    "id": "rsv10pt5-86",
+    "number": "86",
+    "image": "https://images.pokemontcg.io/rsv10pt5/86.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/86_hires.png"
   },
   {
     "name": "Sewaddle",
@@ -3467,6 +3851,48 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/102_hires.png"
   },
   {
+    "name": "Chandelure",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Incendiary Pillar",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "50+",
+        "text": "If you have 10 or more Basic Fire Energy cards in your discard pile, this attack does 100 more damage."
+      },
+      {
+        "name": "Burn It All Up",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "180",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-103",
+    "number": "103",
+    "image": "https://images.pokemontcg.io/rsv10pt5/103.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/103_hires.png"
+  },
+  {
     "name": "Heatmor",
     "kind": "pokemon",
     "subtypes": [
@@ -3582,6 +4008,45 @@
     "number": "106",
     "image": "https://images.pokemontcg.io/rsv10pt5/106.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/106_hires.png"
+  },
+  {
+    "name": "Samurott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Dewott",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Slash",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30+",
+        "text": "This attack does 50 more damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Torrential Whirlpool",
+        "text": "Once during your turn, you may switch your Active Pokémon with 1 of your Benched Pokémon. If you do, switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-107",
+    "number": "107",
+    "image": "https://images.pokemontcg.io/rsv10pt5/107.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/107_hires.png"
   },
   {
     "name": "Basculin",
@@ -4185,6 +4650,50 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/122_hires.png"
   },
   {
+    "name": "Cofagrigus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Yamask",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Extended Damagriiigus",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Move all damage counters from 1 of your Benched Pokémon to 1 of your opponent's Pokémon."
+      },
+      {
+        "name": "Perplex",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-123",
+    "number": "123",
+    "image": "https://images.pokemontcg.io/rsv10pt5/123.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/123_hires.png"
+  },
+  {
     "name": "Gothita",
     "kind": "pokemon",
     "subtypes": [
@@ -4460,6 +4969,80 @@
     "number": "130",
     "image": "https://images.pokemontcg.io/rsv10pt5/130.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/130_hires.png"
+  },
+  {
+    "name": "Archen",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Antique Plume Fossil",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Acrobatics",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "Flip 2 coins. This attack does 30 more damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-131",
+    "number": "131",
+    "image": "https://images.pokemontcg.io/rsv10pt5/131.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/131_hires.png"
+  },
+  {
+    "name": "Archeops",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Archen",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rock Throw",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ancient Wing",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may devolve 1 of your opponent's evolved Pokémon by putting the highest Stage Evolution card on it into your opponent's hand.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-132",
+    "number": "132",
+    "image": "https://images.pokemontcg.io/rsv10pt5/132.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/132_hires.png"
   },
   {
     "name": "Mienfoo",
@@ -4917,6 +5500,47 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/144_hires.png"
   },
   {
+    "name": "Mandibuzz",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Vullaby",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Look for Prey",
+        "text": "Once during your turn, you may use this Ability. Your opponent reveals their hand, and you put a Basic Pokémon with 70 HP or less that you find there onto your opponent's Bench.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-145",
+    "number": "145",
+    "image": "https://images.pokemontcg.io/rsv10pt5/145.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/145_hires.png"
+  },
+  {
     "name": "Deino",
     "kind": "pokemon",
     "subtypes": [
@@ -5336,6 +5960,51 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/155_hires.png"
   },
   {
+    "name": "Stoutland",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 160,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Herdier",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Odor Sleuth",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. Put a number of cards up to the number of heads from your discard pile into your hand."
+      },
+      {
+        "name": "Special Fang",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If this Pokémon has any Special Energy attached, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-156",
+    "number": "156",
+    "image": "https://images.pokemontcg.io/rsv10pt5/156.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/156_hires.png"
+  },
+  {
     "name": "Whimsicott ex",
     "kind": "pokemon",
     "subtypes": [
@@ -5507,6 +6176,50 @@
     "number": "160",
     "image": "https://images.pokemontcg.io/rsv10pt5/160.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/160_hires.png"
+  },
+  {
+    "name": "Hydreigon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dark Bite",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Greedy Eater",
+        "text": "If your opponent's Basic Pokémon is Knocked Out by damage from an attack used by this Pokémon, take 1 more Prize card.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-161",
+    "number": "161",
+    "image": "https://images.pokemontcg.io/rsv10pt5/161.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/161_hires.png"
   },
   {
     "name": "Bouffalant ex",
@@ -5756,6 +6469,50 @@
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/168_hires.png"
   },
   {
+    "name": "Hydreigon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zweilous",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dark Bite",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Greedy Eater",
+        "text": "If your opponent's Basic Pokémon is Knocked Out by damage from an attack used by this Pokémon, take 1 more Prize card.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-169",
+    "number": "169",
+    "image": "https://images.pokemontcg.io/rsv10pt5/169.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/169_hires.png"
+  },
+  {
     "name": "Bouffalant ex",
     "kind": "pokemon",
     "subtypes": [
@@ -5812,6 +6569,40 @@
     "number": "171",
     "image": "https://images.pokemontcg.io/rsv10pt5/171.png",
     "imageLarge": "https://images.pokemontcg.io/rsv10pt5/171_hires.png"
+  },
+  {
+    "name": "Victini",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "V-Force",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "120",
+        "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-172",
+    "number": "172",
+    "image": "https://images.pokemontcg.io/rsv10pt5/172.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/172_hires.png"
   },
   {
     "name": "Reshiram ex",

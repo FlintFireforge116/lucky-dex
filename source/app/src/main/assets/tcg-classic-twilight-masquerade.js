@@ -266,7 +266,7 @@ function makeCard(c,set=SET,overrides={}){
   };
   const effect=overrides.trainer?.(c)||effects[c.name]||unsupported;if(effect===unsupported)reasons.push('Unimplemented trainer');
   result={...common,kind:'trainer',trainerType:c.subtypes.includes('Pokémon Tool')?'Tool':c.subtypes[0],text:c.rules[aceSpec?1:0],effect,aceSpec,maxDeckCopies:aceSpec?1:4,tags:aceSpec?['ace-spec']:[],attacks:[],abilities:[]};
- }else if(c.kind==='energy'&&['Luminous Energy','Boomerang Energy','Legacy Energy','Jet Energy','Spiky Energy','Prism Energy',"Team Rocket's Energy"].includes(c.name)){
+ }else if(c.kind==='energy'&&['Luminous Energy','Boomerang Energy','Legacy Energy','Jet Energy','Spiky Energy','Prism Energy','Ignition Energy',"Team Rocket's Energy"].includes(c.name)){
   result={...common,kind:'energy',basicEnergy:false,specialEnergy:true,energyType:'Colorless',subtype:'Colorless',effect:{type:'specialEnergy',provides:c.name==="Team Rocket's Energy"?{Psychic:1,Darkness:1}:c.name==='Legacy Energy'?{Miracle:1}:{Colorless:1}},aceSpec:c.name==='Legacy Energy',maxDeckCopies:c.name==='Legacy Energy'?1:4,tags:c.name==='Legacy Energy'?['ace-spec']:[],text:c.rules[c.name==='Legacy Energy'?1:0],attacks:[],abilities:[]};
  }else{reasons.push('Unimplemented non-Pokémon');result={...common,kind:c.kind,effect:unsupported};}
  return Object.freeze({...result,battleEnabled:!reasons.length,deckEligible:!reasons.length,support:{status:reasons.length?'PARTIAL':'FULL',reasons}});
