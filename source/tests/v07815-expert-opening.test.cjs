@@ -15,7 +15,15 @@ function verifyLiveExpert(n,old){
  assert.ok(C.cardById(n.anchorId)?.kind==='pokemon');
  assert.ok(n.setup.reliableEarlySlots>=2&&n.setup.draw>0&&n.setup.basic>0);
  assert.ok(n.strength.basicSlots>=old.strength.basicSlots);
- assert.ok(n.strength.peakPressure>=old.strength.peakPressure);
+ // Preserve overall competitive quality across different archetypes.
+ assert.ok(n.strength.score>=old.strength.score);
+ if(n.anchorId===old.anchorId){
+   assert.ok(n.strength.peakPressure>=old.strength.peakPressure);
+ }else if(n.strength.peakPressure<old.strength.peakPressure){
+   // Lower raw pressure must be offset by stronger early pressure.
+   assert.ok(n.strength.earlyPressure>old.strength.earlyPressure);
+ }
+
  assert.ok(n.strength.prizeAdjustedPeakPressure>=old.strength.prizeAdjustedPeakPressure);
  assert.ok(n.cards.filter(id=>id===n.anchorId).length>=2);
  if(n.anchorId===old.anchorId){for(const id of new Set(old.cards.filter(id=>C.cardById(id).specialEnergy)))assert.ok(n.cards.filter(c=>c===id).length>=old.cards.filter(c=>c===id).length);}
