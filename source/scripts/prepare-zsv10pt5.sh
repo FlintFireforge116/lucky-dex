@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-sv10.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-black-bolt.js
+node --test tests/v07889-black-bolt-stage1.test.cjs
+node scripts/audit-classic-set.cjs --set zsv10pt5 --no-cpu --strict-smoke --no-write

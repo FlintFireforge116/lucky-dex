@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7888
-        versionName '0.69.888'
+        versionCode 7889
+        versionName '0.69.889'
     }
 
     signingConfigs {
@@ -2166,4 +2166,17 @@ tasks.register('auditDestinedRivalsCompleteForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsCompleteForApk')
+}
+
+// Black Bolt stage 1 — registry, printed metadata, outcome tests and strict smoke gate.
+tasks.register('auditBlackBoltStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07889-black-bolt-stage1.test.cjs'
+}
+tasks.register('smokeBlackBoltForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'zsv10pt5', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditBlackBoltStage1ForApk'), tasks.named('smokeBlackBoltForApk')
 }
