@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7883
-        versionName '0.69.883'
+        versionCode 7884
+        versionName '0.69.884'
     }
 
     signingConfigs {
@@ -2121,4 +2121,13 @@ tasks.register('auditDestinedRivalsStage10ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsStage10ForApk')
+}
+
+// Destined Rivals Stage 11 — exact print and reactive timing coverage.
+tasks.register('auditDestinedRivalsStage11ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07884-destined-rivals-stage11.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsStage11ForApk')
 }

@@ -388,6 +388,13 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
     if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
     // Destined Rivals recovery/healing Items need a real eligible recipient.
+    if(card.setId==='sv10'&&card.kind==='pokemon'){
+      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=card.attacks?.[ix]?.name;
+      if(['Petal Blade Dance','Hydra Breath'].includes(name))for(let i=0;i<(name==='Hydra Breath'?6:2);i++)own.hand.push({cardId:'base1-99',uid:'audit-sv10-grass-'+i});
+      if(name==='Thunder Raid'){enemy.bench[0].cardId='sv10-119';enemy.bench[0].stack=['sv10-119'];}
+      if(name==='Dark Awakening'){own.bench[0].cardId='sv10-114';own.bench[0].stack=['sv10-114'];own.deck.unshift({cardId:'sv10-115',uid:'audit-sv10-evo'},{cardId:'sv10-116',uid:'audit-sv10-evo2'});}
+      if(name==='Hacking'){own.hand.push({cardId:'sv10-59',uid:'audit-hacking-pay'});enemy.hand.push({cardId:'sv10-59',uid:'audit-hacking-target'});}
+    }
     if(card.setId==='sv10'&&card.kind==='trainer'){
       const own=s.sides[side];
       if(card.id==='sv10-161')own.active.damage=30;

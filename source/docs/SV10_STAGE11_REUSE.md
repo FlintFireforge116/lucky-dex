@@ -1,0 +1,5 @@
+# Destined Rivals stage 11 — v0.69.884
+
+Canonical source: PokemonTCG/pokemon-tcg-data, cards/en/sv10.json, blob 750a1fa00f22e3df5633c470b24191ec3369b3c0. Stage 11 registers 16 prints: 14, 15, 18, 78, 80, 96, 115, 121, 123, 125, 128, 146, 153, 180, 188, 201. Total 194/244. All four previously missing evolution parents are restored.
+
+Reuse first: hand-discard costs, private prize reveal, filtered deck evolution, existing scheduled discard without prizes, damage counters, conditional target selection, knockout search queue, damage reflection, and continuous ability suppression. Watchtower uses continuous stadium suppression rather than a one-shot Trainer effect; the static audit's review flag is expected and covered by both-side tests. Basic Grass cards required in hand are not substituted by Energy Zone attachments. The next 50 prints remain disabled pending implementation. Tests cover both sides; no claim of exhaustive cross-set interactions. Local APK build and complete historical catalogue regeneration not verified.
