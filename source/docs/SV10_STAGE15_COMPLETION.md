@@ -1,0 +1,12 @@
+# Destined Rivals completion — v0.69.888
+
+Canonical source: PokemonTCG/pokemon-tcg-data cards/en/sv10.json, pinned blob `750a1fa00f22e3df5633c470b24191ec3369b3c0`. All 244 collector-number prints are registered and battle-enabled, with no disabled/unregistered rows. The set completion flag enables single-set deck generation.
+
+## Reuse and scope
+
+- #55 Huntail: uses existing attack-damage KO ally event and pre-removal effect-choice resume, returning basic Water counts through the recovered-Energy representation. Optional, source-specific, suppressed abilities excluded; Special Energy is not recovered. Multiple simultaneous offers for the same victim are coalesced.
+- #113 Team Rocket's Arbok: reuses existing hand-Ability lock restrictions and separate Rare Candy path, with Rocket name exception and Active/Ability-suppression checks. Spinning Tail uses normal Active attack damage with the shared all-Bench damage effect.
+- #150/#219 Team Rocket's Persian ex: reuses the SM10 copied-attack resolution and sequential pre-damage payment machinery. Reveals only the first ten opposing cards after attack declaration, presents available attack options, shuffles the opponent deck, allows decline, and shares gameplay with the alternate print. Recursion/nested attack-copy attacks and GX/VSTAR special attacks are excluded under the existing copy safety policy; not all interactions across historical sets are exhaustively tested. Expert CPU uses public revealed options and prefers higher estimated damage. The revealed list is also shown in the player choice prompt and log.
+- #172 Team Rocket's Bother-Bot: uses existing face-up Prize state and choice framework, reveals exactly one uniformly random opposing hand ref after selecting a previously face-down Prize, and optionally exchanges the physical refs while keeping the Prize face up. Requires an opposing hand card and an unrevealed Prize to play.
+
+Tests: both owners, KO recovery/decline/suppression, spread, hand restrictions, copy/decline and ten-card boundary, swap/decline/availability, distinct print metadata, single-set builder/CPU and revealed-list/CPU-choice verification. Static audit has one pre-existing continuous suppression review flag (Watchtower), no errors/warnings. Scope does not imply exhaustive card-interaction certification; APK compilation and historical catalogue regeneration are not verified locally. Five earlier historical smoke failures remain outside this set.

@@ -242,6 +242,9 @@
     if(entry.type==='snap99Transform')return `${who}’s Ditto transformed into ${cardName(entry.cardId)}`;
     if(entry.type==='snap99BubbleRestored')return `${who} restored Psychic Bubble`;
     if(entry.type==='snap99PublicReveal')return`${who} revealed ${cardName(entry.cardId)} from the deck`;
+    if(entry.type==='revealDeck'&&entry.reason==='Haughty Order')return `Haughty Order — ${who} revealed: ${(entry.cards||[]).map(cardName).join(', ')}`;
+    if(entry.type==='sv10BotherBotSwap')return 'Bother-Bot — switched the revealed Prize and hand card';
+    if(entry.type==='sv10DiversCatch')return `Diver’s Catch — ${who} recovered ${entry.amount} Basic Water Energy`;
     if(entry.type==='effectChoice')return`${who} resolved a card effect`;
     if(entry.type==='retreat'){const count=Object.values(entry.spentEnergy||{}).reduce((n,v)=>n+Number(v||0),0)+Number(entry.spentSpecialEnergy||0);return`${who} retreated ${cardName(entry.cardId)} → ${cardName(entry.toCardId)} · ${count?`discarded ${count} Energy for Retreat`:'free Retreat (no Energy discarded)'}`;}
     if(entry.type==='attack')return`${who} used ${entry.attack} · ${Number(entry.damage||0)} damage${entry.damageReason?` · ${entry.damageReason}`:''}`;
@@ -1166,7 +1169,7 @@
     const handDirect=kind==='handCard';
     const showCards=!boardDirect&&!handDirect;
     const prompt=pending.prompt||(boardDirect?'Choose a Pokémon on the board':handDirect?'Choose a raised card in your hand':'Choose a card');
-    const note=boardDirect?'Tap a highlighted Pokémon. The card stays in its slot.':handDirect?'Valid cards are raised in your hand. Tap one to select it.':kind==='deckCard'||kind==='topDeckCard'?'Browse the available deck cards, then confirm.':kind==='discardCard'?'Choose a card from the discard pile, then confirm.':'Select a card or option, then confirm.';
+    const note=pending.special==='sv10HaughtyOrderAttack'?'Revealed: '+(pending.revealedCardIds||[]).map(cardName).join(', '):boardDirect?'Tap a highlighted Pokémon. The card stays in its slot.':handDirect?'Valid cards are raised in your hand. Tap one to select it.':kind==='deckCard'||kind==='topDeckCard'?'Browse the available deck cards, then confirm.':kind==='discardCard'?'Choose a card from the discard pile, then confirm.':'Select a card or option, then confirm.';
     return `<section class="tcgp-live-choice-centre ${showCards?'has-card-rail':'board-instruction'}" aria-label="Card effect selection"><div class="tcgp-live-choice-head"><div><small>${esc((pending.kind||'CHOICE').replace(/([A-Z])/g,' $1').toUpperCase())}</small><b>${esc(prompt)}</b><span>${esc(note)}</span></div>${battleChoiceBoardFilter?'<button type="button" class="tcgp-live-choice-cancel" data-tcgp-action="clear-choice-filter">BACK</button>':''}</div>${showCards?`<div class="tcgp-live-choice-rail" role="group" aria-label="Available cards">${normal.map(({action,index})=>choiceCardTileHtml(action,index)).join('')||'<span>No valid cards.</span>'}</div>`:''}<div class="tcgp-live-choice-footer">${skip?`<button type="button" class="tcgp-live-choice-skip" data-tcgp-action="battle-action" data-action-index="${skip.index}">${pending.optional?'SKIP':'DONE'}</button>`:''}${showCards?`<button type="button" class="tcgp-live-choice-confirm" data-tcgp-action="confirm-choice-card" ${selected?'':'disabled'}>CONFIRM ${selected?'CARD':'SELECTION'}</button>`:''}</div></section>`;
   }
   function liveContextActionsOverlayHtml(){

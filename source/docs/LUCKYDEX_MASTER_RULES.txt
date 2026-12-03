@@ -7147,3 +7147,5 @@ content-addressed generator inputs/outputs and separate explicitly labelled
 fast-development APKs versus fully audited release APKs. No workflow or gate
 removed by this gameplay patch. Measure before claiming a speedup.
 
+
+2026-12-03 — Destined Rivals v0.69.888 completion: all 244/244 prints registered and battle-enabled. Single-set deck selection enabled. Huntail, Team Rocket's Arbok, Persian ex (two prints) and Bother-Bot reuse existing KO recovery, hand-Ability lock, copied-attack, spread damage and face-up Prize mechanics. See docs/SV10_STAGE15_COMPLETION.md for constraints and validation scope. Continue mechanic-first reuse in later expansions; do not register unsupported mechanics or treat a static registration count as proof of every interaction.

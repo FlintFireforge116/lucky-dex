@@ -1,0 +1,190 @@
+[
+  {
+    "id": "sv10-55",
+    "number": "55",
+    "name": "Huntail",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/55.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/55_hires.png",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Clamperl",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Diver's Catch",
+        "text": "When 1 of your Water Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, you may put all Basic Water Energy attached to that Pokémon into your hand instead of the discard pile.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-113",
+    "number": "113",
+    "name": "Team Rocket's Arbok",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/113.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/113_hires.png",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Ekans",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spinning Tail",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "This attack does 30 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Potent Glare",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent can't play any Pokémon that has an Ability from their hand, except for Team Rocket's Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "sv10-150",
+    "number": "150",
+    "name": "Team Rocket's Persian ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.pokemontcg.io/sv10/150.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/150_hires.png",
+    "hp": 260,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Team Rocket's Meowth",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Haughty Order",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Reveal the top 10 cards of your opponent's deck. You may choose an attack from a Pokémon you find there and use it as this attack. Shuffle the revealed cards into your opponent's deck."
+      },
+      {
+        "name": "Cruel Slash",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-219",
+    "number": "219",
+    "name": "Team Rocket's Persian ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/sv10/219.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/219_hires.png",
+    "hp": 260,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Team Rocket's Meowth",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Haughty Order",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Reveal the top 10 cards of your opponent's deck. You may choose an attack from a Pokémon you find there and use it as this attack. Shuffle the revealed cards into your opponent's deck."
+      },
+      {
+        "name": "Cruel Slash",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sv10-172",
+    "number": "172",
+    "name": "Team Rocket's Bother-Bot",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/sv10/172.png",
+    "imageLarge": "https://images.pokemontcg.io/sv10/172_hires.png",
+    "rules": [
+      "Turn 1 of your opponent's face-down Prize cards face up and choose a random card from your opponent's hand. Your opponent reveals that card. You may have your opponent switch those cards. (That Prize card remains face up for the rest of the game.)",
+      "You may play any number of Item cards during your turn."
+    ]
+  }
+]

@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7887
-        versionName '0.69.887'
+        versionCode 7888
+        versionName '0.69.888'
     }
 
     signingConfigs {
@@ -2157,4 +2157,13 @@ tasks.register('auditDestinedRivalsStage14ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditDestinedRivalsStage14ForApk')
+}
+
+// Destined Rivals completion.
+tasks.register('auditDestinedRivalsCompleteForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07888-destined-rivals-complete.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditDestinedRivalsCompleteForApk')
 }

@@ -1037,6 +1037,15 @@
     const pocketChoice=pocketAccelerationChoice(state,side,legal);if(pocketChoice)return pocketChoice;
     if(state.format==='pocket'&&state.phase==='effectChoice'&&tacticalDifficulty(state,side,difficulty)==='Expert'){const pick=pocketPokemonSearch(state,side,legal);if(pick)return pick;const pivot=classicDefensiveSwitchChoice(state,side,legal,3,'pocket');if(pivot)return pivot;}
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
+    if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===side){
+      const pending=state.pendingChoice,e=pending.effect||{};
+      if(e.rule==='sv10DiversCatch')return legal.find(a=>a.choiceOption===0)||legal[0];
+      if(pending.special==='sv10HaughtyOrderAttack'){
+        const target=state.sides[foeOf(side)].active,source=state.sides[side].active;
+        const score=a=>{if(a.choiceSkip)return -1;const opt=pending.opts?.[a.choiceOption],atk=data.cardById(opt?.cardId)?.attacks?.[opt?.i];if(!atk)return -1;const hit=target?effects.attackDamageWithState(state,side,source,foeOf(side),target,Number(atk.damage||0),data.cardById):0;return hit+(target&&hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)?500:0)+(atk.effect?.type==='noop'?0:5);};
+        return legal.slice().sort((a,b)=>score(b)-score(a))[0];
+      }
+    }
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sv4pt5MimedSource'){
       const opts=state.pendingChoice.opts,score=a=>{const p=opts[a.choiceOption],move=data.cardById(p?.choiceCardId)?.attacks?.[p?.choiceAttackIndex];return Number(move?.damage||0)+(move?.effect?.type==='noop'?0:10);};
       return legal.slice().sort((a,b)=>score(a)-score(b))[0];

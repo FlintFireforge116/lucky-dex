@@ -404,6 +404,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.name==="Team Rocket's Archer"){own.lastKnockoutTurn=s.turnNumber-1;own.lastKnockedOutCardIds=['sv10-125'];}
       if(card.name==="Team Rocket's Giovanni"){own.active.cardId='sv10-125';own.active.stack=['sv10-125'];own.bench[0].cardId='sv10-123';own.bench[0].stack=['sv10-123'];}
       if(card.id==='sv10-161')own.active.damage=30;
+      if(card.id==='sv10-172'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv10-2',uid:'audit-bother-hand'});enemy.prizes=[{cardId:'sv10-39',uid:'audit-bother-prize'}];}
       if(card.id==='sv10-164')own.energyDiscard={Fire:2};
       if(card.id==='sv10-168')own.discard.push({cardId:'sv10-19',uid:'audit-sacred-ash'});
     }
