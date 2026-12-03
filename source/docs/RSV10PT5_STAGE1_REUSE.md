@@ -1,0 +1,10 @@
+# White Flare stage 1 — v0.69.893
+
+112/173 battle-enabled prints (55 distinct, 57 artwork variants). 61 remain.
+
+Shared Twilight Masquerade compiler, canonical card IDs and exact print metadata; all 112 normalized upstream rows checksum dfc310cc. Reprint effects follow the base card without duplicating implementation. No core engine changes. Explicit overrides reuse prize scaling plus physical discard, typed energy counting/discard, attack gate, two-coin status, bench promotion, ignore effects, targeted damage ignoring weakness/resistance, deck reordering, Item lock, recent knockout condition, typed search, hand discard, attack copy, bench species condition, active-only healing target, and passive damage reduction. Shelmet uses Black Bolt Karrablast's existing early evolution logic with the reciprocal name condition. All previous gates retained. White Flare registered in registry, ownership projection, set picker and mixed-set builder/CPU; single-set scope blocked pending completion.
+
+Deliberate deferrals include novel Ignition Energy expiry, fossil evolution naming and Archen 131 metadata, and more involved Energy selection, counter transfer and locking interactions. Historical full catalogue regeneration and Android APK compilation not validated in local environment. The focused tests exercise outcomes, not every possible interaction; strict smoke audit is additional breadth, not a replacement for outcomes.
+
+## Expert broad-pool comparison
+Adding the partial White Flare pool changed the seeded alternative for the existing Expert Fire opening regression; the v892 baseline was verified separately. While a selected broad pool contains an explicitly incomplete set, the Expert generator builds its first candidate from the full requested pool, and its second candidate from the completed-set subset if that subset has at least 20 sets. The existing quality comparison and seeded generation are unchanged, and the selected scope is retained. This keeps partial-set cards eligible in the first candidate and in narrower mixed pools, and restores both candidates' access when the set is complete. No test expectations or previous gates are relaxed.

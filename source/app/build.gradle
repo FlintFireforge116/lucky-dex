@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7892
-        versionName '0.69.892'
+        versionCode 7893
+        versionName '0.69.893'
     }
 
     signingConfigs {
@@ -2206,4 +2206,17 @@ tasks.register('auditBlackBoltCompleteForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditBlackBoltCompleteForApk')
+}
+
+// White Flare stage 1 — card metadata, outcome tests and strict smoke audit.
+tasks.register('auditWhiteFlareStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07893-white-flare-stage1.test.cjs'
+}
+tasks.register('smokeWhiteFlareForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'rsv10pt5', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditWhiteFlareStage1ForApk'), tasks.named('smokeWhiteFlareForApk')
 }

@@ -1,0 +1,4389 @@
+[
+  {
+    "name": "Sewaddle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bug Bite",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-1",
+    "number": "1",
+    "image": "https://images.pokemontcg.io/rsv10pt5/1.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/1_hires.png"
+  },
+  {
+    "name": "Swadloon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Sewaddle",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bug Buzz",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Healing Leaves",
+        "text": "Once during your turn, you may heal 20 damage from your Active Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-2",
+    "number": "2",
+    "image": "https://images.pokemontcg.io/rsv10pt5/2.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/2_hires.png"
+  },
+  {
+    "name": "Cottonee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Absorb",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "10",
+        "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-4",
+    "number": "4",
+    "image": "https://images.pokemontcg.io/rsv10pt5/4.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/4_hires.png"
+  },
+  {
+    "name": "Deerling",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-6",
+    "number": "6",
+    "image": "https://images.pokemontcg.io/rsv10pt5/6.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/6_hires.png"
+  },
+  {
+    "name": "Sawsbuck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Deerling",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Push Down",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      {
+        "name": "Solar Beam",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-7",
+    "number": "7",
+    "image": "https://images.pokemontcg.io/rsv10pt5/7.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/7_hires.png"
+  },
+  {
+    "name": "Shelmet",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt Bounce",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stimulated Evolution",
+        "text": "If you have Karrablast in play, this Pokémon can evolve during your first turn or the turn you play it.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-8",
+    "number": "8",
+    "image": "https://images.pokemontcg.io/rsv10pt5/8.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/8_hires.png"
+  },
+  {
+    "name": "Accelgor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Shelmet",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Acid Spray",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-9",
+    "number": "9",
+    "image": "https://images.pokemontcg.io/rsv10pt5/9.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/9_hires.png"
+  },
+  {
+    "name": "Virizion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giga Drain",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Emerald Blade",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-10",
+    "number": "10",
+    "image": "https://images.pokemontcg.io/rsv10pt5/10.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/10_hires.png"
+  },
+  {
+    "name": "Tepig",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Rollout",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-11",
+    "number": "11",
+    "image": "https://images.pokemontcg.io/rsv10pt5/11.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/11_hires.png"
+  },
+  {
+    "name": "Pignite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Tepig",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Heat Crash",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-12",
+    "number": "12",
+    "image": "https://images.pokemontcg.io/rsv10pt5/12.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/12_hires.png"
+  },
+  {
+    "name": "Pansear",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw a card."
+      },
+      {
+        "name": "Scratch",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-14",
+    "number": "14",
+    "image": "https://images.pokemontcg.io/rsv10pt5/14.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/14_hires.png"
+  },
+  {
+    "name": "Simisear",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Pansear",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-15",
+    "number": "15",
+    "image": "https://images.pokemontcg.io/rsv10pt5/15.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/15_hires.png"
+  },
+  {
+    "name": "Reshiram ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blazing Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "This attack does 50 more damage for each Prize card your opponent has taken. Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-20",
+    "number": "20",
+    "image": "https://images.pokemontcg.io/rsv10pt5/20.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/20_hires.png"
+  },
+  {
+    "name": "Oshawott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Water Gun",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-21",
+    "number": "21",
+    "image": "https://images.pokemontcg.io/rsv10pt5/21.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/21_hires.png"
+  },
+  {
+    "name": "Dewott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Oshawott",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Shell",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-22",
+    "number": "22",
+    "image": "https://images.pokemontcg.io/rsv10pt5/22.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/22_hires.png"
+  },
+  {
+    "name": "Basculin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Bared Fangs",
+        "cost": [
+          "Water"
+        ],
+        "damage": "50",
+        "text": "If your opponent's Active Pokémon has no damage counters on it before this attack does damage, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-24",
+    "number": "24",
+    "image": "https://images.pokemontcg.io/rsv10pt5/24.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/24_hires.png"
+  },
+  {
+    "name": "Ducklett",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Firefighting",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a Fire Energy from your opponent's Active Pokémon."
+      },
+      {
+        "name": "Wing Attack",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-25",
+    "number": "25",
+    "image": "https://images.pokemontcg.io/rsv10pt5/25.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/25_hires.png"
+  },
+  {
+    "name": "Swanna",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Ducklett",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Air Slash",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-26",
+    "number": "26",
+    "image": "https://images.pokemontcg.io/rsv10pt5/26.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/26_hires.png"
+  },
+  {
+    "name": "Vanillite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Ice Edge",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-27",
+    "number": "27",
+    "image": "https://images.pokemontcg.io/rsv10pt5/27.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/27_hires.png"
+  },
+  {
+    "name": "Vanillish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Vanillite",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Ice Beam",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-28",
+    "number": "28",
+    "image": "https://images.pokemontcg.io/rsv10pt5/28.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/28_hires.png"
+  },
+  {
+    "name": "Vanilluxe",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Vanillish",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      },
+      {
+        "name": "Double Freeze",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90×",
+        "text": "Flip 2 coins. This attack does 90 damage for each heads. If either of them is heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-29",
+    "number": "29",
+    "image": "https://images.pokemontcg.io/rsv10pt5/29.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/29_hires.png"
+  },
+  {
+    "name": "Keldeo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 210,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Thrust",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 90 more damage."
+      },
+      {
+        "name": "Sonic Edge",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-30",
+    "number": "30",
+    "image": "https://images.pokemontcg.io/rsv10pt5/30.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/30_hires.png"
+  },
+  {
+    "name": "Blitzle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smash Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Zap Kick",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-31",
+    "number": "31",
+    "image": "https://images.pokemontcg.io/rsv10pt5/31.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/31_hires.png"
+  },
+  {
+    "name": "Zebstrika",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Blitzle",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smash Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Electrobullet",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-32",
+    "number": "32",
+    "image": "https://images.pokemontcg.io/rsv10pt5/32.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/32_hires.png"
+  },
+  {
+    "name": "Joltik",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 40,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surprise Attack",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "30",
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-33",
+    "number": "33",
+    "image": "https://images.pokemontcg.io/rsv10pt5/33.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/33_hires.png"
+  },
+  {
+    "name": "Galvantula",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Joltik",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Discharge",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "50×",
+        "text": "Discard all Lightning Energy from this Pokémon. This attack does 50 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-34",
+    "number": "34",
+    "image": "https://images.pokemontcg.io/rsv10pt5/34.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/34_hires.png"
+  },
+  {
+    "name": "Stunfisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Muddy Bolt",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If this Pokémon has any Fighting Energy attached, this attack does 20 more damage."
+      },
+      {
+        "name": "Flop",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-35",
+    "number": "35",
+    "image": "https://images.pokemontcg.io/rsv10pt5/35.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/35_hires.png"
+  },
+  {
+    "name": "Woobat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Heart Stamp",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-36",
+    "number": "36",
+    "image": "https://images.pokemontcg.io/rsv10pt5/36.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/36_hires.png"
+  },
+  {
+    "name": "Sigilyph",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Reflect",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "During your opponent's next turn, this Pokémon takes 40 less damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Telekinesis",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 70 damage to 1 of your opponent's Pokémon. This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-38",
+    "number": "38",
+    "image": "https://images.pokemontcg.io/rsv10pt5/38.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/38_hires.png"
+  },
+  {
+    "name": "Yamask",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Focused Wish",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-39",
+    "number": "39",
+    "image": "https://images.pokemontcg.io/rsv10pt5/39.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/39_hires.png"
+  },
+  {
+    "name": "Gothita",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-41",
+    "number": "41",
+    "image": "https://images.pokemontcg.io/rsv10pt5/41.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/41_hires.png"
+  },
+  {
+    "name": "Gothorita",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Gothita",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Fortunate Eye",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Look at the top 5 cards of your opponent's deck and put them back in any order."
+      },
+      {
+        "name": "Psyshot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-42",
+    "number": "42",
+    "image": "https://images.pokemontcg.io/rsv10pt5/42.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/42_hires.png"
+  },
+  {
+    "name": "Frillish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Oceanic Gloom",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-44",
+    "number": "44",
+    "image": "https://images.pokemontcg.io/rsv10pt5/44.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/44_hires.png"
+  },
+  {
+    "name": "Mienfoo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Kick",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-52",
+    "number": "52",
+    "image": "https://images.pokemontcg.io/rsv10pt5/52.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/52_hires.png"
+  },
+  {
+    "name": "Mienshao",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Mienfoo",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Low Sweep",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Smash Uppercut",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "80",
+        "text": "This attack's damage isn't affected by Resistance."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-53",
+    "number": "53",
+    "image": "https://images.pokemontcg.io/rsv10pt5/53.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/53_hires.png"
+  },
+  {
+    "name": "Terrakion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Retaliate",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 80 more damage."
+      },
+      {
+        "name": "Land Crush",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-54",
+    "number": "54",
+    "image": "https://images.pokemontcg.io/rsv10pt5/54.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/54_hires.png"
+  },
+  {
+    "name": "Purrloin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Invite Evil",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Darkness Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-55",
+    "number": "55",
+    "image": "https://images.pokemontcg.io/rsv10pt5/55.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/55_hires.png"
+  },
+  {
+    "name": "Liepard",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Purrloin",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Knock Off",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "50",
+        "text": "Discard a random card from your opponent's hand."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-56",
+    "number": "56",
+    "image": "https://images.pokemontcg.io/rsv10pt5/56.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/56_hires.png"
+  },
+  {
+    "name": "Scraggy",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Invade",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-57",
+    "number": "57",
+    "image": "https://images.pokemontcg.io/rsv10pt5/57.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/57_hires.png"
+  },
+  {
+    "name": "Trubbish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Drool",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Sludge Bomb",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-59",
+    "number": "59",
+    "image": "https://images.pokemontcg.io/rsv10pt5/59.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/59_hires.png"
+  },
+  {
+    "name": "Garbodor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Trubbish",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Suffocating Gas",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Gunk Shot",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-60",
+    "number": "60",
+    "image": "https://images.pokemontcg.io/rsv10pt5/60.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/60_hires.png"
+  },
+  {
+    "name": "Zorua",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Take Down",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-61",
+    "number": "61",
+    "image": "https://images.pokemontcg.io/rsv10pt5/61.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/61_hires.png"
+  },
+  {
+    "name": "Zoroark",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zorua",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mind Jack",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each of your opponent's Benched Pokémon."
+      },
+      {
+        "name": "Foul Play",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-62",
+    "number": "62",
+    "image": "https://images.pokemontcg.io/rsv10pt5/62.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/62_hires.png"
+  },
+  {
+    "name": "Vullaby",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Playful Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-63",
+    "number": "63",
+    "image": "https://images.pokemontcg.io/rsv10pt5/63.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/63_hires.png"
+  },
+  {
+    "name": "Deino",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Darkness Fang",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-65",
+    "number": "65",
+    "image": "https://images.pokemontcg.io/rsv10pt5/65.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/65_hires.png"
+  },
+  {
+    "name": "Zweilous",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Deino",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double Hit",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "Flip 2 coins. This attack does 40 damage for each heads."
+      },
+      {
+        "name": "Pitch-Black Fangs",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-66",
+    "number": "66",
+    "image": "https://images.pokemontcg.io/rsv10pt5/66.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/66_hires.png"
+  },
+  {
+    "name": "Ferroseed",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Zzzt",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Metal Claw",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-68",
+    "number": "68",
+    "image": "https://images.pokemontcg.io/rsv10pt5/68.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/68_hires.png"
+  },
+  {
+    "name": "Durant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bite Together",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If Durant is on your Bench, this attack does 20 more damage."
+      },
+      {
+        "name": "Vise Grip",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-70",
+    "number": "70",
+    "image": "https://images.pokemontcg.io/rsv10pt5/70.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/70_hires.png"
+  },
+  {
+    "name": "Druddigon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shred",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Ambush",
+        "cost": [
+          "Fire",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "Flip a coin. If heads, this attack does 60 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-71",
+    "number": "71",
+    "image": "https://images.pokemontcg.io/rsv10pt5/71.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/71_hires.png"
+  },
+  {
+    "name": "Patrat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Procurement",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Gnaw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-72",
+    "number": "72",
+    "image": "https://images.pokemontcg.io/rsv10pt5/72.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/72_hires.png"
+  },
+  {
+    "name": "Lillipup",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Play Rough",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-74",
+    "number": "74",
+    "image": "https://images.pokemontcg.io/rsv10pt5/74.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/74_hires.png"
+  },
+  {
+    "name": "Herdier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Lillipup",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      {
+        "name": "Lunge Out",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-75",
+    "number": "75",
+    "image": "https://images.pokemontcg.io/rsv10pt5/75.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/75_hires.png"
+  },
+  {
+    "name": "Bouffalant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 220,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gold Breaker",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bouffer",
+        "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-77",
+    "number": "77",
+    "image": "https://images.pokemontcg.io/rsv10pt5/77.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/77_hires.png"
+  },
+  {
+    "name": "Cheren",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Draw 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "rsv10pt5-81",
+    "number": "81",
+    "image": "https://images.pokemontcg.io/rsv10pt5/81.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/81_hires.png"
+  },
+  {
+    "name": "Energy Retrieval",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Put up to 2 Basic Energy cards from your discard pile into your hand.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "rsv10pt5-82",
+    "number": "82",
+    "image": "https://images.pokemontcg.io/rsv10pt5/82.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/82_hires.png"
+  },
+  {
+    "name": "Sewaddle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bug Bite",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-87",
+    "number": "87",
+    "image": "https://images.pokemontcg.io/rsv10pt5/87.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/87_hires.png"
+  },
+  {
+    "name": "Swadloon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Sewaddle",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bug Buzz",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Healing Leaves",
+        "text": "Once during your turn, you may heal 20 damage from your Active Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-88",
+    "number": "88",
+    "image": "https://images.pokemontcg.io/rsv10pt5/88.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/88_hires.png"
+  },
+  {
+    "name": "Cottonee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Absorb",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "10",
+        "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-90",
+    "number": "90",
+    "image": "https://images.pokemontcg.io/rsv10pt5/90.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/90_hires.png"
+  },
+  {
+    "name": "Deerling",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-91",
+    "number": "91",
+    "image": "https://images.pokemontcg.io/rsv10pt5/91.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/91_hires.png"
+  },
+  {
+    "name": "Sawsbuck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Deerling",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Push Down",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      {
+        "name": "Solar Beam",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-92",
+    "number": "92",
+    "image": "https://images.pokemontcg.io/rsv10pt5/92.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/92_hires.png"
+  },
+  {
+    "name": "Shelmet",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt Bounce",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stimulated Evolution",
+        "text": "If you have Karrablast in play, this Pokémon can evolve during your first turn or the turn you play it.",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-93",
+    "number": "93",
+    "image": "https://images.pokemontcg.io/rsv10pt5/93.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/93_hires.png"
+  },
+  {
+    "name": "Accelgor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Shelmet",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Acid Spray",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-94",
+    "number": "94",
+    "image": "https://images.pokemontcg.io/rsv10pt5/94.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/94_hires.png"
+  },
+  {
+    "name": "Virizion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giga Drain",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Emerald Blade",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-95",
+    "number": "95",
+    "image": "https://images.pokemontcg.io/rsv10pt5/95.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/95_hires.png"
+  },
+  {
+    "name": "Tepig",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Rollout",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-96",
+    "number": "96",
+    "image": "https://images.pokemontcg.io/rsv10pt5/96.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/96_hires.png"
+  },
+  {
+    "name": "Pignite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Tepig",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Heat Crash",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-97",
+    "number": "97",
+    "image": "https://images.pokemontcg.io/rsv10pt5/97.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/97_hires.png"
+  },
+  {
+    "name": "Pansear",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw a card."
+      },
+      {
+        "name": "Scratch",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-99",
+    "number": "99",
+    "image": "https://images.pokemontcg.io/rsv10pt5/99.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/99_hires.png"
+  },
+  {
+    "name": "Simisear",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Pansear",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-100",
+    "number": "100",
+    "image": "https://images.pokemontcg.io/rsv10pt5/100.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/100_hires.png"
+  },
+  {
+    "name": "Oshawott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Water Gun",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-105",
+    "number": "105",
+    "image": "https://images.pokemontcg.io/rsv10pt5/105.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/105_hires.png"
+  },
+  {
+    "name": "Dewott",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Oshawott",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Shell",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-106",
+    "number": "106",
+    "image": "https://images.pokemontcg.io/rsv10pt5/106.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/106_hires.png"
+  },
+  {
+    "name": "Basculin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Bared Fangs",
+        "cost": [
+          "Water"
+        ],
+        "damage": "50",
+        "text": "If your opponent's Active Pokémon has no damage counters on it before this attack does damage, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-108",
+    "number": "108",
+    "image": "https://images.pokemontcg.io/rsv10pt5/108.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/108_hires.png"
+  },
+  {
+    "name": "Ducklett",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Firefighting",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard a Fire Energy from your opponent's Active Pokémon."
+      },
+      {
+        "name": "Wing Attack",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-109",
+    "number": "109",
+    "image": "https://images.pokemontcg.io/rsv10pt5/109.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/109_hires.png"
+  },
+  {
+    "name": "Swanna",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Ducklett",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Air Slash",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-110",
+    "number": "110",
+    "image": "https://images.pokemontcg.io/rsv10pt5/110.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/110_hires.png"
+  },
+  {
+    "name": "Vanillite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Ice Edge",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-111",
+    "number": "111",
+    "image": "https://images.pokemontcg.io/rsv10pt5/111.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/111_hires.png"
+  },
+  {
+    "name": "Vanillish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Vanillite",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Ice Beam",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-112",
+    "number": "112",
+    "image": "https://images.pokemontcg.io/rsv10pt5/112.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/112_hires.png"
+  },
+  {
+    "name": "Vanilluxe",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Vanillish",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      },
+      {
+        "name": "Double Freeze",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90×",
+        "text": "Flip 2 coins. This attack does 90 damage for each heads. If either of them is heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-113",
+    "number": "113",
+    "image": "https://images.pokemontcg.io/rsv10pt5/113.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/113_hires.png"
+  },
+  {
+    "name": "Blitzle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smash Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Zap Kick",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-114",
+    "number": "114",
+    "image": "https://images.pokemontcg.io/rsv10pt5/114.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/114_hires.png"
+  },
+  {
+    "name": "Zebstrika",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Blitzle",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smash Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Electrobullet",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-115",
+    "number": "115",
+    "image": "https://images.pokemontcg.io/rsv10pt5/115.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/115_hires.png"
+  },
+  {
+    "name": "Joltik",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 40,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surprise Attack",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "30",
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-116",
+    "number": "116",
+    "image": "https://images.pokemontcg.io/rsv10pt5/116.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/116_hires.png"
+  },
+  {
+    "name": "Galvantula",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Joltik",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Discharge",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "50×",
+        "text": "Discard all Lightning Energy from this Pokémon. This attack does 50 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-117",
+    "number": "117",
+    "image": "https://images.pokemontcg.io/rsv10pt5/117.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/117_hires.png"
+  },
+  {
+    "name": "Stunfisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Muddy Bolt",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If this Pokémon has any Fighting Energy attached, this attack does 20 more damage."
+      },
+      {
+        "name": "Flop",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-118",
+    "number": "118",
+    "image": "https://images.pokemontcg.io/rsv10pt5/118.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/118_hires.png"
+  },
+  {
+    "name": "Woobat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Heart Stamp",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-119",
+    "number": "119",
+    "image": "https://images.pokemontcg.io/rsv10pt5/119.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/119_hires.png"
+  },
+  {
+    "name": "Sigilyph",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Reflect",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "During your opponent's next turn, this Pokémon takes 40 less damage from attacks (after applying Weakness and Resistance)."
+      },
+      {
+        "name": "Telekinesis",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 70 damage to 1 of your opponent's Pokémon. This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-121",
+    "number": "121",
+    "image": "https://images.pokemontcg.io/rsv10pt5/121.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/121_hires.png"
+  },
+  {
+    "name": "Yamask",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Focused Wish",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-122",
+    "number": "122",
+    "image": "https://images.pokemontcg.io/rsv10pt5/122.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/122_hires.png"
+  },
+  {
+    "name": "Gothita",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-124",
+    "number": "124",
+    "image": "https://images.pokemontcg.io/rsv10pt5/124.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/124_hires.png"
+  },
+  {
+    "name": "Gothorita",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Gothita",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Fortunate Eye",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Look at the top 5 cards of your opponent's deck and put them back in any order."
+      },
+      {
+        "name": "Psyshot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-125",
+    "number": "125",
+    "image": "https://images.pokemontcg.io/rsv10pt5/125.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/125_hires.png"
+  },
+  {
+    "name": "Frillish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Oceanic Gloom",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-126",
+    "number": "126",
+    "image": "https://images.pokemontcg.io/rsv10pt5/126.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/126_hires.png"
+  },
+  {
+    "name": "Mienfoo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Kick",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-133",
+    "number": "133",
+    "image": "https://images.pokemontcg.io/rsv10pt5/133.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/133_hires.png"
+  },
+  {
+    "name": "Mienshao",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Mienfoo",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Low Sweep",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Smash Uppercut",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "80",
+        "text": "This attack's damage isn't affected by Resistance."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-134",
+    "number": "134",
+    "image": "https://images.pokemontcg.io/rsv10pt5/134.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/134_hires.png"
+  },
+  {
+    "name": "Terrakion",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Retaliate",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 80 more damage."
+      },
+      {
+        "name": "Land Crush",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-135",
+    "number": "135",
+    "image": "https://images.pokemontcg.io/rsv10pt5/135.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/135_hires.png"
+  },
+  {
+    "name": "Purrloin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Invite Evil",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Darkness Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-136",
+    "number": "136",
+    "image": "https://images.pokemontcg.io/rsv10pt5/136.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/136_hires.png"
+  },
+  {
+    "name": "Liepard",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Purrloin",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Knock Off",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "50",
+        "text": "Discard a random card from your opponent's hand."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-137",
+    "number": "137",
+    "image": "https://images.pokemontcg.io/rsv10pt5/137.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/137_hires.png"
+  },
+  {
+    "name": "Scraggy",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Invade",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-138",
+    "number": "138",
+    "image": "https://images.pokemontcg.io/rsv10pt5/138.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/138_hires.png"
+  },
+  {
+    "name": "Trubbish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Drool",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Sludge Bomb",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-140",
+    "number": "140",
+    "image": "https://images.pokemontcg.io/rsv10pt5/140.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/140_hires.png"
+  },
+  {
+    "name": "Garbodor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Trubbish",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Suffocating Gas",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Gunk Shot",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-141",
+    "number": "141",
+    "image": "https://images.pokemontcg.io/rsv10pt5/141.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/141_hires.png"
+  },
+  {
+    "name": "Zorua",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Take Down",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-142",
+    "number": "142",
+    "image": "https://images.pokemontcg.io/rsv10pt5/142.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/142_hires.png"
+  },
+  {
+    "name": "Zoroark",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Zorua",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mind Jack",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each of your opponent's Benched Pokémon."
+      },
+      {
+        "name": "Foul Play",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-143",
+    "number": "143",
+    "image": "https://images.pokemontcg.io/rsv10pt5/143.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/143_hires.png"
+  },
+  {
+    "name": "Vullaby",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Playful Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-144",
+    "number": "144",
+    "image": "https://images.pokemontcg.io/rsv10pt5/144.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/144_hires.png"
+  },
+  {
+    "name": "Deino",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Darkness Fang",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-146",
+    "number": "146",
+    "image": "https://images.pokemontcg.io/rsv10pt5/146.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/146_hires.png"
+  },
+  {
+    "name": "Zweilous",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Deino",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double Hit",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "Flip 2 coins. This attack does 40 damage for each heads."
+      },
+      {
+        "name": "Pitch-Black Fangs",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-147",
+    "number": "147",
+    "image": "https://images.pokemontcg.io/rsv10pt5/147.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/147_hires.png"
+  },
+  {
+    "name": "Ferroseed",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Zzzt",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Metal Claw",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-148",
+    "number": "148",
+    "image": "https://images.pokemontcg.io/rsv10pt5/148.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/148_hires.png"
+  },
+  {
+    "name": "Durant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bite Together",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "If Durant is on your Bench, this attack does 20 more damage."
+      },
+      {
+        "name": "Vise Grip",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-150",
+    "number": "150",
+    "image": "https://images.pokemontcg.io/rsv10pt5/150.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/150_hires.png"
+  },
+  {
+    "name": "Druddigon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shred",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      },
+      {
+        "name": "Ambush",
+        "cost": [
+          "Fire",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "Flip a coin. If heads, this attack does 60 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-151",
+    "number": "151",
+    "image": "https://images.pokemontcg.io/rsv10pt5/151.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/151_hires.png"
+  },
+  {
+    "name": "Patrat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Procurement",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Gnaw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-152",
+    "number": "152",
+    "image": "https://images.pokemontcg.io/rsv10pt5/152.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/152_hires.png"
+  },
+  {
+    "name": "Lillipup",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Play Rough",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-154",
+    "number": "154",
+    "image": "https://images.pokemontcg.io/rsv10pt5/154.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/154_hires.png"
+  },
+  {
+    "name": "Herdier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Lillipup",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      {
+        "name": "Lunge Out",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-155",
+    "number": "155",
+    "image": "https://images.pokemontcg.io/rsv10pt5/155.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/155_hires.png"
+  },
+  {
+    "name": "Reshiram ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blazing Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "This attack does 50 more damage for each Prize card your opponent has taken. Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-158",
+    "number": "158",
+    "image": "https://images.pokemontcg.io/rsv10pt5/158.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/158_hires.png"
+  },
+  {
+    "name": "Keldeo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 210,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Thrust",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 90 more damage."
+      },
+      {
+        "name": "Sonic Edge",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-159",
+    "number": "159",
+    "image": "https://images.pokemontcg.io/rsv10pt5/159.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/159_hires.png"
+  },
+  {
+    "name": "Bouffalant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 220,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gold Breaker",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bouffer",
+        "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-162",
+    "number": "162",
+    "image": "https://images.pokemontcg.io/rsv10pt5/162.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/162_hires.png"
+  },
+  {
+    "name": "Reshiram ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blazing Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "This attack does 50 more damage for each Prize card your opponent has taken. Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-166",
+    "number": "166",
+    "image": "https://images.pokemontcg.io/rsv10pt5/166.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/166_hires.png"
+  },
+  {
+    "name": "Keldeo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 210,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Thrust",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 90 more damage."
+      },
+      {
+        "name": "Sonic Edge",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-167",
+    "number": "167",
+    "image": "https://images.pokemontcg.io/rsv10pt5/167.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/167_hires.png"
+  },
+  {
+    "name": "Bouffalant ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 220,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gold Breaker",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bouffer",
+        "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "rsv10pt5-170",
+    "number": "170",
+    "image": "https://images.pokemontcg.io/rsv10pt5/170.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/170_hires.png"
+  },
+  {
+    "name": "Reshiram ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Black White Rare",
+    "hp": 230,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Blazing Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130+",
+        "text": "This attack does 50 more damage for each Prize card your opponent has taken. Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "rsv10pt5-173",
+    "number": "173",
+    "image": "https://images.pokemontcg.io/rsv10pt5/173.png",
+    "imageLarge": "https://images.pokemontcg.io/rsv10pt5/173_hires.png"
+  }
+]
