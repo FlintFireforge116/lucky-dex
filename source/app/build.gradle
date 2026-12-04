@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7926
-        versionName '0.69.926'
+        versionCode 7927
+        versionName '0.69.927'
     }
 
     signingConfigs {
@@ -2304,4 +2304,13 @@ tasks.register('smokePitchBlackForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPitchBlackStage1ForApk'), tasks.named('smokePitchBlackForApk')
+}
+
+// Pitch Black stage 2: shared effect outcomes and alternate prints.
+tasks.register('auditPitchBlackStage2ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07927-pitch-black-stage2.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPitchBlackStage2ForApk')
 }

@@ -228,6 +228,39 @@
     "abilities": []
   },
   {
+    "id": "me5-12",
+    "number": "12",
+    "image": "https://images.scrydex.com/pokemon/me5-12/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-12/large",
+    "name": "Armarouge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flame Legion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each of your Benched Pokémon that has any Fire Energy attached."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-13",
     "number": "13",
     "image": "https://images.scrydex.com/pokemon/me5-13/small",
@@ -257,6 +290,41 @@
         ],
         "damage": "30",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-14",
+    "number": "14",
+    "image": "https://images.scrydex.com/pokemon/me5-14/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-14/large",
+    "name": "Seaking",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Goldeen",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hydro Jet",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 30 damage to 1 of your opponent's Pokémon for each Water Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
       }
     ],
     "abilities": []
@@ -451,6 +519,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-20",
+    "number": "20",
+    "image": "https://images.scrydex.com/pokemon/me5-20/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-20/large",
+    "name": "Primarina",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Brionne",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Return",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Shuffle this Pokémon and all attached cards into your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Enriching Melody",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Heal all damage from 1 of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me5-21",
@@ -882,6 +990,46 @@
     "abilities": []
   },
   {
+    "id": "me5-41",
+    "number": "41",
+    "image": "https://images.scrydex.com/pokemon/me5-41/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-41/large",
+    "name": "Annihilape",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 150,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Primeape",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Ghostly Blow",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "100",
+        "text": "Place 5 damage counters on 1 of your opponent's Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Durable Body",
+        "text": "If this Pokémon would be Knocked Out by damage from an attack, flip a coin. If heads, this Pokémon is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me5-42",
     "number": "42",
     "image": "https://images.scrydex.com/pokemon/me5-42/small",
@@ -1117,6 +1265,49 @@
           "Colorless"
         ],
         "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-50",
+    "number": "50",
+    "image": "https://images.scrydex.com/pokemon/me5-50/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-50/large",
+    "name": "Mandibuzz",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Vullaby",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bone Sniper",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "This attack does 70 damage to 1 of your opponent's Pokémon that has any Special Energy attached. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Blasting Wind",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "120",
         "text": ""
       }
     ],
@@ -1369,6 +1560,39 @@
     "abilities": []
   },
   {
+    "id": "me5-59",
+    "number": "59",
+    "image": "https://images.scrydex.com/pokemon/me5-59/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-59/large",
+    "name": "Chi-Yu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Whirling Envy",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "20+",
+        "text": "If this Pokémon has 2 or more damage counters on it, this attack does 90 more damage. This attack's damage isn't affected by Weakness."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-63",
     "number": "63",
     "image": "https://images.scrydex.com/pokemon/me5-63/small",
@@ -1397,6 +1621,95 @@
         ],
         "damage": "10+",
         "text": "If your opponent's Active Pokémon is a Metal Pokémon, this attack does 30 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-64",
+    "number": "64",
+    "image": "https://images.scrydex.com/pokemon/me5-64/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-64/large",
+    "name": "Bronzong",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Bronzor",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Metal Block",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, this Pokémon takes 100 less damage from attacks from Evolution Pokémon (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-65",
+    "number": "65",
+    "image": "https://images.scrydex.com/pokemon/me5-65/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-65/large",
+    "name": "Mega Excadrill ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 340,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Drilbur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Undermine",
+        "cost": [
+          "Metal",
+          "Metal"
+        ],
+        "damage": "90",
+        "text": "Discard the top 2 cards of your opponent's deck."
+      },
+      {
+        "name": "Maximum Drilling",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal"
+        ],
+        "damage": "200+",
+        "text": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 130 more damage."
       }
     ],
     "abilities": []
@@ -1582,6 +1895,36 @@
     ]
   },
   {
+    "id": "me5-79",
+    "number": "79",
+    "image": "https://images.scrydex.com/pokemon/me5-79/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-79/large",
+    "name": "Jett",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Draw a card for each of your opponent's Mega Evolution Pokémon ex in play."
+    ]
+  },
+  {
+    "id": "me5-81",
+    "number": "81",
+    "image": "https://images.scrydex.com/pokemon/me5-81/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-81/large",
+    "name": "Rust Syndicate Grunt",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon."
+    ]
+  },
+  {
     "id": "me5-85",
     "number": "85",
     "image": "https://images.scrydex.com/pokemon/me5-85/small",
@@ -1610,6 +1953,39 @@
         ],
         "damage": "30",
         "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-86",
+    "number": "86",
+    "image": "https://images.scrydex.com/pokemon/me5-86/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-86/large",
+    "name": "Armarouge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flame Legion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each of your Benched Pokémon that has any Fire Energy attached."
       }
     ],
     "abilities": []
@@ -1647,6 +2023,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-88",
+    "number": "88",
+    "image": "https://images.scrydex.com/pokemon/me5-88/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-88/large",
+    "name": "Primarina",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Brionne",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Return",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Shuffle this Pokémon and all attached cards into your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Enriching Melody",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Heal all damage from 1 of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me5-89",
@@ -2081,6 +2497,127 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-103",
+    "number": "103",
+    "image": "https://images.scrydex.com/pokemon/me5-103/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-103/large",
+    "name": "Mega Excadrill ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 340,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Drilbur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Undermine",
+        "cost": [
+          "Metal",
+          "Metal"
+        ],
+        "damage": "90",
+        "text": "Discard the top 2 cards of your opponent's deck."
+      },
+      {
+        "name": "Maximum Drilling",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal"
+        ],
+        "damage": "200+",
+        "text": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 130 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-104",
+    "number": "104",
+    "image": "https://images.scrydex.com/pokemon/me5-104/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-104/large",
+    "name": "Brave Bangle",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "If the Pokémon this card is attached to doesn't have a Rule Box, the attacks it uses do 30 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
+    ]
+  },
+  {
+    "id": "me5-105",
+    "number": "105",
+    "image": "https://images.scrydex.com/pokemon/me5-105/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-105/large",
+    "name": "Crushing Hammer",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Flip a coin. If heads, discard an Energy from 1 of your opponent's Pokémon."
+    ]
+  },
+  {
+    "id": "me5-107",
+    "number": "107",
+    "image": "https://images.scrydex.com/pokemon/me5-107/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-107/large",
+    "name": "Energy Switch",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon."
+    ]
+  },
+  {
+    "id": "me5-110",
+    "number": "110",
+    "image": "https://images.scrydex.com/pokemon/me5-110/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-110/large",
+    "name": "Iron Defender",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "During your opponent's next turn, all of your Metal Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
+  },
+  {
+    "id": "me5-112",
+    "number": "112",
+    "image": "https://images.scrydex.com/pokemon/me5-112/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-112/large",
+    "name": "Rust Syndicate Grunt",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon."
+    ]
   },
   {
     "id": "me5-114",

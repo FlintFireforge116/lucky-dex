@@ -7329,3 +7329,6 @@ Remaining prints: 7, 18, 38, 43, 57, 61, 63, 64, 68, 69, 70, 71, 74, 75, 78, 81,
 
 === v0.69.926 — Pitch Black Stage 1 ===
 58/120 prints registered and battle-enabled; 62 remain gated. Shared effect handlers only; standalone Pitch Black deck generation gated until complete. Preserve 919 Expert recovery policy; both catalogue states require tactics regression. Source metadata exceptions recorded in ME5_CANONICAL_SOURCE.json.
+
+=== v0.69.927 — Pitch Black Stage 2 ===
+76/120 registered prints; typed Bench damage, targeted Water scaling, Primarina evolution healing and deck return, Annihilape survival, filtered Special Energy sniping, extra Energy damage, Mega-only Jett draw and KO-gated Rust Syndicate Grunt. Four Trainer reprints. Remaining 44 prints gated. Expert policy unchanged.
