@@ -84,6 +84,47 @@
     "imageLarge": "delta-reign-cards/me06-002_surskit.webp"
   },
   {
+    "id": "me6-3",
+    "number": "3",
+    "name": "Masquerain",
+    "kind": "pokemon",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Surskit",
+    "attacks": [
+      {
+        "name": "Frightening Pattern",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+      },
+      {
+        "name": "Bug Out",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50×",
+        "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-003_masquerain.webp",
+    "imageLarge": "delta-reign-cards/me06-003_masquerain.webp"
+  },
+  {
     "id": "me6-4",
     "number": "4",
     "name": "Cacnea",
@@ -156,6 +197,49 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-005_cacturne.webp",
     "imageLarge": "delta-reign-cards/me06-005_cacturne.webp"
+  },
+  {
+    "id": "me6-6",
+    "number": "6",
+    "name": "Combee",
+    "kind": "pokemon",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fade Out",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "10",
+        "text": "Put this Pokémon and all attached cards into your hand."
+      },
+      {
+        "name": "Bug Out",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-006_combee.webp",
+    "imageLarge": "delta-reign-cards/me06-006_combee.webp"
   },
   {
     "id": "me6-7",
@@ -850,6 +934,46 @@
     "imageLarge": "delta-reign-cards/me06-027_frillish.webp"
   },
   {
+    "id": "me6-28",
+    "number": "28",
+    "name": "Jellicent",
+    "kind": "pokemon",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Frillish",
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Deep Sea Draw",
+        "text": "Once during your turn, you may use this Ability. Draw a card. If you do, you may put a card from your hand on the bottom of your deck."
+      }
+    ],
+    "image": "delta-reign-cards/me06-028_jellicent.webp",
+    "imageLarge": "delta-reign-cards/me06-028_jellicent.webp"
+  },
+  {
     "id": "me6-29",
     "number": "29",
     "name": "Wishiwashi ex",
@@ -1112,6 +1236,45 @@
     "imageLarge": "delta-reign-cards/me06-038_pawmo.webp"
   },
   {
+    "id": "me6-39",
+    "number": "39",
+    "name": "Pawmot",
+    "kind": "pokemon",
+    "hp": 150,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Pawmo",
+    "attacks": [
+      {
+        "name": "Electric Punch",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Generator's Touch",
+        "text": "Once during your turn, you may use this Ability. Attach a Basic Lightning Energy card from your discard pile to 1 of your Pokémon."
+      }
+    ],
+    "image": "delta-reign-cards/me06-039_pawmot.webp",
+    "imageLarge": "delta-reign-cards/me06-039_pawmot.webp"
+  },
+  {
     "id": "me6-40",
     "number": "40",
     "name": "Wattrel",
@@ -1143,6 +1306,48 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-040_wattrel.webp",
     "imageLarge": "delta-reign-cards/me06-040_wattrel.webp"
+  },
+  {
+    "id": "me6-41",
+    "number": "41",
+    "name": "Kilowattrel",
+    "kind": "pokemon",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Wattrel",
+    "attacks": [
+      {
+        "name": "Raid",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "30+",
+        "text": "If this Pokémon evolved from Wattrel during this turn, this attack does 90 more damage."
+      },
+      {
+        "name": "Speed Dive",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-041_kilowattrel.webp",
+    "imageLarge": "delta-reign-cards/me06-041_kilowattrel.webp"
   },
   {
     "id": "me6-42",
@@ -1331,6 +1536,44 @@
     "imageLarge": "delta-reign-cards/me06-049_sandshrew.webp"
   },
   {
+    "id": "me6-50",
+    "number": "50",
+    "name": "Sandslash",
+    "kind": "pokemon",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Sandshrew",
+    "attacks": [
+      {
+        "name": "Digging Claw",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "60",
+        "text": "Discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattack Quills",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon."
+      }
+    ],
+    "image": "delta-reign-cards/me06-050_sandslash.webp",
+    "imageLarge": "delta-reign-cards/me06-050_sandslash.webp"
+  },
+  {
     "id": "me6-51",
     "number": "51",
     "name": "Onix",
@@ -1364,6 +1607,47 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-051_onix.webp",
     "imageLarge": "delta-reign-cards/me06-051_onix.webp"
+  },
+  {
+    "id": "me6-52",
+    "number": "52",
+    "name": "Steelix",
+    "kind": "pokemon",
+    "hp": 190,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Onix",
+    "attacks": [
+      {
+        "name": "Tough Swing",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "This attack's damage isn't affected by Resistance."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "High Density Armor",
+        "text": "If this Pokémon has full HP, it takes 60 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
+      }
+    ],
+    "image": "delta-reign-cards/me06-052_steelix.webp",
+    "imageLarge": "delta-reign-cards/me06-052_steelix.webp"
   },
   {
     "id": "me6-55",
@@ -1481,6 +1765,49 @@
     "imageLarge": "delta-reign-cards/me06-057_nidoqueen.webp"
   },
   {
+    "id": "me6-58",
+    "number": "58",
+    "name": "Spinarak",
+    "kind": "pokemon",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Poison Sting",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Poisoned."
+      },
+      {
+        "name": "Bug Out",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-058_spinarak.webp",
+    "imageLarge": "delta-reign-cards/me06-058_spinarak.webp"
+  },
+  {
     "id": "me6-59",
     "number": "59",
     "name": "Ariados",
@@ -1522,6 +1849,48 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-059_ariados.webp",
     "imageLarge": "delta-reign-cards/me06-059_ariados.webp"
+  },
+  {
+    "id": "me6-60",
+    "number": "60",
+    "name": "Sableye",
+    "kind": "pokemon",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lure Out",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Reveal the top 5 cards of your opponent's deck. You may choose any number of Basic Pokémon you find there and put those Pokémon onto their Bench. Your opponent shuffles the other cards back into their deck."
+      },
+      {
+        "name": "Ominous Eyes",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Place 5 damage counters on 1 of your opponent's Pokémon."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-060_sableye.webp",
+    "imageLarge": "delta-reign-cards/me06-060_sableye.webp"
   },
   {
     "id": "me6-61",
@@ -1959,6 +2328,50 @@
     "imageLarge": "delta-reign-cards/me06-071_zarude.webp"
   },
   {
+    "id": "me6-72",
+    "number": "72",
+    "name": "Druddigon",
+    "kind": "pokemon",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Drag Off",
+        "cost": [
+          "Fire",
+          "Water"
+        ],
+        "damage": "",
+        "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 40 damage to the new Active Pokémon."
+      },
+      {
+        "name": "Claw Slash",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-072_druddigon.webp",
+    "imageLarge": "delta-reign-cards/me06-072_druddigon.webp"
+  },
+  {
     "id": "me6-73",
     "number": "73",
     "name": "Jangmo-o",
@@ -2324,6 +2737,98 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-087_fletchinder.webp",
     "imageLarge": "delta-reign-cards/me06-087_fletchinder.webp"
+  },
+  {
+    "id": "me6-89",
+    "number": "89",
+    "name": "Aarune",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+    ],
+    "image": "delta-reign-cards/me06-089_aarune.webp",
+    "imageLarge": "delta-reign-cards/me06-089_aarune.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-92",
+    "number": "92",
+    "name": "Emcee's Hype",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "rules": [
+      "Draw 2 cards. If your opponent has 3 or fewer Prize cards remaining, draw 2 more cards."
+    ],
+    "image": "delta-reign-cards/me06-092_emcee_s_hype.webp",
+    "imageLarge": "delta-reign-cards/me06-092_emcee_s_hype.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-93",
+    "number": "93",
+    "name": "Grisham",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Heal 50 damage from each Pokémon (both yours and your opponent's)."
+    ],
+    "image": "delta-reign-cards/me06-093_grisham.webp",
+    "imageLarge": "delta-reign-cards/me06-093_grisham.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-104",
+    "number": "104",
+    "name": "Masquerain",
+    "kind": "pokemon",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Surskit",
+    "attacks": [
+      {
+        "name": "Frightening Pattern",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+      },
+      {
+        "name": "Bug Out",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "50×",
+        "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-104_masquerain_ir.webp",
+    "imageLarge": "delta-reign-cards/me06-104_masquerain_ir.webp"
   },
   {
     "id": "me6-105",
@@ -2756,6 +3261,57 @@
     "imageLarge": "delta-reign-cards/me06-123_mega_malamar_ex_ur.webp"
   },
   {
+    "id": "me6-125",
+    "number": "125",
+    "name": "Aarune",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+    ],
+    "image": "delta-reign-cards/me06-125_aarune_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-125_aarune_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-128",
+    "number": "128",
+    "name": "Emcee's Hype",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Draw 2 cards. If your opponent has 3 or fewer Prize cards remaining, draw 2 more cards."
+    ],
+    "image": "delta-reign-cards/me06-128_emcee_s_hype_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-128_emcee_s_hype_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-129",
+    "number": "129",
+    "name": "Pokémon Catcher",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+    ],
+    "image": "delta-reign-cards/me06-129_pokemon_catcher_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-129_pokemon_catcher_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
     "id": "me6-135",
     "number": "135",
     "name": "Mega Golisopod ex",
@@ -2799,5 +3355,22 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-135_mega_golisopod_ex_sir.webp",
     "imageLarge": "delta-reign-cards/me06-135_mega_golisopod_ex_sir.webp"
+  },
+  {
+    "id": "me6-139",
+    "number": "139",
+    "name": "Aarune",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+    ],
+    "image": "delta-reign-cards/me06-139_aarune_sir.webp",
+    "imageLarge": "delta-reign-cards/me06-139_aarune_sir.webp",
+    "attacks": [],
+    "abilities": []
   }
 ]
