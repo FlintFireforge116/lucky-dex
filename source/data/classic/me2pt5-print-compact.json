@@ -1438,6 +1438,87 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-39",
+    "number": "39",
+    "name": "Psyduck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-39/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-39/large",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Damp",
+        "text": "Pokémon in play (both yours and your opponent's) lose any Ability that requires the Pokémon using it to Knock Out itself.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-40",
+    "number": "40",
+    "name": "Golduck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-40/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-40/large",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Psyduck",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hydro Pump",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "This attack does 20 more damage for each Water Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Damp",
+        "text": "Pokémon in play (both yours and your opponent's) lose any Ability that requires the Pokémon using it to Knock Out itself.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-41",
     "number": "41",
     "name": "Totodile",
@@ -2279,6 +2360,39 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-62",
+    "number": "62",
+    "name": "Stunfisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-62/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-62/large",
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pouncing Trap",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "30",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat. During your next turn, the Defending Pokémon takes 100 more damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-63",
     "number": "63",
     "name": "Helioptile",
@@ -2868,6 +2982,50 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-78",
+    "number": "78",
+    "name": "Team Rocket's Exeggutor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-78/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-78/large",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Team Rocket's Exeggcute",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Tri Kinesis",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. If all of them are heads, Knock Out 1 of your opponent's Pokémon."
+      },
+      {
+        "name": "Double-Edge",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-79",
     "number": "79",
     "name": "Team Rocket's Mewtwo ex",
@@ -3059,6 +3217,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-84",
+    "number": "84",
+    "name": "Azumarill ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-84/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-84/large",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Marill",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Balloon",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "This attack does 40 more damage for each Psychic Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bubble Gathering",
+        "text": "As often as you like during your turn, you may use this Ability. Move an Energy from 1 of your other Pokémon to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-85",
@@ -3493,7 +3693,7 @@
       "Psychic"
     ],
     "evolvesFrom": "Hop's Phantump",
-    "retreat": 3,
+    "retreat": 2,
     "weakness": "Darkness",
     "weaknessValue": "×2",
     "resistance": "Fighting",
@@ -3669,6 +3869,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-101",
+    "number": "101",
+    "name": "Team Rocket's Dugtrio",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-101/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-101/large",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Team Rocket's Diglett",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mud Shot",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Holes",
+        "text": "Whenever your opponent's Active Pokémon moves to the Bench during their turn, place 2 damage counters on that Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-102",
@@ -6483,6 +6723,51 @@
     ]
   },
   {
+    "id": "me2pt5-172",
+    "number": "172",
+    "name": "Mega Audino ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-172/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-172/large",
+    "hp": 270,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Kaleidowaltz",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. For each heads, search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+      },
+      {
+        "name": "Ear Force",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "This attack does 80 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-173",
     "number": "173",
     "name": "Larry's Rufflet",
@@ -6559,6 +6844,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-175",
+    "number": "175",
+    "name": "Larry's Komala",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-175/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-175/large",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dozing Draw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This Pokémon is now Asleep. Draw 2 cards."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lethargic Charge",
+        "text": "Once during your turn, if this Pokémon is on your Bench, you may use this Ability. Attach an Energy card from your hand to your Active Larry's Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-176",
@@ -6759,6 +7083,22 @@
     "number": "181",
     "image": "https://images.scrydex.com/pokemon/me2pt5-181/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-181/large"
+  },
+  {
+    "id": "me2pt5-182",
+    "number": "182",
+    "name": "Anthea & Concordia",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-182/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-182/large",
+    "rules": [
+      "You can use this card only if you have N's Darmanitan, N's Zoroark ex, N's Vanilluxe, N's Klinklang, N's Reshiram, and N's Zekrom in play.  During this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your N's Pokémon, take 3 more Prize cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "name": "Boss's Orders",
@@ -7350,6 +7690,22 @@
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-214/large"
   },
   {
+    "id": "me2pt5-215",
+    "number": "215",
+    "name": "Waitress",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-215/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-215/large",
+    "rules": [
+      "Look at the top 6 cards of your deck and attach a Basic Energy card you find there to 1 of your Pokémon. Shuffle the other cards back into your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
     "name": "Prism Energy",
     "kind": "energy",
     "subtypes": [
@@ -7690,6 +8046,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-226",
+    "number": "226",
+    "name": "Psyduck",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-226/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-226/large",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Damp",
+        "text": "Pokémon in play (both yours and your opponent's) lose any Ability that requires the Pokémon using it to Knock Out itself.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-227",
@@ -8100,7 +8496,7 @@
       "Psychic"
     ],
     "evolvesFrom": "Hop's Phantump",
-    "retreat": 3,
+    "retreat": 2,
     "weakness": "Darkness",
     "weaknessValue": "×2",
     "resistance": "Fighting",
@@ -8160,6 +8556,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-239",
+    "number": "239",
+    "name": "Team Rocket's Dugtrio",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-239/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-239/large",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Team Rocket's Diglett",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mud Shot",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Holes",
+        "text": "Whenever your opponent's Active Pokémon moves to the Bench during their turn, place 2 damage counters on that Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-240",
@@ -8692,6 +9128,67 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-253",
+    "number": "253",
+    "name": "Mega Audino ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-253/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-253/large",
+    "hp": 270,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Kaleidowaltz",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. For each heads, search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+      },
+      {
+        "name": "Ear Force",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "This attack does 80 more damage for each Energy attached to your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-254",
+    "number": "254",
+    "name": "Anthea & Concordia",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-254/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-254/large",
+    "rules": [
+      "You can use this card only if you have N's Darmanitan, N's Zoroark ex, N's Vanilluxe, N's Klinklang, N's Reshiram, and N's Zekrom in play.  During this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your N's Pokémon, take 3 more Prize cards.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "me2pt5-255",

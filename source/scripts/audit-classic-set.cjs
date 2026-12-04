@@ -229,6 +229,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(fixtureCard.kind==='trainer'){
       s.sides[side].hand=[{cardId:card.id,uid:'auditor-trainer'}];
       // Healing Items are legal only when there is a damaged recipient.
+      if(fixtureCard.name==='Anthea & Concordia'){const own=s.sides[side];own.active=core.makePokemonSlot('me2pt5-155',3,'audit-n-active');own.benchLimit=8;own.bench=['me2pt5-33','me2pt5-137','me2pt5-51','sv9-105','me2pt5-154','sv8-57'].map((id,i)=>({...core.makePokemonSlot(id,3,'audit-n-'+i),benchSlot:i}));s.stadium={cardId:'sv7-131',uid:'audit-area-zero',ownerSide:side};}
       if(fixtureCard.name==='Canari'){s.sides[side].hand.push({cardId:'me2pt5-1',uid:'audit-canari-payment'});s.sides[side].deck.unshift({cardId:'me2pt5-55',uid:'audit-canari-target'});}
       if(fixtureCard.effect?.type==='heal')s.sides[side].active.damage=20;
       // The autobuilder intentionally excludes orphan Fossils. Supply a
