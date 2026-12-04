@@ -1,0 +1,322 @@
+[
+  {
+    "id": "mcd12-1",
+    "name": "Servine",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Snivy",
+    "attacks": [
+      {
+        "name": "Wrap",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Tackle",
+        "cost": "GC",
+        "damage": 30,
+        "damageText": "30",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd12-2",
+    "name": "Pansage",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card."
+      },
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd12-3",
+    "name": "Dwebble",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Withdraw",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, prevent all damage done to this Pokémon by attacks during your opponent's next turn."
+      },
+      {
+        "name": "Slash",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd12-4",
+    "name": "Pignite",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 3,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Tepig",
+    "attacks": [
+      {
+        "name": "Flame Charge",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Fire Energy card and attach it to this Pokémon. Shuffle your deck afterward."
+      },
+      {
+        "name": "Heat Crash",
+        "cost": "RRC",
+        "damage": 50,
+        "damageText": "50",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd12-5",
+    "name": "Dewott",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Oshawott",
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": ""
+      },
+      {
+        "name": "Razor Shell",
+        "cost": "WWC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ]
+  },
+  {
+    "id": "mcd12-6",
+    "name": "Emolga",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 0,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thundershock",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Acrobatics",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip 2 coins. This attack does 20 more damage for each heads."
+      }
+    ]
+  },
+  {
+    "id": "mcd12-7",
+    "name": "Woobat",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Psy Bolt",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed."
+      }
+    ]
+  },
+  {
+    "id": "mcd12-8",
+    "name": "Drilbur",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hone Claws",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your next turn, each of this Pokémon's attacks does 30 more damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Scratch",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd12-9",
+    "name": "Purrloin",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Knock Off",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, discard a random card from your opponent's hand."
+      }
+    ]
+  },
+  {
+    "id": "mcd12-10",
+    "name": "Scraggy",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd12-11",
+    "name": "Klang",
+    "hp": 80,
+    "types": [
+      "Metal"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Klink",
+    "attacks": [
+      {
+        "name": "Metal Sound",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "The Defending Pokémon is now Confused."
+      },
+      {
+        "name": "Guard Press",
+        "cost": "MMC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "During your opponent's next turn, any damage done to this Pokémon by attacks is reduced by 20 (after applying Weakness and Resistance)."
+      }
+    ]
+  },
+  {
+    "id": "mcd12-12",
+    "name": "Axew",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": null,
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Dual Chop",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads."
+      }
+    ]
+  }
+]

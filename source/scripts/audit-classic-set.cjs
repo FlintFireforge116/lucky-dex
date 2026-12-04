@@ -206,7 +206,7 @@ function runSmokes(cards,{data,core,opponents}){
  let sample=opponents.generate({sets:[cards.every(c=>c.battleEnabled)?cards[0].setId:'dp2'],type:'Grass',seed:23});
  if(!sample?.ok)sample=opponents.generate({sets:['dp2'],type:'Grass',seed:23});
  if(!sample?.ok)return {attempted:0,executed:0,skipped:0,skippedDetails:[],failures:[{cardId:null,action:'setup',reason:'Could not build a legal loaner deck'}]};
- const baseTypes=DEFAULT_TYPES;
+ const baseTypes=cards.some(c=>(c.attacks||[]).some(a=>String(a.cost||'').includes('Y')))?[...DEFAULT_TYPES.filter(t=>t!=='Metal'),'Fairy']:DEFAULT_TYPES;
  const result={attempted:0,executed:0,skipped:0,skippedDetails:[],failures:[]};
  function scene(id,side){
   const s=core.createBattle({format:'classic',playerDeck:sample.cards,opponentDeck:sample.cards,seed:42,firstSide:side,playerEnergyTypes:baseTypes,opponentEnergyTypes:baseTypes});
@@ -214,7 +214,7 @@ function runSmokes(cards,{data,core,opponents}){
   for(const key of ['player','opponent']){
    const sb=s.sides[key];sb.turnCount=8;sb.bench=[];sb.hand=[];
    const p=core.makePokemonSlot(key===side?id:'dp1-17',3,key+'-active');
-   p.energy={Grass:12,Fire:12,Water:12,Lightning:12,Psychic:12,Fighting:12,Darkness:12,Metal:12,Colorless:12};sb.active=p;
+   p.energy={Grass:12,Fire:12,Water:12,Lightning:12,Psychic:12,Fighting:12,Darkness:12,Metal:12,Colorless:12,...(baseTypes.includes('Fairy')?{Fairy:12}:{})};sb.active=p;
    const b=core.makePokemonSlot('dp1-94',3,key+'-bench');b.benchSlot=0;b.energy={Water:2};sb.bench=[b];
   }
   return s;
@@ -466,6 +466,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(fixtureCard.number==='GG69')own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'gg-lost-'+i}));
     }
     if(card.setId==='me5'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(card.name==='Mandibuzz')foe.active.specialEnergy=[{cardId:'me4-84',uid:'audit-me5-special',provides:{Water:1}}];if(card.name==='Rust Syndicate Grunt')own.lastKnockoutTurn=s.turnNumber-1;if(card.name==='Gwynn')own.hand.push({cardId:'me5-13',uid:'audit-gwynn-payment'});if(card.name==='Jett')foe.bench[0]={...core.makePokemonSlot('me5-27',3,'audit-jett-mega'),benchSlot:0};}
+    if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));
     if(card.setId==='me55c'){
       const own=s.sides[side];
       if(card.id==='me55c-18')own.hand.push({cardId:'me55c-58',uid:'audit-misty-pay-1'},{cardId:'me55c-58',uid:'audit-misty-pay-2'});

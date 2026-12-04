@@ -1,0 +1,301 @@
+[
+  {
+    "id": "mcd11-1",
+    "name": "Snivy",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip 2 coins. This attack does 20 damage times the number of heads."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-2",
+    "name": "Maractus",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mega Drain",
+        "cost": "G",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heal 20 damage from this Pokémon."
+      },
+      {
+        "name": "Pin Missile",
+        "cost": "GGC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip 4 coins. This attack does 20 damage times the number of heads."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-3",
+    "name": "Tepig",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Discard an Energy attached to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-4",
+    "name": "Oshawott",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Water Pulse",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Asleep."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-5",
+    "name": "Alomomola",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "retreat": 2,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      },
+      {
+        "name": "Wave Splash",
+        "cost": "WWCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd11-6",
+    "name": "Blitzle",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "LC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-7",
+    "name": "Munna",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Yawn",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "The Defending Pokémon is now Asleep."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-8",
+    "name": "Sandile",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sand Tomb",
+        "cost": "FCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "The Defending Pokémon can't retreat during your opponent's next turn."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-9",
+    "name": "Zorua",
+    "hp": 50,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Fury Swipes",
+        "cost": "DC",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage times the number of heads."
+      }
+    ]
+  },
+  {
+    "id": "mcd11-10",
+    "name": "Klink",
+    "hp": 50,
+    "types": [
+      "Metal"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Charge Beam",
+        "cost": "M",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, attach an Energy card from your discard pile to this Pokémon."
+      },
+      {
+        "name": "Irongrip",
+        "cost": "MC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd11-11",
+    "name": "Pidove",
+    "hp": 40,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 20 (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Gust",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd11-12",
+    "name": "Audino",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Double Slap",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "Flip 2 coins. This attack does 30 damage times the number of heads."
+      }
+    ]
+  }
+]

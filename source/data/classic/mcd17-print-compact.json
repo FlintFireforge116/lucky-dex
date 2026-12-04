@@ -1,0 +1,346 @@
+[
+  {
+    "id": "mcd17-1",
+    "name": "Rowlet",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Leafage",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-2",
+    "name": "Grubbin",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Vice Grip",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-3",
+    "name": "Litten",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "R",
+        "damageText": "10",
+        "damage": 10,
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Flare",
+        "cost": "RC",
+        "damageText": "20",
+        "damage": 20,
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-4",
+    "name": "Popplio",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Water Gun",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-5",
+    "name": "Pikachu",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thunder Wave",
+        "cost": "L",
+        "damageText": null,
+        "damage": 0,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+        "gxAttack": false
+      },
+      {
+        "name": "Electro Ball",
+        "cost": "LCC",
+        "damageText": "50",
+        "damage": 50,
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-6",
+    "name": "Cosmog",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Dust Gathering",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-7",
+    "name": "Crabrawler",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Punch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Crabhammer",
+        "cost": "FCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-8",
+    "name": "Alolan Meowth",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage for each heads.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-9",
+    "name": "Alolan Diglett",
+    "hp": 50,
+    "types": [
+      "Metal"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Spelunk",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Look at the top 3 cards of your deck and put them back in any order.",
+        "gxAttack": false
+      },
+      {
+        "name": "Mud-Slap",
+        "cost": "M",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-10",
+    "name": "Cutiefly",
+    "hp": 30,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fly Around",
+        "cost": "Y",
+        "damage": 10,
+        "damageText": "10",
+        "text": "If any damage is done to this Pokémon by attacks during your opponent's next turn, flip a coin. If heads, prevent that damage.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-11",
+    "name": "Pikipek",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rock Smash",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 more damage.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd17-12",
+    "name": "Yungoos",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Bite",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  }
+]

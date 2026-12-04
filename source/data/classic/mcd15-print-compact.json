@@ -1,0 +1,308 @@
+[
+  {
+    "id": "mcd15-1",
+    "name": "Treecko",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 more damage."
+      }
+    ]
+  },
+  {
+    "id": "mcd15-2",
+    "name": "Lotad",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-3",
+    "name": "Torchic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, discard a Fire Energy attached to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "mcd15-4",
+    "name": "Staryu",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lunge",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ]
+  },
+  {
+    "id": "mcd15-5",
+    "name": "Mudkip",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Mud-Slap",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-6",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Whip",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon can't attack during your opponent's next turn."
+      },
+      {
+        "name": "Electro Ball",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": "30",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-7",
+    "name": "Electrike",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Charge",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Lightning Energy card and attach it to this Pokémon. Shuffle your deck afterward."
+      },
+      {
+        "name": "Bite",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-8",
+    "name": "Rhyhorn",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Take Down",
+        "cost": "FF",
+        "damage": 40,
+        "damageText": "40",
+        "text": "This Pokémon does 10 damage to itself."
+      }
+    ]
+  },
+  {
+    "id": "mcd15-9",
+    "name": "Meditite",
+    "hp": 50,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Smack",
+        "cost": "F",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-10",
+    "name": "Marill",
+    "hp": 70,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Rollout",
+        "cost": "YC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-11",
+    "name": "Zigzagoon",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sand Attack",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing."
+      },
+      {
+        "name": "Headbutt",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd15-12",
+    "name": "Skitty",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Charm",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 20 (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Tail Smack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  }
+]

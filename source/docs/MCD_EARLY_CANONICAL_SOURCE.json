@@ -1,0 +1,13 @@
+{
+  "repository": "PokemonTCG/pokemon-tcg-data",
+  "sourcePathTemplate": "cards/en/{set}.json",
+  "sets": {
+    "mcd11": "93af823e250e046ad98fee081d7bb05a032f7002",
+    "mcd12": "e543bb9ff5c5b337f6034ab9d9d51457b365c470",
+    "mcd14": "03371edbe9c85d32696afc7b158d660042d2c13c",
+    "mcd15": "4dcb4726dcc87d94cccb7ac04379d1478abf444b",
+    "mcd16": "6a44a2b693a260c675bd77f144bfa3d215631ab2"
+  },
+  "normalizations": ["mcd12-8 upstream merges Hone Claws and Scratch; restored the two attacks using the identical bw2-54 record", "missing rarity displayed as Promo; upstream mcd15-8 Common retained", "distinct physical print ids; normal/holo variants share gameplay identity within a set"],
+  "sourceMethod": "Reviewed transcriptions of retrieved upstream JSON; no network fetch required during APK compilation."
+}

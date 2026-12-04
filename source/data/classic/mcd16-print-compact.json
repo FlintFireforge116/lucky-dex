@@ -1,0 +1,301 @@
+[
+  {
+    "id": "mcd16-1",
+    "name": "Vulpix",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Your opponent switches his or her Active Pokémon with 1 of his or her Benched Pokémon."
+      },
+      {
+        "name": "Gnaw",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd16-2",
+    "name": "Torchic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, discard a Fire Energy attached to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-3",
+    "name": "Fennekin",
+    "hp": 50,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd16-4",
+    "name": "Magikarp",
+    "hp": 30,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Epic Splash",
+        "cost": "W",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip 2 coins. If either of them is tails, this attack does nothing."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-5",
+    "name": "Totodile",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fury Strikes",
+        "cost": "W",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage times the number of heads."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-6",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Whip",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon can't attack during your opponent's next turn."
+      },
+      {
+        "name": "Electro Ball",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": "30",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd16-7",
+    "name": "Scraggy",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Punch",
+        "cost": "DD",
+        "damage": 30,
+        "damageText": "30",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd16-8",
+    "name": "Jigglypuff",
+    "hp": 60,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Heartfelt Song",
+        "cost": "Y",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard a Darkness Energy attached to your opponent's Active Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-9",
+    "name": "Togepi",
+    "hp": 40,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sweet Kiss",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Your opponent draws a card."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-10",
+    "name": "Dedenne",
+    "hp": 70,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nuzzle",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Spiral Drain",
+        "cost": "YCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Heal 20 damage from this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-11",
+    "name": "Meowth",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Act Tough",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If this Pokémon has any Darkness Energy attached to it, this attack does 20 more damage."
+      }
+    ]
+  },
+  {
+    "id": "mcd16-12",
+    "name": "Eevee",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Lunge",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ]
+  }
+]

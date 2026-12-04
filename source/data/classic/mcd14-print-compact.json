@@ -1,0 +1,301 @@
+[
+  {
+    "id": "mcd14-1",
+    "name": "Weedle",
+    "hp": 40,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "String Shot",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ]
+  },
+  {
+    "id": "mcd14-2",
+    "name": "Chespin",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Vine Whip",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Seed Bomb",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd14-3",
+    "name": "Fennekin",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Live Coal",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd14-4",
+    "name": "Froakie",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      },
+      {
+        "name": "Water Drip",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd14-5",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nuzzle",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin. If heads, this attack does 10 more damage."
+      }
+    ]
+  },
+  {
+    "id": "mcd14-6",
+    "name": "Inkay",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "D",
+        "damage": 10,
+        "damageText": "10",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd14-7",
+    "name": "Honedge",
+    "hp": 60,
+    "types": [
+      "Metal"
+    ],
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Continuous Slash",
+        "cost": "MC",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "Flip a coin until you get tails. This attack does 30 damage times the number of heads."
+      }
+    ]
+  },
+  {
+    "id": "mcd14-8",
+    "name": "Snubbull",
+    "hp": 70,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "YC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd14-9",
+    "name": "Swirlix",
+    "hp": 60,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Draining Kiss",
+        "cost": "Y",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Heal 10 damage from this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "mcd14-10",
+    "name": "Bunnelby",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": ""
+      }
+    ]
+  },
+  {
+    "id": "mcd14-11",
+    "name": "Fletchling",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Razor Wind",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ]
+  },
+  {
+    "id": "mcd14-12",
+    "name": "Furfrou",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tight Jaw",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": ""
+      }
+    ]
+  }
+]

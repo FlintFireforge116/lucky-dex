@@ -1,0 +1,434 @@
+[
+  {
+    "id": "mcd22-1",
+    "name": "Ledyba",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "gxAttack": false
+      },
+      {
+        "name": "Punch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-2",
+    "name": "Rowlet",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wind Shard",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 60 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "gxAttack": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sky Circus",
+        "text": "If you played Bird Keeper from your hand during this turn, ignore all Energy in this Pokémon's attack costs.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive"
+      }
+    ]
+  },
+  {
+    "id": "mcd22-3",
+    "name": "Gossifleur",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Blot",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Heal 10 damage from this Pokémon.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-4",
+    "name": "Growlithe",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Warm Up",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Fire Energy card and attach it to 1 of your Pokémon. Then, shuffle your deck.",
+        "gxAttack": false
+      },
+      {
+        "name": "Combustion",
+        "cost": "RCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-5",
+    "name": "Victini",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Victory Dive",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-6",
+    "name": "Lapras",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wintry Call",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Melony cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "gxAttack": false
+      },
+      {
+        "name": "Icy Wind",
+        "cost": "WC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Your opponent's Active Pokémon is now Asleep.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-7",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Energize",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach a Lightning Energy card from your discard pile to this Pokémon.",
+        "gxAttack": false
+      },
+      {
+        "name": "Electro Ball",
+        "cost": "LCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-8",
+    "name": "Chinchou",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Electro Ball",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-9",
+    "name": "Flaaffy",
+    "hp": 100,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Mareep",
+    "attacks": [
+      {
+        "name": "Electro Ball",
+        "cost": "LC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-10",
+    "name": "Tynamo",
+    "hp": 40,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tiny Charge",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Levitate",
+        "text": "If this Pokémon has any Energy attached, it has no Retreat Cost.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive"
+      }
+    ]
+  },
+  {
+    "id": "mcd22-11",
+    "name": "Cutiefly",
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 0,
+    "weakness": "Metal",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-12",
+    "name": "Bewear",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 3,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Stufful",
+    "attacks": [
+      {
+        "name": "Split Spiral Punch",
+        "cost": "FC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "gxAttack": false
+      },
+      {
+        "name": "Strength",
+        "cost": "FFC",
+        "damage": 130,
+        "damageText": "130",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-13",
+    "name": "Pangoro",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 4,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Pancham",
+    "attacks": [
+      {
+        "name": "Knocking Hammer",
+        "cost": "DDC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Discard the top card of your opponent's deck.",
+        "gxAttack": false
+      },
+      {
+        "name": "Shakedown",
+        "cost": "DDDC",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Discard a random card from your opponent's hand.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-14",
+    "name": "Drampa",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "retreat": 2,
+    "weakness": null,
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Punch",
+        "cost": "C",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Berserk",
+        "cost": "WF",
+        "damage": 70,
+        "damageText": "70+",
+        "text": "If your Benched Pokémon have any damage counters on them, this attack does 90 more damage.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd22-15",
+    "name": "Smeargle",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Live Painting",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Reveal any number of basic Energy cards from your hand. This attack does 30 more damage for each type of basic Energy you revealed in this way.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  }
+]

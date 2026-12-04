@@ -1,0 +1,356 @@
+[
+  {
+    "id": "mcd18-1",
+    "name": "Growlithe",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Take Down",
+        "cost": "RCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "This Pokémon does 20 damage to itself.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-2",
+    "name": "Psyduck",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "retreat": 2,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Confusion Wave",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Both Active Pokémon are now Confused.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-3",
+    "name": "Horsea",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Water Arrow",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-4",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pika Draw",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "gxAttack": false
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-5",
+    "name": "Slowpoke",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 3,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      },
+      {
+        "name": "Whimsy Tackle",
+        "cost": "PCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-6",
+    "name": "Machop",
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Dynamic Chop",
+        "cost": "FC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-7",
+    "name": "Cubone",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 2,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leer",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+        "gxAttack": false
+      },
+      {
+        "name": "Headbutt",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-8",
+    "name": "Magnemite",
+    "hp": 60,
+    "types": [
+      "Metal"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Searching Magnet",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 3 Metal Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "gxAttack": false
+      },
+      {
+        "name": "Tackle",
+        "cost": "M",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-9",
+    "name": "Dratini",
+    "hp": 60,
+    "types": [
+      "Dragon"
+    ],
+    "retreat": 2,
+    "weakness": "Fairy",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Signs of Evolution",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Dratini, a Dragonair, and a Dragonite, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "gxAttack": false
+      },
+      {
+        "name": "Tail Smack",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-10",
+    "name": "Chansey",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bind Wound",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, heal 30 damage from 1 of your Pokémon.",
+        "gxAttack": false
+      },
+      {
+        "name": "Hammer In",
+        "cost": "CCCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd18-11",
+    "name": "Eevee",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Quick Draw",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, draw a card.",
+        "gxAttack": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Evolution",
+        "text": "When you attach a basic Energy card from your hand to this Pokémon during your turn, you may search your deck for a card that evolves from this Pokémon that is the same type as that Energy card and put it onto this Pokémon to evolve it. Then, shuffle your deck.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "energyAttached",
+        "fromHandOnly": true
+      }
+    ]
+  },
+  {
+    "id": "mcd18-12",
+    "name": "Porygon",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Code Check",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Look at 1 of your opponent's face-down Prize cards.",
+        "gxAttack": false
+      },
+      {
+        "name": "Beam",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "gxAttack": false
+      }
+    ],
+    "abilities": []
+  }
+]
