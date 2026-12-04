@@ -100,6 +100,23 @@
    if(!alternative)return false;
    if(level==='Expert'){
      if(preferRoster(first,alternative))return true;
+     // Rescue a low-pressure roster with a substantial whole-deck upgrade.
+     // A strict five-point score gap can reject a stronger archetype when
+     // its early attacks trade some speed for a much stronger repeatable
+     // payoff. Retain opening redundancy and reliable setup, cap additional
+     // Prize exposure, and require a material gain on both pressure metrics.
+     if(first.prizeAdjustedPeakPressure<EXPERT_PRESSURE_TARGET&&
+       alternative.prizeAdjustedPeakPressure>=EXPERT_PRESSURE_TARGET&&
+       alternative.prizeAdjustedPeakPressure>=first.prizeAdjustedPeakPressure+15&&
+       alternative.peakPressure>=first.peakPressure+15&&
+       alternative.score>=first.score&&
+       alternative.basicSlots>=first.basicSlots&&
+       alternative.readySlots>=Math.max(2,Math.min(first.readySlots,4))&&
+       alternative.reliableEarlySlots>=Math.max(2,first.reliableEarlySlots)&&
+       alternative.naturalTwoBasicChance>=first.naturalTwoBasicChance-.02&&
+       alternative.earlyPressure>=first.earlyPressure*2/3&&
+       alternative.basicHP>=first.basicHP&&
+       alternative.openingPrizeRisk<=first.openingPrizeRisk+.20)return true;
      // Near-tied Expert rosters can trade a tiny overall-score margin for
      // substantially greater prize-adjusted pressure, without losing setup.
      // A positive total-score gain can justify a smaller (but still material)

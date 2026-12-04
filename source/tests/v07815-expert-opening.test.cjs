@@ -86,3 +86,17 @@ test('Expert pressure search retries an accepted weak alternative without relaxi
  assert.equal(O.improveExpertPressure(first,initial,[()=>null]),initial);
  assert.equal(O.improveExpertPressure(first,better,[()=>{throw Error('must preserve healthy roster');}]),better);
 });
+
+// Exact 0.69.919 CI diagnostics plus the evaluated, rejected cohort candidate.
+// All three are real generated rosters, not fixtures returned by the builder.
+test('Expert weak-pressure rescue accepts a material payoff without sacrificing reliable setup',()=>{
+ const first={score:93.11,basicSlots:7,readySlots:6,earlyPressure:14.94,basicHP:64.29,peakPressure:55.93,naturalTwoBasicChance:.53,reliableEarlySlots:2,openingPrizeRisk:0,prizeAdjustedPeakPressure:39.55};
+ const rejected={score:95.54,basicSlots:7,readySlots:3,earlyPressure:8.05,basicHP:165.71,peakPressure:63.28,naturalTwoBasicChance:.53,reliableEarlySlots:3,openingPrizeRisk:.49,prizeAdjustedPeakPressure:43.15};
+ const better={score:97.65,basicSlots:7,readySlots:4,earlyPressure:10,basicHP:102.86,peakPressure:81.82,naturalTwoBasicChance:.53,reliableEarlySlots:3,openingPrizeRisk:.16,prizeAdjustedPeakPressure:57.85};
+ assert.equal(O.preferTierRoster('Expert',first,rejected),false);
+ assert.equal(O.preferTierRoster('Expert',first,better),true);
+ assert.equal(O.needsExpertPressureSearch(first,better),false);
+ for(const patch of [{score:92},{basicSlots:6},{readySlots:3},{reliableEarlySlots:1},{naturalTwoBasicChance:.45},{earlyPressure:9},{basicHP:60},{openingPrizeRisk:.30},{peakPressure:65},{prizeAdjustedPeakPressure:49}])assert.equal(O.preferTierRoster('Expert',first,{...better,...patch}),false,JSON.stringify(patch));
+ // Not a blanket permission to sacrifice early readiness on healthy decks.
+ assert.equal(O.preferTierRoster('Expert',{...first,prizeAdjustedPeakPressure:46},better),false);
+});

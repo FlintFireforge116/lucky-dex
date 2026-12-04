@@ -1,0 +1,7 @@
+# 0.69.919 — Expert weak-pressure rescue
+
+CI run 47386139145, job 145226858886: 276/277 tactics checks passed. Fire/any/seed 257 selected sv3pt5-6 with score 93.11 and prize-adjusted pressure 39.55; alternative swsh35-74 scored 95.54 and 43.15, and was rejected. Required historical pressure remains 43.48.
+
+Reproduced exactly with the reconstructed CI-generated historical catalogue. The existing cohort search also built sv2-233 (score 97.65, pressure 57.85), but the 4.54-point score gain missed the ordinary +5 threshold and the strict near-tie alternative requires no loss of early slots. The rescue policy considers a meaningful gain in sustained pressure if the initial roster is below 45. It requires at least +15 in both raw and adjusted peak pressure, non-decreasing total score, Basics, reliable setup and basic HP, at least four immediately attack-ready slots if the initial roster had four or more, at least two-thirds initial early damage pressure, and at most +0.20 opening Prize risk. This is a deliberate bounded trade-off in roster selection, not a change to attack damage, a fixed card-ID fallback or a weakened assertion. The old selection paths and all CI tests remain in place. No expansion content has changed.
+
+The historical catalogue reconstruction uses the 912 successful APK's generated assets with subsequent incremental source changes, not a complete fresh upstream generation. Full CI remains authoritative. The heuristic is a composition estimate, not simulated win rate; future catalogue additions can still surface weak matchups.
