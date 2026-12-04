@@ -414,6 +414,86 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-12",
+    "number": "12",
+    "name": "Silcoon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-12/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-12/large",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Wurmple",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Multiplying Cocoon",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Search your deck for a Silcoon or a Cascoon and put it onto your Bench. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-13",
+    "number": "13",
+    "name": "Beautifly",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-13/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-13/large",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Silcoon",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Stun Spore",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "40",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Energy Straw",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "80×",
+        "text": "Your opponent reveals their hand, and this attack does 80 damage for each Energy card you find there."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-14",
     "number": "14",
     "name": "Cascoon",
@@ -445,6 +525,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-15",
+    "number": "15",
+    "name": "Dustox",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-15/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-15/large",
+    "hp": 140,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Cascoon",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Twilight Poison",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "100",
+        "text": "Your opponent's Active Pokémon is now Asleep and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Boisterous Wind",
+        "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, put an Energy attached to your opponent's Active Pokémon into their hand.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-16",
@@ -1715,6 +1835,50 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-51",
+    "number": "51",
+    "name": "N's Vanilluxe",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-51/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-51/large",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "N's Vanillish",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Snow Coating",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Double the number of damage counters on each of your opponent's Pokémon."
+      },
+      {
+        "name": "Blizzard",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "This attack also does 10 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-52",
     "number": "52",
     "name": "Snom",
@@ -1746,6 +1910,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-53",
+    "number": "53",
+    "name": "Frosmoth",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-53/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-53/large",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Snom",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cold Cyclone",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "90",
+        "text": "Move a Water Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Alluring Wings",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Each player draws a card.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-54",
@@ -2029,6 +2233,52 @@
     ]
   },
   {
+    "id": "me2pt5-61",
+    "number": "61",
+    "name": "Mega Eelektross ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-61/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-61/large",
+    "hp": 350,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Eelektrik",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Split Bomb",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "This attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Disaster Shock",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "190",
+        "text": "You may discard 2 Lightning Energy from this Pokémon and make your opponent's Active Pokémon Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-63",
     "number": "63",
     "name": "Helioptile",
@@ -2061,6 +2311,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-64",
+    "number": "64",
+    "name": "Heliolisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-64/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-64/large",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Helioptile",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Powerful Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70×",
+        "text": "Flip a coin for each Energy attached to this Pokémon. This attack does 70 damage for each heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Frilled Generator",
+        "text": "Once during your turn, if you played Canari from your hand this turn, you may use this Ability. Search your deck for up to 2 Basic Lightning Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-65",
@@ -2139,6 +2430,91 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-67",
+    "number": "67",
+    "name": "Tapu Koko",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-67/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-67/large",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fast Flight",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Discard your hand and draw 5 cards."
+      },
+      {
+        "name": "Thunder Blast",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-68",
+    "number": "68",
+    "name": "Hop's Pincurchin ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-68/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-68/large",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spiky Thunder",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "Draw 2 cards."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattack Quills",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-69",
@@ -2718,6 +3094,40 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-86",
+    "number": "86",
+    "name": "Mismagius",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-86/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-86/large",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Misdreavus",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Assassin's Magic",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, place 6 damage counters on 1 of your opponent's Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "name": "Ralts",
     "kind": "pokemon",
     "subtypes": [
@@ -2913,6 +3323,48 @@
         ],
         "damage": "70",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-92",
+    "number": "92",
+    "name": "Rotom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-92/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-92/large",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Roto Call",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "You may search your deck for any number of Pokémon that have \"Rotom\" in their name and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Gadget Show",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon."
       }
     ],
     "abilities": []
@@ -3853,6 +4305,49 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-122",
+    "number": "122",
+    "name": "Okidogi",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-122/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-122/large",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Light Punch",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Settle the Score",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "80+",
+        "text": "This attack does 60 more damage for each Prize card your opponent took during their last turn."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "name": "Gastly",
     "kind": "pokemon",
     "subtypes": [
@@ -3998,6 +4493,50 @@
         ],
         "damage": "30",
         "text": "Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-127",
+    "number": "127",
+    "name": "Team Rocket's Honchkrow",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-127/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-127/large",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Team Rocket's Murkrow",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Rocket Feathers",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "You may discard any number of Supporter cards that have \"Team Rocket\" in their name from your hand, and this attack does 60 damage for each card you discarded in this way."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
       }
     ],
     "abilities": []
@@ -4265,6 +4804,49 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-135",
+    "number": "135",
+    "name": "Mega Scrafty ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-135/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-135/large",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Scraggy",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Outlaw Leg",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Discard a random card from your opponent's hand. Discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattacking Crest",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 5 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-136",
@@ -4700,6 +5282,49 @@
         ],
         "damage": "50",
         "text": "Draw 2 cards."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-149",
+    "number": "149",
+    "name": "Togedemaru ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-149/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-149/large",
+    "hp": 190,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Stun Needle",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "20",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Spiky Rolling",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "80+",
+        "text": "If this Pokémon used Spiky Rolling during your last turn, this attack does 80 more damage."
       }
     ],
     "abilities": []
@@ -5205,6 +5830,51 @@
         ],
         "damage": "20×",
         "text": "Flip 3 coins. This attack does 20 damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-162",
+    "number": "162",
+    "name": "Team Rocket's Kangaskhan ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-162/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-162/large",
+    "hp": 230,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Comet Punch",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "Flip 4 coins. This attack does 30 damage for each heads."
+      },
+      {
+        "name": "Wicked Impact",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If you played a Supporter card that has \"Team Rocket\" in its name from your hand during this turn, this attack does 100 more damage."
       }
     ],
     "abilities": []
@@ -6486,6 +7156,87 @@
     ]
   },
   {
+    "id": "me2pt5-219",
+    "number": "219",
+    "name": "Beautifly",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-219/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-219/large",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Silcoon",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Stun Spore",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "40",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      {
+        "name": "Energy Straw",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "80×",
+        "text": "Your opponent reveals their hand, and this attack does 80 damage for each Energy card you find there."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-220",
+    "number": "220",
+    "name": "Dustox",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-220/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-220/large",
+    "hp": 140,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Cascoon",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Twilight Poison",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "100",
+        "text": "Your opponent's Active Pokémon is now Asleep and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Boisterous Wind",
+        "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, put an Energy attached to your opponent's Active Pokémon into their hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-221",
     "number": "221",
     "name": "Budew",
@@ -6748,6 +7499,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-229",
+    "number": "229",
+    "name": "Heliolisk",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-229/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-229/large",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Helioptile",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Powerful Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70×",
+        "text": "Flip a coin for each Energy attached to this Pokémon. This attack does 70 damage for each heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Frilled Generator",
+        "text": "Once during your turn, if you played Canari from your hand this turn, you may use this Ability. Search your deck for up to 2 Basic Lightning Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-230",
@@ -7464,6 +8256,50 @@
     ]
   },
   {
+    "id": "me2pt5-251",
+    "number": "251",
+    "name": "Sprigatito ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-251/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-251/large",
+    "hp": 200,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Magical Leaf",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-252",
     "number": "252",
     "name": "Stunfisk ex",
@@ -7727,6 +8563,52 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-266",
+    "number": "266",
+    "name": "Mega Eelektross ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "MEGA_ATTACK_RARE",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-266/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-266/large",
+    "hp": 350,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Eelektrik",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Split Bomb",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "This attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Disaster Shock",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "190",
+        "text": "You may discard 2 Lightning Energy from this Pokémon and make your opponent's Active Pokémon Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "name": "Mega Diancie ex",
     "kind": "pokemon",
     "subtypes": [
@@ -7809,6 +8691,49 @@
     "number": "269",
     "image": "https://images.scrydex.com/pokemon/me2pt5-269/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-269/large"
+  },
+  {
+    "id": "me2pt5-270",
+    "number": "270",
+    "name": "Mega Scrafty ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "MEGA_ATTACK_RARE",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-270/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-270/large",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Scraggy",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Outlaw Leg",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Discard a random card from your opponent's hand. Discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattacking Crest",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 5 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-271",
@@ -8010,6 +8935,42 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-276",
+    "number": "276",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-276/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-276/large",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderbolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-277",
     "number": "277",
     "name": "Pikachu ex",
@@ -8051,6 +9012,52 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "me2pt5-278",
+    "number": "278",
+    "name": "Mega Eelektross ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-278/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-278/large",
+    "hp": 350,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Eelektrik",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Split Bomb",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "This attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Disaster Shock",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "190",
+        "text": "You may discard 2 Lightning Energy from this Pokémon and make your opponent's Active Pokémon Paralyzed."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "me2pt5-279",
@@ -8264,6 +9271,49 @@
     "number": "284",
     "image": "https://images.scrydex.com/pokemon/me2pt5-284/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-284/large"
+  },
+  {
+    "id": "me2pt5-285",
+    "number": "285",
+    "name": "Mega Scrafty ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-285/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-285/large",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Scraggy",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Outlaw Leg",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Discard a random card from your opponent's hand. Discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counterattacking Crest",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 5 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-286",
