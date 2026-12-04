@@ -654,6 +654,48 @@
     "abilities": []
   },
   {
+    "id": "me4-18",
+    "number": "18",
+    "image": "https://images.scrydex.com/pokemon/me4-18/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-18/large",
+    "name": "Delibird",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pleasing Present",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Each player may attach up to 3 Basic Energy cards from their hand to their Pokémon in any way they like. Your opponent does this first."
+      },
+      {
+        "name": "Flap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-19",
     "number": "19",
     "image": "https://images.scrydex.com/pokemon/me4-19/small",
@@ -1587,6 +1629,47 @@
         ],
         "damage": "30×",
         "text": "This attack does 30 damage for each Psychic Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-43",
+    "number": "43",
+    "image": "https://images.scrydex.com/pokemon/me4-43/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-43/large",
+    "name": "Sudowoodo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Trials and Trip-ulations",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Transformation Tome cards, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Rock Hurl",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "30",
+        "text": "This attack's damage isn't affected by Resistance."
       }
     ],
     "abilities": []
@@ -2800,6 +2883,21 @@
     "rarity": "Uncommon",
     "rules": [
       "You can use this card only if your opponent has 3 or fewer Prize cards remaining.\n\nYour opponent shuffles their hand and puts it on the bottom of their deck. If they put any cards on the bottom of their deck in this way, they draw 3 cards."
+    ]
+  },
+  {
+    "id": "me4-83",
+    "number": "83",
+    "image": "https://images.scrydex.com/pokemon/me4-83/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-83/large",
+    "name": "Transformation Tome",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "You must play 2 Transformation Tome cards at once. (This effect works one time for 2 cards.)\n \nChoose a Basic Pokémon in your discard pile and switch it with 1 of your Basic Pokémon in play. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon."
     ]
   },
   {

@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7923
-        versionName '0.69.923'
+        versionCode 7924
+        versionName '0.69.924'
     }
 
     signingConfigs {
@@ -2283,7 +2283,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Chaos Rising stage 1 — shared effects and independent print identity.
 tasks.register('auditChaosRisingStage1ForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07918-chaos-rising-stage1.test.cjs', 'tests/v07919-chaos-rising-stage2.test.cjs', 'tests/v07920-chaos-rising-stage3.test.cjs', 'tests/v07921-chaos-rising-stage4.test.cjs', 'tests/v07922-chaos-rising-stage5.test.cjs', 'tests/v07923-chaos-rising-stage6.test.cjs'
+    commandLine 'node', '--test', 'tests/v07918-chaos-rising-stage1.test.cjs', 'tests/v07919-chaos-rising-stage2.test.cjs', 'tests/v07920-chaos-rising-stage3.test.cjs', 'tests/v07921-chaos-rising-stage4.test.cjs', 'tests/v07922-chaos-rising-stage5.test.cjs', 'tests/v07923-chaos-rising-stage6.test.cjs', 'tests/v07924-chaos-rising-stage7.test.cjs'
 }
 tasks.register('smokeChaosRisingForApk', Exec) {
     workingDir rootProject.projectDir
