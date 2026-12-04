@@ -1,0 +1,164 @@
+[
+  {
+    "id": "me55c-58",
+    "number": "58",
+    "original": "base1-58",
+    "rarity": "Common"
+  },
+  {
+    "id": "me55c-4",
+    "number": "4",
+    "original": "base1-4",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "me55c-18",
+    "number": "18",
+    "original": "gym1-18",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "me55c-69",
+    "number": "69",
+    "original": "gym2-69",
+    "rarity": "Common"
+  },
+  {
+    "id": "me55c-25",
+    "number": "25",
+    "original": "neo1-25",
+    "rarity": "Rare"
+  },
+  {
+    "id": "me55c-106",
+    "number": "106",
+    "original": "neo4-106",
+    "rarity": "Rare Secret"
+  },
+  {
+    "id": "me55c-149",
+    "number": "149",
+    "original": "ecard2-149",
+    "rarity": "Rare Secret"
+  },
+  {
+    "id": "me55c-5",
+    "number": "5",
+    "original": "ex1-5",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "me55c-19",
+    "number": "19",
+    "original": "ex7-19",
+    "rarity": "Rare"
+  },
+  {
+    "id": "me55c-108",
+    "number": "108",
+    "original": "ex10-108",
+    "rarity": "Rare Holo ex"
+  },
+  {
+    "id": "me55c-11",
+    "number": "11",
+    "original": "ex11-11",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "me55c-106p",
+    "number": "106",
+    "original": "dp4-106",
+    "rarity": "Rare Holo LV.X"
+  },
+  {
+    "id": "me55c-43",
+    "number": "43",
+    "original": "dp6-43",
+    "rarity": "Rare"
+  },
+  {
+    "id": "me55c-47",
+    "number": "47",
+    "original": "pl1-47",
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "me55c-94",
+    "number": "94",
+    "original": "hgss4-94",
+    "rarity": "Rare Prime"
+  },
+  {
+    "id": "me55c-99",
+    "number": "99",
+    "original": "hgss4-99",
+    "rarity": "LEGEND"
+  },
+  {
+    "id": "me55c-100",
+    "number": "100",
+    "original": "hgss4-100",
+    "rarity": "LEGEND"
+  },
+  {
+    "id": "me55c-101",
+    "number": "101",
+    "original": "bw3-101",
+    "rarity": "Rare Ultra"
+  },
+  {
+    "id": "me55c-85",
+    "number": "85",
+    "original": "bw6-85",
+    "rarity": "Rare Holo EX"
+  },
+  {
+    "id": "me55c-89",
+    "number": "89",
+    "original": "sm1-89",
+    "rarity": "Rare Holo GX"
+  },
+  {
+    "id": "me55c-57",
+    "number": "57",
+    "original": "sm4-57",
+    "rarity": "Rare Holo GX"
+  },
+  {
+    "id": "me55c-33",
+    "number": "33",
+    "original": "sm9-33",
+    "rarity": "Rare Holo GX"
+  },
+  {
+    "id": "me55c-138",
+    "number": "138",
+    "original": "swsh1-138",
+    "rarity": "Holo Rare V"
+  },
+  {
+    "id": "me55c-50",
+    "number": "50",
+    "original": "swsh4-50",
+    "rarity": "Amazing Rare"
+  },
+  {
+    "id": "me55c-114",
+    "number": "114",
+    "original": "swsh8-114",
+    "rarity": "Holo Rare VMAX"
+  },
+  {
+    "id": "me55c-123",
+    "number": "123",
+    "original": "swsh9-123",
+    "rarity": "Holo Rare VSTAR"
+  },
+  {
+    "id": "me55c-203",
+    "number": "203",
+    "original": "sv2-203",
+    "rarity": "Illustration Rare"
+  }
+]

@@ -11340,7 +11340,7 @@
       const list=eligible();if(list.length)opt('choose',[...list.map(x=>'Shuffle '+x.label),'Done']);return;
     }
     if(key==='75:legendBox'){
-      const pairIDs=[['hgss1-111','hgss1-112'],['hgss1-113','hgss1-114'],['hgss2-90','hgss2-91'],['hgss2-92','hgss2-93'],['hgss2-94','hgss2-95'],['hgss3-87','hgss3-88'],['hgss3-89','hgss3-90'],['hgss4-99','hgss4-100'],['hgss4-101','hgss4-102']];
+      const pairIDs=[['hgss1-111','hgss1-112'],['hgss1-113','hgss1-114'],['hgss2-90','hgss2-91'],['hgss2-92','hgss2-93'],['hgss2-94','hgss2-95'],['hgss3-87','hgss3-88'],['hgss3-89','hgss3-90'],['hgss4-99','hgss4-100'],['me55c-99','me55c-100'],['hgss4-101','hgss4-102']];
       const top10=ss.deck.slice(0,10),pairs=pairIDs.filter(([a,b])=>ctx.canPutInPlay?.(ss,{cardId:a})!==false&&top10.some(r=>r.cardId===a)&&top10.some(r=>r.cardId===b)&&card({cardId:a})?.battleEnabled&&card({cardId:b})?.battleEnabled);
       if(ctx.resolvingChoice&&stage==='pair'){const pair=pairs[i];if(!pair)return;const revealed=ss.deck.splice(0,10);const first=revealed.find(r=>r.cardId===pair[0]),second=revealed.find(r=>r.cardId===pair[1]);const rem=revealed.filter(r=>r!==first&&r!==second);const at=ctx.benchCard?.(ss,first);const slot=ss.bench.find(p=>p.uid===first.uid);if(slot&&second){slot.stack=[first.cardId,second.cardId];slot.legendHalfUids=[first.uid,second.uid];for(const r of rem){const c=card(r);if(c?.kind==='energy'){if(c.basicEnergy){const t=c.energyType||c.subtype;slot.energy[t]=Number(slot.energy?.[t]||0)+1;}else(slot.specialEnergy=slot.specialEnergy||[]).push(r);}else ss.deck.push(r);}}else ss.deck.push(...rem,first,second);shuffle();return;}
       if(pairs.length&&ss.bench.length<Number(ss.benchLimit||3))opt('pair',pairs.map(([a])=>'Bench '+card({cardId:a})?.name+' with all revealed Energy'));else {const peek=ss.deck.splice(0,Math.min(10,ss.deck.length));ss.deck.push(...peek);shuffle();}return;
@@ -11439,7 +11439,7 @@
     }
     if(key==='14:breakdown'){damage(def,foe.hand.length*10);return;}
     if(key==='15:legendCeremony'){
-      const allPairs=[['hgss1-111','hgss1-112'],['hgss1-113','hgss1-114'],['hgss2-90','hgss2-91'],['hgss2-92','hgss2-93'],['hgss2-94','hgss2-95'],['hgss3-87','hgss3-88'],['hgss3-89','hgss3-90'],['hgss4-99','hgss4-100'],['hgss4-101','hgss4-102']];
+      const allPairs=[['hgss1-111','hgss1-112'],['hgss1-113','hgss1-114'],['hgss2-90','hgss2-91'],['hgss2-92','hgss2-93'],['hgss2-94','hgss2-95'],['hgss3-87','hgss3-88'],['hgss3-89','hgss3-90'],['hgss4-99','hgss4-100'],['me55c-99','me55c-100'],['hgss4-101','hgss4-102']];
       const choices=allPairs.filter(([a,b])=>ss.deck.some(r=>r.cardId===a)&&ss.deck.some(r=>r.cardId===b));if(ctx.resolvingChoice){const pair=choices[i];if(!pair)return;for(const id of pair){const j=ss.deck.findIndex(r=>r.cardId===id);if(j>=0)handAdd(ss,ss.deck.splice(j,1)[0]);}shuffle(ss);return;}
       if(choices.length)opt('pair',choices.map(([a])=>'Find both halves: '+card({cardId:a})?.name));return;
     }

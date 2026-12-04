@@ -1772,7 +1772,7 @@
     // A LEGEND is exactly TWO physical halves played TOGETHER onto an empty
     // Bench position, never as either half alone. Both remain recoverable.
     if(state.format==='classic'&&s.bench.length<maxBenchSize(s)){
-      for(const [first,second] of [['hgss1-111','hgss1-112'],['hgss1-113','hgss1-114'],['hgss2-90','hgss2-91'],['hgss2-92','hgss2-93'],['hgss2-94','hgss2-95'],['hgss3-87','hgss3-88'],['hgss3-89','hgss3-90'],['hgss4-99','hgss4-100'],['hgss4-101','hgss4-102']]){
+      for(const [first,second] of [['hgss1-111','hgss1-112'],['hgss1-113','hgss1-114'],['hgss2-90','hgss2-91'],['hgss2-92','hgss2-93'],['hgss2-94','hgss2-95'],['hgss3-87','hgss3-88'],['hgss3-89','hgss3-90'],['hgss4-99','hgss4-100'],['me55c-99','me55c-100'],['hgss4-101','hgss4-102']]){
         const i=s.hand.findIndex(r=>r.cardId===first),j=s.hand.findIndex(r=>r.cardId===second);
         if(i>=0&&j>=0&&data.cardById(first)?.battleEnabled&&data.cardById(second)?.battleEnabled&&eternalZoneCanPlace(state,side,first))
           for(const benchIndex of emptyBenchSlots(s))actions.push({type:'legendBench',cardId:first,handIndex:i,secondHandIndex:j,benchIndex});
@@ -3470,10 +3470,11 @@
           if(j>=old){const ref=s.discard.splice(j,1)[0];s.hand.push(ref);}
           state.log.push({type:'hgss4RescueEnergy',side,cardId:top});
         }
-        else if(state.format==='classic'&&cause==='attack'&&eventSource?.attack&&eventSource.side===foeSide&&
+        else if(state.format==='classic'&&((foe.active?.cardId==='me55c-94'&&!effects.abilitiesSuppressed(state,foeSide,foe.active,data.cardById))||
+          (cause==='attack'&&eventSource?.attack&&eventSource.side===foeSide&&
           ((slot.hgss4LostKo?.turn===state.turnNumber&&slot.hgss4LostKo?.uid===eventSource.uid)||
-           (foe.active?.cardId==='hgss4-94'&&!effects.abilitiesSuppressed(state,foeSide,foe.active,data.cardById)))){
-          const full=slot.hgss4LostKo?.uid===eventSource.uid&&slot.hgss4LostKo?.turn===state.turnNumber;
+           (foe.active?.cardId==='hgss4-94'&&!effects.abilitiesSuppressed(state,foeSide,foe.active,data.cardById)))))){
+          const full=!!eventSource?.uid&&slot.hgss4LostKo?.uid===eventSource.uid&&slot.hgss4LostKo?.turn===state.turnNumber;
           const old=s.discard.length,stack=slot.stack||[slot.cardId];discardKnockedOut(state,s,slot);
           s.lostZone=s.lostZone||[];
           const extras=s.discard.splice(old);
@@ -3967,7 +3968,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         beginEffectChoice(state,side,target,{kind:'switchBench',side:'self',effect:{type:'neoRule',rule:'aquapolis:warpEnergySwitch'},resume:'trainer'});
       }
       if(card.basicEnergy){
-        const crystal={'ecard2-148':['Water','Lightning','Psychic'],'ecard2-149':['Fire','Water','Psychic'],'ecard2-150':['Grass','Lightning','Fire'],'ecard3-145':['Grass','Water','Psychic'],'ecard3-146':['Fire','Lightning','Fighting'],'ecard3-147':['Grass','Fire','Psychic'],'ecard3-148':['Grass','Fire','Fighting'],'ecard3-149':['Fire','Water','Lightning'],'ecard3-150':['Water','Lightning','Fighting']}[target.cardId];
+        const crystal={'ecard2-148':['Water','Lightning','Psychic'],'ecard2-149':['Fire','Water','Psychic'],'me55c-149':['Fire','Water','Psychic'],'ecard2-150':['Grass','Lightning','Fire'],'ecard3-145':['Grass','Water','Psychic'],'ecard3-146':['Fire','Lightning','Fighting'],'ecard3-147':['Grass','Fire','Psychic'],'ecard3-148':['Grass','Fire','Fighting'],'ecard3-149':['Fire','Water','Lightning'],'ecard3-150':['Water','Lightning','Fighting']}[target.cardId];
         if(crystal?.includes(card.subtype))target.typeOverride={type:card.subtype,expiresTurn:state.turnNumber};
         if(['ecard2-10','ecard2-H8','ecard2-37','ecard2-H25'].includes(target.cardId)&&
            ((['ecard2-10','ecard2-H8'].includes(target.cardId)&&card.subtype==='Fire')||(['ecard2-37','ecard2-H25'].includes(target.cardId)&&card.subtype==='Water'))){
@@ -4467,7 +4468,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
     if(matched.type==='legendBench'){
       const first=s.hand[matched.handIndex],second=s.hand[matched.secondHandIndex];
-      const pairs={'hgss1-111':'hgss1-112','hgss1-113':'hgss1-114','hgss2-90':'hgss2-91','hgss2-92':'hgss2-93','hgss2-94':'hgss2-95','hgss3-87':'hgss3-88','hgss3-89':'hgss3-90','hgss4-99':'hgss4-100','hgss4-101':'hgss4-102'};const required=pairs[first?.cardId]||null;
+      const pairs={'hgss1-111':'hgss1-112','hgss1-113':'hgss1-114','hgss2-90':'hgss2-91','hgss2-92':'hgss2-93','hgss2-94':'hgss2-95','hgss3-87':'hgss3-88','hgss3-89':'hgss3-90','hgss4-99':'hgss4-100','me55c-99':'me55c-100','hgss4-101':'hgss4-102'};const required=pairs[first?.cardId]||null;
       if(!required||second?.cardId!==required||emptyBenchSlots(s).indexOf(matched.benchIndex)<0)throw new Error('Both matching LEGEND halves must be in hand.');
       for(const i of [matched.handIndex,matched.secondHandIndex].sort((a,b)=>b-a))s.hand.splice(i,1);
       const placed=makePokemonSlot(first.cardId,s.turnCount,first.uid);placed.stack=[first.cardId,second.cardId];placed.legendHalfUids=[first.uid,second.uid];

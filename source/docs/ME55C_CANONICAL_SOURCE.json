@@ -1,0 +1,27 @@
+{
+  "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/master/cards/en/me55c.json",
+  "upstreamBlobSHA": "b292ddb34fd9f7f33d7208c357914b1d654cc7f1",
+  "printedTotal": 30,
+  "registered": 27,
+  "localMappingSHA256": "ef8af838132dd108b6a5b77349a57b83691e4620eec3e82afd391a6fbe3af4e0",
+  "unregistered": [
+    {
+      "id": "me55c-11g",
+      "name": "Genesect-EX",
+      "reason": "original bw10-11 gated: Red Signal needs physical Plasma Energy attach trigger"
+    },
+    {
+      "id": "me55c-106m",
+      "name": "M Gardevoir-EX",
+      "reason": "matching Brilliant Arrow original absent from registered catalogue"
+    },
+    {
+      "id": "me55c-41",
+      "name": "Greninja BREAK",
+      "reason": "matching Giant Water Shuriken original absent from registered catalogue"
+    }
+  ],
+  "notes": [
+    "Historical clone mapping checked against upstream names, HP, cost and printed attacks. Upstream incorrectly classifies Erika’s Jigglypuff as Trainer; original Pokémon classification used. Metagross retains historical δ suffix. Null retreat values correspond to original zero retreat. Legacy print text and battle adaptations retained. Set date inherited from main anniversary set."
+  ]
+}
