@@ -24,7 +24,7 @@ function verifyLiveExpert(n,old){
    assert.ok(n.strength.earlyPressure>old.strength.earlyPressure);
  }
 
- assert.ok(n.strength.prizeAdjustedPeakPressure>=old.strength.prizeAdjustedPeakPressure);
+ assert.ok(n.strength.prizeAdjustedPeakPressure>=old.strength.prizeAdjustedPeakPressure,`Expert pressure regression: ${JSON.stringify({options:n.options,anchorId:n.anchorId,selected:n.strength,baseline:old.strength,comparison:n.comparison})}`);
  assert.ok(n.cards.filter(id=>id===n.anchorId).length>=2);
  if(n.anchorId===old.anchorId){for(const id of new Set(old.cards.filter(id=>C.cardById(id).specialEnergy)))assert.ok(n.cards.filter(c=>c===id).length>=old.cards.filter(c=>c===id).length);}
  assert.equal(n.comparison.accepted,O.preferTierRoster('Expert',n.comparison.first,n.comparison.alternative));
@@ -53,3 +53,17 @@ test('live Expert acceptance rejects a lost setup or core investment',()=>{
  for(const patch of [{setup:{...n.setup,reliableEarlySlots:0}},{strength:{...n.strength,basicSlots:0}},{strength:{...n.strength,peakPressure:0}},{anchorId:'base1-58'},{cards:n.cards.filter(id=>id!==n.anchorId)},{comparison:{...n.comparison,accepted:!n.comparison.accepted}}])assert.throws(()=>verifyLiveExpert({...n,...patch},old));
 });
 test('narrow Expert and Basic-only filters remain legal and use shared tactics',()=>{const r=O.generate({type:'Water',sets:['base1','base2','base3'],basicOnly:true,seed:17,difficulty:'Expert'});assert.ok(r.ok,r.error);assert.ok(C.validateDeck(r.cards).ok);assert.equal(r.rosterComparison,undefined);assert.ok(r.cards.every(id=>C.cardById(id).kind!=='pokemon'||C.cardById(id).stage==='Basic'));assert.equal(r.tacticalDifficulty,'Expert');});
+
+// 0.69.913 completed Ascended Heroes. With all CI-generated historical sets,
+// the first alternative had a higher score but was still rejected by the
+// existing Expert acceptance policy. This must trigger a cohort retry.
+test('Expert cohort fallback retries any rejected alternative, including a near-tied higher score',()=>{
+ const first={score:91.52,basicSlots:7,readySlots:4,earlyPressure:10,naturalTwoBasicChance:.53,reliableEarlySlots:3,peakPressure:69.57,prizeAdjustedPeakPressure:43.15};
+ const rejected={...first,score:95.54,readySlots:3,earlyPressure:8.05,peakPressure:63.28};
+ const accepted={...first,score:97.65,peakPressure:81.82,prizeAdjustedPeakPressure:57.85};
+ assert.equal(O.preferTierRoster('Expert',first,rejected),false);
+ assert.equal(O.shouldDiversifyExpertRoster(first,rejected),true);
+ assert.equal(O.shouldDiversifyExpertRoster(first,null),true);
+ assert.equal(O.preferTierRoster('Expert',first,accepted),true);
+ assert.equal(O.shouldDiversifyExpertRoster(first,accepted),false);
+});

@@ -118,6 +118,12 @@
    if(level==='Beginner')return alternative.score<=first.score-5&&alternative.peakPressure<=first.peakPressure;
    return preferRoster(first,alternative);
  }
+ // The fallback must run whenever the normal Expert alternative loses the
+ // actual acceptance comparison (not just when its total score is lower).
+ // A slightly higher score can still be a rejected, weaker-pressure roster.
+ function shouldDiversifyExpertRoster(first,alternative){
+   return !preferTierRoster('Expert',first,alternative);
+ }
  // Natural opening-hand pressure from the first one/two Basic Zone units.
  // Classic supplies 240 shuffled, balanced Energy outside the 30-card deck.
  // Printed-cost proxy, not a simulation of setup, effects or turns.
@@ -188,11 +194,11 @@
      if(alternative.ok&&comparisonSets)alternative={...alternative,sets:result.sets.slice()};
      if(middle&&!alternative.ok)alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+209459)>>>0});
      let second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
-     // If the second full-pool Expert build is substantially weaker, diversify
-     // up to two candidates by holding out recent official release cohorts in
-     // the comparison pool, including during an incomplete expansion.
+     // If the second Expert build is rejected by the actual selection rule,
+     // diversify up to two candidates by holding out recent official release
+     // cohorts in the comparison pool, including during an incomplete set.
      // Keep the same acceptance rule, type, user filters and reported scope.
-     if(policy.difficulty==='Expert'&&(!second||second.score<first.score-5)){
+     if(policy.difficulty==='Expert'&&shouldDiversifyExpertRoster(first,second)){
        const diverseBase=comparisonSets||result.sets;
        const official=classic.SETS.filter(s=>diverseBase.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
        const dates=[...new Set(official.map(s=>s.releaseDate))].slice(0,2);
@@ -316,5 +322,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,openingReadiness,preferReadyRoster};
 });

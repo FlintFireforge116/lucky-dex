@@ -1,0 +1,7 @@
+# v0.69.913 — Expert cohort fallback repair
+
+GitHub Actions run 47330298555 failed twice at the same historical Expert Fire seed 257 live regression. The source preflight passed because several historical set assets are generated only by Gradle. The successful 912 APK provided the generated historical catalogue files for local reproduction; 913's own Ascended Heroes, core and effects remained intact. No historical asset extracted from the APK is included in this patch.
+
+The reproduced initial roster had 91.52 overall score and 43.15 prize-adjusted peak pressure. The normal alternative scored 95.54 overall, but was rejected under the existing acceptance rule. The fallback incorrectly ran only when the alternative score was more than five points lower, leaving a deck below the saved 43.48 floor. Run the existing bounded cohort fallback whenever the ordinary alternative is rejected instead. The selected legal candidate then scored 97.65 overall and 57.85 adjusted pressure. Preserve all acceptance rules and the selected type, theme, rarity, and set scope. Do not change historical calibration or card effects.
+
+The added focused regression verifies the retry predicate for the exact rejected score pair, missing alternatives and acceptable alternatives. The live assertion now prints all candidate and baseline strength metrics if it ever fails again. Existing Gradle and CI test gates are retained.
