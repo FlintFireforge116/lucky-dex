@@ -7244,3 +7244,6 @@ PHANTASMAL FLAMES — me2 complete (v0.69.906)
 
 ASCENDED HEROES — me2pt5 stage 1 (v0.69.907)
 103/295 exact reprints registered. See docs/ME2PT5_STAGE1_REUSE.md and docs/ME2PT5_CANONICAL_SOURCE.json for pinned source, identity, verified original-print mapping and deferred candidates. Reuse existing audited mechanics only after exact printed-rule and local metadata comparison; screen original print IDs for identity-specific runtime hooks before cloning. Preserve separate ownership and art, shared name-copy cap and modern Mega rules. For smoke tests reuse original fixture prerequisites but execute the new print, never the source print. Standalone generation locked until complete. Maintain all previous CI gates.
+
+ASCENDED HEROES — me2pt5 stage 2 (v0.69.908)
+54 additional prints, 157/295 enabled. See docs/ME2PT5_STAGE2_REUSE.md and canonical row hashes. Use the shared compiler for new cards and retain the exact reprint path for stage-one cards. Modern Mega ex cards award three Prizes and do not invoke XY Mega evolution timing. Preserve typed Energy requirements and physical discard identity. Set-only deck generation remains gated. Keep all existing CI checks and add stage-two outcome tests.

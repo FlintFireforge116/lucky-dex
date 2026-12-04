@@ -1,5 +1,483 @@
 [
   {
+    "id": "me2pt5-1",
+    "number": "1",
+    "name": "Erika's Oddish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-1/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-1/large",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-2",
+    "number": "2",
+    "name": "Erika's Gloom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-2/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-2/large",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Erika's Oddish",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poison Spray",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-3",
+    "number": "3",
+    "name": "Erika's Vileplume ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-3/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-3/large",
+    "hp": 310,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Erika's Gloom",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bloom Powder",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Your opponent's Active Pokémon is now Asleep and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lovely Fragrance",
+        "text": "Once during your turn, you may use this Ability. Heal 30 damage from each of your Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-4",
+    "number": "4",
+    "name": "Erika's Bellsprout",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-4/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-4/large",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vine Slap",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-5",
+    "number": "5",
+    "name": "Erika's Weepinbell",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-5/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-5/large",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Erika's Bellsprout",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Melt",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Leafy Cyclone",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-6",
+    "number": "6",
+    "name": "Erika's Victreebel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-6/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-6/large",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Erika's Weepinbell",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flower Garden Rondo",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each of your Erika's Pokémon in play."
+      },
+      {
+        "name": "Solar Beam",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-7",
+    "number": "7",
+    "name": "Erika's Tangela",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-7/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-7/large",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bind",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gathering of Blossoms",
+        "text": "Once during your turn, you may use this Ability. Search your deck for an Erika's Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-8",
+    "number": "8",
+    "name": "Chikorita",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-8/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-8/large",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 20 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Seed Bomb",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-9",
+    "number": "9",
+    "name": "Bayleef",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-9/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-9/large",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Chikorita",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Leaf Step",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-10",
+    "number": "10",
+    "name": "Mega Meganium ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-10/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-10/large",
+    "hp": 360,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Bayleef",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giant Bouquet",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70+",
+        "text": "This attack does 50 more damage for each Grass Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-11",
+    "number": "11",
+    "name": "Wurmple",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-11/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-11/large",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bug Bite",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-14",
+    "number": "14",
+    "name": "Cascoon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-14/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-14/large",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Wurmple",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Trading Places",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-16",
+    "number": "16",
+    "name": "Budew",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-16/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-16/large",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Itchy Pollen",
+        "cost": [],
+        "damage": "10",
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-17",
     "number": "17",
     "name": "Grubbin",
@@ -107,6 +585,111 @@
     ]
   },
   {
+    "id": "me2pt5-20",
+    "number": "20",
+    "name": "Charmander",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-20/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-20/large",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Claws",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-21",
+    "number": "21",
+    "name": "Charmeleon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-21/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-21/large",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmander",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Heat Blast",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-22",
+    "number": "22",
+    "name": "Mega Charizard Y ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-22/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-22/large",
+    "hp": 360,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Explosion Y",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-23",
     "number": "23",
     "name": "Ethan's Slugma",
@@ -135,6 +718,40 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-25",
+    "number": "25",
+    "name": "Entei",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-25/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-25/large",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flare Fall",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "30+",
+        "text": "If you have at least 4 Fire Energy in play, this attack does 90 more damage."
       }
     ],
     "abilities": []
@@ -181,6 +798,195 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "me2pt5-27",
+    "number": "27",
+    "name": "Numel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-27/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-27/large",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incandescent Body",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Burned.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-28",
+    "number": "28",
+    "name": "Camerupt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-28/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-28/large",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Numel",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Roasting Burn",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "110",
+        "text": "If your opponent's Active Pokémon isn't Burned, this attack does nothing."
+      },
+      {
+        "name": "Power Stomp",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-29",
+    "number": "29",
+    "name": "Tepig",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-29/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-29/large",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Steady Firebreathing",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-30",
+    "number": "30",
+    "name": "Pignite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-30/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-30/large",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Tepig",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Super Singe",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": "Your opponent's Active Pokémon is now Burned."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-31",
+    "number": "31",
+    "name": "Mega Emboar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-31/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-31/large",
+    "hp": 380,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Pignite",
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crimson Blast",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "320",
+        "text": "This Pokémon also does 60 damage to itself."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "me2pt5-32",
@@ -471,6 +1277,111 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-41",
+    "number": "41",
+    "name": "Totodile",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-41/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-41/large",
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slight Intrusion",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "40",
+        "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-42",
+    "number": "42",
+    "name": "Croconaw",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-42/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-42/large",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Totodile",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crunch",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-43",
+    "number": "43",
+    "name": "Mega Feraligatr ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-43/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-43/large",
+    "hp": 370,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Croconaw",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mortal Crunch",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "200+",
+        "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 200 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-44",
     "number": "44",
     "name": "Sneasel",
@@ -550,6 +1461,519 @@
         ],
         "damage": "70",
         "text": "Discard all Energy from this Pokémon. Your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-46",
+    "number": "46",
+    "name": "Snorunt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-46/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-46/large",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Chilly",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-47",
+    "number": "47",
+    "name": "Mega Froslass ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-47/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-47/large",
+    "hp": 310,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Snorunt",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Resentful Refrain",
+        "cost": [
+          "Water"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each card in your opponent's hand."
+      },
+      {
+        "name": "Absolute Snow",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-48",
+    "number": "48",
+    "name": "Regice ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-48/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-48/large",
+    "hp": 230,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Regi Charge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Attach up to 2 Basic Water Energy cards from your discard pile to this Pokémon."
+      },
+      {
+        "name": "Ice Prison",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": "Discard 2 Energy from this Pokémon, and your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-49",
+    "number": "49",
+    "name": "N's Vanillite",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-49/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-49/large",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Icy Snow",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-50",
+    "number": "50",
+    "name": "N's Vanillish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-50/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-50/large",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "N's Vanillite",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flop",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Sheer Cold",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-52",
+    "number": "52",
+    "name": "Snom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-52/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-52/large",
+    "hp": 50,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Icicle",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-54",
+    "number": "54",
+    "name": "Glastrier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-54/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-54/large",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ice Shot",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20",
+        "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Frosty Typhoon",
+        "cost": [
+          "Water",
+          "Water",
+          "Water"
+        ],
+        "damage": "130",
+        "text": "During your next turn, this Pokémon can't use Frosty Typhoon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-55",
+    "number": "55",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-55/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-55/large",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tail Smack",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Tiny Bolt",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-56",
+    "number": "56",
+    "name": "Raichu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-56/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-56/large",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Pikachu",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Quick Blow",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 50 more damage."
+      },
+      {
+        "name": "Strong Volt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Discard a Lightning Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-58",
+    "number": "58",
+    "name": "Voltorb ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-58/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-58/large",
+    "hp": 170,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hundred-Hitting Ball",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "Flip a coin until you get tails. This attack does 100 more damage for each heads."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-59",
+    "number": "59",
+    "name": "Tynamo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-59/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-59/large",
+    "hp": 40,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hold Still",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-60",
+    "number": "60",
+    "name": "Eelektrik",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-60/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-60/large",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Tynamo",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electric Ball",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dynamotor",
+        "text": "Once during your turn, you may attach a Basic Lightning Energy card from your discard pile to 1 of your Benched Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-63",
+    "number": "63",
+    "name": "Helioptile",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-63/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-63/large",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Zap Kick",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
       }
     ],
     "abilities": []
@@ -784,6 +2208,51 @@
     ]
   },
   {
+    "id": "me2pt5-73",
+    "number": "73",
+    "name": "Miraidon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-73/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-73/large",
+    "hp": 220,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slashing Claw",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Hadron Spark",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 120 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-74",
     "number": "74",
     "name": "Clefairy",
@@ -906,6 +2375,39 @@
     ]
   },
   {
+    "id": "me2pt5-77",
+    "number": "77",
+    "name": "Team Rocket's Exeggcute",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-77/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-77/large",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Focused Wish",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-79",
     "number": "79",
     "name": "Team Rocket's Mewtwo ex",
@@ -1011,6 +2513,81 @@
         ],
         "damage": "30",
         "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-83",
+    "number": "83",
+    "name": "Marill",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-83/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-83/large",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hide",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      },
+      {
+        "name": "Flop",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-85",
+    "number": "85",
+    "name": "Misdreavus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-85/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-85/large",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Ascension",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
       }
     ],
     "abilities": []
@@ -2669,6 +4246,117 @@
     ]
   },
   {
+    "id": "me2pt5-218",
+    "number": "218",
+    "name": "Erika's Tangela",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-218/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-218/large",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bind",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gathering of Blossoms",
+        "text": "Once during your turn, you may use this Ability. Search your deck for an Erika's Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-221",
+    "number": "221",
+    "name": "Budew",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-221/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-221/large",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Itchy Pollen",
+        "cost": [],
+        "damage": "10",
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-223",
+    "number": "223",
+    "name": "Numel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-223/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-223/large",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incandescent Body",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Burned.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-224",
     "number": "224",
     "name": "Salazzle",
@@ -2741,6 +4429,39 @@
         ],
         "damage": "10+",
         "text": "Flip a coin. If heads, this attack does 10 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-227",
+    "number": "227",
+    "name": "Snorunt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-227/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-227/large",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Chilly",
+        "cost": [
+          "Water"
+        ],
+        "damage": "10",
+        "text": ""
       }
     ],
     "abilities": []
@@ -2860,6 +4581,81 @@
         ],
         "damage": "10+",
         "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-232",
+    "number": "232",
+    "name": "Marill",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-232/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-232/large",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hide",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      },
+      {
+        "name": "Flop",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-233",
+    "number": "233",
+    "name": "Misdreavus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-233/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-233/large",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Ascension",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
       }
     ],
     "abilities": []
@@ -3215,6 +5011,51 @@
     ]
   },
   {
+    "id": "me2pt5-265",
+    "number": "265",
+    "name": "Mega Froslass ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "MEGA_ATTACK_RARE",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-265/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-265/large",
+    "hp": 310,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Snorunt",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Resentful Refrain",
+        "cost": [
+          "Water"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each card in your opponent's hand."
+      },
+      {
+        "name": "Absolute Snow",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "name": "Mega Diancie ex",
     "kind": "pokemon",
     "subtypes": [
@@ -3255,6 +5096,162 @@
     "number": "267",
     "image": "https://images.scrydex.com/pokemon/me2pt5-267/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-267/large"
+  },
+  {
+    "id": "me2pt5-272",
+    "number": "272",
+    "name": "Mega Meganium ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-272/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-272/large",
+    "hp": 360,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Bayleef",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giant Bouquet",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70+",
+        "text": "This attack does 50 more damage for each Grass Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-273",
+    "number": "273",
+    "name": "Mega Emboar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-273/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-273/large",
+    "hp": 380,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Pignite",
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crimson Blast",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "320",
+        "text": "This Pokémon also does 60 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-274",
+    "number": "274",
+    "name": "Mega Feraligatr ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-274/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-274/large",
+    "hp": 370,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Croconaw",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mortal Crunch",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "200+",
+        "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 200 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-275",
+    "number": "275",
+    "name": "Mega Froslass ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-275/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-275/large",
+    "hp": 310,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Snorunt",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Resentful Refrain",
+        "cost": [
+          "Water"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each card in your opponent's hand."
+      },
+      {
+        "name": "Absolute Snow",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "me2pt5-279",
@@ -3611,5 +5608,42 @@
       "You can use this card only if you discard another card from your hand.  Draw cards until you have 6 cards in your hand.",
       "You may play only 1 Supporter card during your turn."
     ]
+  },
+  {
+    "id": "me2pt5-294",
+    "number": "294",
+    "name": "Mega Charizard Y ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Mega Hyper Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-294/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-294/large",
+    "hp": 360,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Explosion Y",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
   }
 ]
