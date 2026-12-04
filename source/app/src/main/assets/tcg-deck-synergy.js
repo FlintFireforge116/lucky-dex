@@ -413,6 +413,7 @@
    // Only single, unconditional, typed Stadium actions: no cost, choice,
    // timing or stateful filter inference. Match the actual roster, not Zone.
    const action=e.type==='stadiumAction'?e.effect:null;
+   if(action?.type==='benchFromDeck'&&action.me5FossilQuarry===true)return {fossilSearch:action.filter};
    if(action&&!action.condition&&action.filter&&Object.keys(action.filter).length&&Object.keys(action.filter).every(k=>staticSearchKeys.has(k))&&
      ((action.type==='heal'&&action.target==='selfAll'&&Number(action.amount)>0)||
       (['searchChosen','benchFromDeck'].includes(action.type)&&(!action.source||action.source==='deck')&&action.filter.kind==='pokemon')))return {filter:action.filter};
@@ -442,6 +443,7 @@
    const species=fx.spiritLinkSpecies(card);
    return (!species||mons.some(p=>fx.spiritLinkEvolution(card,p)))&&mons.some(p=>fx.usefulToolRecipient(card,p)&&(!req.filter||fx.matchesFilter(p,req.filter)));
   }
+  if(req.fossilSearch)return trainers.some(t=>t.effect?.type==='playFossil'&&fx.matchesFilter(t,req.fossilSearch));
   if(req.grandTree)return mons.some(mid=>mid.stage==='Stage 1'&&mons.some(base=>base.stage==='Basic'&&mid.evolvesFrom===base.name));
   if(req.blocks==='tools')return !trainers.some(t=>toolKinds.has(t.trainerType))&&!ctx.toolPayoffs?.size&&!mons.some(p=>metadata(p).requiredTrainerNames.some(n=>/Capsule|Tool|Spirit Link/i.test(n)));
   if(req.blocks==='specialEnergy')return !(ctx.selectedEnergy||[]).some(e=>e.specialEnergy)&&!ctx.specialEnergyPayoffs?.size&&!ctx.specialEnergySearches?.size;
@@ -689,6 +691,9 @@
    if(/\battach\b[^.]{0,65}\benergy\b/i.test(printed))roles.add('energy');
    if(/\bopponent\b[^.]{0,55}\b(?:discard|shuffle|can't play|cannot play)\b/i.test(printed))roles.add('disruption');
    for(const type of TYPES){
+    // A Fossil enters play AS a Colorless Basic; it does not need another
+    // Colorless Pokémon in the deck. Preserve genuine typed effect metadata.
+    if(type==='Colorless'&&card.effect?.type==='playFossil')continue;
     const r=new RegExp(`\\b${type} (?:Energy|Pok[eé]mon)\\b`,'i');
     if(r.test(texts)&&!(/opponent(?:'s|s)?[^.]{0,45}\b(?:Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal)\b/i.test(texts)))energyTypes.add(type);
    }

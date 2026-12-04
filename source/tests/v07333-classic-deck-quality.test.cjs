@@ -269,3 +269,43 @@ test('151 complete catalogue supports standalone and mixed decks',()=>{
  assert.deepEqual(decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes,[]);
  assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)));
 });
+
+// 0.69.931: playing a Fossil AS a Basic Colorless Pokémon is not a
+// Colorless roster requirement. The actual matching evolution line must
+// remain intact; a symmetric Fossil search requires a friendly target.
+test('Pitch Black Fossil roots do not require Colorless attackers and Quarry requires a physical Antique Item',()=>{
+ const armor=classic.cardById('me5-72'),skull=classic.cardById('me5-73'),quarry=classic.cardById('me5-76');
+ for(const [root,mid,top,zone] of [[armor,'me5-61','me5-62','Metal'],[skull,'me5-44','me5-45','Fighting']]){
+  const mons=[classic.cardById(mid),classic.cardById(top)];
+  const ctx=synergy.context([root,...mons],[zone]);
+  assert.ok(!ctx.types.has('Colorless'));
+  assert.ok(!synergy.metadata(root).energyTypes.includes('Colorless'));
+  assert.ok(Number.isFinite(synergy.trainerScore(root,ctx)));
+  assert.ok(Number.isFinite(synergy.trainerScore(quarry,ctx)));
+  assert.equal(synergy.trainerScore(quarry,synergy.context(mons,[zone])),-Infinity);
+ }
+ const historical=classic.cardById('me3-68');
+ assert.ok(Number.isFinite(synergy.trainerScore(quarry,synergy.context([historical],['Fighting']))));
+ assert.equal(synergy.trainerScore(quarry,synergy.context([classic.cardById('base3-62')],['Fighting'])),-Infinity);
+ const owned=ownedFor('me5');
+ for(const [style,randomSeed] of [['competitive',3],['random',24]]){
+  const result=builder.buildDeck(owned,{sets:['me5'],style,randomSeed});
+  assertDeckQuality(result,owned,'Pitch Black fossil fix/'+style);
+  const cards=result.cards.map(classic.cardById);
+  if(cards.some(c=>c.id===quarry.id))assert.ok(cards.some(c=>c.effect?.type==='playFossil'&&c.name.includes('Antique')));
+  for(const root of [armor,skull])if(cards.some(c=>c.id===root.id))assert.ok(cards.some(c=>c.evolvesFrom===root.name));
+ }
+ const cpu=require('../app/src/main/assets/tcg-classic-opponents.js');
+ for(const [root,type] of [[armor,'Metal'],[skull,'Fighting']]){
+  for(const style of ['competitive','random']){
+   const focused=builder.buildDeck(owned,{sets:['me5'],types:[type],style,randomSeed:3,focusCardId:root.id});
+   assertDeckQuality(focused,owned,root.name+'/'+style);
+   assert.ok(focused.cards.includes(root.id));
+   assert.ok(focused.cards.some(id=>classic.cardById(id).evolvesFrom===root.name));
+  }
+  for(const difficulty of ['Beginner','Intermediate','Advanced','Expert']){
+   const generated=cpu.generate({sets:['me5'],type,seed:23,difficulty});
+   assertDeckQuality(generated,owned,root.name+'/CPU/'+difficulty);
+  }
+ }
+});
