@@ -1400,6 +1400,45 @@
     "abilities": []
   },
   {
+    "id": "me4-38",
+    "number": "38",
+    "image": "https://images.scrydex.com/pokemon/me4-38/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-38/large",
+    "name": "Phantump",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mumble",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spiteful Evolution",
+        "text": "Once during your turn, you may use this Ability. Choose a card in your hand that evolves from this Pokémon and put it onto this Pokémon to evolve it. If you do, place 2 damage counters on the Pokémon you evolved in this way. You can't use this Ability during your first turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-39",
     "number": "39",
     "image": "https://images.scrydex.com/pokemon/me4-39/small",
@@ -2286,6 +2325,48 @@
     "abilities": []
   },
   {
+    "id": "me4-64",
+    "number": "64",
+    "image": "https://images.scrydex.com/pokemon/me4-64/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-64/large",
+    "name": "Cobalion ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 210,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Power Tackle",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Metal Road",
+        "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may use this Ability. Move any amount of Metal Energy from your other Pokémon to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-65",
     "number": "65",
     "image": "https://images.scrydex.com/pokemon/me4-65/small",
@@ -2428,6 +2509,47 @@
         ],
         "damage": "",
         "text": "Choose 1 of your opponent's Pokémon and flip a coin for each of your Pokémon in play that has \"Tauros\" in its name. This attack does 50 damage to the chosen Pokémon for each heads. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-71",
+    "number": "71",
+    "image": "https://images.scrydex.com/pokemon/me4-71/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-71/large",
+    "name": "Watchog",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Patrat",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Snap Inspection",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. If any of them are heads, your opponent reveals their hand. For each heads, choose a card you find there and shuffle it into your opponent's deck."
+      },
+      {
+        "name": "Low Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
       }
     ],
     "abilities": []
@@ -3024,6 +3146,47 @@
     "abilities": []
   },
   {
+    "id": "me4-97",
+    "number": "97",
+    "image": "https://images.scrydex.com/pokemon/me4-97/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-97/large",
+    "name": "Watchog",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Patrat",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Snap Inspection",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. If any of them are heads, your opponent reveals their hand. For each heads, choose a card you find there and shuffle it into your opponent's deck."
+      },
+      {
+        "name": "Low Kick",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-98",
     "number": "98",
     "image": "https://images.scrydex.com/pokemon/me4-98/small",
@@ -3232,6 +3395,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me4-103",
+    "number": "103",
+    "image": "https://images.scrydex.com/pokemon/me4-103/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-103/large",
+    "name": "Cobalion ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 210,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Power Tackle",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Metal Road",
+        "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may use this Ability. Move any amount of Metal Energy from your other Pokémon to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me4-104",
