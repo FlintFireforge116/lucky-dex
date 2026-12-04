@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7917
-        versionName '0.69.917'
+        versionCode 7918
+        versionName '0.69.918'
     }
 
     signingConfigs {
@@ -2278,4 +2278,17 @@ tasks.register('smokePerfectOrderForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPerfectOrderStage1ForApk'), tasks.named('smokePerfectOrderForApk')
+}
+
+// Chaos Rising stage 1 — shared effects and independent print identity.
+tasks.register('auditChaosRisingStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07918-chaos-rising-stage1.test.cjs'
+}
+tasks.register('smokeChaosRisingForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'me4', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditChaosRisingStage1ForApk'), tasks.named('smokeChaosRisingForApk')
 }
