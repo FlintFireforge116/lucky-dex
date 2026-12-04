@@ -226,6 +226,47 @@
     "abilities": []
   },
   {
+    "id": "me4-7",
+    "number": "7",
+    "image": "https://images.scrydex.com/pokemon/me4-7/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-7/large",
+    "name": "Chesnaught",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 180,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Quilladin",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Impound",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Needly Armor",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon for each Grass Energy attached to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-8",
     "number": "8",
     "image": "https://images.scrydex.com/pokemon/me4-8/small",
@@ -2008,6 +2049,47 @@
     "abilities": []
   },
   {
+    "id": "me4-57",
+    "number": "57",
+    "image": "https://images.scrydex.com/pokemon/me4-57/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-57/large",
+    "name": "Garbodor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Trubbish",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sludge Bomb",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gloomy Garbage",
+        "text": "Attacks used by your opponent's Active Pokémon that has a Pokémon Tool attached do 20 less damage (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-58",
     "number": "58",
     "image": "https://images.scrydex.com/pokemon/me4-58/small",
@@ -2121,6 +2203,50 @@
         ],
         "damage": "70",
         "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-61",
+    "number": "61",
+    "image": "https://images.scrydex.com/pokemon/me4-61/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-61/large",
+    "name": "Metagross",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 180,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Metang",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bounce Back",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "60",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      {
+        "name": "Metallic Hammer",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "150+",
+        "text": "You may discard 3 Metal Energy from this Pokémon and have this attack do 150 more damage."
       }
     ],
     "abilities": []
@@ -2273,6 +2399,40 @@
     "abilities": []
   },
   {
+    "id": "me4-69",
+    "number": "69",
+    "image": "https://images.scrydex.com/pokemon/me4-69/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-69/large",
+    "name": "Tauros",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Target Together",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Pokémon and flip a coin for each of your Pokémon in play that has \"Tauros\" in its name. This attack does 50 damage to the chosen Pokémon for each heads. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-72",
     "number": "72",
     "image": "https://images.scrydex.com/pokemon/me4-72/small",
@@ -2376,6 +2536,21 @@
     ]
   },
   {
+    "id": "me4-78",
+    "number": "78",
+    "image": "https://images.scrydex.com/pokemon/me4-78/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-78/large",
+    "name": "Great Haul Net",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Choose 1 or both:\n• Shuffle up to 3 Water Pokémon from your discard pile into your deck.\n• Shuffle up to 3 Basic Water Energy cards from your discard pile into your deck."
+    ]
+  },
+  {
     "id": "me4-79",
     "number": "79",
     "image": "https://images.scrydex.com/pokemon/me4-79/small",
@@ -2403,6 +2578,21 @@
     "rarity": "Uncommon",
     "rules": [
       "Once during each player's turn, that player may discard 2 cards from their hand in order to draw a card."
+    ]
+  },
+  {
+    "id": "me4-81",
+    "number": "81",
+    "image": "https://images.scrydex.com/pokemon/me4-81/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-81/large",
+    "name": "Roxie's Performance",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "During your opponent's next turn, their Poisoned Pokémon can't retreat. (This includes newly Poisoned Pokémon.)"
     ]
   },
   {
@@ -2800,6 +2990,40 @@
     "abilities": []
   },
   {
+    "id": "me4-96",
+    "number": "96",
+    "image": "https://images.scrydex.com/pokemon/me4-96/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-96/large",
+    "name": "Tauros",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Target Together",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Choose 1 of your opponent's Pokémon and flip a coin for each of your Pokémon in play that has \"Tauros\" in its name. This attack does 50 damage to the chosen Pokémon for each heads. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-98",
     "number": "98",
     "image": "https://images.scrydex.com/pokemon/me4-98/small",
@@ -3185,6 +3409,21 @@
     ]
   },
   {
+    "id": "me4-112",
+    "number": "112",
+    "image": "https://images.scrydex.com/pokemon/me4-112/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-112/large",
+    "name": "Roxie's Performance",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "During your opponent's next turn, their Poisoned Pokémon can't retreat. (This includes newly Poisoned Pokémon.)"
+    ]
+  },
+  {
     "id": "me4-113",
     "number": "113",
     "image": "https://images.scrydex.com/pokemon/me4-113/small",
@@ -3414,6 +3653,21 @@
     "rarity": "Special Illustration Rare",
     "rules": [
       "Switch your Active Pokémon with 1 of your Benched Pokémon. If you moved a Pokémon ex to your Bench in this way, heal 80 damage from that Pokémon."
+    ]
+  },
+  {
+    "id": "me4-121",
+    "number": "121",
+    "image": "https://images.scrydex.com/pokemon/me4-121/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-121/large",
+    "name": "Roxie's Performance",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "During your opponent's next turn, their Poisoned Pokémon can't retreat. (This includes newly Poisoned Pokémon.)"
     ]
   },
   {
