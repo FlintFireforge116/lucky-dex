@@ -775,6 +775,11 @@
     if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource===ss.active&&meta.source?.side!==side&&meta.attacker&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Fire')&&activeToolsOf(state,onlySource).some(r=>data.cardById(r.cardId)?.effect?.rule==='swsh2BurningScarf')){
       effects.applyEffect({type:'status',target:'opponentActive',status:'burn'},{...effectContext(state,side,{},onlySource)});
     }
+    if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource===ss.active&&meta.source?.attack&&meta.source.side!==side&&meta.attacker&&['Wishiwashi','Wishiwashi ex'].includes(data.cardById(onlySource.cardId)?.name)){
+      for(const source of pokemonOn(ss))if(source.cardId==='me55-22'&&!effects.abilitiesSuppressed(state,side,source,data.cardById)&&!effects.metalGogglesActive(state,meta.source.side,meta.attacker,data.cardById)&&!effects.guardianOfLove(state,meta.source.side,meta.attacker,data.cardById)){
+        effects.applyEffect({type:'placeDamageCounters',target:'eventPokemon',amount:30},{...effectContext(state,side,{},source),isAbility:true,eventData:{target:meta.attacker}});
+      }
+    }
     if(state.format==='classic'&&event==='damagedByAttack'&&Number(meta.damage)>0&&onlySource&&meta.source?.side!==side&&meta.attacker){
       const attacker=meta.attacker,attackerSide=meta.source.side;
       if(!effects.metalGogglesActive(state,attackerSide,attacker,data.cardById)){
@@ -1418,11 +1423,11 @@
     }
     // Fates Collide Mew: Memories of Dawn borrows every friendly Basic
     // Pokémon's printed attacks, retaining each copied attack's own Energy cost.
-    if(state.format==='classic'&&current.id==='xy10-29'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+    if(state.format==='classic'&&(current.id==='xy10-29'||['me55-66','me55-152','me55-158'].includes(current.id))&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
       for(const p of pokemonOn(state.sides[side])){
         const c=data.cardById(p.cardId);
-        if(!c?.battleEnabled||c.stage!=='Basic'||p===slot)continue;
+        if(!c?.battleEnabled||p===slot||(current.id==='xy10-29'?c.stage!=='Basic':!state.sides[side].bench.includes(p)))continue;
         for(const [attackIndex,attack] of (c.attacks||[]).entries()){
           const key=c.id+':'+attackIndex;if(seen.has(key))continue;
           seen.add(key);out.push({cardId:c.id,attackIndex,attack,borrowed:true});
