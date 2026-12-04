@@ -124,6 +124,38 @@
  function shouldDiversifyExpertRoster(first,alternative){
    return !preferTierRoster('Expert',first,alternative);
  }
+ // For broad, unrestricted Expert decks, avoid stopping at a high-HP roster
+ // whose best repeatable attack has very low pressure per Prize exposed.
+ // This is a soft search target, not a legality rule or a hard-coded deck.
+ const EXPERT_PRESSURE_TARGET=45;
+ function needsExpertPressureSearch(first,alternative){
+   const selected=preferTierRoster('Expert',first,alternative)?alternative:first;
+   return selected.prizeAdjustedPeakPressure<EXPERT_PRESSURE_TARGET;
+ }
+ function preferExpertPressureCandidate(first,current,candidate){
+   if(!candidate||!preferTierRoster('Expert',first,candidate))return false;
+   const selected=preferTierRoster('Expert',first,current)?current:first;
+   // Do not trade away the initial roster's setup/core resilience to reach
+   // the target, or replace a legal stronger-pressure roster with a weaker one.
+   return candidate.basicSlots>=first.basicSlots&&
+     candidate.reliableEarlySlots>=Math.max(2,first.reliableEarlySlots-1)&&
+     candidate.naturalTwoBasicChance>=first.naturalTwoBasicChance-.02&&
+     candidate.readySlots>=Math.min(first.readySlots,2)&&
+     candidate.score>=selected.score-2&&
+     candidate.prizeAdjustedPeakPressure>selected.prizeAdjustedPeakPressure;
+ }
+ // A lazy bounded search: each trial returns a real legal candidate, or null.
+ // Stop once the selected roster reaches the soft target; preserve the
+ // ordinary candidate if none of the attempts offers a genuine improvement.
+ function improveExpertPressure(first,alternative,trials){
+   let best=alternative;
+   for(const trial of trials){
+     if(!needsExpertPressureSearch(first,best?.strength))break;
+     const candidate=trial();
+     if(preferExpertPressureCandidate(first,best?.strength,candidate?.strength))best=candidate;
+   }
+   return best;
+ }
  // Natural opening-hand pressure from the first one/two Basic Zone units.
  // Classic supplies 240 shuffled, balanced Energy outside the 30-card deck.
  // Printed-cost proxy, not a simulation of setup, effects or turns.
@@ -198,21 +230,45 @@
      // diversify up to two candidates by holding out recent official release
      // cohorts in the comparison pool, including during an incomplete set.
      // Keep the same acceptance rule, type, user filters and reported scope.
-     if(policy.difficulty==='Expert'&&shouldDiversifyExpertRoster(first,second)){
+     if(policy.difficulty==='Expert'){
        const diverseBase=comparisonSets||result.sets;
        const official=classic.SETS.filter(s=>diverseBase.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
        const dates=[...new Set(official.map(s=>s.releaseDate))].slice(0,2);
        // Hold out complete release cohorts (including simultaneous releases).
-       // Only try the second cohort if the first candidate fails acceptance.
-       for(let count=1;count<=dates.length;count++){
-         const holdout=new Set(official.filter(s=>dates.slice(0,count).includes(s.releaseDate)).map(s=>s.id));
-         const diverseSets=diverseBase.filter(id=>!holdout.has(id));
-         if(diverseSets.length<20)break;
-         const diverse=generateWithPolicy({...options,sets:diverseSets,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
-         const strength=diverse.ok?rosterStrength(diverse.cards,diverse.energyTypes,diverse.selectionReport):null;
-         if(preferTierRoster(policy.difficulty,first,strength)){
-           alternative={...diverse,sets:result.sets.slice()};second=strength;break;
+       // These are subsets of the requested pool, never outside it.
+       const cohorts=dates.map((_,i)=>{
+         const holdout=new Set(official.filter(s=>dates.slice(0,i+1).includes(s.releaseDate)).map(s=>s.id));
+         return diverseBase.filter(id=>!holdout.has(id));
+       }).filter(sets=>sets.length>=20);
+       const candidate=(sets,offset,exclude=[])=>{
+         const deck=generateWithPolicy({...options,sets,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed)||0)+offset)>>>0,excludeArchetypes:[...new Set([...(options.excludeArchetypes||[]),...exclude])]});
+         return deck.ok?{deck:{...deck,sets:result.sets.slice()},strength:rosterStrength(deck.cards,deck.energyTypes,deck.selectionReport)}:null;
+       };
+       // Preserve the previous fallback for rejected alternatives, including
+       // filtered decks; try a new cohort only until the normal rule accepts.
+       let tried=0;
+       if(shouldDiversifyExpertRoster(first,second)){
+         for(const sets of cohorts){
+           tried++;
+           const next=candidate(sets,104729);
+           if(next&&preferTierRoster('Expert',first,next.strength)){
+             alternative=next.deck;second=next.strength;break;
+           }
          }
+       }
+       // A small accepted improvement can still be below the desired Expert
+       // pressure. Use the remaining cohorts and at most three new seeds.
+       // Do not impose a generic damage target on a chosen theme, rarity,
+       // Basic-only deck or narrow/era-restricted pool.
+       const broad=SETS.every(id=>result.sets.includes(id));
+       if(broad&&!result.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any'&&needsExpertPressureSearch(first,second)){
+         const excluded=[result.archetypeKey,alternative.archetypeKey].filter(Boolean);
+         const trials=[...cohorts.slice(tried).map(sets=>()=>candidate(sets,104729)),
+           ()=>candidate(diverseBase,209459,excluded),
+           ()=>candidate(cohorts[0]||diverseBase,314159,excluded),
+           ()=>candidate(cohorts[cohorts.length-1]||diverseBase,419431,excluded)];
+         const best=improveExpertPressure(first,{deck:alternative,strength:second},trials);
+         alternative=best.deck;second=best.strength;
        }
      }
      const readiness=middle?{first:openingReadiness(result.cards,result.energyTypes),alternative:alternative.ok?openingReadiness(alternative.cards,alternative.energyTypes):null}:null;
@@ -322,5 +378,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,openingReadiness,preferReadyRoster};
 });

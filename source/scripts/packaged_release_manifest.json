@@ -1,6 +1,6 @@
 {
   "files": {
-    "app/build.gradle": "087faaf6474f1fd15d02c2ed4452417b60da0cff429f11dc758629240bb7de55",
+    "app/build.gradle": "b1adb603f1a0aec69000f1070088a589245e47f057caf716030d282e07cd5df5",
     "app/src/main/assets/app-v0167.js": "647ec1d7e886557ad6dbcb750d17c2cf133074f79b6a88ec35352b98016ce9e0",
     "app/src/main/assets/index.html": "d2855fa7fe55f93f3a5d4811ac7ead1ca71e0cd7c61cf0dd2f68949e3c2c9ae0",
     "app/src/main/assets/tcg-classic-151.js": "4469471d0bf08313d42940d2ca995cb14f3a53d28016cba2e5a331f5339291fd",
@@ -84,7 +84,7 @@
     "app/src/main/assets/tcg-classic-next-destinies.js": "7e1b2bb27c9c1f383efbb304f127b12abd4b720aacfecd27f2be4ab1d8d90854",
     "app/src/main/assets/tcg-classic-noble-victories.js": "2c322481d4f90ebf48a7b38de61acfb5710faeac0dbf4deb11667a9a3cf42cf8",
     "app/src/main/assets/tcg-classic-obsidian-flames.js": "a68ceffc1468fa1eacde7ec06ead0a62cda3fef3f6fa59f4502c5b22f07bcde7",
-    "app/src/main/assets/tcg-classic-opponents.js": "25cb75f01acc0165dbb3ae529e82e9cf5b57cc33837950630a6b2c47129f20d1",
+    "app/src/main/assets/tcg-classic-opponents.js": "b233bac0b3656d78481f94ccbd6a3f0ff64d410b64bb06173ccc0be6b0a54ba1",
     "app/src/main/assets/tcg-classic-paldea-evolved.js": "71595d70cca3866f75739bf33f26126223fa396b73fc282d31658fc923c5c7b2",
     "app/src/main/assets/tcg-classic-paldean-fates.js": "e28b2ce769469dd0b0db88b1be0cf7571a448dd0753df56e859c0324b1e32feb",
     "app/src/main/assets/tcg-classic-paradox-rift.js": "e439ec68d8081543187623eae3d8bfd385a76c4b8c8800907a56753aa69ef8a0",
@@ -237,6 +237,7 @@
     "docs/DET1_BUILD_COVERAGE.json": "6904544026a3c258483d77d43bbd65235378bd9cd454c53d7d46c80e1e9cdc7e",
     "docs/DET1_CANONICAL_SOURCE.json": "4b76006d618d251bf8cb71d41eed8993fabe481d0e6915acb129ee292b075f98",
     "docs/EXPERT_COHORT_FALLBACK_FIX.md": "33e3d0975821fbf2a97bc367d1abe619848619fceb1e341da0ad79e8524e9422",
+    "docs/EXPERT_PRESSURE_AND_CATALOGUE_ORDER_FIX.md": "11bd8b0a5ef7cfa66bd2bb15b3b42b93aebe0bbf50eb1be16edb4b31f5969790",
     "docs/LUCKYDEX_MASTER_RULES.txt": "25b87ffc9936d7b7107beedbdad20241161082723cddbd026b4b819b1d3fd9b3",
     "docs/ME1_CANONICAL_SOURCE.json": "1b34344a9e5b11b954f69234fd9489028b2a3d1c1789208b99ea872242fe4b72",
     "docs/ME2PT5_CANONICAL_SOURCE.json": "35110a653fc1783d07108d59c67838f78898a1f6f89cac1dfffcbda5754aef73",
@@ -365,7 +366,7 @@
     "scripts/xy11_release_contract.json": "150e19b58408b5171d02a59689c67e8a86ed82172610afcb9d5e682e283a4fa4",
     "scripts/xy12_release_contract.json": "6c045eec63b00ecea371e6645af237e9733663df29d22f0376098bca6f6b38a6",
     "scripts/xy9_release_contract.json": "23db427bf15f1fc274f5df78bfb1de78711a75fc411532a6be9c723a7250ea08",
-    "tests/v07815-expert-opening.test.cjs": "f412f82be4ddc8dd8d0ebda59deef3ddcbc0f248a1b093e771ac7d9c9331363d",
+    "tests/v07815-expert-opening.test.cjs": "7d8825addcfcfcf82be9b9c3791c433b35f2bc5eb47e70624bb5ef2027852239",
     "tests/v07913-ascended-heroes-stage7.test.cjs": "a790436ab8519f0729316c6753a2832612a36ddaa34bfd244a232394b2ff7999"
   },
   "fullPrepare": "prepare-me2pt5.sh",

@@ -67,3 +67,22 @@ test('Expert cohort fallback retries any rejected alternative, including a near-
  assert.equal(O.preferTierRoster('Expert',first,accepted),true);
  assert.equal(O.shouldDiversifyExpertRoster(first,accepted),false);
 });
+
+// Exact rounded strength diagnostics from CI run 47357032135. The first
+// hotfix skipped retries for an ACCEPTED but still low-pressure alternative.
+test('Expert pressure search retries an accepted weak alternative without relaxing selection rules',()=>{
+ const first={score:89.35,basicSlots:7,readySlots:4,earlyPressure:10,naturalTwoBasicChance:.53,reliableEarlySlots:3,peakPressure:69.57,prizeAdjustedPeakPressure:40.16};
+ const second={...first,score:95.54,readySlots:3,earlyPressure:8.05,peakPressure:63.28,prizeAdjustedPeakPressure:43.15};
+ const good={...first,score:97.65,peakPressure:81.82,prizeAdjustedPeakPressure:57.85};
+ assert.equal(O.preferTierRoster('Expert',first,second),true);
+ assert.equal(O.shouldDiversifyExpertRoster(first,second),false);
+ assert.equal(O.needsExpertPressureSearch(first,second),true);
+ const initial={deck:'accepted',strength:second},better={deck:'strong',strength:good};
+ let calls=0;
+ const chosen=O.improveExpertPressure(first,initial,[()=>{calls++;return null;},()=>{calls++;return {deck:'weak setup',strength:{...good,basicSlots:5}};},()=>{calls++;return better;},()=>{throw Error('must stop after reaching pressure target');}]);
+ assert.equal(calls,3);assert.equal(chosen,better);
+ assert.equal(O.preferTierRoster('Expert',first,chosen.strength),true);
+ assert.equal(O.needsExpertPressureSearch(first,chosen.strength),false);
+ assert.equal(O.improveExpertPressure(first,initial,[()=>null]),initial);
+ assert.equal(O.improveExpertPressure(first,better,[()=>{throw Error('must preserve healthy roster');}]),better);
+});
