@@ -3265,6 +3265,11 @@
           // SM3 Wishful Baton: only a defending Active KO by attack damage,
           // only Basic Energy, only one receiving Bench Pokémon. The knockout
           // pauses until owner selects how many units (up to three) to move.
+          if(!slot._me5PhotonCordResolved&&slot.cardId==='me5-28'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false&&s.bench.length&&Number(slot.energy?.Lightning)>0){
+            slot._me5PhotonCordResolved=true;const count=Math.min(2,Number(slot.energy.Lightning));
+            beginEffectChoice(state,side,slot,{kind:'option',side:'self',isAbility:true,options:Array.from({length:count+1},(_,n)=>'Move '+n+' Basic Lightning Energy'),effect:{type:'sm3Rule',rule:'wishfulBaton',stage:'count',sourceUid:slot.uid,max:count,energyType:'Lightning'}});
+            state.pendingChoice.resume='knockout';state.pendingChoice.koResume=resume||null;state.pendingChoice.koCause=cause||null;return true;
+          }
           if(!slot._sm3WishfulBatonResolved&&activeToolsOf(state,slot).some(r=>['sm3-128','sm4-121'].includes(r.cardId))&&
              s.bench.length&&Object.values(slot.energy||{}).some(n=>Number(n)>0)){
             slot._sm3WishfulBatonResolved=true;

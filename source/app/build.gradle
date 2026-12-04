@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7930
-        versionName '0.69.930'
+        versionCode 7931
+        versionName '0.69.931'
     }
 
     signingConfigs {
@@ -2340,4 +2340,13 @@ tasks.register('auditPitchBlackStage5ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPitchBlackStage5ForApk')
+}
+
+// Pitch Black completion: final effect outcomes and set-only deck generation.
+tasks.register('auditPitchBlackCompleteForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07931-pitch-black-complete.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPitchBlackCompleteForApk')
 }

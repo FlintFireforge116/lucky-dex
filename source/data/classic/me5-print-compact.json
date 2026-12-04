@@ -151,6 +151,84 @@
     "abilities": []
   },
   {
+    "id": "me5-5",
+    "number": "5",
+    "image": "https://images.scrydex.com/pokemon/me5-5/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-5/large",
+    "name": "Poltchageist",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Furtive Drop",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Place 1 damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me5-6",
+    "number": "6",
+    "image": "https://images.scrydex.com/pokemon/me5-6/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-6/large",
+    "name": "Sinistcha",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Matcha Spin",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you have 6 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, place 4 damage counters on each of your opponent's Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me5-7",
     "number": "7",
     "image": "https://images.scrydex.com/pokemon/me5-7/small",
@@ -234,6 +312,49 @@
         ],
         "damage": "200",
         "text": "Your opponent's Active Pokémon is now Burned and Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-9",
+    "number": "9",
+    "image": "https://images.scrydex.com/pokemon/me5-9/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-9/large",
+    "name": "Sizzlipede",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Controlled Burn",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Discard the top card of your opponent's deck."
+      },
+      {
+        "name": "Bug Out",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
       }
     ],
     "abilities": []
@@ -932,6 +1053,46 @@
     "abilities": []
   },
   {
+    "id": "me5-28",
+    "number": "28",
+    "image": "https://images.scrydex.com/pokemon/me5-28/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-28/large",
+    "name": "Miraidon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunder",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "90",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Photon Cord",
+        "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me5-29",
     "number": "29",
     "image": "https://images.scrydex.com/pokemon/me5-29/small",
@@ -1096,6 +1257,117 @@
     "abilities": []
   },
   {
+    "id": "me5-33",
+    "number": "33",
+    "image": "https://images.scrydex.com/pokemon/me5-33/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-33/large",
+    "name": "Shuppet",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hang Down",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me5-34",
+    "number": "34",
+    "image": "https://images.scrydex.com/pokemon/me5-34/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-34/large",
+    "name": "Banette",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Shuppet",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Puppet Pull",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "80",
+        "text": "You may search your deck for a card and put it into your hand. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me5-35",
+    "number": "35",
+    "image": "https://images.scrydex.com/pokemon/me5-35/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-35/large",
+    "name": "Spiritomb",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Spiritual End",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "If you have 13 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, choose 2 of your opponent's Pokémon and quadruple the number of damage counters on each of them."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-36",
     "number": "36",
     "image": "https://images.scrydex.com/pokemon/me5-36/small",
@@ -1202,6 +1474,39 @@
         "type": "Ability"
       }
     ]
+  },
+  {
+    "id": "me5-39",
+    "number": "39",
+    "image": "https://images.scrydex.com/pokemon/me5-39/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-39/large",
+    "name": "Dhelmise",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Vengeful Anchor",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30+",
+        "text": "If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage."
+      }
+    ],
+    "abilities": []
   },
   {
     "id": "me5-40",
@@ -2532,6 +2837,21 @@
     ]
   },
   {
+    "id": "me5-76",
+    "number": "76",
+    "image": "https://images.scrydex.com/pokemon/me5-76/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-76/large",
+    "name": "Fossil Quarry",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Once during each player's turn, that player may search their deck for up to 2 Item cards that have \"Antique\" in their name and put them onto their Bench. Then, that player shuffles their deck."
+    ]
+  },
+  {
     "id": "me5-77",
     "number": "77",
     "image": "https://images.scrydex.com/pokemon/me5-77/small",
@@ -2874,6 +3194,39 @@
         ],
         "damage": "110",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-91",
+    "number": "91",
+    "image": "https://images.scrydex.com/pokemon/me5-91/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-91/large",
+    "name": "Dhelmise",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Vengeful Anchor",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30+",
+        "text": "If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage."
       }
     ],
     "abilities": []

@@ -1,0 +1,46 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const pre=require('../app/src/main/assets/tcg-classic-pitch-black');
+const data=require('../app/src/main/assets/tcg-classic-battle-data');
+const core=require('../app/src/main/assets/tcgp-battle-core');
+const fx=require('../app/src/main/assets/tcgp-battle-effects');
+const rows=require('../data/classic/me5-print-compact.json');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const types=Object.keys(codes).filter(t=>!['Dragon','Colorless'].includes(t));
+const ref=(cardId,uid)=>({cardId,uid});
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+function scene(side,id){
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:types,opponentEnergyTypes:types});
+ s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?id:'sv10-104',who+'a');b.active.energy={};b.bench=[slot('sv10-104',who+'b',0),slot('sv10-104',who+'c',1)];b.hand=[];b.discard=[];b.energySupply=[];b.energyDiscard={};b.deck=Array.from({length:10},(_,i)=>ref('sv1-30',who+'d'+i));}
+ return {s,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
+function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='trainer'&&a.cardId===id);finish(s);}
+const hideIds=['me5-5','me5-6','me5-33','me5-34'];
+const hideDiscard=n=>Array.from({length:n},(_,i)=>ref(hideIds[i%4],'hide'+i));
+test('Final prints match base effect metadata',()=>{assert.equal(pre.CARDS.length,120);assert.deepEqual(pre.cardById('me5-39').attacks,pre.cardById('me5-91').attacks);});
+for(const side of ['player','opponent']){
+ const foe=side==='player'?'opponent':'player';
+ test(side+' Hide n Sneak blocks attack counters, status and Ability counters but not attack damage or Trainer effects',()=>{
+  for(const id of hideIds){const {s,us,them}=scene(side,'me5-5');us.active.energy={Grass:1};them.active=slot(id,'hide');attack(s,side,0);assert.equal(them.active.damage,0);const a=them.active;const ctx={state:s,side,foeSide:foe,attacker:us.active,defender:a,cardById:data.cardById,isAbility:true};fx.applyEffect({type:'placeDamageCounters',target:'opponentActive',amount:10},ctx);assert.equal(a.damage,0);fx.applyEffect({type:'status',target:'opponentActive',status:'confusion'},ctx);assert.ok(!a.conditions.confusion);fx.applyEffect({type:'placeDamageCounters',target:'opponentActive',amount:10},{...ctx,isAbility:false,isTrainer:true});assert.equal(a.damage,10);a.abilitySuppressed=true;fx.applyEffect({type:'placeDamageCounters',target:'opponentActive',amount:10},ctx);assert.equal(a.damage,20);}
+  const {s,us,them}=scene(side,'me5-13');us.active.energy={Water:2};them.active=slot('me5-34','hide');attack(s,side,0);assert.equal(them.active.damage,30);
+ });
+ test(side+' Sinistcha counts six qualifying discard cards and respects Hide n Sneak',()=>{for(const n of [5,6]){const {s,us,them}=scene(side,'me5-6');us.active.energy={Grass:1};us.discard=[...hideDiscard(n),ref('me5-13','non')];them.active=slot('me5-16','target');them.bench[0]=slot('me5-34','protected',0);attack(s,side,0);assert.equal(them.active.damage,n===6?40:0);assert.equal(them.bench[0].damage,0);assert.equal(them.bench[1].damage,n===6?40:0);}});
+ test(side+' Dhelmise discard threshold counts only named Ability',()=>{for(const n of [3,4]){const {s,us,them}=scene(side,'me5-91');us.active.energy={Psychic:1};us.discard=[...hideDiscard(n),ref('me5-68','different')];them.active=slot('me5-16','target');attack(s,side,0);assert.equal(them.active.damage,n===4?170:30);}});
+ test(side+' Spiritomb quadruples two distinct selected targets only at 13',()=>{for(const n of [12,13]){const {s,us,them}=scene(side,'me5-35');us.active.energy={Psychic:1};us.discard=[...hideDiscard(n),ref('me5-68','different')];them.active=slot('me5-16','target');them.active.damage=20;them.bench[0].damage=10;them.bench[1].damage=30;attack(s,side,0,choices=>choices.find(a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===1)||choices.find(a=>a.choiceTarget==='active'));assert.equal(them.active.damage,n===13?80:20);assert.equal(them.bench[0].damage,10);assert.equal(them.bench[1].damage,n===13?120:30);}});
+ test(side+' Bug Out counts only attacks named Bug Out from bottom seven, returns all Pokemon',()=>{const {s,us,them}=scene(side,'me5-9');us.active.energy={Fire:3};them.active=slot('me5-16','target');us.deck=['me5-9','me5-9','me5-9','me5-13','me5-76','me5-9','me5-9','me5-72','me5-33'].map((id,i)=>ref(id,'deck'+i));attack(s,side,1);assert.equal(them.active.damage,150);assert.equal(us.deck.length,7);assert.deepEqual(us.discard.map(r=>r.uid).sort(),['deck4','deck7']);assert.ok(us.deck.some(r=>r.uid==='deck3'));assert.ok(us.deck.some(r=>r.uid==='deck8'));});
+ test(side+' Fossil Quarry benches Antique Items only up to available slots',()=>{const {s,us}=scene(side,'me5-13');us.bench=[];us.deck=['me5-72','me5-73','me5-13','me5-75','me5-72'].map((id,i)=>ref(id,'deck'+i));play(s,side,us,'me5-76');act(s,side,a=>a.type==='stadiumAction');finish(s);assert.equal(us.bench.length,2);assert.ok(us.bench.every(p=>['me5-72','me5-73'].includes(p.cardId)));assert.ok(!core.legalActions(s,side).some(a=>a.type==='stadiumAction'));});
+ test(side+' Photon Cord moves at most two Basic Lightning to one chosen Bench on attack KO',()=>{const {s,us,them}=scene(side,'me5-27');us.active.energy={Lightning:3};them.active=slot('me5-28','ko');them.active.energy={Lightning:3,Fire:2};them.active.specialEnergy=[ref('me5-84','special')];const chosen=them.bench[1],other=them.bench[0];attack(s,side,0,choices=>choices.find(a=>a.choiceOption===2)||choices.find(a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===1)||choices.find(a=>a.choiceOption===0));assert.equal(chosen.energy.Lightning,2);assert.equal(chosen.energy.Fire||0,0);assert.equal(chosen.specialEnergy.length,0);assert.equal(other.energy.Lightning||0,0);});
+}
+
+for(const side of ['player','opponent']){
+ const foe=side==='player'?'opponent':'player';
+ test(side+' Hide n Sneak does not prevent ordinary non-counter attack or Ability damage',()=>{const {s,us,them}=scene(side,'me5-41');them.active=slot('me5-34','hide');const ctx={state:s,side,foeSide:foe,attacker:us.active,defender:them.active,cardById:data.cardById};fx.applyEffect({type:'damage',target:'opponentActive',amount:10},{...ctx,isAttack:true});fx.applyEffect({type:'damage',target:'opponentActive',amount:10},{...ctx,isAbility:true});assert.equal(them.active.damage,20);});
+ test(side+' Photon Cord is optional and respects Ability suppression',()=>{for(const suppressed of [true,false]){const {s,us,them}=scene(side,'me5-27');us.active.energy={Lightning:3};them.active=slot('me5-28','ko');them.active.energy={Lightning:3};if(suppressed)them.active.abilitySuppressed=true;attack(s,side,0,choices=>choices.find(a=>a.choiceOption===0));assert.equal(them.bench.reduce((n,p)=>n+Number(p.energy.Lightning||0),0)+Number(them.active?.energy.Lightning||0),0);}});
+ test(side+' Poltchageist places a counter on ordinary opponent; Banette selects any deck card',()=>{const p=scene(side,'me5-5');p.us.active.energy={Grass:1};attack(p.s,side,0);assert.equal(p.them.active.damage,10);const b=scene(side,'me5-34');b.us.active.energy={Psychic:1};b.them.active=slot('me5-16','target');b.us.deck=[ref('me5-76','stadium'),ref('me5-13','pokemon')];attack(b.s,side,0,choices=>choices.find(a=>a.choiceDeckIndex===0));assert.equal(b.them.active.damage,80);assert.ok(b.us.hand.some(r=>r.uid==='stadium'));});
+}
+test('all 120 prints complete, set-only player and CPU generation legal',()=>{assert.equal(pre.SET.complete,true);assert.equal(pre.coverage().battleEnabled,120);const o=require('../app/src/main/assets/tcg-classic-opponents'),b=require('../app/src/main/assets/tcg-classic-deck-builder');const inv=pre.CARDS.map(c=>({gameplayId:c.id,quantity:4}));for(const type of types){for(const r of [o.generate({sets:['me5'],type,seed:23}),b.buildDeck(inv,{sets:['me5'],types:[type],style:'random',randomSeed:23})]){assert.equal(r.ok,true,type+': '+(r.error||r.errors?.join(' ')));assert.equal(r.cards.length,30);assert.ok(r.cards.every(id=>data.cardById(id)?.setId==='me5'));}}});
