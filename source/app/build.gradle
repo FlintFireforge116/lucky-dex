@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7915
-        versionName '0.69.915'
+        versionCode 7916
+        versionName '0.69.916'
     }
 
     signingConfigs {
@@ -2270,7 +2270,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Perfect Order stage 1 — shared effects, independent prints, and targeted outcomes.
 tasks.register('auditPerfectOrderStage1ForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07914-perfect-order-stage1.test.cjs', 'tests/v07915-perfect-order-stage2.test.cjs'
+    commandLine 'node', '--test', 'tests/v07914-perfect-order-stage1.test.cjs', 'tests/v07915-perfect-order-stage2.test.cjs', 'tests/v07916-perfect-order-stage3.test.cjs'
 }
 tasks.register('smokePerfectOrderForApk', Exec) {
     workingDir rootProject.projectDir

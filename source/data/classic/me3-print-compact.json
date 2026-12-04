@@ -1006,6 +1006,48 @@
     "abilities": []
   },
   {
+    "id": "me3-29",
+    "number": "29",
+    "image": "https://images.scrydex.com/pokemon/me3-29/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-29/large",
+    "name": "Dedenne",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tail Generator",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Choose Basic Lightning Energy cards from your discard pile up to the amount of Energy attached to all of your opponent's Pokémon and attach them to your Lightning Pokémon in any way you like."
+      },
+      {
+        "name": "Thunder Shock",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me3-30",
     "number": "30",
     "image": "https://images.scrydex.com/pokemon/me3-30/small",
@@ -1860,6 +1902,43 @@
     "abilities": []
   },
   {
+    "id": "me3-55",
+    "number": "55",
+    "image": "https://images.scrydex.com/pokemon/me3-55/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-55/large",
+    "name": "Mega Skarmory ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 260,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sonic Ripper",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Shuffle all Energy attached to this Pokémon into your deck, and this attack does 220 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me3-56",
     "number": "56",
     "image": "https://images.scrydex.com/pokemon/me3-56/small",
@@ -1888,6 +1967,40 @@
         ],
         "damage": "10",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me3-57",
+    "number": "57",
+    "image": "https://images.scrydex.com/pokemon/me3-57/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-57/large",
+    "name": "Doublade",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Honedge",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Weaponized Swords",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "Reveal any number of Honedge, Doublade, and Aegislash from your hand, and this attack does 60 damage for each card you revealed in this way."
       }
     ],
     "abilities": []
@@ -2041,6 +2154,50 @@
         ],
         "damage": "40×",
         "text": "This attack does 40 damage for each damage counter on all of your Benched Rattata."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me3-63",
+    "number": "63",
+    "image": "https://images.scrydex.com/pokemon/me3-63/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-63/large",
+    "name": "Snorlax",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 160,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gormandizer",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin until you get tails. Search your deck for an amount of Basic Energy up to the number of heads and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Collapse",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "This Pokémon is now Asleep."
       }
     ],
     "abilities": []
@@ -2237,6 +2394,22 @@
     ]
   },
   {
+    "id": "me3-73",
+    "number": "73",
+    "image": "https://images.scrydex.com/pokemon/me3-73/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-73/large",
+    "name": "Energy Swatter",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Your opponent reveals their hand, and you choose an Energy card you find there and put it on the bottom of their deck.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "me3-74",
     "number": "74",
     "image": "https://images.scrydex.com/pokemon/me3-74/small",
@@ -2285,6 +2458,22 @@
     ]
   },
   {
+    "id": "me3-77",
+    "number": "77",
+    "image": "https://images.scrydex.com/pokemon/me3-77/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-77/large",
+    "name": "Lumiose City",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Once during each player's turn, that player may search their deck for a Basic Pokémon and put it onto their Bench. Then, that player shuffles their deck. If a player searches their deck in this way, their turn ends.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ]
+  },
+  {
     "id": "me3-78",
     "number": "78",
     "image": "https://images.scrydex.com/pokemon/me3-78/small",
@@ -2298,6 +2487,22 @@
     "rules": [
       "Heal 20 damage and remove a Special Condition from your Active Pokémon.",
       "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "me3-79",
+    "number": "79",
+    "image": "https://images.scrydex.com/pokemon/me3-79/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-79/large",
+    "name": "Naveen",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Draw cards until you have 5 cards in your hand. Before drawing cards, you may discard any number of cards from your hand. (If you can't draw any cards in this way, you can't use this card.)",
+      "You may play only 1 Supporter card during your turn."
     ]
   },
   {
@@ -2513,6 +2718,48 @@
     ]
   },
   {
+    "id": "me3-93",
+    "number": "93",
+    "image": "https://images.scrydex.com/pokemon/me3-93/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-93/large",
+    "name": "Dedenne",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tail Generator",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Choose Basic Lightning Energy cards from your discard pile up to the amount of Energy attached to all of your opponent's Pokémon and attach them to your Lightning Pokémon in any way you like."
+      },
+      {
+        "name": "Thunder Shock",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me3-94",
     "number": "94",
     "image": "https://images.scrydex.com/pokemon/me3-94/small",
@@ -2680,6 +2927,40 @@
         ],
         "damage": "100",
         "text": "This Pokémon also does 70 damage to itself. Your opponent's Active Pokémon is now Paralyzed and Poisoned."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me3-98",
+    "number": "98",
+    "image": "https://images.scrydex.com/pokemon/me3-98/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-98/large",
+    "name": "Doublade",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Honedge",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Weaponized Swords",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "Reveal any number of Honedge, Doublade, and Aegislash from your hand, and this attack does 60 damage for each card you revealed in this way."
       }
     ],
     "abilities": []
@@ -2952,6 +3233,43 @@
     "abilities": []
   },
   {
+    "id": "me3-106",
+    "number": "106",
+    "image": "https://images.scrydex.com/pokemon/me3-106/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-106/large",
+    "name": "Mega Skarmory ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 260,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sonic Ripper",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Shuffle all Energy attached to this Pokémon into your deck, and this attack does 220 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me3-108",
     "number": "108",
     "image": "https://images.scrydex.com/pokemon/me3-108/small",
@@ -2996,6 +3314,38 @@
     "rarity": "Ultra Rare",
     "rules": [
       "Heal 150 damage from 1 of your Psychic Pokémon.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "me3-111",
+    "number": "111",
+    "image": "https://images.scrydex.com/pokemon/me3-111/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-111/large",
+    "name": "Lumiose City",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Once during each player's turn, that player may search their deck for a Basic Pokémon and put it onto their Bench. Then, that player shuffles their deck. If a player searches their deck in this way, their turn ends.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ]
+  },
+  {
+    "id": "me3-112",
+    "number": "112",
+    "image": "https://images.scrydex.com/pokemon/me3-112/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-112/large",
+    "name": "Naveen",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Draw cards until you have 5 cards in your hand. Before drawing cards, you may discard any number of cards from your hand. (If you can't draw any cards in this way, you can't use this card.)",
       "You may play only 1 Supporter card during your turn."
     ]
   },

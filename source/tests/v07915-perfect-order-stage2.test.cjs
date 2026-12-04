@@ -21,7 +21,7 @@ function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const 
 function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
 function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='trainer'&&a.cardId===id);finish(s);}
 const nums=[3,6,9,12,17,19,25,27,47,50,53,59,61,66,67,78,84,99,100,104,105,114,120,123,124];
-test('25 new independently numbered prints and aliases compile',()=>{assert.equal(pre.coverage().registered,94);for(const n of nums){const c=data.cardById('me3-'+n);assert.ok(c?.battleEnabled);assert.equal(c,pre.cardById(c.id));}for(const n of [47,104,120,124])assert.equal(data.prizeValue(pre.cardById('me3-'+n)),3);});
+test('25 new independently numbered prints and aliases compile',()=>{assert.ok(pre.coverage().registered>=94);for(const n of nums){const c=data.cardById('me3-'+n);assert.ok(c?.battleEnabled);assert.equal(c,pre.cardById(c.id));}for(const n of [47,104,120,124])assert.equal(data.prizeValue(pre.cardById('me3-'+n)),3);});
 for(const side of ['player','opponent']){
  const foe=side==='player'?'opponent':'player';
  test(side+' Shaymin attaches to Benched Grass, not Active or off-type',()=>{const {s,us}=scene(side,'me3-3');us.active.energy={Grass:1};us.bench[0]=slot('me3-7','grass',0);us.bench[1]=slot('me3-20','water',1);us.deck=[ref('base1-102','energy'),...us.deck];attack(s,side,0);assert.equal(us.active.energy.Grass,1);assert.equal(Object.values(us.bench[0].energy).reduce((a,b)=>a+b,0),1);assert.equal(Object.values(us.bench[1].energy).reduce((a,b)=>a+b,0),0);});
