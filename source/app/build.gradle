@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7904
-        versionName '0.69.904'
+        versionCode 7905
+        versionName '0.69.905'
     }
 
     signingConfigs {
@@ -2237,7 +2237,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Phantasmal Flames stage 1 — canonical prints and outcome tests.
 tasks.register('auditPhantasmalFlamesStage1ForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07903-phantasmal-flames-stage1.test.cjs', 'tests/v07904-phantasmal-flames-stage2.test.cjs'
+    commandLine 'node', '--test', 'tests/v07903-phantasmal-flames-stage1.test.cjs', 'tests/v07904-phantasmal-flames-stage2.test.cjs', 'tests/v07905-phantasmal-flames-stage3.test.cjs'
 }
 tasks.register('smokePhantasmalFlamesForApk', Exec) {
     workingDir rootProject.projectDir

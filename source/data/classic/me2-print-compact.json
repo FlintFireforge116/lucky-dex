@@ -2388,6 +2388,47 @@
     "imageLarge": "https://images.pokemontcg.io/me2/67_hires.png"
   },
   {
+    "name": "Toxtricity",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Toxel",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sinister Surge",
+        "text": "Once during your turn, you may use this Ability. Search your deck for a Basic Darkness Energy card and attach it to 1 of your Benched Darkness Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, place 2 damage counters on that Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-68",
+    "number": "68",
+    "image": "https://images.pokemontcg.io/me2/68.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/68_hires.png"
+  },
+  {
     "name": "Eternatus",
     "kind": "pokemon",
     "subtypes": [
@@ -2430,6 +2471,48 @@
     "number": "69",
     "image": "https://images.pokemontcg.io/me2/69.png",
     "imageLarge": "https://images.pokemontcg.io/me2/69_hires.png"
+  },
+  {
+    "name": "Empoleon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 320,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Prinplup",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Iron Feathers",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Emperor's Stance",
+        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-70",
+    "number": "70",
+    "image": "https://images.pokemontcg.io/me2/70.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/70_hires.png"
   },
   {
     "name": "Bronzor",
@@ -2740,6 +2823,92 @@
     "imageLarge": "https://images.pokemontcg.io/me2/78_hires.png"
   },
   {
+    "name": "Ambipom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Aipom",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Dual Tail",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard 2 Energy from this Pokémon, and this attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "me2-79",
+    "number": "79",
+    "image": "https://images.pokemontcg.io/me2/79.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/79_hires.png"
+  },
+  {
+    "name": "Smeargle",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energizing Sketch",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 3 coins. Attach an amount of Basic Energy up to the number of heads from your discard pile to your Benched Pokémon in any way you like."
+      },
+      {
+        "name": "Hook",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-80",
+    "number": "80",
+    "image": "https://images.pokemontcg.io/me2/80.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/80_hires.png"
+  },
+  {
     "name": "Zigzagoon",
     "kind": "pokemon",
     "subtypes": [
@@ -2771,6 +2940,45 @@
     "number": "81",
     "image": "https://images.pokemontcg.io/me2/81.png",
     "imageLarge": "https://images.pokemontcg.io/me2/81_hires.png"
+  },
+  {
+    "name": "Linoone",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Zigzagoon",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Dash",
+        "text": "Once during your turn, if this Pokémon is on your Bench, and if you have any Mega Evolution Pokémon ex in play, you may use this Ability. Switch this Pokémon with your Active Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-82",
+    "number": "82",
+    "image": "https://images.pokemontcg.io/me2/82.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/82_hires.png"
   },
   {
     "name": "Buneary",
@@ -2891,6 +3099,38 @@
     "number": "89",
     "image": "https://images.pokemontcg.io/me2/89.png",
     "imageLarge": "https://images.pokemontcg.io/me2/89_hires.png"
+  },
+  {
+    "name": "Grimsley's Move",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Look at the top 7 cards of your deck and put a Darkness Pokémon you find there onto your Bench. Shuffle the other cards and put them on the bottom of your deck. You can't use this card during your first turn.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2-90",
+    "number": "90",
+    "image": "https://images.pokemontcg.io/me2/90.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/90_hires.png"
+  },
+  {
+    "name": "Jumbo Ice Cream",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Heal 80 damage from your Active Pokémon that has 3 or more Energy attached.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "me2-91",
+    "number": "91",
+    "image": "https://images.pokemontcg.io/me2/91.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/91_hires.png"
   },
   {
     "name": "Sacred Charm",
@@ -3183,6 +3423,47 @@
     "imageLarge": "https://images.pokemontcg.io/me2/102_hires.png"
   },
   {
+    "name": "Toxtricity",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Toxel",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sinister Surge",
+        "text": "Once during your turn, you may use this Ability. Search your deck for a Basic Darkness Energy card and attach it to 1 of your Benched Darkness Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, place 2 damage counters on that Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-103",
+    "number": "103",
+    "image": "https://images.pokemontcg.io/me2/103.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/103_hires.png"
+  },
+  {
     "name": "Togedemaru",
     "kind": "pokemon",
     "subtypes": [
@@ -3300,6 +3581,50 @@
     "number": "106",
     "image": "https://images.pokemontcg.io/me2/106.png",
     "imageLarge": "https://images.pokemontcg.io/me2/106_hires.png"
+  },
+  {
+    "name": "Ambipom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Aipom",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slap",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Dual Tail",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard 2 Energy from this Pokémon, and this attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "me2-107",
+    "number": "107",
+    "image": "https://images.pokemontcg.io/me2/107.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/107_hires.png"
   },
   {
     "name": "Mega Heracross ex",
@@ -3470,6 +3795,48 @@
     "imageLarge": "https://images.pokemontcg.io/me2/113_hires.png"
   },
   {
+    "name": "Empoleon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 320,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Prinplup",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Iron Feathers",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Emperor's Stance",
+        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-114",
+    "number": "114",
+    "image": "https://images.pokemontcg.io/me2/114.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/114_hires.png"
+  },
+  {
     "name": "Mega Lopunny ex",
     "kind": "pokemon",
     "subtypes": [
@@ -3548,6 +3915,22 @@
     "imageLarge": "https://images.pokemontcg.io/me2/119_hires.png"
   },
   {
+    "name": "Grimsley's Move",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Look at the top 7 cards of your deck and put a Darkness Pokémon you find there onto your Bench. Shuffle the other cards and put them on the bottom of your deck. You can't use this card during your first turn.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2-120",
+    "number": "120",
+    "image": "https://images.pokemontcg.io/me2/120.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/120_hires.png"
+  },
+  {
     "name": "Sacred Charm",
     "kind": "trainer",
     "subtypes": [
@@ -3580,6 +3963,21 @@
     "number": "123",
     "image": "https://images.pokemontcg.io/me2/123.png",
     "imageLarge": "https://images.pokemontcg.io/me2/123_hires.png"
+  },
+  {
+    "name": "Ignition Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "If this card is attached to 1 of your Pokémon, discard it at the end of your turn.  As long as this card is attached to a Pokémon, it provides Colorless Energy.  If this card is attached to an Evolution Pokémon, it provides ColorlessColorlessColorless Energy instead."
+    ],
+    "id": "me2-124",
+    "number": "124",
+    "image": "https://images.pokemontcg.io/me2/124.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/124_hires.png"
   },
   {
     "name": "Mega Charizard X ex",
