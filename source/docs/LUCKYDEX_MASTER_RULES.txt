@@ -7247,3 +7247,6 @@ ASCENDED HEROES — me2pt5 stage 1 (v0.69.907)
 
 ASCENDED HEROES — me2pt5 stage 2 (v0.69.908)
 54 additional prints, 157/295 enabled. See docs/ME2PT5_STAGE2_REUSE.md and canonical row hashes. Use the shared compiler for new cards and retain the exact reprint path for stage-one cards. Modern Mega ex cards award three Prizes and do not invoke XY Mega evolution timing. Preserve typed Energy requirements and physical discard identity. Set-only deck generation remains gated. Keep all existing CI checks and add stage-two outcome tests.
+
+ASCENDED HEROES — me2pt5 stage 3 (v0.69.909)
+54 additional prints, 211/295 enabled. See docs/ME2PT5_STAGE3_REUSE.md and canonical metadata row hashes. Preserve damage-counter placement versus attack damage, exact hand counts, typed discard recovery, and modern Mega three-Prize evolution rules. Reuse shared effects for switching, search, Energy-scaled damage and filtered Bench synergies. Keep previous gates; add stage-three outcome tests. Standalone set generation remains gated.

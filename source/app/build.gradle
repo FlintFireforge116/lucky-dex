@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7908
-        versionName '0.69.908'
+        versionCode 7909
+        versionName '0.69.909'
     }
 
     signingConfigs {
@@ -2250,7 +2250,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Ascended Heroes stage 1 — exact reprints and independent identity.
 tasks.register('auditAscendedHeroesStage1ForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07907-ascended-heroes-stage1.test.cjs', 'tests/v07908-ascended-heroes-stage2.test.cjs'
+    commandLine 'node', '--test', 'tests/v07907-ascended-heroes-stage1.test.cjs', 'tests/v07908-ascended-heroes-stage2.test.cjs', 'tests/v07909-ascended-heroes-stage3.test.cjs'
 }
 tasks.register('smokeAscendedHeroesForApk', Exec) {
     workingDir rootProject.projectDir
