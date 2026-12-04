@@ -1,0 +1,7 @@
+# Phantasmal Flames stage 2 — v0.69.904
+
+103/130 battle-enabled prints. Added 13 distinct entries and 10 alternate artworks. The 23 new rows match the canonical metadata (FNV1a c2f5d1eb); stage 1 rows remain unchanged.
+
+Inferno X uses the existing Chien-Pao / typed-field sequential payment path, including physical Special Energy that provides Fire and the shared discard ledger, with a 90-per-card multiplier and no arbitrary cap. Player choices, damage preview and CPU selection use the same eligible Fire sources. Garland Ray uses the Ice Rider Calyrex Max Lance payment path with its own printed zero base damage; CPU damage estimation respects that printed base. Heracross uses Counter, Genesect uses selected typed Energy damage, Ceruledge uses required filtered hand discard, Pawmot uses the optional effect choice, Tauros uses field count, Dawn uses staged search, and the conditional healing, acceleration, and damage modifiers use existing handlers. Modern Mega partner checks use megaEvolutionEx rather than historical Mega Pokémon-EX. No new effect type added. Standalone set decks remain locked until all 130 are registered. No changes to general deck selection.
+
+Validation: 29 focused outcomes, 372 recent-set regressions, 483 targeted older expansion tests, 7 Expert opening tests, 284/284 strict smoke scenarios, 103/103 enabled (152 accepted effects). Full APK build and historical catalogue regeneration not performed locally. The manifest is an integrity check, not proof of CI success.

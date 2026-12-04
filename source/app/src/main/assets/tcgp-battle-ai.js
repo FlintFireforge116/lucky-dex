@@ -493,7 +493,7 @@
       if(attack?.effect?.rule==='swsh8Multishot'){const p=state.sides[side].active;damage=30*(Number(p.energy?.Water||0)+(p.specialEnergy||[]).filter(r=>effects.attachedSpecialProvidesType(r,'Water',p,data.cardById,state)).length);}
       if(attack?.effect?.rule==='swsh8Spiral'){const p=state.sides[side].active,target=state.sides[foeOf(side)].active,remaining=target?core.maxHp(state,foeOf(side),target)-Number(target.damage||0):Infinity,hit=n=>target?effects.attackDamageWithState(state,side,p,foeOf(side),target,n,data.cardById):0;const returning=action.effectSelection&&action.effectSelection!=='keep',dealt=hit(returning?140:70);return 200+Math.min(remaining,dealt)+(dealt>=remaining?100:0)-(returning?20:0);}
       if(attack?.effect?.rule==='czPsyPurge')damage=90*Math.min(3,slots(state.sides[side]).reduce((n,p)=>n+Number(p.energy?.Psychic||0)+(p.specialEnergy||[]).filter(r=>effects.attachedSpecialProvidesType(r,'Psychic',p,data.cardById,state)).length,0));
-      if(['swsh7ExtremeFreeze','swsh9DynamicSpark'].includes(attack?.effect?.rule)){const t=attack.effect.rule==='swsh9DynamicSpark'?'Lightning':'Water';damage=60*slots(state.sides[side]).reduce((n,p)=>n+Number(p.energy?.[t]||0)+(p.specialEnergy||[]).filter(r=>effects.attachedSpecialProvidesType(r,t,p,data.cardById,state)).length,0);}
+      if(['me2InfernoX','swsh7ExtremeFreeze','swsh9DynamicSpark'].includes(attack?.effect?.rule)){const t=attack.effect.rule==='me2InfernoX'?'Fire':attack.effect.rule==='swsh9DynamicSpark'?'Lightning':'Water';damage=(attack.effect.rule==='me2InfernoX'?90:60)*slots(state.sides[side]).reduce((n,p)=>n+Number(p.energy?.[t]||0)+(p.specialEnergy||[]).filter(r=>effects.attachedSpecialProvidesType(r,t,p,data.cardById,state)).length,0);}
       if(attack?.effect?.rule==='swsh7YogaLoop'){const foe=state.sides[foeOf(side)],p=action.target==='opponentBench'?slotFor(foe,'bench',action.benchIndex):foe.active;return p&&core.maxHp(state,foeOf(side),p)-Number(p.damage||0)<=20?430:10;}
       if(attack?.effect?.rule==='swsh7LivePainting')damage=30+30*String(action.effectSelection||'').split(',').filter(Boolean).length;
       if(attack?.effect?.rule==='swsh7JudgmentSurge')damage=40*Number(state.sides[foeOf(side)].prizesTaken||0);
@@ -503,7 +503,7 @@
       }
       if(attack?.effect?.rule==='swsh6Tentacles')damage=40*state.sides[side].hand.filter(r=>data.cardById(r.cardId)?.rapidStrike).length;
       if(['swsh7SpiralBurst','swsh7MaxBurst'].includes(attack?.effect?.rule)){const p=state.sides[side].active;damage=20+80*Math.min(attack.effect.rule==='swsh7SpiralBurst'?2:Infinity,Math.max(Number(p.energy?.Fire||0),Number(p.energy?.Lightning||0)));}
-      if(attack?.effect?.rule==='swsh6MaxLance')damage=10+120*Math.min(2,attachedCount(state.sides[side].active));
+      if(attack?.effect?.rule==='swsh6MaxLance')damage=Number(attack.damage||0)+120*Math.min(2,attachedCount(state.sides[side].active));
       if(attack?.effect?.rule==='swsh6RepeatedStrike')damage=120+30*slots(state.sides[side]).reduce((n,p)=>n+attachedCount(p),0);
       if(attack?.effect?.rule==='swsh4FlyingFury')damage=Number(attack.damage||0)+40*slots(state.sides[side]).reduce((n,p)=>n+(p.tool?1:0)+(p.extraTools||[]).length,0);
       if(attack?.effect?.rule==='swsh35Whisk')damage=60*slots(state.sides[side]).reduce((n,p)=>n+attachedCount(p),0);
@@ -1398,10 +1398,10 @@
         if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];
         return picks[0];
       }
-      if(pending.special==='sm7BeforeAttack'&&['czPsyPurge','swsh7ExtremeFreeze','swsh9DynamicSpark'].includes(pending.rule)){const me=state.sides[side],target=state.sides[foeOf(side)].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip);const hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,(pending.rule==='czPsyPurge'?90:60)*Number(pending.count||0),data.cardById):0;if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];return picks.find(a=>a.choiceTarget==='bench')||picks[0];}
+      if(pending.special==='sm7BeforeAttack'&&['czPsyPurge','me2InfernoX','swsh7ExtremeFreeze','swsh9DynamicSpark'].includes(pending.rule)){const me=state.sides[side],target=state.sides[foeOf(side)].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip);const hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,(['czPsyPurge','me2InfernoX'].includes(pending.rule)?90:60)*Number(pending.count||0),data.cardById):0;if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];return picks.find(a=>a.choiceTarget==='bench')||picks[0];}
       if(pending.special==='sm7BeforeAttack'&&['swsh6MaxLance','swsh6RepeatedStrike'].includes(pending.rule)){
         const me=state.sides[side],target=state.sides[foeOf(side)].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip),max=pending.rule==='swsh6MaxLance';
-        const hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,(max?10:120)+(max?120:30)*Number(pending.count||0),data.cardById):0;
+        const hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,(data.cardById(me.active?.cardId)?.attacks?.[pending.attackAction?.attackIndex]?.damage??(max?10:120))+(max?120:30)*Number(pending.count||0),data.cardById):0;
         if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];
         picks.sort((a,b)=>{const score=x=>{const p=slotFor(me,x.choiceTarget,x.choiceBenchIndex);return (p===me.active?-20:0)+attachedCount(p);};return score(b)-score(a);});return picks[0];
       }

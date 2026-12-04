@@ -107,6 +107,52 @@
     "imageLarge": "https://images.pokemontcg.io/me2/3_hires.png"
   },
   {
+    "name": "Mega Heracross ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 280,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Juggernaut Horn",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "100+",
+        "text": "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+      },
+      {
+        "name": "Mountain Ramming",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass"
+        ],
+        "damage": "170",
+        "text": "Discard the top 2 cards of your opponent's deck."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-4",
+    "number": "4",
+    "image": "https://images.pokemontcg.io/me2/4.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/4_hires.png"
+  },
+  {
     "name": "Lotad",
     "kind": "pokemon",
     "subtypes": [
@@ -173,6 +219,89 @@
     "number": "6",
     "image": "https://images.pokemontcg.io/me2/6.png",
     "imageLarge": "https://images.pokemontcg.io/me2/6_hires.png"
+  },
+  {
+    "name": "Ludicolo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Lombre",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lunge Out",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Heal",
+        "text": "Once during your turn, if you have any Grass Mega Evolution Pokémon ex in play, you may use this Ability. Heal 60 damage from 1 of your Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-7",
+    "number": "7",
+    "image": "https://images.pokemontcg.io/me2/7.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/7_hires.png"
+  },
+  {
+    "name": "Genesect",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bug's Cannon",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "This attack does 20 damage to 1 of your opponent's Pokémon for each Grass Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Speed Attack",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-8",
+    "number": "8",
+    "image": "https://images.pokemontcg.io/me2/8.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/8_hires.png"
   },
   {
     "name": "Nymble",
@@ -323,6 +452,42 @@
     "imageLarge": "https://images.pokemontcg.io/me2/12_hires.png"
   },
   {
+    "name": "Mega Charizard X ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 360,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Inferno X",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "90×",
+        "text": "Discard any amount of Fire Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-13",
+    "number": "13",
+    "image": "https://images.pokemontcg.io/me2/13.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/13_hires.png"
+  },
+  {
     "name": "Moltres",
     "kind": "pokemon",
     "subtypes": [
@@ -471,6 +636,48 @@
     "imageLarge": "https://images.pokemontcg.io/me2/17_hires.png"
   },
   {
+    "name": "Oricorio ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 190,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Wing",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Turbo",
+        "text": "As often as you like during your turn, if you have any Fire Mega Evolution Pokémon ex in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to 1 of your Benched Fire Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-18",
+    "number": "18",
+    "image": "https://images.pokemontcg.io/me2/18.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/18_hires.png"
+  },
+  {
     "name": "Charcadet",
     "kind": "pokemon",
     "subtypes": [
@@ -512,6 +719,39 @@
     "imageLarge": "https://images.pokemontcg.io/me2/19_hires.png"
   },
   {
+    "name": "Ceruledge",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Infernal Slash",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "220",
+        "text": "Discard 4 Basic Fire Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-20",
+    "number": "20",
+    "image": "https://images.pokemontcg.io/me2/20.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/20_hires.png"
+  },
+  {
     "name": "Seel",
     "kind": "pokemon",
     "subtypes": [
@@ -544,6 +784,46 @@
     "number": "21",
     "image": "https://images.pokemontcg.io/me2/21.png",
     "imageLarge": "https://images.pokemontcg.io/me2/21_hires.png"
+  },
+  {
+    "name": "Dewgong",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Seel",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "70×",
+        "text": "Flip 2 coins. This attack does 70 damage for each heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Fat",
+        "text": "This Pokémon takes 30 less damage from attacks from your opponent's Fire or Water Pokémon (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-22",
+    "number": "22",
+    "image": "https://images.pokemontcg.io/me2/22.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/22_hires.png"
   },
   {
     "name": "Swinub",
@@ -940,6 +1220,40 @@
     "imageLarge": "https://images.pokemontcg.io/me2/33_hires.png"
   },
   {
+    "name": "Pawmot",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Pawmo",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Voltaic Fist",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "130",
+        "text": "You may have this Pokémon also do 60 damage to itself and make your opponent's Active Pokémon Paralyzed."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-34",
+    "number": "34",
+    "image": "https://images.pokemontcg.io/me2/34.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/34_hires.png"
+  },
+  {
     "name": "Misdreavus",
     "kind": "pokemon",
     "subtypes": [
@@ -1134,6 +1448,48 @@
     "number": "40",
     "image": "https://images.pokemontcg.io/me2/40.png",
     "imageLarge": "https://images.pokemontcg.io/me2/40_hires.png"
+  },
+  {
+    "name": "Mega Diancie ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Garland Ray",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "120×",
+        "text": "Discard up to 2 Energy cards from this Pokémon, and this attack does 120 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Diamond Coat",
+        "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-41",
+    "number": "41",
+    "image": "https://images.pokemontcg.io/me2/41.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/41_hires.png"
   },
   {
     "name": "Mimikyu",
@@ -1349,6 +1705,48 @@
     "number": "47",
     "image": "https://images.pokemontcg.io/me2/47.png",
     "imageLarge": "https://images.pokemontcg.io/me2/47_hires.png"
+  },
+  {
+    "name": "Paldean Tauros",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Raging Charge",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each of your Pokémon that has \"Tauros\" in its name that has any damage counters on it."
+      },
+      {
+        "name": "Double-Edge",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "70",
+        "text": "This Pokémon also does 20 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-48",
+    "number": "48",
+    "image": "https://images.pokemontcg.io/me2/48.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/48_hires.png"
   },
   {
     "name": "Gligar",
@@ -1734,6 +2132,47 @@
     "number": "61",
     "image": "https://images.pokemontcg.io/me2/61.png",
     "imageLarge": "https://images.pokemontcg.io/me2/61_hires.png"
+  },
+  {
+    "name": "Seviper",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pitch-Black Fangs",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Power",
+        "text": "If you have any Darkness Mega Evolution Pokémon ex in play, attacks used by this Pokémon do 120 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-62",
+    "number": "62",
+    "image": "https://images.pokemontcg.io/me2/62.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/62_hires.png"
   },
   {
     "name": "Absol",
@@ -2420,6 +2859,22 @@
     "imageLarge": "https://images.pokemontcg.io/me2/84_hires.png"
   },
   {
+    "name": "Dawn",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Search your deck for a Basic Pokémon, a Stage 1 Pokémon, and a Stage 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2-87",
+    "number": "87",
+    "image": "https://images.pokemontcg.io/me2/87.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/87_hires.png"
+  },
+  {
     "name": "Firebreather",
     "kind": "trainer",
     "subtypes": [
@@ -2438,6 +2893,22 @@
     "imageLarge": "https://images.pokemontcg.io/me2/89_hires.png"
   },
   {
+    "name": "Sacred Charm",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "The Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon that have an Ability (after applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2-93",
+    "number": "93",
+    "image": "https://images.pokemontcg.io/me2/93.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/93_hires.png"
+  },
+  {
     "name": "Wondrous Patch",
     "kind": "trainer",
     "subtypes": [
@@ -2454,6 +2925,46 @@
     "number": "94",
     "image": "https://images.pokemontcg.io/me2/94.png",
     "imageLarge": "https://images.pokemontcg.io/me2/94_hires.png"
+  },
+  {
+    "name": "Ludicolo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 160,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Lombre",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lunge Out",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Heal",
+        "text": "Once during your turn, if you have any Grass Mega Evolution Pokémon ex in play, you may use this Ability. Heal 60 damage from 1 of your Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-95",
+    "number": "95",
+    "image": "https://images.pokemontcg.io/me2/95.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/95_hires.png"
   },
   {
     "name": "Nymble",
@@ -2487,6 +2998,46 @@
     "number": "96",
     "image": "https://images.pokemontcg.io/me2/96.png",
     "imageLarge": "https://images.pokemontcg.io/me2/96_hires.png"
+  },
+  {
+    "name": "Dewgong",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Seel",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "70×",
+        "text": "Flip 2 coins. This attack does 70 damage for each heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Fat",
+        "text": "This Pokémon takes 30 less damage from attacks from your opponent's Fire or Water Pokémon (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-97",
+    "number": "97",
+    "image": "https://images.pokemontcg.io/me2/97.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/97_hires.png"
   },
   {
     "name": "Piplup",
@@ -2751,6 +3302,130 @@
     "imageLarge": "https://images.pokemontcg.io/me2/106_hires.png"
   },
   {
+    "name": "Mega Heracross ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 280,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Juggernaut Horn",
+        "cost": [
+          "Grass",
+          "Grass"
+        ],
+        "damage": "100+",
+        "text": "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+      },
+      {
+        "name": "Mountain Ramming",
+        "cost": [
+          "Grass",
+          "Grass",
+          "Grass"
+        ],
+        "damage": "170",
+        "text": "Discard the top 2 cards of your opponent's deck."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-108",
+    "number": "108",
+    "image": "https://images.pokemontcg.io/me2/108.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/108_hires.png"
+  },
+  {
+    "name": "Mega Charizard X ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 360,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Inferno X",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "90×",
+        "text": "Discard any amount of Fire Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-109",
+    "number": "109",
+    "image": "https://images.pokemontcg.io/me2/109.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/109_hires.png"
+  },
+  {
+    "name": "Oricorio ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 190,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Wing",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Turbo",
+        "text": "As often as you like during your turn, if you have any Fire Mega Evolution Pokémon ex in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to 1 of your Benched Fire Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-110",
+    "number": "110",
+    "image": "https://images.pokemontcg.io/me2/110.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/110_hires.png"
+  },
+  {
     "name": "Mega Sharpedo ex",
     "kind": "pokemon",
     "subtypes": [
@@ -2839,6 +3514,22 @@
     "imageLarge": "https://images.pokemontcg.io/me2/115_hires.png"
   },
   {
+    "name": "Dawn",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Search your deck for a Basic Pokémon, a Stage 1 Pokémon, and a Stage 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2-118",
+    "number": "118",
+    "image": "https://images.pokemontcg.io/me2/118.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/118_hires.png"
+  },
+  {
     "name": "Firebreather",
     "kind": "trainer",
     "subtypes": [
@@ -2857,6 +3548,22 @@
     "imageLarge": "https://images.pokemontcg.io/me2/119_hires.png"
   },
   {
+    "name": "Sacred Charm",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "The Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon that have an Ability (after applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2-122",
+    "number": "122",
+    "image": "https://images.pokemontcg.io/me2/122.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/122_hires.png"
+  },
+  {
     "name": "Switch",
     "kind": "trainer",
     "subtypes": [
@@ -2873,6 +3580,42 @@
     "number": "123",
     "image": "https://images.pokemontcg.io/me2/123.png",
     "imageLarge": "https://images.pokemontcg.io/me2/123_hires.png"
+  },
+  {
+    "name": "Mega Charizard X ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 360,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Inferno X",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "90×",
+        "text": "Discard any amount of Fire Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-125",
+    "number": "125",
+    "image": "https://images.pokemontcg.io/me2/125.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/125_hires.png"
   },
   {
     "name": "Mega Sharpedo ex",
@@ -2961,5 +3704,57 @@
     "number": "128",
     "image": "https://images.pokemontcg.io/me2/128.png",
     "imageLarge": "https://images.pokemontcg.io/me2/128_hires.png"
+  },
+  {
+    "name": "Dawn",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Search your deck for a Basic Pokémon, a Stage 1 Pokémon, and a Stage 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2-129",
+    "number": "129",
+    "image": "https://images.pokemontcg.io/me2/129.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/129_hires.png"
+  },
+  {
+    "name": "Mega Charizard X ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Mega Hyper Rare",
+    "hp": 360,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmeleon",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Inferno X",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "90×",
+        "text": "Discard any amount of Fire Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-130",
+    "number": "130",
+    "image": "https://images.pokemontcg.io/me2/130.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/130_hires.png"
   }
 ]
