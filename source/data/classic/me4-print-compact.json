@@ -2408,6 +2408,46 @@
     "abilities": []
   },
   {
+    "id": "me4-63",
+    "number": "63",
+    "image": "https://images.scrydex.com/pokemon/me4-63/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-63/large",
+    "name": "Ferrothorn",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Ferroseed",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Special Whip",
+        "cost": [
+          "Metal",
+          "Metal"
+        ],
+        "damage": "70+",
+        "text": "If this Pokémon has any Special Energy attached, this attack does 70 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Startling Drop",
+        "text": "During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-64",
     "number": "64",
     "image": "https://images.scrydex.com/pokemon/me4-64/small",
@@ -2635,6 +2675,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me4-70",
+    "number": "70",
+    "image": "https://images.scrydex.com/pokemon/me4-70/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-70/large",
+    "name": "Patrat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Watchful Eye",
+        "text": "Damage counters on each Pokémon (both yours and your opponent's) can't be moved to other Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me4-71",
@@ -2928,6 +3007,21 @@
     "rarity": "Rare",
     "rules": [
       "As long as this card is attached to a Pokémon, it provides Metal Energy.\n\nThe Metal Pokémon this card is attached to has no Retreat Cost."
+    ]
+  },
+  {
+    "id": "me4-86",
+    "number": "86",
+    "image": "https://images.scrydex.com/pokemon/me4-86/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-86/large",
+    "name": "Nitro Fire Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Fire Energy.\n \nIf this card is discarded by an effect of an attack used by the Fire Pokémon this card is attached to, put this card into your hand after attack damage and effects."
     ]
   },
   {

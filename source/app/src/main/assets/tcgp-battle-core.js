@@ -2991,6 +2991,8 @@
 
   function attackResultSnapshot(slot){return {damage:Number(slot?.damage||0),conditions:JSON.parse(JSON.stringify(slot?.conditions||{})),energyCards:Object.values(slot?.energy||{}).reduce((n,x)=>n+Number(x||0),0)+(slot?.specialEnergy||[]).length,attackGate:slot?.attackGate?JSON.parse(JSON.stringify(slot.attackGate)):null,locks:JSON.parse(JSON.stringify(slot?.locks||[])),weaknessOverride:slot?.weaknessOverride??null,resistanceOverride:slot?.resistanceOverride??null};}
   function finalizeAttackResult(state){
+    const nitro=state.me4NitroAttack;delete state.me4NitroAttack;
+    if(nitro&&nitro.turn===state.turnNumber){const board=state.sides[nitro.side],p=findSlotByUid(state,nitro.side,nitro.attackerUid);if(p)for(const uid of nitro.discardedUids.filter(uid=>!nitro.excludedUids.includes(uid))){const i=board.discard.findIndex(r=>r.uid===uid&&r.cardId==='me4-86');if(i<0||!effects.specialEnergyTextActive(state,board.discard[i],data.cardById,p))continue;board.hand.push(...board.discard.splice(i,1));state.log.push({type:'me4NitroReturn',side:nitro.side,energyUid:uid});}}
     const boomerang=state.sv6BoomerangAttack;delete state.sv6BoomerangAttack;
     if(boomerang&&boomerang.turn===state.turnNumber){const board=state.sides[boomerang.side],p=findSlotByUid(state,boomerang.side,boomerang.attackerUid);if(p)for(const uid of boomerang.cardUids){const i=board.discard.findIndex(r=>r.uid===uid&&r.cardId==='sv6-166');if(i<0||!effects.specialEnergyTextActive(state,board.discard[i],data.cardById,p))continue;(p.specialEnergy||(p.specialEnergy=[])).push(...board.discard.splice(i,1));state.log.push({type:'sv6BoomerangReturn',side:boomerang.side,targetUid:p.uid,energyUid:uid});}}
     const burning=state.xy8BurningAttack;delete state.xy8BurningAttack;
@@ -4914,6 +4916,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // XY8 Burning Energy: capture the specific physical card refs at attack
       // declaration. Only a discard caused by this Pokémon's own attack can
       // return them; ordinary discards and opponent attacks cannot.
+      if(state.format==='classic')state.me4NitroAttack={side,attackerUid:attacker.uid,turn:state.turnNumber,discardedUids:[],excludedUids:[],cardUids:effects.effectiveTypes(state,side,attacker,data.cardById).includes('Fire')?effects.activeSpecialEnergy(state,attacker,data.cardById).filter(r=>r.cardId==='me4-86').map(r=>r.uid):[]};
       if(state.format==='classic')state.sv6BoomerangAttack={side,attackerUid:attacker.uid,turn:state.turnNumber,cardUids:effects.activeSpecialEnergy(state,attacker,data.cardById).filter(r=>r.cardId==='sv6-166').map(r=>r.uid)};
       if(state.format==='classic')state.xy8BurningAttack={side,attackerUid:attacker.uid,turn:state.turnNumber,
         cardUids:(attacker.specialEnergy||[]).filter(r=>r.cardId==='xy8-151').map(r=>r.uid)};
@@ -4993,6 +4996,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
   // A selectable attack's multiple payment clicks constitute one discard event.
   // Preserve eligible cards in the serialized attack action until payment ends.
   function snap99SequentialPayment(state,side,action,slot,type,ref){
+    const nitro=state.me4NitroAttack;if(ref?.cardId==='me4-86'&&nitro?.side===side&&nitro.turn===state.turnNumber&&nitro.attackerUid===slot.uid&&nitro.cardUids.includes(ref.uid)&&effects.specialEnergyTextActive(state,ref,data.cardById,slot)&&!nitro.discardedUids.includes(ref.uid))nitro.discardedUids.push(ref.uid);
     const board=state.sides[side],opts=effects.snap99RecoveryOptions(state,board,slot,data.cardById,{basicGrass:type==='Grass'?1:0,specials:ref?[ref]:[]});
     if(!opts.length){if(ref){if(!effects.snap99DiscardAttachedSpecial(state,board,slot,ref,data.cardById))board.discard.push(ref);}else effects.snap99DiscardAttachedBasic(state,board,slot,type,1,data.cardById);return;}
     const escrow=action.snap99SequentialPayment||(action.snap99SequentialPayment={turn:state.turnNumber,side,sourceUid:slot.uid,opts:[],grass:0,specials:[]});
