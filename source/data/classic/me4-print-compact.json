@@ -224,6 +224,91 @@
     "abilities": []
   },
   {
+    "id": "me4-9",
+    "number": "9",
+    "image": "https://images.scrydex.com/pokemon/me4-9/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-9/large",
+    "name": "Ninetales",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Vulpix",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Nine-Tailed Transfer",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Move all damage counters from 1 of your Benched Pokémon to your opponent's Active Pokémon."
+      },
+      {
+        "name": "Will-O-Wisp",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-10",
+    "number": "10",
+    "image": "https://images.scrydex.com/pokemon/me4-10/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-10/large",
+    "name": "Ho-Oh",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flames of Revival",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Basic Pokémon from your discard pile onto your Bench."
+      },
+      {
+        "name": "Bright Wing",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "130",
+        "text": "Discard a Fire Energy from this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-11",
     "number": "11",
     "image": "https://images.scrydex.com/pokemon/me4-11/small",
@@ -367,6 +452,52 @@
         ],
         "damage": "10",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-15",
+    "number": "15",
+    "image": "https://images.scrydex.com/pokemon/me4-15/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-15/large",
+    "name": "Mega Pyroar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 340,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Litleo",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ferocious Bellow",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 50 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Fiery Big Bang",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "290-",
+        "text": "This attack does 10 less damage for each damage counter on this Pokémon."
       }
     ],
     "abilities": []
@@ -573,6 +704,50 @@
     "abilities": []
   },
   {
+    "id": "me4-24",
+    "number": "24",
+    "image": "https://images.scrydex.com/pokemon/me4-24/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-24/large",
+    "name": "Avalugg",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Bergmite",
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Iceberg Breaker",
+        "cost": [
+          "Water"
+        ],
+        "damage": "60×",
+        "text": "Discard the top 6 cards of your deck, and this attack does 60 damage for each Basic Water Energy card you discarded in this way."
+      },
+      {
+        "name": "Frost Stamp",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-25",
     "number": "25",
     "image": "https://images.scrydex.com/pokemon/me4-25/small",
@@ -610,6 +785,49 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-26",
+    "number": "26",
+    "image": "https://images.scrydex.com/pokemon/me4-26/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-26/large",
+    "name": "Golisopod",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Wimpod",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Critical Slash",
+        "cost": [
+          "Water"
+        ],
+        "damage": "30",
+        "text": "If your opponent's Pokémon is Knocked Out by damage from this attack, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      },
+      {
+        "name": "Boundless Power",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your next turn, this Pokémon can't use attacks."
       }
     ],
     "abilities": []
@@ -807,6 +1025,76 @@
     "abilities": []
   },
   {
+    "id": "me4-32",
+    "number": "32",
+    "image": "https://images.scrydex.com/pokemon/me4-32/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-32/large",
+    "name": "Deoxys",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psyspear",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "120",
+        "text": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-33",
+    "number": "33",
+    "image": "https://images.scrydex.com/pokemon/me4-33/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-33/large",
+    "name": "Deoxys",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psy Protection",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Pokémon that have an Ability."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-34",
     "number": "34",
     "image": "https://images.scrydex.com/pokemon/me4-34/small",
@@ -835,6 +1123,51 @@
         ],
         "damage": "30",
         "text": "You may draw cards until you have 5 cards in your hand."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-35",
+    "number": "35",
+    "image": "https://images.scrydex.com/pokemon/me4-35/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-35/large",
+    "name": "Mega Floette ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Light",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 30 damage from each Pokémon (both yours and your opponent's)."
+      },
+      {
+        "name": "Eternity Bloom",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "200",
+        "text": "Search your deck for up to 4 Basic Psychic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
       }
     ],
     "abilities": []
@@ -869,6 +1202,48 @@
         ],
         "damage": "80",
         "text": "You may move an Energy from your opponent's Active Pokémon to 1 of their Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-39",
+    "number": "39",
+    "image": "https://images.scrydex.com/pokemon/me4-39/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-39/large",
+    "name": "Trevenant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Phantump",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Cursed Roots",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "During your opponent's next turn, Energy can't be attached from your opponent's hand to the Defending Pokémon."
+      },
+      {
+        "name": "Overwhelming Pain",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "60+",
+        "text": "This attack does 10 more damage for each damage counter on all of your opponent's Pokémon."
       }
     ],
     "abilities": []
@@ -1247,6 +1622,45 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me4-51",
+    "number": "51",
+    "image": "https://images.scrydex.com/pokemon/me4-51/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-51/large",
+    "name": "Crobat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Golbat",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Poison Sound Wave",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "80",
+        "text": "Your opponent's Active Pokémon is now Confused and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Nighttime Maneuvers",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Search your deck for a card. Shuffle your deck, then put that card on top of it.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me4-52",
@@ -1695,6 +2109,46 @@
     "abilities": []
   },
   {
+    "id": "me4-73",
+    "number": "73",
+    "image": "https://images.scrydex.com/pokemon/me4-73/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-73/large",
+    "name": "Cinccino ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 240,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Minccino",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Slap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Smooth Coat",
+        "text": "If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-79",
     "number": "79",
     "image": "https://images.scrydex.com/pokemon/me4-79/small",
@@ -1973,6 +2427,45 @@
     "abilities": []
   },
   {
+    "id": "me4-93",
+    "number": "93",
+    "image": "https://images.scrydex.com/pokemon/me4-93/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-93/large",
+    "name": "Crobat",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Golbat",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Poison Sound Wave",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "80",
+        "text": "Your opponent's Active Pokémon is now Confused and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Nighttime Maneuvers",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Search your deck for a card. Shuffle your deck, then put that card on top of it.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-94",
     "number": "94",
     "image": "https://images.scrydex.com/pokemon/me4-94/small",
@@ -2084,6 +2577,97 @@
     "abilities": []
   },
   {
+    "id": "me4-99",
+    "number": "99",
+    "image": "https://images.scrydex.com/pokemon/me4-99/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-99/large",
+    "name": "Mega Pyroar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 340,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Litleo",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ferocious Bellow",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 50 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Fiery Big Bang",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "290-",
+        "text": "This attack does 10 less damage for each damage counter on this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-101",
+    "number": "101",
+    "image": "https://images.scrydex.com/pokemon/me4-101/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-101/large",
+    "name": "Mega Floette ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Light",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 30 damage from each Pokémon (both yours and your opponent's)."
+      },
+      {
+        "name": "Eternity Bloom",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "200",
+        "text": "Search your deck for up to 4 Basic Psychic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me4-102",
     "number": "102",
     "image": "https://images.scrydex.com/pokemon/me4-102/small",
@@ -2127,6 +2711,46 @@
     "abilities": []
   },
   {
+    "id": "me4-105",
+    "number": "105",
+    "image": "https://images.scrydex.com/pokemon/me4-105/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-105/large",
+    "name": "Cinccino ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 240,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Minccino",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Slap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Smooth Coat",
+        "text": "If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-108",
     "number": "108",
     "image": "https://images.scrydex.com/pokemon/me4-108/small",
@@ -2139,6 +2763,21 @@
     "rarity": "Ultra Rare",
     "rules": [
       "Put up to 2 Basic Energy cards from your discard pile into your hand."
+    ]
+  },
+  {
+    "id": "me4-109",
+    "number": "109",
+    "image": "https://images.scrydex.com/pokemon/me4-109/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-109/large",
+    "name": "Jumbo Ice Cream",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Heal 80 damage from your Active Pokémon that has 3 or more Energy attached."
     ]
   },
   {
@@ -2184,6 +2823,121 @@
     "rarity": "Ultra Rare",
     "rules": [
       "You can use this card only if your opponent has 3 or fewer Prize cards remaining.\n\nYour opponent shuffles their hand and puts it on the bottom of their deck. If they put any cards on the bottom of their deck in this way, they draw 3 cards."
+    ]
+  },
+  {
+    "id": "me4-114",
+    "number": "114",
+    "image": "https://images.scrydex.com/pokemon/me4-114/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-114/large",
+    "name": "Surfing Beach",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Once during each player's turn, that player may switch their Active Water Pokémon with 1 of their Benched Water Pokémon."
+    ]
+  },
+  {
+    "id": "me4-115",
+    "number": "115",
+    "image": "https://images.scrydex.com/pokemon/me4-115/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-115/large",
+    "name": "Tool Scrapper",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Choose up to 2 Pokémon Tools attached to Pokémon (yours or your opponent's) and discard them."
+    ]
+  },
+  {
+    "id": "me4-117",
+    "number": "117",
+    "image": "https://images.scrydex.com/pokemon/me4-117/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-117/large",
+    "name": "Mega Floette ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 250,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Light",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 30 damage from each Pokémon (both yours and your opponent's)."
+      },
+      {
+        "name": "Eternity Bloom",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "200",
+        "text": "Search your deck for up to 4 Basic Psychic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me4-119",
+    "number": "119",
+    "image": "https://images.scrydex.com/pokemon/me4-119/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-119/large",
+    "name": "Cinccino ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 240,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Minccino",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energized Slap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Smooth Coat",
+        "text": "If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage.",
+        "type": "Ability"
+      }
     ]
   }
 ]
