@@ -1,7 +1,7 @@
 {
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/master/cards/en/me4.json",
   "retrieval": "Upstream GitHub catalogue returned 122 prints; selected records transcribed into compact format. Original blob hash not independently checked.",
-  "localCompactSHA256": "1c58cbdc660b935e549377b1684e65650e2acdefcec84ecebebbc6798a732d3e",
+  "localCompactSHA256": "7a0ff8426dcd7855f86028ab25d3843a2423985e8a9d8011c911a4a472f65f9a",
   "printedTotal": 122,
   "registeredNumbers": [
     1,
@@ -68,10 +68,13 @@
     65,
     66,
     67,
+    68,
     69,
     71,
     72,
     73,
+    74,
+    75,
     76,
     77,
     78,
@@ -122,10 +125,7 @@
     18,
     43,
     63,
-    68,
     70,
-    74,
-    75,
     83,
     86
   ]

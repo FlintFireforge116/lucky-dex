@@ -1938,7 +1938,10 @@
         const enemySide=side==='player'?'opponent':'player';
         if(state.format==='classic'&&/^Holon/.test(data.cardById(activeStadium(state)?.cardId)?.name||'')&&
           pokemonOn(state.sides[enemySide]).some(p=>p.cardId==='ex13-43'&&!effects.abilitiesSuppressed(state,enemySide,p,data.cardById)))return;
-        if(!s.stadiumUsed&&effects.supportsEffect(card.effect)&&![state.stadium,state.snap99SecondStadium].some(st=>st&&data.cardById(st.cardId)?.name===card.name)){
+        const ange=state.format==='classic'&&card.id==='me4-75';
+        const prism=state.stadium&&data.cardById(state.stadium.cardId)?.name==='Prism Tower';
+        if(ange&&!prism)return;
+        if((!s.stadiumUsed||ange&&prism)&&effects.supportsEffect(card.effect)&&![state.stadium,state.snap99SecondStadium].some(st=>st&&data.cardById(st.cardId)?.name===card.name)){
           if(card.id==='xy8-145')for(const face of ['selfBench','opponentBench'])actions.push({...base,effectSelection:face});
           else if(card.id==='xy9-110')for(const face of ['selfDown','opponentDown'])actions.push({...base,effectSelection:face});
           else if(card.id==='xy10-94')for(const face of ['selfCP','selfSP'])actions.push({...base,effectSelection:face});
@@ -4763,6 +4766,10 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if (matched.type === 'retreat'){
       const foeSide=side==='player'?'opponent':'player';
+      if(state.format==='classic'&&pokemonOn(foe).some(p=>p.cardId==='me4-68'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){
+        const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Slimy Sliding',heads,results:[heads]});
+        if(!heads){state.log.push({type:'retreatFailed',side,reason:'Slimy Sliding'});return state;}
+      }
       if(state.format==='classic'&&activeStadium(state,s.active)?.cardId==='ecard3-132'){
         const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Skyridge Mirage Stadium',heads,results:[heads]});
         if(!heads){s.skyridgeMirageFailedTurn=state.turnNumber;state.log.push({type:'retreatFailed',side,reason:'Mirage Stadium'});return state;}

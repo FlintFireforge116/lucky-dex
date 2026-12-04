@@ -2480,6 +2480,46 @@
     "abilities": []
   },
   {
+    "id": "me4-68",
+    "number": "68",
+    "image": "https://images.scrydex.com/pokemon/me4-68/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-68/large",
+    "name": "Goodra",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 160,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Sliggoo",
+    "retreat": 3,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon Pulse",
+        "cost": [
+          "Water",
+          "Psychic"
+        ],
+        "damage": "160",
+        "text": "Discard the top card of your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Slimy Sliding",
+        "text": "When your opponent's Active Pokémon retreats, your opponent flips a coin. If tails, Energy for its Retreat Cost is not discarded, and they don't switch Pokémon. The effect of Slimy Sliding doesn't stack.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me4-69",
     "number": "69",
     "image": "https://images.scrydex.com/pokemon/me4-69/small",
@@ -2625,6 +2665,36 @@
         "text": "If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage.",
         "type": "Ability"
       }
+    ]
+  },
+  {
+    "id": "me4-74",
+    "number": "74",
+    "image": "https://images.scrydex.com/pokemon/me4-74/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-74/large",
+    "name": "Adversity Policy",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "If the Pokémon this card is attached to has Weakness to your opponent's Active Pokémon's type, is in the Active Spot, and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), draw 3 cards."
+    ]
+  },
+  {
+    "id": "me4-75",
+    "number": "75",
+    "image": "https://images.scrydex.com/pokemon/me4-75/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me4-75/large",
+    "name": "Ange Floette",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "You can put this card into play only if you discard a Prism Tower in play, and you can put this card into play during the same turn you play Prism Tower.\nEach Mega Floette ex in play (both yours and your opponent's) gets +150 HP."
     ]
   },
   {
