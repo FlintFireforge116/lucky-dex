@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7927
-        versionName '0.69.927'
+        versionCode 7928
+        versionName '0.69.928'
     }
 
     signingConfigs {
@@ -2313,4 +2313,13 @@ tasks.register('auditPitchBlackStage2ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPitchBlackStage2ForApk')
+}
+
+// Pitch Black stage 3: filtered defensive effects, Energy and selection outcomes.
+tasks.register('auditPitchBlackStage3ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07928-pitch-black-stage3.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPitchBlackStage3ForApk')
 }

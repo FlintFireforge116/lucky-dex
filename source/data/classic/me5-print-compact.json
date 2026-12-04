@@ -151,6 +151,94 @@
     "abilities": []
   },
   {
+    "id": "me5-7",
+    "number": "7",
+    "image": "https://images.scrydex.com/pokemon/me5-7/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-7/large",
+    "name": "Heatran",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Your opponent's Active Pokémon is now Burned."
+      },
+      {
+        "name": "Lava Wall",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Burned Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-8",
+    "number": "8",
+    "image": "https://images.scrydex.com/pokemon/me5-8/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-8/large",
+    "name": "Mega Delphox ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 350,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Braixen",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Trick Portal",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Look at the top 9 cards of your deck, and you may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck."
+      },
+      {
+        "name": "Eerie Glow",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Your opponent's Active Pokémon is now Burned and Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-10",
     "number": "10",
     "image": "https://images.scrydex.com/pokemon/me5-10/small",
@@ -757,6 +845,48 @@
     "abilities": []
   },
   {
+    "id": "me5-26",
+    "number": "26",
+    "image": "https://images.scrydex.com/pokemon/me5-26/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-26/large",
+    "name": "Vikavolt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Charjabug",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Quick Dive",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Giga Railgun",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "260",
+        "text": "If this Pokémon has no Voltaic Lightning Energy attached, this attack does nothing."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-27",
     "number": "27",
     "image": "https://images.scrydex.com/pokemon/me5-27/small",
@@ -797,6 +927,48 @@
         ],
         "damage": "150",
         "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-29",
+    "number": "29",
+    "image": "https://images.scrydex.com/pokemon/me5-29/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-29/large",
+    "name": "Slowpoke",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "All-You-Can-Yeet",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "You may discard any number of cards from your hand."
+      },
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
       }
     ],
     "abilities": []
@@ -910,6 +1082,39 @@
         ],
         "damage": "20",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-37",
+    "number": "37",
+    "image": "https://images.scrydex.com/pokemon/me5-37/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-37/large",
+    "name": "Lampent",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Litwick",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Spreading Light",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 3 Lampent and put them onto your Bench. Then, shuffle your deck."
       }
     ],
     "abilities": []
@@ -1482,6 +1687,49 @@
     "abilities": []
   },
   {
+    "id": "me5-56",
+    "number": "56",
+    "image": "https://images.scrydex.com/pokemon/me5-56/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-56/large",
+    "name": "Zarude",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Overhead Throw",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": "This attack also does 30 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Shadowy Whip",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "100+",
+        "text": "If your Benched Pokémon have any Shadowy Darkness Energy attached, this attack does 70 more damage."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-57",
     "number": "57",
     "image": "https://images.scrydex.com/pokemon/me5-57/small",
@@ -1588,6 +1836,39 @@
         ],
         "damage": "20+",
         "text": "If this Pokémon has 2 or more damage counters on it, this attack does 90 more damage. This attack's damage isn't affected by Weakness."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-60",
+    "number": "60",
+    "image": "https://images.scrydex.com/pokemon/me5-60/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-60/large",
+    "name": "Skarmory",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 120,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Steel Cutter",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "40×",
+        "text": "Discard up to 2 Basic Metal Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way."
       }
     ],
     "abilities": []
@@ -1895,6 +2176,65 @@
     ]
   },
   {
+    "id": "me5-71",
+    "number": "71",
+    "image": "https://images.scrydex.com/pokemon/me5-71/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-71/large",
+    "name": "Bombirdier",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Challenging Delivery",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip 2 coins. If both of them are heads, search your deck for a Pokémon and put it onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Speed Wing",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-75",
+    "number": "75",
+    "image": "https://images.scrydex.com/pokemon/me5-75/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-75/large",
+    "name": "Dark Bell",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Both Active non-Darkness Pokémon are now Confused."
+    ]
+  },
+  {
     "id": "me5-79",
     "number": "79",
     "image": "https://images.scrydex.com/pokemon/me5-79/small",
@@ -1910,6 +2250,21 @@
     ]
   },
   {
+    "id": "me5-80",
+    "number": "80",
+    "image": "https://images.scrydex.com/pokemon/me5-80/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-80/large",
+    "name": "Misty's Vitality",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Search your deck for up to 4 Basic Water Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck. Your turn ends."
+    ]
+  },
+  {
     "id": "me5-81",
     "number": "81",
     "image": "https://images.scrydex.com/pokemon/me5-81/small",
@@ -1922,6 +2277,36 @@
     "rarity": "Uncommon",
     "rules": [
       "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon."
+    ]
+  },
+  {
+    "id": "me5-83",
+    "number": "83",
+    "image": "https://images.scrydex.com/pokemon/me5-83/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-83/large",
+    "name": "Shadowy Darkness Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Darkness Energy.\n \nAs long as the Darkness Pokémon this card is attached to is on your Bench, prevent all damage done to it by attacks from your opponent's Pokémon."
+    ]
+  },
+  {
+    "id": "me5-84",
+    "number": "84",
+    "image": "https://images.scrydex.com/pokemon/me5-84/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-84/large",
+    "name": "Voltaic Lightning Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Lightning Energy.\n \nAttacks used by the Lightning Pokémon this card is attached to do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
     ]
   },
   {
@@ -2575,6 +2960,21 @@
     ]
   },
   {
+    "id": "me5-106",
+    "number": "106",
+    "image": "https://images.scrydex.com/pokemon/me5-106/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-106/large",
+    "name": "Dark Bell",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Both Active non-Darkness Pokémon are now Confused."
+    ]
+  },
+  {
     "id": "me5-107",
     "number": "107",
     "image": "https://images.scrydex.com/pokemon/me5-107/small",
@@ -2602,6 +3002,21 @@
     "rarity": "Ultra Rare",
     "rules": [
       "During your opponent's next turn, all of your Metal Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+    ]
+  },
+  {
+    "id": "me5-111",
+    "number": "111",
+    "image": "https://images.scrydex.com/pokemon/me5-111/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-111/large",
+    "name": "Misty's Vitality",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Search your deck for up to 4 Basic Water Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck. Your turn ends."
     ]
   },
   {
