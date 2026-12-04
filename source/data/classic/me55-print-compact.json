@@ -33,6 +33,47 @@
     "abilities": []
   },
   {
+    "id": "me55-2",
+    "number": "2",
+    "image": "https://images.scrydex.com/pokemon/me55-2/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-2/large",
+    "name": "Alolan Exeggutor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Drain",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Heal 50 damage from this Pokémon"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scale Up",
+        "text": "If this Pokémon has 6 or more Grass Energy attached, it gets +250 HP."
+      }
+    ]
+  },
+  {
     "id": "me55-3",
     "number": "3",
     "image": "https://images.scrydex.com/pokemon/me55-3/small",
@@ -308,6 +349,46 @@
     "abilities": []
   },
   {
+    "id": "me55-11",
+    "number": "11",
+    "image": "https://images.scrydex.com/pokemon/me55-11/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-11/large",
+    "name": "Moltres",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Spin",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fiery Flapping",
+        "text": "Once during your turn, if you have Articuno and Zapdos in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to this Pokémon."
+      }
+    ]
+  },
+  {
     "id": "me55-12",
     "number": "12",
     "image": "https://images.scrydex.com/pokemon/me55-12/small",
@@ -565,6 +646,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me55-18",
+    "number": "18",
+    "image": "https://images.scrydex.com/pokemon/me55-18/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-18/large",
+    "name": "Articuno",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hail",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 30 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Frosty Flapping",
+        "text": "Once during your turn, if you have Moltres and Zapdos in play, you may use this Ability. Attach a Basic Water Energy card from your hand to this Pokémon."
+      }
+    ]
   },
   {
     "id": "me55-19",
@@ -978,6 +1099,44 @@
     "abilities": []
   },
   {
+    "id": "me55-33",
+    "number": "33",
+    "image": "https://images.scrydex.com/pokemon/me55-33/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-33/large",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Pikachu Rare",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tiny Charge",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Keep Hidden",
+        "text": "As long as this Pokémon is on your Bench, prevent all damage from and effects of attacks from your opponent's Pokémon done to this Pokémon."
+      }
+    ]
+  },
+  {
     "id": "me55-34",
     "number": "34",
     "image": "https://images.scrydex.com/pokemon/me55-34/small",
@@ -1226,6 +1385,49 @@
           "Colorless"
         ],
         "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-42",
+    "number": "42",
+    "image": "https://images.scrydex.com/pokemon/me55-42/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-42/large",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Pikachu Rare",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Charge-Up Dash",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin until you get tails. Search your deck for an amount of Basic Lightning Energy up to the number of heads and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Pika Bolt",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50",
         "text": ""
       }
     ],
@@ -1520,6 +1722,41 @@
     "abilities": []
   },
   {
+    "id": "me55-51",
+    "number": "51",
+    "image": "https://images.scrydex.com/pokemon/me55-51/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-51/large",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Pikachu Rare",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lightning Crash",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "Discard all Lightning Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me55-52",
     "number": "52",
     "image": "https://images.scrydex.com/pokemon/me55-52/small",
@@ -1595,6 +1832,91 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me55-54",
+    "number": "54",
+    "image": "https://images.scrydex.com/pokemon/me55-54/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-54/large",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 190,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Zip-Zap Frenzy",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Thunder",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-55",
+    "number": "55",
+    "image": "https://images.scrydex.com/pokemon/me55-55/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-55/large",
+    "name": "Zapdos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thundering Lightning",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "This Pokémon also does 60 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flash-Pop Flapping",
+        "text": "Once during your turn, if you have Moltres and Articuno in play, you may use this Ability. Attach a Basic Lightning Energy card from your hand to this Pokémon."
+      }
+    ]
   },
   {
     "id": "me55-56",
@@ -1879,6 +2201,51 @@
     "abilities": []
   },
   {
+    "id": "me55-64",
+    "number": "64",
+    "image": "https://images.scrydex.com/pokemon/me55-64/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-64/large",
+    "name": "Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 230,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Photon Bullets",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to each of your opponent's Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Psychic Powers",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me55-65",
     "number": "65",
     "image": "https://images.scrydex.com/pokemon/me55-65/small",
@@ -2056,6 +2423,42 @@
         ],
         "damage": "30×",
         "text": "This attack does 30 damage for each of your Pokémon in play."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-71",
+    "number": "71",
+    "image": "https://images.scrydex.com/pokemon/me55-71/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-71/large",
+    "name": "Sylveon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Colorful Harmony",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon."
       }
     ],
     "abilities": []
@@ -3021,6 +3424,46 @@
     "abilities": []
   },
   {
+    "id": "me55-100",
+    "number": "100",
+    "image": "https://images.scrydex.com/pokemon/me55-100/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-100/large",
+    "name": "Yveltal",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Dark Cutter",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Life-Locked",
+        "text": "Your opponent's Active Pokémon can't be healed."
+      }
+    ]
+  },
+  {
     "id": "me55-101",
     "number": "101",
     "image": "https://images.scrydex.com/pokemon/me55-101/small",
@@ -3106,6 +3549,133 @@
     "abilities": []
   },
   {
+    "id": "me55-103",
+    "number": "103",
+    "image": "https://images.scrydex.com/pokemon/me55-103/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-103/large",
+    "name": "Dialga",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Reversed Clock",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Shuffle up to 3 in any combination of Pokémon and Basic Energy cards from your discard pile into your deck."
+      },
+      {
+        "name": "Heavy Impact",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-104",
+    "number": "104",
+    "image": "https://images.scrydex.com/pokemon/me55-104/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-104/large",
+    "name": "Ferrothorn",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Ferroseed",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Spike Sting",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Kaboom Needles",
+        "cost": [
+          "Metal",
+          "Metal"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) This Pokémon also does 130 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-105",
+    "number": "105",
+    "image": "https://images.scrydex.com/pokemon/me55-105/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-105/large",
+    "name": "Solgaleo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 170,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Cosmoem",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sunsteel Strike",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "220",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sunrise",
+        "text": "Once during your turn, if this Pokémon is on your Bench, you may use this Ability. Search your deck for up to 2 Basic Metal Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+      }
+    ]
+  },
+  {
     "id": "me55-106",
     "number": "106",
     "image": "https://images.scrydex.com/pokemon/me55-106/small",
@@ -3187,6 +3757,49 @@
         ],
         "damage": "100",
         "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-109",
+    "number": "109",
+    "image": "https://images.scrydex.com/pokemon/me55-109/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-109/large",
+    "name": "Salamence ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 330,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Shelgon",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Booming Call",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Dragon Pokémon from your discard pile onto your Bench."
+      },
+      {
+        "name": "Dragon Pulse",
+        "cost": [
+          "Fire",
+          "Water"
+        ],
+        "damage": "240",
+        "text": "Discard the top 2 cards of your deck."
       }
     ],
     "abilities": []
@@ -3389,6 +4002,47 @@
     "abilities": []
   },
   {
+    "id": "me55-116",
+    "number": "116",
+    "image": "https://images.scrydex.com/pokemon/me55-116/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-116/large",
+    "name": "Eevee",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fetch and Hide",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Your opponent reveals their hand, and you put an Item card you find there on the bottom of your opponent's deck."
+      },
+      {
+        "name": "Tackle",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me55-117",
     "number": "117",
     "image": "https://images.scrydex.com/pokemon/me55-117/small",
@@ -3455,6 +4109,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me55-119",
+    "number": "119",
+    "image": "https://images.scrydex.com/pokemon/me55-119/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-119/large",
+    "name": "Snorlax",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 160,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collapse",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "This Pokémon is now Asleep."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Good Sleep",
+        "text": "If this Pokémon remains Asleep during Pokémon Checkup, heal all damage from this Pokémon."
+      }
+    ]
   },
   {
     "id": "me55-121",
@@ -3525,6 +4219,49 @@
     "abilities": []
   },
   {
+    "id": "me55-123",
+    "number": "123",
+    "image": "https://images.scrydex.com/pokemon/me55-123/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-123/large",
+    "name": "Hisuian Zoroark",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Hisuian Zorua",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Swirling Resentment",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Place damage counters on your opponent's Active Pokémon until its remaining HP is 50."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me55-124",
     "number": "124",
     "image": "https://images.scrydex.com/pokemon/me55-124/small",
@@ -3555,6 +4292,47 @@
         ],
         "damage": "",
         "text": "Discard all Energy from this Pokémon, and this attack does 120 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-125",
+    "number": "125",
+    "image": "https://images.scrydex.com/pokemon/me55-125/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-125/large",
+    "name": "Maushold",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Tandemaus",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gnaw Together",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin for each Maushold you have in play. For each heads, discard the top 2 cards of your opponent's deck."
+      },
+      {
+        "name": "Pound",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
       }
     ],
     "abilities": []
@@ -3608,6 +4386,87 @@
     ]
   },
   {
+    "id": "me55-129",
+    "number": "129",
+    "image": "https://images.scrydex.com/pokemon/me55-129/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-129/large",
+    "name": "Alolan Exeggutor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Exeggcute",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Drain",
+        "cost": [
+          "Grass",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Heal 50 damage from this Pokémon"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scale Up",
+        "text": "If this Pokémon has 6 or more Grass Energy attached, it gets +250 HP."
+      }
+    ]
+  },
+  {
+    "id": "me55-130",
+    "number": "130",
+    "image": "https://images.scrydex.com/pokemon/me55-130/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-130/large",
+    "name": "Moltres",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Spin",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fiery Flapping",
+        "text": "Once during your turn, if you have Articuno and Zapdos in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to this Pokémon."
+      }
+    ]
+  },
+  {
     "id": "me55-131",
     "number": "131",
     "image": "https://images.scrydex.com/pokemon/me55-131/small",
@@ -3649,6 +4508,87 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me55-132",
+    "number": "132",
+    "image": "https://images.scrydex.com/pokemon/me55-132/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-132/large",
+    "name": "Articuno",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hail",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 30 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Frosty Flapping",
+        "text": "Once during your turn, if you have Moltres and Zapdos in play, you may use this Ability. Attach a Basic Water Energy card from your hand to this Pokémon."
+      }
+    ]
+  },
+  {
+    "id": "me55-133",
+    "number": "133",
+    "image": "https://images.scrydex.com/pokemon/me55-133/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-133/large",
+    "name": "Zapdos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thundering Lightning",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "210",
+        "text": "This Pokémon also does 60 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Flash-Pop Flapping",
+        "text": "Once during your turn, if you have Moltres and Articuno in play, you may use this Ability. Attach a Basic Lightning Energy card from your hand to this Pokémon."
+      }
+    ]
   },
   {
     "id": "me55-134",
@@ -4019,6 +4959,47 @@
     "abilities": []
   },
   {
+    "id": "me55-146",
+    "number": "146",
+    "image": "https://images.scrydex.com/pokemon/me55-146/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-146/large",
+    "name": "Maushold",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Tandemaus",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gnaw Together",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin for each Maushold you have in play. For each heads, discard the top 2 cards of your opponent's deck."
+      },
+      {
+        "name": "Pound",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me55-147",
     "number": "147",
     "image": "https://images.scrydex.com/pokemon/me55-147/small",
@@ -4107,6 +5088,131 @@
     "abilities": []
   },
   {
+    "id": "me55-150",
+    "number": "150",
+    "image": "https://images.scrydex.com/pokemon/me55-150/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-150/large",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 190,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Zip-Zap Frenzy",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like."
+      },
+      {
+        "name": "Thunder",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-151",
+    "number": "151",
+    "image": "https://images.scrydex.com/pokemon/me55-151/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-151/large",
+    "name": "Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 230,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Photon Bullets",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to each of your opponent's Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Psychic Powers",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-153",
+    "number": "153",
+    "image": "https://images.scrydex.com/pokemon/me55-153/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-153/large",
+    "name": "Sylveon ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 270,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Colorful Harmony",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me55-155",
     "number": "155",
     "image": "https://images.scrydex.com/pokemon/me55-155/small",
@@ -4146,6 +5252,94 @@
         ],
         "damage": "150",
         "text": "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-156",
+    "number": "156",
+    "image": "https://images.scrydex.com/pokemon/me55-156/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-156/large",
+    "name": "Salamence ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 330,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": "Shelgon",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Booming Call",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Put up to 3 Dragon Pokémon from your discard pile onto your Bench."
+      },
+      {
+        "name": "Dragon Pulse",
+        "cost": [
+          "Fire",
+          "Water"
+        ],
+        "damage": "240",
+        "text": "Discard the top 2 cards of your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me55-157",
+    "number": "157",
+    "image": "https://images.scrydex.com/pokemon/me55-157/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me55-157/large",
+    "name": "Mewtwo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Futuristic Rare",
+    "hp": 230,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Photon Bullets",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "This attack does 50 damage to each of your opponent's Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Psychic Powers",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "230",
+        "text": "During your next turn, this Pokémon can't use attacks."
       }
     ],
     "abilities": []
