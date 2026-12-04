@@ -1,0 +1,2965 @@
+[
+  {
+    "name": "Oddish",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Seed Bomb",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-1",
+    "number": "1",
+    "image": "https://images.pokemontcg.io/me2/1.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/1_hires.png"
+  },
+  {
+    "name": "Gloom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Oddish",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Disperse Drool",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "20",
+        "text": "This attack also does 20 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "me2-2",
+    "number": "2",
+    "image": "https://images.pokemontcg.io/me2/2.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/2_hires.png"
+  },
+  {
+    "name": "Vileplume",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Gloom",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pollen Bomb",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": "Your opponent's Active Pokémon is now Asleep and Poisoned."
+      },
+      {
+        "name": "Lively Flower",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon was healed during this turn, this attack does 120 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-3",
+    "number": "3",
+    "image": "https://images.pokemontcg.io/me2/3.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/3_hires.png"
+  },
+  {
+    "name": "Lotad",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-5",
+    "number": "5",
+    "image": "https://images.pokemontcg.io/me2/5.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/5_hires.png"
+  },
+  {
+    "name": "Lombre",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Lotad",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Drain",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Heal 30 damage from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-6",
+    "number": "6",
+    "image": "https://images.pokemontcg.io/me2/6.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/6_hires.png"
+  },
+  {
+    "name": "Nymble",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flail Around",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-9",
+    "number": "9",
+    "image": "https://images.pokemontcg.io/me2/9.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/9_hires.png"
+  },
+  {
+    "name": "Lokix",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Nymble",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Low Kick",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Jumping Shot",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "Shuffle this Pokémon and all attached cards into your deck."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-10",
+    "number": "10",
+    "image": "https://images.pokemontcg.io/me2/10.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/10_hires.png"
+  },
+  {
+    "name": "Charmander",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Live Coal",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Agile",
+        "text": "If this Pokémon has no Energy attached, it has no Retreat Cost.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-11",
+    "number": "11",
+    "image": "https://images.pokemontcg.io/me2/11.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/11_hires.png"
+  },
+  {
+    "name": "Charmeleon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Charmander",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Steady Firebreathing",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-12",
+    "number": "12",
+    "image": "https://images.pokemontcg.io/me2/12.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/12_hires.png"
+  },
+  {
+    "name": "Moltres",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fighting Wings",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "20+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 90 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-14",
+    "number": "14",
+    "image": "https://images.pokemontcg.io/me2/14.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/14_hires.png"
+  },
+  {
+    "name": "Darumaka",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Blaze Ball",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "10+",
+        "text": "This attack does 20 more damage for each Fire Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-15",
+    "number": "15",
+    "image": "https://images.pokemontcg.io/me2/15.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/15_hires.png"
+  },
+  {
+    "name": "Darmanitan",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 150,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Darumaka",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Blaze Ball",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40+",
+        "text": "This attack does 40 more damage for each Fire Energy attached to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-16",
+    "number": "16",
+    "image": "https://images.pokemontcg.io/me2/16.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/16_hires.png"
+  },
+  {
+    "name": "Reshiram",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Burning Flare",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "240",
+        "text": "This Pokémon also does 60 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-17",
+    "number": "17",
+    "image": "https://images.pokemontcg.io/me2/17.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/17_hires.png"
+  },
+  {
+    "name": "Charcadet",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gather Strength",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Chop",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-19",
+    "number": "19",
+    "image": "https://images.pokemontcg.io/me2/19.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/19_hires.png"
+  },
+  {
+    "name": "Seel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bubble Drain",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Heal 20 damage from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-21",
+    "number": "21",
+    "image": "https://images.pokemontcg.io/me2/21.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/21_hires.png"
+  },
+  {
+    "name": "Swinub",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Stampede",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Icy Snow",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-23",
+    "number": "23",
+    "image": "https://images.pokemontcg.io/me2/23.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/23_hires.png"
+  },
+  {
+    "name": "Piloswine",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Swinub",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rising Lunge",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage."
+      },
+      {
+        "name": "Frost Smash",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-24",
+    "number": "24",
+    "image": "https://images.pokemontcg.io/me2/24.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/24_hires.png"
+  },
+  {
+    "name": "Mamoswine",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Piloswine",
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wreck",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If a Stadium is in play, this attack does 120 more damage. Then, discard that Stadium."
+      },
+      {
+        "name": "Blizzard Edge",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-25",
+    "number": "25",
+    "image": "https://images.pokemontcg.io/me2/25.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/25_hires.png"
+  },
+  {
+    "name": "Suicune",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crystal Fall",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "30+",
+        "text": "If you have at least 4 Water Energy in play, this attack does 90 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-26",
+    "number": "26",
+    "image": "https://images.pokemontcg.io/me2/26.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/26_hires.png"
+  },
+  {
+    "name": "Piplup",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Support",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Tackle",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-27",
+    "number": "27",
+    "image": "https://images.pokemontcg.io/me2/27.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/27_hires.png"
+  },
+  {
+    "name": "Prinplup",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Piplup",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      },
+      {
+        "name": "Targeted Dive",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "This attack does 70 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "me2-28",
+    "number": "28",
+    "image": "https://images.pokemontcg.io/me2/28.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/28_hires.png"
+  },
+  {
+    "name": "Yamper",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Play Rough",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-30",
+    "number": "30",
+    "image": "https://images.pokemontcg.io/me2/30.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/30_hires.png"
+  },
+  {
+    "name": "Boltund",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Yamper",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electric Run",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "70+",
+        "text": "Flip a coin. If heads, this attack does 70 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-31",
+    "number": "31",
+    "image": "https://images.pokemontcg.io/me2/31.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/31_hires.png"
+  },
+  {
+    "name": "Pawmi",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Tiny Charge",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-32",
+    "number": "32",
+    "image": "https://images.pokemontcg.io/me2/32.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/32_hires.png"
+  },
+  {
+    "name": "Pawmo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": "Pawmi",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electric Punch",
+        "cost": [
+          "Lightning",
+          "Lightning"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-33",
+    "number": "33",
+    "image": "https://images.pokemontcg.io/me2/33.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/33_hires.png"
+  },
+  {
+    "name": "Misdreavus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Petty Grudge",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-35",
+    "number": "35",
+    "image": "https://images.pokemontcg.io/me2/35.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/35_hires.png"
+  },
+  {
+    "name": "Snubbull",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-37",
+    "number": "37",
+    "image": "https://images.pokemontcg.io/me2/37.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/37_hires.png"
+  },
+  {
+    "name": "Granbull",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Snubbull",
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      },
+      {
+        "name": "Finishing Blow",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "90+",
+        "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 90 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-38",
+    "number": "38",
+    "image": "https://images.pokemontcg.io/me2/38.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/38_hires.png"
+  },
+  {
+    "name": "Cresselia",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Swelling Light",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Psychic Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Aurora Beam",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-39",
+    "number": "39",
+    "image": "https://images.pokemontcg.io/me2/39.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/39_hires.png"
+  },
+  {
+    "name": "Meloetta",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Soothing Melody",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Heal 120 damage from 1 of your Benched Psychic Pokémon."
+      },
+      {
+        "name": "Magical Shot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-40",
+    "number": "40",
+    "image": "https://images.pokemontcg.io/me2/40.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/40_hires.png"
+  },
+  {
+    "name": "Mimikyu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Scratch",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-42",
+    "number": "42",
+    "image": "https://images.pokemontcg.io/me2/42.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/42_hires.png"
+  },
+  {
+    "name": "Milcery",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Draining Kiss",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "10",
+        "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-43",
+    "number": "43",
+    "image": "https://images.pokemontcg.io/me2/43.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/43_hires.png"
+  },
+  {
+    "name": "Alcremie",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Milcery",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sweet Circle",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each of your Pokémon in play."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-44",
+    "number": "44",
+    "image": "https://images.pokemontcg.io/me2/44.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/44_hires.png"
+  },
+  {
+    "name": "Zacian",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Limit Break",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "If your opponent has 3 or fewer Prize cards remaining, this attack does 90 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-45",
+    "number": "45",
+    "image": "https://images.pokemontcg.io/me2/45.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/45_hires.png"
+  },
+  {
+    "name": "Bramblin",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sneaky Placement",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "Place 1 damage counter on 1 of your opponent's Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-46",
+    "number": "46",
+    "image": "https://images.pokemontcg.io/me2/46.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/46_hires.png"
+  },
+  {
+    "name": "Brambleghast",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Bramblin",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psychic Sphere",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Prison Panic",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Make your opponent's Active Pokémon Confused.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-47",
+    "number": "47",
+    "image": "https://images.pokemontcg.io/me2/47.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/47_hires.png"
+  },
+  {
+    "name": "Gligar",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poison Jab",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "10",
+        "text": "Your opponent's Active Pokémon is now Poisoned."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-49",
+    "number": "49",
+    "image": "https://images.pokemontcg.io/me2/49.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/49_hires.png"
+  },
+  {
+    "name": "Gliscor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Gligar",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poison Ring",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "50",
+        "text": "Your opponent's Active Pokémon is now Poisoned. During your opponent's next turn, that Pokémon can't retreat."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-50",
+    "number": "50",
+    "image": "https://images.pokemontcg.io/me2/50.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/50_hires.png"
+  },
+  {
+    "name": "Trapinch",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double Headbutt",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-51",
+    "number": "51",
+    "image": "https://images.pokemontcg.io/me2/51.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/51_hires.png"
+  },
+  {
+    "name": "Vibrava",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Trapinch",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Super Vibration",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-52",
+    "number": "52",
+    "image": "https://images.pokemontcg.io/me2/52.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/52_hires.png"
+  },
+  {
+    "name": "Gastly",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Petty Grudge",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-54",
+    "number": "54",
+    "image": "https://images.pokemontcg.io/me2/54.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/54_hires.png"
+  },
+  {
+    "name": "Haunter",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Gastly",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spooky Shot",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "40",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-55",
+    "number": "55",
+    "image": "https://images.pokemontcg.io/me2/55.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/55_hires.png"
+  },
+  {
+    "name": "Murkrow",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Ambush",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-57",
+    "number": "57",
+    "image": "https://images.pokemontcg.io/me2/57.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/57_hires.png"
+  },
+  {
+    "name": "Honchkrow",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Murkrow",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Wind of Darkness",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Sniping Feathers",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard 2 Energy from this Pokémon, and this attack does 120 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "id": "me2-58",
+    "number": "58",
+    "image": "https://images.pokemontcg.io/me2/58.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/58_hires.png"
+  },
+  {
+    "name": "Sableye",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cocky Claw",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "20+",
+        "text": "If you have any Stage 2 Darkness Pokémon on your Bench, this attack does 70 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-59",
+    "number": "59",
+    "image": "https://images.pokemontcg.io/me2/59.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/59_hires.png"
+  },
+  {
+    "name": "Carvanha",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": "This Pokémon also does 10 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-60",
+    "number": "60",
+    "image": "https://images.pokemontcg.io/me2/60.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/60_hires.png"
+  },
+  {
+    "name": "Mega Sharpedo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Carvanha",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Greedy Fang",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "70",
+        "text": "Draw 2 cards."
+      },
+      {
+        "name": "Hungry Jaws",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120+",
+        "text": "If this Pokémon has any damage counters on it, this attack does 150 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-61",
+    "number": "61",
+    "image": "https://images.pokemontcg.io/me2/61.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/61_hires.png"
+  },
+  {
+    "name": "Absol",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Allure",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw 2 cards."
+      },
+      {
+        "name": "Dark Cutter",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-63",
+    "number": "63",
+    "image": "https://images.pokemontcg.io/me2/63.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/63_hires.png"
+  },
+  {
+    "name": "Sandile",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": ""
+      },
+      {
+        "name": "Rear Kick",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-64",
+    "number": "64",
+    "image": "https://images.pokemontcg.io/me2/64.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/64_hires.png"
+  },
+  {
+    "name": "Krokorok",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Sandile",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Confront",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-65",
+    "number": "65",
+    "image": "https://images.pokemontcg.io/me2/65.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/65_hires.png"
+  },
+  {
+    "name": "Krookodile",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 170,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Krokorok",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vengeful Fang",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "60+",
+        "text": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 160 more damage."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-66",
+    "number": "66",
+    "image": "https://images.pokemontcg.io/me2/66.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/66_hires.png"
+  },
+  {
+    "name": "Toxel",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "",
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+      },
+      {
+        "name": "Playful Kick",
+        "cost": [
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-67",
+    "number": "67",
+    "image": "https://images.pokemontcg.io/me2/67.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/67_hires.png"
+  },
+  {
+    "name": "Eternatus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 150,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shatter",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "50",
+        "text": "Discard a Stadium in play."
+      },
+      {
+        "name": "Power Rush",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "130",
+        "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-69",
+    "number": "69",
+    "image": "https://images.pokemontcg.io/me2/69.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/69_hires.png"
+  },
+  {
+    "name": "Bronzor",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Iron Defense",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+      },
+      {
+        "name": "Rollout",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-71",
+    "number": "71",
+    "image": "https://images.pokemontcg.io/me2/71.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/71_hires.png"
+  },
+  {
+    "name": "Bronzong",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Bronzor",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Triple Draw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Draw 3 cards."
+      },
+      {
+        "name": "Tool Drop",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each Pokémon Tool attached to all Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-72",
+    "number": "72",
+    "image": "https://images.pokemontcg.io/me2/72.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/72_hires.png"
+  },
+  {
+    "name": "Togedemaru",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 80,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Find a Friend",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Gnaw",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-73",
+    "number": "73",
+    "image": "https://images.pokemontcg.io/me2/73.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/73_hires.png"
+  },
+  {
+    "name": "Duraludon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hyper Beam",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal"
+        ],
+        "damage": "70",
+        "text": "Discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-74",
+    "number": "74",
+    "image": "https://images.pokemontcg.io/me2/74.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/74_hires.png"
+  },
+  {
+    "name": "Archaludon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 180,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Duraludon",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Coated Attack",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Metal"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-75",
+    "number": "75",
+    "image": "https://images.pokemontcg.io/me2/75.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/75_hires.png"
+  },
+  {
+    "name": "Jigglypuff",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ball Roll",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "Flip a coin until you get tails. This attack does 20 damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-76",
+    "number": "76",
+    "image": "https://images.pokemontcg.io/me2/76.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/76_hires.png"
+  },
+  {
+    "name": "Wigglytuff",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Jigglypuff",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Round",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each of your Pokémon in play that has the Round attack."
+      },
+      {
+        "name": "Seismic Toss",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-77",
+    "number": "77",
+    "image": "https://images.pokemontcg.io/me2/77.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/77_hires.png"
+  },
+  {
+    "name": "Aipom",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Astonish",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": "Choose a random card from your opponent's hand, and your opponent reveals that card and shuffles it into their deck."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-78",
+    "number": "78",
+    "image": "https://images.pokemontcg.io/me2/78.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/78_hires.png"
+  },
+  {
+    "name": "Zigzagoon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surprise Attack",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-81",
+    "number": "81",
+    "image": "https://images.pokemontcg.io/me2/81.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/81_hires.png"
+  },
+  {
+    "name": "Buneary",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Run Around",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+      },
+      {
+        "name": "Kick",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-83",
+    "number": "83",
+    "image": "https://images.pokemontcg.io/me2/83.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/83_hires.png"
+  },
+  {
+    "name": "Mega Lopunny ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 330,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Buneary",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Thrust",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 170 more damage."
+      },
+      {
+        "name": "Spiky Hopper",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-84",
+    "number": "84",
+    "image": "https://images.pokemontcg.io/me2/84.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/84_hires.png"
+  },
+  {
+    "name": "Firebreather",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Search your deck for up to 7 Basic Fire Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2-89",
+    "number": "89",
+    "image": "https://images.pokemontcg.io/me2/89.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/89_hires.png"
+  },
+  {
+    "name": "Wondrous Patch",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Attach a Basic Psychic Energy card from your discard pile to 1 of your Benched Psychic Pokémon.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2-94",
+    "number": "94",
+    "image": "https://images.pokemontcg.io/me2/94.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/94_hires.png"
+  },
+  {
+    "name": "Nymble",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flail Around",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-96",
+    "number": "96",
+    "image": "https://images.pokemontcg.io/me2/96.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/96_hires.png"
+  },
+  {
+    "name": "Piplup",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Support",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Tackle",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-98",
+    "number": "98",
+    "image": "https://images.pokemontcg.io/me2/98.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/98_hires.png"
+  },
+  {
+    "name": "Yamper",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Play Rough",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-99",
+    "number": "99",
+    "image": "https://images.pokemontcg.io/me2/99.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/99_hires.png"
+  },
+  {
+    "name": "Zacian",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Limit Break",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "50+",
+        "text": "If your opponent has 3 or fewer Prize cards remaining, this attack does 90 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-100",
+    "number": "100",
+    "image": "https://images.pokemontcg.io/me2/100.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/100_hires.png"
+  },
+  {
+    "name": "Paldean Wooper",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Trip Over",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-102",
+    "number": "102",
+    "image": "https://images.pokemontcg.io/me2/102.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/102_hires.png"
+  },
+  {
+    "name": "Togedemaru",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Find a Friend",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Gnaw",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "30",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-104",
+    "number": "104",
+    "image": "https://images.pokemontcg.io/me2/104.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/104_hires.png"
+  },
+  {
+    "name": "Wigglytuff",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Jigglypuff",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Round",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "40×",
+        "text": "This attack does 40 damage for each of your Pokémon in play that has the Round attack."
+      },
+      {
+        "name": "Seismic Toss",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me2-105",
+    "number": "105",
+    "image": "https://images.pokemontcg.io/me2/105.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/105_hires.png"
+  },
+  {
+    "name": "Meowth",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "Flip 3 coins. This attack does 20 damage for each heads."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-106",
+    "number": "106",
+    "image": "https://images.pokemontcg.io/me2/106.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/106_hires.png"
+  },
+  {
+    "name": "Mega Sharpedo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Carvanha",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Greedy Fang",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "70",
+        "text": "Draw 2 cards."
+      },
+      {
+        "name": "Hungry Jaws",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120+",
+        "text": "If this Pokémon has any damage counters on it, this attack does 150 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-113",
+    "number": "113",
+    "image": "https://images.pokemontcg.io/me2/113.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/113_hires.png"
+  },
+  {
+    "name": "Mega Lopunny ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 330,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Buneary",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Thrust",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 170 more damage."
+      },
+      {
+        "name": "Spiky Hopper",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-115",
+    "number": "115",
+    "image": "https://images.pokemontcg.io/me2/115.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/115_hires.png"
+  },
+  {
+    "name": "Firebreather",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Search your deck for up to 7 Basic Fire Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2-119",
+    "number": "119",
+    "image": "https://images.pokemontcg.io/me2/119.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/119_hires.png"
+  },
+  {
+    "name": "Switch",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2-123",
+    "number": "123",
+    "image": "https://images.pokemontcg.io/me2/123.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/123_hires.png"
+  },
+  {
+    "name": "Mega Sharpedo ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 330,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Carvanha",
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Greedy Fang",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "70",
+        "text": "Draw 2 cards."
+      },
+      {
+        "name": "Hungry Jaws",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "120+",
+        "text": "If this Pokémon has any damage counters on it, this attack does 150 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-127",
+    "number": "127",
+    "image": "https://images.pokemontcg.io/me2/127.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/127_hires.png"
+  },
+  {
+    "name": "Mega Lopunny ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 330,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": "Buneary",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gale Thrust",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "60+",
+        "text": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 170 more damage."
+      },
+      {
+        "name": "Spiky Hopper",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me2-128",
+    "number": "128",
+    "image": "https://images.pokemontcg.io/me2/128.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/128_hires.png"
+  }
+]

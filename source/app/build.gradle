@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7902
-        versionName '0.69.902'
+        versionCode 7903
+        versionName '0.69.903'
     }
 
     signingConfigs {
@@ -2232,4 +2232,17 @@ tasks.register('smokeMegaEvolutionForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditMegaEvolutionStage1ForApk'), tasks.named('smokeMegaEvolutionForApk')
+}
+
+// Phantasmal Flames stage 1 — canonical prints and outcome tests.
+tasks.register('auditPhantasmalFlamesStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07903-phantasmal-flames-stage1.test.cjs'
+}
+tasks.register('smokePhantasmalFlamesForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'me2', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPhantasmalFlamesStage1ForApk'), tasks.named('smokePhantasmalFlamesForApk')
 }

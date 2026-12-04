@@ -1,0 +1,7 @@
+# Phantasmal Flames stage 1 — v0.69.903
+
+80 of 130 prints registered and battle-enabled (69 distinct card entries, 11 linked alternate prints). The canonical metadata FNV1a is b8ecd882 (pinned upstream blob 799f1b38f6d37def26a6709da14a615a41e57566). Three independently numbered prints are reprints or standalone alternate artwork in the upstream set; IDs and artwork remain independent.
+
+Uses the shared Twilight Masquerade compiler, modern three-Prize Mega Evolution ex wrapper, status/coin/energy/damage/search/retreat/hand/bench effects, and existing turn/evolution hooks. Bronzong's Tool Drop extends the existing Tool count with an opt-in bothSides flag; older Gadget Show still counts only friendly Tools. Wondrous Patch uses the Psychic-only Bench target filter for existing discard acceleration. Set-only deck generation is gated until complete; cross-set deck generation remains enabled. No new effect type introduced.
+
+Validation: 26 focused tests, 343 recent-set tests, 230/230 strict smoke scenarios (no skips), 80/80 canonical and engine-compatible prints (117 effects). The Expert opening/battle regression invocation timed out without a result; its existing gate is unchanged. Full APK build and historical catalogue regeneration not performed locally. Added Phantasmal Flames outcome and smoke gates to Gradle and the full preparation chain. The fast release manifest is a consistency check, not proof of full CI success.
