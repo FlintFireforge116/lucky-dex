@@ -856,6 +856,11 @@
          !effects.healingIsBlocked(state,onlySource,data.cardById)){const before=Number(onlySource.damage||0);onlySource.damage=Math.max(0,before-90);
         state.log.push({type:'sm4MoomooMalt',side,targetUid:onlySource.uid,healed:before-onlySource.damage});}
     }
+    if(state.format==='classic'&&event==='energyAttached'&&onlySource&&meta.fromHand&&meta.energyCardId==='me3-88'&&effects.activeSpecialEnergy(state,onlySource,data.cardById).some(r=>r.cardId==='me3-88')&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Psychic')){
+      const fx={type:'benchFromDeck',amount:2,filter:{kind:'pokemon',stage:'Basic',subtype:'Psychic'},choose:true,optional:true};
+      if(state.phase==='effectChoice'&&state.pendingChoice)state.pendingChoice.afterEffects.push(fx);else effects.applyEffect(fx,effectContext(state,side,{},onlySource));
+      if(state.phase==='effectChoice')state.pendingChoice.resume=state.pendingChoice.resume||'trainer';
+    }
     if(event==='energyAttached'&&onlySource&&meta.fromHand){
       onlySource.lastHandEnergyType=meta.energyType;onlySource.lastHandEnergyAttachedTurn=state.turnNumber;
       if(state.format==='classic'&&onlySource.cardId==='pl2-35'&&meta.energyType==='Grass'&&
@@ -1522,7 +1527,7 @@
       }
       // Technical Machines grant a temporary attack, not a new Pokémon identity.
       for(const ref of toolsOf(slot)){
-        const tool=data.cardById(ref.cardId);if(tool?.id==='swsh12-154'){if(current.pokemonV&&activeToolsOf(state,slot).includes(ref))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,technicalMachine:true});continue;}if(['swsh5-131','swsh5-133','swsh6-151','swsh6-154','swsh7-158','swsh7-153'].includes(tool?.id)){if(!activeToolsOf(state,slot).includes(ref)||!(['swsh5-131','swsh6-151','swsh7-153'].includes(tool.id)?current.rapidStrike:current.singleStrike))continue;for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,scrollAttack:true});continue;}if(!tool?.technicalMachine&&tool?.id!=='xy10-108')continue;if((/^sv4-17[6-9]$/.test(tool.id)||tool.id==='sv8-188')&&!activeToolsOf(state,slot).includes(ref))continue;
+        const tool=data.cardById(ref.cardId);if(tool?.id==='me3-70'){if(current.name==='Mega Zygarde ex'&&activeToolsOf(state,slot).includes(ref))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,technicalMachine:true});continue;}if(tool?.id==='swsh12-154'){if(current.pokemonV&&activeToolsOf(state,slot).includes(ref))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,technicalMachine:true});continue;}if(['swsh5-131','swsh5-133','swsh6-151','swsh6-154','swsh7-158','swsh7-153'].includes(tool?.id)){if(!activeToolsOf(state,slot).includes(ref)||!(['swsh5-131','swsh6-151','swsh7-153'].includes(tool.id)?current.rapidStrike:current.singleStrike))continue;for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,scrollAttack:true});continue;}if(!tool?.technicalMachine&&tool?.id!=='xy10-108')continue;if((/^sv4-17[6-9]$/.test(tool.id)||tool.id==='sv8-188')&&!activeToolsOf(state,slot).includes(ref))continue;
         if(tool.id==='xy10-108'&&!['xy10-54','xy10-54a'].includes(current.id))continue;
         // G Booster/G Scope attacks belong exclusively to Genesect-EX.
         if(['bw10-92','bw10-93'].includes(tool.id)&&current.name!=='Genesect-EX')continue;
@@ -2864,7 +2869,7 @@
       }
     }
     if(state.format==='classic'){const who=state.activeSide,board=state.sides[who];for(const slot of pokemonOn(board)){for(const ref of [...toolsOf(slot)]){
-      const magnifier=ref.cardId==='neo4-101',technicalMachine=data.cardById(ref.cardId)?.technicalMachine&&!['bw10-92','bw10-93'].includes(ref.cardId);
+      const magnifier=ref.cardId==='neo4-101',technicalMachine=data.cardById(ref.cardId)?.technicalMachine&&!['bw10-92','bw10-93','me3-70'].includes(ref.cardId);
       const strengthCharm=['ecard1-150','ex4-74','ex8-92','ex15-81'].includes(ref.cardId)&&ref.strengthCharmUsedTurn===state.turnNumber;
       const memoryBerry=ref.cardId==='ecard2-128'&&slot.aquapolisMemoryBerryUsedTurn===state.turnNumber;
       const crystalGuardiansTool=['ex14-76','ex14-80'].includes(ref.cardId)&&ref.ex14UsedTurn===state.turnNumber;

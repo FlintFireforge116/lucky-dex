@@ -845,6 +845,81 @@
     "abilities": []
   },
   {
+    "id": "me3-23",
+    "number": "23",
+    "image": "https://images.scrydex.com/pokemon/me3-23/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-23/large",
+    "name": "Amaura",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Antique Sail Fossil",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Icy Wind",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Your opponent's Active Pokémon is now Asleep."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me3-24",
+    "number": "24",
+    "image": "https://images.scrydex.com/pokemon/me3-24/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-24/large",
+    "name": "Aurorus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Amaura",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Freezing Chill",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tundra Wall",
+        "text": "All of your Pokémon that have any Water Energy attached take 50 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). The effect of Tundra Wall doesn't stack.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me3-25",
     "number": "25",
     "image": "https://images.scrydex.com/pokemon/me3-25/small",
@@ -1085,6 +1160,82 @@
         ],
         "damage": "30",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me3-31",
+    "number": "31",
+    "image": "https://images.scrydex.com/pokemon/me3-31/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-31/large",
+    "name": "Mega Clefable ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 320,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Clefairy",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shooting Moons",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "120+",
+        "text": "You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Luminous Wing",
+        "text": "Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me3-32",
+    "number": "32",
+    "image": "https://images.scrydex.com/pokemon/me3-32/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-32/large",
+    "name": "Mawile",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double Eater",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "60×",
+        "text": "Discard up to 2 Energy cards from your hand, and this attack does 60 damage for each card you discarded in this way."
       }
     ],
     "abilities": []
@@ -1543,6 +1694,80 @@
       {
         "name": "Stone Arms",
         "text": "Once during your turn, you may use this Ability. Attach a Basic Fighting Energy card from your hand to 1 of your Fighting Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me3-44",
+    "number": "44",
+    "image": "https://images.scrydex.com/pokemon/me3-44/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-44/large",
+    "name": "Tyrunt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Antique Jaw Fossil",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Get Angry",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each damage counter on this Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me3-45",
+    "number": "45",
+    "image": "https://images.scrydex.com/pokemon/me3-45/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-45/large",
+    "name": "Tyrantrum",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 180,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Tyrunt",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wreak Havoc",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": "Flip a coin until you get tails. For each heads, discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tyrannically Gutsy",
+        "text": "If this Pokémon has any Special Energy attached, it gets +150 HP.",
         "type": "Ability"
       }
     ]
@@ -2159,6 +2384,48 @@
     "abilities": []
   },
   {
+    "id": "me3-62",
+    "number": "62",
+    "image": "https://images.scrydex.com/pokemon/me3-62/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-62/large",
+    "name": "Meowth ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 170,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tuck Tail",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Put this Pokémon and all attached cards into your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Last-Ditch Catch",
+        "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me3-63",
     "number": "63",
     "image": "https://images.scrydex.com/pokemon/me3-63/small",
@@ -2360,6 +2627,83 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me3-68",
+    "number": "68",
+    "image": "https://images.scrydex.com/pokemon/me3-68/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-68/large",
+    "name": "Antique Jaw Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.  At any time during your turn, you may discard this card from play.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "hp": 60,
+    "abilities": [
+      {
+        "name": "Intimidating Jaw",
+        "text": "As long as this Pokémon is in the Active Spot, attacks used by your opponent's Active Pokémon do 30 less damage (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me3-69",
+    "number": "69",
+    "image": "https://images.scrydex.com/pokemon/me3-69/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-69/large",
+    "name": "Antique Sail Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.  At any time during your turn, you may discard this card from play.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "hp": 60,
+    "abilities": [
+      {
+        "name": "Protective Sail",
+        "text": "Whenever your opponent plays a Supporter card from their hand, prevent all effects of that card done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me3-70",
+    "number": "70",
+    "image": "https://images.scrydex.com/pokemon/me3-70/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-70/large",
+    "name": "Core Memory",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "The Mega Zygarde ex this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.)",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "attacks": [
+      {
+        "name": "Geobuster",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "350",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ]
   },
   {
     "id": "me3-71",
@@ -2602,6 +2946,51 @@
     ]
   },
   {
+    "id": "me3-86",
+    "number": "86",
+    "image": "https://images.scrydex.com/pokemon/me3-86/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-86/large",
+    "name": "Growing Grass Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Grass Energy. The Grass Pokémon this card is attached to gets +20 HP."
+    ]
+  },
+  {
+    "id": "me3-87",
+    "number": "87",
+    "image": "https://images.scrydex.com/pokemon/me3-87/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-87/large",
+    "name": "Rocky Fighting Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Fighting Energy. Prevent all effects of attacks used by your opponent's Pokémon done to the Fighting Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)"
+    ]
+  },
+  {
+    "id": "me3-88",
+    "number": "88",
+    "image": "https://images.scrydex.com/pokemon/me3-88/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-88/large",
+    "name": "Telepathic Psychic Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Psychic Energy. When you attach this card from your hand to a Psychic Pokémon, search your deck for up to 2 Basic Psychic Pokémon and put them onto your Bench. Then, shuffle your deck."
+    ]
+  },
+  {
     "id": "me3-89",
     "number": "89",
     "image": "https://images.scrydex.com/pokemon/me3-89/small",
@@ -2713,6 +3102,47 @@
       {
         "name": "Sky Hunt",
         "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, discard a random card from your opponent's hand.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me3-92",
+    "number": "92",
+    "image": "https://images.scrydex.com/pokemon/me3-92/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-92/large",
+    "name": "Aurorus",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Amaura",
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Freezing Chill",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tundra Wall",
+        "text": "All of your Pokémon that have any Water Energy attached take 50 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). The effect of Tundra Wall doesn't stack.",
         "type": "Ability"
       }
     ]
@@ -3138,6 +3568,48 @@
     "abilities": []
   },
   {
+    "id": "me3-103",
+    "number": "103",
+    "image": "https://images.scrydex.com/pokemon/me3-103/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-103/large",
+    "name": "Mega Clefable ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 320,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Clefairy",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shooting Moons",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "120+",
+        "text": "You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Luminous Wing",
+        "text": "Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me3-104",
     "number": "104",
     "image": "https://images.scrydex.com/pokemon/me3-104/small",
@@ -3268,6 +3740,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me3-107",
+    "number": "107",
+    "image": "https://images.scrydex.com/pokemon/me3-107/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-107/large",
+    "name": "Meowth ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 170,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tuck Tail",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Put this Pokémon and all attached cards into your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Last-Ditch Catch",
+        "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me3-108",
@@ -3475,6 +3989,48 @@
     "abilities": []
   },
   {
+    "id": "me3-119",
+    "number": "119",
+    "image": "https://images.scrydex.com/pokemon/me3-119/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-119/large",
+    "name": "Mega Clefable ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 320,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Clefairy",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shooting Moons",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "120+",
+        "text": "You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Luminous Wing",
+        "text": "Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me3-120",
     "number": "120",
     "image": "https://images.scrydex.com/pokemon/me3-120/small",
@@ -3522,6 +4078,48 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me3-121",
+    "number": "121",
+    "image": "https://images.scrydex.com/pokemon/me3-121/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me3-121/large",
+    "name": "Meowth ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 170,
+    "types": [
+      "Colorless"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tuck Tail",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": "Put this Pokémon and all attached cards into your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Last-Ditch Catch",
+        "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me3-122",
