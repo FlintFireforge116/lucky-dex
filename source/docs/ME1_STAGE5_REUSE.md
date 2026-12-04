@@ -1,0 +1,7 @@
+# Mega Evolution Stage 5 — v0.69.900
+
+12 new prints (7 distinct cards and 5 alternate artworks); 164/188 registered and battle-enabled. Canonical metadata FNV1a: 70c7dbc9 (pinned upstream blob 2ff50eeaab20cbf0f41492a5de6d4106efd8feed).
+
+Reuse Ninjask evolution search and switch, Water discard-energy damage and recycling, conditional damaged attack cost, KO protection, and repeat-heads search with the existing Classic hand cap. Shedinja's Fragile Husk uses the existing knockout resolver, withholding Prizes only for direct opposing modern Pokémon ex attack KOs while unsuppressed. Acerola's Mischief requires at most two opposing Prizes and protects a chosen Pokémon against modern ex damage and effects, not historical ex or non-ex. The attack-effect guard now respects its attacker filter just as damage prevention does. No new core battle effect handlers. Two audit review flags are the two Shedinja prints whose passive is deliberately implemented in the knockout resolver; focused tests exercise the outcome.
+
+19 focused tests; 298 combined Black Bolt/White Flare/Mega Evolution tests; 509 legacy regression tests; 12 Expert opening/battle tests; 468/468 strict smoke scenarios, no skips; 164/164 effect-compatible prints (258 effects); zero static errors or warnings. Full APK and historical catalogue regeneration not run locally. Existing CI gates remain enabled, with Stage 5 tests added to prepare-me1.sh and Gradle. Prior Neo Genesis Super Scoop Up issue remains recorded and was not retested here.

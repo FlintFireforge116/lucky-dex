@@ -624,6 +624,46 @@
     "imageLarge": "https://images.pokemontcg.io/me1/16_hires.png"
   },
   {
+    "name": "Ninjask",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Nincada",
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "U-turn",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cast-Off Shell",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Search your deck for a Shedinja and put it onto your Bench. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-17",
+    "number": "17",
+    "image": "https://images.pokemontcg.io/me1/17.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/17_hires.png"
+  },
+  {
     "name": "Dhelmise",
     "kind": "pokemon",
     "subtypes": [
@@ -1176,6 +1216,49 @@
     "number": "33",
     "image": "https://images.pokemontcg.io/me1/33.png",
     "imageLarge": "https://images.pokemontcg.io/me1/33_hires.png"
+  },
+  {
+    "name": "Kyogre",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Riptide",
+        "cost": [
+          "Water"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each Basic Water Energy card in your discard pile. Then, shuffle those cards into your deck."
+      },
+      {
+        "name": "Swirling Waves",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-34",
+    "number": "34",
+    "image": "https://images.pokemontcg.io/me1/34.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/34_hires.png"
   },
   {
     "name": "Snover",
@@ -2041,6 +2124,45 @@
     "imageLarge": "https://images.pokemontcg.io/me1/60_hires.png"
   },
   {
+    "name": "Shedinja",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Nincada",
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Damage Beat",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fragile Husk",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, your opponent can't take any Prize cards for it.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-61",
+    "number": "61",
+    "image": "https://images.pokemontcg.io/me1/61.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/61_hires.png"
+  },
+  {
     "name": "Spoink",
     "kind": "pokemon",
     "subtypes": [
@@ -2739,6 +2861,40 @@
     "imageLarge": "https://images.pokemontcg.io/me1/79_hires.png"
   },
   {
+    "name": "Marshadow",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shadowy Side Kick",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "60",
+        "text": "If your opponent's Pokémon is Knocked Out by damage from this attack, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-80",
+    "number": "80",
+    "image": "https://images.pokemontcg.io/me1/80.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/80_hires.png"
+  },
+  {
     "name": "Stonjourner",
     "kind": "pokemon",
     "subtypes": [
@@ -2888,6 +3044,49 @@
     "number": "84",
     "image": "https://images.pokemontcg.io/me1/84.png",
     "imageLarge": "https://images.pokemontcg.io/me1/84_hires.png"
+  },
+  {
+    "name": "Crawdaunt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Corphish",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vise Grip",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Cutting Riposte",
+        "cost": [
+          "Darkness",
+          "Darkness",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "If this Pokémon has any damage counters on it, this attack can be used for Darkness."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-85",
+    "number": "85",
+    "image": "https://images.pokemontcg.io/me1/85.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/85_hires.png"
   },
   {
     "name": "Mega Absol ex",
@@ -3316,6 +3515,49 @@
     "number": "98",
     "image": "https://images.pokemontcg.io/me1/98.png",
     "imageLarge": "https://images.pokemontcg.io/me1/98_hires.png"
+  },
+  {
+    "name": "Gholdengo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Gimmighoul",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "All-You-Can-Grab",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Flip a coin until you get tails. Search your deck for a number of cards up to the number of heads and put them into your hand. Then, shuffle your deck."
+      },
+      {
+        "name": "Speed Attack",
+        "cost": [
+          "Metal",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me1-99",
+    "number": "99",
+    "image": "https://images.pokemontcg.io/me1/99.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/99_hires.png"
   },
   {
     "name": "Mega Latias ex",
@@ -3809,6 +4051,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/112_hires.png"
   },
   {
+    "name": "Acerola's Mischief",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "You can use this card only if your opponent has 2 or fewer Prize cards remaining.  Choose 1 of your Pokémon in play. During your opponent's next turn, prevent all damage from and effects of attacks done to that Pokémon by your opponent's Pokémon ex.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-113",
+    "number": "113",
+    "image": "https://images.pokemontcg.io/me1/113.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/113_hires.png"
+  },
+  {
     "name": "Boss's Orders",
     "kind": "trainer",
     "subtypes": [
@@ -4193,6 +4453,46 @@
     "imageLarge": "https://images.pokemontcg.io/me1/136_hires.png"
   },
   {
+    "name": "Ninjask",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Nincada",
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "U-turn",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cast-Off Shell",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Search your deck for a Shedinja and put it onto your Bench. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-137",
+    "number": "137",
+    "image": "https://images.pokemontcg.io/me1/137.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/137_hires.png"
+  },
+  {
     "name": "Vulpix",
     "kind": "pokemon",
     "subtypes": [
@@ -4344,6 +4644,45 @@
     "imageLarge": "https://images.pokemontcg.io/me1/143_hires.png"
   },
   {
+    "name": "Shedinja",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Nincada",
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Damage Beat",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "20×",
+        "text": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fragile Husk",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, your opponent can't take any Prize cards for it.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-144",
+    "number": "144",
+    "image": "https://images.pokemontcg.io/me1/144.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/144_hires.png"
+  },
+  {
     "name": "Houndstone",
     "kind": "pokemon",
     "subtypes": [
@@ -4385,6 +4724,40 @@
     "number": "145",
     "image": "https://images.pokemontcg.io/me1/145.png",
     "imageLarge": "https://images.pokemontcg.io/me1/145_hires.png"
+  },
+  {
+    "name": "Marshadow",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shadowy Side Kick",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "60",
+        "text": "If your opponent's Pokémon is Knocked Out by damage from this attack, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-146",
+    "number": "146",
+    "image": "https://images.pokemontcg.io/me1/146.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/146_hires.png"
   },
   {
     "name": "Garganacl",
@@ -5113,6 +5486,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/164_hires.png"
   },
   {
+    "name": "Acerola's Mischief",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "You can use this card only if your opponent has 2 or fewer Prize cards remaining.  Choose 1 of your Pokémon in play. During your opponent's next turn, prevent all damage from and effects of attacks done to that Pokémon by your opponent's Pokémon ex.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-165",
+    "number": "165",
+    "image": "https://images.pokemontcg.io/me1/165.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/165_hires.png"
+  },
+  {
     "name": "Fighting Gong",
     "kind": "trainer",
     "subtypes": [
@@ -5484,6 +5875,24 @@
     "number": "182",
     "image": "https://images.pokemontcg.io/me1/182.png",
     "imageLarge": "https://images.pokemontcg.io/me1/182_hires.png"
+  },
+  {
+    "name": "Acerola's Mischief",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "You can use this card only if your opponent has 2 or fewer Prize cards remaining.  Choose 1 of your Pokémon in play. During your opponent's next turn, prevent all damage from and effects of attacks done to that Pokémon by your opponent's Pokémon ex.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-183",
+    "number": "183",
+    "image": "https://images.pokemontcg.io/me1/183.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/183_hires.png"
   },
   {
     "name": "Lillie's Determination",
