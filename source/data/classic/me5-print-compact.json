@@ -1054,6 +1054,48 @@
     "abilities": []
   },
   {
+    "id": "me5-32",
+    "number": "32",
+    "image": "https://images.scrydex.com/pokemon/me5-32/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-32/large",
+    "name": "Jynx",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Intense Kiss",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "",
+        "text": "At the end of your opponent's next turn, discard the Defending Pokémon and all attached cards."
+      },
+      {
+        "name": "Psy Bolt",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-36",
     "number": "36",
     "image": "https://images.scrydex.com/pokemon/me5-36/small",
@@ -1300,6 +1342,81 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-44",
+    "number": "44",
+    "image": "https://images.scrydex.com/pokemon/me5-44/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-44/large",
+    "name": "Cranidos",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Antique Skull Fossil",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Push Down",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "70",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-45",
+    "number": "45",
+    "image": "https://images.scrydex.com/pokemon/me5-45/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-45/large",
+    "name": "Rampardos ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cranidos",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rowdy Hammer",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "150",
+        "text": "During your next turn, attacks used by this Pokémon do 150 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Destructive Headbutting",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me5-46",
@@ -1874,6 +1991,40 @@
     "abilities": []
   },
   {
+    "id": "me5-61",
+    "number": "61",
+    "image": "https://images.scrydex.com/pokemon/me5-61/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-61/large",
+    "name": "Shieldon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Common",
+    "hp": 100,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Antique Armor Fossil",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Smithereen Smash",
+        "cost": [
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Discard an Energy from your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-63",
     "number": "63",
     "image": "https://images.scrydex.com/pokemon/me5-63/small",
@@ -2220,6 +2371,52 @@
     "abilities": []
   },
   {
+    "id": "me5-72",
+    "number": "72",
+    "image": "https://images.scrydex.com/pokemon/me5-72/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-72/large",
+    "name": "Antique Armor Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "abilities": [
+      {
+        "name": "Protective Armor",
+        "text": "As long as this Pokémon is in the Active Spot, all of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.\n \nAt any time during your turn, you may discard this card from play."
+    ]
+  },
+  {
+    "id": "me5-73",
+    "number": "73",
+    "image": "https://images.scrydex.com/pokemon/me5-73/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-73/large",
+    "name": "Antique Skull Fossil",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "hp": 60,
+    "abilities": [
+      {
+        "name": "Spiny Skull",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "rules": [
+      "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.\n \nAt any time during your turn, you may discard this card from play."
+    ]
+  },
+  {
     "id": "me5-75",
     "number": "75",
     "image": "https://images.scrydex.com/pokemon/me5-75/small",
@@ -2232,6 +2429,36 @@
     "rarity": "Uncommon",
     "rules": [
       "Both Active non-Darkness Pokémon are now Confused."
+    ]
+  },
+  {
+    "id": "me5-77",
+    "number": "77",
+    "image": "https://images.scrydex.com/pokemon/me5-77/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-77/large",
+    "name": "Gladion's Final Battle",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "You can use this card only when it is the last card in your hand.\nDuring this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
+    ]
+  },
+  {
+    "id": "me5-78",
+    "number": "78",
+    "image": "https://images.scrydex.com/pokemon/me5-78/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-78/large",
+    "name": "Gwynn",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
     ]
   },
   {
@@ -2795,6 +3022,47 @@
     ]
   },
   {
+    "id": "me5-100",
+    "number": "100",
+    "image": "https://images.scrydex.com/pokemon/me5-100/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-100/large",
+    "name": "Rampardos ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Cranidos",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rowdy Hammer",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "150",
+        "text": "During your next turn, attacks used by this Pokémon do 150 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Destructive Headbutting",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me5-101",
     "number": "101",
     "image": "https://images.scrydex.com/pokemon/me5-101/small",
@@ -2987,6 +3255,36 @@
     "rarity": "Ultra Rare",
     "rules": [
       "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon."
+    ]
+  },
+  {
+    "id": "me5-108",
+    "number": "108",
+    "image": "https://images.scrydex.com/pokemon/me5-108/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-108/large",
+    "name": "Gladion's Final Battle",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "You can use this card only when it is the last card in your hand.\nDuring this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
+    ]
+  },
+  {
+    "id": "me5-109",
+    "number": "109",
+    "image": "https://images.scrydex.com/pokemon/me5-109/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-109/large",
+    "name": "Gwynn",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
     ]
   },
   {
@@ -3209,6 +3507,36 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-118",
+    "number": "118",
+    "image": "https://images.scrydex.com/pokemon/me5-118/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-118/large",
+    "name": "Gladion's Final Battle",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "You can use this card only when it is the last card in your hand.\nDuring this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
+    ]
+  },
+  {
+    "id": "me5-119",
+    "number": "119",
+    "image": "https://images.scrydex.com/pokemon/me5-119/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-119/large",
+    "name": "Gwynn",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
+    ]
   },
   {
     "id": "me5-120",

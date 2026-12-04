@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7928
-        versionName '0.69.928'
+        versionCode 7929
+        versionName '0.69.929'
     }
 
     signingConfigs {
@@ -2322,4 +2322,13 @@ tasks.register('auditPitchBlackStage3ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPitchBlackStage3ForApk')
+}
+
+// Pitch Black stage 4: Fossil, delayed discard and Supporter outcomes.
+tasks.register('auditPitchBlackStage4ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07929-pitch-black-stage4.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPitchBlackStage4ForApk')
 }
