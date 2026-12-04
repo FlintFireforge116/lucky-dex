@@ -16,7 +16,7 @@ const ROOT=path.resolve(__dirname,'..');
 const CONTRACT=require('../data/classic-card-audit-contract.json');
 const CPU_DIFFICULTIES=['Beginner','Intermediate','Advanced','Expert'];
 const DEFAULT_TYPES=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal'];
-const ENERGY_CODES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',C:'Colorless'};
+const ENERGY_CODES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal',Y:'Fairy',C:'Colorless'};
 const RE_PLAUSIBLE_PURE_DAMAGE=/^\s*(?:(?:this )?attack (?:does|is)|deal(?:s)? )?\d+\s*damage\.?\s*$/i;
 const PLACEHOLDER=/special effect|not yet battle.enabled|battle use requires outcome verification|printed power or body remains gated|effect not implemented|under implementation review|battle entry gated|awaiting battle timing|todo\b|tbd\b/i;
 const EFFECT_CHILDREN=['effect','heads','tails','then','else','onHeads','onTails','success','failure','before','after','trueEffect','falseEffect'];
@@ -132,7 +132,7 @@ function auditSet(setId, context){
    if(c.battleEnabled&&!isObj(c.deckMeta))issue('warning','C-AUDIT-003','No deckMeta object: autobuilder synergy/energy cues cannot be inspected.');
    if(c.battleEnabled&&isObj(c.deckMeta)){
     for(const field of ['roles','synergy','energyTypes','preferredPartners'])if(c.deckMeta[field]!==undefined&&!Array.isArray(c.deckMeta[field]))issue('warning','C-AUDIT-003',`deckMeta.${field} should be an array.`);
-    for(const type of c.deckMeta.energyTypes||[])if(!DEFAULT_TYPES.includes(type)&&type!=='Colorless')issue('warning','C-AUDIT-003',`Unknown deckMeta Energy type: ${type}.`);
+    for(const type of c.deckMeta.energyTypes||[])if(!DEFAULT_TYPES.includes(type)&&!['Colorless','Fairy'].includes(type))issue('warning','C-AUDIT-003',`Unknown deckMeta Energy type: ${type}.`);
     const required=unique((c.attacks||[]).filter(a=>typeof a.cost==='string').flatMap(a=>[...a.cost].map(code=>ENERGY_CODES[code]).filter(t=>t&&t!=='Colorless')));
     if(required.length&&Array.isArray(c.deckMeta.energyTypes)&&!required.some(type=>c.deckMeta.energyTypes.includes(type)))issue('warning','C-AUDIT-003',`Printed attack costs ${required.join('/')} have no overlap with deckMeta.energyTypes; check autobuilder resource plan.`);
    }
@@ -466,6 +466,12 @@ function runSmokes(cards,{data,core,opponents}){
       if(fixtureCard.number==='GG69')own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'gg-lost-'+i}));
     }
     if(card.setId==='me5'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(card.name==='Mandibuzz')foe.active.specialEnergy=[{cardId:'me4-84',uid:'audit-me5-special',provides:{Water:1}}];if(card.name==='Rust Syndicate Grunt')own.lastKnockoutTurn=s.turnNumber-1;if(card.name==='Gwynn')own.hand.push({cardId:'me5-13',uid:'audit-gwynn-payment'});if(card.name==='Jett')foe.bench[0]={...core.makePokemonSlot('me5-27',3,'audit-jett-mega'),benchSlot:0};}
+    if(card.setId==='me55c'){
+      const own=s.sides[side];
+      if(card.id==='me55c-18')own.hand.push({cardId:'me55c-58',uid:'audit-misty-pay-1'},{cardId:'me55c-58',uid:'audit-misty-pay-2'});
+      if(card.id==='me55c-89'&&ix===1)own.deck.unshift({cardId:'base1-102',uid:'audit-sol-burst-energy'});
+      if(card.id==='me55c-106m')own.active.energy.Fairy=3;
+    }
     if(card.effect?.setupOnly){s.phase='setup';s.setupSide=side;s.sides[side].active=null;const setup=core.legalActions(s,side).find(a=>a.type==='setupActive'&&a.cardId===card.id);if(!setup)throw Error('Setup-only card unavailable');core.applyAction(s,side,setup);if(s.sides[side].active?.cardId!==card.id)throw Error('Setup-only placement failed');result.executed++;continue;}
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));

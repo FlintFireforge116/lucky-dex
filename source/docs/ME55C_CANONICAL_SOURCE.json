@@ -2,26 +2,11 @@
   "source": "https://raw.githubusercontent.com/PokemonTCG/pokemon-tcg-data/master/cards/en/me55c.json",
   "upstreamBlobSHA": "b292ddb34fd9f7f33d7208c357914b1d654cc7f1",
   "printedTotal": 30,
-  "registered": 27,
-  "localMappingSHA256": "ef8af838132dd108b6a5b77349a57b83691e4620eec3e82afd391a6fbe3af4e0",
-  "unregistered": [
-    {
-      "id": "me55c-11g",
-      "name": "Genesect-EX",
-      "reason": "original bw10-11 gated: Red Signal needs physical Plasma Energy attach trigger"
-    },
-    {
-      "id": "me55c-106m",
-      "name": "M Gardevoir-EX",
-      "reason": "matching Brilliant Arrow original absent from registered catalogue"
-    },
-    {
-      "id": "me55c-41",
-      "name": "Greninja BREAK",
-      "reason": "matching Giant Water Shuriken original absent from registered catalogue"
-    }
-  ],
+  "registered": 30,
+  "localMappingSHA256": "de2b84bf92743648cb03ab8567a22c2cf7afbc9254c3f08db17cd99de5b68e14",
+  "unregistered": [],
   "notes": [
-    "Historical clone mapping checked against upstream names, HP, cost and printed attacks. Upstream incorrectly classifies Erika’s Jigglypuff as Trainer; original Pokémon classification used. Metagross retains historical δ suffix. Null retreat values correspond to original zero retreat. Legacy print text and battle adaptations retained. Set date inherited from main anniversary set."
+    "Historical clone mapping checked against upstream names, HP, cost and printed attacks. Upstream incorrectly classifies Erika\u2019s Jigglypuff as Trainer; original Pok\u00e9mon classification used. Metagross retains historical \u03b4 suffix. Null retreat values correspond to original zero retreat. Legacy print text and battle adaptations retained. Set date inherited from main anniversary set.",
+    "Stage 2: Genesect uses a hand-attachment triggered version of the historical effect. M Gardevoir and Greninja are built from the reviewed reprint rows with the existing XY5/XY9 generators; original source-only placeholders remain unchanged."
   ]
 }

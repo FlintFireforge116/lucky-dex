@@ -13280,9 +13280,10 @@
       if(eligible().length&&all.length>1)ask('source',[...eligible().map(p=>'Move 10 damage from '+label(p)),'Done']);return;
     }
     if(k==='redSignal'){
-      if(ctx.eventData?.fromHand!==true||!plasmaIds.includes(ctx.eventData?.energyCardId)||!foe.bench.length)return;
+      // A confirmed attachment opens this continuation; eventData is not retained by effectChoice.
       if(stage==='pick'&&ctx.resolvingChoice){const i=Number(action.choiceOption),p=foe.bench[i-1];
         if(i>0&&p)switchPokemon(foe,p.benchSlot,ctx.state);return;}
+      if(ctx.eventData?.fromHand!==true||!plasmaIds.includes(ctx.eventData?.energyCardId)||!foe.bench.length)return;
       ask('pick',['Keep the opponent Active',...foe.bench.map(p=>'Switch in '+label(p))]);return;
     }
     if(k==='stellarGuidance'){

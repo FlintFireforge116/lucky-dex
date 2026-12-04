@@ -727,7 +727,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(scope.length===1&&scope[0]==='me3'&&!classic.SETS.find(s=>s.id==='me3')?.complete)return fail('Perfect Order is partially implemented. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='me4'&&!classic.SETS.find(s=>s.id==='me4')?.complete)return fail('Chaos Rising is partially implemented. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='me5'&&!classic.SETS.find(s=>s.id==='me5')?.complete)return fail('Pitch Black is partially implemented. Select another set alongside it.');
-   if(scope.length===1&&scope[0]==='me55c'&&!classic.SETS.find(s=>s.id==='me55c')?.complete)return fail('30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.');
+   if(scope.length===1&&scope[0]==='me55c')return fail('30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return fail('30th Celebration is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
  indexEvolutionPool(evolutionPool,style==='competitive'&&theme==='any'&&scope.length>=20&&!options.focusCardId&&!options.cards?.length&&!basicOnly&&rarityFocus==='any');

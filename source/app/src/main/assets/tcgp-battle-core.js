@@ -2073,6 +2073,7 @@
         if(source.cardId==='hgss4-96'&&s.hand.length>=6)return;
         if(source.cardId==='hgss3-83'&&(!pokemonOn(s).some(p=>p!==source&&(Number(p.energy?.Lightning||0)>0||(p.specialEnergy||[]).some(r=>{const q=effects.attachedSpecialProvider(state,r,data.cardById);return Number(q.Lightning||0)>0||Number(q.Miracle||0)>0||Number(q.Rainbow||0)>0;})))))return;
         if(source.cardId==='hgss2-13'&&ability.name==='Wash Out'&&(!s.active||!s.bench.some(p=>Number(p?.energy?.Water||0)>0||(p?.specialEnergy||[]).some(r=>{const q=effects.attachedSpecialProvider(state,r,data.cardById);return Number(q.Water||0)>0||Number(q.Miracle||0)>0||Number(q.Rainbow||0)>0;}))))return;
+        if(ability.effect?.rule==='xy9:giantWaterShuriken'&&!s.hand.some(r=>data.cardById(r.cardId)?.basicEnergy&&data.cardById(r.cardId)?.subtype==='Water'))return;
         if(source.cardId==='hgss2-16'&&ability.name==='Water Acceleration'&&!s.hand.some(r=>{const c=data.cardById(r.cardId);return c?.basicEnergy&&c.subtype==='Water';}))return;
         if(source.cardId==='hgss2-7'&&ability.name==='Leap Frog'&&!s.bench.some(p=>data.cardById(p?.cardId)?.types?.includes('Water')))return;
         if(source.cardId==='hgss2-5'&&ability.name==='Magical Trans'&&(!pokemonOn(s).some(p=>Number(p.energy?.Psychic||0)>0||(p.specialEnergy||[]).some(r=>{const q=effects.attachedSpecialProvider(state,r,data.cardById);return Number(q.Psychic||0)>0||Number(q.Miracle||0)>0||Number(q.Rainbow||0)>0;}))||pokemonOn(s).length<2))return;

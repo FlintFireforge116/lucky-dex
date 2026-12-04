@@ -321,7 +321,7 @@
    if(allowed.length===1&&allowed[0]==='me3'&&!classic.SETS.find(s=>s.id==='me3')?.complete)return {ok:false,error:'Perfect Order is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me4'&&!classic.SETS.find(s=>s.id==='me4')?.complete)return {ok:false,error:'Chaos Rising is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me5'&&!classic.SETS.find(s=>s.id==='me5')?.complete)return {ok:false,error:'Pitch Black is partially implemented. Select another set alongside it.'};
-   if(allowed.length===1&&allowed[0]==='me55c'&&!classic.SETS.find(s=>s.id==='me55c')?.complete)return {ok:false,error:'30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.'};
+   if(allowed.length===1&&allowed[0]==='me55c')return {ok:false,error:'30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return {ok:false,error:'30th Celebration is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='swshp')return {ok:false,error:'SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).'};
    // One unlucky seed must not make an otherwise buildable selected-type

@@ -160,5 +160,23 @@
     "number": "203",
     "original": "sv2-203",
     "rarity": "Illustration Rare"
+  },
+  {
+    "id": "me55c-11g",
+    "number": "11",
+    "original": "bw10-11",
+    "rarity": "Rare Holo EX"
+  },
+  {
+    "id": "me55c-106m",
+    "number": "106",
+    "original": "xy5-106",
+    "rarity": "Rare Holo EX"
+  },
+  {
+    "id": "me55c-41",
+    "number": "41",
+    "original": "xy9-41",
+    "rarity": "Rare BREAK"
   }
 ]
