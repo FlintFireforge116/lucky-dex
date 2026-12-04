@@ -735,7 +735,7 @@
     if(state.format==='classic'&&event==='damagedByAttack'&&onlySource===ss.active&&onlySource?.cardId==='swsh6-83'&&meta.attacker&&!effects.guardianOfLove(state,meta.source?.side,meta.attacker,data.cardById)&&meta.source?.side!==side&&Number(meta.damage)>0&&data.cardById(meta.attacker.cardId)?.pokemonVMAX&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById)&&!effects.metalGogglesActive(state,meta.source.side,meta.attacker,data.cardById)){
       meta.attacker.damage=Number(meta.attacker.damage||0)+Number(meta.damage);state.log.push({type:'swsh6SpitefulSlate',side,amount:meta.damage});
     }
-    if(state.format==='classic'&&onlySource&&['energyAttached','evolved'].includes(event)&&effects.activeSpecialEnergy(state,onlySource,data.cardById).some(r=>r.cardId==='swsh4-162')&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Grass'))onlySource.conditions={};
+    if(state.format==='classic'&&onlySource&&['energyAttached','evolved'].includes(event)&&((effects.activeSpecialEnergy(state,onlySource,data.cardById).some(r=>r.cardId==='swsh4-162')&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Grass'))||(effects.activeSpecialEnergy(state,onlySource,data.cardById).some(r=>r.cardId==='me4-84')&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Water'))))onlySource.conditions={};
     if(state.format==='classic'&&event==='evolved'&&meta.fromHand&&onlySource&&data.cardById(onlySource.stack?.at(-2))?.pokemonV){
       const copies=effects.activeSpecialEnergy(state,onlySource,data.cardById).filter(r=>r.cardId==='swsh12-168').length;
       if(copies)effects.applyEffect({type:'heal',target:'self',amount:100*copies},effectContext(state,side,{},onlySource));
