@@ -549,6 +549,48 @@
     "imageLarge": "https://images.pokemontcg.io/me1/14_hires.png"
   },
   {
+    "name": "Shiftry",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Grass"
+    ],
+    "evolvesFrom": "Nuzleaf",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reversing Gust",
+        "cost": [
+          "Grass"
+        ],
+        "damage": "",
+        "text": "Flip a coin. If heads, choose 1 of your opponent's Pokémon. Shuffle that Pokémon and all attached cards into their deck."
+      },
+      {
+        "name": "Perplex",
+        "cost": [
+          "Grass",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "Your opponent's Active Pokémon is now Confused."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-15",
+    "number": "15",
+    "image": "https://images.pokemontcg.io/me1/15.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/15_hires.png"
+  },
+  {
     "name": "Nincada",
     "kind": "pokemon",
     "subtypes": [
@@ -1019,6 +1061,39 @@
     "imageLarge": "https://images.pokemontcg.io/me1/30_hires.png"
   },
   {
+    "name": "Chi-Yu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scorching Earth",
+        "cost": [
+          "Fire"
+        ],
+        "damage": "40",
+        "text": "If your opponent has a Stadium in play, discard it. If you do, your opponent can't play any Stadium cards from their hand during their next turn."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-31",
+    "number": "31",
+    "image": "https://images.pokemontcg.io/me1/31.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/31_hires.png"
+  },
+  {
     "name": "Mantine",
     "kind": "pokemon",
     "subtypes": [
@@ -1143,6 +1218,52 @@
     "number": "35",
     "image": "https://images.pokemontcg.io/me1/35.png",
     "imageLarge": "https://images.pokemontcg.io/me1/35_hires.png"
+  },
+  {
+    "name": "Mega Abomasnow ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 350,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Snover",
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hammer-lanche",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "100×",
+        "text": "Discard the top 6 cards of your deck, and this attack does 100 damage for each Basic Water Energy card that you discarded in this way."
+      },
+      {
+        "name": "Frost Barrier",
+        "cost": [
+          "Water",
+          "Water",
+          "Water"
+        ],
+        "damage": "200",
+        "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-36",
+    "number": "36",
+    "image": "https://images.pokemontcg.io/me1/36.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/36_hires.png"
   },
   {
     "name": "Clauncher",
@@ -1953,6 +2074,47 @@
     "imageLarge": "https://images.pokemontcg.io/me1/62_hires.png"
   },
   {
+    "name": "Grumpig",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Spoink",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Psychic Sphere",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energized Steps",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Look at the top 4 cards of your deck and attach any number of Basic Energy cards you find there to your Pokémon in any way you like. Shuffle the other cards back into your deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-63",
+    "number": "63",
+    "image": "https://images.pokemontcg.io/me1/63.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/63_hires.png"
+  },
+  {
     "name": "Xerneas",
     "kind": "pokemon",
     "subtypes": [
@@ -2036,6 +2198,49 @@
     "number": "65",
     "image": "https://images.pokemontcg.io/me1/65.png",
     "imageLarge": "https://images.pokemontcg.io/me1/65_hires.png"
+  },
+  {
+    "name": "Houndstone",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Greavard",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Horrifying Bite",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "Flip a coin until you get tails. For each heads, choose a random card from your opponent's hand. Your opponent reveals those cards and shuffles them into their deck."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me1-66",
+    "number": "66",
+    "image": "https://images.pokemontcg.io/me1/66.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/66_hires.png"
   },
   {
     "name": "Gimmighoul",
@@ -2316,6 +2521,79 @@
     "number": "73",
     "image": "https://images.pokemontcg.io/me1/73.png",
     "imageLarge": "https://images.pokemontcg.io/me1/73_hires.png"
+  },
+  {
+    "name": "Lunatone",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Gem",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "50",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lunar Cycle",
+        "text": "Once during your turn, if you have Solrock in play, you may discard a Basic Fighting Energy card from your hand in order to use this Ability. Draw 3 cards. You can't use more than 1 Lunar Cycle Ability each turn.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-74",
+    "number": "74",
+    "image": "https://images.pokemontcg.io/me1/74.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/74_hires.png"
+  },
+  {
+    "name": "Solrock",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cosmic Beam",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "70",
+        "text": "If you don't have Lunatone on your Bench, this attack does nothing. This attack's damage isn't affected by Weakness or Resistance."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-75",
+    "number": "75",
+    "image": "https://images.pokemontcg.io/me1/75.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/75_hires.png"
   },
   {
     "name": "Riolu",
@@ -3585,6 +3863,42 @@
     "imageLarge": "https://images.pokemontcg.io/me1/116_hires.png"
   },
   {
+    "name": "Iron Defender",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "During your opponent's next turn, all of your Metal Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-118",
+    "number": "118",
+    "image": "https://images.pokemontcg.io/me1/118.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/118_hires.png"
+  },
+  {
+    "name": "Lillie's Determination",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-119",
+    "number": "119",
+    "image": "https://images.pokemontcg.io/me1/119.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/119_hires.png"
+  },
+  {
     "name": "Mega Signal",
     "kind": "trainer",
     "subtypes": [
@@ -3601,6 +3915,24 @@
     "number": "121",
     "image": "https://images.pokemontcg.io/me1/121.png",
     "imageLarge": "https://images.pokemontcg.io/me1/121_hires.png"
+  },
+  {
+    "name": "Mystery Garden",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Once during each player's turn, that player may discard an Energy card from their hand in order to draw cards until they have as many cards in their hand as they have Psychic Pokémon in play.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-122",
+    "number": "122",
+    "image": "https://images.pokemontcg.io/me1/122.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/122_hires.png"
   },
   {
     "name": "Pokémon Center Lady",
@@ -4012,6 +4344,49 @@
     "imageLarge": "https://images.pokemontcg.io/me1/143_hires.png"
   },
   {
+    "name": "Houndstone",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Greavard",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Horrifying Bite",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": "30",
+        "text": "Flip a coin until you get tails. For each heads, choose a random card from your opponent's hand. Your opponent reveals those cards and shuffles them into their deck."
+      },
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me1-145",
+    "number": "145",
+    "image": "https://images.pokemontcg.io/me1/145.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/145_hires.png"
+  },
+  {
     "name": "Garganacl",
     "kind": "pokemon",
     "subtypes": [
@@ -4379,6 +4754,52 @@
     "imageLarge": "https://images.pokemontcg.io/me1/156_hires.png"
   },
   {
+    "name": "Mega Abomasnow ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 350,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Snover",
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hammer-lanche",
+        "cost": [
+          "Water",
+          "Water"
+        ],
+        "damage": "100×",
+        "text": "Discard the top 6 cards of your deck, and this attack does 100 damage for each Basic Water Energy card that you discarded in this way."
+      },
+      {
+        "name": "Frost Barrier",
+        "cost": [
+          "Water",
+          "Water",
+          "Water"
+        ],
+        "damage": "200",
+        "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-157",
+    "number": "157",
+    "image": "https://images.pokemontcg.io/me1/157.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/157_hires.png"
+  },
+  {
     "name": "Mega Manectric ex",
     "kind": "pokemon",
     "subtypes": [
@@ -4710,6 +5131,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/168_hires.png"
   },
   {
+    "name": "Lillie's Determination",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-169",
+    "number": "169",
+    "image": "https://images.pokemontcg.io/me1/169.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/169_hires.png"
+  },
+  {
     "name": "Mega Signal",
     "kind": "trainer",
     "subtypes": [
@@ -4726,6 +5165,24 @@
     "number": "171",
     "image": "https://images.pokemontcg.io/me1/171.png",
     "imageLarge": "https://images.pokemontcg.io/me1/171_hires.png"
+  },
+  {
+    "name": "Mystery Garden",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Once during each player's turn, that player may discard an Energy card from their hand in order to draw cards until they have as many cards in their hand as they have Psychic Pokémon in play.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-172",
+    "number": "172",
+    "image": "https://images.pokemontcg.io/me1/172.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/172_hires.png"
   },
   {
     "name": "Premium Power Pro",
@@ -5027,6 +5484,24 @@
     "number": "182",
     "image": "https://images.pokemontcg.io/me1/182.png",
     "imageLarge": "https://images.pokemontcg.io/me1/182_hires.png"
+  },
+  {
+    "name": "Lillie's Determination",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-184",
+    "number": "184",
+    "image": "https://images.pokemontcg.io/me1/184.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/184_hires.png"
   },
   {
     "name": "Mega Gardevoir ex",

@@ -2,9 +2,10 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/me1.json",
   "sourceGitBlob": "2ff50eeaab20cbf0f41492a5de6d4106efd8feed",
   "printedTotal": 188,
-  "registeredPrintCount": 137,
-  "compactSha256": "eb15cc6b0954d501e893fce98670938228c4d7d50898e3a9b377bec031dada84",
+  "registeredPrintCount": 152,
+  "compactSha256": "ad292d701284aecf199d9d5b9dcd01588cb6d35009049a4381c1a562db26d9ca",
   "selectedMetadataFNV1a": "06d8fe48",
   "stage2MetadataFNV1a": "82caf065",
-  "stage3MetadataFNV1a": "f2f00dc6"
+  "stage3MetadataFNV1a": "f2f00dc6",
+  "stage4MetadataFNV1a": "e0a659d8"
 }
