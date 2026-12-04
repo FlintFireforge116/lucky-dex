@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-me2.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-ascended-heroes.js
+node --test tests/v07907-ascended-heroes-stage1.test.cjs
+node scripts/audit-classic-set.cjs --set me2pt5 --no-cpu --strict-smoke --no-write

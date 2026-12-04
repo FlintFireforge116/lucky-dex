@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7906
-        versionName '0.69.906'
+        versionCode 7907
+        versionName '0.69.907'
     }
 
     signingConfigs {
@@ -2245,4 +2245,17 @@ tasks.register('smokePhantasmalFlamesForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPhantasmalFlamesStage1ForApk'), tasks.named('smokePhantasmalFlamesForApk')
+}
+
+// Ascended Heroes stage 1 — exact reprints and independent identity.
+tasks.register('auditAscendedHeroesStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07907-ascended-heroes-stage1.test.cjs'
+}
+tasks.register('smokeAscendedHeroesForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'me2pt5', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditAscendedHeroesStage1ForApk'), tasks.named('smokeAscendedHeroesForApk')
 }

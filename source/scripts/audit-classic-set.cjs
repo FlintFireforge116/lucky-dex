@@ -225,61 +225,62 @@ function runSmokes(cards,{data,core,opponents}){
    const actionName=card.kind==='trainer'?'trainer':`attack ${card.attacks[ix]?.name||ix}`;
    try{
     const s=scene(card.kind==='pokemon'?card.id:'dp1-17',side);
-    if(card.kind==='trainer'){
+    const fixtureCard=card.setId==='me2pt5'&&card.reprintOf?data.cardById(card.reprintOf):card;
+    if(fixtureCard.kind==='trainer'){
       s.sides[side].hand=[{cardId:card.id,uid:'auditor-trainer'}];
       // Healing Items are legal only when there is a damaged recipient.
-      if(card.effect?.type==='heal')s.sides[side].active.damage=20;
+      if(fixtureCard.effect?.type==='heal')s.sides[side].active.damage=20;
       // The autobuilder intentionally excludes orphan Fossils. Supply a
       // real recoverable Fossil in this disposable synthetic scene instead
       // of assuming a random loaner deck happens to contain one.
-      if(card.effect?.rule==='dp2:111:fossilExcavator'){
+      if(fixtureCard.effect?.rule==='dp2:111:fossilExcavator'){
         const fossil=cards.find(c=>c.effect?.type==='playFossil'&&/Fossil/i.test(c.name||''))||data.cardById('dp5-89');
         if(fossil)s.sides[side].discard.push({cardId:fossil.id,uid:'auditor-fossil-target'});
       }
     }
     // Both reprinted search Items require an actual discard payment.
-    if(card.setId==='sv8pt5'&&['Earthen Vessel','Techno Radar'].includes(card.name)){const own=s.sides[side];own.hand.push({cardId:'sv8pt5-1',uid:'audit-search-payment'});if(card.name==='Techno Radar')own.deck.unshift({cardId:'sv8pt5-31',uid:'audit-future-target'});}
-    if(card.setId==='sv8pt5'&&card.kind==='trainer'){
+    if(fixtureCard.setId==='sv8pt5'&&['Earthen Vessel','Techno Radar'].includes(fixtureCard.name)){const own=s.sides[side];own.hand.push({cardId:'sv8pt5-1',uid:'audit-search-payment'});if(fixtureCard.name==='Techno Radar')own.deck.unshift({cardId:'sv8pt5-31',uid:'audit-future-target'});}
+    if(fixtureCard.setId==='sv8pt5'&&fixtureCard.kind==='trainer'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
       const setSlot=(p,id)=>{p.cardId=id;p.stack=[id];};
-      if(card.name==='Briar')enemy.prizes=enemy.prizes.slice(0,2);
-      if(card.name==='Max Rod'){own.discard.push({cardId:'sv8pt5-1',uid:'audit-rod-pokemon'});own.energyDiscard={Water:2};}
-      if(card.name==='Treasure Tracker')own.deck.unshift({cardId:'sv8pt5-95',uid:'audit-treasure-tool'});
-      if(card.name==='Roto-Stick')own.deck.unshift({cardId:'sv8pt5-96',uid:'audit-roto-supporter'});
-      if(card.name==='Glass Trumpet'){setSlot(own.active,'sv7-128');setSlot(own.bench[0],'sv7-113');own.energyDiscard={Water:2};}
-      if(card.name==="Ogre's Mask"){setSlot(own.bench[0],'sv8pt5-12');own.discard.push({cardId:'sv8pt5-17',uid:'audit-ogre-mask'});}
-      if(card.name==="Professor Sada's Vitality"){setSlot(own.bench[0],'sv8pt5-65');own.energyDiscard={Psychic:1};}
-      if(card.name==='Atticus')enemy.active.conditions.poison=true;
-      if(card.name==='Giacomo')enemy.active.specialEnergy=[{cardId:'sv2-190',uid:'audit-giacomo-special'}];
-      if(card.name==='Mela'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
-      if(card.name==='Ortega')enemy.hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
+      if(fixtureCard.name==='Briar')enemy.prizes=enemy.prizes.slice(0,2);
+      if(fixtureCard.name==='Max Rod'){own.discard.push({cardId:'sv8pt5-1',uid:'audit-rod-pokemon'});own.energyDiscard={Water:2};}
+      if(fixtureCard.name==='Treasure Tracker')own.deck.unshift({cardId:'sv8pt5-95',uid:'audit-treasure-tool'});
+      if(fixtureCard.name==='Roto-Stick')own.deck.unshift({cardId:'sv8pt5-96',uid:'audit-roto-supporter'});
+      if(fixtureCard.name==='Glass Trumpet'){setSlot(own.active,'sv7-128');setSlot(own.bench[0],'sv7-113');own.energyDiscard={Water:2};}
+      if(fixtureCard.name==="Ogre's Mask"){setSlot(own.bench[0],'sv8pt5-12');own.discard.push({cardId:'sv8pt5-17',uid:'audit-ogre-mask'});}
+      if(fixtureCard.name==="Professor Sada's Vitality"){setSlot(own.bench[0],'sv8pt5-65');own.energyDiscard={Psychic:1};}
+      if(fixtureCard.name==='Atticus')enemy.active.conditions.poison=true;
+      if(fixtureCard.name==='Giacomo')enemy.active.specialEnergy=[{cardId:'sv2-190',uid:'audit-giacomo-special'}];
+      if(fixtureCard.name==='Mela'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
+      if(fixtureCard.name==='Ortega')enemy.hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     }
-    if(card.id==='sv8-59'){const own=s.sides[side];own.energyDiscard.Lightning=3;}
-    if(['sv8-190','sv8pt5-143'].includes(card.id)){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
-    if(card.id==='sv8-96'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv8-116';own.bench[0].stack=['sv8-116'];own.bench[0].damage=30;}
-    if(card.id==='sv8-67'&&ix===1){s.sides[side].active.energy={Lightning:2,Colorless:1};}
-    if(card.setId==='sv8'&&card.name==='Slaking ex'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active=core.makePokemonSlot('sv8-42',3,'audit-ex');}
-    if(card.setId==='sv8'&&['Call Bell','Chill Teaser Toy'].includes(card.name)){s.firstSide=side==='player'?'opponent':'player';s.sides[side].turnCount=1;s.turnNumber=2;if(card.name==='Call Bell')s.sides[side].deck.unshift({cardId:'sv8-173',uid:'audit-supporter'});}
+    if(fixtureCard.id==='sv8-59'){const own=s.sides[side];own.energyDiscard.Lightning=3;}
+    if(['sv8-190','sv8pt5-143'].includes(fixtureCard.id)){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
+    if(fixtureCard.id==='sv8-96'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv8-116';own.bench[0].stack=['sv8-116'];own.bench[0].damage=30;}
+    if(fixtureCard.id==='sv8-67'&&ix===1){s.sides[side].active.energy={Lightning:2,Colorless:1};}
+    if(fixtureCard.setId==='sv8'&&fixtureCard.name==='Slaking ex'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active=core.makePokemonSlot('sv8-42',3,'audit-ex');}
+    if(fixtureCard.setId==='sv8'&&['Call Bell','Chill Teaser Toy'].includes(fixtureCard.name)){s.firstSide=side==='player'?'opponent':'player';s.sides[side].turnCount=1;s.turnNumber=2;if(fixtureCard.name==='Call Bell')s.sides[side].deck.unshift({cardId:'sv8-173',uid:'audit-supporter'});}
     // Type-specific healing must have a damaged, matching target.
-    if(card.setId==='sv8'&&["Clemont's Quick Wit",'Dragon Elixir'].includes(card.name)){
-      const own=s.sides[side],id=card.name==='Dragon Elixir'?'sv8-136':'sv8-58';
+    if(fixtureCard.setId==='sv8'&&["Clemont's Quick Wit",'Dragon Elixir'].includes(fixtureCard.name)){
+      const own=s.sides[side],id=fixtureCard.name==='Dragon Elixir'?'sv8-136':'sv8-58';
       own.active.cardId=id;own.active.stack=[id];own.active.damage=20;
     }
     // Bellowing Thunder has an unbounded optional discard loop; use a legal finite payment fixture.
-    if(card.attacks?.[ix]?.effect?.rule==='sv5BellowingThunder')s.sides[side].active.energy={Lightning:2,Fighting:2};
+    if(fixtureCard.attacks?.[ix]?.effect?.rule==='sv5BellowingThunder')s.sides[side].active.energy={Lightning:2,Fighting:2};
     // Scramble Switch can move arbitrarily many Energy; use a finite realistic fixture.
-    if(card.name==='Scramble Switch')s.sides[side].active.energy={Fire:2,Water:1};
+    if(fixtureCard.name==='Scramble Switch')s.sides[side].active.energy={Fire:2,Water:1};
     // Lost Origin smoke fixtures supply the actual prerequisites instead of
     // interpreting an unavailable action on a blank board as missing support.
-    if(card.setId==='swsh11'){
+    if(fixtureCard.setId==='swsh11'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
       own.active.energy={Grass:3,Fire:3,Water:3,Lightning:3,Psychic:3,Fighting:3,Darkness:3,Metal:3,Colorless:3};
       own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'audit-lost-'+i}));
-      if(card.kind==='trainer'){
+      if(fixtureCard.kind==='trainer'){
         own.active.damage=30;
         own.active.cardId='swsh11-86';
         own.active.stack=['swsh11-86'];
-        own.bench[0].cardId=card.name==='Dark Patch'?'swsh11-114':'swsh11-92';
+        own.bench[0].cardId=fixtureCard.name==='Dark Patch'?'swsh11-114':'swsh11-92';
         own.bench[0].stack=[own.bench[0].cardId];
         own.discard.push({cardId:'swsh11-1',uid:'audit-discard-basic'});
         own.energyDiscard={Darkness:2};
@@ -290,117 +291,117 @@ function runSmokes(cards,{data,core,opponents}){
     }
     // Silver Tempest prerequisites: previous-turn attack chains, Radiant target,
     // and a real Serena discard/gust choice. These are disposable smoke boards.
-    if(card.setId==='swsh12'){
+    if(fixtureCard.setId==='swsh12'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
       own.active.energy={Grass:3,Fire:3,Water:3,Lightning:3,Psychic:3,Fighting:3,Darkness:3,Metal:3,Colorless:3};
-      if(card.id==='swsh12-85'||card.id==='swsh12-116'){
+      if(fixtureCard.id==='swsh12-85'||fixtureCard.id==='swsh12-116'){
         own.lastAttackTurn=s.turnNumber-2;
-        own.lastAttackName=card.id==='swsh12-85'?'Toge Dash':'Dede-Short';
-        own.lastAttackCardId=card.id==='swsh12-85'?'swsh12-127':'swsh12-85';
+        own.lastAttackName=fixtureCard.id==='swsh12-85'?'Toge Dash':'Dede-Short';
+        own.lastAttackCardId=fixtureCard.id==='swsh12-85'?'swsh12-127':'swsh12-85';
       }
-      if(card.id==='swsh12-133'){
+      if(fixtureCard.id==='swsh12-133'){
         enemy.bench[0].cardId='swsh12-59';enemy.bench[0].stack=['swsh12-59'];
       }
-      if(card.name==='Serena'){
+      if(fixtureCard.name==='Serena'){
         own.hand.push({cardId:'swsh12-1',uid:'audit-serena-payment'});
         enemy.bench[0].cardId='swsh12-138';enemy.bench[0].stack=['swsh12-138'];
       }
     }
     // Crown Zenith: satisfy printed Trainer prerequisites using physical refs.
-    if(card.setId==='swsh12pt5'&&card.kind==='trainer'){
+    if(fixtureCard.setId==='swsh12pt5'&&fixtureCard.kind==='trainer'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
       const hand=id=>own.hand.push({cardId:id,uid:'cz-hand-'+own.hand.length});
       const bench=id=>{own.bench[0].cardId=id;own.bench[0].stack=[id];};
-      if(card.id==='swsh12pt5-124')hand('neo1-111');
-      if(card.id==='swsh12pt5-135'){hand('swsh12pt5-1');enemy.active.tool={cardId:'swsh9-134',uid:'cz-tool'};}
-      if(card.id==='swsh12pt5-136')own.discard.push({cardId:'neo1-111',uid:'cz-water'});
-      if(card.id==='swsh12pt5-140'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Water:1};}
-      if(card.id==='swsh12pt5-141'){bench('swsh1-11');hand('swsh1-14');}
-      if(card.id==='swsh12pt5-146'){hand('swsh12pt5-1');hand('swsh12pt5-2');}
-      if(card.id==='swsh12pt5-147'){bench('swsh8-124');own.deck.unshift({cardId:'swsh8-244',uid:'cz-fusion'});}
-      if(card.id==='swsh12pt5-151')bench('swsh12pt5-18');
+      if(fixtureCard.id==='swsh12pt5-124')hand('neo1-111');
+      if(fixtureCard.id==='swsh12pt5-135'){hand('swsh12pt5-1');enemy.active.tool={cardId:'swsh9-134',uid:'cz-tool'};}
+      if(fixtureCard.id==='swsh12pt5-136')own.discard.push({cardId:'neo1-111',uid:'cz-water'});
+      if(fixtureCard.id==='swsh12pt5-140'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Water:1};}
+      if(fixtureCard.id==='swsh12pt5-141'){bench('swsh1-11');hand('swsh1-14');}
+      if(fixtureCard.id==='swsh12pt5-146'){hand('swsh12pt5-1');hand('swsh12pt5-2');}
+      if(fixtureCard.id==='swsh12pt5-147'){bench('swsh8-124');own.deck.unshift({cardId:'swsh8-244',uid:'cz-fusion'});}
+      if(fixtureCard.id==='swsh12pt5-151')bench('swsh12pt5-18');
     }
-    if(card.setId==='sv2'&&card.kind==='trainer'){
+    if(fixtureCard.setId==='sv2'&&fixtureCard.kind==='trainer'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
-      if(card.name==='Fighting Au Lait'){enemy.prizes=enemy.prizes.slice(0,2);own.active.damage=60;}
-      if(card.name==='Super Rod')own.discard.push({cardId:'sv2-1',uid:'audit-rod-recovery'});
-      if(card.name==='Dendra')own.hand.push({cardId:'sv2-1',uid:'audit-dendra-payment'});
-      if(card.name==='Giacomo')enemy.active.specialEnergy=[{cardId:'sv2-190',uid:'audit-giacomo-special'}];
-      if(card.name==='Saguaro')own.active.damage=60;
-      if(card.name==='Superior Energy Retrieval'){own.hand.push({cardId:'sv2-1',uid:'audit-superior-pay1'},{cardId:'sv2-4',uid:'audit-superior-pay2'});own.discard.push({cardId:'base1-102',uid:'audit-superior-water'});}
+      if(fixtureCard.name==='Fighting Au Lait'){enemy.prizes=enemy.prizes.slice(0,2);own.active.damage=60;}
+      if(fixtureCard.name==='Super Rod')own.discard.push({cardId:'sv2-1',uid:'audit-rod-recovery'});
+      if(fixtureCard.name==='Dendra')own.hand.push({cardId:'sv2-1',uid:'audit-dendra-payment'});
+      if(fixtureCard.name==='Giacomo')enemy.active.specialEnergy=[{cardId:'sv2-190',uid:'audit-giacomo-special'}];
+      if(fixtureCard.name==='Saguaro')own.active.damage=60;
+      if(fixtureCard.name==='Superior Energy Retrieval'){own.hand.push({cardId:'sv2-1',uid:'audit-superior-pay1'},{cardId:'sv2-4',uid:'audit-superior-pay2'});own.discard.push({cardId:'base1-102',uid:'audit-superior-water'});}
     }
-    if(card.id==='sv6-159'){const own=s.sides[side];own.bench[0].cardId='sv6-25';own.bench[0].stack=['sv6-25'];own.discard.push({cardId:'sv6-40',uid:'audit-ogre-mask'});}
-    if(card.id==='sv6-163')s.sides[side].hand.push(...[1,2,3].map(i=>({cardId:'sv6-1',uid:'audit-box-pay'+i})));
-    if(card.id==='sv6-10'&&ix===0){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;}
-    if(card.setId==='sv6'&&card.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
-    if(card.setId==='sv6'&&card.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
-    if(card.setId==='sv6'&&card.name==='Perrin')s.sides[side].hand.push({cardId:'sv6-1',uid:'audit-perrin-pay'});
-    if(card.id==='sv6pt5-5')s.sides[side].hand.push({cardId:'base1-99',uid:'audit-power-shot'});
-    if(card.id==='sv6pt5-29')s.sides[side].sm10SupporterTurns={"Janine's Secret Art":s.turnNumber};
-    if(card.id==='sv6pt5-34')s.sides[side].sm10SupporterTurns={"Xerosic's Machinations":s.turnNumber};
-    if(card.setId==='sv6pt5'&&card.name==="Janine's Secret Art"){const own=s.sides[side];own.active.cardId='sv6pt5-31';own.active.stack=['sv6pt5-31'];own.deck.unshift({cardId:'dp1-129',uid:'audit-janine-energy'});}
-    if(card.setId==='sv6pt5'&&card.name==="Xerosic's Machinations")for(let i=0;i<6;i++)s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6pt5-1',uid:'audit-xerosic-'+i});
-    if(card.setId==='sv6pt5'&&card.name==="Colress's Tenacity"){s.sides[side].deck.unshift({cardId:'sv6-149',uid:'audit-colress-stadium'},{cardId:'base1-98',uid:'audit-colress-energy'});}
-    if(card.id==='sv6pt5-25')s.sides[side].hand.push({cardId:'base1-97',uid:'audit-ursaluna-energy'});
-    if(card.setId==='sv6pt5'&&card.name==='Pecharunt ex'){const own=s.sides[side];own.bench[0].cardId='sv6pt5-31';own.bench[0].stack=['sv6pt5-31'];s.sides[side==='player'?'opponent':'player'].prizesTaken=2;}
-    if(card.setId==='sv6pt5'&&card.name==='Fezandipiti ex')s.sides[side].lastKnockoutTurn=s.turnNumber-1;
-    if(card.setId==='sv6pt5'&&card.name==='Okidogi ex')s.sides[side].deck.unshift({cardId:'dp1-129',uid:'audit-okidogi-energy'});
-    if(card.id==='sv6pt5-61')s.sides[side].discard.push({cardId:'sv6pt5-1',uid:'audit-night-target'});
-    if(card.id==='sv6pt5-62')s.sides[side].active.damage=40;
-    if(card.id==='sv6pt5-72')s.sides[side].bench[0].damage=30;
-    if(card.id==='sv6-95')s.sides[side].bench[0].damage=30;
-    if(card.id==='sv6-72')s.sides[side].energyDiscard={Lightning:2};
+    if(fixtureCard.id==='sv6-159'){const own=s.sides[side];own.bench[0].cardId='sv6-25';own.bench[0].stack=['sv6-25'];own.discard.push({cardId:'sv6-40',uid:'audit-ogre-mask'});}
+    if(fixtureCard.id==='sv6-163')s.sides[side].hand.push(...[1,2,3].map(i=>({cardId:'sv6-1',uid:'audit-box-pay'+i})));
+    if(fixtureCard.id==='sv6-10'&&ix===0){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;}
+    if(fixtureCard.setId==='sv6'&&fixtureCard.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
+    if(fixtureCard.setId==='sv6'&&fixtureCard.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
+    if(fixtureCard.setId==='sv6'&&fixtureCard.name==='Perrin')s.sides[side].hand.push({cardId:'sv6-1',uid:'audit-perrin-pay'});
+    if(fixtureCard.id==='sv6pt5-5')s.sides[side].hand.push({cardId:'base1-99',uid:'audit-power-shot'});
+    if(fixtureCard.id==='sv6pt5-29')s.sides[side].sm10SupporterTurns={"Janine's Secret Art":s.turnNumber};
+    if(fixtureCard.id==='sv6pt5-34')s.sides[side].sm10SupporterTurns={"Xerosic's Machinations":s.turnNumber};
+    if(fixtureCard.setId==='sv6pt5'&&fixtureCard.name==="Janine's Secret Art"){const own=s.sides[side];own.active.cardId='sv6pt5-31';own.active.stack=['sv6pt5-31'];own.deck.unshift({cardId:'dp1-129',uid:'audit-janine-energy'});}
+    if(fixtureCard.setId==='sv6pt5'&&fixtureCard.name==="Xerosic's Machinations")for(let i=0;i<6;i++)s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6pt5-1',uid:'audit-xerosic-'+i});
+    if(fixtureCard.setId==='sv6pt5'&&fixtureCard.name==="Colress's Tenacity"){s.sides[side].deck.unshift({cardId:'sv6-149',uid:'audit-colress-stadium'},{cardId:'base1-98',uid:'audit-colress-energy'});}
+    if(fixtureCard.id==='sv6pt5-25')s.sides[side].hand.push({cardId:'base1-97',uid:'audit-ursaluna-energy'});
+    if(fixtureCard.setId==='sv6pt5'&&fixtureCard.name==='Pecharunt ex'){const own=s.sides[side];own.bench[0].cardId='sv6pt5-31';own.bench[0].stack=['sv6pt5-31'];s.sides[side==='player'?'opponent':'player'].prizesTaken=2;}
+    if(fixtureCard.setId==='sv6pt5'&&fixtureCard.name==='Fezandipiti ex')s.sides[side].lastKnockoutTurn=s.turnNumber-1;
+    if(fixtureCard.setId==='sv6pt5'&&fixtureCard.name==='Okidogi ex')s.sides[side].deck.unshift({cardId:'dp1-129',uid:'audit-okidogi-energy'});
+    if(fixtureCard.id==='sv6pt5-61')s.sides[side].discard.push({cardId:'sv6pt5-1',uid:'audit-night-target'});
+    if(fixtureCard.id==='sv6pt5-62')s.sides[side].active.damage=40;
+    if(fixtureCard.id==='sv6pt5-72')s.sides[side].bench[0].damage=30;
+    if(fixtureCard.id==='sv6-95')s.sides[side].bench[0].damage=30;
+    if(fixtureCard.id==='sv6-72')s.sides[side].energyDiscard={Lightning:2};
     // Hassel and Unfair Stamp require a prior opponent-turn knockout.
-    if(card.setId==='sv6'&&['Hassel','Unfair Stamp'].includes(card.name))s.sides[side].lastKnockoutTurn=s.turnNumber-1;
-    if(card.setId==='sv5'&&card.name==='Salvatore'){const own=s.sides[side];own.active.cardId='sv5-3';own.active.stack=['sv5-3'];own.deck.unshift({cardId:'sv5-4',uid:'audit-salvatore-evolution'});}
-    if(card.setId==='sv4'&&card.name==='Counter Catcher'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,Math.max(0,s.sides[side].prizes.length-1));}
-    if(['sv4','sv6pt5'].includes(card.setId)&&card.name==='Earthen Vessel'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-vessel-pay'});own.deck.unshift({cardId:'base1-98',uid:'audit-vessel-energy'});}
-    if(card.id==='sv4-180'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-radar-pay'});own.deck.unshift({cardId:'sv4-70',uid:'audit-radar-future'});}
-    if(card.setId==='sv4'&&card.name==='Mela'){const own=s.sides[side];own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
-    if(card.setId==='sv4'&&card.name==='Tulip'){s.sides[side].energyDiscard={Psychic:2};s.sides[side].discard.push({cardId:'sv4-72',uid:'audit-tulip-psychic'});}
-    if(card.setId==='sv4'&&card.effect?.rule==='sv4Sada'){const own=s.sides[side];own.bench[0].cardId='sv4-86';own.bench[0].stack=['sv4-86'];own.energyDiscard={Psychic:1};}
-    if(card.id==='sv5-77'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv5-96';own.bench[0].stack=['sv5-96'];own.bench[0].damage=100;}
-    if(card.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
-    if(card.id==='sv7-24'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv7-2',uid:'audit-scorching-target'});}
-    if(card.setId==='sv7'&&card.name==='Briar'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,2);}
-    if(card.id==='sv7-135'){const own=s.sides[side];own.active.cardId='sv7-128';own.active.stack=['sv7-128'];own.bench[0].cardId='sv7-113';own.bench[0].stack=['sv7-113'];own.energyDiscard={Water:2};}
-    if(card.setId==='sv7'&&card.name==='Kofu')s.sides[side].hand.push({cardId:'sv7-2',uid:'audit-kofu-1'},{cardId:'sv7-4',uid:'audit-kofu-2'});
-    if(card.setId==='sv5'&&card.name==="Morty's Conviction")s.sides[side].hand.push({cardId:'sv5-1',uid:'audit-morty-payment'});
+    if(fixtureCard.setId==='sv6'&&['Hassel','Unfair Stamp'].includes(fixtureCard.name))s.sides[side].lastKnockoutTurn=s.turnNumber-1;
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Salvatore'){const own=s.sides[side];own.active.cardId='sv5-3';own.active.stack=['sv5-3'];own.deck.unshift({cardId:'sv5-4',uid:'audit-salvatore-evolution'});}
+    if(fixtureCard.setId==='sv4'&&fixtureCard.name==='Counter Catcher'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,Math.max(0,s.sides[side].prizes.length-1));}
+    if(['sv4','sv6pt5'].includes(fixtureCard.setId)&&fixtureCard.name==='Earthen Vessel'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-vessel-pay'});own.deck.unshift({cardId:'base1-98',uid:'audit-vessel-energy'});}
+    if(fixtureCard.id==='sv4-180'){const own=s.sides[side];own.hand.push({cardId:'sv4-1',uid:'audit-radar-pay'});own.deck.unshift({cardId:'sv4-70',uid:'audit-radar-future'});}
+    if(fixtureCard.setId==='sv4'&&fixtureCard.name==='Mela'){const own=s.sides[side];own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
+    if(fixtureCard.setId==='sv4'&&fixtureCard.name==='Tulip'){s.sides[side].energyDiscard={Psychic:2};s.sides[side].discard.push({cardId:'sv4-72',uid:'audit-tulip-psychic'});}
+    if(fixtureCard.setId==='sv4'&&fixtureCard.effect?.rule==='sv4Sada'){const own=s.sides[side];own.bench[0].cardId='sv4-86';own.bench[0].stack=['sv4-86'];own.energyDiscard={Psychic:1};}
+    if(fixtureCard.id==='sv5-77'&&ix===0){const own=s.sides[side];own.bench[0].cardId='sv5-96';own.bench[0].stack=['sv5-96'];own.bench[0].damage=100;}
+    if(fixtureCard.id==='sv5-13'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.bench[0].cardId='sv3pt5-6';enemy.bench[0].stack=['sv3pt5-6'];}
+    if(fixtureCard.id==='sv7-24'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv7-2',uid:'audit-scorching-target'});}
+    if(fixtureCard.setId==='sv7'&&fixtureCard.name==='Briar'){const foe=s.sides[side==='player'?'opponent':'player'];foe.prizes=foe.prizes.slice(0,2);}
+    if(fixtureCard.id==='sv7-135'){const own=s.sides[side];own.active.cardId='sv7-128';own.active.stack=['sv7-128'];own.bench[0].cardId='sv7-113';own.bench[0].stack=['sv7-113'];own.energyDiscard={Water:2};}
+    if(fixtureCard.setId==='sv7'&&fixtureCard.name==='Kofu')s.sides[side].hand.push({cardId:'sv7-2',uid:'audit-kofu-1'},{cardId:'sv7-4',uid:'audit-kofu-2'});
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==="Morty's Conviction")s.sides[side].hand.push({cardId:'sv5-1',uid:'audit-morty-payment'});
     // Scream is legal only on the second player's opening turn.
-    if(card.setId==='sv6'&&card.attacks?.[ix]?.name==='Scream'){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;s.sides[s.firstSide].turnCount=1;}
-    if(card.setId==='sv6'&&card.attacks?.[ix]?.name==='Piercing Gaze')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-piercing-hand'});
-    if(card.setId==='sv5'&&card.name=="Bianca's Devotion"){const own=s.sides[side];own.active.damage=data.cardById(own.active.cardId).hp-20;}
-    if(card.setId==='sv5'&&card.name==='Eri'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv5-153',uid:'audit-eri-item'});}
-    if(card.setId==='sv5'&&card.name==='Boxed Order'){s.sides[side].deck.unshift({cardId:'sv5-153',uid:'audit-boxed-item'});}
-    if(card.setId==='sv5'&&card.name==='Lickitung'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv5-1',uid:'audit-tongue-basic'});}
-    if(card.setId==='sv5'&&card.name==='Hand Trimmer'){const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];for(let i=0;i<7;i++){own.hand.push({cardId:'sv5-1',uid:'audit-trim-own-'+i});enemy.hand.push({cardId:'sv5-2',uid:'audit-trim-foe-'+i});}}
-    if(card.setId==='sv5'&&card.name==='Reuniclus'&&ix===0)s.sides[side].deck.unshift({cardId:'sv5-4',uid:'audit-summon-evolution'});
-    if(card.setId==='sv5'&&card.name==='Sableye'&&ix===1)s.sides[side==='player'?'opponent':'player'].bench[0].damage=20;
-    if(card.setId==='sv5'&&card.name==='Reboot Pod'){const own=s.sides[side];own.bench[0].cardId='sv5-61';own.bench[0].stack=['sv5-61'];own.energyDiscard={Lightning:1};}
-    if(card.setId==='sv5'&&card.name==='Shiftry'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.benchLimit=5;for(let i=1;i<4;i++)enemy.bench.push({...core.makePokemonSlot('sv5-2',1,'audit-tornado-'+i),benchSlot:i});}
-    if(card.setId==='sv5'&&card.name==='Raging Bolt ex'&&ix===1)s.sides[side].active.energy={Lightning:2,Fighting:2};
-    if(card.id==='sv4-74'&&ix===1)s.sides[side].active.energy={Psychic:3};
+    if(fixtureCard.setId==='sv6'&&fixtureCard.attacks?.[ix]?.name==='Scream'){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;s.sides[s.firstSide].turnCount=1;}
+    if(fixtureCard.setId==='sv6'&&fixtureCard.attacks?.[ix]?.name==='Piercing Gaze')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-piercing-hand'});
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name=="Bianca's Devotion"){const own=s.sides[side];own.active.damage=data.cardById(own.active.cardId).hp-20;}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Eri'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv5-153',uid:'audit-eri-item'});}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Boxed Order'){s.sides[side].deck.unshift({cardId:'sv5-153',uid:'audit-boxed-item'});}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Lickitung'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv5-1',uid:'audit-tongue-basic'});}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Hand Trimmer'){const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];for(let i=0;i<7;i++){own.hand.push({cardId:'sv5-1',uid:'audit-trim-own-'+i});enemy.hand.push({cardId:'sv5-2',uid:'audit-trim-foe-'+i});}}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Reuniclus'&&ix===0)s.sides[side].deck.unshift({cardId:'sv5-4',uid:'audit-summon-evolution'});
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Sableye'&&ix===1)s.sides[side==='player'?'opponent':'player'].bench[0].damage=20;
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Reboot Pod'){const own=s.sides[side];own.bench[0].cardId='sv5-61';own.bench[0].stack=['sv5-61'];own.energyDiscard={Lightning:1};}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Shiftry'&&ix===0){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.benchLimit=5;for(let i=1;i<4;i++)enemy.bench.push({...core.makePokemonSlot('sv5-2',1,'audit-tornado-'+i),benchSlot:i});}
+    if(fixtureCard.setId==='sv5'&&fixtureCard.name==='Raging Bolt ex'&&ix===1)s.sides[side].active.energy={Lightning:2,Fighting:2};
+    if(fixtureCard.id==='sv4-74'&&ix===1)s.sides[side].active.energy={Psychic:3};
     // Erika requires an opposing hand card; supply a real eligible Basic for all artwork variants.
-    if(card.setId==='sv3pt5'&&card.effect?.rule==='sv151Erika')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3pt5-1',uid:'audit-erika-basic'});
+    if(fixtureCard.setId==='sv3pt5'&&fixtureCard.effect?.rule==='sv151Erika')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3pt5-1',uid:'audit-erika-basic'});
     // Night Cyclone moves every attached unit; use a realistic paid attack fixture
     // rather than the default 108-energy stress board and 35-choice cap.
-    if(card.name==='Ortega'&&card.setId==='sv3')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
-    if(card.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
-    if(card.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
-    if(card.id==='rsv10pt5-85')s.sides[side==='player'?'opponent':'player'].active.tool={cardId:'zsv10pt5-79',uid:'audit-tool-scrapper'};
-    if(card.id==='rsv10pt5-172'){const own=s.sides[side];own.benchLimit=5;for(let i=own.bench.length;i<5;i++)own.bench.push({...core.makePokemonSlot('rsv10pt5-1',1,'audit-white-vforce-'+i),benchSlot:i});}
-    if(card.setId==='zsv10pt5'&&card.kind==='pokemon'){
-      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=card.attacks?.[ix]?.name;
+    if(fixtureCard.name==='Ortega'&&fixtureCard.setId==='sv3')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
+    if(fixtureCard.id==='sv3-189'){const board=s.sides[side];board.lastKnockoutTurn=s.turnNumber-1;board.deck.unshift({cardId:'base1-98',uid:'audit-letter-energy'});}
+    if(fixtureCard.id==='sv3-136'&&ix===1)s.sides[side].active.energy={Darkness:2,Colorless:1,Fire:1};
+    if(fixtureCard.id==='rsv10pt5-85')s.sides[side==='player'?'opponent':'player'].active.tool={cardId:'zsv10pt5-79',uid:'audit-tool-scrapper'};
+    if(fixtureCard.id==='rsv10pt5-172'){const own=s.sides[side];own.benchLimit=5;for(let i=own.bench.length;i<5;i++)own.bench.push({...core.makePokemonSlot('rsv10pt5-1',1,'audit-white-vforce-'+i),benchSlot:i});}
+    if(fixtureCard.setId==='zsv10pt5'&&fixtureCard.kind==='pokemon'){
+      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=fixtureCard.attacks?.[ix]?.name;
       if(name==='Cellular Evolution'||name==='Cellular Ascension'){own.bench[0].cardId='zsv10pt5-37';own.bench[0].stack=['zsv10pt5-37'];own.deck.unshift({cardId:'zsv10pt5-38',uid:'audit-bolt-evo'},{cardId:'zsv10pt5-39',uid:'audit-bolt-evo2'});}
       if(name==='V-Force'){own.benchLimit=5;for(let i=own.bench.length;i<5;i++)own.bench.push({...core.makePokemonSlot('zsv10pt5-1',1,'audit-vforce-'+i),benchSlot:i});}
       if(name==='Piercing Drill')enemy.bench[0].damage=10;
       if(name==='Abundant Harvest')own.energyDiscard={Fighting:1};
-      if(card.name==='Volcarona')own.hand.push({cardId:'base1-98',uid:'audit-torrid-fire'});
+      if(fixtureCard.name==='Volcarona')own.hand.push({cardId:'base1-98',uid:'audit-torrid-fire'});
       if(name==='Dream Calling')own.deck.unshift({cardId:'zsv10pt5-82',uid:'audit-bolt-fennel'});
     }
     // Destined Rivals recovery/healing Items need a real eligible recipient.
-    if(card.setId==='sv10'&&card.kind==='pokemon'){
-      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=card.attacks?.[ix]?.name;
+    if(fixtureCard.setId==='sv10'&&fixtureCard.kind==='pokemon'){
+      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'],name=fixtureCard.attacks?.[ix]?.name;
       if(['Petal Blade Dance','Hydra Breath'].includes(name))for(let i=0;i<(name==='Hydra Breath'?6:2);i++)own.hand.push({cardId:'base1-99',uid:'audit-sv10-grass-'+i});
       if(name==='Thunder Raid'){enemy.bench[0].cardId='sv10-119';enemy.bench[0].stack=['sv10-119'];}
       if(name==='Dark Awakening'){own.bench[0].cardId='sv10-114';own.bench[0].stack=['sv10-114'];own.deck.unshift({cardId:'sv10-115',uid:'audit-sv10-evo'},{cardId:'sv10-116',uid:'audit-sv10-evo2'});}
@@ -410,52 +411,52 @@ function runSmokes(cards,{data,core,opponents}){
       if(name==='Gemstone Mimicry'){enemy.active.cardId='sv6-130';enemy.active.stack=['sv6-130'];}
       if(name==='Hacking'){own.hand.push({cardId:'sv10-59',uid:'audit-hacking-pay'});enemy.hand.push({cardId:'sv10-59',uid:'audit-hacking-target'});}
     }
-    if(card.setId==='me2'){const own=s.sides[side];if(card.name==='Blowtorch'){own.hand.push({cardId:'base1-98',uid:'audit-blowtorch-pay'});s.sides[side==='player'?'opponent':'player'].active.tool={cardId:'me1-166',uid:'audit-blowtorch-tool'};}if(card.name==='Ceruledge')for(let i=0;i<4;i++)own.hand.push({cardId:'base1-98',uid:'audit-me2-fire-'+i});if(card.name==='Meloetta'&&ix===0){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.bench[0].damage=50;}if(card.name==='Wondrous Patch'){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.energyDiscard={Psychic:1};}}
-    if(card.setId==='me1'&&card.kind==='trainer'){
+    if(fixtureCard.setId==='me2'){const own=s.sides[side];if(fixtureCard.name==='Blowtorch'){own.hand.push({cardId:'base1-98',uid:'audit-blowtorch-pay'});s.sides[side==='player'?'opponent':'player'].active.tool={cardId:'me1-166',uid:'audit-blowtorch-tool'};}if(fixtureCard.name==='Ceruledge')for(let i=0;i<4;i++)own.hand.push({cardId:'base1-98',uid:'audit-me2-fire-'+i});if(fixtureCard.name==='Meloetta'&&ix===0){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.bench[0].damage=50;}if(fixtureCard.name==='Wondrous Patch'){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.energyDiscard={Psychic:1};}}
+    if(fixtureCard.setId==='me1'&&fixtureCard.kind==='trainer'){
       const own=s.sides[side];
-      if(card.name==='Pokémon Center Lady')own.active.damage=60;
-      if(card.name==='Strange Timepiece'){own.active=core.makePokemonSlot('me1-56',3,'audit-timepiece');own.active.stack=['me1-54','me1-55','me1-56'];}
-      if(card.name==="Wally's Compassion"){own.active=core.makePokemonSlot('me1-100',3,'audit-wally');own.active.damage=60;own.active.energy={Fire:1};}
-      if(card.name==="Acerola's Mischief")s.sides[side==='player'?'opponent':'player'].prizes=s.sides[side==='player'?'opponent':'player'].prizes.slice(0,2);
-      if(card.name==='Ultra Ball'){own.hand.push({cardId:'me1-1',uid:'audit-ultra-pay1'},{cardId:'me1-8',uid:'audit-ultra-pay2'});own.deck.unshift({cardId:'me1-22',uid:'audit-ultra-target'});}
-      if(card.name==='Rare Candy'){own.active=core.makePokemonSlot('me1-82',3,'audit-candy-basic');own.hand.push({cardId:'me1-84',uid:'audit-candy-evo'});}
+      if(fixtureCard.name==='Pokémon Center Lady')own.active.damage=60;
+      if(fixtureCard.name==='Strange Timepiece'){own.active=core.makePokemonSlot('me1-56',3,'audit-timepiece');own.active.stack=['me1-54','me1-55','me1-56'];}
+      if(fixtureCard.name==="Wally's Compassion"){own.active=core.makePokemonSlot('me1-100',3,'audit-wally');own.active.damage=60;own.active.energy={Fire:1};}
+      if(fixtureCard.name==="Acerola's Mischief")s.sides[side==='player'?'opponent':'player'].prizes=s.sides[side==='player'?'opponent':'player'].prizes.slice(0,2);
+      if(fixtureCard.name==='Ultra Ball'){own.hand.push({cardId:'me1-1',uid:'audit-ultra-pay1'},{cardId:'me1-8',uid:'audit-ultra-pay2'});own.deck.unshift({cardId:'me1-22',uid:'audit-ultra-target'});}
+      if(fixtureCard.name==='Rare Candy'){own.active=core.makePokemonSlot('me1-82',3,'audit-candy-basic');own.hand.push({cardId:'me1-84',uid:'audit-candy-evo'});}
     }
-    if(card.setId==='sv10'&&card.kind==='trainer'){
+    if(fixtureCard.setId==='sv10'&&fixtureCard.kind==='trainer'){
       const own=s.sides[side];
-      if(card.name==="Team Rocket's Archer"){own.lastKnockoutTurn=s.turnNumber-1;own.lastKnockedOutCardIds=['sv10-125'];}
-      if(card.name==="Team Rocket's Giovanni"){own.active.cardId='sv10-125';own.active.stack=['sv10-125'];own.bench[0].cardId='sv10-123';own.bench[0].stack=['sv10-123'];}
-      if(card.id==='sv10-161')own.active.damage=30;
-      if(card.id==='sv10-172'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv10-2',uid:'audit-bother-hand'});enemy.prizes=[{cardId:'sv10-39',uid:'audit-bother-prize'}];}
-      if(card.id==='sv10-164')own.energyDiscard={Fire:2};
-      if(card.id==='sv10-168')own.discard.push({cardId:'sv10-19',uid:'audit-sacred-ash'});
+      if(fixtureCard.name==="Team Rocket's Archer"){own.lastKnockoutTurn=s.turnNumber-1;own.lastKnockedOutCardIds=['sv10-125'];}
+      if(fixtureCard.name==="Team Rocket's Giovanni"){own.active.cardId='sv10-125';own.active.stack=['sv10-125'];own.bench[0].cardId='sv10-123';own.bench[0].stack=['sv10-123'];}
+      if(fixtureCard.id==='sv10-161')own.active.damage=30;
+      if(fixtureCard.id==='sv10-172'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.hand.push({cardId:'sv10-2',uid:'audit-bother-hand'});enemy.prizes=[{cardId:'sv10-39',uid:'audit-bother-prize'}];}
+      if(fixtureCard.id==='sv10-164')own.energyDiscard={Fire:2};
+      if(fixtureCard.id==='sv10-168')own.discard.push({cardId:'sv10-19',uid:'audit-sacred-ash'});
     }
-    if(card.setId==='sv9'&&card.name==="Iris's Fighting Spirit")s.sides[side].hand.push({cardId:'sv9-1',uid:'audit-iris-payment'});
-    if(card.setId==='sv9'&&card.name==="N's Zoroark ex"){const own=s.sides[side];own.bench[0].cardId='sv9-97';own.bench[0].stack=['sv9-97'];own.hand.push({cardId:'sv9-1',uid:'audit-trade-payment'});}
-    if(card.setId==='sv9'&&card.name==='Ruffian'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active.tool={cardId:'sv9-148',uid:'audit-ruffian-tool'};enemy.active.specialEnergy=[{cardId:'sv9-159',uid:'audit-ruffian-energy',provides:{Colorless:1}}];}
-    if(card.id==='sv9-153'){const own=s.sides[side];own.bench[0].cardId='sv9-116';own.bench[0].stack=['sv9-116'];own.energyDiscard={Fire:1};}
-    if(card.id==='sv9-150')s.sides[side].energyDiscard={Lightning:2};
-    if(card.id==='sv9-158'){const own=s.sides[side];own.active.damage=30;own.active.energy={Fire:1};}
-    if(card.setId==='sv8pt5'&&card.name==='Glaceon ex'&&ix===1)s.sides[side==='player'?'opponent':'player'].active.damage=60;
-    if(card.id==='sv8pt5-81'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Rollout';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=card.id;}
-    if(card.id==='sv2-73'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Stun Needle';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=card.id;}
-    if(['sv1','sv4pt5'].includes(card.setId)&&card.kind==='trainer'){
+    if(fixtureCard.setId==='sv9'&&fixtureCard.name==="Iris's Fighting Spirit")s.sides[side].hand.push({cardId:'sv9-1',uid:'audit-iris-payment'});
+    if(fixtureCard.setId==='sv9'&&fixtureCard.name==="N's Zoroark ex"){const own=s.sides[side];own.bench[0].cardId='sv9-97';own.bench[0].stack=['sv9-97'];own.hand.push({cardId:'sv9-1',uid:'audit-trade-payment'});}
+    if(fixtureCard.setId==='sv9'&&fixtureCard.name==='Ruffian'){const enemy=s.sides[side==='player'?'opponent':'player'];enemy.active.tool={cardId:'sv9-148',uid:'audit-ruffian-tool'};enemy.active.specialEnergy=[{cardId:'sv9-159',uid:'audit-ruffian-energy',provides:{Colorless:1}}];}
+    if(fixtureCard.id==='sv9-153'){const own=s.sides[side];own.bench[0].cardId='sv9-116';own.bench[0].stack=['sv9-116'];own.energyDiscard={Fire:1};}
+    if(fixtureCard.id==='sv9-150')s.sides[side].energyDiscard={Lightning:2};
+    if(fixtureCard.id==='sv9-158'){const own=s.sides[side];own.active.damage=30;own.active.energy={Fire:1};}
+    if(fixtureCard.setId==='sv8pt5'&&fixtureCard.name==='Glaceon ex'&&ix===1)s.sides[side==='player'?'opponent':'player'].active.damage=60;
+    if(fixtureCard.id==='sv8pt5-81'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Rollout';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=fixtureCard.id;}
+    if(fixtureCard.id==='sv2-73'&&ix===1){const own=s.sides[side];own.lastAttackUid=own.active.uid;own.lastAttackName='Stun Needle';own.lastAttackTurn=s.turnNumber-2;own.lastAttackCardId=fixtureCard.id;}
+    if(['sv1','sv4pt5'].includes(fixtureCard.setId)&&fixtureCard.kind==='trainer'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
-      if(card.name==='Picnic Basket'){own.active.damage=30;enemy.active.damage=20;}
-      if(card.name==='Atticus')enemy.active.conditions.poison=true;
-      if(card.name==='Clive')enemy.hand.push({cardId:'sv4pt5-82',uid:'audit-clive-supporter'});
-      if(card.name==='Rare Candy'){own.bench[0].cardId='sv1-13';own.bench[0].stack=['sv1-13'];own.hand.push({cardId:'sv1-15',uid:'sv-candy-stage2'});}
-      if(card.name==='Ultra Ball'){own.hand.push({cardId:'sv1-13',uid:'sv-ultra-1'},{cardId:'sv1-14',uid:'sv-ultra-2'});}
+      if(fixtureCard.name==='Picnic Basket'){own.active.damage=30;enemy.active.damage=20;}
+      if(fixtureCard.name==='Atticus')enemy.active.conditions.poison=true;
+      if(fixtureCard.name==='Clive')enemy.hand.push({cardId:'sv4pt5-82',uid:'audit-clive-supporter'});
+      if(fixtureCard.name==='Rare Candy'){own.bench[0].cardId='sv1-13';own.bench[0].stack=['sv1-13'];own.hand.push({cardId:'sv1-15',uid:'sv-candy-stage2'});}
+      if(fixtureCard.name==='Ultra Ball'){own.hand.push({cardId:'sv1-13',uid:'sv-ultra-1'},{cardId:'sv1-14',uid:'sv-ultra-2'});}
     }
-    if(card.setId==='swsh12pt5gg'){
+    if(fixtureCard.setId==='swsh12pt5gg'){
       const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
       const hand=id=>own.hand.push({cardId:id,uid:'gg-hand-'+own.hand.length});
-      if(card.number==='GG01'){s.firstSide=side==='player'?'opponent':'player';own.turnCount=1;}
-      if(card.number==='GG57'){hand('swsh12pt5-159');hand('swsh12pt5-159');}
-      if(card.number==='GG58'){own.active.cardId='swsh12pt5gg-GG23';own.active.stack=[own.active.cardId];own.active.damage=20;}
-      if(card.number==='GG64'){own.active.cardId='swsh12pt5gg-GG38';own.active.stack=[own.active.cardId];own.energyDiscard={Water:2};own.discard.push({cardId:'neo1-111',uid:'gg-water'});}
-      if(card.number==='GG65'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Water:1};}
-      if(card.number==='GG66')enemy.prizes=enemy.prizes.slice(0,3);
-      if(card.number==='GG69')own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'gg-lost-'+i}));
+      if(fixtureCard.number==='GG01'){s.firstSide=side==='player'?'opponent':'player';own.turnCount=1;}
+      if(fixtureCard.number==='GG57'){hand('swsh12pt5-159');hand('swsh12pt5-159');}
+      if(fixtureCard.number==='GG58'){own.active.cardId='swsh12pt5gg-GG23';own.active.stack=[own.active.cardId];own.active.damage=20;}
+      if(fixtureCard.number==='GG64'){own.active.cardId='swsh12pt5gg-GG38';own.active.stack=[own.active.cardId];own.energyDiscard={Water:2};own.discard.push({cardId:'neo1-111',uid:'gg-water'});}
+      if(fixtureCard.number==='GG65'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Water:1};}
+      if(fixtureCard.number==='GG66')enemy.prizes=enemy.prizes.slice(0,3);
+      if(fixtureCard.number==='GG69')own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'gg-lost-'+i}));
     }
     if(card.effect?.setupOnly){s.phase='setup';s.setupSide=side;s.sides[side].active=null;const setup=core.legalActions(s,side).find(a=>a.type==='setupActive'&&a.cardId===card.id);if(!setup)throw Error('Setup-only card unavailable');core.applyAction(s,side,setup);if(s.sides[side].active?.cardId!==card.id)throw Error('Setup-only placement failed');result.executed++;continue;}
     const actions=core.legalActions(s,side);

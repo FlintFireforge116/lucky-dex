@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const pre=require('../app/src/main/assets/tcg-classic-ascended-heroes');
+const data=require('../app/src/main/assets/tcg-classic-battle-data');
+const core=require('../app/src/main/assets/tcgp-battle-core');
+const fx=require('../app/src/main/assets/tcgp-battle-effects');
+const rows=require('../data/classic/me2pt5-print-compact.json');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const types=Object.keys(codes).filter(t=>!['Dragon','Colorless'].includes(t));
+const ref=(cardId,uid)=>({cardId,uid});
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+function scene(side,id){
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:types,opponentEnergyTypes:types});
+ s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?id:'sv10-104',who+'a');b.active.energy={};b.bench=[slot('sv10-104',who+'b',0),slot('sv10-104',who+'c',1)];b.hand=[];b.discard=[];b.energySupply=[];b.energyDiscard={};b.deck=Array.from({length:10},(_,i)=>ref('sv1-30',who+'d'+i));}
+ return {s,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
+function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='trainer'&&a.cardId===id);finish(s);}
+const builder=require('../app/src/main/assets/tcg-classic-deck-builder'),opp=require('../app/src/main/assets/tcg-classic-opponents'),picker=require('../app/src/main/assets/tcg-classic-set-picker');
+const ledger=require('../docs/ME2PT5_CANONICAL_SOURCE.json');
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(16).padStart(8,'0');}
+test('103 canonical prints retain separate collection identity and exact audited gameplay',()=>{const ids=new Set('17,18,19,23,26,32,33,34,35,36,37,38,44,45,65,66,69,70,71,72,74,75,76,79,80,81,87,88,89,90,91,97,99,105,106,107,109,110,111,112,113,123,124,126,128,129,133,136,137,142,154,158,159,160,161,171,177,178,179,180,181,183,184,187,190,192,193,195,196,199,201,202,204,205,207,208,209,224,225,228,230,231,234,238,243,244,247,248,250,255,256,262,263,267,279,280,281,282,286,287,288,289,292'.split(','));const selected=rows.filter(c=>ids.has(c.number));assert.equal(selected.length,103);assert.equal(pre.SET.printedTotal,295);assert.ok(pre.coverage().registered>=103);for(const c of selected){const canon=[c.id,c.number,c.name,c.rarity,c.image,c.imageLarge,c.subtypes,+c.hp||null,c.types||[],c.evolvesFrom||null,c.retreat||0,c.weakness||null,c.weaknessValue||null,c.resistance||null,c.resistanceValue||null,c.attacks?.map(a=>[a.name,a.cost,a.damage,a.text])||[],c.abilities?.map(a=>[a.name,a.text,a.type])||[],c.kind!=='pokemon'?c.rules:[]];assert.equal(hash(JSON.stringify(canon)),ledger.metadataFNV1aByNumber[c.number],c.id);const copy=pre.cardById(c.id),original=data.cardById(ledger.reprints[c.id]);assert.ok(copy.battleEnabled);assert.equal(data.cardById(c.id),copy);assert.equal(copy.setId,'me2pt5');assert.notEqual(copy.id,original.id);assert.notEqual(copy.image,original.image);assert.equal(copy.rarity,c.rarity);const gameplay=({id,setId,number,rarity,image,imageLarge,reprintOf,...rest})=>rest;assert.deepEqual(gameplay(copy),gameplay(original),c.id);for(const a of [...(copy.attacks||[]),...(copy.abilities||[]),...(copy.effect?[copy]:[])])assert.ok(fx.supportsEffect(a.effect),c.id);}});
+test('owned prints and set picker resolve Ascended Heroes independently',()=>{const owned=data.projectOwnedCards([{id:'library:me2pt5:017',quantity:2},{setId:'me2pt5',number:'017/217',quantity:1},{id:'library:sv7:009',quantity:1}]);assert.equal(owned.find(r=>r.gameplayId==='me2pt5-17').quantity,3);assert.equal(owned.find(r=>r.gameplayId==='sv7-9').quantity,1);assert.ok(builder.SET_IDS.includes('me2pt5'));assert.ok(opp.SETS.includes('me2pt5'));assert.match(picker.html({ids:builder.SET_IDS,selected:['me2pt5']}),/data-set-choice="me2pt5"/);if(!pre.SET.complete)assert.equal(opp.generate({sets:['me2pt5']}).ok,false);});
+for(const side of ['player','opponent']){
+ test(side+' Mega Gardevoir reprint counts Psychic Energy across the field',()=>{const {s,us,them}=scene(side,'me2pt5-89');us.active.energy={Psychic:1,Grass:1};us.bench[0].energy={Psychic:2};us.bench[1].energy={Water:2};them.active=slot('me1-100','target');attack(s,side,1);assert.equal(them.active.damage,150);});
+ test(side+' modern Mega Lucario reprint evolves and attacks in same turn',()=>{const {s,us,them}=scene(side,'me2pt5-112');us.active.energy={Fighting:2};us.hand=[ref('me2pt5-113','evo')];act(s,side,a=>a.type==='evolve'&&a.cardId==='me2pt5-113');finish(s);assert.equal(s.activeSide,side);assert.equal(data.prizeValue(data.cardById(us.active.cardId)),3);them.active=slot('me1-100','target');attack(s,side,1);assert.equal(them.active.damage,270);});
+ test(side+' Lunar Cycle once per turn across original and reprint',()=>{const {s,us}=scene(side,'me2pt5-105');us.bench=[slot('me1-74','moon2',0),slot('me2pt5-106','sun',1)];us.hand=[ref('base1-97','cost'),ref('base1-98','keep')];act(s,side,a=>a.type==='ability');finish(s);assert.equal(us.hand.length,4);assert.ok(us.hand.some(r=>r.uid==='keep'));assert.ok(!us.hand.some(r=>r.uid==='cost'));assert.ok(!core.legalActions(s,side).some(a=>a.type==='ability'));});
+ test(side+' Boss reprint gusts opposing Bench',()=>{const {s,us,them}=scene(side,'me2pt5-17');const uid=them.bench[0].uid;play(s,side,us,'me2pt5-256');assert.equal(them.active.uid,uid);assert.ok(us.discard.some(r=>r.cardId==='me2pt5-256'));});
+}
