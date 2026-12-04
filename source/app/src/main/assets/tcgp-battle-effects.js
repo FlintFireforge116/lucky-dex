@@ -241,7 +241,7 @@
     const sv2=sv2SpecialProvider(state,ref,slot,cardById);if(sv2)return !!(sv2[type]||sv2.Miracle);
     if(ref.cardId==='swsh8-244')return !!cardById(slot?.cardId)?.fusionStrike;
     if(['swsh6-157','swsh6-159'].includes(ref.cardId))return !!cardById(slot?.cardId)?.[ref.cardId==='swsh6-157'?'singleStrike':'rapidStrike'];
-    if(ref.cardId==='sv10-182')return activeStadium(state,slot,cardById)?.cardId==='ex14-75'?type==='Colorless':String(cardById(slot?.cardId)?.name||'').startsWith("Team Rocket's ")&&['Psychic','Darkness'].includes(type);
+    if(['sv10-182','me2pt5-217'].includes(ref.cardId))return activeStadium(state,slot,cardById)?.cardId==='ex14-75'?type==='Colorless':String(cardById(slot?.cardId)?.name||'').startsWith("Team Rocket's ")&&['Psychic','Darkness'].includes(type);
     if(['swsh5-140','swsh5-182'].includes(ref.cardId))return !!cardById(slot?.cardId)?.rapidStrike&&['Water','Fighting'].includes(type);
     if(['swsh5-141','swsh5-183'].includes(ref.cardId))return !!cardById(slot?.cardId)?.singleStrike&&['Fighting','Darkness'].includes(type);
     if(['sm5-137','sm5-170'].includes(ref.cardId))return ['Grass','Fire','Water'].includes(type);
@@ -249,7 +249,7 @@
     if(ref.cardId==='sm6-117')return type==='Colorless'||!!cardById?.(slot?.cardId)?.ultraBeast;
     if(['sm6-118','sm6-146'].includes(ref.cardId))return ['Fighting','Darkness','Fairy','Colorless'].includes(type);
     if(ref.cardId==='sm5-136')return type==='Colorless'||cardById?.(slot?.cardId)?.stage==='Stage 2'; // Conditional quantity is resolved in core.
-    if(['bw4-93','zsv10pt5-86'].includes(ref.cardId))return cardById?.(slot?.cardId)?.stage==='Basic';
+    if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId))return cardById?.(slot?.cardId)?.stage==='Basic';
     if(ref.cardId==='bw6-117')return ['Grass','Fire','Psychic','Darkness'].includes(type);
     if(ref.cardId==='bw6-118')return ['Water','Lightning','Fighting','Metal'].includes(type);
     if(ref.cardId==='pl2-101')return !!cardById?.(slot?.cardId)?.isPokemonSP;
@@ -457,7 +457,7 @@
   }
   function globallySuppressedTools(state,cardById,slot){
     if(state?.format!=='classic'||!state.sides)return false;
-    if(xy11WickedWindActive(state)||['sm6-111','sv6-153','sv10-243'].includes(activeStadium(state)?.cardId))return true;
+    if(xy11WickedWindActive(state)||['sm6-111','sv6-153','sv10-243','me2pt5-261'].includes(activeStadium(state)?.cardId))return true;
     // Evaluate the modern Ability without relying on the very Tool effects
     // that Banette disables. Garbotoxin still works: an attached Tool counts
     // as attached even while its *effect* is suppressed by Banette.
@@ -501,7 +501,7 @@
   function sm8EnergyUnits(state,side,slot,cardById){
     if(!slot)return 0;let n=totalEnergy(slot.energy);
     for(const ref of slot.specialEnergy||[]){const c=cardById(ref.cardId),name=c?.name||'',provides=ref.provides||c?.effect?.provides||{};
-      if(ref.cardId==='sv10-182'){n+=!specialEnergyTextActive(state,ref,cardById)||activeStadium(state,slot,cardById)?.cardId==='ex14-75'?1:String(cardById(slot.cardId)?.name||'').startsWith("Team Rocket's ")?2:0;continue;}
+      if(['sv10-182','me2pt5-217'].includes(ref.cardId)){n+=!specialEnergyTextActive(state,ref,cardById)||activeStadium(state,slot,cardById)?.cardId==='ex14-75'?1:String(cardById(slot.cardId)?.name||'').startsWith("Team Rocket's ")?2:0;continue;}
       if(name==='Twin Energy'){const mon=cardById(slot.cardId);n+=mon?.pokemonV||mon?.pokemonGX?1:2;continue;}
       if(name==='Counter Energy'){n+=!matchesFilter(cardById(slot.cardId),{isExOrGX:true})&&state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length?2:1;continue;}
       if(name==='Super Boost Energy ◇'){n+=cardById(slot.cardId)?.stage==='Stage 2'&&pokemonOn(state.sides[side]).filter(p=>cardById(p.cardId)?.stage==='Stage 2').length>=3?4:1;continue;}
@@ -514,7 +514,7 @@
     switch(c.type){
       case 'sv10NoAttachedEnergy':return !!a&&totalEnergy(a.energy)===0&&!(a.specialEnergy||[]).length;
       case 'sv10RocketCount':return pokemonOn(own(ctx)).filter(p=>String(ctx.cardById(p.cardId)?.name||'').startsWith("Team Rocket's ")).length>=Number(c.amount||4);
-      case 'sv10RocketEnergy':return (a?.specialEnergy||[]).some(r=>r.cardId==='sv10-182');
+      case 'sv10RocketEnergy':return (a?.specialEnergy||[]).some(r=>['sv10-182','me2pt5-217'].includes(r.cardId));
       case 'sv10AllRocket':return pokemonOn(own(ctx)).length>0&&pokemonOn(own(ctx)).every(p=>String(ctx.cardById(p.cardId)?.name||'').startsWith("Team Rocket's "));
       case 'sv10RocketSupporter':return Object.entries(own(ctx).sm10SupporterTurns||{}).some(([name,turn])=>name.includes('Team Rocket')&&turn===ctx.state.turnNumber);
       case 'snap99TrainerPlayed':return (c.cardIds||[c.cardId]).some(id=>own(ctx).snap99TrainerTurns?.[id]===ctx.state.turnNumber);
@@ -12288,7 +12288,7 @@
     }
     if(k==='crashDiscard'){
       if(!a)return;let n=Number(a.energy?.Lightning||0);if(n){a.energy.Lightning=0;recordDiscardedEnergy(us,'Lightning',n);}
-      for(const ref of [...(a.specialEnergy||[])]){const p=ref.provides||card(ref)?.effect?.provides||{},lightning=Number(p.Lightning||0)>0||Number(p.Miracle||0)>0||['bw4-93','zsv10pt5-86'].includes(ref.cardId)&&card(a)?.stage==='Basic';if(!lightning)continue;
+      for(const ref of [...(a.specialEnergy||[])]){const p=ref.provides||card(ref)?.effect?.provides||{},lightning=Number(p.Lightning||0)>0||Number(p.Miracle||0)>0||['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId)&&card(a)?.stage==='Basic';if(!lightning)continue;
         a.specialEnergy.splice(a.specialEnergy.indexOf(ref),1);us.discard.push(ref);n++;}
       log({discardedEnergy:n});return;
     }
@@ -12749,7 +12749,7 @@
       // A physical Special Energy is eligible when it actually provides the
       // specified type. Blend provides one flexible unit, not four units.
       specialMatches=(ref,type,slot)=>{const c=card(ref),v=ref.provides||c?.effect?.provides||{};
-        if(['bw4-93','zsv10pt5-86'].includes(ref.cardId))return card({cardId:slot?.cardId})?.stage==='Basic';
+        if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId))return card({cardId:slot?.cardId})?.stage==='Basic';
         if(ref.cardId==='bw6-117')return ['Grass','Fire','Psychic','Darkness'].includes(type);
         if(ref.cardId==='bw6-118')return ['Water','Lightning','Fighting','Metal'].includes(type);
         return Number(v[type]||v.Miracle||v.Rainbow||0)>0;},
@@ -20082,7 +20082,7 @@
         }
         if(r==='sv10PotentGlare'||r==='sm10Sv10HaughtyOrder')break;
         if(r==='sv10EvilIncineration'){
-          const i=(a?.specialEnergy||[]).findIndex(r=>r.cardId==='sv10-182');if(i<0)break;
+          const i=(a?.specialEnergy||[]).findIndex(r=>['sv10-182','me2pt5-217'].includes(r.cardId));if(i<0)break;
           const [ref]=a.specialEnergy.splice(i,1);if(!snap99DiscardAttachedSpecial(ctx.state,ss,a,ref,ctx.cardById))ss.discard.push(ref);
           if(eligible(foe.active))applyEffect({type:'discardPokemon',snap99NoDepartureChoice:true,target:'opponentActive'},fresh);break;
         }
@@ -28168,7 +28168,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(k==='extrasensory'){if(us.hand.length===foe.hand.length)damage+=60;return;}
         if(k==='dreamWaltz'){if(a?.conditions?.sleep)damage+=30;return;}
         if(k==='venoshock'){if(d?.conditions?.poison)damage+=40;return;}
-        if(k==='landsJudgment'){if(ctx.action?.effectSelection==='discard'&&(Number(a?.energy?.Fighting||0)>0||(a?.specialEnergy||[]).some(r=>['bw4-93','zsv10pt5-86'].includes(r.cardId)?ctx.cardById(a.cardId)?.stage==='Basic':r.cardId==='bw6-118'||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Fighting||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Miracle||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Rainbow||0)>0))){damage+=70;pending.push({...e,doDiscard:true});}return;}
+        if(k==='landsJudgment'){if(ctx.action?.effectSelection==='discard'&&(Number(a?.energy?.Fighting||0)>0||(a?.specialEnergy||[]).some(r=>['bw4-93','zsv10pt5-86','me2pt5-216'].includes(r.cardId)?ctx.cardById(a.cardId)?.stage==='Basic':r.cardId==='bw6-118'||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Fighting||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Miracle||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Rainbow||0)>0))){damage+=70;pending.push({...e,doDiscard:true});}return;}
         if(k==='defog'){if(ctx.action?.effectSelection==='discard'&&ctx.state.stadium){damage+=40;pending.push({...e,doDiscard:true});}return;}
         if(k==='psychUp'){if(Number(a?.bw7PsychUpUntil||0)>=Number(ctx.state.turnNumber)&&Number(a?.bw7PsychUpPrimedAt||0)<Number(ctx.state.turnNumber))damage+=30;pending.push(e);return;}
         if(k==='superFang'){damage=0;pending.push(e);return;}
@@ -31293,12 +31293,12 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='neoRule'&&String(effect.rule||'').startsWith('bw7:')){
       const k=effect.rule.slice(4),a=ctx.attacker,foe=other(ctx);
       if(k==='landsJudgment'){
-        const eligible=Number(a?.energy?.Fighting||0)>0||(a?.specialEnergy||[]).some(r=>['bw4-93','zsv10pt5-86'].includes(r.cardId)?ctx.cardById(a.cardId)?.stage==='Basic':r.cardId==='bw6-118'||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Fighting||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Miracle||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Rainbow||0)>0);
+        const eligible=Number(a?.energy?.Fighting||0)>0||(a?.specialEnergy||[]).some(r=>['bw4-93','zsv10pt5-86','me2pt5-216'].includes(r.cardId)?ctx.cardById(a.cardId)?.stage==='Basic':r.cardId==='bw6-118'||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Fighting||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Miracle||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Rainbow||0)>0);
         return [{effectSelection:'',choiceLabel:'80 damage — keep Fighting Energy'},...(eligible?[{effectSelection:'discard',choiceLabel:'150 damage — discard all Fighting Energy (including Special)'}]:[])];}
       if(k==='defog')return [{effectSelection:'',choiceLabel:'60 damage — keep Stadium'},...(ctx.state.stadium?[{effectSelection:'discard',choiceLabel:'100 damage — discard Stadium'}]:[])];
       if(k==='flyingBeatdown'){
         const gives=(ref,type)=>{const v=attachedSpecialProvider(ctx.state,ref,ctx.cardById);
-          if(['bw4-93','zsv10pt5-86'].includes(ref.cardId))return ctx.cardById(a?.cardId)?.stage==='Basic';
+          if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId))return ctx.cardById(a?.cardId)?.stage==='Basic';
           if(ref.cardId==='bw6-117')return ['Grass','Fire','Psychic','Darkness'].includes(type);
           if(ref.cardId==='bw6-118')return ['Water','Lightning','Fighting','Metal'].includes(type);
           return Number(v[type]||v.Rainbow||v.Miracle||0)>0;},
@@ -32458,7 +32458,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return false;
   }
   function abilitiesSuppressed(state,side,slot,cardById,zone='play'){
-    if(zone==='play'&&state?.format==='classic'&&activeStadium(state,slot,cardById)?.cardId==='sv10-180'&&cardById(slot?.cardId)?.types?.includes('Colorless'))return true;
+    if(zone==='play'&&state?.format==='classic'&&['sv10-180','me2pt5-210'].includes(activeStadium(state,slot,cardById)?.cardId)&&cardById(slot?.cardId)?.types?.includes('Colorless'))return true;
     if(zone==='play'&&sv6InitializationSuppresses(state,side,slot,cardById))return true;
     // Midnight Fluttering affects only the opposing Active's printed Abilities.
     // Its own Ability is exempt; guard the source lookup against mutual locks.

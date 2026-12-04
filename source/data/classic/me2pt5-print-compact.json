@@ -723,6 +723,47 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-24",
+    "number": "24",
+    "name": "Ethan's Magcargo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-24/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-24/large",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ethan's Slugma",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lava Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "70×",
+        "text": "Discard up to 5 Fire Energy from this Pokémon. This attack does 70 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Melt Away",
+        "text": "If this Pokémon has no Energy attached, it has no Retreat Cost.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-25",
     "number": "25",
     "name": "Entei",
@@ -1835,6 +1876,49 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-57",
+    "number": "57",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-57/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-57/large",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-58",
     "number": "58",
     "name": "Voltorb ex",
@@ -2516,6 +2600,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-82",
+    "number": "82",
+    "name": "Togekiss",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-82/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-82/large",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Togetic",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [
+      {
+        "name": "Wonder Kiss",
+        "text": "When your opponent's Active Pokémon is Knocked Out, flip a coin. If heads, take 1 more Prize card. The effect of Wonder Kiss doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Speed Wing",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": ""
+      }
+    ]
   },
   {
     "id": "me2pt5-83",
@@ -3792,6 +3917,48 @@
     "number": "124",
     "image": "https://images.scrydex.com/pokemon/me2pt5-124/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-124/large"
+  },
+  {
+    "name": "Mega Gengar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 350,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Haunter",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Void Gale",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "230",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shadowy Concealment",
+        "text": "If 1 of your Darkness Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, that player takes 1 fewer Prize card. The effect of Shadowy Concealment doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2pt5-125",
+    "number": "125",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-125/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-125/large"
   },
   {
     "id": "me2pt5-126",
@@ -5709,6 +5876,38 @@
     "trainerType": "Item"
   },
   {
+    "name": "Canari",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rules": [
+      "You can use this card only if you discard another card from your hand.  Search your deck for up to 4 Lightning Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2pt5-185",
+    "number": "185",
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-185/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-185/large"
+  },
+  {
+    "id": "me2pt5-186",
+    "number": "186",
+    "name": "Counter Gain",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-186/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-186/large",
+    "rules": [
+      "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost Colorless less.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
     "name": "Fighting Gong",
     "kind": "trainer",
     "subtypes": [
@@ -5727,6 +5926,40 @@
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-187/large"
   },
   {
+    "name": "Forest of Vitality",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Each player's Grass Pokémon can evolve into Grass Pokémon during the turn they play those Pokémon, except during their first turn.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2pt5-188",
+    "number": "188",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-188/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-188/large"
+  },
+  {
+    "id": "me2pt5-189",
+    "number": "189",
+    "name": "Glass Trumpet",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-189/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-189/large",
+    "rules": [
+      "You can use this card only if you have any Tera Pokémon in play.  Choose up to 2 of your Benched Colorless Pokémon and attach a Basic Energy card from your discard pile to each of them.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
     "id": "me2pt5-190",
     "number": "190",
     "name": "Iris's Fighting Spirit",
@@ -5741,6 +5974,22 @@
       "You can use this card only if you discard another card from your hand.  Draw cards until you have 6 cards in your hand.",
       "You may play only 1 Supporter card during your turn."
     ]
+  },
+  {
+    "name": "Light Ball",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rules": [
+      "Attacks used by the Pikachu ex this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2pt5-191",
+    "number": "191",
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-191/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-191/large"
   },
   {
     "name": "Lillie's Determination",
@@ -5779,6 +6028,24 @@
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-193/large"
   },
   {
+    "name": "Mystery Garden",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Once during each player's turn, that player may discard an Energy card from their hand in order to draw cards until they have as many cards in their hand as they have Psychic Pokémon in play.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2pt5-194",
+    "number": "194",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-194/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-194/large"
+  },
+  {
     "id": "me2pt5-195",
     "number": "195",
     "name": "N's PP Up",
@@ -5811,6 +6078,22 @@
     ]
   },
   {
+    "name": "Poké Pad",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rules": [
+      "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "me2pt5-198",
+    "number": "198",
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-198/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-198/large"
+  },
+  {
     "name": "Premium Power Pro",
     "kind": "trainer",
     "subtypes": [
@@ -5827,6 +6110,22 @@
     "number": "199",
     "image": "https://images.scrydex.com/pokemon/me2pt5-199/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-199/large"
+  },
+  {
+    "id": "me2pt5-200",
+    "number": "200",
+    "name": "Surfer",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Common",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-200/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-200/large",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
   },
   {
     "id": "me2pt5-201",
@@ -5871,6 +6170,32 @@
     ]
   },
   {
+    "id": "me2pt5-203",
+    "number": "203",
+    "name": "Team Rocket's Factory",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-203/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-203/large",
+    "hp": null,
+    "types": [],
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [],
+    "abilities": [],
+    "rules": [
+      "Once during each player's turn, if they played a Supporter card that has \"Team Rocket\" in its name from their hand this turn, they may draw 2 cards.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ]
+  },
+  {
     "id": "me2pt5-204",
     "number": "204",
     "name": "Team Rocket's Giovanni",
@@ -5911,6 +6236,22 @@
       "Flip a coin. If heads, search your deck for an Evolution Team Rocket's Pokémon, reveal it, and put it into your hand. If tails, search your deck for a Basic Team Rocket's Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
       "You may play any number of Item cards during your turn."
     ]
+  },
+  {
+    "name": "Team Rocket's Hypnotizer",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rules": [
+      "If the Team Rocket's Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Team Rocket's Pokémon is Knocked Out), the Attacking Pokémon is now Asleep.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2pt5-206",
+    "number": "206",
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-206/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-206/large"
   },
   {
     "id": "me2pt5-207",
@@ -5991,6 +6332,120 @@
     ]
   },
   {
+    "id": "me2pt5-210",
+    "number": "210",
+    "name": "Team Rocket's Watchtower",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-210/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-210/large",
+    "rules": [
+      "Colorless Pokémon in play (both yours and your opponent's) have no Abilities.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ]
+  },
+  {
+    "name": "Thick Scale",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rules": [
+      "The Dragon Pokémon this card is attached to takes 50 less damage from attacks from your opponent's Grass, Fire, Water, or Lightning Pokémon (after applying Weakness and Resistance).",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2pt5-211",
+    "number": "211",
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-211/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-211/large"
+  },
+  {
+    "name": "Tool Scrapper",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "rules": [
+      "Choose up to 2 Pokémon Tools attached to Pokémon (yours or your opponent's) and discard them.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "me2pt5-212",
+    "number": "212",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-212/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-212/large"
+  },
+  {
+    "name": "Ultra Ball",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Common",
+    "rules": [
+      "You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2pt5-213",
+    "number": "213",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-213/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-213/large"
+  },
+  {
+    "name": "Urbain",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rules": [
+      "Draw 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2pt5-214",
+    "number": "214",
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-214/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-214/large"
+  },
+  {
+    "name": "Prism Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Colorless Energy.  If this card is attached to a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2pt5-216",
+    "number": "216",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-216/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-216/large"
+  },
+  {
+    "id": "me2pt5-217",
+    "number": "217",
+    "name": "Team Rocket's Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-217/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-217/large",
+    "rules": [
+      "This card can only be attached to a Team Rocket's Pokémon. If this card is attached to anything other than a Team Rocket's Pokémon, discard this card.  As long as this card is attached to a Pokémon, it provides 2 in any combination of Psychic Energy and Darkness Energy."
+    ]
+  },
+  {
     "id": "me2pt5-218",
     "number": "218",
     "name": "Erika's Tangela",
@@ -6060,6 +6515,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-222",
+    "number": "222",
+    "name": "Ethan's Magcargo",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-222/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-222/large",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Ethan's Slugma",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lava Burst",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Fire"
+        ],
+        "damage": "70×",
+        "text": "Discard up to 5 Fire Energy from this Pokémon. This attack does 70 damage for each card you discarded in this way."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Melt Away",
+        "text": "If this Pokémon has no Energy attached, it has no Retreat Cost.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-223",
@@ -6446,6 +6942,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-235",
+    "number": "235",
+    "name": "Togekiss",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-235/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-235/large",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Togetic",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "abilities": [
+      {
+        "name": "Wonder Kiss",
+        "text": "When your opponent's Active Pokémon is Knocked Out, flip a coin. If heads, take 1 more Prize card. The effect of Wonder Kiss doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Speed Wing",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "140",
+        "text": ""
+      }
+    ]
   },
   {
     "id": "me2pt5-236",
@@ -7005,6 +7542,86 @@
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-256/large"
   },
   {
+    "name": "Canari",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rules": [
+      "You can use this card only if you discard another card from your hand.  Search your deck for up to 4 Lightning Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2pt5-257",
+    "number": "257",
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-257/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-257/large"
+  },
+  {
+    "name": "Cheren",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rules": [
+      "Draw 3 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2pt5-258",
+    "number": "258",
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-258/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-258/large"
+  },
+  {
+    "id": "me2pt5-259",
+    "number": "259",
+    "name": "Counter Gain",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-259/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-259/large",
+    "rules": [
+      "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost Colorless less.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ]
+  },
+  {
+    "id": "me2pt5-260",
+    "number": "260",
+    "name": "Glass Trumpet",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-260/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-260/large",
+    "rules": [
+      "You can use this card only if you have any Tera Pokémon in play.  Choose up to 2 of your Benched Colorless Pokémon and attach a Basic Energy card from your discard pile to each of them.",
+      "You may play any number of Item cards during your turn."
+    ]
+  },
+  {
+    "id": "me2pt5-261",
+    "number": "261",
+    "name": "Jamming Tower",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-261/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-261/large",
+    "rules": [
+      "Pokémon Tools attached to each Pokémon (both yours and your opponent's) have no effect.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ]
+  },
+  {
     "id": "me2pt5-262",
     "number": "262",
     "name": "N's PP Up",
@@ -7045,6 +7662,24 @@
       "Search your deck for a Supporter card that has \"Team Rocket\" in its name, reveal it, and put it into your hand. Then, shuffle your deck.",
       "You may play any number of Item cards during your turn."
     ]
+  },
+  {
+    "name": "Ultra Ball",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me2pt5-264",
+    "number": "264",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-264/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-264/large"
   },
   {
     "id": "me2pt5-265",
@@ -7132,6 +7767,48 @@
     "number": "267",
     "image": "https://images.scrydex.com/pokemon/me2pt5-267/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-267/large"
+  },
+  {
+    "name": "Mega Gengar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "MEGA_ATTACK_RARE",
+    "hp": 350,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Haunter",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Void Gale",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "230",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shadowy Concealment",
+        "text": "If 1 of your Darkness Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, that player takes 1 fewer Prize card. The effect of Shadowy Concealment doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2pt5-269",
+    "number": "269",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-269/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-269/large"
   },
   {
     "id": "me2pt5-271",
@@ -7333,6 +8010,49 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-277",
+    "number": "277",
+    "name": "Pikachu ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "Tera",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-277/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-277/large",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Topaz Bolt",
+        "cost": [
+          "Grass",
+          "Lightning",
+          "Metal"
+        ],
+        "damage": "300",
+        "text": "Discard 3 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Resolute Heart",
+        "text": "If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-279",
     "number": "279",
     "name": "Iono's Bellibolt ex",
@@ -7502,6 +8222,48 @@
     "number": "282",
     "image": "https://images.scrydex.com/pokemon/me2pt5-282/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-282/large"
+  },
+  {
+    "name": "Mega Gengar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 350,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Haunter",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Void Gale",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "230",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shadowy Concealment",
+        "text": "If 1 of your Darkness Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, that player takes 1 fewer Prize card. The effect of Shadowy Concealment doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2pt5-284",
+    "number": "284",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-284/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-284/large"
   },
   {
     "id": "me2pt5-286",
@@ -7716,6 +8478,22 @@
     ]
   },
   {
+    "name": "Canari",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rules": [
+      "You can use this card only if you discard another card from your hand.  Search your deck for up to 4 Lightning Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "id": "me2pt5-291",
+    "number": "291",
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-291/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-291/large"
+  },
+  {
     "id": "me2pt5-292",
     "number": "292",
     "name": "Iris's Fighting Spirit",
@@ -7728,6 +8506,22 @@
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-292/large",
     "rules": [
       "You can use this card only if you discard another card from your hand.  Draw cards until you have 6 cards in your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ]
+  },
+  {
+    "id": "me2pt5-293",
+    "number": "293",
+    "name": "Surfer",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-293/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-293/large",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand.",
       "You may play only 1 Supporter card during your turn."
     ]
   },

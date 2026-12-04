@@ -437,7 +437,7 @@
       // evolution locks, nor make a non-Grass Pokemon eligible.
       const forestGrass=state.format==='classic'&&activeStadium(state,slot)?.cardId==='xy7-74'&&!evo.isLevelX&&
         effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass');
-      const forestVitality=state.format==='classic'&&activeStadium(state,slot)?.cardId==='me1-117'&&!firstTurn&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass')&&evo.types?.includes('Grass');
+      const forestVitality=state.format==='classic'&&['me1-117','me2pt5-188'].includes(activeStadium(state,slot)?.cardId)&&!firstTurn&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass')&&evo.types?.includes('Grass');
       if(firstTurn&&!deltaEvolution&&!adaptive&&!timing?.firstTurn&&!giovanniBonus&&!timeSpace&&!forestGrass)return false;if(sameTurn&&!fighterRoar&&!deltaEvolution&&!adaptive&&!timing?.sameTurn&&!giovanniBonus&&!timeSpace&&!forestGrass&&!forestVitality)return false;
       return true;
     };
@@ -942,7 +942,7 @@
     const opponent=side==='player'?'opponent':'player';
     const tangling=state.format==='classic'?pokemonOn(state.sides[opponent]).filter(p=>p.cardId==='sm1-87'&&!effects.abilitiesSuppressed(state,opponent,p,data.cardById)).length:0;
     const printedRetreat=Number((slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):previous||top)?.retreat||0)+tangling;
-    if(state.format==='classic'&&slot?.cardId==='sv10-36'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!Object.values(slot.energy||{}).some(n=>Number(n)>0)&&!(slot.specialEnergy||[]).length)return 0;
+    if(state.format==='classic'&&['sv10-36','me2pt5-24','me2pt5-222'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!Object.values(slot.energy||{}).some(n=>Number(n)>0)&&!(slot.specialEnergy||[]).length)return 0;
     // Rescue Board's low-HP rule is a zero cost, not a finite reduction.
     // Check before legacy early-return retreat modifiers; legality still checks locks.
     if(state.format==='classic'&&slot&&activeToolsOf(state,slot).some(r=>data.cardById(r.cardId)?.name==='Rescue Board')&&maxHp(state,side,slot)-Number(slot.damage||0)<=30)return 0;
@@ -1183,8 +1183,8 @@
       if(['sm10-190','sm10-234'].includes(ref.cardId)&&!['Stage 1','Stage 2','BREAK'].includes(data.cardById(slot?.cardId)?.stage))continue;
       if(ref.cardId==='sm6-117'&&!miracleWind){const type=data.cardById(slot?.cardId)?.ultraBeast?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;continue;}
       if(['swsh6-157','swsh6-159'].includes(ref.cardId)&&!miracleWind){const mon=data.cardById(slot?.cardId);if(ref.cardId==='swsh6-157'?mon?.singleStrike:mon?.rapidStrike)next.Miracle=Number(next.Miracle||0)+1;continue;}
-      if(['sv10-182','swsh5-140','swsh5-182','swsh5-141','swsh5-183'].includes(ref.cardId)&&!miracleWind){
-        const rocket=ref.cardId==='sv10-182',rapid=['swsh5-140','swsh5-182'].includes(ref.cardId),mon=data.cardById(slot?.cardId);
+      if(['sv10-182','me2pt5-217','swsh5-140','swsh5-182','swsh5-141','swsh5-183'].includes(ref.cardId)&&!miracleWind){
+        const rocket=['sv10-182','me2pt5-217'].includes(ref.cardId),rapid=['swsh5-140','swsh5-182'].includes(ref.cardId),mon=data.cardById(slot?.cardId);
         if(!(rocket?String(mon?.name||'').startsWith("Team Rocket's "):rapid?mon?.rapidStrike:mon?.singleStrike))continue;
         if((rapid||rocket)&&activeStadium(state,slot)?.cardId==='ex14-75'){next.Colorless=Number(next.Colorless||0)+1;continue;}
         const units=rapid||rocket?2:1,allowed=rocket?['Psychic','Darkness']:rapid?['Water','Fighting']:['Fighting','Darkness'];
@@ -1236,7 +1236,7 @@
       }
       // BW Next Destinies Prism: all types only while on a Basic Pokemon;
       // single Colorless elsewhere.  This is one physical Special Energy.
-      if(['bw4-93','zsv10pt5-86'].includes(ref.cardId)&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
+      if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId)&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
         const type=basic?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;continue;}
       // Dragons Exalted Blend Energy: one unrestricted Colorless unit or
       // one unit of one of the four printed types, never four at once.
@@ -3380,7 +3380,7 @@
         const sv4CapePrize=swsh11AttackDamageKO&&effects.matchesFilter(card,{hasRuleBox:false})?activeToolsOf(state,slot).filter(r=>['sv4-166','sv4-265'].includes(r.cardId)).length:0;
         const swsh11Gift=swsh11AttackDamageKO&&effects.activeSpecialEnergy(state,slot,data.cardById).some(r=>r.cardId==='swsh11-171');
         let sv2NoPrize=false;if(state.format==='classic'&&countsAsKnockout&&slot.cardId==='sv2-126'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const heads=flipTurnCoin(state,side);sv2NoPrize=heads;state.log.push({type:'coin',side,reason:'Shattering Crystal',heads,results:[heads]});}
-        const me2Concealment=swsh11AttackDamageKO&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true})&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness')&&pokemonOn(s).some(p=>p.cardId==='me2-56'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))?1:0;
+        const me2Concealment=swsh11AttackDamageKO&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true})&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness')&&pokemonOn(s).some(p=>['me2-56','me2pt5-125','me2pt5-269','me2pt5-284'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById))?1:0;
         const me1FragileHusk=swsh11AttackDamageKO&&['me1-61','me1-144'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true});
         const swsh11NoPrize=swsh11AttackDamageKO&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&((slot.cardId==='swsh11-17'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV)||(slot.cardId==='swsh11-149'&&!!slot.conditions?.sleep)||(slot.cardId==='swsh12-62'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV));
         if(slot.pl1LostZoneOnKO&&['sm8-121','sm8-203','sm8-223'].includes(source?.cardId))discardKnockedOut(state,s,slot);
@@ -3518,7 +3518,7 @@
           const czStarOrder=awardsPrize&&sm10WasActive&&cause==='attack'&&source?.attack&&source.side===foeSide&&source.turn===state.turnNumber&&source.damage>0&&foe.czStarOrderTurn===state.turnNumber&&data.cardById(source.cardId)?.pokemonV&&data.cardById(source.cardId)?.stage==='Basic'&&(card?.pokemonVSTAR||card?.pokemonVMAX)?1:0;
           const legacy=awardsPrize&&legacyEligible&&!s.sv6LegacyUsed?1:0;if(legacy){s.sv6LegacyUsed=true;state.log.push({type:'sv6LegacyEnergy',side,targetUid:slot.uid});}
           const sv65OhNo=swsh11AttackDamageKO&&card.setId==='sv6pt5'&&card.name==='Munkidori ex'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.name==='Pecharunt ex')?1:0;
-          let sv8WonderKiss=0;if(awardsPrize&&state.format==='classic'&&sm10WasActive&&countsAsKnockout&&pokemonOn(foe).some(p=>p.cardId==='sv8-72'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){const heads=flipTurnCoin(state,foeSide);sv8WonderKiss=heads?1:0;state.log.push({type:'coin',side:foeSide,reason:'Wonder Kiss',heads,results:[heads]});}
+          let sv8WonderKiss=0;if(awardsPrize&&state.format==='classic'&&sm10WasActive&&countsAsKnockout&&pokemonOn(foe).some(p=>['sv8-72','me2pt5-82','me2pt5-235'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){const heads=flipTurnCoin(state,foeSide);sv8WonderKiss=heads?1:0;state.log.push({type:'coin',side:foeSide,reason:'Wonder Kiss',heads,results:[heads]});}
           const snap99EmergePrize=awardsPrize&&sm10WasActive&&cause==='attack'&&source?.side===foeSide&&source.turn===state.turnNumber&&source.damageKo===true&&source.snap99Emerge===true?1:0;
           const prizeCount=awardsPrize?Math.max(0,prizeValue(card)-me2Concealment+snap99EmergePrize-sv9Pearl-sv65OhNo-legacy-medal-island-swsh7Ribbon+swsh7Flicker+sv5Pollen+sm12Bonus+greedy+greedyEater+beast+beastBringer-blackMarket+sm4Glutton+extraMoonSkip+arceusBeltBonus+arceusExtra+hgss3SpaceVirus+bw8Overflow+deltaPlus+criticalBite+xy10Endgame+sm2Extra-bw9LifeDew+swsh5DoubleDip+czStarOrder+sv7Briar+sv4CapePrize-sv4Evanescent+sv8WonderKiss):0;
           awarded=Math.min(prizeCount,Math.max(0,foe.prizes.length-(state.pendingPrizeClaims||[]).filter(q=>q.side===foeSide).reduce((n,q)=>n+q.remaining,0)));
@@ -3813,7 +3813,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(!card||!slot)return false;
     const energyTextActive=effects.specialEnergyTextActive(state,{cardId:card.id},data.cardById,slot);
     const recipient=data.cardById(slot.cardId);
-    if(card.id==='sv10-182'&&energyTextActive&&!String(recipient?.name||'').startsWith("Team Rocket's "))return false;
+    if(['sv10-182','me2pt5-217'].includes(card.id)&&energyTextActive&&!String(recipient?.name||'').startsWith("Team Rocket's "))return false;
     if(card.id==='swsh8-244'&&!recipient?.fusionStrike)return false;
     if(['swsh5-140','swsh5-182','swsh6-159'].includes(card.id)&&!recipient?.rapidStrike)return false;
     if(['swsh5-141','swsh5-183','swsh6-157'].includes(card.id)&&!recipient?.singleStrike)return false;
@@ -5649,7 +5649,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         const types=data.cardById(pokemon.cardId)?.types||[],kept=[];
         for(const ref of pokemon.specialEnergy||[]){
           if(!effects.specialEnergyTextActive(state,ref,data.cardById)){kept.push(ref);continue;}
-          const mon=data.cardById(pokemon.cardId),wrongStrike=ref.cardId==='sv10-182'&&!String(mon?.name||'').startsWith("Team Rocket's ")||ref.cardId==='swsh8-244'&&!mon?.fusionStrike||['swsh5-140','swsh5-182','swsh6-159'].includes(ref.cardId)&&!mon?.rapidStrike||['swsh5-141','swsh5-183','swsh6-157'].includes(ref.cardId)&&!mon?.singleStrike;
+          const mon=data.cardById(pokemon.cardId),wrongStrike=['sv10-182','me2pt5-217'].includes(ref.cardId)&&!String(mon?.name||'').startsWith("Team Rocket's ")||ref.cardId==='swsh8-244'&&!mon?.fusionStrike||['swsh5-140','swsh5-182','swsh6-159'].includes(ref.cardId)&&!mon?.rapidStrike||['swsh5-141','swsh5-183','swsh6-157'].includes(ref.cardId)&&!mon?.singleStrike;
           if(wrongStrike){board.discard.push(ref);state.log.push({type:'swsh5StrikeEnergyDiscard',side:owner,cardId:ref.cardId});continue;}
           const required=ref.cardId==='xy9-113'?'Water':ref.cardId==='xy8-151'?'Fire':ref.cardId==='xy3-103'?'Grass':['xy3-104','xy10-115'].includes(ref.cardId)?'Fighting':ref.cardId==='xy4-112'?'Psychic':ref.cardId==='xy5-143'?'Metal':ref.cardId==='xy5-144'?'Fairy':ref.cardId==='xy6-97'?'Dragon':null;
           if(required&&!types.includes(required)){

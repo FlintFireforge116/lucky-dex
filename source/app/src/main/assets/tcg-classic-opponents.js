@@ -102,12 +102,15 @@
      if(preferRoster(first,alternative))return true;
      // Near-tied Expert rosters can trade a tiny overall-score margin for
      // substantially greater prize-adjusted pressure, without losing setup.
+     // A positive total-score gain can justify a smaller (but still material)
+     // raw-pressure gain; retain the same +10 prize-adjusted requirement.
      return alternative.score>=first.score-2&&
        alternative.basicSlots>=first.basicSlots&&alternative.readySlots>=first.readySlots&&
        alternative.reliableEarlySlots>=first.reliableEarlySlots&&
        alternative.naturalTwoBasicChance>=first.naturalTwoBasicChance-.02&&
        alternative.earlyPressure>=first.earlyPressure-1&&
-       alternative.peakPressure>=first.peakPressure+15&&
+       (alternative.peakPressure>=first.peakPressure+15||
+        (alternative.score>=first.score&&alternative.peakPressure>=first.peakPressure+10))&&
        alternative.prizeAdjustedPeakPressure>=first.prizeAdjustedPeakPressure+10;
    }
    if(!['Beginner','Intermediate'].includes(level))return false;

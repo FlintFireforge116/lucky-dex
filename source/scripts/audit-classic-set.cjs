@@ -229,6 +229,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(fixtureCard.kind==='trainer'){
       s.sides[side].hand=[{cardId:card.id,uid:'auditor-trainer'}];
       // Healing Items are legal only when there is a damaged recipient.
+      if(fixtureCard.name==='Canari'){s.sides[side].hand.push({cardId:'me2pt5-1',uid:'audit-canari-payment'});s.sides[side].deck.unshift({cardId:'me2pt5-55',uid:'audit-canari-target'});}
       if(fixtureCard.effect?.type==='heal')s.sides[side].active.damage=20;
       // The autobuilder intentionally excludes orphan Fossils. Supply a
       // real recoverable Fossil in this disposable synthetic scene instead
