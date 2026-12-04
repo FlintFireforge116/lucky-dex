@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7925
-        versionName '0.69.925'
+        versionCode 7926
+        versionName '0.69.926'
     }
 
     signingConfigs {
@@ -2291,4 +2291,17 @@ tasks.register('smokeChaosRisingForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditChaosRisingStage1ForApk'), tasks.named('smokeChaosRisingForApk')
+}
+
+// Pitch Black stage 1: independent print identity and shared effects.
+tasks.register('auditPitchBlackStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07926-pitch-black-stage1.test.cjs'
+}
+tasks.register('smokePitchBlackForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'me5', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPitchBlackStage1ForApk'), tasks.named('smokePitchBlackForApk')
 }

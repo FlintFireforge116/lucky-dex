@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+sh scripts/prepare-me4.sh
+node scripts/check-classic-effects.cjs app/src/main/assets/tcg-classic-pitch-black.js
+node --test tests/v07926-pitch-black-stage1.test.cjs
+node scripts/audit-classic-set.cjs --set me5 --no-cpu --strict-smoke --no-write
