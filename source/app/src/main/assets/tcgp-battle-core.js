@@ -3414,7 +3414,7 @@
           }
           state.log.push({type:'xy10EnergyPouch',side,cardId:slot.cardId,recovered:rescued});
         }
-        else if(swsh11AttackDamageKO&&slot.cardId==='swsh12-78'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+        else if(swsh11AttackDamageKO&&['swsh12-78','me3-50'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
           const top=slot.stack.at(-1)||slot.cardId;discardKnockedOut(state,s,slot,{keepTop:true});s.hand.push({uid:slot.uid+'-persistent-cells',cardId:top});state.log.push({type:'swsh12PersistentCells',side,cardId:top});
         }
         else if(state.format==='classic'&&slot.cardId==='sm11-95'&&cause==='attack'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.damage||0)>0&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
