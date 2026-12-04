@@ -186,18 +186,23 @@
      if(middle&&!alternative.ok)alternative=generateWithPolicy({...options,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+209459)>>>0});
      let second=alternative.ok?rosterStrength(alternative.cards,alternative.energyTypes,alternative.selectionReport):null;
      // If the second full-pool Expert build is substantially weaker, diversify
-     // one final candidate by holding out the latest official expansion in
+     // up to two candidates by holding out recent official release cohorts in
      // the comparison pool, including during an incomplete expansion.
      // Keep the same acceptance rule, type, user filters and reported scope.
      if(policy.difficulty==='Expert'&&(!second||second.score<first.score-5)){
        const diverseBase=comparisonSets||result.sets;
-       const latest=classic.SETS.filter(s=>diverseBase.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>a.releaseDate.localeCompare(b.releaseDate)).at(-1);
-       const diverseSets=diverseBase.filter(id=>id!==latest?.id);
-       if(latest&&diverseSets.length>=20){
+       const official=classic.SETS.filter(s=>diverseBase.includes(s.id)&&s.releaseDate&&!s.fanMade).sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
+       const dates=[...new Set(official.map(s=>s.releaseDate))].slice(0,2);
+       // Hold out complete release cohorts (including simultaneous releases).
+       // Only try the second cohort if the first candidate fails acceptance.
+       for(let count=1;count<=dates.length;count++){
+         const holdout=new Set(official.filter(s=>dates.slice(0,count).includes(s.releaseDate)).map(s=>s.id));
+         const diverseSets=diverseBase.filter(id=>!holdout.has(id));
+         if(diverseSets.length<20)break;
          const diverse=generateWithPolicy({...options,sets:diverseSets,type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
          const strength=diverse.ok?rosterStrength(diverse.cards,diverse.energyTypes,diverse.selectionReport):null;
          if(preferTierRoster(policy.difficulty,first,strength)){
-           alternative={...diverse,sets:result.sets.slice()};second=strength;
+           alternative={...diverse,sets:result.sets.slice()};second=strength;break;
          }
        }
      }

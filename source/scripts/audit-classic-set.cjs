@@ -413,6 +413,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.setId==='me1'&&card.kind==='trainer'){
       const own=s.sides[side];
       if(card.name==='Pokémon Center Lady')own.active.damage=60;
+      if(card.name==='Strange Timepiece'){own.active=core.makePokemonSlot('me1-56',3,'audit-timepiece');own.active.stack=['me1-54','me1-55','me1-56'];}
       if(card.name==="Wally's Compassion"){own.active=core.makePokemonSlot('me1-100',3,'audit-wally');own.active.damage=60;own.active.energy={Fire:1};}
       if(card.name==="Acerola's Mischief")s.sides[side==='player'?'opponent':'player'].prizes=s.sides[side==='player'?'opponent':'player'].prizes.slice(0,2);
       if(card.name==='Ultra Ball'){own.hand.push({cardId:'me1-1',uid:'audit-ultra-pay1'},{cardId:'me1-8',uid:'audit-ultra-pay2'});own.deck.unshift({cardId:'me1-22',uid:'audit-ultra-target'});}

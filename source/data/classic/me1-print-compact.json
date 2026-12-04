@@ -740,6 +740,48 @@
     "imageLarge": "https://images.pokemontcg.io/me1/19_hires.png"
   },
   {
+    "name": "Ninetales",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Vulpix",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Supernatural Shapeshifter",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "Discard the top card of your deck, and if that card is a Supporter card, use the effect of that card as the effect of this attack."
+      },
+      {
+        "name": "Combustion",
+        "cost": [
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "60",
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "id": "me1-20",
+    "number": "20",
+    "image": "https://images.pokemontcg.io/me1/20.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/20_hires.png"
+  },
+  {
     "name": "Numel",
     "kind": "pokemon",
     "subtypes": [
@@ -1011,6 +1053,45 @@
     "number": "27",
     "image": "https://images.pokemontcg.io/me1/27.png",
     "imageLarge": "https://images.pokemontcg.io/me1/27_hires.png"
+  },
+  {
+    "name": "Cinderace",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 160,
+    "types": [
+      "Fire"
+    ],
+    "evolvesFrom": "Raboot",
+    "retreat": 0,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Turbo Flare",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "50",
+        "text": "Search your deck for up to 3 Basic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Explosiveness",
+        "text": "If this Pokémon is in your hand when you are setting up to play, you may put it face down in the Active Spot.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-28",
+    "number": "28",
+    "image": "https://images.pokemontcg.io/me1/28.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/28_hires.png"
   },
   {
     "name": "Sizzlipede",
@@ -1490,6 +1571,47 @@
     "imageLarge": "https://images.pokemontcg.io/me1/40_hires.png"
   },
   {
+    "name": "Inteleon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Uncommon",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Drizzile",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bring Down",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Choose a Pokémon in play (yours or your opponent's) that has the least HP remaining, except for this Pokémon, and it is Knocked Out."
+      },
+      {
+        "name": "Water Shot",
+        "cost": [
+          "Water"
+        ],
+        "damage": "110",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-41",
+    "number": "41",
+    "image": "https://images.pokemontcg.io/me1/41.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/41_hires.png"
+  },
+  {
     "name": "Snom",
     "kind": "pokemon",
     "subtypes": [
@@ -1818,6 +1940,39 @@
     "number": "50",
     "image": "https://images.pokemontcg.io/me1/50.png",
     "imageLarge": "https://images.pokemontcg.io/me1/50_hires.png"
+  },
+  {
+    "name": "Pachirisu",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electrified Incisors",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "10",
+        "text": "During your opponent's next turn, whenever they attach an Energy card from their hand to the Defending Pokémon, place 8 damage counters on that Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-51",
+    "number": "51",
+    "image": "https://images.pokemontcg.io/me1/51.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/51_hires.png"
   },
   {
     "name": "Helioptile",
@@ -3492,6 +3647,49 @@
     "imageLarge": "https://images.pokemontcg.io/me1/94_hires.png"
   },
   {
+    "name": "Dialga",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "hp": 140,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Beam",
+        "cost": [
+          "Metal"
+        ],
+        "damage": "30",
+        "text": ""
+      },
+      {
+        "name": "Chrono Burst",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "80+",
+        "text": "You may shuffle all Energy attached to this Pokémon into your deck and have this attack do 80 more damage."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-95",
+    "number": "95",
+    "image": "https://images.pokemontcg.io/me1/95.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/95_hires.png"
+  },
+  {
     "name": "Tinkatink",
     "kind": "pokemon",
     "subtypes": [
@@ -3683,6 +3881,47 @@
     "number": "100",
     "image": "https://images.pokemontcg.io/me1/100.png",
     "imageLarge": "https://images.pokemontcg.io/me1/100_hires.png"
+  },
+  {
+    "name": "Latios",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 130,
+    "types": [
+      "Dragon"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon Claw",
+        "cost": [
+          "Water",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lustrous Assist",
+        "text": "Once during your turn, when your Mega Latias ex moves from your Bench to the Active Spot, you may use this Ability. Move any amount of Energy from your Benched Pokémon to your Active Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-101",
+    "number": "101",
+    "image": "https://images.pokemontcg.io/me1/101.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/101_hires.png"
   },
   {
     "name": "Spearow",
@@ -4257,6 +4496,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/119_hires.png"
   },
   {
+    "name": "Lt. Surge's Bargain",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Ask your opponent if each player may take a Prize card. If yes, each player takes a Prize card. If no, you draw 4 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-120",
+    "number": "120",
+    "image": "https://images.pokemontcg.io/me1/120.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/120_hires.png"
+  },
+  {
     "name": "Mega Signal",
     "kind": "trainer",
     "subtypes": [
@@ -4363,6 +4620,42 @@
     "number": "126",
     "image": "https://images.pokemontcg.io/me1/126.png",
     "imageLarge": "https://images.pokemontcg.io/me1/126_hires.png"
+  },
+  {
+    "name": "Risky Ruins",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Whenever any player puts a Basic non-Darkness Pokémon onto their Bench during their turn, place 2 damage counters on that Pokémon.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-127",
+    "number": "127",
+    "image": "https://images.pokemontcg.io/me1/127.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/127_hires.png"
+  },
+  {
+    "name": "Strange Timepiece",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Devolve 1 of your evolved Psychic Pokémon by putting any number of Evolution cards on it into your hand. (That Pokémon can't evolve this turn.)",
+      "You may play any number of Item cards during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-128",
+    "number": "128",
+    "image": "https://images.pokemontcg.io/me1/128.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/128_hires.png"
   },
   {
     "name": "Surfing Beach",
@@ -4784,6 +5077,47 @@
     "number": "141",
     "image": "https://images.pokemontcg.io/me1/141.png",
     "imageLarge": "https://images.pokemontcg.io/me1/141_hires.png"
+  },
+  {
+    "name": "Inteleon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Drizzile",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bring Down",
+        "cost": [
+          "Water"
+        ],
+        "damage": "",
+        "text": "Choose a Pokémon in play (yours or your opponent's) that has the least HP remaining, except for this Pokémon, and it is Knocked Out."
+      },
+      {
+        "name": "Water Shot",
+        "cost": [
+          "Water"
+        ],
+        "damage": "110",
+        "text": "Discard an Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "id": "me1-142",
+    "number": "142",
+    "image": "https://images.pokemontcg.io/me1/142.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/142_hires.png"
   },
   {
     "name": "Helioptile",
@@ -5718,6 +6052,39 @@
     "imageLarge": "https://images.pokemontcg.io/me1/165_hires.png"
   },
   {
+    "name": "Air Balloon",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "The Retreat Cost of the Pokémon this card is attached to is ColorlessColorless less.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me1-166",
+    "number": "166",
+    "image": "https://images.pokemontcg.io/me1/166.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/166_hires.png"
+  },
+  {
+    "id": "me1-167",
+    "number": "167",
+    "name": "Buddy-Buddy Poffin",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/me1/167.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/167_hires.png",
+    "rules": [
+      "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "trainerType": "Item"
+  },
+  {
     "name": "Fighting Gong",
     "kind": "trainer",
     "subtypes": [
@@ -5754,6 +6121,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/169_hires.png"
   },
   {
+    "name": "Lt. Surge's Bargain",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Ask your opponent if each player may take a Prize card. If yes, each player takes a Prize card. If no, you draw 4 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-170",
+    "number": "170",
+    "image": "https://images.pokemontcg.io/me1/170.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/170_hires.png"
+  },
+  {
     "name": "Mega Signal",
     "kind": "trainer",
     "subtypes": [
@@ -5788,6 +6173,22 @@
     "number": "172",
     "image": "https://images.pokemontcg.io/me1/172.png",
     "imageLarge": "https://images.pokemontcg.io/me1/172_hires.png"
+  },
+  {
+    "id": "me1-173",
+    "number": "173",
+    "name": "Night Stretcher",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "image": "https://images.pokemontcg.io/me1/173.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/173_hires.png",
+    "rules": [
+      "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
+      "You may play any number of Item cards during your turn."
+    ]
   },
   {
     "name": "Premium Power Pro",
@@ -6143,6 +6544,24 @@
     "number": "184",
     "image": "https://images.pokemontcg.io/me1/184.png",
     "imageLarge": "https://images.pokemontcg.io/me1/184_hires.png"
+  },
+  {
+    "name": "Lt. Surge's Bargain",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Ask your opponent if each player may take a Prize card. If yes, each player takes a Prize card. If no, you draw 4 cards.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-185",
+    "number": "185",
+    "image": "https://images.pokemontcg.io/me1/185.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/185_hires.png"
   },
   {
     "name": "Wally's Compassion",
