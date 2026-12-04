@@ -83,7 +83,7 @@ function auditSet(setId, context){
  const setDef=context.setDefs?.[setId];
  const seen=new Set(),perCard=[];
  const counts={pokemon:0,trainer:0,energy:0,attacks:0,abilities:0,enabled:0,gated:0};
- const isFullSet=cards.every(c=>c.battleEnabled);
+ const isFullSet=cards.every(c=>c.battleEnabled||(c.kind==='energy'&&c.basicEnergy&&c.deckEligible===false));
  // A set may distinguish its numbered release count from extra/secret
  // collector prints. Accept either documented total, but not an unrelated
  // count; older expansions use different conventions for these fields.
@@ -101,7 +101,7 @@ function auditSet(setId, context){
   if(!c.setId||String(c.setId).toLowerCase()!==setId.toLowerCase())issue('error','C-AUDIT-001','Set ID does not match requested set.');
   if(data.cardById(c.id)!==c)issue('error','C-AUDIT-001','Main battle registry cannot resolve this exact card object.');
   if(c.battleEnabled&&c.support?.status==='PARTIAL')issue('error','C-AUDIT-001','Enabled card is still marked PARTIAL.');
-  if(!c.battleEnabled&&c.support?.status==='FULL')issue('error','C-AUDIT-001','Gated card is marked FULL.');
+  if(!c.battleEnabled&&c.support?.status==='FULL'&&!(c.kind==='energy'&&c.basicEnergy&&c.deckEligible===false))issue('error','C-AUDIT-001','Gated card is marked FULL.');
   if(c.battleEnabled&&c.support&&Array.isArray(c.support.reasons)&&c.support.reasons.length)issue('warning','C-AUDIT-001','Enabled card retains unaddressed support reasons.');
   if(c.battleEnabled&&c.deckEligible===false&&c.kind==='pokemon'&&!c.labDummy)issue('warning','C-AUDIT-001','Enabled Pokémon is excluded from deck building; verify intentional.');
   const abilityList=[...(c.abilities||[]),...(c.ability?[c.ability]:[])];
@@ -466,6 +466,14 @@ function runSmokes(cards,{data,core,opponents}){
       if(fixtureCard.number==='GG69')own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'gg-lost-'+i}));
     }
     if(card.setId==='me5'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(card.name==='Mandibuzz')foe.active.specialEnergy=[{cardId:'me4-84',uid:'audit-me5-special',provides:{Water:1}}];if(card.name==='Rust Syndicate Grunt')own.lastKnockoutTurn=s.turnNumber-1;if(card.name==='Gwynn')own.hand.push({cardId:'me5-13',uid:'audit-gwynn-payment'});if(card.name==='Jett')foe.bench[0]={...core.makePokemonSlot('me5-27',3,'audit-jett-mega'),benchSlot:0};}
+    if(card.setId==='base4'){
+      const own=s.sides[side],enemy=s.sides[side==='player'?'opponent':'player'];
+      if(card.id==='base4-43'&&ix===1)enemy.active.conditions.sleep=true;
+      if(['base4-101','base4-103','base4-112'].includes(card.id))own.hand.push({cardId:'base4-87',uid:'audit-base4-pay1'},{cardId:'base4-87',uid:'audit-base4-pay2'});
+      if(card.id==='base4-103')own.discard.push({cardId:'base4-118',uid:'audit-base4-bill'});
+      if(card.id==='base4-105'){own.bench[0]={...core.makePokemonSlot('base4-69',3,'audit-base4-charmander'),benchSlot:0};own.hand.push({cardId:'base4-4',uid:'audit-base4-charizard'});}
+      if(card.id==='base4-117')own.active.damage=40;
+    }
     if(card.id==='mcd24-6'&&ix===0){const own=s.sides[side];own.bench[0]={...core.makePokemonSlot('swsh12-87',3,'audit-mcd-dreepy'),benchSlot:0};}
     if(card.id==='mcd24-9'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));

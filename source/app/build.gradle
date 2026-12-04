@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7940
-        versionName '0.69.940'
+        versionCode 7941
+        versionName '0.69.941'
     }
 
     signingConfigs {
@@ -2380,4 +2380,20 @@ tasks.register('auditMcDonaldsForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditMcDonaldsForApk')
+}
+
+// Base Set 2 reprints and independent deck support.
+tasks.register('auditBaseSet2ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07941-base-set-2.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditBaseSet2ForApk')
+}
+tasks.register('smokeBaseSet2ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'base4', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('smokeBaseSet2ForApk')
 }
