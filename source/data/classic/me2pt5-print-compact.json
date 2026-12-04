@@ -3478,6 +3478,49 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-96",
+    "number": "96",
+    "name": "Hop's Trevenant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-96/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-96/large",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Hop's Phantump",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Horrifying Revenge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If any of your Hop's Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 100 more damage."
+      },
+      {
+        "name": "Corner",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-97",
     "number": "97",
     "name": "Team Rocket's Mimikyu",
@@ -4183,6 +4226,90 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-116",
+    "number": "116",
+    "name": "Mega Hawlucha ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-116/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-116/large",
+    "hp": 250,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Somersault Dive",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If a Stadium is in play, this attack does 140 more damage. Then, discard that Stadium."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tenacious Body",
+        "text": "If this Pokémon would be Knocked Out by damage from an attack, flip a coin. If heads, this Pokémon is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
+    "id": "me2pt5-117",
+    "number": "117",
+    "name": "Carbink",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-117/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-117/large",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Counter Jewel",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "70+",
+        "text": "If your opponent has 2 or fewer Prize cards remaining, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Double Type",
+        "text": "As long as this Pokémon is in play, it is Fighting and Psychic type.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-118",
     "number": "118",
     "name": "Rolycoly",
@@ -4254,6 +4381,50 @@
         ],
         "damage": "60",
         "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me2pt5-120",
+    "number": "120",
+    "name": "Coalossal",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-120/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-120/large",
+    "hp": 180,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Carkol",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tar Cannon",
+        "cost": [
+          "Fighting"
+        ],
+        "damage": "",
+        "text": "This attack does 140 damage to 1 of your opponent's Pokémon. If you don't have 10 or more Basic Fighting Energy cards in your discard pile, this attack does nothing. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      },
+      {
+        "name": "Bulky Bump",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "220",
+        "text": "Discard 3 Energy from this Pokémon."
       }
     ],
     "abilities": []
@@ -5133,6 +5304,45 @@
     ]
   },
   {
+    "id": "me2pt5-143",
+    "number": "143",
+    "name": "Pecharunt",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-143/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-143/large",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mochi Rush",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "20",
+        "text": "During your next turn, this Pokémon's Mochi Rush attack does 50 more damage (before applying Weakness and Resistance)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Final Chain",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, search your deck for a card and put it into your hand. Then, shuffle your deck.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "id": "me2pt5-144",
     "number": "144",
     "name": "Mawile",
@@ -5285,6 +5495,46 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-148",
+    "number": "148",
+    "name": "Kingambit",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-148/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-148/large",
+    "hp": 170,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Bisharp",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Double-Edged Slash",
+        "cost": [
+          "Metal",
+          "Metal"
+        ],
+        "damage": "180",
+        "text": "This Pokémon also does 50 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Supreme Overlord",
+        "text": "Attacks used by this Pokémon do 30 more damage to your opponent's Active Pokémon for each Prize card your opponent has taken (before applying Weakness and Resistance).",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-149",
@@ -6748,6 +6998,22 @@
     ]
   },
   {
+    "id": "me2pt5-197",
+    "number": "197",
+    "name": "Nighttime Mine",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-197/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-197/large",
+    "rules": [
+      "Attacks used by each Tera Pokémon in play (both yours and your opponent's) cost Colorless more.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+    ]
+  },
+  {
     "name": "Poké Pad",
     "kind": "trainer",
     "subtypes": [
@@ -7819,6 +8085,49 @@
     "abilities": []
   },
   {
+    "id": "me2pt5-237",
+    "number": "237",
+    "name": "Hop's Trevenant",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-237/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-237/large",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Hop's Phantump",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Horrifying Revenge",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "30+",
+        "text": "If any of your Hop's Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 100 more damage."
+      },
+      {
+        "name": "Corner",
+        "cost": [
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me2pt5-238",
     "number": "238",
     "name": "Team Rocket's Mimikyu",
@@ -7926,6 +8235,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me2pt5-242",
+    "number": "242",
+    "name": "Carbink",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-242/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-242/large",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Counter Jewel",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "70+",
+        "text": "If your opponent has 2 or fewer Prize cards remaining, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Double Type",
+        "text": "As long as this Pokémon is in play, it is Fighting and Psychic type.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me2pt5-243",
@@ -8651,6 +9001,49 @@
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-267/large"
   },
   {
+    "id": "me2pt5-268",
+    "number": "268",
+    "name": "Mega Hawlucha ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "MEGA_ATTACK_RARE",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-268/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-268/large",
+    "hp": 250,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Somersault Dive",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If a Stadium is in play, this attack does 140 more damage. Then, discard that Stadium."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tenacious Body",
+        "text": "If this Pokémon would be Knocked Out by damage from an attack, flip a coin. If heads, this Pokémon is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
+  },
+  {
     "name": "Mega Gengar ex",
     "kind": "pokemon",
     "subtypes": [
@@ -9229,6 +9622,49 @@
     "number": "282",
     "image": "https://images.scrydex.com/pokemon/me2pt5-282/small",
     "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-282/large"
+  },
+  {
+    "id": "me2pt5-283",
+    "number": "283",
+    "name": "Mega Hawlucha ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "image": "https://images.scrydex.com/pokemon/me2pt5-283/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me2pt5-283/large",
+    "hp": 250,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Somersault Dive",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "120+",
+        "text": "If a Stadium is in play, this attack does 140 more damage. Then, discard that Stadium."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tenacious Body",
+        "text": "If this Pokémon would be Knocked Out by damage from an attack, flip a coin. If heads, this Pokémon is not Knocked Out, and its remaining HP becomes 10.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "name": "Mega Gengar ex",
