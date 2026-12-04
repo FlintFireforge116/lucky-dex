@@ -410,7 +410,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(name==='Gemstone Mimicry'){enemy.active.cardId='sv6-130';enemy.active.stack=['sv6-130'];}
       if(name==='Hacking'){own.hand.push({cardId:'sv10-59',uid:'audit-hacking-pay'});enemy.hand.push({cardId:'sv10-59',uid:'audit-hacking-target'});}
     }
-    if(card.setId==='me2'){const own=s.sides[side];if(card.name==='Ceruledge')for(let i=0;i<4;i++)own.hand.push({cardId:'base1-98',uid:'audit-me2-fire-'+i});if(card.name==='Meloetta'&&ix===0){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.bench[0].damage=50;}if(card.name==='Wondrous Patch'){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.energyDiscard={Psychic:1};}}
+    if(card.setId==='me2'){const own=s.sides[side];if(card.name==='Blowtorch'){own.hand.push({cardId:'base1-98',uid:'audit-blowtorch-pay'});s.sides[side==='player'?'opponent':'player'].active.tool={cardId:'me1-166',uid:'audit-blowtorch-tool'};}if(card.name==='Ceruledge')for(let i=0;i<4;i++)own.hand.push({cardId:'base1-98',uid:'audit-me2-fire-'+i});if(card.name==='Meloetta'&&ix===0){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.bench[0].damage=50;}if(card.name==='Wondrous Patch'){own.bench[0].cardId='me2-39';own.bench[0].stack=['me2-39'];own.energyDiscard={Psychic:1};}}
     if(card.setId==='me1'&&card.kind==='trainer'){
       const own=s.sides[side];
       if(card.name==='Pokémon Center Lady')own.active.damage=60;

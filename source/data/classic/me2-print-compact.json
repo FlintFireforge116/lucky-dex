@@ -1077,6 +1077,47 @@
     "imageLarge": "https://images.pokemontcg.io/me2/28_hires.png"
   },
   {
+    "name": "Rotom ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 190,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderbolt",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Multi Adapter",
+        "text": "Each of your Pokémon that has \"Rotom\" in its name may have up to 2 Pokémon Tool cards attached. If this Ability goes away, discard Pokémon Tools from those Pokémon until only 1 remains on each.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-29",
+    "number": "29",
+    "image": "https://images.pokemontcg.io/me2/29.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/29_hires.png"
+  },
+  {
     "name": "Yamper",
     "kind": "pokemon",
     "subtypes": [
@@ -1285,6 +1326,47 @@
     "number": "35",
     "image": "https://images.pokemontcg.io/me2/35.png",
     "imageLarge": "https://images.pokemontcg.io/me2/35_hires.png"
+  },
+  {
+    "name": "Mismagius ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 260,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Misdreavus",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hexa-Magic",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "150",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Swirling Prose",
+        "text": "As long as this Pokémon is in the Active Spot, whenever your opponent's Active Pokémon moves to the Bench during their turn, their new Active Pokémon is now Confused.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-36",
+    "number": "36",
+    "image": "https://images.pokemontcg.io/me2/36.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/36_hires.png"
   },
   {
     "name": "Snubbull",
@@ -1882,6 +1964,46 @@
     "imageLarge": "https://images.pokemontcg.io/me2/52_hires.png"
   },
   {
+    "name": "Flygon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Vibrava",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sandy Flapping",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. You may also use this Ability if this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon. Discard the top 2 cards of your opponent's deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-53",
+    "number": "53",
+    "image": "https://images.pokemontcg.io/me2/53.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/53_hires.png"
+  },
+  {
     "name": "Gastly",
     "kind": "pokemon",
     "subtypes": [
@@ -1946,6 +2068,48 @@
     "number": "55",
     "image": "https://images.pokemontcg.io/me2/55.png",
     "imageLarge": "https://images.pokemontcg.io/me2/55_hires.png"
+  },
+  {
+    "name": "Mega Gengar ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "hp": 350,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Haunter",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Void Gale",
+        "cost": [
+          "Darkness",
+          "Darkness"
+        ],
+        "damage": "230",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shadowy Concealment",
+        "text": "If 1 of your Darkness Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, that player takes 1 fewer Prize card. The effect of Shadowy Concealment doesn't stack.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-56",
+    "number": "56",
+    "image": "https://images.pokemontcg.io/me2/56.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/56_hires.png"
   },
   {
     "name": "Murkrow",
@@ -3067,6 +3231,38 @@
     "imageLarge": "https://images.pokemontcg.io/me2/84_hires.png"
   },
   {
+    "name": "Battle Cage",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Prevent all damage counters from being placed on Benched Pokémon (both yours and your opponent's) by effects of attacks and Abilities from the opponent's Pokémon. (Damage from attacks is still taken.)",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "id": "me2-85",
+    "number": "85",
+    "image": "https://images.pokemontcg.io/me2/85.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/85_hires.png"
+  },
+  {
+    "name": "Blowtorch",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "You can use this card only if you discard a Basic Fire Energy card from your hand.  Discard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "me2-86",
+    "number": "86",
+    "image": "https://images.pokemontcg.io/me2/86.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/86_hires.png"
+  },
+  {
     "name": "Dawn",
     "kind": "trainer",
     "subtypes": [
@@ -3081,6 +3277,22 @@
     "number": "87",
     "image": "https://images.pokemontcg.io/me2/87.png",
     "imageLarge": "https://images.pokemontcg.io/me2/87_hires.png"
+  },
+  {
+    "name": "Dizzying Valley",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Confused Pokémon (both yours and your opponent's) don't recover from that Special Condition when they evolve or devolve.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "id": "me2-88",
+    "number": "88",
+    "image": "https://images.pokemontcg.io/me2/88.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/88_hires.png"
   },
   {
     "name": "Firebreather",
@@ -3131,6 +3343,22 @@
     "number": "91",
     "image": "https://images.pokemontcg.io/me2/91.png",
     "imageLarge": "https://images.pokemontcg.io/me2/91_hires.png"
+  },
+  {
+    "name": "Punk Helmet",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "If the Darkness Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 4 damage counters on the Attacking Pokémon.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2-92",
+    "number": "92",
+    "image": "https://images.pokemontcg.io/me2/92.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/92_hires.png"
   },
   {
     "name": "Sacred Charm",
@@ -3388,6 +3616,46 @@
     "number": "100",
     "image": "https://images.pokemontcg.io/me2/100.png",
     "imageLarge": "https://images.pokemontcg.io/me2/100_hires.png"
+  },
+  {
+    "name": "Flygon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "evolvesFrom": "Vibrava",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cutting Wind",
+        "cost": [
+          "Fighting",
+          "Fighting"
+        ],
+        "damage": "130",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sandy Flapping",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. You may also use this Ability if this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon. Discard the top 2 cards of your opponent's deck.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-101",
+    "number": "101",
+    "image": "https://images.pokemontcg.io/me2/101.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/101_hires.png"
   },
   {
     "name": "Paldean Wooper",
@@ -3751,6 +4019,88 @@
     "imageLarge": "https://images.pokemontcg.io/me2/110_hires.png"
   },
   {
+    "name": "Rotom ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 190,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderbolt",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Multi Adapter",
+        "text": "Each of your Pokémon that has \"Rotom\" in its name may have up to 2 Pokémon Tool cards attached. If this Ability goes away, discard Pokémon Tools from those Pokémon until only 1 remains on each.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-111",
+    "number": "111",
+    "image": "https://images.pokemontcg.io/me2/111.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/111_hires.png"
+  },
+  {
+    "name": "Mismagius ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "hp": 260,
+    "types": [
+      "Psychic"
+    ],
+    "evolvesFrom": "Misdreavus",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hexa-Magic",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "150",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Swirling Prose",
+        "text": "As long as this Pokémon is in the Active Spot, whenever your opponent's Active Pokémon moves to the Bench during their turn, their new Active Pokémon is now Confused.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-112",
+    "number": "112",
+    "image": "https://images.pokemontcg.io/me2/112.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/112_hires.png"
+  },
+  {
     "name": "Mega Sharpedo ex",
     "kind": "pokemon",
     "subtypes": [
@@ -3881,6 +4231,38 @@
     "imageLarge": "https://images.pokemontcg.io/me2/115_hires.png"
   },
   {
+    "name": "Battle Cage",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Prevent all damage counters from being placed on Benched Pokémon (both yours and your opponent's) by effects of attacks and Abilities from the opponent's Pokémon. (Damage from attacks is still taken.)",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "id": "me2-116",
+    "number": "116",
+    "image": "https://images.pokemontcg.io/me2/116.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/116_hires.png"
+  },
+  {
+    "name": "Blowtorch",
+    "kind": "trainer",
+    "subtypes": [
+      "Item"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "You can use this card only if you discard a Basic Fire Energy card from your hand.  Discard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play.",
+      "You may play any number of Item cards during your turn."
+    ],
+    "id": "me2-117",
+    "number": "117",
+    "image": "https://images.pokemontcg.io/me2/117.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/117_hires.png"
+  },
+  {
     "name": "Dawn",
     "kind": "trainer",
     "subtypes": [
@@ -3929,6 +4311,22 @@
     "number": "120",
     "image": "https://images.pokemontcg.io/me2/120.png",
     "imageLarge": "https://images.pokemontcg.io/me2/120_hires.png"
+  },
+  {
+    "name": "Punk Helmet",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "If the Darkness Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 4 damage counters on the Attacking Pokémon.",
+      "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+    ],
+    "id": "me2-121",
+    "number": "121",
+    "image": "https://images.pokemontcg.io/me2/121.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/121_hires.png"
   },
   {
     "name": "Sacred Charm",
@@ -4014,6 +4412,47 @@
     "number": "125",
     "image": "https://images.pokemontcg.io/me2/125.png",
     "imageLarge": "https://images.pokemontcg.io/me2/125_hires.png"
+  },
+  {
+    "name": "Rotom ex",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "hp": 190,
+    "types": [
+      "Lightning"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderbolt",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "130",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Multi Adapter",
+        "text": "Each of your Pokémon that has \"Rotom\" in its name may have up to 2 Pokémon Tool cards attached. If this Ability goes away, discard Pokémon Tools from those Pokémon until only 1 remains on each.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me2-126",
+    "number": "126",
+    "image": "https://images.pokemontcg.io/me2/126.png",
+    "imageLarge": "https://images.pokemontcg.io/me2/126_hires.png"
   },
   {
     "name": "Mega Sharpedo ex",
