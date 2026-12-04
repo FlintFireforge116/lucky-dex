@@ -1124,6 +1124,7 @@ const MCD23_BY_NUMBER_V164={
   '6':'Pikachu','7':'Pawmi','8':'Kilowattrel','9':'Flittle','10':'Sandaconda',
   '11':'Klawf','12':'Blissey','13':'Tandemaus','14':'Cyclizar','15':'Kirlia'
 };
+const MCD24_BY_NUMBER_V164={'1':'Charizard','2':'Pikachu','3':'Miraidon','4':'Jigglypuff','5':'Hatenna','6':'Dragapult','7':'Quagsire','8':'Koraidon','9':'Umbreon','10':'Hydreigon','11':'Roaring Moon','12':'Dragonite','13':'Eevee','14':'Rayquaza','15':'Drampa'};
 function scrydexRowsV164(payload){return Array.isArray(payload)?payload:(Array.isArray(payload?.data)?payload.data:[]);}
 function scrydexEscapeV164(value=''){return String(value||'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');}
 async function scrydexFetchV164(url,signal=null,timeout=6500){
@@ -1136,6 +1137,7 @@ async function scrydexFetchV164(url,signal=null,timeout=6500){
 function scrydexSetAliasV164(setName='',setId=''){
   const name=normalizeSetNameV5(setName),id=String(setId||'').toLowerCase();
   if(name==='mcdonald s collection 2023'||id==='2023sv'||id==='mcd23')return 'mcd23';
+  if(name==='mcdonald s collection 2024'||id==='2024sv'||id==='mcd24')return 'mcd24';
   if(name==='30th classic collection'||name==='30th celebration classic collection'||id==='30th-c')return 'me55c';
   return '';
 }
@@ -1167,15 +1169,15 @@ async function scrydexCardRecordV164(card,set=null,signal=null){
   const cacheKey=card?.id||`${set?.id||''}:${card?.localId||''}:${card?.name||''}`;if(scrydexCardCacheV164.has(cacheKey))return scrydexCardCacheV164.get(cacheKey);
   const setName=card?.set?.name||card?.setName||set?.name||'',setId=card?.set?.id||card?.setId||set?.id||'',alias=scrydexSetAliasV164(setName,setId);
   // These two aliases are deterministic and do not require an API request.
-  if(alias==='mcd23'){
+  if(alias==='mcd23'||alias==='mcd24'){
     const raw=String(card?.localId??card?.number??'').trim();
     if(/^0*\d+$/.test(raw)){
-      const number=String(Number(raw)),expected=MCD23_BY_NUMBER_V164[number]||'';
+      const number=String(Number(raw)),expected=(alias==='mcd23'?MCD23_BY_NUMBER_V164:MCD24_BY_NUMBER_V164)[number]||'';
       // This bridge is only used when BOTH the local collector number and card
       // name agree with McDonald's Collection 2023. It therefore cannot turn a
       // valid name into unrelated artwork if another catalogue reuses a number.
       if(expected&&normalizeSetNameV5(expected)===normalizeSetNameV5(card?.name||'')){
-        const hit={id:`mcd23-${number}`,name:expected,number,rarity:'Promo',artist:card?.illustrator||card?.artist||'',hp:card?.hp||'',images:{large:`https://images.scrydex.com/pokemon/mcd23-${number}/large`,small:`https://images.scrydex.com/pokemon/mcd23-${number}/small`}};
+        const hit={id:`${alias}-${number}`,name:expected,number,rarity:'Promo',artist:card?.illustrator||card?.artist||'',hp:card?.hp||'',images:{large:`https://images.scrydex.com/pokemon/${alias}-${number}/large`,small:`https://images.scrydex.com/pokemon/${alias}-${number}/small`}};
         scrydexCardCacheV164.set(cacheKey,hit);return hit;
       }
     }
@@ -2013,7 +2015,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    before the app could finish wiring. That single runtime exception explained
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
-window.__LUCKYDEX_BUILD='0.69.939';
+window.__LUCKYDEX_BUILD='0.69.940';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD,message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

@@ -1,0 +1,453 @@
+[
+  {
+    "id": "mcd23-1",
+    "name": "Sprigatito",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "text": ""
+      },
+      {
+        "name": "Leafage",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "description": "Deal 20 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-2",
+    "name": "Fuecoco",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "text": ""
+      },
+      {
+        "name": "Combustion",
+        "cost": "RRC",
+        "damage": 50,
+        "damageText": "50",
+        "description": "Deal 50 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-3",
+    "name": "Quaxly",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "text": ""
+      },
+      {
+        "name": "Kick",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "description": "Deal 20 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-4",
+    "name": "Cetoddle",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "retreat": 3,
+    "weakness": "Metal",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Icicle",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "text": ""
+      },
+      {
+        "name": "Sharp Fin",
+        "cost": "WCC",
+        "damage": 60,
+        "damageText": "60",
+        "description": "Deal 60 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-5",
+    "name": "Cetitan",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "retreat": 3,
+    "weakness": "Metal",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Cetoddle",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": "CC",
+        "damage": 50,
+        "damageText": "50",
+        "description": "Deal 50 damage.",
+        "text": ""
+      },
+      {
+        "name": "Sweeping Tackle",
+        "cost": "WCC",
+        "damage": 200,
+        "damageText": "200-",
+        "description": "200 damage minus 20 per damage counter on Cetitan."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-6",
+    "name": "Pikachu",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, the Defending Pokémon's attacks do 20 less damage (before applying Weakness and Resistance)."
+      },
+      {
+        "name": "Pika Bolt",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": "30",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-7",
+    "name": "Pawmi",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Light Punch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "text": ""
+      },
+      {
+        "name": "Zap Kick",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "description": "Deal 20 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-8",
+    "name": "Kilowattrel",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Wattrel",
+    "attacks": [
+      {
+        "name": "Skill Dive",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "",
+        "description": "Deal 50 damage to one opposing Pokémon."
+      },
+      {
+        "name": "Thunder Blast",
+        "cost": "LCC",
+        "damage": 140,
+        "damageText": "140",
+        "description": "140 damage and discard an attached Lightning Energy."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-9",
+    "name": "Flittle",
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 0,
+    "weakness": "Darkness",
+    "resistance": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-10",
+    "name": "Sandaconda",
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Silicobra",
+    "attacks": [
+      {
+        "name": "Skull Bash",
+        "cost": "FFC",
+        "damage": 120,
+        "damageText": "120",
+        "description": "Deal 120 damage.",
+        "text": ""
+      },
+      {
+        "name": "Sandstorm Spray",
+        "cost": "FFFC",
+        "damage": 0,
+        "damageText": "",
+        "description": "Discard two Energy from Sandaconda, then shuffle the opponent’s Active and attachments into deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-11",
+    "name": "Klawf",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Vise Grip",
+        "cost": "FF",
+        "damage": 50,
+        "damageText": "50",
+        "description": "Deal 50 damage.",
+        "text": ""
+      },
+      {
+        "name": "Adrenaline Hammer",
+        "cost": "FFF",
+        "damage": 130,
+        "damageText": "130",
+        "description": "130 damage; Klawf becomes Confused."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-12",
+    "name": "Blissey",
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Stage 1",
+    "evolvesFrom": "Chansey",
+    "attacks": [
+      {
+        "name": "Happy Cyclone",
+        "cost": "CCC",
+        "damage": 150,
+        "damageText": "150",
+        "description": "150 damage; move all Energy from Blissey to a Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Busybody Nurse",
+        "type": "activated",
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "mcd23-13",
+    "name": "Tandemaus",
+    "hp": 40,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Double Hit",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30×",
+        "description": "Flip coins for damage in multiples of 30."
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-14",
+    "name": "Cyclizar",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 0,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Touring",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "",
+        "description": "Draw two cards."
+      },
+      {
+        "name": "Speed Attack",
+        "cost": "CCC",
+        "damage": 100,
+        "damageText": "100",
+        "description": "Deal 100 damage.",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "mcd23-15",
+    "name": "Kirlia",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 1,
+    "weakness": "Darkness",
+    "resistance": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Ralts",
+    "attacks": [
+      {
+        "name": "Magical Shot",
+        "cost": "PC",
+        "damage": 30,
+        "damageText": "30",
+        "description": "Deal 30 damage.",
+        "text": ""
+      },
+      {
+        "name": "Psychic",
+        "cost": "PPC",
+        "damage": 60,
+        "damageText": "60+",
+        "description": "Damage varies with the described Energy or board condition."
+      }
+    ],
+    "abilities": []
+  }
+]

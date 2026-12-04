@@ -466,6 +466,8 @@ function runSmokes(cards,{data,core,opponents}){
       if(fixtureCard.number==='GG69')own.lostZone=Array.from({length:10},(_,i)=>({cardId:'swsh11-1',uid:'gg-lost-'+i}));
     }
     if(card.setId==='me5'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(card.name==='Mandibuzz')foe.active.specialEnergy=[{cardId:'me4-84',uid:'audit-me5-special',provides:{Water:1}}];if(card.name==='Rust Syndicate Grunt')own.lastKnockoutTurn=s.turnNumber-1;if(card.name==='Gwynn')own.hand.push({cardId:'me5-13',uid:'audit-gwynn-payment'});if(card.name==='Jett')foe.bench[0]={...core.makePokemonSlot('me5-27',3,'audit-jett-mega'),benchSlot:0};}
+    if(card.id==='mcd24-6'&&ix===0){const own=s.sides[side];own.bench[0]={...core.makePokemonSlot('swsh12-87',3,'audit-mcd-dreepy'),benchSlot:0};}
+    if(card.id==='mcd24-9'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));
     if(card.setId==='me55c'){
       const own=s.sides[side];

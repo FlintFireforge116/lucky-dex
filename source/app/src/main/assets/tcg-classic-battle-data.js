@@ -798,8 +798,8 @@ function ownedPitchBlackCard(owned){
  const n=String(owned.localId||owned.number||'').trim().match(/^0*(\d{1,3})(?:\s*\/\s*0?84)?$/);return n?me5.cardById('me5-'+Number(n[1])):null;
 }
 function ownedMcDonaldsCard(owned){
- const norm=v=>String(v||'').trim().toLowerCase().replace(/^library[:_-]/,'');
- for(const raw of [owned.gameplayId,owned.id,owned.cardId,owned._libraryCanonicalId,owned._scrydexId]){const id=norm(raw);if(/^mcd(?:11|12|14|15|16|17|18|19|21|22)-\d+$/.test(id)){const card=mcd.cardById(id);if(card)return card;}}
+ const norm=v=>String(v||'').trim().toLowerCase().replace(/^library[:_-]/,'').replace(/^2023sv(?=-|$)/,'mcd23').replace(/^2024sv(?=-|$)/,'mcd24').replace(/^(mcd(?:23|24)-)0+(?=\d)/,'$1');
+ for(const raw of [owned.gameplayId,owned.id,owned.cardId,owned._libraryCanonicalId,owned._scrydexId]){const id=norm(raw);if(/^mcd(?:11|12|14|15|16|17|18|19|21|22|23|24)-\d+$/.test(id)){const card=mcd.cardById(id);if(card)return card;}}
  const set=norm(owned._librarySetKey||owned.setId||owned.set?.id);if(!mcd.SETS.some(x=>x.id===set))return null;
  const n=String(owned.localId||owned.number||'').trim().match(/^(0*\d{1,2})(?:\s*\/\s*(?:12|15|25))?$/);return n?mcd.cardById(set+'-'+Number(n[1])):null;
 }

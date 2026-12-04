@@ -21,7 +21,7 @@ function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const 
 function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
 function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='trainer'&&a.cardId===id);finish(s);}
 test('all 76 later prints are distinct, complete and supported',()=>{
- const counts=[12,12,12,25,15];assert.equal(pre.CARDS.length,136);assert.equal(new Set(pre.CARDS.map(c=>c.id)).size,136);
+ const counts=[12,12,12,25,15];assert.equal(pre.CARDS.filter(c=>sets.includes(c.setId)).length,76);assert.equal(new Set(pre.CARDS.filter(c=>sets.includes(c.setId)).map(c=>c.id)).size,76);
  for(let i=0;i<sets.length;i++){const id=sets[i],rows=require('../data/classic/'+id+'-print-compact.json');assert.equal(rows.length,counts[i]);assert.equal(data.SETS.find(s=>s.id===id).complete,true);for(const r of rows){const c=data.cardById(r.id);assert.ok(c?.battleEnabled&&c.deckEligible);assert.equal(c.setId,id);assert.equal(c.hp,r.hp);assert.equal(c.name,r.name);assert.deepEqual(c.types,r.types);assert.equal(c.evolvesFrom,r.evolvesFrom);assert.deepEqual(c.attacks.map(({effect,...a})=>a),r.attacks);assert.deepEqual(c.abilities.map(({effect,...a})=>a),r.abilities);for(const a of [...c.attacks,...c.abilities])assert.deepEqual(fx.validateEffect(a.effect),[]);}}
 });
 test('new collection identities resolve by canonical ID and numbered artwork',()=>{const p=data.projectOwnedCards([{id:'library:mcd21-25',count:1},{id:'holo',setId:'mcd21',number:'25/25',count:2},{id:'other',setId:'mcd22',number:'02/15',count:1}]);assert.deepEqual(p.map(x=>[x.gameplayId,x.quantity]),[['mcd21-25',3],['mcd22-2',1]]);});

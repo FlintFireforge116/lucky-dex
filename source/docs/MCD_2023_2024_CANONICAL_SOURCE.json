@@ -1,0 +1,45 @@
+{
+  "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Category:McDonald%27s_Collection_2023_cards",
+    "https://bulbapedia.bulbagarden.net/wiki/Category:McDonald%27s_Collection_2024_cards",
+    "https://bulbapedia.bulbagarden.net/wiki/McDonald%27s_Collection_2024_(TCG)",
+    "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/swshp.json"
+  ],
+  "origins": {
+    "mcd23-1": "sv1-13",
+    "mcd23-2": "sv1-36",
+    "mcd23-3": "sv1-52",
+    "mcd23-4": "sv1-59",
+    "mcd23-5": "sv1-60",
+    "mcd23-6": "sv2-62",
+    "mcd23-7": "sv1-74",
+    "mcd23-8": "sv1-79",
+    "mcd23-9": "sv1-100",
+    "mcd23-10": "sv1-120",
+    "mcd23-11": "sv1-122",
+    "mcd23-12": "sv1-145",
+    "mcd23-13": "sv1-160",
+    "mcd23-14": "sv1-164",
+    "mcd23-15": "sv1-85",
+    "mcd24-1": "swsh4-25",
+    "mcd24-2": "sv3pt5-25",
+    "mcd24-3": "sv1-80",
+    "mcd24-4": "swsh8-110",
+    "mcd24-5": "swsh35-18",
+    "mcd24-6": "swsh12-89",
+    "mcd24-7": "swsh4-84",
+    "mcd24-8": "sv1-124",
+    "mcd24-9": "swshp-SWSH129",
+    "mcd24-10": "sv2-140",
+    "mcd24-11": "sv5-109",
+    "mcd24-12": "sv3pt5-149",
+    "mcd24-13": "swsh8-205",
+    "mcd24-14": "swshp-SWSH029",
+    "mcd24-15": "sv5-138"
+  },
+  "normalizations": [
+    "Existing engine effects reused for 28 originals",
+    "Umbreon and Rayquaza promo effects reconstructed from verified printed rules",
+    "Scrydex independent print IDs; image availability not verified on device"
+  ]
+}

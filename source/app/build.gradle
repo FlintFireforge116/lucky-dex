@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7939
-        versionName '0.69.939'
+        versionCode 7940
+        versionName '0.69.940'
     }
 
     signingConfigs {
@@ -2376,7 +2376,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Early McDonald's print identity and mechanics regressions.
 tasks.register('auditMcDonaldsForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07938-mcdonalds-early.test.cjs', 'tests/v07939-mcdonalds-later.test.cjs'
+    commandLine 'node', '--test', 'tests/v07938-mcdonalds-early.test.cjs', 'tests/v07939-mcdonalds-later.test.cjs', 'tests/v07940-mcdonalds-modern.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditMcDonaldsForApk')
