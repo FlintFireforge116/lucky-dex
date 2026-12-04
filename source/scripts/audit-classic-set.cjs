@@ -261,6 +261,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(fixtureCard.name==='Mela'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Fire:1};}
       if(fixtureCard.name==='Ortega')enemy.hand.push({cardId:'sv3-1',uid:'audit-ortega-hand'});
     }
+    if(card.setId==='me6'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(card.name==='Surskit'&&ix===0)own.deck.unshift({cardId:'me6-2',uid:'audit-me6-surskit1'},{cardId:'me6-2',uid:'audit-me6-surskit2'});if(card.name==='Meowscarada ex')foe.bench[0].damage=20;if(card.name==='Sandshrew'){const evo=data.CARDS.find(c=>c.battleEnabled&&c.name==='Sandslash'&&c.evolvesFrom==='Sandshrew');if(evo)own.deck.unshift({cardId:evo.id,uid:'audit-me6-evolution'});}}
     if(card.id==='me4-9'&&ix===0)s.sides[side].bench[0].damage=40;
     if(fixtureCard.id==='sv8-59'){const own=s.sides[side];own.energyDiscard.Lightning=3;}
     if(['sv8-190','sv8pt5-143'].includes(fixtureCard.id)){const own=s.sides[side];own.hand.push({cardId:'sv8-45',uid:'audit-tyme-pokemon'});}
