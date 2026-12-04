@@ -13,6 +13,10 @@ const emptyLocalCatalogues=new Set(['bw11','xy1','xy2','xy3','xy4','xy5','xy6','
 // DET1 and the three prerequisite SWSH promo prints are deliberately mixed-only.
 // Each has a separate mixed-set audit below; never skip a complete expansion here.
 const mixedOnlyCatalogues=new Set(['det1','swshp','sv6']);
+// Complete promotional collections can still lack the evolutionary lines or
+// Trainer support needed to stand alone. Audit them in mixed pools instead.
+const completeMixedOnlyFixtures=[['me55c','me55c-58','Lightning'],['mcd11','mcd11-1','Grass'],['mcd12','mcd12-2','Grass'],['mcd14','mcd14-2','Grass'],['mcd15','mcd15-1','Grass'],['mcd16','mcd16-1','Fire']].filter(([id])=>builder.SET_IDS.includes(id));
+for(const [id] of completeMixedOnlyFixtures)mixedOnlyCatalogues.add(id);
 // Shrouded Fable is mixed-only until its catalogue is complete. Once complete,
 // it automatically joins the standalone deck-quality gate above.
 const shroudedFable=require('../app/src/main/assets/tcg-classic-shrouded-fable.js');
@@ -110,6 +114,30 @@ test('explicitly incomplete registered sets reject standalone decks and stay leg
   const mixed=cpu.generate({sets,type,seed:42});
   assertDeckQuality(mixed,owned,`${set.id}+${companion.id}/CPU`);
   assert.ok(mixed.cards.every(id=>sets.includes(classic.cardById(id).setId)),'mixed CPU respects set filter');
+ }
+});
+
+test('complete mixed-only promotional collections reject solo decks and support legal mixed pools',()=>{
+ const cpu=require('../app/src/main/assets/tcg-classic-opponents.js');
+ for(const [id,focus,type] of completeMixedOnlyFixtures){
+  assert.equal(classic.SETS.find(s=>s.id===id)?.complete,true,`${id}: complete catalogue`);
+  const local=ownedFor(id),sets=[id,'base1'],owned=sets.flatMap(ownedFor);
+  assert.ok(local.some(c=>c.gameplayId===focus),`${id}: focus is playable`);
+  for(const [style,randomSeed] of [['competitive',3],['random',24]]){
+   const solo=builder.buildDeck(local,{sets:[id],style,types:[type],randomSeed});
+   assert.equal(solo.ok,false,`${id}/${style}: solo rejected`);
+   assert.match(solo.errors.join(' '),/another set/i);
+   const mixed=builder.buildDeck(owned,{sets,style,types:[type],focusCardId:focus,randomSeed});
+   assertDeckQuality(mixed,owned,`${id}+base1/${style}`);
+   assert.ok(mixed.cards.includes(focus),`${id}/${style}: retains selected print`);
+   assert.ok(mixed.cards.every(c=>sets.includes(classic.cardById(c).setId)),`${id}/${style}: respects set filter`);
+  }
+  const solo=cpu.generate({sets:[id],type,seed:42});
+  assert.equal(solo.ok,false,`${id}: CPU solo rejected`);
+  assert.match(solo.error,/another set/i);
+  const mixed=cpu.generate({sets,type,seed:42});
+  assertDeckQuality(mixed,owned,`${id}+base1/CPU`);
+  assert.ok(mixed.cards.every(c=>sets.includes(classic.cardById(c).setId)),`${id}: CPU respects set filter`);
  }
 });
 

@@ -380,6 +380,7 @@
     "scripts/xy11_release_contract.json": "5ece90ce111d0ecebacfc088346a3ebeb05a74efaf1497d96b0dadad0bef19d7",
     "scripts/xy12_release_contract.json": "a7b77f06b5c73f5ca0435137a54cba3c26cde1ad7cbbc9a1e6353b460f699bd7",
     "scripts/xy9_release_contract.json": "edb71c4e1a2992c65ae2a03e6f4b1552ca8f32280613ba608f3f8b6361029d16",
+    "tests/v07333-classic-deck-quality.test.cjs": "7627f15961fe66f38f9fa3e2fdcc64c55d2bb91eee9023d1fc391015149f673a",
     "tests/v07936-30th-classic-collection.test.cjs": "eecbf441e38e3bc10b2199763552b5f0bff8683440d6780945a711f75e8ca766",
     "tests/v07937-30th-classic-collection-complete.test.cjs": "eb90c54a9b88ccf16db7ae3c439d24ebaa4fd5103cdcab180640a80ca142470e"
   },
