@@ -5733,7 +5733,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(action?.type==='trainer'&&action.cardId==='SNAP99-evaluation'){const next=cloneState(state);neoMonitoredAction(next,side,action);for(const key of Object.keys(state))if(!(key in next))delete state[key];Object.assign(state,next);return state;}
     const rc=rerollContext(state,side,action),source=rc&&effects.coinRerollSource?.(state,rc.ownerSide,rc.scope,rc.subject,data.cardById);
     if(!source)return neoMonitoredAction(state,side,action);
-    const snapshot=cloneState(state),logStart=state.log?.length||0,result=neoMonitoredAction(state,side,action),newLogs=(state.log||[]).slice(logStart),flipped=source.abilityName==='Glimwood Tangle'
+    const snapshot=cloneState(state),logStart=state.log?.length||0,result=neoMonitoredAction(state,side,action),newLogs=(state.log||[]).slice(logStart),flipped=['Glimwood Tangle','Backtrack Badge'].includes(source.abilityName)
       ?!newLogs.some(x=>x?.type==='attackFailed')&&newLogs.some(x=>x?.type==='coin'&&!x.status&&(!x.side||x.side===rc.ownerSide)&&!['Sand Attack','Neo Baby Pokémon rule','Misty Gyarados Rebellion','attackGate','Surge Dash'].includes(x.reason))
       :newLogs.some(x=>x?.type==='coin');
     if(!flipped)return result;

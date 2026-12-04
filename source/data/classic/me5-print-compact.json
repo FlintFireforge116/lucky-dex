@@ -1761,6 +1761,50 @@
     "abilities": []
   },
   {
+    "id": "me5-54",
+    "number": "54",
+    "image": "https://images.scrydex.com/pokemon/me5-54/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-54/large",
+    "name": "Thievul",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Nickit",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Skill Thief",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you have no cards in your hand, choose an attack from 1 of your opponent's Pokémon in play and use it as this attack."
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me5-55",
     "number": "55",
     "image": "https://images.scrydex.com/pokemon/me5-55/small",
@@ -2023,6 +2067,47 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-62",
+    "number": "62",
+    "image": "https://images.scrydex.com/pokemon/me5-62/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-62/large",
+    "name": "Bastiodon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "hp": 160,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Shieldon",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ancient Bulwark",
+        "text": "As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me5-63",
@@ -2417,6 +2502,21 @@
     ]
   },
   {
+    "id": "me5-74",
+    "number": "74",
+    "image": "https://images.scrydex.com/pokemon/me5-74/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-74/large",
+    "name": "Backtrack Badge",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Once during your turn, after you flip any coins for an attack of the Colorless Pokémon this card is attached to, you may ignore all results of those coin flips and begin flipping those coins again."
+    ]
+  },
+  {
     "id": "me5-75",
     "number": "75",
     "image": "https://images.scrydex.com/pokemon/me5-75/small",
@@ -2504,6 +2604,21 @@
     "rarity": "Uncommon",
     "rules": [
       "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon."
+    ]
+  },
+  {
+    "id": "me5-82",
+    "number": "82",
+    "image": "https://images.scrydex.com/pokemon/me5-82/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-82/large",
+    "name": "Tremendous Bomb",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, is in the Active Spot, and takes 240 or more damage from an attack from your opponent's Mega Evolution Pokémon ex (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card."
     ]
   },
   {
@@ -2762,6 +2877,91 @@
       }
     ],
     "abilities": []
+  },
+  {
+    "id": "me5-92",
+    "number": "92",
+    "image": "https://images.scrydex.com/pokemon/me5-92/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-92/large",
+    "name": "Thievul",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": "Nickit",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Skill Thief",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "If you have no cards in your hand, choose an attack from 1 of your opponent's Pokémon in play and use it as this attack."
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": [
+          "Darkness",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "80",
+        "text": ""
+      }
+    ],
+    "abilities": []
+  },
+  {
+    "id": "me5-93",
+    "number": "93",
+    "image": "https://images.scrydex.com/pokemon/me5-93/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-93/large",
+    "name": "Bastiodon",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 160,
+    "types": [
+      "Metal"
+    ],
+    "evolvesFrom": "Shieldon",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Metal",
+          "Metal",
+          "Colorless"
+        ],
+        "damage": "160",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ancient Bulwark",
+        "text": "As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached.",
+        "type": "Ability"
+      }
+    ]
   },
   {
     "id": "me5-94",
@@ -3330,6 +3530,21 @@
     "rarity": "Ultra Rare",
     "rules": [
       "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon."
+    ]
+  },
+  {
+    "id": "me5-113",
+    "number": "113",
+    "image": "https://images.scrydex.com/pokemon/me5-113/small",
+    "imageLarge": "https://images.scrydex.com/pokemon/me5-113/large",
+    "name": "Tremendous Bomb",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, is in the Active Spot, and takes 240 or more damage from an attack from your opponent's Mega Evolution Pokémon ex (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card."
     ]
   },
   {

@@ -32416,6 +32416,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       });
     }
     if(effect.type==='copyAttack'){
+      if(effect.condition&&!conditionMatches(effect.condition,ctx))return ctx.isAttack?[{}]:[];
       if(effect.opponentChooses)return [{}];
       if(effect.source==='dragonDiscard'){
         const ss=own(ctx),out=[];
@@ -32518,6 +32519,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(effect.opponentAttackOnly&&!(ctx.eventData?.source?.attack&&ctx.eventData.source.side===ctx.foeSide))return;
     if(effect.attackDamageKoOnly&&!(ctx.eventData?.source?.attack&&ctx.eventData.source.side===ctx.foeSide&&Number(ctx.eventData.source.damage||0)>0&&ctx.eventData.source.damageKo!==false&&Number(ctx.eventData.source.turn)===Number(ctx.state.turnNumber)))return;
     if(!conditionMatches(effect.condition,ctx))return;
+    if(effect.me5TremendousBomb){const target=ctx.eventData?.attacker;if(!target||Number(ctx.eventData.damage)<240||ctx.cardById(ctx.attacker.cardId)?.megaEvolutionEx||!ctx.cardById(target.cardId)?.megaEvolutionEx)return;const before=Number(target.damage||0);applyEffect(effect.effect,{...ctx,eventData:{...ctx.eventData,target}});if(Number(target.damage||0)>before)applyEffect({type:'discardTool',target:'self',sourceOnly:true},ctx);return;}
     applyEffect(effect.effect,ctx);
   }
   function scanEffect(effect,type,ctx){if(!effect)return null;if(effect.type==='sequence'){for(const child of effect.effects){const found=scanEffect(child,type,ctx);if(found)return found;}return null;}return effect.type===type&&(!ctx||conditionMatches(effect.condition,ctx))?effect:null;}
@@ -32527,6 +32529,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     // Use the same snapshot/replay engine as Sabrina's ESP, preserving legal
     // player/CPU choices and preventing a second reroll of the same attack.
     if(scope==='attack'&&subject&&activeStadium(state)?.cardId==='swsh3-162')return {sourceUid:subject.uid,abilityName:'Glimwood Tangle',rule:{type:'coinReroll',scope:'attack'}};
+    if(scope==='attack'&&subject&&effectiveTypes(state,side,subject,cardById).includes('Colorless')&&activeToolsOf(state,subject,cardById).some(ref=>ref.cardId==='me5-74'))return {sourceUid:subject.uid,abilityName:'Backtrack Badge',rule:{type:'coinReroll',scope:'attack'}};
     if(scope==='attack'&&subject&&activeToolsOf(state,subject,cardById).some(ref=>ref.cardId==='xy4-108'))
       return {sourceUid:subject.uid,abilityName:'Trick Coin',rule:{type:'coinReroll',scope:'attack'}};
     if(scope==='attack'&&subject&&String(cardById(subject.cardId)?.name||'').startsWith("Sabrina's")){
@@ -33064,7 +33067,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   function passiveProtection(effect,type,ctx,slot){
     if(!effect)return null;
     if(effect.type==='sequence'){for(const child of effect.effects){const found=passiveProtection(child,type,ctx,slot);if(found)return found;}return null;}
-    return effect.type===type&&matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot)&&conditionMatches(effect.condition,ctx)?effect:null;
+    return effect.type===type&&!effect.me5AncientBulwark&&matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot)&&conditionMatches(effect.condition,ctx)?effect:null;
   }
   function protectionFromSources(state,side,slot,attacker,cardById,type){
     if(abilitiesSuppressed(state,side,slot,cardById))return null;
@@ -33132,6 +33135,8 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return true;
   }
   function attackIsPrevented(state,side,slot,attacker,cardById){
+    const me5Foe=side==='player'?'opponent':'player';
+    if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[me5Foe]).includes(attacker)&&sm8EnergyUnits(state,me5Foe,attacker,cardById)<=2&&state.sides[side].bench.some(p=>['me5-62','me5-93'].includes(p.cardId)&&!abilitiesSuppressed(state,side,p,cardById)))return {type:'preventDamage',reason:'Ancient Bulwark',effects:false};
     if(attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&swsh4TypedEnergy(state,side,slot,cardById,'me5-83','Darkness'))return {type:'preventDamage',reason:'Shadowy Darkness Energy',effects:false};
     if(state?.format==='classic'&&['zsv10pt5-23','zsv10pt5-107'].includes(slot?.cardId)&&attacker?.specialEnergy?.length&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Mighty Shell',effects:true};
     if(state?.format==='classic'&&slot&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)){

@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7929
-        versionName '0.69.929'
+        versionCode 7930
+        versionName '0.69.930'
     }
 
     signingConfigs {
@@ -2331,4 +2331,13 @@ tasks.register('auditPitchBlackStage4ForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPitchBlackStage4ForApk')
+}
+
+// Pitch Black stage 5: shared defensive, copying and Tool outcomes.
+tasks.register('auditPitchBlackStage5ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07930-pitch-black-stage5.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPitchBlackStage5ForApk')
 }
