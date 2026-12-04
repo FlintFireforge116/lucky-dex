@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7913
-        versionName '0.69.913'
+        versionCode 7914
+        versionName '0.69.914'
     }
 
     signingConfigs {
@@ -2265,4 +2265,17 @@ tasks.register('smokeAscendedHeroesForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditAscendedHeroesStage1ForApk'), tasks.named('smokeAscendedHeroesForApk')
+}
+
+// Perfect Order stage 1 — shared effects, independent prints, and targeted outcomes.
+tasks.register('auditPerfectOrderStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07914-perfect-order-stage1.test.cjs'
+}
+tasks.register('smokePerfectOrderForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'me3', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPerfectOrderStage1ForApk'), tasks.named('smokePerfectOrderForApk')
 }

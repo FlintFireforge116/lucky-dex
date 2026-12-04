@@ -437,7 +437,7 @@
       // evolution locks, nor make a non-Grass Pokemon eligible.
       const forestGrass=state.format==='classic'&&activeStadium(state,slot)?.cardId==='xy7-74'&&!evo.isLevelX&&
         effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass');
-      const forestVitality=state.format==='classic'&&['me1-117','me2pt5-188'].includes(activeStadium(state,slot)?.cardId)&&!firstTurn&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass')&&evo.types?.includes('Grass');
+      const forestVitality=state.format==='classic'&&['me1-117','me2pt5-188','me3-109'].includes(activeStadium(state,slot)?.cardId)&&!firstTurn&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass')&&evo.types?.includes('Grass');
       if(firstTurn&&!deltaEvolution&&!adaptive&&!timing?.firstTurn&&!giovanniBonus&&!timeSpace&&!forestGrass)return false;if(sameTurn&&!fighterRoar&&!deltaEvolution&&!adaptive&&!timing?.sameTurn&&!giovanniBonus&&!timeSpace&&!forestGrass&&!forestVitality)return false;
       return true;
     };
