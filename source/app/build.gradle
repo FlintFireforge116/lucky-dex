@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7931
-        versionName '0.69.931'
+        versionCode 7932
+        versionName '0.69.932'
     }
 
     signingConfigs {
@@ -2349,4 +2349,17 @@ tasks.register('auditPitchBlackCompleteForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditPitchBlackCompleteForApk')
+}
+
+// 30th Celebration: numbered and lettered prints, shared effect handlers.
+tasks.register('audit30thCelebrationStage1ForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07932-30th-celebration-stage1.test.cjs'
+}
+tasks.register('smoke30thCelebrationForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/audit-classic-set.cjs', '--set', 'me55', '--no-cpu', '--strict-smoke', '--no-write'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('audit30thCelebrationStage1ForApk'), tasks.named('smoke30thCelebrationForApk')
 }
