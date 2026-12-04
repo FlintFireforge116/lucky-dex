@@ -7207,3 +7207,12 @@ MEGA EVOLUTION — me1 stage 5 (v0.69.900)
 Reuse Ninjask evolution search and switch, Water discard-energy damage and recycling, conditional damaged attack cost, KO protection, and repeat-heads search with the existing Classic hand cap. Shedinja's Fragile Husk uses the existing knockout resolver, withholding Prizes only for direct opposing modern Pokémon ex attack KOs while unsuppressed. Acerola's Mischief requires at most two opposing Prizes and protects a chosen Pokémon against modern ex damage and effects, not historical ex or non-ex. The attack-effect guard now respects its attacker filter just as damage prevention does. No new core battle effect handlers. Two audit review flags are the two Shedinja prints whose passive is deliberately implemented in the knockout resolver; focused tests exercise the outcome.
 
 19 focused tests; 298 combined Black Bolt/White Flare/Mega Evolution tests; 509 legacy regression tests; 12 Expert opening/battle tests; 468/468 strict smoke scenarios, no skips; 164/164 effect-compatible prints (258 effects); zero static errors or warnings. Full APK and historical catalogue regeneration not run locally. Existing CI gates remain enabled, with Stage 5 tests added to prepare-me1.sh and Gradle. Prior Neo Genesis Super Scoop Up issue remains recorded and was not retested here.
+
+MEGA EVOLUTION — me1 stage 6 (v0.69.901)
+# Mega Evolution Stage 6 — v0.69.901
+
+9 new prints (5 distinct cards, 4 alternate artworks), 173/188 registered and battle-enabled. Metadata FNV1a 0c3b2d13, pinned upstream blob 2ff50eeaab20cbf0f41492a5de6d4106efd8feed.
+
+Forest of Vitality extends existing evolution timing without allowing first-turn or non-Grass evolution. Surfing Beach restricts both endpoints to Water. Wally's Compassion reuses targeted healing and returns Basic and Special Energy only after healing. Clawitzer uses the hand-attachment handler on an own-turn Active-to-Bench movement. Spiritomb uses the existing direct-attack reaction path before KO. Five static review flags cover engine-hook-based effects. Direct-hit Spiritomb behaviour tested; secondary legacy damage paths and simultaneous movement triggers have not been exhaustively tested. Prior Neo Genesis issue remains open.
+
+17 focused tests, 311 recent-set regression tests (before four additional focused assertions), 486/486 strict smoke scenarios, 173/173 engine-compatible prints (271 effects). APK compilation and historical catalogue regeneration not run here. All original CI gates preserved; Stage 6 tests added to Gradle and prepare-me1.sh.

@@ -1383,6 +1383,47 @@
     "imageLarge": "https://images.pokemontcg.io/me1/37_hires.png"
   },
   {
+    "name": "Clawitzer",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Clauncher",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Launcher",
+        "cost": [
+          "Water",
+          "Water",
+          "Water"
+        ],
+        "damage": "210",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fall Back to Reload",
+        "text": "Once during your turn, when this Pokémon moves from the Active Spot to your Bench, you may use this Ability. Attach up to 2 Basic Water Energy cards from your hand to this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-38",
+    "number": "38",
+    "image": "https://images.pokemontcg.io/me1/38.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/38_hires.png"
+  },
+  {
     "name": "Sobble",
     "kind": "pokemon",
     "subtypes": [
@@ -3135,6 +3176,45 @@
     "imageLarge": "https://images.pokemontcg.io/me1/86_hires.png"
   },
   {
+    "name": "Spiritomb",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mountain Breaker",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": "Discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spiteful Swirl",
+        "text": "If your Active Darkness Pokémon is damaged by an attack from your opponent's Pokémon (even if your Active Darkness Pokémon is Knocked Out), place 1 damage counter on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-87",
+    "number": "87",
+    "image": "https://images.pokemontcg.io/me1/87.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/87_hires.png"
+  },
+  {
     "name": "Yveltal",
     "kind": "pokemon",
     "subtypes": [
@@ -4123,6 +4203,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/116_hires.png"
   },
   {
+    "name": "Forest of Vitality",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Each player's Grass Pokémon can evolve into Grass Pokémon during the turn they play those Pokémon, except during their first turn.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-117",
+    "number": "117",
+    "image": "https://images.pokemontcg.io/me1/117.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/117_hires.png"
+  },
+  {
     "name": "Iron Defender",
     "kind": "trainer",
     "subtypes": [
@@ -4267,6 +4365,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/126_hires.png"
   },
   {
+    "name": "Surfing Beach",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Once during each player's turn, that player may switch their Active Water Pokémon with 1 of their Benched Water Pokémon.",
+      "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-129",
+    "number": "129",
+    "image": "https://images.pokemontcg.io/me1/129.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/129_hires.png"
+  },
+  {
     "name": "Switch",
     "kind": "trainer",
     "subtypes": [
@@ -4301,6 +4417,24 @@
     "number": "131",
     "image": "https://images.pokemontcg.io/me1/131.png",
     "imageLarge": "https://images.pokemontcg.io/me1/131_hires.png"
+  },
+  {
+    "name": "Wally's Compassion",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-132",
+    "number": "132",
+    "image": "https://images.pokemontcg.io/me1/132.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/132_hires.png"
   },
   {
     "name": "Bulbasaur",
@@ -4611,6 +4745,47 @@
     "imageLarge": "https://images.pokemontcg.io/me1/140_hires.png"
   },
   {
+    "name": "Clawitzer",
+    "kind": "pokemon",
+    "subtypes": [
+      "Stage 1"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "evolvesFrom": "Clauncher",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Launcher",
+        "cost": [
+          "Water",
+          "Water",
+          "Water"
+        ],
+        "damage": "210",
+        "text": "Discard all Energy from this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fall Back to Reload",
+        "text": "Once during your turn, when this Pokémon moves from the Active Spot to your Bench, you may use this Ability. Attach up to 2 Basic Water Energy cards from your hand to this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-141",
+    "number": "141",
+    "image": "https://images.pokemontcg.io/me1/141.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/141_hires.png"
+  },
+  {
     "name": "Helioptile",
     "kind": "pokemon",
     "subtypes": [
@@ -4799,6 +4974,45 @@
     "number": "147",
     "image": "https://images.pokemontcg.io/me1/147.png",
     "imageLarge": "https://images.pokemontcg.io/me1/147_hires.png"
+  },
+  {
+    "name": "Spiritomb",
+    "kind": "pokemon",
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mountain Breaker",
+        "cost": [
+          "Darkness"
+        ],
+        "damage": "10",
+        "text": "Discard the top card of your opponent's deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spiteful Swirl",
+        "text": "If your Active Darkness Pokémon is damaged by an attack from your opponent's Pokémon (even if your Active Darkness Pokémon is Knocked Out), place 1 damage counter on the Attacking Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "id": "me1-148",
+    "number": "148",
+    "image": "https://images.pokemontcg.io/me1/148.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/148_hires.png"
   },
   {
     "name": "Shroodle",
@@ -5612,6 +5826,24 @@
     "imageLarge": "https://images.pokemontcg.io/me1/175_hires.png"
   },
   {
+    "name": "Wally's Compassion",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-176",
+    "number": "176",
+    "image": "https://images.pokemontcg.io/me1/176.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/176_hires.png"
+  },
+  {
     "name": "Mega Venusaur ex",
     "kind": "pokemon",
     "subtypes": [
@@ -5911,6 +6143,24 @@
     "number": "184",
     "image": "https://images.pokemontcg.io/me1/184.png",
     "imageLarge": "https://images.pokemontcg.io/me1/184_hires.png"
+  },
+  {
+    "name": "Wally's Compassion",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand.",
+      "You may play only 1 Supporter card during your turn."
+    ],
+    "attacks": [],
+    "abilities": [],
+    "id": "me1-186",
+    "number": "186",
+    "image": "https://images.pokemontcg.io/me1/186.png",
+    "imageLarge": "https://images.pokemontcg.io/me1/186_hires.png"
   },
   {
     "name": "Mega Gardevoir ex",

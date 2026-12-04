@@ -437,7 +437,8 @@
       // evolution locks, nor make a non-Grass Pokemon eligible.
       const forestGrass=state.format==='classic'&&activeStadium(state,slot)?.cardId==='xy7-74'&&!evo.isLevelX&&
         effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass');
-      if(firstTurn&&!deltaEvolution&&!adaptive&&!timing?.firstTurn&&!giovanniBonus&&!timeSpace&&!forestGrass)return false;if(sameTurn&&!fighterRoar&&!deltaEvolution&&!adaptive&&!timing?.sameTurn&&!giovanniBonus&&!timeSpace&&!forestGrass)return false;
+      const forestVitality=state.format==='classic'&&activeStadium(state,slot)?.cardId==='me1-117'&&!firstTurn&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Grass')&&evo.types?.includes('Grass');
+      if(firstTurn&&!deltaEvolution&&!adaptive&&!timing?.firstTurn&&!giovanniBonus&&!timeSpace&&!forestGrass)return false;if(sameTurn&&!fighterRoar&&!deltaEvolution&&!adaptive&&!timing?.sameTurn&&!giovanniBonus&&!timeSpace&&!forestGrass&&!forestVitality)return false;
       return true;
     };
     s.hand.forEach((ref,handIndex)=>{
@@ -5398,6 +5399,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(damage>0&&s.gym2KogaPoisonTurn===state.turnNumber&&attackerCard.name?.startsWith("Koga's"))defender.conditions={...(defender.conditions||{}),poison:true};
       gymReactiveDamage(state,foeSide,defender,side,attacker,damage);
+      if(state.format==='classic'&&damage>0&&defender===foe.active&&effects.effectiveTypes(state,foeSide,defender,data.cardById).includes('Darkness')&&attacker){for(const source of pokemonOn(foe)){if(!['me1-87','me1-148'].includes(source.cardId)||effects.abilitiesSuppressed(state,foeSide,source,data.cardById))continue;attacker.damage=Number(attacker.damage||0)+10;state.log.push({type:'me1SpitefulSwirl',side:foeSide,sourceUid:source.uid,targetUid:attacker.uid,amount:10});}}
       if(state.format==='classic'&&damage>0){
         // EX Unseen Forces reactive Stages of Evolution / Silver Sparkle.
         if(['ex10-105','dp3-37'].includes(defender?.cardId)&&!effects.abilitiesSuppressed(state,foeSide,defender,data.cardById)){
@@ -5594,6 +5596,15 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(incoming&&previous&&incoming.uid!==previous.uid&&previous.bench.has(incoming.uid)&&!state.log.slice(snap99LogStart).some(l=>l.type==='snap99WaterfallEntry'&&l.targetUid===incoming.uid))effects.snap99WaterfallEntry(state,state.sides[owner]);
       if(incoming&&previous&&incoming.uid!==previous.uid&&previous.bench.has(incoming.uid))
         {incoming.movedToActiveTurn=turnOfAction;if(incoming.cardId==='SNAP99-149'&&snap99TurnOwner===owner)incoming.snap99BenchEntryTurn=turnOfAction;if(incoming.cardId==='sm8-144'&&state.activeSide===owner&&state.turnNumber===turnOfAction&&state.phase==='battle'&&incoming.sm8PathUsed!==turnOfAction&&!effects.abilitiesSuppressed(state,owner,incoming,data.cardById)&&state.sides[owner].bench.some(p=>Object.values(p.energy||{}).some(n=>n>0)||(p.specialEnergy||[]).length)){incoming.sm8PathUsed=turnOfAction;effects.applyEffect({type:'sm7Rule',rule:'sm8PathLife'},effectContext(state,owner,{},incoming));}}
+    }
+    if(state.format==='classic'&&state.turnNumber===turnOfAction){
+      const owner=state.activeSide,board=state.sides[owner],outgoing=board.bench.find(p=>p.uid===before[owner].uid);
+      if(outgoing&&['me1-38','me1-141'].includes(outgoing.cardId)&&outgoing.me1ReloadTurn!==turnOfAction&&!effects.abilitiesSuppressed(state,owner,outgoing,data.cardById)){
+        outgoing.me1ReloadTurn=turnOfAction;board.me1ReloadPending={uid:outgoing.uid,turn:turnOfAction};
+      }
+      if(state.phase==='battle'&&board.me1ReloadPending){const pending=board.me1ReloadPending;delete board.me1ReloadPending;const source=board.bench.find(p=>p.uid===pending.uid);
+        if(pending.turn===turnOfAction&&source&&!effects.abilitiesSuppressed(state,owner,source,data.cardById)){const ability=data.cardById(source.cardId)?.abilities?.find(a=>a.event==='me1MovedBench');if(ability){effects.applyEffect(ability.effect,{...effectContext(state,owner,{},source),isAbility:true});if(state.phase==='effectChoice'){state.pendingChoice.resume='ability';state.pendingChoice.isAbility=true;}}}
+      }
     }
     if(state.format==='classic'&&state.turnNumber===turnOfAction&&state.phase==='battle'){
       const owner=state.activeSide,board=state.sides[owner],incoming=board.active;

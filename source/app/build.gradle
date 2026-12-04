@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7900
-        versionName '0.69.900'
+        versionCode 7901
+        versionName '0.69.901'
     }
 
     signingConfigs {
@@ -2224,7 +2224,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Mega Evolution stage 1 — modern Mega ex rules and strict smoke audit.
 tasks.register('auditMegaEvolutionStage1ForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07896-mega-evolution-stage1.test.cjs', 'tests/v07897-mega-evolution-stage2.test.cjs', 'tests/v07898-mega-evolution-stage3.test.cjs', 'tests/v07899-mega-evolution-stage4.test.cjs', 'tests/v07900-mega-evolution-stage5.test.cjs'
+    commandLine 'node', '--test', 'tests/v07896-mega-evolution-stage1.test.cjs', 'tests/v07897-mega-evolution-stage2.test.cjs', 'tests/v07898-mega-evolution-stage3.test.cjs', 'tests/v07899-mega-evolution-stage4.test.cjs', 'tests/v07900-mega-evolution-stage5.test.cjs', 'tests/v07901-mega-evolution-stage6.test.cjs'
 }
 tasks.register('smokeMegaEvolutionForApk', Exec) {
     workingDir rootProject.projectDir
