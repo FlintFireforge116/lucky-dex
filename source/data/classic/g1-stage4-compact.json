@@ -1,0 +1,326 @@
+[
+  {
+    "id": "g1-5",
+    "origin": null,
+    "name": "Butterfree",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 2",
+    "evolvesFrom": "Metapod",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "attacks": [
+      [
+        "Quiver Dance",
+        "G",
+        null,
+        "Search your deck for a basic Energy card and attach it to this Pokémon. Shuffle your deck afterward. If you attached Energy in this way, heal 40 damage from this Pokémon."
+      ],
+      [
+        "Gust",
+        "GCC",
+        "70",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-7",
+    "origin": null,
+    "name": "Parasect",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Paras",
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Colorful Spores",
+        "C",
+        null,
+        "Choose 3 of your Pokémon. For each of those Pokémon, search your deck for a different type of basic Energy card and attach it to that Pokémon. Shuffle your deck afterward."
+      ],
+      [
+        "X-Scissor",
+        "GC",
+        "30+",
+        "Flip a coin. If heads, this attack does 30 more damage."
+      ]
+    ]
+  },
+  {
+    "id": "g1-13",
+    "origin": null,
+    "name": "Ninetales-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Flare Bonus",
+        "R",
+        null,
+        "Discard a Fire Energy card from your hand. If you do, draw 3 cards."
+      ],
+      [
+        "Fire Blast",
+        "RCCC",
+        "130",
+        "Flip a coin. If tails, discard a Fire Energy attached to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-37",
+    "origin": null,
+    "name": "Meowstic-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 160,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Mind Shock",
+        "PC",
+        "60",
+        "This attack's damage isn't affected by Weakness or Resistance."
+      ]
+    ]
+  },
+  {
+    "id": "g1-57",
+    "origin": null,
+    "name": "Tauros",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": null,
+    "attacks": [
+      [
+        "Take Down",
+        "C",
+        "30",
+        "This Pokémon does 10 damage to itself."
+      ],
+      [
+        "Seething Anger",
+        "CCC",
+        "30×",
+        "Flip a coin for each damage counter on this Pokémon. This attack does 30 damage times the number of heads."
+      ]
+    ]
+  },
+  {
+    "id": "g1-62",
+    "origin": null,
+    "name": "Evosoda",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Search your deck for a card that evolves from 1 of your Pokémon and put it onto that Pokémon. (This counts as evolving that Pokémon.) Shuffle your deck afterward. You can't use this card during your first turn or on a Pokémon that was put into play this turn.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-66",
+    "origin": null,
+    "name": "Olympia",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, heal 30 damage from the Pokémon you moved to your Bench.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-RC6",
+    "origin": null,
+    "name": "Flareon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Blaze Ball",
+        "CCC",
+        "50+",
+        "This attack does 20 more damage for each Fire Energy attached to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC8",
+    "origin": null,
+    "name": "Froslass",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Snorunt",
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": null,
+    "attacks": [
+      [
+        "Snowy Drop",
+        "CCC",
+        null,
+        "Put 4 damage counters on your opponent's Pokémon in any way you like."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC11",
+    "origin": null,
+    "name": "Wobbuffet",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Psychic Assault",
+        "PC",
+        "10+",
+        "This attack does 10 more damage for each damage counter on your opponent's Active Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC28",
+    "origin": "g1-RC6",
+    "name": "Flareon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Ultra",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Blaze Ball",
+        "CCC",
+        "50+",
+        "This attack does 20 more damage for each Fire Energy attached to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC21",
+    "origin": null,
+    "name": "Sylveon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 170,
+    "types": [
+      "Fairy"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "attacks": [
+      [
+        "Dress Up",
+        "CC",
+        "30+",
+        "If this Pokémon has a Pokémon Tool card attached to it, this attack does 30 more damage."
+      ],
+      [
+        "Precious Ribbon",
+        "YYC",
+        "100",
+        "Move a Fairy Energy from this Pokémon to 1 of your Benched Pokémon. If you do, heal 50 damage from that Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC32",
+    "origin": "g1-RC21",
+    "name": "Sylveon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Ultra",
+    "hp": 170,
+    "types": [
+      "Fairy"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "attacks": [
+      [
+        "Dress Up",
+        "CC",
+        "30+",
+        "If this Pokémon has a Pokémon Tool card attached to it, this attack does 30 more damage."
+      ],
+      [
+        "Precious Ribbon",
+        "YYC",
+        "100",
+        "Move a Fairy Energy from this Pokémon to 1 of your Benched Pokémon. If you do, heal 50 damage from that Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC26",
+    "origin": null,
+    "name": "Floral Crown",
+    "kind": "trainer",
+    "rarity": "Common",
+    "text": "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached to it.\nAt the end of your opponent's turn, heal 20 damage from the Basic Pokémon this card is attached to.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  }
+]
