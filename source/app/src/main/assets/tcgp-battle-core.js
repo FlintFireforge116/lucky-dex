@@ -4069,6 +4069,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(benchArray<0)throw new Error('That Bench slot is empty.');
       const incoming=s.bench[benchArray];
       const outgoing=s.active;
+      const vinePull=state.format==='classic'&&outgoing.cardId==='bp-6'&&!effects.abilitiesSuppressed(state,side,outgoing,data.cardById);
       if(balloon){if(outgoing.tool?.uid===balloon.uid)outgoing.tool=outgoing.extraTools?.shift()||null;else outgoing.extraTools=(outgoing.extraTools||[]).filter(x=>x.uid!==balloon.uid);s.discard.push(balloon);state.log.push({type:balloon.cardId==='ex8-84'?'ex8BalloonBerry':'ex3BalloonBerry',side});}
       const physical=Number(incoming.benchSlot);
       incoming.benchSlot=null;
@@ -4115,6 +4116,13 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
          (Object.values(outgoing.energy||{}).some(n=>Number(n)>0)||(outgoing.specialEnergy||[]).length)){
         beginEffectChoice(state,side,outgoing,{kind:'option',side:'self',options:['Leave Energy on Gastrodon','Move Energy to the new Active'],effect:{type:'neoRule',rule:'pl2:21:stickyHoldOffer',sourceUid:outgoing.uid}});
         state.pendingChoice.resume='trainer';return state;
+      }
+      // Vine Pull is a Poké-Body on a voluntary retreat, not a switch or promotion.
+      if(vinePull&&state.phase==='battle'&&foe.active&&foe.bench.length&&outgoing.bpVinePullTurn!==state.turnNumber){
+        outgoing.bpVinePullTurn=state.turnNumber;
+        const effect=data.cardById(outgoing.cardId).abilities.find(a=>a.name==='Vine Pull').effect;
+        effects.applyEffect(effect,{...effectContext(state,side,{},outgoing),isAbility:true});
+        if(state.phase==='effectChoice'){state.pendingChoice.resume='ability';state.pendingChoice.isAbility=true;state.log.push({type:'ability',side,cardId:outgoing.cardId,ability:'Vine Pull',event:'retreated'});return state;}
       }
       if(state.format==='classic'&&(snap99WasTransformed||activeStadium(state)?.cardId==='swsh3-170'||foe&&pokemonOn(foe).some(p=>p.cardId==='pl1-24')))resolveKnockOut(state,null,'effect');return state;
   }

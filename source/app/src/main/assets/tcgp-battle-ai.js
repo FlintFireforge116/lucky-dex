@@ -1042,6 +1042,16 @@
       return true;
     });
     if(!legal.length)return null;
+    // Fury Strikes is a defender-owned allocation, not an attacking snipe.
+    if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.effect?.type==='bpFuryStrikes'){
+      const board=state.sides[side],pending=state.pendingChoice,source=state.sides[pending.originSide].active;
+      const score=a=>{const p=slotFor(board,a.choiceTarget,a.choiceBenchIndex);if(!p)return -Infinity;
+        if(effects.attackIsPrevented(state,side,p,source,data.cardById))return 10000;
+        const assigned=(pending.effect.picks||[]).filter(uid=>uid===p.uid).length;
+        const remaining=core.maxHp(state,side,p)-Number(p.damage||0)-10*(assigned+1);
+        return (remaining<=0?-1000*Number(data.cardById(p.cardId)?.points||1):0)+remaining-(p===board.active?15:0);
+      };return legal.slice().sort((a,b)=>score(b)-score(a))[0];
+    }
     const pocketChoice=pocketAccelerationChoice(state,side,legal);if(pocketChoice)return pocketChoice;
     if(state.format==='pocket'&&state.phase==='effectChoice'&&tacticalDifficulty(state,side,difficulty)==='Expert'){const pick=pocketPokemonSearch(state,side,legal);if(pick)return pick;const pivot=classicDefensiveSwitchChoice(state,side,legal,3,'pocket');if(pivot)return pivot;}
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}

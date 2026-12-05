@@ -376,7 +376,7 @@
         "cost": "GG",
         "damage": 0,
         "effect": {
-          "type": "noop"
+          "type": "bpFuryStrikes"
         },
         "text": "Opponent distributes three 10-damage markers across their own board; no weakness or resistance.",
         "damageText": null
@@ -387,18 +387,20 @@
         "name": "Vine Pull",
         "text": "After retreating, choose an opposing Benched Pokémon to switch in.",
         "effect": {
-          "type": "noop"
-        }
+          "type": "switch",
+          "side": "opponent"
+        },
+        "type": "triggered",
+        "event": "retreated",
+        "printedPowerType": "body"
       }
     ],
     "evolvesFrom": "Bulbasaur",
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Vine Pull retreat trigger and opponent-selected Fury Strikes distribution require implementation."
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "id": "bp-6",
     "setId": "bp",
