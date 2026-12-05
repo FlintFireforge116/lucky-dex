@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "pgo-1",
+    "number": "1",
+    "name": "Bulbasaur",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Vine Whip",
+        "G",
+        "10",
+        ""
+      ],
+      [
+        "Razor Leaf",
+        "GC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-2",
+    "number": "2",
+    "name": "Ivysaur",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Summoning Aroma",
+        "G",
+        null,
+        "Search your deck for up to 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      ],
+      [
+        "Razor Leaf",
+        "GCC",
+        "60",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-6",
+    "number": "6",
+    "name": "Spinarak",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Poison Sting",
+        "G",
+        "10",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Poisoned."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-7",
+    "number": "7",
+    "name": "Ariados",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Poison String-Up",
+        "C",
+        "20",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed and Poisoned."
+      ],
+      [
+        "Absorb",
+        "GC",
+        "50",
+        "Heal 50 damage from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-8",
+    "number": "8",
+    "name": "Charmander",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Tail on Fire",
+        "R",
+        "10",
+        "Search your deck for a Fire Energy card and attach it to this Pokémon. Then, shuffle your deck."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-9",
+    "number": "9",
+    "name": "Charmeleon",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Scratch",
+        "RC",
+        "30",
+        ""
+      ],
+      [
+        "Flamethrower",
+        "RRCC",
+        "100",
+        "Discard a Fire Energy from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-13",
+    "number": "13",
+    "name": "Numel",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Tackle",
+        "RC",
+        "20",
+        ""
+      ],
+      [
+        "Stomp",
+        "RRC",
+        "50+",
+        "Flip a coin. If heads, this attack does 50 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-15",
+    "number": "15",
+    "name": "Squirtle",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Water Gun",
+        "W",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-16",
+    "number": "16",
+    "name": "Wartortle",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Water Gun",
+        "W",
+        "30",
+        ""
+      ],
+      [
+        "Hydro Pump",
+        "CCC",
+        "50+",
+        "This attack does 10 more damage for each Water Energy attached to this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-19",
+    "number": "19",
+    "name": "Slowpoke",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Hold Still",
+        "C",
+        null,
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Ideal Fishing Day",
+        "W",
+        null,
+        "Put an Item card from your discard pile into your hand."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-23",
+    "number": "23",
+    "name": "Lapras",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Ice Beam",
+        "W",
+        "20",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ],
+      [
+        "Surf",
+        "WWC",
+        "110",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-25",
+    "number": "25",
+    "name": "Wimpod",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Gnaw",
+        "W",
+        "10",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Punk Out",
+        "If your opponent has any Pokémon V in play, this Pokémon has no Retreat Cost."
+      ]
+    ]
+  },
+  {
+    "id": "pgo-26",
+    "number": "26",
+    "name": "Golisopod",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "First Impression",
+        "W",
+        "20+",
+        "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 90 more damage."
+      ],
+      [
+        "Slash",
+        "WCC",
+        "100",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-27",
+    "number": "27",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Buddy Bolt",
+        "LCC",
+        "30+",
+        "If you played a Supporter card from your hand during this turn, this attack does 30 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-28",
+    "number": "28",
+    "name": "Pikachu",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Wild Charge",
+        "LLC",
+        "90",
+        "This Pokémon also does 30 damage to itself."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-30",
+    "number": "30",
+    "name": "Mewtwo V",
+    "hp": 220,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo V",
+    "attacks": [
+      [
+        "Super Psy Bolt",
+        "PC",
+        "50",
+        ""
+      ],
+      [
+        "Transfer Break",
+        "PPC",
+        "160",
+        "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-32",
+    "number": "32",
+    "name": "Natu",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Nap",
+        "C",
+        null,
+        "Heal 20 damage from this Pokémon."
+      ],
+      [
+        "Peck",
+        "PC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-34",
+    "number": "34",
+    "name": "Lunatone",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Cycle Draw",
+        "P",
+        null,
+        "Discard a card from your hand. If you do, draw 3 cards."
+      ],
+      [
+        "Moon Kinesis",
+        "CCC",
+        "30+",
+        "This attack does 30 more damage for each Psychic Energy attached to this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-35",
+    "number": "35",
+    "name": "Sylveon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Souvenir",
+        "P",
+        null,
+        "Search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+      ],
+      [
+        "Wonder Flash",
+        "CCC",
+        "90+",
+        "If your opponent's Active Pokémon is a Dragon Pokémon, this attack does 90 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-36",
+    "number": "36",
+    "name": "Onix",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Rock Tomb",
+        "CCC",
+        "50",
+        "During your opponent's next turn, the Defending Pokémon can't retreat."
+      ],
+      [
+        "Raging Swing",
+        "FFCC",
+        "50×",
+        "This attack does 50 damage for each damage counter on this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-37",
+    "number": "37",
+    "name": "Larvitar",
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Rock Smash",
+        "C",
+        "10+",
+        "Flip a coin. If heads, this attack does 10 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-38",
+    "number": "38",
+    "name": "Pupitar",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Crashing Bullet",
+        "C",
+        "20",
+        "This attack also does 20 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Tackle",
+        "FCC",
+        "70",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-39",
+    "number": "39",
+    "name": "Solrock",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Spinning Attack",
+        "FC",
+        "50",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Sun Energy",
+        "Once during your turn, you may attach a Psychic Energy card from your discard pile to 1 of your Lunatone."
+      ]
+    ]
+  },
+  {
+    "id": "pgo-40",
+    "number": "40",
+    "name": "Conkeldurr V",
+    "hp": 230,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo V",
+    "attacks": [
+      [
+        "Counter",
+        "F",
+        "20+",
+        "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+      ],
+      [
+        "Dynamic Punch",
+        "FCC",
+        "90+",
+        "Flip a coin. If heads, this attack does 90 more damage, and your opponent's Active Pokémon is now Confused."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-41",
+    "number": "41",
+    "name": "Alolan Rattata",
+    "hp": 40,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Hyper Fang",
+        "CC",
+        "50",
+        "Flip a coin. If tails, this attack does nothing."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-42",
+    "number": "42",
+    "name": "Alolan Raticate",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Chase Up",
+        "D",
+        null,
+        "Search your deck for a card and put it into your hand. Then, shuffle your deck."
+      ],
+      [
+        "Super Fang",
+        "CCC",
+        null,
+        "Put damage counters on your opponent's Active Pokémon until its remaining HP is 10."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-44",
+    "number": "44",
+    "name": "Steelix",
+    "hp": 180,
+    "types": [
+      "Metal"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Body Slam",
+        "CCC",
+        "70",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ],
+      [
+        "Iron Buster",
+        "MCCC",
+        "170",
+        "During your next turn, this Pokémon can't attack."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-45",
+    "number": "45",
+    "name": "Meltan",
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Thunder Shock",
+        "CC",
+        "20",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-46",
+    "number": "46",
+    "name": "Melmetal",
+    "hp": 160,
+    "types": [
+      "Metal"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Headbutt",
+        "CC",
+        "60",
+        ""
+      ],
+      [
+        "Swinging Smash",
+        "MCC",
+        "30+",
+        "Flip 2 coins. This attack does 90 more damage for each heads."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-49",
+    "number": "49",
+    "name": "Dragonite V",
+    "hp": 230,
+    "types": [
+      "Dragon"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo V",
+    "attacks": [
+      [
+        "Hyper Beam",
+        "WL",
+        "60",
+        "Discard an Energy from your opponent's Active Pokémon."
+      ],
+      [
+        "Buster Tail",
+        "WLC",
+        "160",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-51",
+    "number": "51",
+    "name": "Chansey",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Delicious Egg",
+        "C",
+        null,
+        "Heal 30 damage from 1 of your Benched Pokémon."
+      ],
+      [
+        "Gentle Slap",
+        "CC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-52",
+    "number": "52",
+    "name": "Blissey",
+    "hp": 200,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Enriching Egg",
+        "C",
+        null,
+        "Heal all damage from 1 of your Benched Pokémon."
+      ],
+      [
+        "Zen Headbutt",
+        "CCC",
+        "100",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-54",
+    "number": "54",
+    "name": "Eevee",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Whiny Voice",
+        "C",
+        null,
+        "Choose a random card from your opponent's hand. Your opponent reveals that card and shuffles it into their deck."
+      ],
+      [
+        "Tackle",
+        "CC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-55",
+    "number": "55",
+    "name": "Snorlax",
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Collapse",
+        "CCCC",
+        "150",
+        "This Pokémon is now Asleep."
+      ]
+    ],
+    "abilities": [
+      [
+        "Block",
+        "As long as this Pokémon is in the Active Spot, your opponent's Active Pokémon can't retreat."
+      ]
+    ]
+  },
+  {
+    "id": "pgo-56",
+    "number": "56",
+    "name": "Aipom",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Bustle",
+        "C",
+        null,
+        "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      ],
+      [
+        "Slap",
+        "CCC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-59",
+    "number": "59",
+    "name": "Bidoof",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Take Down",
+        "CCC",
+        "50",
+        "This Pokémon also does 10 damage to itself."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-61",
+    "number": "61",
+    "name": "Pidove",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Growl",
+        "C",
+        null,
+        "During your opponent's next turn, the Defending Pokémon's attacks do 20 less damage (before applying Weakness and Resistance)."
+      ],
+      [
+        "Flap",
+        "CC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-62",
+    "number": "62",
+    "name": "Tranquill",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Aerial Ace",
+        "C",
+        "20+",
+        "Flip a coin. If heads, this attack does 20 more damage."
+      ],
+      [
+        "Flap",
+        "CC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-63",
+    "number": "63",
+    "name": "Unfezant",
+    "hp": 140,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 2",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Gust",
+        "C",
+        "30",
+        ""
+      ],
+      [
+        "Hurricane Wing",
+        "CC",
+        "70×",
+        "Flip 4 coins. This attack does 70 damage for each heads."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-69",
+    "number": "69",
+    "name": "Rare Candy",
+    "rarity": "Uncommon",
+    "attacks": [],
+    "abilities": [],
+    "text": "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.\nYou may play any number of Item cards during your turn."
+  },
+  {
+    "id": "pgo-72",
+    "number": "72",
+    "name": "Mewtwo V",
+    "hp": 220,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Super Psy Bolt",
+        "PC",
+        "50",
+        ""
+      ],
+      [
+        "Transfer Break",
+        "PPC",
+        "160",
+        "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-73",
+    "number": "73",
+    "name": "Conkeldurr V",
+    "hp": 230,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Counter",
+        "F",
+        "20+",
+        "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+      ],
+      [
+        "Dynamic Punch",
+        "FCC",
+        "90+",
+        "Flip a coin. If heads, this attack does 90 more damage, and your opponent's Active Pokémon is now Confused."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-74",
+    "number": "74",
+    "name": "Conkeldurr V",
+    "hp": 230,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Counter",
+        "F",
+        "20+",
+        "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+      ],
+      [
+        "Dynamic Punch",
+        "FCC",
+        "90+",
+        "Flip a coin. If heads, this attack does 90 more damage, and your opponent's Active Pokémon is now Confused."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-76",
+    "number": "76",
+    "name": "Dragonite V",
+    "hp": 230,
+    "types": [
+      "Dragon"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Hyper Beam",
+        "WL",
+        "60",
+        "Discard an Energy from your opponent's Active Pokémon."
+      ],
+      [
+        "Buster Tail",
+        "WLC",
+        "160",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "pgo-78",
+    "number": "78",
+    "name": "Professor's Research",
+    "rarity": "Rare Ultra",
+    "attacks": [],
+    "abilities": [],
+    "text": "Discard your hand and draw 7 cards.\nYou may play only 1 Supporter card during your turn."
+  },
+  {
+    "id": "pgo-84",
+    "number": "84",
+    "name": "Professor's Research",
+    "rarity": "Rare Rainbow",
+    "attacks": [],
+    "abilities": [],
+    "text": "Discard your hand and draw 7 cards.\nYou may play only 1 Supporter card during your turn."
+  }
+]

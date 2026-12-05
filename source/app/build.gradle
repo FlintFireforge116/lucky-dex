@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7952
-        versionName '0.69.952'
+        versionCode 7953
+        versionName '0.69.953'
     }
 
     signingConfigs {
@@ -2414,4 +2414,13 @@ tasks.register('auditGenerationsForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditGenerationsForApk')
+}
+
+// Pokémon GO staged battle support.
+tasks.register('auditPokemonGOForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v07953-pokemon-go-stage1.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditPokemonGOForApk')
 }
