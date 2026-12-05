@@ -1,0 +1,5 @@
+# LuckyDex 0.69.990 — Diamond & Pearl promos complete
+
+All 56 numbered promos are now registered, battle-enabled and mixed-only. DP36 Gliscor: Bind Eye preserves opposing conditions on shared evolution/devolution cleanup; Cutting Turn places counters then shuffles the stack and attachments only when counters were actually placed; Friction Heat burns. DP38 Giratina LV.X: Invisible Tentacles uses the physical hand-card payment path once per turn; handless attacks are unavailable while this body is active. Darkness Lost uses normal active damage and shared bench damage, tagging direct attack-damage KOs for Lost Zone routing. These changes reuse existing LV.X inheritance and Lost Zone infrastructure. The original Platinum print remains gated in its historical registry. No changes to standalone promo deck eligibility. Android APK, autonomous CPU battles and exhaustive cross-era combinations remain unverified.
+
+Card references: https://limitlesstcg.com/cards/DPP/36 and https://bulbapedia.bulbagarden.net/wiki/Giratina_LV.X_(Platinum_124).

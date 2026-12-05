@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7989
-        versionName '0.69.989'
+        versionCode 7990
+        versionName '0.69.990'
     }
 
     signingConfigs {
@@ -2437,7 +2437,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Opening coin toss / Dragon Vault setup mechanics: verify before APK assembly.
 tasks.register('auditOpeningTossForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07965-opening-coin.test.cjs', 'tests/v07964-dragon-vault-stage1.test.cjs', 'tests/v07966-dragon-vault-complete.test.cjs', 'tests/v07967-double-crisis-stage1.test.cjs', 'tests/v07968-double-crisis-stage2.test.cjs', 'tests/v07969-double-crisis-stage3.test.cjs', 'tests/v07970-double-crisis-complete.test.cjs', 'tests/v07971-kalos-starter-complete.test.cjs', 'tests/v07972-trainer-galleries.test.cjs', 'tests/v07973-ex-trainer-kits.test.cjs', 'tests/v07974-sve-energy.test.cjs', 'tests/v07975-wizards-promos-stage1.test.cjs', 'tests/v07976-wizards-promos-stage2.test.cjs', 'tests/v07977-birthday-promos.test.cjs', 'tests/v07978-wizards-promos-stage4.test.cjs', 'tests/v07979-wizards-promos-stage5.test.cjs', 'tests/v07980-wizards-promos-stage6.test.cjs', 'tests/v07981-wizards-promos-complete.test.cjs', 'tests/v07982-nintendo-promos-stage1.test.cjs', 'tests/v07983-nintendo-promos-stage2.test.cjs', 'tests/v07984-nintendo-promos-stage3.test.cjs', 'tests/v07985-nintendo-promos-complete.test.cjs', 'tests/v07986-dp-promos-stage1.test.cjs', 'tests/v07987-dp-promos-stage2.test.cjs', 'tests/v07988-dp-promos-stage3.test.cjs', 'tests/v07989-dp-promos-stage4.test.cjs'
+    commandLine 'node', '--test', 'tests/v07965-opening-coin.test.cjs', 'tests/v07964-dragon-vault-stage1.test.cjs', 'tests/v07966-dragon-vault-complete.test.cjs', 'tests/v07967-double-crisis-stage1.test.cjs', 'tests/v07968-double-crisis-stage2.test.cjs', 'tests/v07969-double-crisis-stage3.test.cjs', 'tests/v07970-double-crisis-complete.test.cjs', 'tests/v07971-kalos-starter-complete.test.cjs', 'tests/v07972-trainer-galleries.test.cjs', 'tests/v07973-ex-trainer-kits.test.cjs', 'tests/v07974-sve-energy.test.cjs', 'tests/v07975-wizards-promos-stage1.test.cjs', 'tests/v07976-wizards-promos-stage2.test.cjs', 'tests/v07977-birthday-promos.test.cjs', 'tests/v07978-wizards-promos-stage4.test.cjs', 'tests/v07979-wizards-promos-stage5.test.cjs', 'tests/v07980-wizards-promos-stage6.test.cjs', 'tests/v07981-wizards-promos-complete.test.cjs', 'tests/v07982-nintendo-promos-stage1.test.cjs', 'tests/v07983-nintendo-promos-stage2.test.cjs', 'tests/v07984-nintendo-promos-stage3.test.cjs', 'tests/v07985-nintendo-promos-complete.test.cjs', 'tests/v07986-dp-promos-stage1.test.cjs', 'tests/v07987-dp-promos-stage2.test.cjs', 'tests/v07988-dp-promos-stage3.test.cjs', 'tests/v07989-dp-promos-stage4.test.cjs', 'tests/v07990-dp-promos-complete.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditOpeningTossForApk')

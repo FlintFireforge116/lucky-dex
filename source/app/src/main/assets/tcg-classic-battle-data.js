@@ -419,7 +419,15 @@ DP_PROMO_CARDS.push(
   wpAttack('Charge Beam','L',30,{type:'neoRule',rule:'dpp:chargeBeam'},'Attach an Energy card from your discard to Magnezone.'),
   wpAttack('Metallic Bolt','LMCC',60,{type:'neoRule',rule:'dpp:metallicBolt'},'You may discard one Lightning and one Metal Energy; if you do, base damage is 120.','60')],'Magneton'),stage:'Stage 2',weaknessValue:'+30',resistanceValue:'-20'},['ramp'])
 );
-const DP_PROMO_SET=Object.freeze({id:'dpp',name:'Diamond & Pearl Black Star Promos (partial)',series:'Diamond & Pearl',releaseDate:'2007-05-01',cardCount:DP_PROMO_CARDS.length,printedTotal:56,complete:false,mixedOnly:true});
+// DP promo completion: preserve conditions and implement alternate-zone KOs.
+DP_PROMO_CARDS.push(
+ dppOriginal('DP36',{...wpPkm('Gliscor',90,'Fighting',0,'Water','Fighting',[
+  wpAttack('Cutting Turn','C',0,{type:'neoRule',rule:'dpp:cuttingTurn'},'Heads: place counters until the opposing Active has 10 HP left; if counters were placed, shuffle Gliscor and its attachments into your deck.'),
+  wpAttack('Friction Heat','F',20,wpStatus('burn'),'Burn the opposing Active.')],'Gligar'),weaknessValue:'+20',resistanceValue:'-20',abilities:[npBody('Bind Eye','While Active, opposing Pokémon keep Special Conditions when evolving, devolving or leveling up.',{type:'neoRule',rule:'dpp:bindEye'})]},['disruption']),
+ {...dppOriginal('DP38',{...wpPkm('Giratina LV.X',130,'Psychic',3,'Darkness','Colorless',[
+  wpAttack('Darkness Lost','PPCC',30,{type:'neoRule',rule:'dpp:darknessLost'},'Deal 30 to each opposing Pokémon; send direct damage knockouts and their attachments to the Lost Zone.')],'Giratina'),stage:'Level-Up',isLevelX:true,levelUpFrom:'Giratina',resistanceValue:'-20',abilities:[npBody('Invisible Tentacles','The opponent must discard one hand card to attack, at most once per turn.',{type:'neoRule',rule:'dpp:invisibleTentacles'})]},['spread','disruption']),reprintOf:'pl1-124'}
+);
+const DP_PROMO_SET=Object.freeze({id:'dpp',name:'Diamond & Pearl Black Star Promos',series:'Diamond & Pearl',releaseDate:'2007-05-01',cardCount:DP_PROMO_CARDS.length,printedTotal:56,complete:true,mixedOnly:true});
 CARDS.push(...DP_PROMO_CARDS);
 
 

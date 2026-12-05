@@ -1775,7 +1775,10 @@
   }
   function legalActions(state, side){
     if(state?.snap99Duel&&!state.snap99DuelProjected){const sim=cloneState(state);snap99DuelProject(sim);return legalActionsRaw(sim,side);}
-    return legalActionsRaw(state,side);
+    const actions=legalActionsRaw(state,side);
+    const foeSide=side==='player'?'opponent':'player',ss=state.sides[side];
+    if(state.format==='classic'&&state.phase==='battle'&&!ss.hand.length&&!(state.pl1InvisibleTentaclesResolved?.side===side&&state.pl1InvisibleTentaclesResolved?.turn===state.turnNumber)&&pokemonOn(state.sides[foeSide]).some(p=>abilitiesFor(data.cardById(p.cardId),p,state).some(a=>a.effect?.rule==='dpp:invisibleTentacles')&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById)))return actions.filter(a=>a.type!=='attack');
+    return actions;
   }
   function legalActionsRaw(state, side){
     if(state?.format==='classic')reconcileSkyField(state);
@@ -3486,7 +3489,7 @@
         const me2Concealment=swsh11AttackDamageKO&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true})&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness')&&pokemonOn(s).some(p=>['me2-56','me2pt5-125','me2pt5-269','me2pt5-284'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById))?1:0;
         const me1FragileHusk=swsh11AttackDamageKO&&['me1-61','me1-144'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true});
         const swsh11NoPrize=swsh11AttackDamageKO&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&((slot.cardId==='swsh11-17'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV)||(slot.cardId==='swsh11-149'&&!!slot.conditions?.sleep)||((data.cardById(slot.cardId)?.reprintOf||slot.cardId)==='swsh12-62'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV));
-        if(slot.pl1LostZoneOnKO&&['sm8-121','sm8-203','sm8-223'].includes(source?.cardId))discardKnockedOut(state,s,slot);
+        if(slot.pl1LostZoneOnKO)discardKnockedOut(state,s,slot);
         else if(state.format==='classic'&&countsAsKnockout&&activeStadium(state,slot)?.cardId==='swsh11-161'){
           // Lost City replaces the Pokemon stack destination only, never its attachments.
           for(const [i,id] of (slot.stack||[slot.cardId]).entries())(s.lostZone||(s.lostZone=[])).push({uid:slot.uid+'-lost-city-'+i,cardId:id});
@@ -4455,7 +4458,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         state.log.push({type:'platinumInvisibleTentacles',side,discarded:ref.cardId});
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         state.pl1InvisibleTentaclesResolved={side,turn:state.turnNumber};
-        try{return applyAction(state,side,pending.attackAction);}finally{delete state.pl1InvisibleTentaclesResolved;}
+        return applyAction(state,side,pending.attackAction);
       }
       if(pending.special==='sv7Goad'){
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
@@ -4921,14 +4924,14 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if (matched.type === 'attack'){
       const attacker=attackSource(state,side,matched);
-      if(state.format==='classic'&&activeStadium(state)?.cardId==='SNAPFOUNJA-082'&&foe.active&&data.cardById(foe.active.cardId)?.types?.some(t=>t==='Water'||t==='Fighting')){const results=[flipTurnCoin(state,side),flipTurnCoin(state,side)];state.log.push({type:'coin',side,reason:'Muddy Pond',heads:results.filter(Boolean).length,results});if(results.every(x=>!x)){state.log.push({type:'attackFailed',side,reason:'Muddy Pond'});endTurn(state);return state;}}
       if(state.format==='classic'&&!(state.pl1InvisibleTentaclesResolved?.side===side&&state.pl1InvisibleTentaclesResolved?.turn===state.turnNumber)&&
-         pokemonOn(foe).some(p=>p.cardId==='pl1-124'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){
+         pokemonOn(foe).some(p=>(p.cardId==='pl1-124'||abilitiesFor(data.cardById(p.cardId),p,state).some(a=>a.effect?.rule==='dpp:invisibleTentacles'))&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){
         if(!s.hand.length){state.log.push({type:'attackFailed',side,reason:'Invisible Tentacles: no hand card to discard'});return state;}
         beginEffectChoice(state,side,attacker,{kind:'handCard',side:'self',
           special:'pl1InvisibleTentacles',attackAction:{...matched},
           prompt:'Invisible Tentacles — discard one hand card to attack'});return state;
       }
+      if(state.format==='classic'&&activeStadium(state)?.cardId==='SNAPFOUNJA-082'&&foe.active&&data.cardById(foe.active.cardId)?.types?.some(t=>t==='Water'||t==='Fighting')){const results=[flipTurnCoin(state,side),flipTurnCoin(state,side)];state.log.push({type:'coin',side,reason:'Muddy Pond',heads:results.filter(Boolean).length,results});if(results.every(x=>!x)){state.log.push({type:'attackFailed',side,reason:'Muddy Pond'});endTurn(state);return state;}}
       const attackerCard=data.cardById(attacker.cardId),attackSourceCard=data.cardById(matched.attackCardId||attacker.cardId),attack=attackSourceCard.attacks[matched.attackIndex];
       if(state.format==='classic'&&attacker.cardId==='dp3-34'&&attack.name==='Poison Rub'&&foe.bench.length&&
          !(state.dp3PoisonRubResolved?.side===side&&state.dp3PoisonRubResolved?.sourceUid===attacker.uid&&state.dp3PoisonRubResolved?.turn===state.turnNumber)){
