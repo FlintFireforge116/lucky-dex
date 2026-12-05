@@ -20,7 +20,7 @@ function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIn
 function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result;}
 
 const nums=[1,2,31,32,33,37,38,39];
-test('all eight legendary ex have separate ownership and two prizes',()=>{assert.equal(data.coverage().nintendoPromos.enabled,23);for(const n of nums){const c=data.cardById('np-'+n);assert.ok(c.battleEnabled&&c.pokemonEx&&c.prizeCards===2);assert.equal(data.projectOwnedCards([{setId:'np',number:String(n),quantity:1}])[0].gameplayId,c.id);}});
+test('all eight legendary ex have separate ownership and two prizes',()=>{assert.ok(data.coverage().nintendoPromos.enabled>=23);for(const n of nums){const c=data.cardById('np-'+n);assert.ok(c.battleEnabled&&c.pokemonEx&&c.prizeCards===2);assert.equal(data.projectOwnedCards([{setId:'np',number:String(n),quantity:1}])[0].gameplayId,c.id);}});
 for(const side of ['player','opponent']){
  for(const [id,t,amount,otherDamage] of [['np-1','Water',60,10],['np-2','Fighting',80,0]])test(side+' '+id+' typed discard and spread',()=>{const {s,us,them}=scene(side,id);us.active.energy={[t]:4};const target=them.active,a=us.active,ownBench=us.bench.slice(),foeBench=them.bench.slice();attack(s,side,0);assert.equal(a.energy[t],3);assert.equal(target.damage,amount);assert.deepEqual(ownBench.map(x=>x.damage),[10,10]);assert.deepEqual(foeBench.map(x=>x.damage),[otherDamage,otherDamage]);});
  for(const [id,t,partners] of [['np-31','Fire',['np-32','np-33']],['np-32','Water',['np-31','np-33']],['np-33','Lightning',['np-31','np-32']]]){

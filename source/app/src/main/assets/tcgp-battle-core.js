@@ -2607,7 +2607,7 @@
       }
     }
     if(state.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side])){
-      if(['ex2-7','ex2-45','ex2-66','ex2-92'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))
+      if(['ex2-7','ex2-45','ex2-66','ex2-92','np-20'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))
         slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
     }
     if(state.format==='classic'&&['player','opponent'].some(owner=>state.sides[owner].active?.cardId==='ex12-89'&&

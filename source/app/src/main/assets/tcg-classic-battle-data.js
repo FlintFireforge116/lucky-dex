@@ -300,7 +300,7 @@ for(const [number,c] of Object.entries(WP_NEW)){
 const WIZARD_PROMO_SET=Object.freeze({id:'basep',name:'Wizards Black Star Promos',series:'Base',releaseDate:'1999-07-01',cardCount:WIZARD_PROMO_CARDS.length,printedTotal:53,complete:true,mixedOnly:true});
 CARDS.push(...WIZARD_PROMO_CARDS);
 // Nintendo Black Star Promos: verified numbered reprints; unique mechanics remain gated.
-const NINTENDO_PROMO_MAP=Object.freeze({"3":"ex1-76","4":"ex1-31","5":"ex1-60","6":"ex1-73","7":"ex1-76","8":"ex1-73","9":"ex1-27","10":"ex1-60","11":"ex1-40","22":"ex5-29","23":"ex5-21","29":"basep-50","30":"ecard2-37","34":"ex10-17","35":"ex12-93"});
+const NINTENDO_PROMO_MAP=Object.freeze({"3":"ex1-76","4":"ex1-31","5":"ex1-60","6":"ex1-73","7":"ex1-76","8":"ex1-73","9":"ex1-27","10":"ex1-60","11":"ex1-40","12":"ex4-43","13":"ex4-42","22":"ex5-29","23":"ex5-21","29":"basep-50","30":"ecard2-37","34":"ex10-17","35":"ex12-93"});
 const NINTENDO_PROMO_CARDS=Object.entries(NINTENDO_PROMO_MAP).map(([number,source])=>{
  const original=CARDS.find(c=>c.id===source);if(!original?.battleEnabled)throw new Error('Nintendo promo source unavailable: '+source);
  const c=JSON.parse(JSON.stringify(original));const energyTypes=[...new Set((c.attacks||[]).flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))];const m=c.deckMeta||{};c.deckMeta={roles:[],synergy:[],preferredPartners:[],inflicts:[],payoffs:[],...m,energyTypes:[...new Set([...(m.energyTypes||[]),...energyTypes])],preferredEnergyTypes:[...new Set([...(m.preferredEnergyTypes||[]),...energyTypes])]};return {...c,id:'np-'+number,setId:'np',number,rarity:'Promo',reprintOf:source,image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png'};
@@ -327,6 +327,30 @@ for(const [number,c] of Object.entries(NP_EX)){
  const energyTypes=[...new Set(c.attacks.flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))],partners=c.abilities.flatMap(a=>a.name==='Synchronized Lift'?a.effect.condition.names:[]);
  const roles=[...(partners.length?['energy']:[]),...(number==='37'?['energy','acceleration']:[]),...(number==='32'||number==='39'?['status']:[])];
  Object.assign(c,{id:'np-'+number,setId:'np',number,rarity:'Promo',image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png',deckMeta:{roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,preferredPartners:partners,inflicts:[],payoffs:[]}});NINTENDO_PROMO_CARDS.push(c);
+}
+// Nintendo promo stage 3: movie cards and remaining numbered Pokémon.
+const npPsywave=cost=>wpAttack('Psywave',cost,0,{type:'energyDamage',source:'opponent',amount:10},'Deal 10 damage for each Energy attached to the Defending Pokémon.','10×');
+const npPkm=wpPkm;
+const NP_MOVIE={
+14:npPkm('Latias',70,'Colorless',2,'Psychic',null,[wpAttack('Super Psy','P',10),wpAttack('Searing Flame','RW',20,wpCoin(wpStatus('burn')),'Heads: Burn the Defending Pokémon.')]),
+15:npPkm('Latios',80,'Colorless',3,'Psychic',null,[wpAttack('Super Psy','P',10),wpAttack('Freeze Dry','WPL',30,wpCoin(wpStatus('paralysis')),'Heads: Paralyze the Defending Pokémon.')]),
+16:npPkm('Treecko',40,'Grass',1,'Fire','Water',[wpAttack('Pound','C',10),wpAttack('Sporadic Sponging','G',10,wpCoin({type:'healSelf',amount:10}),'Heads: heal 10 damage from Treecko.')]),
+17:npPkm('Torchic',50,'Fire',1,'Water',null,[wpAttack('Ember','RC',30,npDiscard('Fire',1),'Discard one attached Fire Energy.')]),
+18:npPkm('Mudkip',50,'Water',1,'Lightning',null,[wpAttack('Surf','W',10),wpAttack('Whirlpool','WC',10,wpCoin({type:'discardEnergyCard',target:'opponentActive',amount:1}),'Heads: discard one Energy from the Defending Pokémon.')]),
+19:npPkm('Whismur',50,'Colorless',1,'Fighting',null,[wpAttack('Supersonic','C',0,wpCoin(wpStatus('confusion')),'Heads: Confuse the Defending Pokémon.'),wpAttack('Pound','C',10)]),
+20:{...npPkm('Ludicolo',90,'Water',2,'Lightning',null,[wpAttack('Fury Swipes','WCC',0,{type:'coinDamage',coins:3,amount:30,mode:'replace'},'Flip three coins; deal 30 damage per heads.','30×')],'Lombre'),stage:'Stage 2',abilities:[npBody('Rain Dish','Heal 10 damage between turns.',{type:'neoRule',rule:'ex2:rainDish'})]},
+21:npPkm('Jirachi',50,'Psychic',1,'Psychic',null,[wpAttack('The Third Eye','C',0,wpSeq({type:'discardEnergyCard',target:'self',amount:1},{type:'draw',amount:3}),'Discard one attached Energy card and draw three cards.'),npPsywave('P')]),
+24:npPkm('Chimecho',70,'Psychic',1,'Psychic',null,[wpAttack('Resonate','C',0,{type:'forceOpponentSwitch'},'The opponent chooses a Benched Pokémon to switch into the Active Spot.'),wpAttack('Healing Sound','CC',0,wpSeq({type:'healSelf',amount:30},wpStatus('sleep')),'Heal 30 damage from your Active Pokémon; the opposing Active is Asleep.')]),
+25:{...npPkm('Flygon',120,'Colorless',2,'Colorless','Lightning',[wpAttack('Sand Pit','CC',20,{type:'lock',target:'opponentActive',action:'retreat',duration:'opponentTurn'},'The Defending Pokémon cannot retreat next turn.'),wpAttack('Dragonbreath','GLCC',80,{type:'coinAttackGate',heads:wpStatus('paralysis')},'Heads: Paralyze the Defending Pokémon. Tails: this attack does nothing.')],'Vibrava'),stage:'Stage 2',resistance:'Lightning',resistances:[{type:'Lightning',value:'-30'},{type:'Fighting',value:'-30'}]},
+40:npPkm('Mew',50,'Psychic',1,'Psychic',null,[npPsywave('C'),wpAttack('Devolution Beam','P',0,wpCoin({type:'neoRule',rule:'wp:devolution'}),'Heads: choose an evolved Pokémon on either board and return its top Evolution to its owner’s hand.')])
+};
+// Plunder's printed timing is before damage; use the established pre-damage rule.
+NINTENDO_PROMO_CARDS.find(c=>c.number==='13').attacks[0].effect={type:'neoRule',rule:'discovery:plunder'};
+for(const [number,c] of Object.entries(NP_MOVIE)){
+ const energyTypes=[...new Set(c.attacks.flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))];
+ const roles=({14:['status'],15:['status'],16:['healing'],18:['disruption'],19:['status'],20:['healing'],21:['draw'],24:['healing','status','disruption'],25:['status','disruption'],40:['disruption']})[number]||[];
+ const inflicts=({14:['burn'],15:['paralysis'],19:['confusion'],24:['sleep'],25:['paralysis']})[number]||[];
+ Object.assign(c,{id:'np-'+number,setId:'np',number,rarity:'Promo',image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png',deckMeta:{roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,preferredPartners:[],inflicts,payoffs:[]}});NINTENDO_PROMO_CARDS.push(c);
 }
 const NINTENDO_PROMO_SET=Object.freeze({id:'np',name:'Nintendo Black Star Promos (partial)',series:'EX',releaseDate:'2003-10-01',cardCount:NINTENDO_PROMO_CARDS.length,printedTotal:40,complete:false,mixedOnly:true});
 CARDS.push(...NINTENDO_PROMO_CARDS);
