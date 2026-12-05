@@ -403,6 +403,22 @@ DP_PROMO_CARDS.push(
  dppOriginal('DP51', {...wpPkm('Cresselia',90,'Psychic',2,'Psychic',null,[
   wpAttack('Lunar Flight','PPC',80,{type:'selfDamagePenalty',amount:1},'80 minus 10 per damage counter on Cresselia.','80-')]),abilities:[{name:'Lunar Aura',text:'With a friendly Darkrai in play, heal 10 damage from Cresselia between turns.',type:'triggered',printedPowerType:'body',disabledByStatus:false,event:'checkup',oncePerTurn:false,effect:{type:'healSelf',amount:10,condition:{type:'pokemonPresent',side:'self',zone:'inPlay',filter:{name:'Darkrai'}}}}]},['healing'],['Darkrai'])
 );
+// DP promo stage 4: five verified distinct prints.
+DP_PROMO_CARDS.push(
+ dppOriginal('DP35',{...wpPkm('Porygon-Z',120,'Colorless',2,'Fighting',null,[
+  wpAttack('Learning','',0,{type:'neoRule',rule:'dpp:learning'},'Search your deck for a matching Pokémon LV.X and level up a friendly Pokémon.'),
+  wpAttack('Overload','CC',40,{type:'neoRule',rule:'dpp:overload'},'20 more damage per attached Technical Machine.','40+')],'Porygon2'),stage:'Stage 2',weaknessValue:'+30',abilities:[{name:'Install',text:'As often as you like, move an attached Technical Machine between your Pokémon.',type:'activated',printedPowerType:'power',disabledByStatus:true,oncePerTurn:false,effect:{type:'neoRule',rule:'dpp:install'}}]},['evolution']),
+ dppOriginal('DP39',{...wpPkm('Shaymin LV.X',110,'Grass',0,'Fire','Fighting',[
+  wpAttack('Energy Flare','GC',50,{type:'redistributeEnergy',side:'self',optional:true,includeSpecialEnergy:true},'You may move any number of attached Energy cards among your Pokémon.')],'Shaymin'),stage:'Level-Up',isLevelX:true,levelUpFrom:'Shaymin',resistanceValue:'-20',abilities:[npBody('Revenge Seed','If a friendly Grass Pokémon was knocked out by opposing attack damage last turn, Shaymin deals 60 more damage to the opposing Active.',{type:'modifier',stat:'attackDamageActiveOnly',scope:'self',amount:60,duration:'whileInPlay',condition:{type:'dppDamageKoLastTurn',filter:{subtype:'Grass'}}})]},['ramp']),
+ dppOriginal('DP41',{...wpPkm('Toxicroak G',90,'Fighting',2,'Psychic',null,[
+  wpAttack('Poison Revenge','PC',20,wpSeq({type:'bonusDamage',amount:40,condition:{type:'dppDamageKoLastTurn'}},{...wpStatus('poison'),condition:{type:'dppDamageKoLastTurn'}}),'If your Pokémon was knocked out by opposing attack damage last turn, add 40 damage and Poison the opposing Active.','20+')]),isPokemonSP:true,subtypes:['Basic','SP'],abilities:[{name:'Leap Away',text:'Once during your turn, if Active, flip a coin; heads returns this Pokémon and all attached cards to your hand.',type:'activated',printedPowerType:'power',disabledByStatus:true,activeOnly:true,oncePerTurn:true,effect:{type:'neoRule',rule:'dpp:leapAway'}}]},['disruption']),
+ dppOriginal('DP43',{...wpPkm('Probopass G',90,'Fighting',3,'Water',null,[
+  wpAttack('Loud Snort','MCCC',70,{type:'neoRule',rule:'dpp:loudSnort'},'This Pokémon has no Retreat Cost until the end of your next turn.'),
+  wpAttack('Nose Unit','MC',0,{type:'neoRule',rule:'dpp:noseUnit'},'Deal 20 damage to each opposing Pokémon with a printed Poké-Body.')]),isPokemonSP:true,subtypes:['Basic','SP']},['spread']),
+ dppOriginal('DP44',{...wpPkm('Magnezone',130,'Lightning',2,'Fighting','Metal',[
+  wpAttack('Charge Beam','L',30,{type:'neoRule',rule:'dpp:chargeBeam'},'Attach an Energy card from your discard to Magnezone.'),
+  wpAttack('Metallic Bolt','LMCC',60,{type:'neoRule',rule:'dpp:metallicBolt'},'You may discard one Lightning and one Metal Energy; if you do, base damage is 120.','60')],'Magneton'),stage:'Stage 2',weaknessValue:'+30',resistanceValue:'-20'},['ramp'])
+);
 const DP_PROMO_SET=Object.freeze({id:'dpp',name:'Diamond & Pearl Black Star Promos (partial)',series:'Diamond & Pearl',releaseDate:'2007-05-01',cardCount:DP_PROMO_CARDS.length,printedTotal:56,complete:false,mixedOnly:true});
 CARDS.push(...DP_PROMO_CARDS);
 

@@ -1,0 +1,5 @@
+# LuckyDex 0.69.989 — Diamond & Pearl promos stage 4
+
+54/56 numbered prints registered. DP35 Porygon-Z, DP39 Shaymin LV.X, DP41 Toxicroak G, DP43 Probopass G and DP44 Magnezone add distinct playable definitions. DP35 Technical Machine moves obey the app's existing Tool capacity and SP-only restrictions. DP39 and DP41 track direct attack-damage KOs separately from counter-placement KOs. DP44 Metallic Bolt offers separate keep/pay actions and cannot pay with a single multitype Special Energy. The existing mixed-only and Expert policy remains unchanged. DP36 Gliscor and DP38 Giratina LV.X remain gated pending evolution-condition preservation and attack-tax/Lost Zone integration. Existing unimplemented Platinum variants remain gated. Android build, autonomous CPU battles and exhaustive interactions remain unverified.
+
+Printed-card references: https://cardscloud.io/card/dpp-DP35, https://cardscloud.io/card/dpp-DP39, https://cardscloud.io/card/dpp-DP41, https://cardscloud.io/card/dpp-DP43, https://cardscloud.io/card/dpp-DP44.

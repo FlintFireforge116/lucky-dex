@@ -989,6 +989,7 @@
     if(state.stadium){const source=ss.active||ss.bench[0];if(source){const ctx={...effectContext(state,side,{},source),eventData:meta,isStadium:true};effects.applyPersistentEvent(data.cardById(activeStadium(state)?.cardId)?.effect,event,ctx);}}
   }
   function retreatCost(state,side){const slot=state.sides[side].active;
+    if(state.format==='classic'&&slot&&Number(slot.dppFreeRetreatUntil||0)>=state.turnNumber)return 0;
     const top=data.cardById(slot?.cardId),previous=top?.breakEvolution&&slot?.stack?.length>1?data.cardById(slot.stack[slot.stack.length-2]):null;
     // Every independently active Tangling Hair source adds one Colorless.
     // Multiple Alolan Dugtrio stack; suppression removes only that source.
@@ -3476,6 +3477,7 @@
         const scoopBlocked=effects.scoopUpBlocked(state,side,slot,data.cardById);
         const teleport=!scoopBlocked&&state.format==='classic'&&cause==='attack'&&source?.side===foeSide&&source?.attack&&activeToolsOf(state,slot).some(r=>r.cardId==='SNAPFOUNJA-084');
         const swsh11AttackDamageKO=state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false;
+        if(countsAsKnockout&&swsh11AttackDamageKO){if(s.dppLastDamageKoTurn!==state.turnNumber)s.dppLastDamageKoIds=[];s.dppLastDamageKoTurn=state.turnNumber;s.dppLastDamageKoIds.push(card.id);}
         let sv4Evanescent=0;if(state.format==='classic'&&countsAsKnockout&&sm10WasActive&&['sv4-3','sv4-217'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const heads=flipTurnCoin(state,side);sv4Evanescent=heads?1:0;state.log.push({type:'coin',side,reason:'Evanescent',heads,results:[heads]});}
         const sv9Pearl=swsh11AttackDamageKO&&String(card?.name||'').startsWith("Lillie's ")?activeToolsOf(state,slot).filter(r=>r.cardId==='sv9-151').length:0;
         const sv4CapePrize=swsh11AttackDamageKO&&effects.matchesFilter(card,{hasRuleBox:false})?activeToolsOf(state,slot).filter(r=>['sv4-166','sv4-265'].includes(r.cardId)).length:0;
