@@ -993,6 +993,7 @@
     // Multiple Alolan Dugtrio stack; suppression removes only that source.
     const opponent=side==='player'?'opponent':'player';
     const tangling=state.format==='classic'?pokemonOn(state.sides[opponent]).filter(p=>p.cardId==='sm1-87'&&!effects.abilitiesSuppressed(state,opponent,p,data.cardById)).length:0;
+    if(state.format==='classic'&&top?.abilities?.some(a=>a.name==='Synchronized Lift')&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&top.abilities.find(a=>a.name==='Synchronized Lift').effect.condition.names.every(name=>pokemonOn(state.sides[side]).some(p=>data.cardById(p.cardId)?.name===name)))return 0;
     const printedRetreat=Number((slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):previous||top)?.retreat||0)+tangling;
     if(state.format==='classic'&&['sv10-36','me2pt5-24','me2pt5-222'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!Object.values(slot.energy||{}).some(n=>Number(n)>0)&&!(slot.specialEnergy||[]).length)return 0;
     // Rescue Board's low-HP rule is a zero cost, not a finite reduction.

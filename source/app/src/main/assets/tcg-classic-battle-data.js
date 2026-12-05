@@ -305,6 +305,29 @@ const NINTENDO_PROMO_CARDS=Object.entries(NINTENDO_PROMO_MAP).map(([number,sourc
  const original=CARDS.find(c=>c.id===source);if(!original?.battleEnabled)throw new Error('Nintendo promo source unavailable: '+source);
  const c=JSON.parse(JSON.stringify(original));const energyTypes=[...new Set((c.attacks||[]).flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))];const m=c.deckMeta||{};c.deckMeta={roles:[],synergy:[],preferredPartners:[],inflicts:[],payoffs:[],...m,energyTypes:[...new Set([...(m.energyTypes||[]),...energyTypes])],preferredEnergyTypes:[...new Set([...(m.preferredEnergyTypes||[]),...energyTypes])]};return {...c,id:'np-'+number,setId:'np',number,rarity:'Promo',reprintOf:source,image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png'};
 });
+// Exclusive legendary Pokémon-ex, Nintendo promo stage 2.
+const npEx=(name,hp,type,retreat,weakness,attacks,abilities=[],resistance=null)=>({...wpPkm(name,hp,type,retreat,weakness,resistance,attacks),pokemonEx:true,isEx:true,prizeCards:2,abilities});
+const npBench=side=>({type:'benchDamage',side,amount:10,all:true});
+const npDiscard=(energyType,amount)=>({type:'discardEnergyCard',target:'self',energyType,strictEnergyType:true,amount});
+const npBody=(name,text,effect)=>({name,text,type:'passive',printedPowerType:'body',effect});
+const npFrenzy=(...names)=>npBody('Frenzy','If the opponent has '+names.join(' or ')+' in play, deal 40 more damage to the Defending Pokémon.',{type:'modifier',stat:'attackDamage',amount:40,scope:'self',duration:'whileInPlay',condition:{type:'pokemonPresent',side:'opponent',zone:'inPlay',filter:{name:names}}});
+const npLift=(...names)=>npBody('Synchronized Lift','If you have '+names.join(' and ')+' in play, this Pokémon has no Retreat Cost.',{type:'modifier',stat:'retreatCost',amount:-2,scope:'self',duration:'whileInPlay',condition:{type:'pokemonPresentAll',side:'self',zone:'inPlay',names}});
+const npGift=(name,energyType)=>wpAttack(name,'C',10,{type:'neoRule',rule:'ex10:npGift',energyType},'You may move one attached '+energyType+' Energy to another friendly Pokémon.');
+const NP_EX={
+1:npEx('Kyogre ex',120,'Water',3,'Lightning',[wpAttack('Major Flood','WWWW',60,wpSeq(npDiscard('Water',1),npBench('self'),npBench('opponent')),'Discard one Water Energy; deal 10 damage to every Benched Pokémon on both sides.')]),
+2:npEx('Groudon ex',120,'Fighting',3,'Grass',[wpAttack('Major Earthquake','FFFF',80,wpSeq(npDiscard('Fighting',1),npBench('self')),'Discard one Fighting Energy; deal 10 damage to each of your Benched Pokémon.')]),
+31:npEx('Moltres ex',100,'Fire',2,'Water',[npGift('Flame Gift','Fire'),wpAttack('Scorching Wing','RRC',90,npDiscard('Fire','all'),'Discard all attached Fire Energy.')],[npLift('Articuno ex','Zapdos ex')]),
+32:npEx('Articuno ex',100,'Water',2,'Metal',[npGift('Ice Gift','Water'),wpAttack('Freezing Wing','WWC',50,wpCoin(wpStatus('sleep')),'Heads: the opponent’s Active Pokémon is Asleep.')],[npLift('Zapdos ex','Moltres ex')]),
+33:npEx('Zapdos ex',100,'Lightning',2,'Lightning',[npGift('Thunder Gift','Lightning'),wpAttack('Lightning Wing','LLC',60,{type:'selectedSelfBenchDamage',amount:10},'Deal 10 damage to one of your Benched Pokémon.')],[npLift('Articuno ex','Moltres ex')]),
+37:npEx('Kyogre ex',100,'Water',2,'Lightning',[wpAttack('Aqua Supply','WC',30,{type:'neoRule',rule:'ex10:19:0'},'You may attach one basic Energy from your hand to a friendly Pokémon.'),wpAttack('Tsunami','WCC',40,npBench('opponent'),'Deal 10 damage to every opposing Benched Pokémon.')],[npFrenzy('Groudon','Groudon ex','Rayquaza','Rayquaza ex')]),
+38:npEx('Groudon ex',100,'Fighting',2,'Water',[wpAttack('Mix-Up','FC',30,wpCoin({type:'discardTop',side:'opponent',amount:1}),'Heads: discard the top card of the opposing deck.'),wpAttack('Earthquake','FCC',60,npBench('self'),'Deal 10 damage to each of your Benched Pokémon.')],[npFrenzy('Kyogre','Kyogre ex','Rayquaza','Rayquaza ex')]),
+39:{...npEx('Rayquaza ex',100,'Colorless',1,'Colorless',[wpAttack('Dragon Bind','CC',20,wpCoin(wpStatus('paralysis')),'Heads: Paralyze the opposing Active.'),wpAttack('Twister','RLC',50,{type:'neoRule',rule:'dp4:25:twister'},'Flip two coins. Both tails: do nothing. Discard one opposing Active Energy per heads.')],[npFrenzy('Kyogre','Kyogre ex','Groudon','Groudon ex')],'Water'),resistances:[{type:'Water',value:'-30'},{type:'Fighting',value:'-30'}]}
+};
+for(const [number,c] of Object.entries(NP_EX)){
+ const energyTypes=[...new Set(c.attacks.flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))],partners=c.abilities.flatMap(a=>a.name==='Synchronized Lift'?a.effect.condition.names:[]);
+ const roles=[...(partners.length?['energy']:[]),...(number==='37'?['energy','acceleration']:[]),...(number==='32'||number==='39'?['status']:[])];
+ Object.assign(c,{id:'np-'+number,setId:'np',number,rarity:'Promo',image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png',deckMeta:{roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,preferredPartners:partners,inflicts:[],payoffs:[]}});NINTENDO_PROMO_CARDS.push(c);
+}
 const NINTENDO_PROMO_SET=Object.freeze({id:'np',name:'Nintendo Black Star Promos (partial)',series:'EX',releaseDate:'2003-10-01',cardCount:NINTENDO_PROMO_CARDS.length,printedTotal:40,complete:false,mixedOnly:true});
 CARDS.push(...NINTENDO_PROMO_CARDS);
 

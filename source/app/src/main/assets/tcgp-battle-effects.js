@@ -7072,6 +7072,14 @@
     }
     // Attack effect resolution: attack base damage is computed by resolveAttack.
     switch(key){
+      case 'npGift':{
+        const t=e.energyType,options=[...(Number(a.energy?.[t]||0)>0?[{kind:'basic',label:t+' Energy'}]:[]),...(a.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,t,a,ctx.cardById,ctx.state)).map(r=>({kind:'special',uid:r.uid,label:card(r)?.name||'Special Energy'}))];
+        if(ctx.resolvingChoice){if(choice.choiceSkip)return;
+          if(e.step==='energy'){const dest=ownBoard.find(p=>p.uid===e.targetUid),item=options[Number(choice.choiceOption)];if(!dest||dest===a||!item)return;if(item.kind==='basic'){a.energy[t]--;dest.energy[t]=Number(dest.energy?.[t]||0)+1;}else{const i=a.specialEnergy.findIndex(r=>r.uid===item.uid);if(i>=0){dest.specialEnergy=dest.specialEnergy||[];dest.specialEnergy.push(...a.specialEnergy.splice(i,1));}}return;}
+          const dest=selected(us);if(dest&&dest!==a&&options.length)pick('option',{options:options.map(x=>x.label),effect:{...e,step:'energy',targetUid:dest.uid}});return;
+        }
+        if(options.length&&ownBoard.some(p=>p!==a))pokemon(us,{excludeUids:[a.uid],effect:{...e,step:'target'}});return;
+      }
       case 'special:99':if(ctx.resolvingChoice){const p=selected(foe);if(p&&foe.bench.includes(p))switchPokemon(foe,p.benchSlot,ctx.state);}return;
       case 'special:100':if(ctx.resolvingChoice){const p=selected(us);if(p&&us.bench.includes(p))switchPokemon(us,p.benchSlot,ctx.state);}return;
       case '2:1': { // Spider Trap: optional switch, then Sleep + Poison NEW Active.
