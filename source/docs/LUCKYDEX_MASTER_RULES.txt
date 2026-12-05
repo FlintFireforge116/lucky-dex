@@ -7388,3 +7388,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.996 — XY Black Star Promos stage 2 ===
 34/216 enabled (18 verified reprints + eight Gym Badge prints added). Gym Badge flips until tails, drawing one per heads. Promo IDs inherit Versatile, Mystic Heart and Power Memory eligibility. Mixed-only. Champions Festival and unverified early-XY sources remain deferred.
+
+=== v0.69.997 — XY Black Star Promos stage 3 ===
+45/216 playable. XY34–35, XY97–99, XY103–105, XY157–159. Historical Mega-EX ends turn unless matching Spirit Link. Magnetic Laser optional typed Bench-to-attacker movement; Gatling Slug Metal-only boost. Rock Drill Dive both benches, Twin Grapple chosen discard per heads, Double Scrapper up to two opposing tools, Hazard Stinger 40 poison and paralysis. Mixed-only policy retained.
