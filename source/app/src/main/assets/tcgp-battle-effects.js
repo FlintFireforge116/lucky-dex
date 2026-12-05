@@ -795,7 +795,7 @@
   }
   function clearTemporaryEffects(state,slot,evolving=false){if(!slot)return;
     const preserve=evolving&&state?.format==='classic'&&activeStadium(state,slot,newMoonLookup)?.cardId==='me2-88'?slot.conditions?.confusion:null,confusionMarker=slot.sm10AbilityConditions?.confusion;
-    delete slot.wpLightScreenUntil;delete slot.wpDamageDebuff;if(state?.sides)for(const b of Object.values(state.sides))for(const p of pokemonOn(b))if(p.wpDamageDebuff?.sourceUid===slot.uid)delete p.wpDamageDebuff;
+    if(evolving)delete slot.wpColoring;delete slot.wpLightScreenUntil;delete slot.wpDamageDebuff;if(state?.sides)for(const b of Object.values(state.sides))for(const p of pokemonOn(b))if(p.wpDamageDebuff?.sourceUid===slot.uid)delete p.wpDamageDebuff;
     revertShapeshift(state,slot);delete slot.snap99TransformCard;delete slot.snap99ClampTurn;if(slot.cardId!=='SNAP99-144')delete slot.snap99FrozenMelody;
     // In Classic TCG, evolving or moving to the Bench clears attack effects on
     // that Pokémon, including a Special Condition scheduled for a later turn.
@@ -16044,6 +16044,25 @@
   function neoRule(e,ctx){
     if(String(e.rule||'').startsWith('wp:')){
       const us=own(ctx),foe=other(ctx),a=ctx.attacker,d=ctx.defender,turn=Number(ctx.state.turnNumber);
+      const colorTypes=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy'];
+      if(e.rule==='wp:texture'){
+        const foeStage=e.stage==='foe',target=foeStage?d:a;
+        if(foeStage&&(!d||!(d.weaknessOverride||ctx.cardById(d.cardId)?.weakness)||protectedFromEffects(d,ctx)))return;
+        if(ctx.resolvingChoice){const type=colorTypes[Number(ctx.action?.choiceOption)];if(type&&!ctx.action?.choiceSkip&&target){if(foeStage)target.weaknessOverride=type;else target.resistanceOverride=type;}
+          if(!foeStage)neoRule({...e,stage:'foe'},{...ctx,resolvingChoice:false});return;}
+        if(target)ctx.requestChoice?.({kind:'option',side:'self',options:colorTypes,optional:true,effect:e});return;
+      }
+      if(e.rule==='wp:paint'){
+        if(!d||protectedFromEffects(d,ctx))return;
+        if(ctx.resolvingChoice){const type=colorTypes[Number(ctx.action?.choiceOption)];if(type){d.wpColoring=type;ctx.state.log.push({type:'wpColoring',side:ctx.side,targetUid:d.uid,pokemonType:type});}return;}
+        ctx.requestChoice?.({kind:'option',side:'self',options:colorTypes,effect:e});return;
+      }
+      if(e.rule==='wp:computerError'){
+        const otherStage=e.stage==='foe',board=otherStage?foe:us,n=Math.max(0,Math.min(5,board.deck.length,Number(board.handLimit??10)-board.hand.length));
+        if(ctx.resolvingChoice){const count=Math.max(0,Math.min(n,Number(ctx.action?.choiceOption)||0));for(let i=0;i<count;i++)ctx.drawCard(board);
+          if(otherStage)ctx.endTurn();else neoRule({...e,stage:'foe'},{...ctx,resolvingChoice:false});return;}
+        ctx.requestChoice?.({kind:'option',side:otherStage?'opponent':'self',options:Array.from({length:n+1},(_,i)=>'Draw '+i+' card'+(i===1?'':'s')),effect:e});return;
+      }
       if(e.rule==='wp:growl'||e.rule==='wp:snivel'){if(a&&d)d.wpDamageDebuff={sourceUid:a.uid,turn:turn+1,amount:e.rule==='wp:growl'?10:20,before:e.rule==='wp:snivel'};return;}
       if(e.rule==='wp:lightScreen'){if(a)a.wpLightScreenUntil=turn+1;return;}
       if(e.rule==='wp:delivery'){
@@ -33057,6 +33076,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   function effectiveTypes(state,side,slot,cardById){
     const card=cardById(slot?.cardId),printed=card?.breakEvolution?(previousUpgradeCard(slot,cardById)||card):card,
       out=new Set(['SNAPFLORIO-049','SNAPFLORIO-072'].includes(printed?.id)?[printed.subtype].filter(Boolean):printed?.types?.length?printed.types:[printed?.subtype].filter(Boolean));
+    if(state?.format==='classic'&&slot?.wpColoring)return [slot.wpColoring];
     if(state?.format==='classic'&&card?.name==='Silvally-GX'&&slot){
       const sm9Memory=activeToolsOf(state,slot,cardById).find(r=>['sm9-143','sm9-157'].includes(r.cardId));if(sm9Memory)return [sm9Memory.cardId==='sm9-143'?'Grass':'Water'];
       const memory=activeToolsOf(state,slot,cardById).find(r=>['sm4-94','sm4-98'].includes(r.cardId));

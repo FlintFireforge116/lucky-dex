@@ -2096,6 +2096,7 @@
         if(/^dp1-6[5-8]$/.test(source.cardId)&&s.active===source)return; // Unown Powers need the Bench.
         if(state.format==='classic'&&source.cardId==='sm5-91'&&ability.name==='Change Clothes'&&
            !pokemonOn(s).some(p=>p.tool||(p.extraTools||[]).length))return;
+        if(source.cardId==='basep-38'){const places=Number(s.benchLimit||3)>=4?s.bench:pokemonOn(s);if(!['J','O','I','N'].every(letter=>places.some(p=>data.cardById(p.cardId)?.name==='Unown ['+letter+']'))||!s.deck.some(r=>data.cardById(r.cardId)?.kind==='pokemon'))return;}
         if(source.cardId==='dp4-29'){
           // Printed HEAL needs four Unown on the Bench. Classic's normal
           // three-slot Bench cannot hold them; permit exactly one required
