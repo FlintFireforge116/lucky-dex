@@ -729,6 +729,7 @@
       const queue=state.wpChainQueue||(state.wpChainQueue=[]);
       for(const p of pokemonOn(ss))if(p!==onlySource&&p.cardId==='basep-11'&&!queue.some(q=>q.uid===p.uid)&&!['sleep','confusion','paralysis'].some(k=>p.conditions?.[k])&&!effects.abilitiesSuppressed(state,side,p,data.cardById))queue.push({side,uid:p.uid});
     }
+    if(state.format==='classic'&&event==='damagedByAttack'&&onlySource?.cardId==='dpp-DP24'&&meta.source?.attack&&meta.source.side!==side&&Number(meta.damage)>0&&meta.attacker&&effects.effectiveTypes(state,meta.source.side,meta.attacker,data.cardById).includes('Fighting'))onlySource.dppEnigmaBerryTurn=state.turnNumber;
     if(state.format==='classic'&&event==='damagedByAttack'&&onlySource?.cardId==='basep-34'&&meta.source?.side!==side&&Number(meta.damage)>0){
       onlySource.wpBoltSeenTurn=state.turnNumber;
       if(onlySource.damage<maxHp(state,side,onlySource)&&!['sleep','confusion','paralysis'].some(k=>onlySource.conditions?.[k])&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById))(state.wpBoltQueue||(state.wpBoltQueue=[])).push({side,uid:onlySource.uid});
@@ -2916,6 +2917,7 @@
         if(state.phase==='effectChoice'){state.pendingChoice.resume='dp7ContinueEndTurn';return;}
       }
     }
+    if(state.format==='classic')for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who]))if(p.cardId==='dpp-DP24'&&p.dppEnigmaBerryTurn===state.turnNumber){delete p.dppEnigmaBerryTurn;if(p.damage<maxHp(state,who,p))effects.applyEffect({type:'healSelf',amount:40},effectContext(state,who,{},p));}
     triggerAbilities(state,'endTurn','player');triggerAbilities(state,'endTurn','opponent');
     triggerPersistent(state,'endTurn','player');triggerPersistent(state,'endTurn','opponent');
     effects.resolveDelayedEffects?.(state,state.activeSide,data.cardById,(side,source)=>effectContext(state,side,{},source));

@@ -387,6 +387,22 @@ DP_PROMO_CARDS.push(
  dppOriginal('DP52',{...wpPkm('Darkrai',90,'Darkness',2,'Fighting','Psychic',[
   wpAttack('Hypnoblast','DDC',60,wpCoin(wpStatus('sleep')),'Heads: the opposing Active is Asleep.')]),resistanceValue:'-20',abilities:[npBody('Darkness Aura','With Cresselia in play, Darkrai deals 20 more attack damage to the opposing Active.',{type:'modifier',stat:'attackDamageActiveOnly',scope:'self',amount:20,duration:'whileInPlay',condition:{type:'pokemonPresent',side:'self',zone:'inPlay',filter:{name:'Cresselia'}}})]},['status'],['Cresselia'])
 );
+// DP promo stage 3: distinct printed gameplay, not name-only reprints.
+DP_PROMO_CARDS.push(
+ dppOriginal('DP24',{...wpPkm('Darkrai',80,'Darkness',1,'Fighting','Psychic',[
+  wpAttack('Spacial Rend','W',10,wpSeq({type:'searchChosen',source:'deck',amount:1,filter:{trainerType:'Stadium'}},{type:'discardStadium'}),'Search your deck for a Stadium, then discard the Stadium in play.'),
+  wpAttack('Roar of Time','MMM',80,{type:'neoRule',rule:'dpp:roarOfTime'},'Return exactly three Pokémon from your discard to your deck and shuffle. If fewer than three, this attack does nothing.')]),weaknessValue:'+20',resistanceValue:'-20',heldItem:{name:'Enigma Berry',text:'If damaged by an opposing Fighting Pokémon’s attack, remove four damage counters at the end of that turn.'},text:'Enigma Berry: If damaged by an opposing Fighting Pokémon’s attack, heal 40 at the end of that turn.'},['recovery','healing']),
+ dppOriginal('DP33',{...wpPkm('Dusknoir',130,'Psychic',2,'Darkness','Colorless',[
+  wpAttack('Reaper Pulse','PPC',70,{type:'neoRule',rule:'dpp:reaperPulse'},'Move up to two damage counters from Dusknoir to one opposing Benched Pokémon.')],'Dusclops'),stage:'Stage 2',weaknessValue:'+30',resistanceValue:'-20',abilities:[{name:'Dark Hide',text:'Once during your turn, flip a coin. Heads: look at the opposing hand and put a Pokémon from it on the bottom of their deck.',type:'activated',printedPowerType:'power',disabledByStatus:true,oncePerTurn:true,effect:{type:'neoRule',rule:'dpp:darkHide'}}]},['disruption','healing']),
+ dppOriginal('DP42',{...wpPkm('Carnivine G',80,'Grass',1,'Fire','Water',[
+  wpAttack('Grass Knot','GC',20,{type:'retreatCostDamage',amount:10,mode:'add'},'20 plus 10 per Energy in the opposing Active’s current Retreat Cost.','20+'),
+  wpAttack('Power Whip','C',0,{type:'selectedEnergyDamage',target:'opponentPokemon',source:'self',amount:10,countProvidedType:true},'Choose an opposing Pokémon; deal 10 per Energy attached to Carnivine G.','10×')]),resistanceValue:'-20',isPokemonSP:true,subtypes:['Basic','SP']},['spread']),
+ dppOriginal('DP49', {...wpPkm('Dialga',100,'Metal',2,'Fire','Psychic',[
+  wpAttack('Time Call','M',0,{type:'neoRule',rule:'dpp:timeCall'},'Choose an Evolution in your deck and evolve a matching friendly Pokémon.'),
+  wpAttack('Time Wager','MCC',50,{type:'coinTierBonus',coins:2,tiers:{0:0,1:0,2:50}},'Flip two coins; both heads: 100 damage, otherwise 50.','100')]),resistanceValue:'-20'},['evolution']),
+ dppOriginal('DP51', {...wpPkm('Cresselia',90,'Psychic',2,'Psychic',null,[
+  wpAttack('Lunar Flight','PPC',80,{type:'selfDamagePenalty',amount:1},'80 minus 10 per damage counter on Cresselia.','80-')]),abilities:[{name:'Lunar Aura',text:'With a friendly Darkrai in play, heal 10 damage from Cresselia between turns.',type:'triggered',printedPowerType:'body',disabledByStatus:false,event:'checkup',oncePerTurn:false,effect:{type:'healSelf',amount:10,condition:{type:'pokemonPresent',side:'self',zone:'inPlay',filter:{name:'Darkrai'}}}}]},['healing'],['Darkrai'])
+);
 const DP_PROMO_SET=Object.freeze({id:'dpp',name:'Diamond & Pearl Black Star Promos (partial)',series:'Diamond & Pearl',releaseDate:'2007-05-01',cardCount:DP_PROMO_CARDS.length,printedTotal:56,complete:false,mixedOnly:true});
 CARDS.push(...DP_PROMO_CARDS);
 

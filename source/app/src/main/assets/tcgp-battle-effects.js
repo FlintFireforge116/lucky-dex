@@ -16051,6 +16051,33 @@
   }
 
   function neoRule(e,ctx){
+    if(String(e.rule||'').startsWith('dpp:')){
+      const us=own(ctx),foe=other(ctx),a=ctx.attacker,act=ctx.action||{},card=r=>ctx.cardById(r?.cardId),res=ctx.resolvingChoice;
+      if(res&&act.choiceSkip){if(e.rule==='dpp:timeCall')ctx.shuffle?.(ctx.state,us.deck);return;}
+      if(e.rule==='dpp:roarOfTime'){
+        if(res){const i=act.choiceDiscardIndex,ref=us.discard[i];if(card(ref)?.kind!=='pokemon')return;us.deck.push(...us.discard.splice(i,1));const left=Number(e.remaining)-1;if(left===0){ctx.shuffle?.(ctx.state,us.deck);return;}return neoRule({...e,remaining:left},{...ctx,resolvingChoice:false});}
+        const left=Number(e.remaining||3);if(us.discard.filter(r=>card(r)?.kind==='pokemon').length>=left)ctx.requestChoice?.({kind:'discardCard',side:'self',filter:{kind:'pokemon'},effect:{...e,remaining:left}});return;
+      }
+      if(e.rule==='dpp:darkHide'){
+        if(res){const i=act.choiceHandIndex,ref=foe.hand[i];if(card(ref)?.kind==='pokemon')foe.deck.push(...foe.hand.splice(i,1));return;}
+        const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,coins:1,results:[heads],reason:'Dark Hide'});
+        if(heads){ctx.state.log.push({type:'revealHand',side:ctx.foeSide,cards:foe.hand.map(r=>r.cardId),reason:'Dark Hide'});if(foe.hand.some(r=>card(r)?.kind==='pokemon'))ctx.requestChoice?.({kind:'opponentHandCard',side:'self',filter:{kind:'pokemon'},effect:e});}return;
+      }
+      if(e.rule==='dpp:reaperPulse'){
+        const pool=foe.bench.filter(p=>!protectedFromEffects(p,ctx)&&!metalGogglesActive(ctx.state,ctx.foeSide,p,ctx.cardById));
+        const limit=Math.min(2,Math.floor(Number(a?.damage||0)/10));if(!limit||!pool.length)return;
+        if(res&&e.stage==='amount'){const p=pool.find(x=>x.uid===e.targetUid),n=Number(act.choiceOption)+1;if(p&&n<=limit){a.damage-=n*10;p.damage=Number(p.damage||0)+n*10;}return;}
+        if(res){const p=selected(ctx,foe);if(pool.includes(p))ctx.requestChoice?.({kind:'option',side:'self',optional:true,options:Array.from({length:limit},(_,i)=>'Move '+(i+1)+' damage counter(s)'),effect:{...e,stage:'amount',targetUid:p.uid}});return;}
+        ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide:ctx.foeSide,includeActive:false,allowedUids:pool.map(p=>p.uid),optional:true,effect:e});return;
+      }
+      if(e.rule==='dpp:timeCall'){
+        const eligible=p=>us.deck.filter(r=>{const c=card(r);return c?.battleEnabled&&c.kind==='pokemon'&&!c.isLevelX&&c.evolvesFrom===card(p)?.name&&ctx.canPutInPlay?.(us,r)!==false;});
+        const pool=pokemonOn(us).filter(p=>eligible(p).length);
+        if(res&&e.stage==='evolution'){const p=pool.find(x=>x.uid===e.targetUid),ref=us.deck[act.choiceDeckIndex];if(p&&eligible(p).includes(ref)){us.deck.splice(act.choiceDeckIndex,1);p.stack.push(ref.cardId);p.cardId=ref.cardId;clearTemporaryEffects(ctx.state,p,true);p.playedOnSideTurn=us.turnCount;p.evolvedOnTurn=ctx.state.turnNumber;ctx.onEvolved?.(p);}ctx.shuffle?.(ctx.state,us.deck);return;}
+        if(res){const p=selected(ctx,us);if(pool.includes(p))ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:eligible(p).map(r=>r.uid),optional:true,effect:{...e,stage:'evolution',targetUid:p.uid}});return;}
+        if(pool.length)ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:pool.map(p=>p.uid),optional:true,effect:e});else ctx.shuffle?.(ctx.state,us.deck);return;
+      }
+    }
     if(e.rule==='np:tropicalHeal'){for(const target of ['selfActive','opponentActive'])applyEffect({type:'heal',target,amount:20},ctx);return;}
     if(e.rule==='np:tidalWave'){
       const who=e.side==='self'?ctx.side:ctx.foeSide,board=ctx.state.sides[who];
@@ -20066,7 +20093,7 @@
   const me4CounterMoveRules=new Set([
     'challenge:damageShift','challengeJuxtapose','revelation:bear','expedition:chaosMove','expedition:chaosMoveSource','expedition:chaosMoveTargetSide','expedition:chaosMoveTarget',
     'ex6:power:14','ex7:99:0','ex10:J:0','ex12:power:85','ex15:12:power','ex16:92:cursedEyes',
-    'dp3:8:osmoticPressure','dp3:30:lovelyKiss','dp3:72:hiddenPower','dp4:19:dreamCatcher','dp4:103:fullMoonDance','dp6:16:transferPain','pl1:darknessSwitch','pl2:103:damageSwitch','pl4:16:curse','hgss3:2:solarSuggestion','hgss4:99:moonsInvite',
+    'dpp:reaperPulse','dp3:8:osmoticPressure','dp3:30:lovelyKiss','dp3:72:hiddenPower','dp4:19:dreamCatcher','dp4:103:fullMoonDance','dp6:16:transferPain','pl1:darknessSwitch','pl2:103:damageSwitch','pl4:16:curse','hgss3:2:solarSuggestion','hgss4:99:moonsInvite',
     'bw1:damageSwap','bw3:damagriiigus','bw7:sinisterHand','bw8:damakinesis','bw9:transferPain','bw10:sinisterHand','plasmagic','transferPain','shadyMove',
     'damageTransport','magicalSwap','sanctuary','sm11MoveCounters','swsh1LifeShaker','swsh1SwapDamage','swsh5EarMoves','swsh6Agatha','swsh11Moonglow','swsh11DamagePump','swsh12PainfulSpoons','czWitchDomain','sv1:strangeBehavior','sv5DamageCollection','sv6StrangeHacking','sv6AdrenaBrain','damageChange','darknessSwitch','xy8:damageChange','xy2:shadowVoid','xy2:earInfluence','damagePlay'
   ]);
@@ -30811,6 +30838,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         }
         pending.push(e);return;
       }
+      if(e.type==='neoRule'&&e.rule==='dpp:roarOfTime'){if(own(ctx).discard.filter(r=>ctx.cardById(r.cardId)?.kind==='pokemon').length<3){damage=0;attackDoesNothing=true;}else pending.push(e);return;}
       if(e.type==='neoRule'){
         const ss=own(ctx),a=ctx.attacker,foe=other(ctx),r=e.rule;
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};

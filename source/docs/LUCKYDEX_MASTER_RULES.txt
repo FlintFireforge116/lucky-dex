@@ -7360,3 +7360,8 @@ The 931 CI failure at v07333-classic-deck-quality.test.cjs was reproduced: the c
 
 === v0.69.987 — Diamond & Pearl Black Star Promos stage 2 ===
 44/56 numbered prints enabled, mixed-set only. DP26/27 verified reprints; DP32 Mirror Shot gates the opposing Active attack next turn and Magnet Slash discards all Lightning Energy only (official carddex); DP40 Drag Off is optional before damage and Giga Hammer locks only itself next own turn; DP50 Judgment discards all Energy and hits the opposing Bench; DP52 Darkness Aura checks friendly Cresselia and boosts only attacks against the opposing Active, Hypnoblast flips for Sleep. Distinct ownership and existing name-based deck limits retained. Twelve prints remain gated. No Expert policy changes.
+
+=== v0.69.988 — Diamond & Pearl Black Star Promos stage 3 ===
+49/56 numbered prints, mixed-set only. DP24 requires three discarded Pokémon for Roar of Time, DP33 selects opposing hand Pokémon on heads and moves up to two counters to opposing Bench, DP42 uses current Retreat Cost and selected-target Energy damage, DP49 selects a compatible Evolution from deck and needs two heads for 100, DP51 heals with friendly Darkrai at checkup and subtracts own damage from Lunar Flight. Seven prints remain gated. No Expert selection policy changes.
+
+DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end of that turn if still in play and not knocked out. Intrinsic held item, not an Ability.
