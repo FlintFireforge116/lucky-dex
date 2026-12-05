@@ -1,0 +1,72 @@
+{
+  "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/g1.json",
+  "blobSha": "ae6c7d0f23d55cef411f15d610731462e49863f4",
+  "origins": {
+    "g1-6": "xy8-1",
+    "g1-8": "xy5-4",
+    "g1-9": "xy8-3",
+    "g1-14": "xy2-14",
+    "g1-15": "xy2-15",
+    "g1-16": "xy3-10",
+    "g1-19": "xy1-31",
+    "g1-21": "xy4-13",
+    "g1-22": "xy7-19",
+    "g1-23": "xy7-20",
+    "g1-25": "xy6-16",
+    "g1-26": "xy1-42",
+    "g1-29": "xy6-23",
+    "g1-30": "xy4-31",
+    "g1-31": "xy4-32",
+    "g1-33": "xy8-58",
+    "g1-34": "xy8-59",
+    "g1-35": "xy8-60",
+    "g1-36": "xy3-37",
+    "g1-38": "xy1-58",
+    "g1-39": "xy1-59",
+    "g1-40": "xy3-44",
+    "g1-41": "xy3-45",
+    "g1-43": "xy2-45",
+    "g1-44": "xy2-46",
+    "g1-45": "xy2-47",
+    "g1-47": "xy3-47",
+    "g1-48": "xy3-48",
+    "g1-49": "xy5-74",
+    "g1-50": "xy3-69",
+    "g1-52": "xy8-97",
+    "g1-53": "xy8-114",
+    "g1-54": "xy7-62",
+    "g1-55": "xy8-116",
+    "g1-56": "xy8-117",
+    "g1-RC15": "xy2-43",
+    "g1-RC16": "xy1-78",
+    "g1-RC17": "xy2-63",
+    "g1-RC18": "xy2-65",
+    "g1-RC19": "xy4-68",
+    "g1-RC22": "xy4-71",
+    "g1-RC23": "xy6-73",
+    "g1-RC29": "xy1-42",
+    "g1-RC30": "xy5-105",
+    "g1-RC31": "xy5-106"
+  },
+  "excluded": {
+    "20": [
+      "Clamp Crush requires coin-gated physical Energy discard choice."
+    ],
+    "42": [
+      "Original has explicit card-ID-specific passive logic; pending audit"
+    ],
+    "51": [
+      "Unimplemented printed attack: Moonblast"
+    ],
+    "57": [
+      "Unimplemented printed attack: Seething Anger"
+    ],
+    "58": [
+      "Original has explicit card-ID-specific passive logic; pending audit"
+    ]
+  },
+  "notes": [
+    "Exact printed rules compared to XY originals. Original generators run against verified reprint metadata using original collector IDs; no generated XY placeholders overwritten.",
+    "Generations-specific corrections: typed Find Ice, counters rather than attack damage for Sinister Fog, active damage for Petal Blizzard, Fairy-only Diamond Storm. Historical original definitions remain unchanged."
+  ]
+}

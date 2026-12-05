@@ -1,0 +1,1372 @@
+[
+  {
+    "number": "6",
+    "origin": "xy8-1",
+    "name": "Paras",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Blot",
+        "C",
+        "10",
+        "Heal 10 damage from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "8",
+    "origin": "xy5-4",
+    "name": "Tangela",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Absorb",
+        "GC",
+        "20",
+        "Heal 20 damage from this Pokémon."
+      ],
+      [
+        "Vine Whip",
+        "GGC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "9",
+    "origin": "xy8-3",
+    "name": "Pinsir",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Overhead Throw",
+        "G",
+        "30",
+        "This attack does 20 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Heavy Suplex",
+        "GCC",
+        "40+",
+        "This attack does 20 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "14",
+    "origin": "xy2-14",
+    "name": "Ponyta",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Agility",
+        "R",
+        "10",
+        "Flip a coin. If heads, prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn."
+      ],
+      [
+        "Flame Tail",
+        "CC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "15",
+    "origin": "xy2-15",
+    "name": "Rapidash",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Ponyta",
+    "retreat": 0,
+    "weakness": "Water",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Agility",
+        "R",
+        "20",
+        "Flip a coin. If heads, prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn."
+      ],
+      [
+        "Overrun",
+        "CC",
+        "40",
+        "This attack does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "16",
+    "origin": "xy3-10",
+    "name": "Magmar",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Ram",
+        "R",
+        "10",
+        ""
+      ],
+      [
+        "Ember",
+        "RC",
+        "30",
+        "Discard a Fire Energy attached to this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "19",
+    "origin": "xy1-31",
+    "name": "Shellder",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Rain Splash",
+        "WC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "21",
+    "origin": "xy4-13",
+    "name": "Krabby",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Vice Grip",
+        "W",
+        "10",
+        ""
+      ],
+      [
+        "Crabhammer",
+        "WWW",
+        "50",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "22",
+    "origin": "xy7-19",
+    "name": "Magikarp",
+    "hp": 30,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Epic Splash",
+        "W",
+        "30",
+        "Flip 2 coins. If either of them is tails, this attack does nothing."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "23",
+    "origin": "xy7-20",
+    "name": "Gyarados",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Magikarp",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Berserker Splash",
+        "WCC",
+        "80",
+        "This attack does 10 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Aqua Tail",
+        "WCCC",
+        "90+",
+        "Flip a coin for each Water Energy attached to this Pokémon. This attack does 30 more damage for each heads."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "25",
+    "origin": "xy6-16",
+    "name": "Articuno",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Fighting",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Find Ice",
+        "W",
+        "",
+        "Search your deck for up to 3 Water Energy cards, reveal them, and put them into your hand. Shuffle your deck afterward."
+      ],
+      [
+        "Freezing Wind",
+        "WWCC",
+        "100",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "26",
+    "origin": "xy1-42",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Nuzzle",
+        "C",
+        "",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ],
+      [
+        "Quick Attack",
+        "CC",
+        "20+",
+        "Flip a coin. If heads, this attack does 10 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "29",
+    "origin": "xy6-23",
+    "name": "Zapdos",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Drill Peck",
+        "L",
+        "20",
+        ""
+      ],
+      [
+        "Raging Thunder",
+        "LLC",
+        "120",
+        "This attack does 40 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "30",
+    "origin": "xy4-31",
+    "name": "Zubat",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Skill Dive",
+        "C",
+        "",
+        "This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "31",
+    "origin": "xy4-32",
+    "name": "Golbat",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Zubat",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Swoop Across",
+        "C",
+        "",
+        "This attack does 10 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ],
+    "abilities": [
+      [
+        "Sneaky Bite",
+        "Ability",
+        "When you play this Pokémon from your hand to evolve 1 of your Pokémon, you may put 2 damage counters on 1 of your opponent's Pokémon."
+      ]
+    ]
+  },
+  {
+    "number": "33",
+    "origin": "xy8-58",
+    "name": "Gastly",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "resistance": "Fighting",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Sleep Poison",
+        "P",
+        "",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Asleep and Poisoned."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "34",
+    "origin": "xy8-59",
+    "name": "Haunter",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Gastly",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "resistance": "Fighting",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Poison Ring",
+        "PC",
+        "",
+        "Your opponent's Active Pokémon is now Poisoned. That Pokémon can't retreat during your opponent's next turn."
+      ]
+    ],
+    "abilities": [
+      [
+        "Gothic Fear",
+        "Ability",
+        "When you play this Pokémon from your hand to evolve 1 of your Pokémon, you may leave both Active Pokémon Confused."
+      ]
+    ]
+  },
+  {
+    "number": "35",
+    "origin": "xy8-60",
+    "name": "Gengar",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 2"
+    ],
+    "evolvesFrom": "Haunter",
+    "retreat": 0,
+    "weakness": "Darkness",
+    "resistance": "Fighting",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Sinister Fog",
+        "P",
+        "",
+        "Your opponent's Active Pokémon is now Poisoned. Put 1 damage counter on each of your opponent's Benched Pokémon."
+      ],
+      [
+        "Creep Show",
+        "PC",
+        "",
+        "If your opponent's Active Pokémon has 3 or more damage counters on it, that Pokémon is Knocked Out."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "36",
+    "origin": "xy3-37",
+    "name": "Jynx",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Hug",
+        "PCC",
+        "30",
+        "The Defending Pokémon can't retreat during your opponent's next turn."
+      ]
+    ],
+    "abilities": [
+      [
+        "Victory Kiss",
+        "Ability",
+        "Once during your turn (before your attack), if this Pokémon is on your Bench, you may heal 10 damage from your Active Pokémon."
+      ]
+    ]
+  },
+  {
+    "number": "38",
+    "origin": "xy1-58",
+    "name": "Diglett",
+    "hp": 50,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Mine",
+        "F",
+        "",
+        "Look at the top card of your opponent's deck. Then, you may have your opponent shuffle his or her deck."
+      ],
+      [
+        "Mud-Slap",
+        "FC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "39",
+    "origin": "xy1-59",
+    "name": "Dugtrio",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Diglett",
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Earthquake",
+        "F",
+        "60",
+        "This attack does 10 damage to each of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Rock Tumble",
+        "FCC",
+        "60",
+        "This attack's damage isn't affected by Resistance."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "40",
+    "origin": "xy3-44",
+    "name": "Machop",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Knuckle Punch",
+        "F",
+        "10",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "41",
+    "origin": "xy3-45",
+    "name": "Machoke",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Machop",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Beatdown",
+        "FF",
+        "40",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "43",
+    "origin": "xy2-45",
+    "name": "Geodude",
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Rollout",
+        "F",
+        "10",
+        ""
+      ],
+      [
+        "Flail",
+        "CC",
+        "10×",
+        "This attack does 10 damage times the number of damage counters on this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "44",
+    "origin": "xy2-46",
+    "name": "Graveler",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Geodude",
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Double-Edge",
+        "CCC",
+        "60",
+        "This Pokémon does 20 damage to itself."
+      ],
+      [
+        "Rollout",
+        "FFCC",
+        "80",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "45",
+    "origin": "xy2-47",
+    "name": "Golem",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Stage 2"
+    ],
+    "evolvesFrom": "Graveler",
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Stone Edge",
+        "FFC",
+        "60+",
+        "Flip a coin. If heads, this attack does 30 more damage."
+      ],
+      [
+        "Explosion",
+        "FFCC",
+        "150",
+        "This Pokémon does 100 damage to itself."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "47",
+    "origin": "xy3-47",
+    "name": "Hitmonlee",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Stretch Kick",
+        "F",
+        "",
+        "This attack does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Spiral Kick",
+        "FF",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "48",
+    "origin": "xy3-48",
+    "name": "Hitmonchan",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Bullet Punch",
+        "CC",
+        "20+",
+        "Flip 2 coins. This attack does 20 more damage for each heads."
+      ],
+      [
+        "Mach Cross",
+        "FCC",
+        "60",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "49",
+    "origin": "xy5-74",
+    "name": "Rhyhorn",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Take Down",
+        "FF",
+        "40",
+        "This Pokémon does 10 damage to itself."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "50",
+    "origin": "xy3-69",
+    "name": "Clefairy",
+    "hp": 60,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Moonlight",
+        "C",
+        "",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Pound",
+        "YC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "52",
+    "origin": "xy8-97",
+    "name": "Mr. Mime",
+    "hp": 70,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Juggling",
+        "YC",
+        "10×",
+        "Flip 4 coins. This attack does 10 damage times the number of heads."
+      ]
+    ],
+    "abilities": [
+      [
+        "Bench Barrier",
+        "Ability",
+        "Prevent all damage done to your Benched Pokémon by attacks."
+      ]
+    ]
+  },
+  {
+    "number": "53",
+    "origin": "xy8-114",
+    "name": "Meowth",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Exhausted Tackle",
+        "C",
+        "",
+        "Flip a coin. If heads, this attack does 30 damage to your opponent's Active Pokémon. If tails, this Pokémon does 30 damage to itself."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "54",
+    "origin": "xy7-62",
+    "name": "Persian",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Meowth",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Fake Out",
+        "C",
+        "30",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ],
+      [
+        "Ambush",
+        "CC",
+        "40+",
+        "Flip a coin. If heads, this attack does 30 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "55",
+    "origin": "xy8-116",
+    "name": "Doduo",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Double Stab",
+        "C",
+        "10×",
+        "Flip 2 coins. This attack does 10 damage times the number of heads."
+      ],
+      [
+        "Doduo Delivery",
+        "CC",
+        "",
+        "Draw 2 cards."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "56",
+    "origin": "xy8-117",
+    "name": "Dodrio",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Doduo",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Rare",
+    "attacks": [
+      [
+        "Fury Attack",
+        "CCC",
+        "40×",
+        "Flip 3 coins. This attack does 40 damage times the number of heads."
+      ]
+    ],
+    "abilities": [
+      [
+        "Retreat Aid",
+        "Ability",
+        "As long as this Pokémon is on your Bench, your Active Pokémon's Retreat Cost is ColorlessColorless less."
+      ]
+    ]
+  },
+  {
+    "number": "RC15",
+    "origin": "xy2-43",
+    "name": "Meowstic",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Espurr",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Ear Influence",
+        "P",
+        "",
+        "Move as many damage counters on your opponent's Pokémon as you like to any of your opponent's other Pokémon in any way you like."
+      ],
+      [
+        "Psychic",
+        "PPP",
+        "60+",
+        "Does 10 more damage for each Energy attached to your opponent's Active Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC16",
+    "origin": "xy1-78",
+    "name": "Yveltal",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Oblivion Wing",
+        "D",
+        "30",
+        "Attach a Darkness Energy card from your discard pile to 1 of your Benched Pokémon."
+      ],
+      [
+        "Darkness Blade",
+        "DDC",
+        "100",
+        "Flip a coin. If tails, this Pokémon can't attack during your next turn."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC17",
+    "origin": "xy2-63",
+    "name": "Flabébé",
+    "hp": 40,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Razor Leaf",
+        "C",
+        "10",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC18",
+    "origin": "xy2-65",
+    "name": "Floette",
+    "hp": 70,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Stage 1"
+    ],
+    "evolvesFrom": "Flabébé",
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Petal Blizzard",
+        "Y",
+        "",
+        "This attack does 10 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Razor Leaf",
+        "YC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC19",
+    "origin": "xy4-68",
+    "name": "Swirlix",
+    "hp": 60,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Lick Away",
+        "Y",
+        "",
+        "Remove all Special Conditions from this Pokémon."
+      ],
+      [
+        "Tackle",
+        "CC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC22",
+    "origin": "xy4-71",
+    "name": "Diancie",
+    "hp": 90,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Sparkle",
+        "Y",
+        "",
+        "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing."
+      ],
+      [
+        "Diamond Storm",
+        "YYC",
+        "60",
+        "Heal 30 damage from each of your Fairy Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC23",
+    "origin": "xy6-73",
+    "name": "Swablu",
+    "hp": 40,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Bind Wound",
+        "C",
+        "",
+        "Heal 20 damage from 1 of your Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC29",
+    "origin": "xy1-42",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Nuzzle",
+        "C",
+        "",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ],
+      [
+        "Quick Attack",
+        "CC",
+        "20+",
+        "Flip a coin. If heads, this attack does 10 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC30",
+    "origin": "xy5-105",
+    "name": "Gardevoir-EX",
+    "hp": 170,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "Basic",
+      "EX"
+    ],
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Life Leap",
+        "Y",
+        "20",
+        "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+      ],
+      [
+        "Shining Wind",
+        "YYY",
+        "100",
+        "During your opponent's next turn, this Pokémon has no Weakness."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "number": "RC31",
+    "origin": "xy5-106",
+    "name": "M Gardevoir-EX",
+    "hp": 210,
+    "types": [
+      "Fairy"
+    ],
+    "subtypes": [
+      "MEGA",
+      "EX"
+    ],
+    "evolvesFrom": "Gardevoir-EX",
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Brilliant Arrow",
+        "YCC",
+        "30×",
+        "This attack does 30 damage times the amount of Fairy Energy attached to all of your Pokémon."
+      ]
+    ],
+    "abilities": []
+  }
+]
