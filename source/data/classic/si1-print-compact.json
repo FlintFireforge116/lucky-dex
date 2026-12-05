@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "si1-1",
+    "setId": "si1",
+    "number": "1",
+    "name": "Mew",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rainbow Wave",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose a non-Colorless attached Energy type; deal 20 to every opposing Pokémon of that type, without weakness or resistance.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Typed spread choice not implemented"
+      ]
+    },
+    "image": "https://images.pokemontcg.io/si1/1.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/1_hires.png"
+  },
+  {
+    "id": "si1-2",
+    "setId": "si1",
+    "number": "2",
+    "name": "Pidgeot",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Pidgeotto",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Supersonic Flight",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": null,
+        "text": "Tails: no damage or effect.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Slicing Wind",
+        "cost": "CCCC",
+        "damage": 50,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/2.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/2_hires.png",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Colorless"
+      ],
+      "preferredEnergyTypes": [
+        "Colorless"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Pidgeotto"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-3",
+    "setId": "si1",
+    "number": "3",
+    "name": "Onix",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Two flips; 20 per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Body Slam",
+        "cost": "FFFF",
+        "damage": 40,
+        "damageText": null,
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/3.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/3_hires.png",
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-4",
+    "setId": "si1",
+    "number": "4",
+    "name": "Togepi",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bawl",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "text": "Heads: Confuse.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/4.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/4_hires.png",
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Colorless"
+      ],
+      "preferredEnergyTypes": [
+        "Colorless"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-5",
+    "setId": "si1",
+    "number": "5",
+    "name": "Ivysaur",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Bulbasaur",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Strange Scent",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each player flips; on heads that player distributes three counters of healing among their own Pokémon.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Razor Leaf",
+        "cost": "GG",
+        "damage": 30,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Independent player-selected distributed healing not implemented"
+      ]
+    },
+    "image": "https://images.pokemontcg.io/si1/5.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/5_hires.png"
+  },
+  {
+    "id": "si1-6",
+    "setId": "si1",
+    "number": "6",
+    "name": "Raticate",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Rattata",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sharp Teeth",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Heads: 30 extra damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/6.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/6_hires.png",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Colorless"
+      ],
+      "preferredEnergyTypes": [
+        "Colorless"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Rattata"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-7",
+    "setId": "si1",
+    "number": "7",
+    "name": "Ledyba",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Agility",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads: block attack damage and effects next opposing turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/7.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/7_hires.png",
+    "deckMeta": {
+      "roles": [
+        "wall"
+      ],
+      "synergy": [
+        "wall"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-8",
+    "setId": "si1",
+    "number": "8",
+    "name": "Jigglypuff",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Tempting Eyes",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose an opposing Benched Pokémon to switch in.",
+        "effect": {
+          "type": "switch",
+          "side": "opponent"
+        }
+      },
+      {
+        "name": "Sing",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: Sleep.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/8.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/8_hires.png",
+    "deckMeta": {
+      "roles": [
+        "control",
+        "status"
+      ],
+      "synergy": [
+        "control",
+        "status"
+      ],
+      "energyTypes": [
+        "Colorless"
+      ],
+      "preferredEnergyTypes": [
+        "Colorless"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-9",
+    "setId": "si1",
+    "number": "9",
+    "name": "Butterfree",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Metapod",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Fly",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Heads: damage and attack protection; tails: miss.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        }
+      },
+      {
+        "name": "Rainbow Powder",
+        "cost": "GGC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads: Paralyze; tails: Poison.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/9.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/9_hires.png",
+    "deckMeta": {
+      "roles": [
+        "wall",
+        "status"
+      ],
+      "synergy": [
+        "wall",
+        "status"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Metapod"
+      ],
+      "inflicts": [
+        "paralysis",
+        "poison"
+      ],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-10",
+    "setId": "si1",
+    "number": "10",
+    "name": "Tentacruel",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Tentacool",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tentacle Grip",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip once per attached Water Energy; draw two per heads.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Poison Sting",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Typed Energy-scaled coin draw not implemented"
+      ]
+    },
+    "image": "https://images.pokemontcg.io/si1/10.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/10_hires.png"
+  },
+  {
+    "id": "si1-11",
+    "setId": "si1",
+    "number": "11",
+    "name": "Marill",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Squirt",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose any opposing Pokémon for 10, ignoring weakness and resistance.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 10,
+          "ignoreWeakness": true,
+          "ignoreResistance": true
+        }
+      },
+      {
+        "name": "Rolling Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/11.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/11_hires.png",
+    "deckMeta": {
+      "roles": [
+        "snipe"
+      ],
+      "synergy": [
+        "snipe"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-12",
+    "setId": "si1",
+    "number": "12",
+    "name": "Lapras",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gentle Song",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heal both Active Pokémon by up to 20; opposing Active falls Asleep.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "heal",
+              "target": "self",
+              "amount": 20
+            },
+            {
+              "type": "heal",
+              "target": "opponentActive",
+              "amount": 20
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Ice Beam",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/12.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/12_hires.png",
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "status"
+      ],
+      "synergy": [
+        "heal",
+        "status"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [
+        "sleep",
+        "paralysis"
+      ],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-13",
+    "setId": "si1",
+    "number": "13",
+    "name": "Exeggutor",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Exeggcute",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sharpshooter",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Select any opponent Pokémon; flip per attached Grass Energy, 10 per heads without weakness/resistance.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Selected-target typed Energy coin damage not implemented"
+      ]
+    },
+    "image": "https://images.pokemontcg.io/si1/13.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/13_hires.png"
+  },
+  {
+    "id": "si1-14",
+    "setId": "si1",
+    "number": "14",
+    "name": "Slowking",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Slowpoke",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Revelation",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: choose a Trainer from your deck.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "searchChosen",
+            "source": "deck",
+            "amount": 1,
+            "filter": {
+              "kind": "trainer"
+            }
+          }
+        }
+      },
+      {
+        "name": "Psychic",
+        "cost": "PC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "10 more per Energy card on opposing Active.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "opponent",
+          "amount": 10,
+          "countCards": true
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/14.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/14_hires.png",
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Slowpoke"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-15",
+    "setId": "si1",
+    "number": "15",
+    "name": "Wartortle",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Squirtle",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "10 per extra Water beyond two, maximum +20.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "extraAbove": 2,
+          "maxCount": 2,
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/15.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/15_hires.png",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Squirtle"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "si1-16",
+    "setId": "si1",
+    "number": "16",
+    "name": "Lickitung",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Lick Wounds",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: heal 20 from any damaged Pokémon on either side.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Tongue Stretch",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: choose any opposing Pokémon for 20, ignoring weakness and resistance.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Coin-gated cross-side healing and target selection not implemented"
+      ]
+    },
+    "image": "https://images.pokemontcg.io/si1/16.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/16_hires.png"
+  },
+  {
+    "id": "si1-17",
+    "setId": "si1",
+    "number": "17",
+    "name": "Vileplume",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Gloom",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Paradise Pollen",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: heal self by 20, then choose a damaged friendly Benched Pokémon to heal by 20.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Horrid Pollen",
+        "cost": "GGC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Heads: Paralyze; tails: Confuse.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Conditional chosen Bench healing not yet verified"
+      ]
+    },
+    "image": "https://images.pokemontcg.io/si1/17.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/17_hires.png"
+  },
+  {
+    "id": "si1-18",
+    "setId": "si1",
+    "number": "18",
+    "name": "Primeape",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Mankey",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Low Kick",
+        "cost": "F",
+        "damage": 20,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Rampage",
+        "cost": "FF",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "10 extra per own damage counter; tails: self Confusion.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "damageFromDamage",
+              "source": "self",
+              "amount": 1
+            },
+            {
+              "type": "coinFlip",
+              "tails": {
+                "type": "status",
+                "target": "self",
+                "status": "confusion"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/si1/18.png",
+    "imageLarge": "https://images.pokemontcg.io/si1/18_hires.png",
+    "deckMeta": {
+      "roles": [
+        "damageScaling"
+      ],
+      "synergy": [
+        "damageScaling"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Mankey"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
+  }
+]
