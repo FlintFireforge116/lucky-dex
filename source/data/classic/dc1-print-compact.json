@@ -1,0 +1,953 @@
+[
+  {
+    "id": "dc1-1",
+    "setId": "dc1",
+    "number": "1",
+    "name": "Team Magma's Numel",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        },
+        "text": "Discard an attached Energy."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/1.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/1_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-3",
+    "setId": "dc1",
+    "number": "3",
+    "name": "Team Aqua's Spheal",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/3.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/3_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-4",
+    "setId": "dc1",
+    "number": "4",
+    "name": "Team Aqua's Sealeo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Splatter",
+        "cost": "WC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 20
+        },
+        "text": "Deal 20 to a chosen opposing Pokémon."
+      },
+      {
+        "name": "Hail Storm",
+        "cost": "WCC",
+        "damage": 60,
+        "damageText": "60+",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 60,
+          "condition": {
+            "type": "opponentFaction",
+            "faction": "Magma"
+          }
+        },
+        "text": "60 extra damage against Team Magma."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Team Aqua's Spheal",
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/4.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/4_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "snipe",
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "snipe",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-7",
+    "setId": "dc1",
+    "number": "7",
+    "name": "Team Aqua's Grimer",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Mud-Slap",
+        "cost": "PCC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/7.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/7_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-9",
+    "setId": "dc1",
+    "number": "9",
+    "name": "Team Aqua's Seviper",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Venomous Fang",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison"
+          }
+        },
+        "text": "Heads: Poison the opposing Active."
+      },
+      {
+        "name": "Venom Tail",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "opponentActive",
+          "amount": 1,
+          "condition": {
+            "type": "opponentSpecialCondition"
+          }
+        },
+        "text": "Discard an opposing Active Energy if it has a Special Condition."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/9.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/9_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status",
+        "energy-denial"
+      ],
+      "synergy": [
+        "aqua",
+        "status",
+        "energy-denial"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-10",
+    "setId": "dc1",
+    "number": "10",
+    "name": "Team Magma's Baltoy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Telekinesis",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 20,
+          "ignoreWeakness": true,
+          "ignoreResistance": true
+        },
+        "text": "Deal 20 to a chosen opposing Pokémon, ignoring Weakness and Resistance."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/10.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/10_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "snipe"
+      ],
+      "synergy": [
+        "magma",
+        "snipe"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-12",
+    "setId": "dc1",
+    "number": "12",
+    "name": "Team Magma's Aron",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/12.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/12_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-13",
+    "setId": "dc1",
+    "number": "13",
+    "name": "Team Magma's Lairon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "FC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Take Down",
+        "cost": "FCC",
+        "damage": 60,
+        "damageText": "60",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        },
+        "text": "Deal 10 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Team Magma's Aron",
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/13.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/13_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-16",
+    "setId": "dc1",
+    "number": "16",
+    "name": "Team Aqua's Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "forceOpponentSwitch"
+        },
+        "text": "Opponent chooses a replacement Active Pokémon."
+      },
+      {
+        "name": "Bite",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/16.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/16_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "disruption",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-17",
+    "setId": "dc1",
+    "number": "17",
+    "name": "Team Magma's Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Infiltrate",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "revealHand",
+          "side": "opponent"
+        },
+        "text": "Reveal the opposing hand."
+      },
+      {
+        "name": "Bite",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/17.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/17_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-19",
+    "setId": "dc1",
+    "number": "19",
+    "name": "Team Magma's Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "FC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Hostile Fang",
+        "cost": "FFC",
+        "damage": 80,
+        "damageText": "80+",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 40,
+          "condition": {
+            "type": "opponentFaction",
+            "faction": "Aqua"
+          }
+        },
+        "text": "40 extra damage against Team Aqua."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Team Magma's Poochyena",
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/19.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/19_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-20",
+    "setId": "dc1",
+    "number": "20",
+    "name": "Team Aqua's Carvanha",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fin Smack",
+        "cost": "D",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; 10 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/20.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/20_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-21",
+    "setId": "dc1",
+    "number": "21",
+    "name": "Team Aqua's Sharpedo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 0,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sharp Fang",
+        "cost": "DCC",
+        "damage": 70,
+        "damageText": "70",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Aqua Search",
+        "type": "activated",
+        "oncePerTurn": true,
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "nameContains": "Team Aqua's "
+          }
+        },
+        "text": "Once per turn, search for a Team Aqua Pokémon and put it in your hand, then shuffle."
+      }
+    ],
+    "evolvesFrom": "Team Aqua's Carvanha",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dc1/21.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/21_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search",
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "search",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [
+        "Team Aqua's Carvanha"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  }
+]
