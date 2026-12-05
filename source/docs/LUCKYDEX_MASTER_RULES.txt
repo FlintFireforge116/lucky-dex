@@ -7382,3 +7382,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.994 — BW Black Star Promos stage 3 ===
 93/99 playable, mixed-only; 25 more prints (two exact cross-set reprints and one same-set alternate). Justified boosts against Darkness only; Weak Barrier requires Psychic Energy; Intuition optional on evolution from hand; Psyscan Active-only once per turn; next-turn named boosts clear on leaving Active. Team Plasma tags preserved. Six prints remain gated. No Expert scoring changes.
+
+=== v0.69.995 — BW Black Star Promos stage 4 / XY Black Star Promos stage 1 ===
+98/99 BW playable, all 99 registered; BW95 Champions Festival gated pending approval of a format adaptation for its printed six-Pokemon requirement. BW19 Snarl is target-specific, after matchup and cleared on switching/evolution. BW56 Cold Crush optionally discards a selected own Energy before selecting opposing Active Energy. BW67 Electricannon discards Lightning-providing Energy only for +60. BW84 Plasma Transfer moves exact attached Plasma Energy references repeatedly; original bw10-74 remains gated. Eight XY promos reuse verified XY10/XY11 definitions, with independent art/IDs; Sonic Vision includes XY144. Both pools mixed-only, no Expert scoring changes.

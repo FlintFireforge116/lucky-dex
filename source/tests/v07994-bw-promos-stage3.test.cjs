@@ -23,7 +23,7 @@ function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result
 const id=n=>'bwp-BW'+String(n).padStart(n===4||n===5?3:2,'0');
 const nums=[33,34,35,41,42,49,52,54,55,57,60,65,68,69,70,71,72,73,79,80,85,86,98,99,101];
 test('25 more issued prints retain their own artwork and valid effects',()=>{
- assert.equal(data.coverage().bwPromos.enabled,93);assert.equal(data.SETS.find(s=>s.id==='bwp').mixedOnly,true);
+ assert.ok(data.coverage().bwPromos.enabled>=93);assert.equal(data.SETS.find(s=>s.id==='bwp').mixedOnly,true);
  for(const n of nums){const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible,c?.id);assert.ok(c.image.includes(c.number),c.id);for(const a of [...c.attacks,...c.abilities])assert.deepEqual(fx.validateEffect(a.effect),[],c.id);if(c.reprintOf){const orig=data.cardById(c.reprintOf);assert.notEqual(c.image,orig.image);assert.deepEqual(c.attacks,orig.attacks);assert.deepEqual(c.abilities,orig.abilities);}}
  for(const n of [57])assert.equal(data.cardById(id(n)).stage,'Stage 2');for(const n of [79,80,86])assert.equal(data.cardById(id(n)).teamPlasma,true);
 });

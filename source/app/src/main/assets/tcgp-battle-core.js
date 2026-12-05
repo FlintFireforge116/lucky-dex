@@ -5352,7 +5352,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
             !attacker.conditions?.sleep&&!attacker.conditions?.confusion&&!attacker.conditions?.paralysis&&
             [s,foe].flatMap(board=>pokemonOn(board)).filter(slot=>['Poliwag','Poliwhirl','Poliwrath','Politoed'].includes(data.cardById(slot.cardId)?.name)).length>3)damage+=40;
           if(!kartenvoy&&state.format==='classic'&&defender.dp1SandEject?.sourceSide===side&&Number(defender.dp1SandEject.turn)===Number(state.turnNumber))damage+=40;
-          damage+=effects.modifierAmount(state,side,attacker,'postWeaknessAttackDamage',data.cardById);
+          damage+=effects.modifierAmount(state,side,attacker,'postWeaknessAttackDamage',data.cardById)+effects.modifierAmount(state,side,attacker,'bwpSnarlDamage',data.cardById);
           // Great Encounters Mawile: Jaw Bite boosts only an attack that
           // actually hits the same Defending Pokemon on the next own turn.
           if(!kartenvoy&&state.format==='classic'&&defender.dp4JawBite?.sourceSide===side&&
