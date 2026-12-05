@@ -1172,7 +1172,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      // Fates Collide: only place named, conditional cards when the actual
      // selected deck supplies their recipient. Otherwise these became the
      // identical default 17-Trainer filler package for unrelated archetypes.
-     if(card?.id==='xy10-108'&&!pokemon.some(p=>['xy10-54','xy10-54a'].includes(p.id)))return false;
+     if(card?.id==='xy10-108'&&!pokemon.some(p=>['xy10-54','xy10-54a','xyp-XY151'].includes(p.id)))return false;
      if(['xy10-99','xy10-100'].includes(card?.id)&&!selectedTypes.includes('Fairy'))return false;
      if(card?.id==='xy10-95'&&!pokemon.some(p=>['Stage 1','Stage 2'].includes(p.stage)&&
        pokemon.some(base=>classicCardName(base.name)===classicCardName(p.evolvesFrom||''))))return false;

@@ -1520,7 +1520,7 @@
     }
     // Dragons Exalted Mew-EX Versatile: borrowed attacks of ANY Pokemon in
     // play, with energy costs paid by Mew rather than the source card.
-    if(state.format==='classic'&&['bw6-46','bw6-120','bw11-RC24'].includes(current.id)&&
+    if(state.format==='classic'&&['bw6-46','bw6-120','bw11-RC24','xyp-XY126'].includes(current.id)&&
        !effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
       for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who])){
@@ -1580,7 +1580,7 @@
       // Technical Machines grant a temporary attack, not a new Pokémon identity.
       for(const ref of toolsOf(slot)){
         const tool=data.cardById(ref.cardId);if(['dc1-23','dc1-24'].includes(tool?.id)){if(activeToolsOf(state,slot).includes(ref)&&String(current.name||'').startsWith(tool.id==='dc1-23'?"Team Aqua's ":"Team Magma's "))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack});continue;}if(tool?.id==='me6-100'){if(activeToolsOf(state,slot).includes(ref))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack});continue;}if(tool?.id==='me3-70'){if(current.name==='Mega Zygarde ex'&&activeToolsOf(state,slot).includes(ref))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,technicalMachine:true});continue;}if(tool?.id==='swsh12-154'){if(current.pokemonV&&activeToolsOf(state,slot).includes(ref))for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,technicalMachine:true});continue;}if(['swsh5-131','swsh5-133','swsh6-151','swsh6-154','swsh7-158','swsh7-153'].includes(tool?.id)){if(!activeToolsOf(state,slot).includes(ref)||!(['swsh5-131','swsh6-151','swsh7-153'].includes(tool.id)?current.rapidStrike:current.singleStrike))continue;for(const [attackIndex,attack] of (tool.attacks||[]).entries())out.push({cardId:tool.id,attackIndex,attack,scrollAttack:true});continue;}if(!tool?.technicalMachine&&tool?.id!=='xy10-108')continue;if((/^sv4-17[6-9]$/.test(tool.id)||tool.id==='sv8-188')&&!activeToolsOf(state,slot).includes(ref))continue;
-        if(tool.id==='xy10-108'&&!['xy10-54','xy10-54a'].includes(current.id))continue;
+        if(tool.id==='xy10-108'&&!['xy10-54','xy10-54a','xyp-XY151'].includes(current.id))continue;
         // G Booster/G Scope attacks belong exclusively to Genesect-EX.
         if(['bw10-92','bw10-93'].includes(tool.id)&&current.name!=='Genesect-EX')continue;
         for(const [attackIndex,attack] of (tool.attacks||[]).entries())

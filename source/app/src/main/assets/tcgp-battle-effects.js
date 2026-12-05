@@ -879,7 +879,7 @@
     if(ctx?.isAttack&&ctx.state?.format==='classic'&&activeStadium(ctx.state,slot,ctx.cardById)?.cardId==='sm7-144'&&other(ctx).bench.includes(slot))return true;
     if(ctx?.isAttack&&ctx?.state?.format==='classic'&&slot&&
        energyOwner(ctx,slot)===other(ctx)&&
-       pokemonOn(other(ctx)).some(p=>['xy11-75','xy11-110'].includes(p.cardId)&&
+       pokemonOn(other(ctx)).some(p=>['xy11-75','xy11-110','xyp-XY175'].includes(p.cardId)&&
          !abilitiesSuppressed(ctx.state,ctx.foeSide,p,ctx.cardById))){
       const basic=Number(slot.energy?.Metal||0)>0,
         special=(slot.specialEnergy||[]).some(r=>Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Metal||0)>0);
