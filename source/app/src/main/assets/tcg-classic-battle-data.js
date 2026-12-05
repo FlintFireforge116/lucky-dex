@@ -365,11 +365,28 @@ for(const [number,c] of Object.entries(NP_TRAINERS)){
 }
 const NINTENDO_PROMO_SET=Object.freeze({id:'np',name:'Nintendo Black Star Promos',series:'EX',releaseDate:'2003-10-01',cardCount:NINTENDO_PROMO_CARDS.length,printedTotal:40,complete:true,mixedOnly:true});
 CARDS.push(...NINTENDO_PROMO_CARDS);
-const DP_PROMO_MAP=Object.freeze({"DP01":"dp1-103","DP02":"dp1-76","DP03":"dp1-93","DP04":"dp1-35","DP05":"np-26","DP06":"dp1-73","DP07":"dp2-43","DP08":"dp2-63","DP09":"dp1-122","DP10":"dp1-121","DP11":"dp1-120","DP12":"dp2-122","DP13":"dp1-72","DP14":"dp1-74","DP15":"dp1-98","DP16":"dp2-94","DP17":"dp4-105","DP18":"dp4-106","DP19":"dp4-104","DP20":"dp2-12","DP21":"dp2-15","DP22":"dp1-90","DP23":"dp1-83","DP25":"np-26","DP28":"dp6-144","DP29":"dp6-145","DP30":"dp7-100","DP31":"dp7-97","DP34":"dp1-24","DP37":"dp4-105","DP45":"pl3-143","DP46":"pl3-145","DP47":"pl3-146","DP48":"np-26","DP53":"pl4-94","DP54":"pl4-82","DP55":"pl4-91","DP56":"pl4-95"});
+const DP_PROMO_MAP=Object.freeze({"DP01":"dp1-103","DP02":"dp1-76","DP03":"dp1-93","DP04":"dp1-35","DP05":"np-26","DP06":"dp1-73","DP07":"dp2-43","DP08":"dp2-63","DP09":"dp1-122","DP10":"dp1-121","DP11":"dp1-120","DP12":"dp2-122","DP13":"dp1-72","DP14":"dp1-74","DP15":"dp1-98","DP16":"dp2-94","DP17":"dp4-105","DP18":"dp4-106","DP19":"dp4-104","DP20":"dp2-12","DP21":"dp2-15","DP22":"dp1-90","DP23":"dp1-83","DP25":"np-26","DP26":"dp1-1","DP27":"dp1-11","DP28":"dp6-144","DP29":"dp6-145","DP30":"dp7-100","DP31":"dp7-97","DP34":"dp1-24","DP37":"dp4-105","DP45":"pl3-143","DP46":"pl3-145","DP47":"pl3-146","DP48":"np-26","DP53":"pl4-94","DP54":"pl4-82","DP55":"pl4-91","DP56":"pl4-95"});
 const DP_PROMO_CARDS=Object.entries(DP_PROMO_MAP).map(([number,source])=>{
  const original=CARDS.find(c=>c.id===source);if(!original?.battleEnabled)throw new Error('DP promo source unavailable: '+source);
  const c=JSON.parse(JSON.stringify(original));const energyTypes=[...new Set((c.attacks||[]).flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))];const m=c.deckMeta||{};c.deckMeta={roles:[],synergy:[],preferredPartners:[],inflicts:[],payoffs:[],...m,energyTypes:[...new Set([...(m.energyTypes||[]),...energyTypes])],preferredEnergyTypes:[...new Set([...(m.preferredEnergyTypes||[]),...energyTypes])]};return {...c,id:'dpp-'+number,setId:'dpp',number,rarity:'Promo',reprintOf:source,image:'https://images.pokemontcg.io/dpp/'+number+'.png',imageLarge:'https://images.pokemontcg.io/dpp/'+number+'_hires.png'};
 });
+// DP promo originals: use verified printed stats and existing shared effect handlers.
+const dppOriginal=(number,card,roles=[],partners=[])=>{
+ const energyTypes=[...new Set(card.attacks.flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))];
+ return {...card,id:'dpp-'+number,setId:'dpp',number,rarity:'Promo',image:'https://images.pokemontcg.io/dpp/'+number+'.png',imageLarge:'https://images.pokemontcg.io/dpp/'+number+'_hires.png',deckMeta:{roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,preferredPartners:partners,inflicts:number==='DP52'?['sleep']:[],payoffs:[]}};
+};
+DP_PROMO_CARDS.push(
+ dppOriginal('DP32',{...wpPkm('Magnezone',130,'Metal',2,'Fire','Psychic',[
+  wpAttack('Mirror Shot','MC',40,{type:'attackCoinGate',target:'opponentActive',duration:'opponentTurn'},'The opposing Active must flip heads to attack next turn.'),
+  wpAttack('Magnet Slash','LMCC',100,{type:'discardEnergyCard',target:'self',energyType:'Lightning',strictEnergyType:true,amount:'all'},'Discard all attached Lightning Energy.')],'Magneton'),stage:'Stage 2',weaknessValue:'+30',resistanceValue:'-20'},['disruption']),
+ dppOriginal('DP40',wpPkm('Regigigas',100,'Colorless',4,'Fighting',null,[
+  wpAttack('Drag Off','CCC',30,{type:'neoRule',rule:'skyridge:omanyteDragOff'},'You may switch in a chosen opposing Benched Pokémon before dealing damage.'),
+  wpAttack('Giga Hammer','CCCC',80,{type:'lock',action:'attack',target:'self',attackName:'Giga Hammer',duration:'nextOwnTurn'},'Regigigas cannot use Giga Hammer next turn.')]),['disruption']),
+ dppOriginal('DP50',wpPkm('Arceus',90,'Colorless',2,'Fighting',null,[
+  wpAttack('Judgment','CCCC',80,wpSeq(wpDiscardAll,{type:'benchDamage',side:'opponent',amount:10,all:true}),'Discard all attached Energy; deal 10 damage to each opposing Benched Pokémon.')]),['spread']),
+ dppOriginal('DP52',{...wpPkm('Darkrai',90,'Darkness',2,'Fighting','Psychic',[
+  wpAttack('Hypnoblast','DDC',60,wpCoin(wpStatus('sleep')),'Heads: the opposing Active is Asleep.')]),resistanceValue:'-20',abilities:[npBody('Darkness Aura','With Cresselia in play, Darkrai deals 20 more attack damage to the opposing Active.',{type:'modifier',stat:'attackDamageActiveOnly',scope:'self',amount:20,duration:'whileInPlay',condition:{type:'pokemonPresent',side:'self',zone:'inPlay',filter:{name:'Cresselia'}}})]},['status'],['Cresselia'])
+);
 const DP_PROMO_SET=Object.freeze({id:'dpp',name:'Diamond & Pearl Black Star Promos (partial)',series:'Diamond & Pearl',releaseDate:'2007-05-01',cardCount:DP_PROMO_CARDS.length,printedTotal:56,complete:false,mixedOnly:true});
 CARDS.push(...DP_PROMO_CARDS);
 

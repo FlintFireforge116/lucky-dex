@@ -7357,3 +7357,6 @@ The 931 CI failure at v07333-classic-deck-quality.test.cjs was reproduced: the c
 - Full Android build and historical regeneration remain CI gates.
 
 - 932 corrected: preserve the 931 Fossil deck-quality hotfix and its historical audit regression unchanged.
+
+=== v0.69.987 — Diamond & Pearl Black Star Promos stage 2 ===
+44/56 numbered prints enabled, mixed-set only. DP26/27 verified reprints; DP32 Mirror Shot gates the opposing Active attack next turn and Magnet Slash discards all Lightning Energy only (official carddex); DP40 Drag Off is optional before damage and Giga Hammer locks only itself next own turn; DP50 Judgment discards all Energy and hits the opposing Bench; DP52 Darkness Aura checks friendly Cresselia and boosts only attacks against the opposing Active, Hypnoblast flips for Sleep. Distinct ownership and existing name-based deck limits retained. Twelve prints remain gated. No Expert policy changes.
