@@ -1,0 +1,701 @@
+[
+  {
+    "id": "bp-1",
+    "name": "Electabuzz",
+    "setId": "bp",
+    "number": "1",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/bp/1.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/1_hires.png",
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "hp": 70,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Thundershock",
+        "cost": "L",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin. On heads, the Defending Pokémon becomes Paralyzed."
+      },
+      {
+        "name": "Thunderpunch",
+        "cost": "LC",
+        "damage": 30,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin. On heads, add 10 damage; on tails, Electabuzz takes 10 damage."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "deckMeta": {
+      "roles": [
+        "status",
+        "damageScaling"
+      ],
+      "synergy": [
+        "status",
+        "damageScaling"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "bp-2",
+    "name": "Hitmonchan",
+    "setId": "bp",
+    "number": "2",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/bp/2.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/2_hires.png",
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "hp": 70,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Jab",
+        "cost": "F",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "printedText": ""
+      },
+      {
+        "name": "Special Punch",
+        "cost": "FFC",
+        "damage": 40,
+        "effect": {
+          "type": "noop"
+        },
+        "printedText": ""
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "bp-3",
+    "setId": "bp",
+    "number": "3",
+    "name": "Professor Elm",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "trainerType": "Item",
+    "text": "Shuffle your hand into your deck; draw seven. You cannot play another Trainer this turn.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "elm"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "image": "https://images.pokemontcg.io/bp/3.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/3_hires.png",
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "handRefresh"
+      ],
+      "synergy": [
+        "draw",
+        "handRefresh"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Rocket's Scizor",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Focus",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Agility",
+          "amount": 20
+        },
+        "text": "Next turn Agility gains 20 base damage.",
+        "damageText": null
+      },
+      {
+        "name": "Agility",
+        "cost": "MCC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        },
+        "text": "Heads: prevent attack damage and effects next opposing turn.",
+        "damageText": null
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "bp-4",
+    "setId": "bp",
+    "number": "4",
+    "rarity": "Promo",
+    "image": "https://images.pokemontcg.io/bp/4.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/4_hires.png",
+    "deckMeta": {
+      "roles": [
+        "defense",
+        "damageScaling"
+      ],
+      "synergy": [
+        "defense",
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Rocket's Sneasel",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Entrap",
+        "cost": "D",
+        "damage": 0,
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "text": "Prevent opposing Active retreat next turn.",
+        "damageText": null
+      },
+      {
+        "name": "Continuous Scratch",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Four flips; 10 damage per heads.",
+        "damageText": "10×"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "bp-5",
+    "setId": "bp",
+    "number": "5",
+    "rarity": "Promo",
+    "image": "https://images.pokemontcg.io/bp/5.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/5_hires.png",
+    "deckMeta": {
+      "roles": [
+        "retreatLock",
+        "damageScaling"
+      ],
+      "synergy": [
+        "retreatLock",
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Dark Ivysaur",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 50,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fury Strikes",
+        "cost": "GG",
+        "damage": 0,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Opponent distributes three 10-damage markers across their own board; no weakness or resistance.",
+        "damageText": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Vine Pull",
+        "text": "After retreating, choose an opposing Benched Pokémon to switch in.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "evolvesFrom": "Bulbasaur",
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Vine Pull retreat trigger and opponent-selected Fury Strikes distribution require implementation."
+      ]
+    },
+    "id": "bp-6",
+    "setId": "bp",
+    "number": "6",
+    "rarity": "Promo",
+    "image": "https://images.pokemontcg.io/bp/6.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/6_hires.png",
+    "deckMeta": {
+      "roles": [
+        "spread",
+        "switch"
+      ],
+      "synergy": [
+        "spread",
+        "switch"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Bulbasaur"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Dark Venusaur",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Horrid Pollen",
+        "cost": "GGG",
+        "damage": 30,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "poison"
+            },
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "coinFlip",
+                "heads": {
+                  "type": "status",
+                  "target": "opponentActive",
+                  "status": "confusion"
+                },
+                "tails": {
+                  "type": "status",
+                  "target": "opponentActive",
+                  "status": "sleep"
+                }
+              },
+              "tails": {
+                "type": "coinFlip",
+                "heads": {
+                  "type": "status",
+                  "target": "opponentActive",
+                  "status": "sleep"
+                },
+                "tails": {
+                  "type": "status",
+                  "target": "opponentActive",
+                  "status": "paralysis"
+                }
+              }
+            }
+          ]
+        },
+        "text": "Two flips: always Poison; two heads Confusion, one Sleep, zero Paralysis.",
+        "damageText": null
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Dark Ivysaur",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "bp-7",
+    "setId": "bp",
+    "number": "7",
+    "rarity": "Promo",
+    "image": "https://images.pokemontcg.io/bp/7.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/7_hires.png",
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "inflicts": [
+        "poison",
+        "confusion",
+        "sleep",
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Dark Ivysaur"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "bp-8",
+    "setId": "bp",
+    "number": "8",
+    "name": "Rocket's Mewtwo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Juxtapose",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challengeJuxtapose"
+        },
+        "text": "Flip a coin. On heads, swap the number of damage counters on Rocket's Mewtwo and the defender."
+      },
+      {
+        "name": "Hypnoblast",
+        "cost": "PP",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. On heads, put the defender Asleep."
+      },
+      {
+        "name": "Psyburn",
+        "cost": "PPPC",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Promo",
+    "image": "https://images.pokemontcg.io/bp/8.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/8_hires.png",
+    "deckMeta": {
+      "roles": [
+        "damageScaling",
+        "status"
+      ],
+      "synergy": [
+        "damageScaling",
+        "status"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "bp-9",
+    "setId": "bp",
+    "number": "9",
+    "name": "Rocket's Hitmonchan",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Crosscounter",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "crosscounter"
+        },
+        "text": "If damaged by an attack during the opponent's next turn, flip a coin. On heads, deal double that damage to the attacking Pokémon."
+      },
+      {
+        "name": "Magnum Punch",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Promo",
+    "image": "https://images.pokemontcg.io/bp/9.png",
+    "imageLarge": "https://images.pokemontcg.io/bp/9_hires.png",
+    "deckMeta": {
+      "roles": [
+        "defense",
+        "damageScaling"
+      ],
+      "synergy": [
+        "defense",
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  }
+]
