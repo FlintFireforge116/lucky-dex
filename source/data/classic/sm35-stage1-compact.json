@@ -1,0 +1,1382 @@
+[
+  {
+    "id": "sm35-1",
+    "number": "1",
+    "name": "Bulbasaur",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Razor Leaf",
+        "GC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-2",
+    "number": "2",
+    "name": "Ivysaur",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Razor Leaf",
+        "GC",
+        "30",
+        ""
+      ],
+      [
+        "Toxic Whip",
+        "GGCC",
+        "50",
+        "Your opponent's Active Pokémon is now Confused and Poisoned."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-4",
+    "number": "4",
+    "name": "Shroomish",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Absorb",
+        "CC",
+        "20",
+        "Heal 20 damage from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-6",
+    "number": "6",
+    "name": "Carnivine",
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Flick Poison",
+        "G",
+        null,
+        "Switch 1 of your opponent's Benched Pokémon with their Active Pokémon. The new Active Pokémon is now Poisoned."
+      ],
+      [
+        "Crunch",
+        "GC",
+        "30",
+        "Discard an Energy from your opponent's Active Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-7",
+    "number": "7",
+    "name": "Shaymin",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Flippity Flap",
+        "G",
+        null,
+        "Shuffle your hand into your deck. Then, draw 6 cards."
+      ],
+      [
+        "Rally Back",
+        "GC",
+        "30+",
+        "If any of your Pokémon were Knocked Out by damage from an opponent's attack during their last turn, this attack does 90 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-8",
+    "number": "8",
+    "name": "Virizion",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Wrapped in Wind",
+        "G",
+        "30",
+        "You may attach a basic Energy card from your hand to this Pokémon."
+      ],
+      [
+        "Pike",
+        "GGC",
+        "90",
+        "This attack does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-10",
+    "number": "10",
+    "name": "Entei-GX",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo GX",
+    "attacks": [
+      [
+        "Combustion",
+        "RC",
+        "50",
+        ""
+      ],
+      [
+        "Fire Fang",
+        "RRC",
+        "100",
+        "Your opponent's Active Pokémon is now Burned."
+      ],
+      [
+        "Brave Burn-GX",
+        "RRC",
+        null,
+        "This attack does 150 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-10a",
+    "number": "10a",
+    "name": "Entei-GX",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo GX",
+    "attacks": [
+      [
+        "Combustion",
+        "RC",
+        "50",
+        ""
+      ],
+      [
+        "Fire Fang",
+        "RRC",
+        "100",
+        "Your opponent's Active Pokémon is now Burned."
+      ],
+      [
+        "Brave Burn-GX",
+        "RRC",
+        null,
+        "This attack does 150 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-12",
+    "number": "12",
+    "name": "Larvesta",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Flare",
+        "RC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-14",
+    "number": "14",
+    "name": "Reshiram",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Outrage",
+        "CC",
+        "20+",
+        "This attack does 10 more damage for each damage counter on this Pokémon."
+      ],
+      [
+        "Scorching Breath",
+        "RRC",
+        "130",
+        "This Pokémon can't attack during your next turn."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-15",
+    "number": "15",
+    "name": "Litten",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Live Coal",
+        "R",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-16",
+    "number": "16",
+    "name": "Torracat",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Swagger",
+        "C",
+        null,
+        "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+      ],
+      [
+        "Fire Claws",
+        "RC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-17",
+    "number": "17",
+    "name": "Incineroar",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 2",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Profane Punch",
+        "RC",
+        "50+",
+        "If your Benched Pokémon have any damage counters on them, this attack does 80 more damage."
+      ],
+      [
+        "Flare Blitz",
+        "RRC",
+        "180",
+        "Discard all Fire Energy from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-18",
+    "number": "18",
+    "name": "Totodile",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Water Gun",
+        "W",
+        "10",
+        ""
+      ],
+      [
+        "Bite",
+        "WC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-20",
+    "number": "20",
+    "name": "Feraligatr",
+    "hp": 160,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 2",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Crunch",
+        "WCC",
+        "80",
+        "Discard an Energy from your opponent's Active Pokémon."
+      ],
+      [
+        "Hydro Splash",
+        "WCCC",
+        "130",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-21",
+    "number": "21",
+    "name": "Qwilfish",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Poison Sting",
+        "C",
+        null,
+        "Your opponent's Active Pokémon is now Poisoned."
+      ],
+      [
+        "Shocking Sting",
+        "WC",
+        "20+",
+        "If your opponent's Active Pokémon is affected by a Special Condition, this attack does 50 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-22",
+    "number": "22",
+    "name": "Buizel",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Razor Fin",
+        "C",
+        "10",
+        ""
+      ],
+      [
+        "Water Gun",
+        "WCC",
+        "40",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-23",
+    "number": "23",
+    "name": "Floatzel",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Razor Fin",
+        "C",
+        "20",
+        ""
+      ],
+      [
+        "Aqua Bomb",
+        "WCC",
+        "120",
+        "This Pokémon does 30 damage to itself."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-24",
+    "number": "24",
+    "name": "Palkia",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Spiral Drain",
+        "CC",
+        "30",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Aqua Blade",
+        "WWC",
+        "100",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-26",
+    "number": "26",
+    "name": "Keldeo",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Bail Out",
+        "C",
+        null,
+        "Put a Water Pokémon from your discard pile into your hand."
+      ],
+      [
+        "Resolute Blade",
+        "WW",
+        "20+",
+        "This attack does 20 more damage for each of your opponent's Benched Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-27",
+    "number": "27",
+    "name": "Shining Volcanion",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Shining",
+    "attacks": [
+      [
+        "Dual Pump",
+        "WWW",
+        null,
+        "This attack does 50 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Quad Smash",
+        "CCCC",
+        "50×",
+        "Flip 4 coins. This attack does 50 damage for each heads."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-28",
+    "number": "28",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Iron Tail",
+        "L",
+        "20×",
+        "Flip a coin until you get tails. This attack does 20 damage for each heads."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-29",
+    "number": "29",
+    "name": "Raichu-GX",
+    "hp": 210,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Holo GX",
+    "attacks": [
+      [
+        "Powerful Spark",
+        "CC",
+        "20+",
+        "This attack does 20 more damage times the amount of Lightning Energy attached to your Pokémon."
+      ],
+      [
+        "Thunder",
+        "LLC",
+        "160",
+        "This Pokémon does 30 damage to itself."
+      ],
+      [
+        "Voltail-GX",
+        "LLC",
+        "120",
+        "Your opponent's Active Pokémon is now Paralyzed. (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-30",
+    "number": "30",
+    "name": "Voltorb",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Electro Ball",
+        "L",
+        "10",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-31",
+    "number": "31",
+    "name": "Electrode",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Swift",
+        "L",
+        "60",
+        "This attack's damage isn't affected by Weakness, Resistance, or any other effects on your opponent's Active Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-32",
+    "number": "32",
+    "name": "Raikou",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Booming Thunder",
+        "L",
+        "30",
+        "Attach a Lightning Energy card from your discard pile to 1 of your Benched Pokémon."
+      ],
+      [
+        "Electric Ball",
+        "LLC",
+        "90",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-33",
+    "number": "33",
+    "name": "Plusle",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Tag Team Boost",
+        "L",
+        "10+",
+        "If Minun is on your Bench, this attack does 50 more damage."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-34",
+    "number": "34",
+    "name": "Minun",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Collect",
+        "C",
+        null,
+        "Draw a card."
+      ],
+      [
+        "Spark",
+        "L",
+        "20",
+        "This attack does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-35",
+    "number": "35",
+    "name": "Zekrom",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Outrage",
+        "CC",
+        "20+",
+        "This attack does 10 more damage for each damage counter on this Pokémon."
+      ],
+      [
+        "Storm Blade",
+        "LLC",
+        "130",
+        "Discard 2 Energy from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-36",
+    "number": "36",
+    "name": "Ekans",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Poison Sting",
+        "C",
+        "10",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Poisoned."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-38",
+    "number": "38",
+    "name": "Jynx",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Whiny Voice",
+        "P",
+        null,
+        "Choose a random card from your opponent's hand. Your opponent reveals that card and shuffles it into their deck."
+      ],
+      [
+        "Feverish Kiss",
+        "CC",
+        "30",
+        "Your opponent's Active Pokémon is now Confused."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-39",
+    "number": "39",
+    "name": "Mewtwo-GX",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo GX",
+    "attacks": [
+      [
+        "Full Burst",
+        "P",
+        "30×",
+        "This attack does 30 damage times the amount of Energy attached to this Pokémon."
+      ],
+      [
+        "Super Absorption",
+        "PC",
+        "60",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Psystrike-GX",
+        "PPP",
+        "200",
+        "This attack's damage isn't affected by any effects on your opponent's Active Pokémon. (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-40",
+    "number": "40",
+    "name": "Shining Mew",
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Shining",
+    "attacks": [
+      [
+        "Legendary Guidance",
+        "P",
+        null,
+        "Search your deck for up to 2 Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+      ],
+      [
+        "Beam",
+        "P",
+        "10",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-41",
+    "number": "41",
+    "name": "Latios",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Break Through",
+        "CC",
+        "30",
+        "This attack does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ],
+      [
+        "Lagoon Flight",
+        "PCC",
+        "70",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-43",
+    "number": "43",
+    "name": "Golett",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Mega Punch",
+        "PCC",
+        "60",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-44",
+    "number": "44",
+    "name": "Golurk",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Triple Smash",
+        "PCC",
+        "10+",
+        "Flip 3 coins. This attack does 60 more damage for each heads."
+      ],
+      [
+        "Golurk Hammer",
+        "PCCC",
+        "120",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-46",
+    "number": "46",
+    "name": "Stunfisk",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Thunder Shock",
+        "LC",
+        "30",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      ],
+      [
+        "Head Bolt",
+        "LCC",
+        "70",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-48",
+    "number": "48",
+    "name": "Purrloin",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Scratch",
+        "C",
+        "10",
+        ""
+      ],
+      [
+        "Tail Rap",
+        "DC",
+        "20×",
+        "Flip 2 coins. This attack does 20 damage for each heads."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-49",
+    "number": "49",
+    "name": "Liepard",
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Torment",
+        "D",
+        "30",
+        "Choose 1 of your opponent's Active Pokémon's attacks. That Pokémon can't use that attack during your opponent's next turn."
+      ],
+      [
+        "Slash",
+        "DC",
+        "60",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-50",
+    "number": "50",
+    "name": "Scraggy",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Call for Family",
+        "D",
+        null,
+        "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+      ],
+      [
+        "Headbutt",
+        "CC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-51",
+    "number": "51",
+    "name": "Scrafty",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Dangerous Head",
+        "CC",
+        "20+",
+        "If your opponent's Active Pokémon is a Basic Pokémon, this attack does 50 more damage."
+      ],
+      [
+        "Hammer In",
+        "DCC",
+        "90",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-52",
+    "number": "52",
+    "name": "Zorua",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Stampede",
+        "D",
+        "10",
+        ""
+      ],
+      [
+        "Ram",
+        "CC",
+        "20",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-54",
+    "number": "54",
+    "name": "Yveltal",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Strafe",
+        "CC",
+        "30",
+        "You may switch this Pokémon with 1 of your Benched Pokémon."
+      ],
+      [
+        "Oblivion Wing",
+        "DCC",
+        "90",
+        "Attach a Darkness Energy card from your discard pile to 1 of your Benched Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-56",
+    "number": "56",
+    "name": "Shining Rayquaza",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Shining",
+    "attacks": [
+      [
+        "Dragon Pulse",
+        "L",
+        "40",
+        "Discard the top 2 cards of your deck."
+      ],
+      [
+        "Sky Judgment",
+        "RLLC",
+        "190",
+        "Discard 3 Energy from this Pokémon."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-59",
+    "number": "59",
+    "name": "Energy Retrieval",
+    "rarity": "Uncommon",
+    "text": "Put 2 basic Energy cards from your discard pile into your hand.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-60",
+    "number": "60",
+    "name": "Great Ball",
+    "rarity": "Uncommon",
+    "attacks": [],
+    "text": "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-61",
+    "number": "61",
+    "name": "Hau",
+    "rarity": "Uncommon",
+    "text": "Draw 3 cards.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-62",
+    "number": "62",
+    "name": "Lillie",
+    "rarity": "Uncommon",
+    "text": "Draw cards until you have 6 cards in your hand. If it's your first turn, draw cards until you have 8 cards in your hand.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-64",
+    "number": "64",
+    "name": "Pokémon Catcher",
+    "rarity": "Uncommon",
+    "text": "Flip a coin. If heads, switch 1 of your opponent's Benched Pokémon with their Active Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-65",
+    "number": "65",
+    "name": "Sophocles",
+    "rarity": "Uncommon",
+    "text": "Discard 2 cards from your hand. If you do, draw 4 cards.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-66",
+    "number": "66",
+    "name": "Super Scoop Up",
+    "rarity": "Uncommon",
+    "text": "Flip a coin. If heads, put 1 of your Pokémon and all cards attached to it into your hand.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-67",
+    "number": "67",
+    "name": "Switch",
+    "rarity": "Uncommon",
+    "text": "Switch your Active Pokémon with 1 of your Benched Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-68",
+    "number": "68",
+    "name": "Ultra Ball",
+    "rarity": "Uncommon",
+    "attacks": [],
+    "text": "Discard 2 cards from your hand. If you do, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-68a",
+    "number": "68a",
+    "name": "Ultra Ball",
+    "rarity": "Uncommon",
+    "attacks": [],
+    "text": "Discard 2 cards from your hand. If you do, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "sm35-69",
+    "number": "69",
+    "name": "Double Colorless Energy",
+    "rarity": "Uncommon",
+    "text": "Double Colorless Energy provides ColorlessColorless Energy."
+  },
+  {
+    "id": "sm35-71",
+    "number": "71",
+    "name": "Entei-GX",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Combustion",
+        "RC",
+        "50",
+        ""
+      ],
+      [
+        "Fire Fang",
+        "RRC",
+        "100",
+        "Your opponent's Active Pokémon is now Burned."
+      ],
+      [
+        "Brave Burn-GX",
+        "RRC",
+        null,
+        "This attack does 150 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-72",
+    "number": "72",
+    "name": "Mewtwo-GX",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Full Burst",
+        "P",
+        "30×",
+        "This attack does 30 damage times the amount of Energy attached to this Pokémon."
+      ],
+      [
+        "Super Absorption",
+        "PC",
+        "60",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Psystrike-GX",
+        "PPP",
+        "200",
+        "This attack's damage isn't affected by any effects on your opponent's Active Pokémon. (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-74",
+    "number": "74",
+    "name": "Entei-GX",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Rainbow",
+    "attacks": [
+      [
+        "Combustion",
+        "RC",
+        "50",
+        ""
+      ],
+      [
+        "Fire Fang",
+        "RRC",
+        "100",
+        "Your opponent's Active Pokémon is now Burned."
+      ],
+      [
+        "Brave Burn-GX",
+        "RRC",
+        null,
+        "This attack does 150 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-75",
+    "number": "75",
+    "name": "Raichu-GX",
+    "hp": 210,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Rainbow",
+    "attacks": [
+      [
+        "Powerful Spark",
+        "CC",
+        "20+",
+        "This attack does 20 more damage times the amount of Lightning Energy attached to your Pokémon."
+      ],
+      [
+        "Thunder",
+        "LLC",
+        "160",
+        "This Pokémon does 30 damage to itself."
+      ],
+      [
+        "Voltail-GX",
+        "LLC",
+        "120",
+        "Your opponent's Active Pokémon is now Paralyzed. (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-76",
+    "number": "76",
+    "name": "Mewtwo-GX",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Rainbow",
+    "attacks": [
+      [
+        "Full Burst",
+        "P",
+        "30×",
+        "This attack does 30 damage times the amount of Energy attached to this Pokémon."
+      ],
+      [
+        "Super Absorption",
+        "PC",
+        "60",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Psystrike-GX",
+        "PPP",
+        "200",
+        "This attack's damage isn't affected by any effects on your opponent's Active Pokémon. (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-78",
+    "number": "78",
+    "name": "Mewtwo-GX",
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Secret",
+    "attacks": [
+      [
+        "Full Burst",
+        "P",
+        "30×",
+        "This attack does 30 damage times the amount of Energy attached to this Pokémon."
+      ],
+      [
+        "Super Absorption",
+        "PC",
+        "60",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Psystrike-GX",
+        "PPP",
+        "200",
+        "This attack's damage isn't affected by any effects on your opponent's Active Pokémon. (You can't use more than 1 GX attack in a game.)"
+      ]
+    ],
+    "abilities": []
+  }
+]
