@@ -352,7 +352,18 @@ for(const [number,c] of Object.entries(NP_MOVIE)){
  const inflicts=({14:['burn'],15:['paralysis'],19:['confusion'],24:['sleep'],25:['paralysis']})[number]||[];
  Object.assign(c,{id:'np-'+number,setId:'np',number,rarity:'Promo',image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png',deckMeta:{roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,preferredPartners:[],inflicts,payoffs:[]}});NINTENDO_PROMO_CARDS.push(c);
 }
-const NINTENDO_PROMO_SET=Object.freeze({id:'np',name:'Nintendo Black Star Promos (partial)',series:'EX',releaseDate:'2003-10-01',cardCount:NINTENDO_PROMO_CARDS.length,printedTotal:40,complete:false,mixedOnly:true});
+// Worlds 2004–2006: both Tidal Wave artworks share gameplay.
+const npTidal=wpCoin({type:'neoRule',rule:'np:tidalWave',side:'opponent'},{type:'neoRule',rule:'np:tidalWave',side:'self'});
+const NP_TRAINERS={
+26:{...wpClone('base1-85'),name:'Tropical Wind',effect:wpCoin({type:'neoRule',rule:'np:tropicalHeal'},wpSeq({type:'status',target:'selfActive',status:'sleep'},{type:'status',target:'opponentActive',status:'sleep'})),text:'Flip a coin. Heads: heal 20 damage from each Active Pokémon. Tails: both Active Pokémon are Asleep.'},
+27:{...wpClone('base1-85'),name:'Tropical Tidal Wave',effect:npTidal,text:'Flip a coin. Heads: discard all opposing Trainers in play. Tails: discard your own Trainers in play, except Supporters.'},
+28:{...wpClone('neo4-100'),name:'Championship Arena',effect:{type:'noop'},text:'At the end of each player’s turn, that player chooses and discards cards from their hand until they have at most seven.'},
+36:{...wpClone('base1-85'),name:'Tropical Tidal Wave',reprintOf:'np-27',effect:npTidal,text:'Flip a coin. Heads: discard all opposing Trainers in play. Tails: discard your own Trainers in play, except Supporters.'}
+};
+for(const [number,c] of Object.entries(NP_TRAINERS)){
+ Object.assign(c,{id:'np-'+number,setId:'np',number,rarity:'Promo',image:'https://images.pokemontcg.io/np/'+number+'.png',imageLarge:'https://images.pokemontcg.io/np/'+number+'_hires.png'});NINTENDO_PROMO_CARDS.push(c);
+}
+const NINTENDO_PROMO_SET=Object.freeze({id:'np',name:'Nintendo Black Star Promos',series:'EX',releaseDate:'2003-10-01',cardCount:NINTENDO_PROMO_CARDS.length,printedTotal:40,complete:true,mixedOnly:true});
 CARDS.push(...NINTENDO_PROMO_CARDS);
 
 

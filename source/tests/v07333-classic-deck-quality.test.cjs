@@ -15,7 +15,7 @@ const emptyLocalCatalogues=new Set(['bw11','xy1','xy2','xy3','xy4','xy5','xy6','
 const mixedOnlyCatalogues=new Set(['det1','swshp','sv6']);
 // Complete promotional collections can still lack the evolutionary lines or
 // Trainer support needed to stand alone. Audit them in mixed pools instead.
-const completeMixedOnlyFixtures=[['basep','basep-1','Lightning'],['me55c','me55c-58','Lightning'],['mcd11','mcd11-1','Grass'],['mcd12','mcd12-2','Grass'],['mcd14','mcd14-2','Grass'],['mcd15','mcd15-1','Grass'],['mcd16','mcd16-1','Fire'],['mcd17','mcd17-1','Grass'],['mcd18','mcd18-1','Fire'],['mcd19','mcd19-1','Grass'],['mcd21','mcd21-1','Grass'],['mcd22','mcd22-1','Grass'],['mcd23','mcd23-1','Grass'],['mcd24','mcd24-2','Lightning']].filter(([id])=>builder.SET_IDS.includes(id)&&classic.SETS.find(s=>s.id===id)?.complete===true);
+const completeMixedOnlyFixtures=[['np','np-3','Grass'],['basep','basep-1','Lightning'],['me55c','me55c-58','Lightning'],['mcd11','mcd11-1','Grass'],['mcd12','mcd12-2','Grass'],['mcd14','mcd14-2','Grass'],['mcd15','mcd15-1','Grass'],['mcd16','mcd16-1','Fire'],['mcd17','mcd17-1','Grass'],['mcd18','mcd18-1','Fire'],['mcd19','mcd19-1','Grass'],['mcd21','mcd21-1','Grass'],['mcd22','mcd22-1','Grass'],['mcd23','mcd23-1','Grass'],['mcd24','mcd24-2','Lightning']].filter(([id])=>builder.SET_IDS.includes(id)&&classic.SETS.find(s=>s.id===id)?.complete===true);
 for(const [id] of completeMixedOnlyFixtures)mixedOnlyCatalogues.add(id);
 // Shrouded Fable is mixed-only until its catalogue is complete. Once complete,
 // it automatically joins the standalone deck-quality gate above.

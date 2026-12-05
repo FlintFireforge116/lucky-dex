@@ -16051,6 +16051,26 @@
   }
 
   function neoRule(e,ctx){
+    if(e.rule==='np:tropicalHeal'){for(const target of ['selfActive','opponentActive'])applyEffect({type:'heal',target,amount:20},ctx);return;}
+    if(e.rule==='np:tidalWave'){
+      const who=e.side==='self'?ctx.side:ctx.foeSide,board=ctx.state.sides[who];
+      const eligible=ref=>ctx.cardById(ref.cardId)?.kind==='trainer'&&(e.side!=='self'||ctx.cardById(ref.cardId)?.trainerType!=='Supporter');
+      for(const p of pokemonOn(board)){
+        if(protectedFromEffects(p,ctx))continue;
+        const list=toolsOf(p),removed=list.filter(eligible),keep=list.filter(r=>!eligible(r));
+        p.tool=keep.shift()||null;p.extraTools=keep;
+        const temporary=temporaryTrainersOf(p),removedTemporary=temporary.filter(eligible);p.temporaryTrainers=temporary.filter(r=>!eligible(r));
+        for(const ref of [...removed,...removedTemporary]) (ctx.state.sides[ref.ownerSide||who]||board).discard.push(ref);
+      }
+      // A Stadium belongs to the player who put it in play. Preserve modern
+      // Prism Star immunity to Item effects via the existing discard guard.
+      const second=ctx.state.snap99SecondStadium;
+      if(second?.ownerSide===who&&eligible(second)&&!ctx.cardById(second.cardId)?.prismStar)snap99DiscardSecond(ctx.state,who);
+      const st=ctx.state.stadium;
+      if(st?.ownerSide===who&&eligible(st))applyEffect({type:'discardStadium'},ctx);
+      if(!ctx.state.stadium&&ctx.state.snap99SecondStadium){ctx.state.stadium=ctx.state.snap99SecondStadium;delete ctx.state.snap99SecondStadium;}
+      return;
+    }
     if(String(e.rule||'').startsWith('wp:')){
       const us=own(ctx),foe=other(ctx),a=ctx.attacker,d=ctx.defender,turn=Number(ctx.state.turnNumber);
       const colorTypes=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy'];

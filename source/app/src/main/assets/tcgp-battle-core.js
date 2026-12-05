@@ -2791,6 +2791,7 @@
     // after attack effects/KO and any Prize decisions have resolved.
     if(state.format==='classic'&&state.sm5ExtraTurn?.side===state.activeSide&&
        Number(state.sm5ExtraTurn.turn)===Number(state.turnNumber)){
+      if(npChampionshipTrim(state,'dp7ContinueEndTurn'))return;
       const who=state.activeSide;delete state.sm5ExtraTurn;
       if(state.turnNumber>=100){advanceTurn(state);return;}
       const board=state.sides[who];board.pointsGainedLastTurn=Number(board.pointsGainedThisTurn||0);
@@ -2997,6 +2998,12 @@
   function snap99MiracleExpiryOptions(state){
     if(state.format!=='classic')return [];
     const board=state.sides[state.activeSide];return pokemonOn(board).flatMap(slot=>effects.snap99RecoveryOptions(state,board,slot,data.cardById,{basicGrass:0,specials:(slot.specialEnergy||[]).filter(r=>r.cardId==='neo4-16'&&effects.specialEnergyTextActive(state,r,data.cardById))}).map(o=>({...o,slotUid:slot.uid,label:o.label+' — '+(slot===board.active?'Active':'Bench '+(Number(slot.benchSlot)+1))})));}
+  function npChampionshipTrim(state,resume){
+    const side=state.activeSide,board=state.sides[side];
+    if(state.format!=='classic'||Number(state.xy11WickedWindUntil||0)>=Number(state.turnNumber)||![state.stadium,state.snap99SecondStadium].some(r=>data.cardById(r?.cardId)?.name==='Championship Arena')||board.hand.length<=7)return false;
+    beginEffectChoice(state,side,board.active||board.bench[0],{kind:'handCard',side:'self',effect:{type:'trimHand',side:'self',chooseBy:'owner',maxSize:7},resume,prompt:'Championship Arena — discard until seven cards remain'});
+    return true;
+  }
   function finishEndTurnExpiry(state){
       if(state.format==='classic')for(const who of ['player','opponent']){
       const side=state.sides[who];for(const slot of pokemonOn(side)){
@@ -3022,6 +3029,10 @@
     for(const ownerSide of ['player','opponent'])for(const slot of [state.sides[ownerSide].active,...state.sides[ownerSide].bench].filter(Boolean)){const keep=[];for(const ref of temporaryTrainersOf(slot)){const card=data.cardById(ref.cardId),expire=card?.expires;const due=expire==='endOwnTurn'?state.activeSide===ownerSide:expire==='endOpponentTurn'?state.activeSide!==ownerSide&&Number(state.turnNumber)>Number(ref.attachedTurn):false;if(due)state.sides[ownerSide].discard.push(ref);else keep.push(ref);}slot.temporaryTrainers=keep;}
     if(state.format==='classic'){const side=state.activeSide,ss=state.sides[side],pending=ss.gymCharity; if(pending&&pending.turn===state.turnNumber){const target=[ss.active,...ss.bench].find(p=>p&&p.uid===pending.activeUid);if(target&&target.damage<maxHp(state,side,target)){const idx=ss.discard.findIndex(r=>r.uid===pending.uid);if(idx>=0)ss.hand.push(...ss.discard.splice(idx,1));}ss.gymCharity=null;}}
     if(state.format==='classic'){const ss=state.sides[state.activeSide],slot=ss.active;if(slot?.cardId==='SNAPFOUNJA-061'&&ss.lastAttackTurn===state.turnNumber)slot.conditions={...(slot.conditions||{}),sleep:true};}
+    if(npChampionshipTrim(state,'npArenaCheckup'))return;
+    finishEndTurnCheckup(state);
+  }
+  function finishEndTurnCheckup(state){
     // Overthink ends before between-turn Pokémon Checkup.
     const overthinkBoard=state.sides[state.activeSide];if(overthinkBoard.sv151OverthinkTurn===overthinkBoard.turnCount)delete overthinkBoard.sv151OverthinkTurn;
     // activeSide stays on the ending player until Checkup KOs and promotion
@@ -4501,6 +4512,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         return state;
       }
       if(resume==='dp7ContinueEndTurn'){endTurn(state);return state;}
+      if(resume==='npArenaCheckup'){finishEndTurnCheckup(state);return state;}
       if(resume==='starPieceCheckup'){
         if(!beginSkyridgeStarPieceChoice(state)&&!resolveKnockOut(state,'advanceTurn'))advanceTurn(state);
         return state;
