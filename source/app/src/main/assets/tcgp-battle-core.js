@@ -2277,7 +2277,7 @@
       if(foe.deck.length)s.hand.forEach((ref,handIndex)=>{if(ref.cardId==='sm8-165'&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'sm8HandAbility',cardId:ref.cardId,sourceUid:ref.uid,handIndex});});
     }
     // BW5 Slowbro Airhead: even Prize counts (2/4/6) prohibit its attacks.
-    const bw5Airhead=state.format==='classic'&&s.active?.cardId==='bw5-24'&&
+    const bw5Airhead=state.format==='classic'&&['bw5-24','pgo-58','pgo-77'].includes(s.active?.cardId)&&
       !effects.abilitiesSuppressed(state,side,s.active,data.cardById)&&[2,4,6].includes(Number(s.prizes?.length||0));
     const sm8Shady=state.format==='classic'&&data.cardById(s.active?.cardId)?.prismStar&&['player','opponent'].some(w=>state.sides[w].bench.some(p=>p.cardId==='sm8-93'&&!effects.abilitiesSuppressed(state,w,p,data.cardById)));
     const swsh7Slaking=state.format==='classic'&&activeStadium(state)&&data.cardById(s.active?.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh7ActFreely')&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById);
@@ -2848,6 +2848,11 @@
         state.pendingChoice.resume='dp7ContinueEndTurn';return;
       }}
     delete state.dp7HeatWaveEndDone;
+    if(state.format==='classic'){
+      const owner=state.activeSide,board=state.sides[owner];
+      const source=pokemonOn(board).find(p=>p.cardId==='pgo-4'&&p.pgoSunnyBloomTurn!==state.turnNumber&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
+      if(source&&board.lastAttackTurn===state.turnNumber&&board.hand.length<4&&board.deck.length){source.pgoSunnyBloomTurn=state.turnNumber;beginEffectChoice(state,owner,source,{kind:'option',side:'self',options:['Draw until 4 cards','Skip Sunny Bloom'],effect:{type:'sm7Rule',rule:'pgoSunnyBloom'},resume:'dp7ContinueEndTurn'});return;}
+    }
     if(state.format==='classic'){
       const owner=state.activeSide,board=state.sides[owner];
       const source=pokemonOn(board).find(p=>p.cardId==='sv3-85'&&p.sv3PreciousGiftTurn!==state.turnNumber&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
