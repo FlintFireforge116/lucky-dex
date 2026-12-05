@@ -7376,3 +7376,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.992 — BW Black Star Promos stage 1 ===
 49/99 issued prints enabled (BW77/BW78 unissued). Exact reprints retain separate collector identity/art and share original battle semantics; BW004/BW005 retain three-digit numbering. Dark Cloak, Rush In, Inferno Fandango, Scorching Scales, Overflow, Power Connect, Solar Revelation, Fight Song, Crystal Wall and Crystal Edge include alternate-print IDs. Mixed-only in player/CPU pools; no Expert scoring changes. Remaining 50 issued prints not yet implemented.
+
+=== v0.69.993 — BW Black Star Promos stage 2 ===
+68/99 playable, mixed-only. Added 19 prints (five same-set alternates). Dragon Rage needs two heads; Bullet Seed counts four coins; Tropical Beach draws to seven and ends the user's turn; Victory Cup flips to search for a Pokémon; Battle City flips once per turn to draw. No Expert scoring changes. 31 prints remain unregistered.
