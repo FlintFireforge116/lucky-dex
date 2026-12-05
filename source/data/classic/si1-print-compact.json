@@ -28,22 +28,41 @@
         "damageText": null,
         "text": "Choose a non-Colorless attached Energy type; deal 20 to every opposing Pokémon of that type, without weakness or resistance.",
         "effect": {
-          "type": "noop"
+          "type": "siRule",
+          "rule": "rainbowWave"
         }
       }
     ],
     "abilities": [],
     "baby": false,
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Typed spread choice not implemented"
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "image": "https://images.pokemontcg.io/si1/1.png",
-    "imageLarge": "https://images.pokemontcg.io/si1/1_hires.png"
+    "imageLarge": "https://images.pokemontcg.io/si1/1_hires.png",
+    "deckMeta": {
+      "roles": [
+        "spread",
+        "snipe"
+      ],
+      "synergy": [
+        "spread",
+        "snipe"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
   },
   {
     "id": "si1-2",
@@ -298,7 +317,8 @@
         "damageText": null,
         "text": "Each player flips; on heads that player distributes three counters of healing among their own Pokémon.",
         "effect": {
-          "type": "noop"
+          "type": "siRule",
+          "rule": "strangeScent"
         }
       },
       {
@@ -314,16 +334,34 @@
     ],
     "abilities": [],
     "baby": false,
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Independent player-selected distributed healing not implemented"
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "image": "https://images.pokemontcg.io/si1/5.png",
-    "imageLarge": "https://images.pokemontcg.io/si1/5_hires.png"
+    "imageLarge": "https://images.pokemontcg.io/si1/5_hires.png",
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Bulbasaur"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
   },
   {
     "id": "si1-6",
@@ -673,7 +711,8 @@
         "damageText": null,
         "text": "Flip once per attached Water Energy; draw two per heads.",
         "effect": {
-          "type": "noop"
+          "type": "siRule",
+          "rule": "tentacleGrip"
         }
       },
       {
@@ -694,16 +733,38 @@
     ],
     "abilities": [],
     "baby": false,
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Typed Energy-scaled coin draw not implemented"
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "image": "https://images.pokemontcg.io/si1/10.png",
-    "imageLarge": "https://images.pokemontcg.io/si1/10_hires.png"
+    "imageLarge": "https://images.pokemontcg.io/si1/10_hires.png",
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "status"
+      ],
+      "synergy": [
+        "draw",
+        "status"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Tentacool"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": []
+    }
   },
   {
     "id": "si1-11",
@@ -909,22 +970,47 @@
         "damageText": null,
         "text": "Select any opponent Pokémon; flip per attached Grass Energy, 10 per heads without weakness/resistance.",
         "effect": {
-          "type": "noop"
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 10,
+          "siCoinType": "Grass",
+          "ignoreWeakness": true,
+          "ignoreResistance": true
         }
       }
     ],
     "abilities": [],
     "baby": false,
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Selected-target typed Energy coin damage not implemented"
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "image": "https://images.pokemontcg.io/si1/13.png",
-    "imageLarge": "https://images.pokemontcg.io/si1/13_hires.png"
+    "imageLarge": "https://images.pokemontcg.io/si1/13_hires.png",
+    "deckMeta": {
+      "roles": [
+        "snipe",
+        "damageScaling"
+      ],
+      "synergy": [
+        "snipe",
+        "damageScaling"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Exeggcute"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    }
   },
   {
     "id": "si1-14",
@@ -1105,7 +1191,8 @@
         "damageText": null,
         "text": "Heads: heal 20 from any damaged Pokémon on either side.",
         "effect": {
-          "type": "noop"
+          "type": "siRule",
+          "rule": "lickWounds"
         }
       },
       {
@@ -1115,22 +1202,45 @@
         "damageText": null,
         "text": "Heads: choose any opposing Pokémon for 20, ignoring weakness and resistance.",
         "effect": {
-          "type": "noop"
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 20,
+          "siSingleCoin": true,
+          "ignoreWeakness": true,
+          "ignoreResistance": true
         }
       }
     ],
     "abilities": [],
     "baby": false,
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Coin-gated cross-side healing and target selection not implemented"
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "image": "https://images.pokemontcg.io/si1/16.png",
-    "imageLarge": "https://images.pokemontcg.io/si1/16_hires.png"
+    "imageLarge": "https://images.pokemontcg.io/si1/16_hires.png",
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "snipe"
+      ],
+      "synergy": [
+        "heal",
+        "snipe"
+      ],
+      "energyTypes": [
+        "Colorless"
+      ],
+      "preferredEnergyTypes": [
+        "Colorless"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
   },
   {
     "id": "si1-17",
@@ -1161,7 +1271,8 @@
         "damageText": null,
         "text": "Heads: heal self by 20, then choose a damaged friendly Benched Pokémon to heal by 20.",
         "effect": {
-          "type": "noop"
+          "type": "siRule",
+          "rule": "paradisePollen"
         }
       },
       {
@@ -1187,16 +1298,39 @@
     ],
     "abilities": [],
     "baby": false,
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Conditional chosen Bench healing not yet verified"
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "image": "https://images.pokemontcg.io/si1/17.png",
-    "imageLarge": "https://images.pokemontcg.io/si1/17_hires.png"
+    "imageLarge": "https://images.pokemontcg.io/si1/17_hires.png",
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "status"
+      ],
+      "synergy": [
+        "heal",
+        "status"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Gloom"
+      ],
+      "inflicts": [
+        "paralysis",
+        "confusion"
+      ],
+      "payoffs": []
+    }
   },
   {
     "id": "si1-18",

@@ -1,0 +1,7 @@
+# LuckyDex v0.69.961 — Southern Islands complete
+
+Baseline v0.69.960. All 18 prints are enabled for mixed-set play; the six newly enabled cards are Mew, Ivysaur, Tentacruel, Exeggutor, Lickitung and Vileplume. The original 12 remain enabled. Complete refers to the tracked print registry, not full cross-era interaction certification. The set remains mixedOnly because it lacks complete evolution families.
+
+Source: individual printed attacks checked at https://limitlesstcg.com/cards/SI/1, /5, /10, /13, /16 and /17. Typed coin scaling counts attached matching Energy cards, including matching Special Energy, rather than multiplying coin count via Energy-doubling abilities. Rainbow Wave chooses an attached non-Colorless Energy type, and Strange Scent uses separate coin flips and each player's own choice sequence. Tongue Stretch selects the target as part of attack declaration (the game engine's existing selected-damage convention), then checks the coin. Deck metadata added for all six cards.
+
+Validation: 121 focused tests passed (17 newly added); 62/62 strict synthetic smoke scenarios, no skips, zero audit errors/warnings/review flags. Version and Gradle source checks passed. Full historical regression, autonomous CPU strategy, Android APK and device testing not performed. Rainbow Wave's cross-era modifier interactions have not been exhaustively checked. Best of Game deferred to the next release.
