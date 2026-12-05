@@ -263,6 +263,10 @@ Object.assign(WP_NEW,{
 });
 // Correct Tempt's chooser against the original print.
 WP_NEW[17].attacks[0].effect.heads.chooseBy='attacker';
+// Stage 3: two original powers/attacks using existing effects.
+WP_NEW[13]={...wpPkm('Venusaur',100,'Grass',2,'Fire',null,[wpAttack('Mega Drain','GGGG',40,{type:'drain',fraction:0.5},'Heal half the damage dealt, rounded up to 10.')],'Ivysaur'),stage:'Stage 2',abilities:[{name:'Solar Power',type:'activated',oncePerTurn:true,printedPowerType:'power',disabledByStatus:true,text:'Once during your turn, remove Sleep, Confusion, Paralysis and Poison from both Active Pokémon. Cannot use while Asleep, Confused or Paralyzed.',effect:wpSeq({type:'removeStatuses',target:'selfActive',statuses:['sleep','confusion','paralysis','poison']},{type:'removeStatuses',target:'opponentActive',statuses:['sleep','confusion','paralysis','poison']})}]};
+WP_NEW[35]=wpPkm('Pichu',30,'Lightning',0,null,null,[wpAttack("Let's Play",'C',0,wpSeq({type:'attackRequirement',condition:{type:'wpBenchSpace'}},{type:'benchFromDeck',amount:1,choose:true,filter:{kind:'pokemon',baby:true,battleEnabled:true}}),'Search your deck for a Baby Pokémon and put it onto your Bench. Cannot use with a full Bench.')],null,true);
+
 
 const WP_TYPES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal'};
 for(const [number,c] of Object.entries(WP_NEW)){

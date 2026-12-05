@@ -1,0 +1,5 @@
+# LuckyDex 0.69.977 — Birthday Surprise and Wizards promos stage 3
+
+Classic battle home now offers a saved day/month birthday or a virtual birthday (default if unset). No birth year is stored. Date mode checks the device-local date when the match begins; Feb 29 matches only Feb 29. Virtual mode flips a fair seeded coin to establish a birthday, then only on heads flips the attack bonus coin. CPU uses virtual mode. The old manual declaration is available only in Test Lab. Both original and Celebrations Pikachu share the mechanic. The first virtual roll is not affected by attack-coin modifiers. Bonus heads logs a separate presentation reason and shows confetti or a static banner under reduced motion. Actual device rendering is not verified.
+
+Adds Venusaur 13 and Pichu 35 (35/53 numbered Wizards promos). Solar Power removes the four historical conditions and Mega Drain heals half damage; Let's Play searches for a Baby Pokémon and rejects a full Bench. Source: Serebii Wizards Promos 013 and 035. Remaining 18 unregistered; mixed-set only.

@@ -1133,3 +1133,10 @@ html.android-native-inset body.tcgp-battle-live .tcgp-live-arena:not(.format-cla
 .tcgp-opening-toss>span,.tcgp-opening-toss>b{white-space:normal;line-height:1.05;overflow:visible}
 .tcgp-opening-buttons{grid-column:2;grid-row:1/3;display:flex;flex-wrap:nowrap;align-items:center;gap:4px}
 .tcgp-opening-buttons .tcgp-live-end-turn{flex:0 0 62px;min-width:58px!important;max-width:64px!important;white-space:normal;font-size:8px!important;line-height:1.1!important}
+
+/* Birthday Surprise: visual-only, automatically removed with the battle presentation. */
+.tcgp-birthday-celebration{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.tcgp-birthday-banner{position:absolute;top:12%;left:50%;transform:translateX(-50%);padding:8px 15px;border-radius:12px;background:#452869;color:#fff;font-weight:800;text-align:center;white-space:nowrap;box-shadow:0 3px 14px #0006}
+.tcgp-birthday-confetti{position:absolute;top:-12px;left:var(--birthday-x);width:8px;height:13px;border-radius:2px;background:hsl(var(--birthday-hue) 85% 58%);animation:tcgp-birthday-fall 1.1s var(--birthday-delay) ease-in both}
+@keyframes tcgp-birthday-fall{from{transform:translateY(0) rotate(0deg);opacity:1}to{transform:translateY(55vh) rotate(440deg);opacity:.1}}
+@media(prefers-reduced-motion:reduce){.tcgp-birthday-confetti{display:none}}

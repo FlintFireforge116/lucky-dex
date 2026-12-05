@@ -290,7 +290,7 @@
         opponent:createSide('opponent',opponentDeck,opts.opponentEnergyType,opts.opponentEnergyTypes,rules)
       }
     };
-    if(format==='classic'){state.sides.player.birthdayDeclared=opts.playerBirthday===true;state.sides.opponent.birthdayDeclared=opts.opponentBirthday===true;}
+    if(format==='classic'){state.sides.player.birthdayDeclared=opts.playerBirthday===true;state.sides.opponent.birthdayDeclared=opts.opponentBirthday===true;state.sides.player.birthdayVirtual=opts.playerBirthdayVirtual===true;state.sides.opponent.birthdayVirtual=opts.opponentBirthdayVirtual===true;}
     shuffle(state,state.sides.player.deck);
     shuffle(state,state.sides.opponent.deck);
     // Classic uses a real, ordered Basic Energy supply outside the 30 cards.
