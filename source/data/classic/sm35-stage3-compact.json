@@ -1,0 +1,197 @@
+[
+  {
+    "id": "sm35-19",
+    "number": "19",
+    "name": "Croconaw",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Bite",
+        "WCC",
+        "60",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Plunge",
+        "While Benched, move all Energy from your Active Pokémon to this Pokémon, then switch them."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-42",
+    "number": "42",
+    "name": "Shining Jirachi",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Shining",
+    "attacks": [
+      [
+        "Stellar Reign",
+        "P",
+        "10",
+        "Return every Evolution card on the opposing Active Pokémon to its owner’s hand."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-45",
+    "number": "45",
+    "name": "Marshadow",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Shadow Punch",
+        "PC",
+        "30",
+        "Ignore Resistance."
+      ]
+    ],
+    "abilities": [
+      [
+        "Let Loose",
+        "When played from hand to your Bench, you may have both players shuffle their hands into their decks and draw four cards."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-53",
+    "number": "53",
+    "name": "Zoroark-GX",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Holo GX",
+    "attacks": [
+      [
+        "Riotous Beating",
+        "CC",
+        "20×",
+        "Deal 20 damage for each of your Pokémon in play."
+      ],
+      [
+        "Trickster-GX",
+        "DD",
+        null,
+        "Copy an attack of any opposing Pokémon without paying its Energy cost."
+      ]
+    ],
+    "abilities": [
+      [
+        "Trade",
+        "Discard one card from your hand to draw two cards."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-57",
+    "number": "57",
+    "name": "Shining Arceus",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Shining",
+    "attacks": [
+      [
+        "Ultimate Arrow",
+        "CCCC",
+        null,
+        "Deal 30 damage to each opposing Pokémon."
+      ]
+    ],
+    "abilities": [
+      [
+        "Fabled Defense",
+        "While Active, prevent opposing attack damage to your Benched Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-58",
+    "number": "58",
+    "name": "Damage Mover",
+    "rarity": "Uncommon",
+    "text": "Move three damage counters from one of your Pokémon to another."
+  },
+  {
+    "id": "sm35-77",
+    "number": "77",
+    "name": "Zoroark-GX",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Rainbow",
+    "attacks": [
+      [
+        "Riotous Beating",
+        "CC",
+        "20×",
+        "Deal 20 damage for each of your Pokémon in play."
+      ],
+      [
+        "Trickster-GX",
+        "DD",
+        null,
+        "Copy an attack of any opposing Pokémon without paying its Energy cost."
+      ]
+    ],
+    "abilities": [
+      [
+        "Trade",
+        "Discard one card from your hand to draw two cards."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-77a",
+    "number": "77a",
+    "name": "Zoroark-GX",
+    "hp": 210,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Rare Ultra",
+    "attacks": [
+      [
+        "Riotous Beating",
+        "CC",
+        "20×",
+        "Deal 20 damage for each of your Pokémon in play."
+      ],
+      [
+        "Trickster-GX",
+        "DD",
+        null,
+        "Copy an attack of any opposing Pokémon without paying its Energy cost."
+      ]
+    ],
+    "abilities": [
+      [
+        "Trade",
+        "Discard one card from your hand to draw two cards."
+      ]
+    ]
+  }
+]
