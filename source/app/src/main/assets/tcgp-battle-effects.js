@@ -22798,7 +22798,7 @@
             const p=pokemonOn(foe).find(x=>x.uid===o.p);if(!eligible(p))break;const i=p.specialEnergy.findIndex(x=>x.uid===o.uid);if(i>=0)lost(foe).push(...p.specialEnergy.splice(i,1));else if(p.tool?.uid===o.uid){lost(foe).push(p.tool);p.tool=p.extraTools?.shift()||null;}else{const j=(p.extraTools||[]).findIndex(x=>x.uid===o.uid);if(j>=0)lost(foe).push(...p.extraTools.splice(j,1));}break;
           }
           if(k==='HeatFactory'){if(!res){if(ss.hand.some(x=>card(x)?.kind==='energy'&&card(x)?.subtype==='Fire'))ask({kind:'handCard',filter:{kind:'energy',subtype:'Fire'}});break;}const ref=ss.hand[act.choiceHandIndex];if(ref&&card(ref)?.kind==='energy'&&card(ref)?.subtype==='Fire'){ss.discard.push(...ss.hand.splice(act.choiceHandIndex,1));draw(3);}break;}
-          if(k==='Kahili'){draw(2);const heads=coin(ctx);log({type:'coin',heads,results:[heads]});if(heads&&ctx.trainerRef){const i=ss.discard.findIndex(x=>x.uid===ctx.trainerRef.uid);if(i>=0)ss.hand.push(...ss.discard.splice(i,1));}break;}
+          if(k==='Kahili'){const before=ss.hand.length;draw(2);const heads=effect.legendaryReturn?ss.hand.length>before&&conditionMatches({type:'stadiumInPlay',nameContains:'Legendary'},ctx):coin(ctx);if(!effect.legendaryReturn)log({type:'coin',heads,results:[heads]});if(heads&&ctx.trainerRef){const i=ss.discard.findIndex(x=>x.uid===ctx.trainerRef.uid);if(i>=0)ss.hand.push(...ss.discard.splice(i,1));}break;}
           if(k==='LifeForest'){const pool=()=>all().filter(p=>effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes('Grass')&&(p.damage>0||Object.keys(p.conditions||{}).length));if(!res){choose(ss,pool());break;}const p=selected(ctx,ss);if(pool().includes(p)){if(!healingIsBlocked(ctx.state,p,ctx.cardById))p.damage=Math.max(0,p.damage-60);clearConditions(p);}break;}
           if(k==='Lusamine'){if(foe.prizes.length===3)ss.sm8LusamineUntil=ctx.state.turnNumber+1;break;}
           if(k==='Mina'){if(!res){choose(ss,all());break;}const p=selected(ctx,ss);if(p){const i=ss.deck.findIndex(ref=>basicType(ref)==='Fairy');if(i>=0){ss.deck.splice(i,1);ctx.shuffle?.(ctx.state,ss.deck);attach(p,'Fairy');}else if((ss.energySupply||[]).includes('Fairy')){const heads=coin(ctx);log({type:'coin',reason:'Basic Energy deck search',heads,results:[heads]});if(heads){ss.energySupply.splice(ss.energySupply.indexOf('Fairy'),1);attach(p,'Fairy');}}}break;}
@@ -27049,9 +27049,10 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       case 'healSelf':if(ctx.attacker&&!(ctx.isStadium&&newMoonProtects(ctx.state,ctx.attacker,ctx.cardById))&&!healingIsBlocked(ctx.state,ctx.attacker,ctx.cardById))ctx.attacker.damage=Math.max(0,Number(ctx.attacker.damage||0)-effect.amount);break;
       case 'heal':{
         if(effect.snap99GroupRecovery){snap99DiscardGroupWithChoice(ctx,own(ctx),[],effect,{clear:true});break;}
-        const healed=[];for(const s of affected())if(!healingIsBlocked(ctx.state,s,ctx.cardById)){const before=Number(s.damage||0);s.damage=Math.max(0,before-effect.amount);if(s.damage<before){s.xy8HealedTurn=Number(ctx.state.turnNumber);healed.push(s);}}
+        const healAmount=effect.discardName?effect.amount*(1+own(ctx).discard.filter(r=>r.uid!==ctx.trainerRef?.uid&&ctx.cardById(r.cardId)?.name===effect.discardName).length):effect.amount;
+        const healed=[];for(const s of affected())if(!healingIsBlocked(ctx.state,s,ctx.cardById)){const before=Number(s.damage||0);s.damage=Math.max(0,before-healAmount);if(s.damage<before){s.xy8HealedTurn=Number(ctx.state.turnNumber);healed.push(s);}}
         if(effect.returnEnergyOnHeal)for(const p of healed){const board=energyOwner(ctx,p);for(const [t,n] of Object.entries(p.energy||{}))if(Number(n)>0)neoRecoveredEnergyToHand(ctx,board,t,Number(n));p.energy={};board.hand.push(...(p.specialEnergy||[]));p.specialEnergy=[];}
-        log({type:'heal',amount:effect.amount});if(effect.discardEnergyOnHeal)snap99DiscardGroupWithChoice(ctx,own(ctx),healed,effect,{clear:true});break;}
+        log({type:'heal',amount:healAmount});if(effect.discardEnergyOnHeal)snap99DiscardGroupWithChoice(ctx,own(ctx),healed,effect,{clear:true});break;}
       case 'selfDamage':if(ctx.attacker){
         if(effect.asCounters){ctx.attacker.damage=Number(ctx.attacker.damage||0)+Number(effect.amount||0);log({type:'damageCounters',sourceCardId:ctx.attacker.cardId,targetCardId:ctx.attacker.cardId,amount:effect.amount});break;}
         // Staraptor's printed Accelerative Dive prevents attack damage from
@@ -27630,6 +27631,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       }
       if(e.type==='sm7Rule'&&e.rule==='swsh7JudgmentSurge'){damageTarget=targets('opponentPokemon',ctx)[0]||null;damage=damageTarget?40*Number(other(ctx).prizesTaken||0):0;return;}
       if(e.type==='sm7Rule'&&e.rule==='swsh7LivePainting'){
+        if(e.pokemonTypes){const ids=new Set(String(ctx.action?.effectSelection||'').split(',').filter(Boolean)),refs=own(ctx).hand.filter(r=>ids.has(r.uid)&&ctx.cardById(r.cardId)?.kind==='pokemon');damage=30*new Set(refs.flatMap(r=>ctx.cardById(r.cardId)?.types||[])).size;ctx.state.log.push({type:'revealHand',side:ctx.side,revealedSide:ctx.side,cards:refs.map(r=>r.cardId)});return;}
         const types=new Set(String(ctx.action?.effectSelection||'').split(',').filter(Boolean)),refs=[];for(const ref of own(ctx).hand){const c=ctx.cardById(ref.cardId),t=c?.energyType||c?.subtype;if(c?.basicEnergy&&types.has(t)){refs.push(ref);types.delete(t);}}damage+=30*refs.length;ctx.state.log.push({type:'revealHand',side:ctx.side,revealedSide:ctx.side,cards:refs.map(r=>r.cardId)});return;
       }
       if(e.type==='sm7Rule'&&e.rule==='swsh7AngryFang'){damage=own(ctx).bench.filter(p=>ctx.cardById(p.cardId)?.singleStrike).reduce((n,p)=>n+Number(p.damage||0),0);return;}
@@ -31055,7 +31057,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       }
       if(e.type==='sm7Rule'&&e.rule.startsWith('sm8')){
         const k=e.rule.slice(3),ss=own(ctx),foe=other(ctx),d=ctx.defender;
-        if(k==='LavaFlow'){damage+=50*Number(ctx.action?.sm7SelectedCount||0);return;}
+        if(k==='LavaFlow'){const n=Number(e.amount??50)*Number(ctx.action?.sm7SelectedCount||0);damage=e.replaceDamage?n:damage+n;return;}
         if(k==='MindBlown'){damage=50*Number(ctx.action?.sm7SelectedCount||0);return;}
         if(k==='EnergyGaze'){ctx.state.log.push({type:'revealHand',side:ctx.side,revealedSide:ctx.foeSide,cards:foe.hand.map(x=>x.cardId)});if(foe.hand.some(x=>ctx.cardById(x.cardId)?.kind==='energy'))damage+=60;return;}
         if(k==='EmptyThreat'){damage-=30*sm8EnergyUnits(ctx.state,ctx.foeSide,d,ctx.cardById);return;}
@@ -31953,6 +31955,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(basics.length>=3)add(basics.slice(0,3));for(let i=0;i<specials.length;i++){if(basics.length>=2)add([...basics.slice(0,2),specials[i]]);for(let j=i+1;j<specials.length;j++){if(basics.length)add([basics[0],specials[i],specials[j]]);for(let k=j+1;k<specials.length;k++)add([specials[i],specials[j],specials[k]]);}}return options;
       }
       if(ctx.isAttack&&r==='swsh7LivePainting'){
+        if(effect.pokemonTypes){const refs=ss.hand.filter(r=>ctx.cardById(r.cardId)?.kind==='pokemon');return Array.from({length:2**refs.length},(_,mask)=>{const chosen=refs.filter((_,i)=>mask&(1<<i)),types=new Set(chosen.flatMap(r=>ctx.cardById(r.cardId)?.types||[]));return {effectSelection:chosen.map(r=>r.uid).join(','),choiceLabel:'Reveal '+(chosen.map(r=>ctx.cardById(r.cardId).name).join(', ')||'no Pokémon')+' — '+30*types.size+' damage'};});}
         const types=[...new Set(ss.hand.map(ref=>ctx.cardById(ref.cardId)).filter(c=>c?.basicEnergy).map(c=>c.energyType||c.subtype))];return Array.from({length:2**types.length},(_,mask)=>{const chosen=types.filter((_,i)=>mask&(1<<i));return {effectSelection:chosen.join(','),choiceLabel:'Reveal '+(chosen.join(', ')||'no Energy')+' — '+(30+30*chosen.length)+' damage'};});
       }
       if(!ctx.isAttack&&r==='swsh7Raihan')return Number(ss.lastKnockoutTurn||-99)===ctx.state.turnNumber-1&&(Object.values(ss.energyDiscard||{}).some(n=>n>0)||ss.discard.some(ref=>ctx.cardById(ref.cardId)?.basicEnergy))&&pokemonOn(ss).some(p=>!p.gymEnergyLock)?[{}]:[];
