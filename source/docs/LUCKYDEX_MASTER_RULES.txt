@@ -7373,3 +7373,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.991 — HGSS Black Star Promos complete ===
 25/25 playable, mixed-only. Nine exact reprints reuse verified HGSS-era effects, including Prime powers and empty-action guards. Recharge attaches Lightning from the Energy Zone on heads; Fermenting Liquid draws only for Energy cards attached from hand. Infinite Wind checks benched Latios and heals the entire friendly Bench; Luster Float checks friendly Latias anywhere in play. Tropical Tidal Wave discards Trainers and Stadiums on the side determined by the flip. Player/CPU pools and shared picker registered; no Expert scoring changes.
+
+=== v0.69.992 — BW Black Star Promos stage 1 ===
+49/99 issued prints enabled (BW77/BW78 unissued). Exact reprints retain separate collector identity/art and share original battle semantics; BW004/BW005 retain three-digit numbering. Dark Cloak, Rush In, Inferno Fandango, Scorching Scales, Overflow, Power Connect, Solar Revelation, Fight Song, Crystal Wall and Crystal Edge include alternate-print IDs. Mixed-only in player/CPU pools; no Expert scoring changes. Remaining 50 issued prints not yet implemented.

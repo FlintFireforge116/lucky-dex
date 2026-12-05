@@ -911,7 +911,7 @@
     if(ctx?.isAttack&&ctx?.state?.format==='classic'&&slot&&
        (Object.values(slot.energy||{}).some(n=>Number(n)>0)||(slot.specialEnergy||[]).length)){
       const holder=energyOwner(ctx,slot),side=holder===ctx.state.sides?.player?'player':holder===ctx.state.sides?.opponent?'opponent':null;
-      if(side&&side!==ctx.side&&pokemonOn(holder).some(p=>p.cardId==='bw5-48'&&!abilitiesSuppressed(ctx.state,side,p,ctx.cardById)))return true;
+      if(side&&side!==ctx.side&&pokemonOn(holder).some(p=>['bw5-48','bwp-BW92'].includes(p.cardId)&&!abilitiesSuppressed(ctx.state,side,p,ctx.cardById)))return true;
     }
 
     if(ctx.isAttack&&ctx.state?.format==='classic'&&activeStadium(ctx.state,slot,ctx.cardById)?.cardId==='SNAPFLORIO-112'&&
@@ -33370,7 +33370,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
        cardById(slot.cardId)?.types?.includes('Dragon')){
       // Altaria's Fight Song is cumulative and only increases attacks on the
       // Active (modifierAmount is used by the attack damage calculation).
-      for(const p of pokemonOn(state.sides[side]))if(p.cardId==='bw6-84'&&
+      for(const p of pokemonOn(state.sides[side]))if(['bw6-84','bwp-BW48'].includes(p.cardId)&&
         !abilitiesSuppressed(state,side,p,cardById))values.push(20);
     }
     if(state?.format==='classic'&&activeStadium(state,slot,cardById)?.cardId==='xy9-110'&&state.stadium.xy9DownSide===side){
@@ -33453,7 +33453,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     const hgss4Indigo=state.format==='classic'&&activeStadium(state,slot,cardById)?.cardId==='hgss4-86'&&cardById(slot?.cardId)?.stage==='LEGEND'?30:0;
     const bw6Cape=activeToolsOf(state,slot,cardById).some(ref=>ref.cardId==='bw6-114')?20:0;
     const bw7Gym=state.format==='classic'&&activeStadium(state,slot,cardById)?.cardId==='bw7-127'&&cardById(slot.cardId)?.types?.includes('Colorless')?20:0;
-    const bw7Wall=state.format==='classic'&&['bw7-101','bw7-145'].includes(slot.cardId)&&activeToolsOf(state,slot,cardById).some(ref=>ref.cardId==='bw7-139')?120:0;
+    const bw7Wall=state.format==='classic'&&['bw7-101','bwp-BW62','bw7-145'].includes(slot.cardId)&&activeToolsOf(state,slot,cardById).some(ref=>ref.cardId==='bw7-139')?120:0;
     const bw9Plasma=state.format==='classic'&&slot&&(cardById(slot.cardId)?.teamPlasma||activeToolsOf(state,slot,cardById).some(r=>r.cardId==='bw9-104'));
     const bw9Shade=bw9Plasma?20*pokemonOn(state.sides[side]).filter(p=>p.cardId==='bw9-64'&&!abilitiesSuppressed(state,side,p,cardById)).length:0;
     // Each unsuppressed Floette (XY Flashfire #64) gives all allied Grass
@@ -34129,7 +34129,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(state?.format==='classic'&&defenderSlot===state.sides[defenderSide]?.active&&
       Number(attackerSlot.bw7FluffyTagUntil||0)>=Number(state.turnNumber)&&
       Number(attackerSlot.bw7FluffyTagPrimedAt||0)<Number(state.turnNumber))n+=40;
-    if(state?.format==='classic'&&['bw7-103','bw7-146'].includes(attackerSlot.cardId)&&activeToolsOf(state,attackerSlot,cardById).some(ref=>ref.cardId==='bw7-138'))n+=50;
+    if(state?.format==='classic'&&['bw7-103','bwp-BW63','bw7-146'].includes(attackerSlot.cardId)&&activeToolsOf(state,attackerSlot,cardById).some(ref=>ref.cardId==='bw7-138'))n+=50;
     if(state?.format==='classic'&&n>0&&defenderSlot===state.sides?.[defenderSide]?.active&&
        activeToolsOf(state,attackerSlot,cardById).some(r=>r.cardId==='xy1-121'))n+=20;
     if(state?.format==='classic'&&n>0&&defenderSlot===state.sides?.[defenderSide]?.active){

@@ -1,0 +1,5 @@
+# Black & White Black Star Promos — Stage 1
+
+49 of 99 issued numbered prints are integrated. BW77 and BW78 were never issued. Exact reprints are deep clones of existing battle definitions with their own collector number, artwork from the repository's pinned card-art snapshot, and promo rarity. Original source cards are unchanged. BW004/BW005 keep their exceptional three-digit numbering. Sources: https://bulbapedia.bulbagarden.net/wiki/BW_Black_Star_Promos_(TCG) and linked individual card pages.
+
+Existing card-ID-specific clauses now include the applicable alternate print for Dark Cloak, Rush In, Inferno Fandango, Scorching Scales, Overflow, Power Connect, Solar Revelation, Fight Song, Crystal Wall and Crystal Edge. Mixed-only in both builders. No changes to Expert difficulty scoring. Fifty issued prints remain unregistered, including BW84 whose original Plasma Blast print is still gated. No placeholder battle definitions for remaining cards. The strict smoke audit flags inherited neoRule effects for static review; it does not prove every original mechanic fully faithful. APK compilation, artwork network delivery and autonomous CPU matches not verified here.

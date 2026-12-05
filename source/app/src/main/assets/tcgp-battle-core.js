@@ -1019,7 +1019,7 @@
     // Dark Explorers Dark Cloak covers every allied Pokémon with any Darkness
     // Energy, including a compatible Rainbow-providing Special Energy.
     if(state.format==='classic'&&slot?.cardId==='bw11-RC3'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&Number(effectiveEnergy(state,side,slot).Grass||0)>0)return 0;
-    if(state.format==='classic'&&slot&&pokemonOn(state.sides[side]).some(p=>['bw5-63','bw5-107','bw11-88'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById))&&
+    if(state.format==='classic'&&slot&&pokemonOn(state.sides[side]).some(p=>['bw5-63','bwp-BW46','bw5-107','bw11-88'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById))&&
        Number(effectiveEnergy(state,side,slot).Darkness||0)>0)return 0;
 
     if(state.format==='classic'&&slot&&pokemonOn(state.sides[side]).some(p=>p.cardId==='hgss2-4'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))&&Number(effectiveEnergy(state,side,slot).Psychic||0)>0)return 0;
@@ -2205,7 +2205,7 @@
         // BW7 once-per-turn or repeatable Abilities cannot be offered as
         // no-ops to either the human or advanced CPU.
         if(source.cardId==='bw7-31'&&!s.hand.some(r=>{const c=data.cardById(r.cardId);return c?.basicEnergy&&c.subtype==='Water';}))return;
-        if(['bw7-49','bw7-142'].includes(source.cardId)&&source===s.active)return;
+        if(['bw7-49','bwp-BW61','bw7-142'].includes(source.cardId)&&source===s.active)return;
         if(source.cardId==='bw7-63'&&!(pokemonOn(foe).length>1&&pokemonOn(foe).some(p=>Number(p.damage||0)>=10)))return;
         if(source.cardId==='bw7-68'&&Number(s.bw7LongDistanceHypnosisTurn)===Number(s.turnCount))return;
         if(source.cardId==='bw7-108'&&!s.hand.some(r=>data.cardById(r.cardId)?.kind==='pokemon'&&data.cardById(r.cardId)?.stage==='Basic'))return;
@@ -2235,7 +2235,7 @@
             const c=data.cardById(ref.cardId);return !!c?.basicEnergy&&c.energyType==='Lightning';
           }))))return;
         // Black & White Abilities cannot offer inert repeatable CPU actions.
-        if(state.format==='classic'&&source.cardId==='bw1-20'&&!s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&c.energyType==='Fire';}))return;
+        if(state.format==='classic'&&['bw1-20','bwp-BW21'].includes(source.cardId)&&!s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&c.energyType==='Fire';}))return;
         if(state.format==='classic'&&source.cardId==='bw1-57'&&!pokemonOn(s).some(p=>Number(p.damage||0)>=10&&pokemonOn(s).some(q=>q!==p&&Number(q.damage||0)+10<maxHp(state,side,q))))return;
         if(state.format==='classic'&&source.cardId==='bw1-76'&&(
           pokemonOn(s).length<2||!pokemonOn(s).some(p=>Number(p.energy?.Metal||0)>0||(p.specialEnergy||[]).some(ref=>Number((effects.attachedSpecialProvider(state,ref,data.cardById)).Metal||0)>0))))return;
@@ -2636,7 +2636,7 @@
       if(c.poison){const base=typeof c.poison==='object'?Number(c.poison.amount??10):10,amount=Math.max(0,base+effects.modifierAmount(state,side,slot,'poisonDamageBonus',data.cardById));const virus=state.format==='classic'?['player','opponent'].reduce((n,who)=>n+pokemonOn(state.sides[who]).filter(p=>p.cardId==='dp4-31'&&!effects.abilitiesSuppressed(state,who,p,data.cardById)).length,0)*10:0;const bw8Virbank=state.format==='classic'&&activeStadium(state,slot)?.cardId==='bw8-126'?20:0;const sm3MorePoison=state.format==='classic'?pokemonOn(state.sides[side==='player'?'opponent':'player']).reduce((n,p)=>n+(effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById)?0:['sm3-50','sma-SV15'].includes(p.cardId)?10:p.cardId==='swsh11-123'?20:data.cardById(p.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh1MorePoison')?20:0),0):0;slot.damage+=amount+virus+bw8Virbank+sm3MorePoison;state.log.push({type:'statusDamage',side,status:'poison',amount:amount+virus+bw8Virbank+sm3MorePoison});effects.snap99EvaluationRecord(state,side==='player'?'opponent':'player',slot,'tick',amount+virus+bw8Virbank+sm3MorePoison,'poison');}
       if(c.burn){const heatMetal=state.format==='classic'&&[side==='player'?'opponent':'player'].some(w=>pokemonOn(state.sides[w]).some(p=>['dp7-97','dpp-DP31'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,w,p,data.cardById)));const fullFlame=state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex12-74';const aura=state.format==='classic' &&['player','opponent'].some(w=>{const p=state.sides[w].active;return p?.cardId==='ex6-13'&&!effects.abilitiesSuppressed(state,w,p,data.cardById);});// BW5 Scorching Scales: four instead of two counters on the opposing
       // Burned Active between turns; independent of ordinary burn coin flips.
-      const scorch=state.format==='classic'&&pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>['bw5-22','swsh11-29'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
+      const scorch=state.format==='classic'&&pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>['bw5-22','bwp-BW40','swsh11-29'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
       const sm5FlamingFighter=state.format==='classic'&&pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>p.cardId==='sm5-23'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
       const burnDamage=Math.max(sm5FlamingFighter?60:(aura||fullFlame||scorch?40:20),Number(slot.dp2TorridDamage||0))+effects.modifierAmount(state,side,slot,'burnDamageBonus',data.cardById);slot.damage+=burnDamage;state.log.push({type:'statusDamage',side,status:'burn',amount:burnDamage});effects.snap99EvaluationRecord(state,side==='player'?'opponent':'player',slot,'tick',burnDamage,'burn');const heads=heatMetal?false:random(state)<0.5;state.log.push({type:'coin',side,heads,status:'burn',results:[heads],heatMetal});if(heads&&!(state.format==='classic'&&(activeStadium(state,slot)?.cardId==='sm75-63'||pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>p.cardId==='swsh5-30'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById))))){delete c.burn;slot.dp2TorridDamage=0;}}
       // Deep Sleep prevents only this Snorlax's normal Sleep recovery while its Ability functions.
@@ -3587,7 +3587,7 @@
           const hgss3SpaceVirus=awardsPrize&&cause==='attack'&&eventSource?.attack&&
             ['hgss3-89','hgss3-90'].includes(attacker?.cardId)&&eventSource.uid===attacker?.uid&&
             !effects.abilitiesSuppressed(state,foeSide,attacker,data.cardById)?1:0;
-          const bw8Overflow=awardsPrize&&cause==='attack'&&eventSource?.attack&&attacker&&['bw8-108','bw8-134','bw11-102'].includes(attacker.cardId)&&eventSource.uid===attacker.uid&&!effects.abilitiesSuppressed(state,foeSide,attacker,data.cardById)?1:0;
+          const bw8Overflow=awardsPrize&&cause==='attack'&&eventSource?.attack&&attacker&&['bw8-108','bwp-BW83','bw8-134','bw11-102'].includes(attacker.cardId)&&eventSource.uid===attacker.uid&&!effects.abilitiesSuppressed(state,foeSide,attacker,data.cardById)?1:0;
           // Roaring Skies Δ Plus is a separate Prize for a KO caused by actual
           // damage from this attack (including a selected Bench target).
           // It must not reward poison, an effect KO, or an unrelated old hit.
@@ -5286,8 +5286,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(state.format==='classic'&&attackerCard.id==='neo1-38'&&attack.name==='Floodlight'&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))damage+=10*Number(attacker.energy?.Water||0);
         if(state.format==='classic'&&attackerCard.id==='dp3-3'&&foe.prizes.length<=3&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))damage+=50;
         if(state.format==='classic'&&isActive&&(attackerCard.teamPlasma||activeToolsOf(state,attacker).some(r=>r.cardId==='bw9-104'))&&
-           !['bw9-53','bw9-111'].includes(attacker.cardId)){
-          const deoxys=pokemonOn(s).filter(p=>['bw9-53','bw9-111'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById)).length;
+           !['bw9-53','bwp-BW82','bw9-111'].includes(attacker.cardId)){
+          const deoxys=pokemonOn(s).filter(p=>['bw9-53','bwp-BW82','bw9-111'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById)).length;
           damage+=10*deoxys;
         }
         damage+=effects.modifierAmount(state,side,attacker,'attackDamage',data.cardById)+effects.modifierAmount(state,side,attacker,'attackDamageAllTargets',data.cardById)+effects.attackSpecificBonus(attacker,attack.name,state.turnNumber);for(const boost of attacker.nextAttackBonuses||[])if(Number(boost.turn)===state.turnNumber&&(boost.attackName===attack.name||boost.attackName==='*'))damage+=Number(boost.amount||0);}
