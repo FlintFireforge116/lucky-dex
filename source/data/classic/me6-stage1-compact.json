@@ -826,6 +826,51 @@
     "imageLarge": "delta-reign-cards/me06-022_torkoal.webp"
   },
   {
+    "id": "me6-23",
+    "number": "23",
+    "name": "Heat Rotom ex",
+    "kind": "pokemon",
+    "hp": 190,
+    "types": [
+      "Fire"
+    ],
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rewarm",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Basic Fire Energy card in your discard pile. Then, shuffle those cards into your deck."
+      },
+      {
+        "name": "Strong Flare",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-023_heat_rotom_ex.webp",
+    "imageLarge": "delta-reign-cards/me06-023_heat_rotom_ex.webp"
+  },
+  {
     "id": "me6-24",
     "number": "24",
     "name": "Heatmor",
@@ -1146,6 +1191,50 @@
     "imageLarge": "delta-reign-cards/me06-032_jolteon.webp"
   },
   {
+    "id": "me6-33",
+    "number": "33",
+    "name": "Raikou ex",
+    "kind": "pokemon",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thunder-Clad",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Power Rush",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-033_raikou_ex.webp",
+    "imageLarge": "delta-reign-cards/me06-033_raikou_ex.webp"
+  },
+  {
     "id": "me6-34",
     "number": "34",
     "name": "Rotom",
@@ -1178,6 +1267,47 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-034_rotom.webp",
     "imageLarge": "delta-reign-cards/me06-034_rotom.webp"
+  },
+  {
+    "id": "me6-35",
+    "number": "35",
+    "name": "Thundurus",
+    "kind": "pokemon",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thunderous Edge",
+        "cost": [
+          "Lightning",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "90",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incarnate Solidarity",
+        "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-035_thundurus.webp",
+    "imageLarge": "delta-reign-cards/me06-035_thundurus.webp"
   },
   {
     "id": "me6-36",
@@ -1513,6 +1643,41 @@
     "imageLarge": "delta-reign-cards/me06-044_hypno.webp"
   },
   {
+    "id": "me6-45",
+    "number": "45",
+    "name": "Giratina",
+    "kind": "pokemon",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Chaos Crawler",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": "120",
+        "text": "During your opponent's next turn, prevent all damage from attacks done to this Pokémon. If 1 of your Pokémon used Chaos Crawler during your last turn, this attack can't be used."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-045_giratina.webp",
+    "imageLarge": "delta-reign-cards/me06-045_giratina.webp"
+  },
+  {
     "id": "me6-46",
     "number": "46",
     "name": "Golett",
@@ -1545,6 +1710,48 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-046_golett.webp",
     "imageLarge": "delta-reign-cards/me06-046_golett.webp"
+  },
+  {
+    "id": "me6-48",
+    "number": "48",
+    "name": "Enamorus",
+    "kind": "pokemon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rising Heart",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incarnate Solidarity",
+        "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-048_enamorus.webp",
+    "imageLarge": "delta-reign-cards/me06-048_enamorus.webp"
   },
   {
     "id": "me6-49",
@@ -1736,6 +1943,47 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-053_groudon.webp",
     "imageLarge": "delta-reign-cards/me06-053_groudon.webp"
+  },
+  {
+    "id": "me6-54",
+    "number": "54",
+    "name": "Landorus",
+    "kind": "pokemon",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gaia Crush",
+        "cost": [
+          "Fighting",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "110",
+        "text": "Discard a Stadium in play."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incarnate Solidarity",
+        "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-054_landorus.webp",
+    "imageLarge": "delta-reign-cards/me06-054_landorus.webp"
   },
   {
     "id": "me6-55",
@@ -2528,6 +2776,47 @@
     "imageLarge": "delta-reign-cards/me06-074_hakamo_o.webp"
   },
   {
+    "id": "me6-75",
+    "number": "75",
+    "name": "Kommo-o",
+    "kind": "pokemon",
+    "hp": 160,
+    "types": [
+      "Dragon"
+    ],
+    "subtypes": [
+      "Stage 2"
+    ],
+    "rarity": "Rare",
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Hakamo-o",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": [
+          "Lightning",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Beat Scales",
+        "text": "Once during your turn, you may use this Ability. Look at the top 6 cards of your deck and attach any number of Basic Energy cards you find there to your Dragon Pokémon in any way you like. Shuffle the other cards back into your deck.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-075_kommo_o.webp",
+    "imageLarge": "delta-reign-cards/me06-075_kommo_o.webp"
+  },
+  {
     "id": "me6-76",
     "number": "76",
     "name": "Cyclizar",
@@ -2647,6 +2936,45 @@
     "imageLarge": "delta-reign-cards/me06-078_eevee.webp"
   },
   {
+    "id": "me6-79",
+    "number": "79",
+    "name": "Delibird",
+    "kind": "pokemon",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "10",
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energizing Present",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Look at the top 6 cards of your deck, reveal an Energy card you find there, and put it into your hand. Shuffle the other cards and put them on the bottom of your deck.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-079_delibird.webp",
+    "imageLarge": "delta-reign-cards/me06-079_delibird.webp"
+  },
+  {
     "id": "me6-80",
     "number": "80",
     "name": "Azurill",
@@ -2758,6 +3086,90 @@
     ],
     "image": "delta-reign-cards/me06-082_altaria.webp",
     "imageLarge": "delta-reign-cards/me06-082_altaria.webp"
+  },
+  {
+    "id": "me6-84",
+    "number": "84",
+    "name": "Mega Rayquaza ex",
+    "kind": "pokemon",
+    "hp": 280,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Storm Emerald",
+        "cost": [
+          "Fire",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ruler's Roar",
+        "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-084_mega_rayquaza_ex.webp",
+    "imageLarge": "delta-reign-cards/me06-084_mega_rayquaza_ex.webp"
+  },
+  {
+    "id": "me6-85",
+    "number": "85",
+    "name": "Tornadus",
+    "kind": "pokemon",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Uncommon",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Dive",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "70",
+        "text": "You may draw cards until you have 6 cards in your hand."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incarnate Solidarity",
+        "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-085_tornadus.webp",
+    "imageLarge": "delta-reign-cards/me06-085_tornadus.webp"
   },
   {
     "id": "me6-86",
@@ -3114,6 +3526,48 @@
     "imageLarge": "delta-reign-cards/me06-109_pincurchin_ir.webp"
   },
   {
+    "id": "me6-110",
+    "number": "110",
+    "name": "Enamorus",
+    "kind": "pokemon",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rising Heart",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Incarnate Solidarity",
+        "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-110_enamorus_ir.webp",
+    "imageLarge": "delta-reign-cards/me06-110_enamorus_ir.webp"
+  },
+  {
     "id": "me6-111",
     "number": "111",
     "name": "Groudon",
@@ -3390,6 +3844,51 @@
     "imageLarge": "delta-reign-cards/me06-118_mega_golisopod_ex_ur.webp"
   },
   {
+    "id": "me6-119",
+    "number": "119",
+    "name": "Heat Rotom ex",
+    "kind": "pokemon",
+    "hp": 190,
+    "types": [
+      "Fire"
+    ],
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rewarm",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "30×",
+        "text": "This attack does 30 damage for each Basic Fire Energy card in your discard pile. Then, shuffle those cards into your deck."
+      },
+      {
+        "name": "Strong Flare",
+        "cost": [
+          "Fire",
+          "Fire",
+          "Colorless"
+        ],
+        "damage": "170",
+        "text": "Discard 2 Energy from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-119_heat_rotom_ex_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-119_heat_rotom_ex_ur.webp"
+  },
+  {
     "id": "me6-120",
     "number": "120",
     "name": "Wishiwashi ex",
@@ -3430,6 +3929,50 @@
     ],
     "image": "delta-reign-cards/me06-120_wishiwashi_ex_ur.webp",
     "imageLarge": "delta-reign-cards/me06-120_wishiwashi_ex_ur.webp"
+  },
+  {
+    "id": "me6-121",
+    "number": "121",
+    "name": "Raikou ex",
+    "kind": "pokemon",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thunder-Clad",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Power Rush",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-121_raikou_ex_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-121_raikou_ex_ur.webp"
   },
   {
     "id": "me6-123",
@@ -3645,6 +4188,93 @@
     "imageLarge": "delta-reign-cards/me06-135_mega_golisopod_ex_sir.webp"
   },
   {
+    "id": "me6-136",
+    "number": "136",
+    "name": "Raikou ex",
+    "kind": "pokemon",
+    "hp": 200,
+    "types": [
+      "Lightning"
+    ],
+    "subtypes": [
+      "Basic",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thunder-Clad",
+        "cost": [
+          "Lightning"
+        ],
+        "damage": "",
+        "text": "If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck."
+      },
+      {
+        "name": "Power Rush",
+        "cost": [
+          "Lightning",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "200",
+        "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-136_raikou_ex_sir.webp",
+    "imageLarge": "delta-reign-cards/me06-136_raikou_ex_sir.webp"
+  },
+  {
+    "id": "me6-138",
+    "number": "138",
+    "name": "Mega Rayquaza ex",
+    "kind": "pokemon",
+    "hp": 280,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Storm Emerald",
+        "cost": [
+          "Fire",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ruler's Roar",
+        "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-138_mega_rayquaza_ex_sir.webp",
+    "imageLarge": "delta-reign-cards/me06-138_mega_rayquaza_ex_sir.webp"
+  },
+  {
     "id": "me6-139",
     "number": "139",
     "name": "Aarune",
@@ -3660,5 +4290,48 @@
     "imageLarge": "delta-reign-cards/me06-139_aarune_sir.webp",
     "attacks": [],
     "abilities": []
+  },
+  {
+    "id": "me6-141",
+    "number": "141",
+    "name": "Mega Rayquaza ex",
+    "kind": "pokemon",
+    "hp": 280,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Basic",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Mega Hyper Rare",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Storm Emerald",
+        "cost": [
+          "Fire",
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": "50×",
+        "text": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ruler's Roar",
+        "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-141_mega_rayquaza_ex_mhr.webp",
+    "imageLarge": "delta-reign-cards/me06-141_mega_rayquaza_ex_mhr.webp"
   }
 ]

@@ -593,7 +593,7 @@
       case 'swsh11VstarUsed':return !!own(ctx).vstarPowerUsed;
       case 'swsh12OpponentRemainingHpAtMost':return !!d&&Math.max(0,(ctx.maxHp?ctx.maxHp(ctx.foeSide,d):maxHp(ctx.state,ctx.foeSide,d,ctx.cardById))-Number(d.damage||0))<=Number(c.amount);
       case 'swsh12LastAttack':return Number(own(ctx).lastAttackTurn)===Number(ctx.state.turnNumber)-2&&own(ctx).lastAttackName===c.attack&&ctx.cardById(own(ctx).lastAttackCardId)?.name===c.name;
-      case 'swsh12NoCavernTackle':return !(own(ctx).lastAttackName==='Cavern Tackle'&&Number(own(ctx).lastAttackTurn)===Number(ctx.state.turnNumber)-2);
+      case 'swsh12NoCavernTackle':return !(own(ctx).lastAttackName===(c.attackName||'Cavern Tackle')&&Number(own(ctx).lastAttackTurn)===Number(ctx.state.turnNumber)-2);
       case 'swsh12OpponentVstarUsed':return !!other(ctx).vstarPowerUsed;
       case 'swsh10OpponentDamageExact':return Number(d?.damage||0)===Number(c.amount||0);
       case 'swsh10OpponentHandAtLeast':return other(ctx).hand.length>=Number(c.amount||0);
