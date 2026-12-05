@@ -7394,3 +7394,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.998 — XY Black Star Promos stage 4 ===
 57/216 playable. Five Mega-EX families (Blaziken, Swampert, Absol, Garchomp, Salamence) plus two Spirit Links. Mud Flood uses four coin flips to sample Energy Zone and returns all sampled Energy. Savage Wind discards chosen basic Fire count only. Strongarm Impact optional symmetric mill; Beastly Fang historical EX only. Mixed-only policy unchanged.
+
+=== v0.69.999 — XY Black Star Promos stage 5 ===
+65/216 playable; all eight promo BREAK upgrades enabled with existing previous-stage inheritance. Cosmic Circle moves Psychic-providing Energy; Turbo Flame selects one Bench target for two basic Energy from discard. Right Back at You reflects actual attack damage even on KO; Silent Bite optionally paralyzes and shuffles the full stack with attachments; Wings of Disaster ignores matchup and removes opposing Tools. Mixed-only unchanged.

@@ -582,6 +582,22 @@ XYP_CARDS.push(
  xypEx(170,'Salamence-EX',180,'Dragon',2,'Fairy',null,[wpAttack('Beastly Fang','RCC',10,xypRule('xypBeastlyFang'),'Add 50 per opposing historical Pokémon-EX.','10+'),wpAttack('Dragon Strike','RWCC',130,{type:'lock',action:'attack',target:'self',duration:'nextOwnTurn',attackName:'Dragon Strike'},'Cannot use Dragon Strike next turn.')]),
  xypEx(171,'M Salamence-EX',230,'Dragon',1,'Fairy',null,[wpAttack('Savage Wind','RWCC',100,xypRule('xypSavageWind'),'Discard any number of attached basic Fire Energy; add 40 per discarded Energy.','100+')],'Salamence-EX'),xypLink(172,'Salamence')
 );
+// XY promotional BREAK upgrades inherit the actual previous evolution.
+Object.assign(xypMegaArt,{"XY134":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY134-empoleon_break-1-e1629209890706.jpg","XY135":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY135-beheeyem_break-1-e1629209879545.jpg","XY136":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY136-noctowl_break-1-e1629209865735.jpg","XY154":"https://pkmncards.com/wp-content/uploads/ho-oh-break-xy-promos-xy154.jpg","XY155":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY155-wobbuffet_break.jpg","XY180":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY180-arcanine_break.jpg","XY181":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY181-crobat_break.jpg","XY182":"https://pkmncards.com/wp-content/uploads/en_US-Promo_XY-XY182-mandibuzz_break.jpg"});
+const xypBreak=(n,parent,hp,type,attack,roles=[])=>{
+ const c=wpPkm(parent+' BREAK',hp,type,0,null,null,[attack],parent),types=[...new Set([...attack.cost].map(x=>({...WP_TYPES,Y:'Fairy'})[x]).filter(Boolean))];
+ return xypPrint(n,{...c,stage:'BREAK',tags:['pokemon-break'],breakEvolution:true,upgradeInheritance:'previous',weaknesses:[],resistances:[],deckMeta:{roles,synergy:roles,energyTypes:types,preferredEnergyTypes:types,preferredPartners:[parent],inflicts:[],payoffs:[]}});
+};
+XYP_CARDS.push(
+ xypBreak(134,'Empoleon',170,'Water',wpAttack("Emperor's Command",'WC',0,{type:'fieldCountDamage',side:'opponent',amount:30,mode:'replace'},'30 damage for each opposing Pokémon in play.','30×')),
+ xypBreak(135,'Beheeyem',130,'Psychic',wpAttack('Cosmic Circle','PPP',100,{type:'redistributeEnergy',allowedEnergyTypes:['Psychic'],includeSpecialEnergy:true,optional:true},'Move any amount of attached Psychic Energy among your Pokémon.'),['energy-ramp']),
+ xypBreak(136,'Noctowl',130,'Colorless',wpAttack('Night Scan','CCC',60,xypSequence({type:'filteredHandCountDamage',side:'opponent',filter:{kind:'trainer'},amount:30},{type:'revealHand',side:'opponent'}),'Reveal the opposing hand; add 30 per Trainer.','60+')),
+ xypBreak(154,'Ho-Oh',150,'Fire',wpAttack('Shining Flame','RRCC',160,{type:'lock',action:'attack',target:'self',duration:'nextOwnTurn',attackName:'Shining Flame'},'Cannot use Shining Flame next turn.')),
+ xypBreak(155,'Wobbuffet',140,'Psychic',wpAttack('Right Back at You','PC',0,xypSequence(wpDiscardAll,{type:'retaliateDamage',target:'self',amount:0,reflectActual:true,duration:'opponentTurn',sm10Counters:true}),'Discard all attached Energy; reflect incoming attack damage as counters next opposing turn, even on KO.'),['control']),
+ xypBreak(180,'Arcanine',160,'Fire',wpAttack('Turbo Flame','RC',80,xypRule('xypTurboFlame'),'Attach two basic Energy from discard to one of your Benched Pokémon.'),['energy-ramp']),
+ xypBreak(181,'Crobat',160,'Psychic',wpAttack('Silent Bite','CCC',60,{type:'chooseOption',options:[{label:'Keep Crobat in play',effect:{type:'noop'}},{label:'Paralyze and shuffle Crobat into deck',effect:xypSequence(wpStatus('paralysis'),{type:'shuffleIntoDeck',target:'self',includeAttached:true})}]},'Optionally Paralyze the opposing Active and shuffle this Pokémon and attached cards into your deck.'),['status']),
+ xypBreak(182,'Mandibuzz',140,'Darkness',wpAttack('Wings of Disaster','C',20,xypSequence({type:'damageRule',ignoreWeakness:true,ignoreResistance:true},{type:'benchDamage',side:'opponent',all:true,amount:20,ignoreWeaknessResistance:true},{type:'discardTool',target:'opponentAll',amount:'all'}),'20 damage to each opposing Pokémon without Weakness or Resistance; discard all opposing Tools.',''),['control'])
+);
 const XYP_SET=Object.freeze({id:'xyp',name:'XY Black Star Promos',series:'XY',releaseDate:'2013-11-08',cardCount:XYP_CARDS.length,printedTotal:216,complete:false,mixedOnly:true});
 CARDS.push(...XYP_CARDS);
 
