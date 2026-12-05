@@ -263,5 +263,47 @@
       "id": "g1-83",
       "origin": "printed g1 rules; shared descriptors"
     }
+  ],
+  "stage3": [
+    {
+      "id": "g1-3",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-4",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-10",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-20",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-24",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-32",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-42",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-51",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-58",
+      "origin": "printed g1 rules; shared descriptors"
+    },
+    {
+      "id": "g1-RC5",
+      "origin": "printed g1 rules; shared descriptors"
+    }
   ]
 }

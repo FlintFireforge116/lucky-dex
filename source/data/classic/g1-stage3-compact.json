@@ -1,0 +1,278 @@
+[
+  {
+    "id": "g1-3",
+    "origin": null,
+    "name": "Caterpie",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 40,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Bug Bite",
+        "G",
+        "10",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-4",
+    "origin": null,
+    "name": "Metapod",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Caterpie",
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Harden",
+        "CC",
+        null,
+        "During your opponent's next turn, if this Pokémon would be damaged by an attack, prevent that attack's damage done to this Pokémon if that damage is 60 or less."
+      ]
+    ]
+  },
+  {
+    "id": "g1-10",
+    "origin": null,
+    "name": "Leafeon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 170,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Leaf Blade",
+        "GC",
+        "30+",
+        "Flip a coin. If heads, this attack does 30 more damage."
+      ],
+      [
+        "Nature's Breath",
+        "GGC",
+        "90+",
+        "If there is any Stadium card in play, this attack does 30 more damage and heal 30 damage from this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-20",
+    "origin": null,
+    "name": "Cloyster",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Shellder",
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "attacks": [
+      [
+        "Clamp Crush",
+        "WC",
+        "30",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed and discard an Energy attached to that Pokémon."
+      ],
+      [
+        "Spike Cannon",
+        "WWC",
+        "30×",
+        "Flip 5 coins. This attack does 30 damage times the number of heads."
+      ]
+    ]
+  },
+  {
+    "id": "g1-24",
+    "origin": null,
+    "name": "Vaporeon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "attacks": [
+      [
+        "Bubble Drain",
+        "WC",
+        "30",
+        "Heal 30 damage from this Pokémon."
+      ],
+      [
+        "Deep Squall",
+        "WWC",
+        "130-",
+        "This attack does 130 damage minus 10 damage for each damage counter on this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-32",
+    "origin": null,
+    "name": "Slowpoke",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Spacing Out",
+        "C",
+        null,
+        "Flip a coin. If heads, heal 10 damage from this Pokémon."
+      ],
+      [
+        "Scavenge",
+        "PP",
+        null,
+        "Discard a Psychic Energy attached to this Pokémon. If you do, put an Item card from your discard pile into your hand."
+      ]
+    ]
+  },
+  {
+    "id": "g1-42",
+    "origin": null,
+    "name": "Machamp",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Stage 2",
+    "evolvesFrom": "Machoke",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Machamp Crush",
+        "FFF",
+        "80",
+        "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 40 (before applying Weakness and Resistance)."
+      ]
+    ]
+  },
+  {
+    "id": "g1-51",
+    "origin": null,
+    "name": "Clefable",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Fairy"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Clefairy",
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "attacks": [
+      [
+        "Follow Me",
+        "C",
+        null,
+        "Switch 1 of your opponent's Benched Pokémon with your opponent's Active Pokémon."
+      ],
+      [
+        "Moonblast",
+        "YC",
+        "30",
+        "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 30 (before applying Weakness and Resistance)."
+      ]
+    ]
+  },
+  {
+    "id": "g1-58",
+    "origin": null,
+    "name": "Snorlax",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "resistance": null,
+    "attacks": [
+      [
+        "Sleepy Press",
+        "CCCC",
+        "120",
+        "Heal 20 damage from this Pokémon. This Pokémon is now Asleep."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC5",
+    "origin": null,
+    "name": "Charizard",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 160,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 2",
+    "evolvesFrom": "Charmeleon",
+    "retreat": 3,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Recall",
+        "C",
+        null,
+        "Choose 1 of this Pokémon's attacks from its previous Evolutions and use it as this attack."
+      ],
+      [
+        "Combustion Blast",
+        "RRCC",
+        "130",
+        "This Pokémon can't use Combustion Blast during your next turn."
+      ]
+    ]
+  }
+]
