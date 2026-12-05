@@ -1,0 +1,839 @@
+[
+  {
+    "id": "g1-1",
+    "origin": null,
+    "name": "Venusaur-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 180,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Frog Hop",
+        "GCC",
+        "40+",
+        "Flip a coin. If heads, this attack does 40 more damage."
+      ],
+      [
+        "Poison Impact",
+        "GGCC",
+        "80",
+        "Your opponent's Active Pokémon is now Asleep and Poisoned."
+      ]
+    ]
+  },
+  {
+    "id": "g1-2",
+    "origin": null,
+    "name": "M Venusaur-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 230,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Venusaur-EX",
+    "retreat": 4,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Bloom Buster",
+        "GGCC",
+        "130",
+        "Flip a coin. If heads, this attack does 30 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ]
+  },
+  {
+    "id": "g1-11",
+    "origin": null,
+    "name": "Charizard-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Flame Cloak",
+        "RC",
+        "30",
+        "Attach a Fire Energy card from your discard pile to this Pokémon."
+      ],
+      [
+        "Burning Breath",
+        "RRCC",
+        "80+",
+        "Flip 2 coins. This attack does 40 more damage for each heads."
+      ]
+    ]
+  },
+  {
+    "id": "g1-12",
+    "origin": null,
+    "name": "M Charizard-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 220,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Charizard-EX",
+    "retreat": 3,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Heat Typhoon",
+        "RCCC",
+        "100+",
+        "Flip a coin for each Fire Energy attached to this Pokémon. This attack does 50 more damage for each heads."
+      ]
+    ]
+  },
+  {
+    "id": "g1-17",
+    "origin": null,
+    "name": "Blastoise-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "attacks": [
+      [
+        "Hyper Whirlpool",
+        "WCC",
+        "60",
+        "Flip a coin. If heads, discard an Energy attached to your opponent's Active Pokémon."
+      ],
+      [
+        "Hydro Press",
+        "WWCC",
+        "100",
+        "This attack does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      ]
+    ]
+  },
+  {
+    "id": "g1-18",
+    "origin": null,
+    "name": "M Blastoise-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 220,
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Blastoise-EX",
+    "retreat": 3,
+    "weakness": "Grass",
+    "resistance": null,
+    "attacks": [
+      [
+        "Dread Launcher",
+        "WWCC",
+        "180",
+        "Flip a coin. If tails, discard 2 Water Energy attached to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-27",
+    "origin": null,
+    "name": "Raichu",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Pikachu",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "attacks": [
+      [
+        "Circle Circuit",
+        "CC",
+        "20×",
+        "This attack does 20 damage times the number of Pokémon on your Bench."
+      ],
+      [
+        "Thunderbolt",
+        "LLC",
+        "100",
+        "Discard all Energy attached to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-28",
+    "origin": null,
+    "name": "Jolteon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 160,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "attacks": [
+      [
+        "Swift",
+        "L",
+        "30",
+        "This attack's damage isn't affected by Weakness, Resistance, or any other effects on your opponent's Active Pokémon."
+      ],
+      [
+        "Flash Ray",
+        "LCC",
+        "70",
+        "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-28a",
+    "origin": "g1-28",
+    "name": "Jolteon-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Ultra",
+    "hp": 160,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "attacks": [
+      [
+        "Swift",
+        "L",
+        "30",
+        "This attack's damage isn't affected by Weakness, Resistance, or any other effects on your opponent's Active Pokémon."
+      ],
+      [
+        "Flash Ray",
+        "LCC",
+        "70",
+        "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-46",
+    "origin": null,
+    "name": "Golem-EX",
+    "kind": "pokemon",
+    "rarity": "Rare Holo EX",
+    "hp": 180,
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Grass",
+    "resistance": null,
+    "attacks": [
+      [
+        "Boulder Crush",
+        "FFC",
+        "80",
+        ""
+      ],
+      [
+        "Megaton Fall",
+        "FFFC",
+        "180",
+        "This Pokémon does 60 damage to itself."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC1",
+    "origin": null,
+    "name": "Chikorita",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Run Around",
+        "C",
+        null,
+        "Switch this Pokémon with 1 of your Benched Pokémon."
+      ],
+      [
+        "Vine Whip",
+        "GC",
+        "20",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC2",
+    "origin": null,
+    "name": "Shroomish",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "resistance": null,
+    "attacks": [
+      [
+        "Worry Seed",
+        "G",
+        "10",
+        "Flip a coin. If heads, your opponent's Active Pokémon is now Confused."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC3",
+    "origin": null,
+    "name": "Charmander",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Playful",
+        "RC",
+        "20×",
+        "Flip a coin. If heads, this attack does 20 damage times the number of damage counters on this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC4",
+    "origin": null,
+    "name": "Charmeleon",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Charmander",
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "attacks": [
+      [
+        "Call for Support",
+        "C",
+        null,
+        "Search your deck for a Supporter card, reveal it, and put it into your hand. Shuffle your deck afterward."
+      ],
+      [
+        "Slash",
+        "RRC",
+        "80",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC7",
+    "origin": null,
+    "name": "Snorunt",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": null,
+    "attacks": [
+      [
+        "Icy Snow",
+        "C",
+        "10",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC9",
+    "origin": "g1-27",
+    "name": "Raichu",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Pikachu",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "attacks": [
+      [
+        "Circle Circuit",
+        "CC",
+        "20×",
+        "This attack does 20 damage times the number of Pokémon on your Bench."
+      ],
+      [
+        "Thunderbolt",
+        "LLC",
+        "100",
+        "Discard all Energy attached to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC10",
+    "origin": null,
+    "name": "Dedenne",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "attacks": [
+      [
+        "Rest",
+        "C",
+        null,
+        "Heal 30 damage from this Pokémon. This Pokémon is now Asleep."
+      ],
+      [
+        "Pachi",
+        "L",
+        "10+",
+        "Flip a coin. If heads, this attack does 20 more damage."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC12",
+    "origin": null,
+    "name": "Gulpin",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Starvin'",
+        "CC",
+        "30",
+        "Flip a coin. If tails, this attack does nothing."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC13",
+    "origin": null,
+    "name": "Jirachi",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Wish",
+        "P",
+        null,
+        "Search your deck for a card and put it into your hand. Shuffle your deck afterward."
+      ],
+      [
+        "Heart Sign",
+        "PCC",
+        "50",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC14",
+    "origin": null,
+    "name": "Espurr",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "resistance": null,
+    "attacks": [
+      [
+        "Twinkle",
+        "P",
+        null,
+        "Your opponent's Active Pokémon is now Asleep."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC20",
+    "origin": null,
+    "name": "Slurpuff",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Fairy"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Swirlix",
+    "retreat": 2,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "attacks": [
+      [
+        "Lap Up",
+        "Y",
+        null,
+        "Draw 3 cards."
+      ],
+      [
+        "Fairy Wind",
+        "CCC",
+        "40",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC24",
+    "origin": null,
+    "name": "Altaria",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 1",
+    "evolvesFrom": "Swablu",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "attacks": [
+      [
+        "Flap",
+        "C",
+        "20",
+        ""
+      ],
+      [
+        "Fairy Friend",
+        "CC",
+        "30+",
+        "If you have any Fairy Pokémon on your Bench, this attack does 30 more damage."
+      ]
+    ]
+  },
+  {
+    "id": "g1-RC25",
+    "origin": null,
+    "name": "Fletchling",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "hp": 40,
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": "Fighting",
+    "attacks": [
+      [
+        "Warble",
+        "C",
+        null,
+        "Search your deck for up to 2 Fletchling, reveal them, and put them into your hand. Shuffle your deck afterward."
+      ]
+    ]
+  },
+  {
+    "id": "g1-59",
+    "origin": null,
+    "name": "Clemont",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Search your deck for up to 4 Lightning Energy cards, reveal them, and put them into your hand. Shuffle your deck afterward.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-60",
+    "origin": "bw2-92",
+    "name": "Crushing Hammer",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Flip a coin. If heads, discard an Energy attached to 1 of your opponent's Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-61",
+    "origin": "bw1-94",
+    "name": "Energy Switch",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Move a basic Energy from 1 of your Pokémon to another of your Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-63",
+    "origin": null,
+    "name": "Imakuni?",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Your Active Pokémon is now Confused.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-64",
+    "origin": "xy12-79",
+    "name": "Maintenance",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Shuffle 2 cards from your hand into your deck. (If you can't shuffle 2 cards into your deck, you can't play this card.) Then, draw a card.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-65",
+    "origin": null,
+    "name": "Max Revive",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Put a Pokémon from your discard pile on top of your deck.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-67",
+    "origin": "bw1-97",
+    "name": "Poké Ball",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Shuffle your deck afterward.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-68",
+    "origin": "sm115-64",
+    "name": "Pokémon Center Lady",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "attacks": [],
+    "text": "Heal 60 damage and remove all Special Conditions from 1 of your Pokémon.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-69",
+    "origin": "xy10-107",
+    "name": "Pokémon Fan Club",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Search your deck for up to 2 Basic Pokémon, reveal them, and put them into your hand. Shuffle your deck afterward.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-70",
+    "origin": null,
+    "name": "Revitalizer",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Put 2 Grass Pokémon from your discard pile into your hand.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-71",
+    "origin": null,
+    "name": "Red Card",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Your opponent shuffles his or her hand into his or her deck and draws 4 cards.\nYou may play as many Item cards as you like during your turn (before your attack)."
+  },
+  {
+    "id": "g1-72",
+    "origin": "xy10-111",
+    "name": "Shauna",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Shuffle your hand into your deck. Then, draw 5 cards.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-73",
+    "origin": null,
+    "name": "Team Flare Grunt",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Discard an Energy attached to your opponent's Active Pokémon.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-73a",
+    "origin": "g1-73",
+    "name": "Team Flare Grunt",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "text": "Discard an Energy attached to your opponent's Active Pokémon.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-RC27",
+    "origin": null,
+    "name": "Wally",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "text": "Search your deck for a card that evolves from 1 of your Pokémon (excluding Pokémon-EX) and put it onto that Pokémon. (This counts as evolving that Pokémon.) Shuffle your deck afterward. You can use this card during your first turn or on a Pokémon that was put into play this turn.\nYou may play only 1 Supporter card during your turn (before your attack)."
+  },
+  {
+    "id": "g1-74",
+    "origin": "base4-124",
+    "name": "Double Colorless Energy",
+    "kind": "energy",
+    "rarity": "Uncommon",
+    "text": "Double Colorless Energy provides ColorlessColorless Energy."
+  },
+  {
+    "id": "g1-75",
+    "origin": null,
+    "name": "Grass Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Grass Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-76",
+    "origin": null,
+    "name": "Fire Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Fire Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-77",
+    "origin": null,
+    "name": "Water Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Water Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-78",
+    "origin": null,
+    "name": "Lightning Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Lightning Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-79",
+    "origin": null,
+    "name": "Psychic Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Psychic Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-80",
+    "origin": null,
+    "name": "Fighting Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Fighting Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-81",
+    "origin": null,
+    "name": "Darkness Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Darkness Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-82",
+    "origin": null,
+    "name": "Metal Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Metal Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  },
+  {
+    "id": "g1-83",
+    "origin": null,
+    "name": "Fairy Energy",
+    "kind": "energy",
+    "rarity": "Common",
+    "text": "Provides 1 Fairy Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards."
+  }
+]
