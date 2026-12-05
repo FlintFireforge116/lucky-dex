@@ -725,6 +725,14 @@
     if(state.format==='classic'&&event==='benched'&&state.activeSide===side&&onlySource&&ss.bench.includes(onlySource)&&data.cardById(onlySource.cardId)?.stage==='Basic'&&activeStadium(state,onlySource)?.cardId==='me1-127'&&!effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Darkness')){
       onlySource.damage=Number(onlySource.damage||0)+20;onlySource.me1RuinsTurn=state.turnNumber;state.log.push({type:'stadiumDamage',side,cardId:onlySource.cardId,stadium:'me1-127',amount:20});
     }
+    if(state.format==='classic'&&event==='evolved'&&onlySource&&state.activeSide===side){
+      const queue=state.wpChainQueue||(state.wpChainQueue=[]);
+      for(const p of pokemonOn(ss))if(p!==onlySource&&p.cardId==='basep-11'&&!queue.some(q=>q.uid===p.uid)&&!['sleep','confusion','paralysis'].some(k=>p.conditions?.[k])&&!effects.abilitiesSuppressed(state,side,p,data.cardById))queue.push({side,uid:p.uid});
+    }
+    if(state.format==='classic'&&event==='damagedByAttack'&&onlySource?.cardId==='basep-34'&&meta.source?.side!==side&&Number(meta.damage)>0){
+      onlySource.wpBoltSeenTurn=state.turnNumber;
+      if(onlySource.damage<maxHp(state,side,onlySource)&&!['sleep','confusion','paralysis'].some(k=>onlySource.conditions?.[k])&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById))(state.wpBoltQueue||(state.wpBoltQueue=[])).push({side,uid:onlySource.uid});
+    }
     if(state.format==='classic'&&event==='evolved'&&onlySource){
       const previous=onlySource.stack?.at(-2),bird=onlySource.cardId==='SNAP99-145'&&previous==='SNAP99-egg-zapdos'?'zapdos':onlySource.cardId==='SNAP99-146'&&previous==='SNAP99-egg-moltres'?'moltres':onlySource.cardId==='SNAP99-144'&&previous==='SNAP99-egg-articuno'?'articuno':null;
       if(bird&&onlySource.snap99HatchedTurn!==state.turnNumber){onlySource.snap99HatchedTurn=state.turnNumber;state.log.push({type:'snap99Hatch',side,bird,sourceUid:onlySource.uid});effects.applyEffect({type:'snap99Hatch',bird},{...effectContext(state,side,{},onlySource),isTrainer:true});}
@@ -3206,6 +3214,18 @@
       state.log.push({type:'ability',side:q.side,cardId:p.cardId,ability:ability.name,event:'damagedByAttack'});
       if(state.phase==='effectChoice'){Object.assign(state.pendingChoice,{resume:'knockout',koResume:resume||null,koCause:cause||null,isAbility:true});return true;}
     }
+    while(state.phase==='battle'&&state.wpChainQueue?.length){
+      const q=state.wpChainQueue.shift(),p=findSlotByUid(state,q.side,q.uid);
+      if(!p||p.cardId!=='basep-11'||['sleep','confusion','paralysis'].some(k=>p.conditions?.[k])||effects.abilitiesSuppressed(state,q.side,p,data.cardById))continue;
+      effects.applyEffect({type:'neoRule',rule:'wp:chainReaction'},{...effectContext(state,q.side,{},p),isAbility:true});
+      if(state.phase==='effectChoice'){Object.assign(state.pendingChoice,{resume:'knockout',koResume:resume||null,koCause:cause||null,isAbility:true});return true;}
+    }
+    if(state.phase==='battle'&&cause==='attack'){
+      for(const owner of ['player','opponent'])for(const p of pokemonOn(state.sides[owner]))if(p.cardId==='basep-34'&&p.wpBoltSeenTurn!==state.turnNumber&&p.lastDamageSource?.attack&&p.lastDamageSource.turn===state.turnNumber&&p.lastDamageSource.side!==owner&&p.damage<maxHp(state,owner,p)&&!['sleep','confusion','paralysis'].some(k=>p.conditions?.[k])&&!effects.abilitiesSuppressed(state,owner,p,data.cardById)){
+        p.wpBoltSeenTurn=state.turnNumber;(state.wpBoltQueue||(state.wpBoltQueue=[])).push({side:owner,uid:p.uid});
+      }
+      for(const q of state.wpBoltQueue||[]){const p=findSlotByUid(state,q.side,q.uid);if(!p||p.damage>=maxHp(state,q.side,p))continue;const heads=flipTurnCoin(state,q.side);state.log.push({type:'coin',side:q.side,reason:'Bolt',heads,results:[heads]});if(heads)effects.applyEffect({type:'shuffleIntoDeck',target:'self',includeAttached:true},{...effectContext(state,q.side,{},p),isAbility:true});}delete state.wpBoltQueue;
+    }
     while(state.phase==='battle'&&state.swsh10ResonantQueue?.length){
       const q=state.swsh10ResonantQueue.shift(),p=findSlotByUid(state,q.side,q.uid);
       if(!p||p.cardId!=='swsh10-119'||effects.abilitiesSuppressed(state,q.side,p,data.cardById))continue;
@@ -5682,7 +5702,9 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     const snap99LogStart=state.log.length;
     const primaryBefore=state.stadium?.uid;
     if(state.format==='classic'&&action.type==='attack')state.snap99AttackSerial=Number(state.snap99AttackSerial||0)+1;
+    const wpTowerBefore=effects.wpTowerSnapshot(state);
     const result=applyActionRaw(state,side,action);
+    effects.wpTowerRestore(state,wpTowerBefore,data.cardById);
     if(state.snap99Duel&&state.phase==='battle'&&state.turnNumber===turnOfAction){snap99DuelRestore(state,true);endTurn(state);}
     else if(state.snap99Duel)snap99DuelRestore(state,state.phase==='finished');
     if(state.snap99DuelEnding&&state.phase==='battle'&&state.turnNumber===turnOfAction)endTurn(state);

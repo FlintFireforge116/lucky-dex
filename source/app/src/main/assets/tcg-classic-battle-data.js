@@ -286,13 +286,18 @@ WP_NEW[15]=wpPkm('Cool Porygon',50,'Colorless',1,'Fighting','Psychic',[wpAttack(
 WP_NEW[16]={...wpClone('base1-85'),name:'Computer Error',effect:wpRule('computerError'),text:'Each player independently chooses to draw up to five cards, starting with you. End your turn.'};
 WP_NEW[32]=wpPkm('Smeargle',40,'Colorless',1,'Fighting','Psychic',[wpAttack('Paint','C',0,wpCoin(wpRule('paint')),'Heads: choose a non-Colorless type and place a Coloring counter on the opposing Active. Its type changes until evolution or leaving play.')]);
 WP_NEW[38]={...wpPkm('Unown [J]',40,'Psychic',1,'Psychic',null,[wpAttack('Hidden Power','P',10)]),abilities:[{name:'[Join]',type:'activated',oncePerTurn:true,benchOnly:true,printedPowerType:'power',text:'If Unown J, O, I and N are all on your Bench (or one is Active with a three-slot Bench), search your deck for a Pokémon and reveal it.',effect:{type:'searchChosen',source:'deck',amount:1,filter:{kind:'pokemon',stage:['Basic','Stage 1','Stage 2']},snap99Reveal:true}}]};
+// Final four promos.
+WP_NEW[11]={...wpPkm('Eevee',30,'Colorless',0,'Fighting','Psychic',[wpAttack('Bite','C',20)]),abilities:[wpPower('Chain Reaction','When another of your Pokémon evolves on your turn, optionally evolve this Eevee from your deck. Disabled by Sleep, Confusion or Paralysis.')]};
+WP_NEW[34]={...wpPkm('Entei',80,'Fire',1,'Water',null,[wpAttack('Protective Flame','RRR',50,wpRule('protectiveFlame'),'Protect your Bench from all effects of opposing attacks next turn.')]),abilities:[wpPower('Bolt','When damaged by an opposing attack without being knocked out, flip a coin. Heads: shuffle this Pokémon and all attached cards into your deck. Disabled by Sleep, Confusion or Paralysis.')]};
+WP_NEW[42]={...wpClone('neo4-100'),name:'Pokémon Tower',effect:{type:'noop'},text:'Cards cannot move from either discard pile into their owner’s hand by card effects.'};
+WP_NEW[46]=wpPkm('Electabuzz',60,'Lightning',1,'Fighting',null,[wpAttack('Lightning Rod','L',0,wpRule('lightningRod'),'Choose an opposing Pokémon and place a Lightning Rod marker on it.'),wpAttack('Lightning Bolt','LL',10,wpRule('lightningBolt'),'Also deal 20 damage to every Pokémon with a Lightning Rod marker, applying Weakness and Resistance.')]);
 const WP_TYPES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal'};
 for(const [number,c] of Object.entries(WP_NEW)){
  Object.assign(c,{id:'basep-'+number,setId:'basep',number,rarity:'Promo',image:'https://images.pokemontcg.io/basep/'+number+'.png',imageLarge:'https://images.pokemontcg.io/basep/'+number+'_hires.png'});
  if(c.kind==='pokemon'&&!c.deckMeta){const energyTypes=[...new Set((c.attacks||[]).flatMap(a=>[...a.cost].map(x=>WP_TYPES[x]).filter(Boolean)))];const serialized=JSON.stringify(c.attacks);const roles=[...(serialized.includes('status')?['status']:[]),...(serialized.includes('heal')?['healing']:[]),...(serialized.includes('energyAbsorption')?['energy','acceleration']:[]),...(serialized.includes('"draw"')?['draw']:[])];c.deckMeta={roles,synergy:roles,energyTypes,preferredEnergyTypes:energyTypes,preferredPartners:[],inflicts:[],payoffs:[]};}
  WIZARD_PROMO_CARDS.push(c);
 }
-const WIZARD_PROMO_SET=Object.freeze({id:'basep',name:'Wizards Black Star Promos (partial)',series:'Base',releaseDate:'1999-07-01',cardCount:WIZARD_PROMO_CARDS.length,printedTotal:53,complete:false,mixedOnly:true});
+const WIZARD_PROMO_SET=Object.freeze({id:'basep',name:'Wizards Black Star Promos',series:'Base',releaseDate:'1999-07-01',cardCount:WIZARD_PROMO_CARDS.length,printedTotal:53,complete:true,mixedOnly:true});
 CARDS.push(...WIZARD_PROMO_CARDS);
 
 

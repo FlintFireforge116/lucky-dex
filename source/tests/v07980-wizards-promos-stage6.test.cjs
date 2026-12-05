@@ -19,7 +19,7 @@ function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const 
 function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
 function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result;}
 
-test('four more numbered prints',()=>{assert.equal(data.coverage().wizardsPromos.enabled,49);for(const n of [15,16,32,38])assert.ok(data.cardById('basep-'+n)?.battleEnabled);});
+test('four more numbered prints',()=>{assert.equal(data.coverage().wizardsPromos.enabled,53);for(const n of [15,16,32,38])assert.ok(data.cardById('basep-'+n)?.battleEnabled);});
 for(const side of ['player','opponent']){
  const foe=side==='player'?'opponent':'player';
  test(side+' Texture Magic independently changes resistance and weakness',()=>{const {s,us,them}=scene(side,'basep-15');us.active.energy={Fire:3};const a=us.active,d=them.active;attack(s,side,0,c=>c.find(x=>x.choiceOption===1));assert.equal(a.resistanceOverride,'Fire');assert.equal(d.weaknessOverride,'Fire');fx.clearTemporaryEffects(s,a,false);assert.equal(a.resistanceOverride,undefined);assert.equal(d.weaknessOverride,'Fire');});
