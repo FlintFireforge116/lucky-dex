@@ -2518,7 +2518,7 @@
     }
     if(state.format==='classic'){
       const actives=['player','opponent'].map(side=>({side,slot:state.sides[side].active})).filter(x=>x.slot);
-      const typhlosions=actives.filter(x=>x.slot.cardId==='ex10-17'&&!effects.abilitiesSuppressed(state,x.side,x.slot,data.cardById));
+      const typhlosions=actives.filter(x=>(data.cardById(x.slot.cardId)?.reprintOf||x.slot.cardId)==='ex10-17'&&!effects.abilitiesSuppressed(state,x.side,x.slot,data.cardById));
       for(const t of typhlosions)for(const x of actives){x.slot.damage=Number(x.slot.damage||0)+10;state.log.push({type:'ex10BurningAura',side:t.side,target:x.slot.cardId,amount:10});}
       for(const {side,slot} of actives)if(slot.cardId==='ex10-9'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))for(const player of ['player','opponent'])for(const mon of pokemonOn(state.sides[player])){
         if(data.cardById(mon.cardId)?.pokemonEx||effects.healingIsBlocked(state,mon,data.cardById))continue;mon.damage=Math.max(0,Number(mon.damage||0)-effects.legendaryHealAmount(state,mon,data.cardById,(10)));
@@ -3963,7 +3963,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           !effects.abilitiesSuppressed(state,side,slot,data.cardById)&&
           !Object.values(slot.energy||{}).some(n=>Number(n)>0)&&!(slot.specialEnergy||[]).length)return false;
        if(['ecard2-10','ecard2-H8'].includes(slot.cardId)&&card.basicEnergy&&energyType==='Fire'&&Object.values(slot.energy||{}).every(n=>Number(n)===0)&&!(slot.specialEnergy||[]).length)return false;
-       if(['ecard2-37','ecard2-H25','basep-53'].includes(slot.cardId)&&card.basicEnergy&&energyType==='Water'&&Object.values(slot.energy||{}).every(n=>Number(n)===0)&&!(slot.specialEnergy||[]).length)return false;
+       if(['ecard2-37','ecard2-H25','basep-53','np-30'].includes(slot.cardId)&&card.basicEnergy&&energyType==='Water'&&Object.values(slot.energy||{}).every(n=>Number(n)===0)&&!(slot.specialEnergy||[]).length)return false;
        return true;
   }
   function attachPhysicalHandEnergy(state,side,matched,extra=false){
@@ -4038,8 +4038,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(card.basicEnergy){
         const crystal={'ecard2-148':['Water','Lightning','Psychic'],'ecard2-149':['Fire','Water','Psychic'],'me55c-149':['Fire','Water','Psychic'],'ecard2-150':['Grass','Lightning','Fire'],'ecard3-145':['Grass','Water','Psychic'],'ecard3-146':['Fire','Lightning','Fighting'],'ecard3-147':['Grass','Fire','Psychic'],'ecard3-148':['Grass','Fire','Fighting'],'ecard3-149':['Fire','Water','Lightning'],'ecard3-150':['Water','Lightning','Fighting']}[target.cardId];
         if(crystal?.includes(card.subtype))target.typeOverride={type:card.subtype,expiresTurn:state.turnNumber};
-        if(['ecard2-10','ecard2-H8','ecard2-37','ecard2-H25','basep-53'].includes(target.cardId)&&
-           ((['ecard2-10','ecard2-H8'].includes(target.cardId)&&card.subtype==='Fire')||(['ecard2-37','ecard2-H25','basep-53'].includes(target.cardId)&&card.subtype==='Water'))){
+        if(['ecard2-10','ecard2-H8','ecard2-37','ecard2-H25','basep-53','np-30'].includes(target.cardId)&&
+           ((['ecard2-10','ecard2-H8'].includes(target.cardId)&&card.subtype==='Fire')||(['ecard2-37','ecard2-H25','basep-53','np-30'].includes(target.cardId)&&card.subtype==='Water'))){
            const found=Object.keys(target.energy||{}).find(t=>t!==card.subtype&&Number(target.energy[t])>0)||card.subtype;
            if(Number(target.energy?.[found]||0)>0){target.energy[found]--;effects.snap99DiscardAttachedBasic(state,s,target,found,1,data.cardById);}
            else if((target.specialEnergy||[]).length){const ref=target.specialEnergy.shift();if(!effects.snap99DiscardAttachedSpecial(state,s,target,ref,data.cardById))s.discard.push(ref);}
