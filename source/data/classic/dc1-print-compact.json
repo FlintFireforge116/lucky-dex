@@ -306,6 +306,84 @@
     }
   },
   {
+    "id": "dc1-5",
+    "setId": "dc1",
+    "number": "5",
+    "name": "Team Aqua's Walrein",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 4,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Blow",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "30×",
+        "effect": {
+          "type": "energyDamage",
+          "amount": 30,
+          "source": "self"
+        },
+        "text": "30 damage per attached Energy unit."
+      },
+      {
+        "name": "Dual Blizzard",
+        "cost": "WWWC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "dc1DualBlizzard"
+        },
+        "text": "Discard two Water Energy from this Pokémon; deal 80 damage to two distinct opposing Pokémon."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Team Aqua's Sealeo",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dc1/5.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/5_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "snipe"
+      ],
+      "synergy": [
+        "aqua",
+        "attacker",
+        "snipe"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
     "id": "dc1-6",
     "setId": "dc1",
     "number": "6",
@@ -911,6 +989,88 @@
       "synergy": [
         "magma",
         "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-14",
+    "setId": "dc1",
+    "number": "14",
+    "name": "Team Magma's Aggron",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 4,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rock Stomp",
+        "cost": "FC",
+        "damage": 0,
+        "damageText": "40×",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "dc1RockStomp"
+        },
+        "text": "Discard any number of Fighting Energy from your Pokémon; 40 damage per Energy discarded."
+      },
+      {
+        "name": "Boulder Storm",
+        "cost": "FFFC",
+        "damage": 120,
+        "damageText": "120",
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "all": true,
+          "amount": 20,
+          "filter": {
+            "damaged": true
+          }
+        },
+        "text": "20 damage to each already-damaged opposing Benched Pokémon."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Team Magma's Lairon",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dc1/14.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/14_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "spread"
+      ],
+      "synergy": [
+        "magma",
+        "attacker",
+        "spread"
       ],
       "inflicts": [],
       "energyTypes": [

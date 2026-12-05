@@ -1425,6 +1425,11 @@
         if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];
         return picks.find(a=>a.choiceTarget==='bench')||picks[0];
       }
+      if(pending.special==='sm7BeforeAttack'&&pending.rule==='dc1RockStomp'){
+        const me=state.sides[side],enemy=state.sides[foeOf(side)],target=enemy.active,picks=legal.filter(a=>!a.choiceSkip),stop=legal.find(a=>a.choiceSkip),remaining=target?core.maxHp(state,foeOf(side),target)-Number(target.damage||0):0;
+        if(!picks.length||effects.attackDamageWithState(state,side,me.active,foeOf(side),target,40*Number(pending.count||0),data.cardById)>=remaining)return stop||picks[0]||legal[0];
+        picks.sort((a,b)=>{const score=x=>{const p=slotFor(me,x.choiceTarget,x.choiceBenchIndex);return (p===me.active?-20:0)+attachedCount(p)+(x.effectSpecialEnergyUid?5:0);};return score(b)-score(a);});return picks[0]||stop||legal[0];
+      }
       if(pending.special==='sm7BeforeAttack'){
         const picks=legal.filter(a=>!a.choiceSkip),stop=legal.find(a=>a.choiceSkip);
         if(pending.rule==='sv5TricolorPump'){
