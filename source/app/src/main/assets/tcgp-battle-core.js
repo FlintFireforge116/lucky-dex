@@ -1892,6 +1892,7 @@
       if(state.format==='classic'&&card.id==='ex15-75'&&s.hand.length<2)return;
       // Holon Supporters discard an additional hand card as a mandatory cost.
       if(state.format==='classic'&&['ex11-91','ex11-92','ex11-93','ex11-95','ex11-97'].includes(card.id)&&s.hand.length<2)return;
+      if(['sm35-63','sm35-73'].includes(card.id)&&!s.deck.length)return;
       if(card.id==='ex5-92'&&s.hand.length>7)return;
       if(card.id==='dp1-112'&&s.hand.length<=1)return;
       // Quiz cards must have a separate eligible card after playing the Trainer.
@@ -1990,8 +1991,9 @@
     // opponent's unsuppressed Dragalge is anywhere in play.
     const xy2PoisonBarrier=state.format==='classic'&&!!s.active?.conditions?.poison&&
       pokemonOn(foe).some(p=>p.cardId==='xy2-71'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
+    // bw8:block — Snorlax Block and Spiritomb Cursed Whirlpool are continuous Active-only retreat locks.
     const sm12Strangle=state.format==='classic'&&Object.values(s.active?.conditions||{}).some(Boolean)&&pokemonOn(foe).some(p=>p.cardId==='sm12-11'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
-    if (!(state.format==='classic'&&['swsh3-91','sv3pt5-139'].includes(foe.active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)) && !(state.format==='classic'&&conditions.poison&&effects.isActionLocked(state,side,'RetreatPoisoned',data.cardById)) && !sm12Strangle && !xy2PoisonBarrier && !(state.format==='classic'&&['bw8-101','pgo-55'].includes(state.sides[side==='player'?'opponent':'player'].active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && !pl2SnorlaxLock && !ex10Octillery && !s.retreated && s.active && !(state.format==='classic'&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex2-3'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && Number(s.skyridgeMirageFailedTurn)!==state.turnNumber && !effects.activeSpecialEnergy(state,s.active,data.cardById).some(r=>['ecard2-145','ex8-93','ex10-98','ex15-87'].includes(r.cardId)) && s.bench.length&&(s.active.cardId==='SNAPFLORIO-073'||!neoTrapActive(state,side,s.active,'retreat'))&&(!conditions.sleep&&!conditions.paralysis||
+    if (!(state.format==='classic'&&['swsh3-91','sv3pt5-139'].includes(foe.active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)) && !(state.format==='classic'&&conditions.poison&&effects.isActionLocked(state,side,'RetreatPoisoned',data.cardById)) && !sm12Strangle && !xy2PoisonBarrier && !(state.format==='classic'&&['bw8-101','pgo-55','sm35-47'].includes(state.sides[side==='player'?'opponent':'player'].active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && !pl2SnorlaxLock && !ex10Octillery && !s.retreated && s.active && !(state.format==='classic'&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex2-3'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && Number(s.skyridgeMirageFailedTurn)!==state.turnNumber && !effects.activeSpecialEnergy(state,s.active,data.cardById).some(r=>['ecard2-145','ex8-93','ex10-98','ex15-87'].includes(r.cardId)) && s.bench.length&&(s.active.cardId==='SNAPFLORIO-073'||!neoTrapActive(state,side,s.active,'retreat'))&&(!conditions.sleep&&!conditions.paralysis||
         activeToolsOf(state,s.active).some(ref=>['sm5-122','sm5-122a','sm5-167'].includes(ref.cardId))||
         s.active.cardId==='ex5-33'&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById))&&(s.active.cardId==='SNAPFLORIO-073'||!effects.isLocked(state,s.active,'retreat'))&&data.cardById(s.active.cardId).effect?.type!=='playFossil'){
       if (s.active.cardId!=='xy4-102'&&effects.totalEnergy(effectiveEnergy(state,side,s.active)) >= retreatCost(state,side)){
@@ -3959,7 +3961,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // They use the same mandatory printed switch choice as previous sets.
       if(energyTextActive&&state.format==='classic'&&card.id==='dp7-94'&&target===s.active&&foe.bench.length)
         beginEffectChoice(state,side,target,{kind:'switchBench',side:'opponent',selectionSide:foeSide,effect:{type:'neoRule',rule:'dp7:94:cycloneEnergy'},resume:'trainer'});
-      if(energyTextActive&&state.format==='classic'&&['dp7-95','sm4-123'].includes(card.id)&&target===s.active&&s.bench.length)
+      if(energyTextActive&&state.format==='classic'&&['dp7-95','sm4-123','sm35-70'].includes(card.id)&&target===s.active&&s.bench.length)
         beginEffectChoice(state,side,target,{kind:'switchBench',side:'self',selectionSide:side,effect:{type:'neoRule',rule:'dp7:95:warpEnergy'},resume:'trainer'});
       if(energyTextActive&&card.id==='ecard3-143'&&target===s.active&&foe.bench.length)
         beginEffectChoice(state,side,target,{kind:'switchBench',side:'opponent',selectionSide:foeSide,

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "sm35-3",
+    "number": "3",
+    "name": "Venusaur",
+    "hp": 160,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 2",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Solar Beam",
+        "GGCC",
+        "90",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Jungle Totem",
+        "Basic Grass Energy on your Pokémon provides twice as much Grass Energy; this Ability does not stack."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-5",
+    "number": "5",
+    "name": "Breloom",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "Hibernation Spore",
+        "G",
+        null,
+        "The opposing Active Pokémon falls Asleep and must flip two heads to recover."
+      ],
+      [
+        "Magnum Punch",
+        "CCC",
+        "80",
+        ""
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-9",
+    "number": "9",
+    "name": "Shining Genesect",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Shining",
+    "attacks": [
+      [
+        "Gaia Blaster",
+        "CCC",
+        "50+",
+        "Add 20 damage for every Grass Energy attached to this Pokémon."
+      ]
+    ],
+    "abilities": [
+      [
+        "Energy Reload",
+        "Once per turn, move one Grass Energy from another of your Pokémon to this Pokémon."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-11",
+    "number": "11",
+    "name": "Torkoal",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "rarity": "Common",
+    "attacks": [
+      [
+        "High-Pressure Heat",
+        "CC",
+        "30",
+        "This attack gains 50 damage on your next turn."
+      ],
+      [
+        "Flamethrower",
+        "RRC",
+        "90",
+        "Discard one attached Energy."
+      ]
+    ],
+    "abilities": []
+  },
+  {
+    "id": "sm35-13",
+    "number": "13",
+    "name": "Volcarona",
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Heat Blast",
+        "RC",
+        "60",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Heat Cyclone",
+        "Once per turn, make your opponent choose a Benched Pokémon to switch into the Active Spot."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-25",
+    "number": "25",
+    "name": "Manaphy",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Wave Splash",
+        "WC",
+        "30",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Blessings of the Deep",
+        "Once per turn, heal 20 damage from one of your Pokémon with Water Energy attached."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-37",
+    "number": "37",
+    "name": "Arbok",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Stage 1",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Venomous Fang",
+        "PCC",
+        "70",
+        "The opposing Active Pokémon becomes Poisoned."
+      ]
+    ],
+    "abilities": [
+      [
+        "Intimidating Pattern",
+        "While this Pokémon is Active, opposing Active attacks deal 30 less damage before Weakness and Resistance."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-47",
+    "number": "47",
+    "name": "Spiritomb",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Uncommon",
+    "attacks": [
+      [
+        "Cursed Drop",
+        "DC",
+        null,
+        "Distribute three damage counters among opposing Pokémon."
+      ]
+    ],
+    "abilities": [
+      [
+        "Cursed Whirlpool",
+        "While this Pokémon is Active, the opposing Active Pokémon cannot retreat."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-55",
+    "number": "55",
+    "name": "Hoopa",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "rarity": "Rare Holo",
+    "attacks": [
+      [
+        "Super Psy Bolt",
+        "DCC",
+        "80",
+        ""
+      ]
+    ],
+    "abilities": [
+      [
+        "Scoundrel Guard",
+        "Opposing Pokémon-GX and Pokémon-EX cannot damage or affect this Pokémon with attacks."
+      ]
+    ]
+  },
+  {
+    "id": "sm35-63",
+    "number": "63",
+    "name": "Pokémon Breeder",
+    "rarity": "Uncommon",
+    "text": "Draw two cards, then heal 20 damage from your Active Pokémon. Unplayable when your deck is empty."
+  },
+  {
+    "id": "sm35-70",
+    "number": "70",
+    "name": "Warp Energy",
+    "rarity": "Uncommon",
+    "text": "Provides one Colorless Energy. When attached from hand to your Active Pokémon, switch it with one of your Benched Pokémon."
+  },
+  {
+    "id": "sm35-73",
+    "number": "73",
+    "name": "Pokémon Breeder",
+    "rarity": "Rare Ultra",
+    "text": "Draw two cards, then heal 20 damage from your Active Pokémon. Unplayable when your deck is empty."
+  }
+]
