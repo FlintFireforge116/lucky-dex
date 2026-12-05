@@ -111,7 +111,7 @@
   function eternalZoneActive(state,side){
     if(state?.format!=='classic')return false;
     const board=state.sides?.[side],slots=pokemonOn(board);
-    if(!slots.some(p=>['swsh3-117','swsh3-192','swsh45sv-SV122'].includes(p.cardId)&&data.cardById(p.cardId)?.battleEnabled&&
+    if(!slots.some(p=>['swsh3-117','swsh3-192','swsh45sv-SV122'].includes(data.cardById(p.cardId)?.reprintOf||p.cardId)&&data.cardById(p.cardId)?.battleEnabled&&
       !effects.abilitiesSuppressed(state,side,p,data.cardById)))return false;
     return slots.every(p=>effects.effectiveTypes(state,side,p,data.cardById).includes('Darkness'));
   }
@@ -2307,7 +2307,7 @@
     if(state.format==='classic'){
       if(s.hand.filter(x=>data.cardById(x.cardId)?.name!=='Grant').length>=2)for(const ref of s.discard||[])if(['swsh10-144','swsh10-185','swsh10-203'].includes(data.cardById(ref.cardId)?.reprintOf||ref.cardId)&&data.cardById(ref.cardId)?.battleEnabled)actions.push({type:'swsh10GrantRecover',cardId:ref.cardId,sourceUid:ref.uid});
       if(emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById))for(const ref of s.discard||[])if(['swsh12-140','swsh12-187'].includes(ref.cardId)&&data.cardById(ref.cardId)?.battleEnabled&&eternalZoneCanPlace(state,side,ref.cardId)&&s.swsh12RevivingUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard'))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
-      if(emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&eternalZoneCanPlace(state,side,'swsh11-66'))for(const ref of s.discard||[])if(ref.cardId==='swsh11-66'&&s.swsh11GateUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard'))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
+      if(emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&eternalZoneCanPlace(state,side,'swsh11-66'))for(const ref of s.discard||[])if((data.cardById(ref.cardId)?.reprintOf||ref.cardId)==='swsh11-66'&&s.swsh11GateUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard'))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
       if(!s.hand.length&&emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById))for(const ref of s.discard||[])if(ref.cardId==='swsh9-37'&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard')&&eternalZoneCanPlace(state,side,ref.cardId))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
       if(emptyBenchSlots(s).length)for(const ref of s.discard||[])if(ref.cardId==='sm8-97'&&s.sm8DoorUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
       if(emptyBenchSlots(s).length&&sm11LightningCards(s,state)>=4&&!effects.isActionLocked(state,side,'Ability',data.cardById))s.hand.forEach((ref,handIndex)=>{if(ref.cardId==='sm11-66'&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'sm11ElectricSwamp',cardId:ref.cardId,sourceUid:ref.uid,handIndex});});
@@ -3276,7 +3276,7 @@
             if(sv5HeavyBatonChoice(state,side,slot,3,resume,cause))return true;
           }
           // A physical deck search must resolve before this Spiritomb is removed.
-          if(slot.cardId==='swsh11-117'&&!slot.swsh11CursedMessageResolved&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+          if((data.cardById(slot.cardId)?.reprintOf||slot.cardId)==='swsh11-117'&&!slot.swsh11CursedMessageResolved&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
             slot.swsh11CursedMessageResolved=true;
             if(s.deck.length&&s.hand.length<Number(s.handLimit??10)){
               effects.applyEffect({type:'searchChosen',source:'deck',amount:1,forcePhysical:true},{...effectContext(state,side,{},slot),isAbility:true});
@@ -3362,7 +3362,7 @@
 
         if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0){
           const seen=slot.swsh5DeepSeaSeen||(slot.swsh5DeepSeaSeen=[]);
-          const receiver=s.bench.find(p=>p.cardId==='swsh5-33'&&Number(p.damage||0)<maxHp(state,side,p)&&!seen.includes(p.uid)&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
+          const receiver=s.bench.find(p=>(data.cardById(p.cardId)?.reprintOf||p.cardId)==='swsh5-33'&&Number(p.damage||0)<maxHp(state,side,p)&&!seen.includes(p.uid)&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
           const units=[...(Number(slot.energy?.Water)>0?[{type:'Water',label:'Basic Water Energy'}]:[]),...(slot.specialEnergy||[]).filter(x=>effects.attachedSpecialProvidesType(x,'Water',slot,data.cardById,state)).map(x=>({uid:x.uid,label:data.cardById(x.cardId)?.name||'Special Energy'}))];
           if(receiver&&units.length){beginEffectChoice(state,side,slot,{kind:'option',side:'self',options:units.map(x=>'Move '+x.label+' to Kingdra'),optional:true,special:'swsh5DeepSeaKing',receiverUid:receiver.uid,units,koResume:resume||null,koCause:cause||null});return true;}
         }
@@ -3446,7 +3446,7 @@
         let sv2NoPrize=false;if(state.format==='classic'&&countsAsKnockout&&slot.cardId==='sv2-126'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const heads=flipTurnCoin(state,side);sv2NoPrize=heads;state.log.push({type:'coin',side,reason:'Shattering Crystal',heads,results:[heads]});}
         const me2Concealment=swsh11AttackDamageKO&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true})&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness')&&pokemonOn(s).some(p=>['me2-56','me2pt5-125','me2pt5-269','me2pt5-284'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById))?1:0;
         const me1FragileHusk=swsh11AttackDamageKO&&['me1-61','me1-144'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true});
-        const swsh11NoPrize=swsh11AttackDamageKO&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&((slot.cardId==='swsh11-17'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV)||(slot.cardId==='swsh11-149'&&!!slot.conditions?.sleep)||(slot.cardId==='swsh12-62'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV));
+        const swsh11NoPrize=swsh11AttackDamageKO&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&((slot.cardId==='swsh11-17'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV)||(slot.cardId==='swsh11-149'&&!!slot.conditions?.sleep)||((data.cardById(slot.cardId)?.reprintOf||slot.cardId)==='swsh12-62'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV));
         if(slot.pl1LostZoneOnKO&&['sm8-121','sm8-203','sm8-223'].includes(source?.cardId))discardKnockedOut(state,s,slot);
         else if(state.format==='classic'&&countsAsKnockout&&activeStadium(state,slot)?.cardId==='swsh11-161'){
           // Lost City replaces the Pokemon stack destination only, never its attachments.
@@ -4736,7 +4736,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       effects.applyEffect({type:'sm7Rule',rule:'swsh12RevivingFlame',left:4},{...effectContext(state,side,{},p),isAbility:true});
       if(state.phase==='effectChoice'){state.pendingChoice.resume='ability';state.pendingChoice.isAbility=true;}return state;
     }
-    if(matched.type==='abilityDiscard'&&matched.cardId==='swsh11-66'){
+    if(matched.type==='abilityDiscard'&&(data.cardById(matched.cardId)?.reprintOf||matched.cardId)==='swsh11-66'){
       const i=s.discard.findIndex(r=>r.uid===matched.sourceUid&&r.cardId===matched.cardId),[ref]=s.discard.splice(i,1),p=makePokemonSlot(ref.cardId,s.turnCount,ref.uid);p.damage=30;placeOnBench(s,p,emptyBenchSlots(s)[0]);(s.swsh11GateUsed||(s.swsh11GateUsed={}))[ref.uid]=s.turnCount;state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Netherworld Gate',fromDiscard:true});triggerAbilities(state,'benched',side,p,{fromDiscard:true});if(state.phase!=='effectChoice')resolveKnockOut(state,null);return state;
     }
     if(matched.type==='abilityDiscard'&&matched.cardId==='swsh9-37'){

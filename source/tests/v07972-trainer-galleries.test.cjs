@@ -1,0 +1,45 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const core=require('../app/src/main/assets/tcgp-battle-core.js'),data=require('../app/src/main/assets/tcg-classic-battle-data.js'),fx=require('../app/src/main/assets/tcgp-battle-effects.js');
+const slot=(cardId,uid,energy={})=>({cardId,uid,stack:[cardId],damage:0,energy,specialEnergy:[],conditions:{},tool:null,extraTools:[],playedOnSideTurn:1});
+const ref=(cardId,uid)=>({cardId,uid});
+let baseBattle;
+function setup(side='player',id='sm12-4'){
+ const old=data.cardById,dummy={id:'sm6-dummy',name:'Test target',kind:'pokemon',stage:'Basic',hp:1000,types:['Colorless'],subtype:'Colorless',retreat:1,battleEnabled:true,deckEligible:true,attacks:[{name:'Tap',cost:[],damage:10,effect:{type:'noop'}}],abilities:[]};data.cardById=x=>x===dummy.id?dummy:old(x);
+ const s=structuredClone(baseBattle||(baseBattle=core.createBattle({format:'classic',playerDeck:data.CLASSIC30_LOANER_DECK,opponentDeck:data.CLASSIC30_LOANER_DECK,seed:32132,firstSide:'player',playerEnergyTypes:['Psychic','Fighting'],opponentEnergyTypes:['Psychic','Fighting']})));s.phase='battle';s.activeSide=side;s.turnNumber=7;
+ const foe=side==='player'?'opponent':'player';
+ for(const name of ['player','opponent']){let b=s.sides[name];b.turnCount=4;b.hand=[];b.deck=Array.from({length:15},(_,i)=>ref('sm6-1',name+'d'+i));b.prizes=Array.from({length:5},(_,i)=>ref('sm6-1',name+'p'+i));b.discard=[];b.energyDiscard={};b.energySupply=['Psychic','Fighting','Psychic'];b.active=slot(name===side?id:dummy.id,name+'a',{Grass:3,Psychic:3,Fighting:3,Metal:3,Colorless:3});b.bench=[slot(dummy.id,name+'b')];b.bench[0].benchSlot=0;}
+ return {s,side,foe,us:s.sides[side],them:s.sides[foe],done:()=>data.cardById=old};
+}
+function use(h,type,find=()=>true){const a=core.legalActions(h.s,h.s.choiceSide||h.side).find(x=>x.type===type&&find(x));assert.ok(a,`${type}: ${JSON.stringify(core.legalActions(h.s,h.s.choiceSide||h.side))}`);core.applyAction(h.s,h.s.choiceSide||h.side,a);return a;}
+function attack(h,name){const idx=data.cardById(h.us.active.cardId).attacks.findIndex(a=>a.name===name);return use(h,'attack',a=>a.attackIndex===idx);}
+function choice(h,pred){return use(h,'effectChoice',pred);}
+function trainer(h,id){h.us.hand.push(ref(id,'trainer'));return use(h,'trainer',a=>a.cardId===id);}
+const allEnergy=Object.fromEntries(['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy','Colorless'].map(t=>[t,5]));
+
+function resolve(h,selector=a=>!a.choiceSkip){let n=0;while(h.s.phase==='effectChoice'&&n++<100){const who=h.s.choiceSide||h.side,choices=core.legalActions(h.s,who).filter(x=>x.type==='effectChoice');assert.ok(choices.length);core.applyAction(h.s,who,choices.find(selector)||choices[0]);}assert.notEqual(h.s.phase,'effectChoice');}
+
+const builder=require('../app/src/main/assets/tcg-classic-deck-builder.js');
+const ids=['swsh10tg','swsh11tg','swsh12tg'];
+for(const setId of ids){
+ test(setId+' all 30 distinct prints, source effects, and collection ownership',()=>{
+  const set=data.SETS.find(x=>x.id===setId);assert.equal(set.complete,true);assert.ok(builder.SET_IDS.includes(setId));
+  const rows=require('../data/classic/'+setId+'-reprint-map.json'),all=data.CARDS.filter(c=>c.setId===setId);
+  assert.equal(all.length,30);assert.equal(new Set(all.map(c=>c.id)).size,30);
+  const omit=['id','setId','number','rarity','image','imageLarge','reprintOf'];const mechanics=c=>Object.fromEntries(Object.entries(c).filter(([k])=>!omit.includes(k)));
+  for(const [n,source,rarity,name] of rows){const c=data.cardById(setId+'-'+n);assert.ok(c.battleEnabled&&c.deckEligible);assert.equal(c.name,name);assert.equal(c.rarity,rarity);assert.equal(c.image,'https://images.pokemontcg.io/'+setId+'/'+n+'.png');if(source){assert.equal(c.reprintOf,source);assert.deepEqual(mechanics(c),mechanics(data.cardById(source)));}else assert.equal(c.name,'Professor Burnet');}
+  assert.deepEqual(data.projectOwnedCards([{id:'library:'+setId+':TG01',quantity:2},{setId,number:'TG01/TG30',quantity:1}]).map(x=>[x.gameplayId,x.quantity]),[[setId+'-TG01',3]]);
+  assert.equal(data.cardById(setId+'-TG31'),null);assert.equal(data.coverage().laterTrainerGalleries[setId].enabled,30);
+ });
+}
+for(const side of ['player','opponent']){
+ test(side+' Professor Burnet discards chosen zero, one or two cards and shuffles',()=>{for(const count of [0,1,2]){const h=setup(side);try{h.us.deck=[ref('swsh11-5','a'),ref('swsh11-15','b'),ref('swsh11-26','c'),ref('swsh11-52','d')];trainer(h,'swsh12tg-TG26');if(count>0)choice(h,a=>a.choiceOption===1);if(count>1)choice(h,a=>a.choiceOption===1);if(count<2)choice(h,a=>/Done/.test(a.choiceLabel||'')||a.choiceOption===h.us.deck.length);resolve(h);assert.equal(h.us.deck.length,4-count);assert.deepEqual(h.us.discard.filter(x=>x.uid!=='trainer').map(x=>x.uid),['b','c'].slice(0,count));assert.ok(h.us.discard.some(x=>x.cardId==='swsh12tg-TG26'));}finally{h.done();}}});
+ test(side+' gallery Toughness Boost does not stack with original Abomasnow',()=>{const h=setup(side,'swsh6-26');try{h.us.bench=[Object.assign(slot('swsh10tg-TG01','a'),{benchSlot:0}),Object.assign(slot('swsh6-10','b'),{benchSlot:1})];assert.equal(core.maxHp(h.s,side,h.us.active),110);assert.equal(core.maxHp(h.s,side,h.us.bench[0]),140);}finally{h.done();}});
+ test(side+' gallery Stand Sentry protects Bench Basic Energy from Trainers',()=>{const h=setup(side);try{h.them.active.energy={};h.them.bench=[Object.assign(slot('swsh10tg-TG12','hoot'),{benchSlot:0}),Object.assign(slot('swsh10-4','protected',{Water:2}),{benchSlot:1})];h.us.hand=[ref('base1-92','trainer')];assert.ok(!core.legalActions(h.s,side).some(a=>a.type==='trainer'&&a.cardId==='base1-92'));h.them.bench[0].sm10AbilityLockUntil=h.s.turnNumber;assert.ok(core.legalActions(h.s,side).some(a=>a.type==='trainer'&&a.cardId==='base1-92'));}finally{h.done();}});
+ test(side+' gallery Fighting Instinct reduces attack cost for opposing V',()=>{const h=setup(side,'swsh10tg-TG19');try{h.them.active.cardId='swsh6-20';h.them.bench[0].cardId='swsh6-8';assert.equal(fx.attackCostOverride(h.s,side,h.us.active,data.cardById(h.us.active.cardId).attacks[0],data.cardById),'FC');}finally{h.done();}});
+ test(side+' gallery Throwing Coach boosts Bench V damage once',()=>{const h=setup(side,'swsh6-50');try{h.us.bench[0].cardId='swsh12tg-TG08';h.us.bench.push(Object.assign(slot('swsh6-88','second'),{benchSlot:1}));h.them.bench[0].cardId='swsh6-20';assert.equal(fx.wideLensBenchMatchup(h.s,side,h.us.active,h.foe,h.them.bench[0],10,data.cardById),40);}finally{h.done();}});
+ test(side+' Netherworld Gate puts the actual Gengar from discard onto Bench with three counters, not a normal evolution',()=>{const h=setup(side);try{h.us.discard=[ref('swsh11tg-TG06','gengar')];h.s.xy7HexManiacUntil=h.s.turnNumber;assert.ok(!core.legalActions(h.s,side).some(a=>a.type==='abilityDiscard'&&a.cardId==='swsh11tg-TG06'));delete h.s.xy7HexManiacUntil;use(h,'abilityDiscard',a=>a.cardId==='swsh11tg-TG06');const p=h.us.bench.find(p=>p.cardId==='swsh11tg-TG06');assert.equal(p.uid,'gengar');assert.equal(p.damage,30);assert.deepEqual(p.stack,['swsh11tg-TG06']);assert.equal(h.us.discard.length,0);assert.ok(!core.legalActions(h.s,side).some(a=>a.type==='ability'&&a.cardId==='swsh11tg-TG06'));}finally{h.done();}});
+ test(side+' Cursed Message chooses physical card on opposing attack damage KO, respects suppression',()=>{for(const suppress of [false,true]){const h=setup(side,'swsh11-86');try{h.them.active=slot('swsh11tg-TG09','spirit');h.them.active.damage=50;h.them.deck=[ref('swsh11-155','pick'),ref('swsh11-1','rest'),ref('swsh11-1','rest2')];if(suppress)h.s.xy7HexManiacUntil=9;attack(h,'Punch');if(!suppress){assert.equal(h.s.choiceSide,h.foe);assert.equal(h.s.pendingChoice.kind,'deckCard');choice(h,a=>a.choiceDeckIndex===0);}resolve(h);assert.equal(h.them.hand.some(r=>r.uid==='pick'),!suppress);assert.ok(h.them.discard.some(r=>r.cardId==='swsh11tg-TG09'));}finally{h.done();}}});
+ test(side+' Thumping Snore deals damage and requires two heads to wake; Unfazed Fat stops opposing status not damage',()=>{const h=setup(side,'swsh11tg-TG10');try{attack(h,'Thumping Snore');resolve(h);assert.equal(h.them.active.damage,180);assert.equal(h.s.log.findLast(x=>x.type==='sleepCheck'&&x.side===side)?.coins,2);}finally{h.done();}const b=setup(side,'swsh11-15');try{b.them.active=slot('swsh11tg-TG10','snorlax');attack(b,'Poisonous Whip');resolve(b);assert.equal(b.them.active.damage,30);assert.ok(!b.them.active.conditions.poison); }finally{b.done();}});
+ test(side+' Guardian of Love uses active Psychic-providing Special Energy, source suppression and live presence',()=>{const h=setup(side);try{h.us.active.energy={};h.us.active.specialEnergy=[ref('sm5-138','unit')];h.us.bench[0].cardId='swsh11tg-TG18';assert.ok(fx.guardianOfLove(h.s,side,h.us.active,data.cardById));h.s.stadium=ref('swsh6-148','path');assert.equal(fx.guardianOfLove(h.s,side,h.us.active,data.cardById),false);h.s.stadium=null;h.us.bench=[];assert.equal(fx.guardianOfLove(h.s,side,h.us.active,data.cardById),false);}finally{h.done();}});
+}

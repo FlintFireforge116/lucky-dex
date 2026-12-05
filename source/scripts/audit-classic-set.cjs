@@ -505,6 +505,13 @@ function runSmokes(cards,{data,core,opponents}){
       if(['dc1-26','dc1-30'].includes(card.id))own.hand.push({cardId:card.id==='dc1-26'?'dc1-7':'dc1-12',uid:'audit-grunt-pay'});
       if(['dc1-27','dc1-31'].includes(card.id))own.deck.unshift({cardId:card.id==='dc1-27'?'dc1-7':'dc1-12',uid:'audit-ball-basic'},{cardId:'base1-102',uid:'audit-ball-energy'});
     }
+    if(/^swsh(?:10|11|12)tg$/.test(card.setId)){
+      const own=s.sides[side];
+      if(card.name==='Melony'){own.active=core.makePokemonSlot('swsh10tg-TG13',3,'audit-melony-v');own.energyDiscard={Water:2};}
+      if(card.name==='Nessa'){own.discard.push({cardId:'swsh12tg-TG02',uid:'audit-nessa-water'});own.energyDiscard={Water:2};}
+      if(card.name==='Raihan'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Water:2};}
+      if(card.name==='Sordward & Shielbert')own.discard.push({cardId:'swsh12tg-TG23',uid:'audit-sordward-trainer'});
+    }
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));
     if(!action){result.skipped++;result.skippedDetails.push({cardId:card.id,side,action:actionName});continue;}
