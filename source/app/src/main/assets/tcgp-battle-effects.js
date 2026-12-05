@@ -33298,6 +33298,12 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   }
   function attackIsPrevented(state,side,slot,attacker,cardById){
     const me5Foe=side==='player'?'opponent':'player';
+    // Original Articuno's power protects its own Bench from attack effects and damage, including friendly attacks.
+    const wpAurora=state?.sides?.[side]?.active;
+    if(state?.format==='classic'&&attacker&&slot&&wpAurora?.cardId==='basep-48'&&state.sides[side].bench.includes(slot)&&!Object.values(wpAurora.conditions||{}).some(Boolean)&&!abilitiesSuppressed(state,side,wpAurora,cardById))return {type:'preventDamage',reason:'Aurora Veil',effects:true};
+    // The older Neutral Shield is a Pokémon Power, disabled by the original three incapacitating conditions.
+    if(state?.format==='classic'&&slot?.cardId==='basep-47'&&attacker&&pokemonOn(state.sides[me5Foe]).includes(attacker)&&['Stage 1','Stage 2','BREAK','VMAX','VSTAR','Mega'].includes(cardById(attacker.cardId)?.stage)&&!['sleep','confusion','paralysis'].some(c=>slot.conditions?.[c])&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Neutral Shield',effects:true};
+
     if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[me5Foe]).includes(attacker)&&sm8EnergyUnits(state,me5Foe,attacker,cardById)<=2&&state.sides[side].bench.some(p=>['me5-62','me5-93'].includes(p.cardId)&&!abilitiesSuppressed(state,side,p,cardById)))return {type:'preventDamage',reason:'Ancient Bulwark',effects:false};
     if(attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&swsh4TypedEnergy(state,side,slot,cardById,'me5-83','Darkness'))return {type:'preventDamage',reason:'Shadowy Darkness Energy',effects:false};
     if(state?.format==='classic'&&['zsv10pt5-23','zsv10pt5-107'].includes(slot?.cardId)&&attacker?.specialEnergy?.length&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'Mighty Shell',effects:true};

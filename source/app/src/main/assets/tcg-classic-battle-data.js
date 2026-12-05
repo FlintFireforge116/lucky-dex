@@ -241,6 +241,29 @@ const WP_NEW={
 // Original Flying Pikachu has -30 Fighting resistance rather than the XY reprint's -20.
 for(const [n,source] of Object.entries(WIZARD_PROMO_MAP)){const c=wpClone(source);c.reprintOf=source;for(const a of c.attacks||[])a.effect=a.effect||{type:'noop'};if(Number(n)===25){c.resistanceValue='-30';c.resistances=[{type:'Fighting',value:'-30'}];c.attacks[0].name='Thundershock';}WP_NEW[n]=c;}
 WP_NEW[14].reprintOf='basep-3';
+// Wizards Black Star Promos, stage 2. Original costs and historical powers.
+const wpSeq=(...effects)=>({type:'sequence',effects});
+const wpBonus=amount=>({type:'bonusDamage',amount});
+const wpDiscard=(energyType,amount)=>({type:'discardEnergyCard',target:'self',energyType,strictEnergyType:true,amount,useCost:true});
+const wpPower=(name,text,activeOnly=false)=>({name,text,type:'passive',printedPowerType:'power',disabledByStatus:true,activeOnly,effect:{type:'noop'}});
+Object.assign(WP_NEW,{
+ 4:wpPkm('Pikachu',50,'Lightning',1,'Fighting',null,[wpAttack('Recharge','L',0,{type:'neoRule',rule:'ex8:60:0'},'Search for a Lightning Energy and attach it to this Pokémon (Energy Zone adaptation).'),wpAttack('Thunderbolt','LLL',50,wpDiscardAll,'Discard all Energy attached to this Pokémon.')]),
+ 6:wpPkm('Arcanine',70,'Fire',1,'Water',null,[wpAttack('Quick Attack','CC',10,wpCoin(wpBonus(20)),'Heads: 20 more damage.','10+'),wpAttack('Flames of Rage','RR',40,wpSeq(wpDiscard('Fire',2),{type:'damageFromDamage',source:'self',amount:1}),'Discard two Fire Energy; add 10 damage for each damage counter on this Pokémon.','40+')],'Growlithe'),
+ 18:wpPkm("Team Rocket's Meowth",40,'Colorless',1,'Fighting','Psychic',[wpAttack('Miraculous Comeback','C',0,{type:'neoRule',rule:'ex7:46:1'},'Flip one coin per Pokémon on both boards; 10 damage per heads and 10 self-damage per tails.','10×')]),
+ 21:{...wpClone('pl3-149'),reprintOf:'pl3-149'},
+ 29:wpPkm('Marill',50,'Water',1,'Lightning',null,[wpAttack('Water Gun','WW',20,{type:'energyDamage',source:'self',extraAbove:2,maxCount:2,amount:10},'Add 10 damage for each extra Energy beyond the attack cost, to a maximum of 20.','20+')]),
+ 33:wpPkm('Scizor',70,'Metal',2,'Fire','Grass',[wpAttack('Leer','C',0,wpCoin({type:'neoRule',rule:'leer'}),'Heads: the defending Pokémon cannot attack this Pokémon next turn while both remain Active.'),wpAttack('Metal Pincer','MCC',30,{type:'coinDamage',coins:'untilTails',amount:10},'Flip until tails; add 10 damage for each heads.','30+')],'Scyther'),
+ 41:{...wpClone('neo4-100'),reprintOf:'neo4-100'},
+ 43:{...wpPkm('Machamp',90,'Fighting',3,'Psychic',null,[wpAttack('Seething Anger','FF',20,{type:'coinDamage',coins:0,perSelfDamageCounter:true,amount:10},'Flip once per damage counter on Machamp; add 10 damage per heads.','20+'),wpAttack('Fling','FFCC',50,{type:'forceOpponentSwitch'},'After damage, the opponent chooses a Benched Pokémon to switch in.')],'Machoke'),stage:'Stage 2'},
+ 47:{...wpPkm('Mew',40,'Psychic',1,'Psychic',null,[wpAttack('Psyshock','P',10,wpCoin(wpStatus('confusion')),'Heads: Confuse the defending Pokémon.')]),abilities:[wpPower('Neutral Shield','Prevent attack damage and effects from opposing Evolved Pokémon. Disabled while Asleep, Confused or Paralyzed.')]},
+ 48:{...wpPkm('Articuno',80,'Water',2,null,'Fighting',[wpAttack('Ice Beam','WWCC',30,wpCoin(wpStatus('paralysis')),'Heads: Paralyze the defending Pokémon.')]),abilities:[wpPower('Aurora Veil','While Active and not affected by a Special Condition, protect your Bench from damage and effects of attacks.',true)]},
+ 49:{...wpPkm('Snorlax',90,'Colorless',4,'Fighting','Psychic',[wpAttack('Roll Over','CCCC',30,wpSeq({type:'status',target:'self',status:'sleep'},wpCoin(wpStatus('sleep'))),'This Pokémon falls Asleep; on heads the defending Pokémon also falls Asleep.')]),abilities:[wpPower('Guard','While Active and not affected by a Special Condition, prevent the opposing Active Pokémon from retreating.',true)]},
+ 50:wpPkm('Celebi',50,'Grass',1,'Fire',null,[wpAttack('Leaf Slice','GC',0,{type:'coinDamage',coins:2,amount:20,mode:'replace'},'Flip two coins; 20 damage per heads.','20×')]),
+ 51:wpPkm('Rapidash',60,'Fire',0,'Water',null,[wpAttack('Jump Over','CC',0,{type:'chooseTarget',target:'opponentBench',effect:wpCoin({type:'benchDamage',side:'opponent',amount:20})},'Choose an opposing Benched Pokémon; on heads, deal 20 damage to it.'),wpAttack('Super Singe','RCC',30,wpCoin(wpStatus('burn')),'Heads: Burn the defending Pokémon.')],'Ponyta')
+});
+// Correct Tempt's chooser against the original print.
+WP_NEW[17].attacks[0].effect.heads.chooseBy='attacker';
+
 const WP_TYPES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal'};
 for(const [number,c] of Object.entries(WP_NEW)){
  Object.assign(c,{id:'basep-'+number,setId:'basep',number,rarity:'Promo',image:'https://images.pokemontcg.io/basep/'+number+'.png',imageLarge:'https://images.pokemontcg.io/basep/'+number+'_hires.png'});
