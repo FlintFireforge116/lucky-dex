@@ -12205,7 +12205,7 @@
       if(!ctx.resolvingChoice)return;
       const opt=(e.eligible||[])[Number(act.choiceOption)];if(!opt||!e.sourceUid)return;
       const old=mine().find(p=>p.uid===e.sourceUid),receiver=us.bench.find(p=>p.uid===opt.targetUid);
-      if(!old||!receiver||!activeToolsOf(ctx.state,receiver,ctx.cardById).some(r=>['bw4-87','xy5-128','sm1-118','swsh5-126','swsh5-180'].includes(r.cardId)))return;
+      if(!old||!receiver||!activeToolsOf(ctx.state,receiver,ctx.cardById).some(r=>['bw4-87','dv1-18','xy5-128','sm1-118','swsh5-126','swsh5-180'].includes(r.cardId)))return;
       if(Number(old.energy?.[opt.energyType]||0)<1)return;
       old.energy[opt.energyType]--;receiver.energy=receiver.energy||{};
       receiver.energy[opt.energyType]=Number(receiver.energy[opt.energyType]||0)+1;

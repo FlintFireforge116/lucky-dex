@@ -3315,7 +3315,7 @@
         if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide&&
            !slot._bw4ExpShareResolved){
           const eligible=[];
-          for(const p of s.bench||[]){if(!p||!activeToolsOf(state,p).some(ref=>['bw4-87','xy5-128','sm1-118','swsh5-126','swsh5-180'].includes(ref.cardId)))continue;
+          for(const p of s.bench||[]){if(!p||!activeToolsOf(state,p).some(ref=>['bw4-87','dv1-18','xy5-128','sm1-118','swsh5-126','swsh5-180'].includes(ref.cardId)))continue;
             for(const [type,n] of Object.entries(slot.energy||{}))if(Number(n)>0)eligible.push({targetUid:p.uid,energyType:type});}
           if(eligible.length){slot._bw4ExpShareResolved=true;
             beginEffectChoice(state,side,slot,{kind:'option',side:'self',

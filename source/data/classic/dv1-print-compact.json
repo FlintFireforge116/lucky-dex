@@ -1,0 +1,1551 @@
+[
+  {
+    "name": "Dratini",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wrap",
+        "cost": "GL",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active.",
+        "damageText": "20"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-1",
+    "setId": "dv1",
+    "number": "1",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/1.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/1_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Dratini",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hypnotic Gaze",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The opposing Active falls Asleep.",
+        "damageText": null
+      },
+      {
+        "name": "Tail Whap",
+        "cost": "L",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "10"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-2",
+    "setId": "dv1",
+    "number": "2",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/2.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/2_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "energyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Dragonair",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tail Whap",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      },
+      {
+        "name": "Dragon Pulse",
+        "cost": "GLC",
+        "damage": 70,
+        "effect": {
+          "type": "discardTop",
+          "amount": 1,
+          "side": "self"
+        },
+        "text": "Discard the top card of your deck.",
+        "damageText": "70"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Dratini",
+    "prizeCards": 1,
+    "id": "dv1-3",
+    "setId": "dv1",
+    "number": "3",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/3.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/3_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Dratini"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Dragonair",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Healing Melody",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "heal",
+          "target": "selfAll",
+          "amount": 10
+        },
+        "text": "Heal 10 from each of your Pokémon.",
+        "damageText": null
+      },
+      {
+        "name": "Slam",
+        "cost": "LC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Two flips; 30 per heads.",
+        "damageText": "30×"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Dratini",
+    "prizeCards": 1,
+    "id": "dv1-4",
+    "setId": "dv1",
+    "number": "4",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/4.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/4_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "damageScaling"
+      ],
+      "synergy": [
+        "heal",
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Dratini"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Dragonite",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 150,
+    "retreat": 3,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hyper Beam",
+        "cost": "LCC",
+        "damage": 50,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          }
+        },
+        "text": "Heads: discard an Energy from the opposing Active.",
+        "damageText": "50"
+      },
+      {
+        "name": "Hurricane Tail",
+        "cost": "GCCC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 60,
+          "mode": "replace"
+        },
+        "text": "Four flips; 60 per heads.",
+        "damageText": "60×"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Dragonair",
+    "prizeCards": 1,
+    "id": "dv1-5",
+    "setId": "dv1",
+    "number": "5",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/5.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/5_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "control",
+        "damageScaling"
+      ],
+      "synergy": [
+        "control",
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Lightning",
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning",
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Dragonair"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Bagon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "10"
+      },
+      {
+        "name": "Dragon Claw",
+        "cost": "RW",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-6",
+    "setId": "dv1",
+    "number": "6",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/6.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/6_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Shelgon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 3,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Knock Away",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Heads: 20 more damage.",
+        "damageText": "10+"
+      },
+      {
+        "name": "Rollout",
+        "cost": "RWC",
+        "damage": 50,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "50"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Bagon",
+    "prizeCards": 1,
+    "id": "dv1-7",
+    "setId": "dv1",
+    "number": "7",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/7.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/7_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "damageScaling"
+      ],
+      "synergy": [
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredPartners": [
+        "Bagon"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Salamence",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Shred",
+        "cost": "RWCC",
+        "damage": 90,
+        "effect": {
+          "type": "damageRule",
+          "ignoreEffects": true
+        },
+        "text": "Ignore effects on the defending Pokémon.",
+        "damageText": "90"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scornful Storm",
+        "text": "Once during your turn, you may have your opponent discard down to four cards.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "evolvesFrom": "Shelgon",
+    "prizeCards": 1,
+    "id": "dv1-8",
+    "setId": "dv1",
+    "number": "8",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/8.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/8_hires.png",
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Defender-selected hand discard down to four requires dedicated validation."
+      ]
+    },
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredPartners": [
+        "Shelgon"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Latias",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energy Assist",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:energyAssist"
+        },
+        "text": "Attach a basic Energy from your discard pile to a friendly Benched Pokémon.",
+        "damageText": null
+      },
+      {
+        "name": "Sky Heal",
+        "cost": "RP",
+        "damage": 40,
+        "effect": {
+          "type": "heal",
+          "target": "self",
+          "amount": 20,
+          "condition": {
+            "type": "pokemonPresent",
+            "zone": "bench",
+            "filter": {
+              "name": "Latios"
+            }
+          }
+        },
+        "text": "If Latios is on your Bench, heal 20 from this Pokémon.",
+        "damageText": "40"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-9",
+    "setId": "dv1",
+    "number": "9",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/9.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/9_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energyAcceleration",
+        "heal"
+      ],
+      "synergy": [
+        "energyAcceleration",
+        "heal"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire",
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Psychic"
+      ],
+      "preferredPartners": [
+        "Latios"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Latios",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sky Blade",
+        "cost": "WC",
+        "damage": 20,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "pokemonPresent",
+            "zone": "bench",
+            "filter": {
+              "name": "Latias"
+            }
+          }
+        },
+        "text": "If Latias is on your Bench, add 20 damage.",
+        "damageText": "20+"
+      },
+      {
+        "name": "Speed Wing",
+        "cost": "PCC",
+        "damage": 60,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "60"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-10",
+    "setId": "dv1",
+    "number": "10",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/10.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/10_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "damageScaling"
+      ],
+      "synergy": [
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water",
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Water",
+        "Psychic"
+      ],
+      "preferredPartners": [
+        "Latias"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dv1-11",
+    "setId": "dv1",
+    "number": "11",
+    "name": "Rayquaza",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/11.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/11_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dragon Pulse",
+        "cost": "L",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Discard the top 2 cards of your deck.",
+        "effect": {
+          "type": "discardTop",
+          "amount": 2,
+          "side": "self"
+        }
+      },
+      {
+        "name": "Shred",
+        "cost": "RLC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "This attack's damage isn't affected by any effects on the Defending Pokémon.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "secret-rare"
+    ],
+    "prizeCards": 1,
+    "noPrize": false,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Lightning",
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning",
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Axew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Signs of Evolution",
+        "cost": "F",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "searchChosen",
+            "source": "deck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "name": "Fraxure"
+            }
+          }
+        },
+        "text": "Heads: search your deck for Fraxure, put it in your hand, then shuffle.",
+        "damageText": null
+      },
+      {
+        "name": "Scratch",
+        "cost": "M",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "10"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-12",
+    "setId": "dv1",
+    "number": "12",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/12.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/12_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredPartners": [
+        "Fraxure"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Axew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lunge",
+        "cost": "FM",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Tails: this attack does nothing.",
+        "damageText": "30"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-13",
+    "setId": "dv1",
+    "number": "13",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/13.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/13_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "damageScaling"
+      ],
+      "synergy": [
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Fraxure",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon Claw",
+        "cost": "FMC",
+        "damage": 60,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "60"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Grit",
+        "text": "If affected by a Special Condition, attacks do 40 more damage.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "evolvesFrom": "Axew",
+    "prizeCards": 1,
+    "id": "dv1-14",
+    "setId": "dv1",
+    "number": "14",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/14.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/14_hires.png",
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Passive special-condition attack modifier needs validation."
+      ]
+    },
+    "deckMeta": {
+      "roles": [
+        "damageScaling"
+      ],
+      "synergy": [
+        "damageScaling"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredPartners": [
+        "Axew"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Fraxure",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "MC",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "FCC",
+        "damage": 40,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "40"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Axew",
+    "prizeCards": 1,
+    "id": "dv1-15",
+    "setId": "dv1",
+    "number": "15",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/15.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/15_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "inflicts": [],
+      "energyTypes": [
+        "Metal",
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Metal",
+        "Fighting"
+      ],
+      "preferredPartners": [
+        "Axew"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Haxorus",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Axe Slugger",
+        "cost": "CC",
+        "damage": 60,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 60,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "subtype": "Colorless"
+            }
+          }
+        },
+        "text": "60 more damage against Colorless Pokémon.",
+        "damageText": "60+"
+      },
+      {
+        "name": "Dragon Pulse",
+        "cost": "FMCC",
+        "damage": 100,
+        "effect": {
+          "type": "discardTop",
+          "amount": 1,
+          "side": "self"
+        },
+        "text": "Discard the top card of your deck.",
+        "damageText": "100"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Fraxure",
+    "prizeCards": 1,
+    "id": "dv1-16",
+    "setId": "dv1",
+    "number": "16",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/16.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/16_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "damageScaling",
+        "control"
+      ],
+      "synergy": [
+        "damageScaling",
+        "control"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredPartners": [
+        "Fraxure"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Druddigon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 110,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tight Jaw",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active.",
+        "damageText": "20"
+      },
+      {
+        "name": "Dragon Tail",
+        "cost": "RWC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 80,
+          "mode": "replace"
+        },
+        "text": "Two flips; 80 per heads.",
+        "damageText": "80×"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-17",
+    "setId": "dv1",
+    "number": "17",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/17.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/17_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status",
+        "damageScaling"
+      ],
+      "synergy": [
+        "status",
+        "damageScaling"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dv1-18",
+    "setId": "dv1",
+    "number": "18",
+    "name": "Exp. Share",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/18.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/18_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Tool",
+    "text": "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached to it.\nWhen your Active Pokémon is Knocked Out by damage from an opponent's attack, you may move 1 basic Energy card that was attached to that Pokémon to the Pokémon this card is attached to.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "neoRule",
+      "rule": "bw4:expShare"
+    },
+    "tags": [],
+    "deckMeta": {
+      "roles": [
+        "energyAcceleration"
+      ],
+      "synergy": [
+        "energyAcceleration"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "First Ticket",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Before the first-player coin toss, play this card to go first. If both players play it, toss as normal. Only one per player.",
+    "effect": {
+      "type": "noop"
+    },
+    "id": "dv1-19",
+    "setId": "dv1",
+    "number": "19",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/19.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/19_hires.png",
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "UNSUPPORTED",
+      "reasons": [
+        "Pre-game first-player selection requires a dedicated setup interaction."
+      ]
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dv1-20",
+    "setId": "dv1",
+    "number": "20",
+    "name": "Super Rod",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dv1/20.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/20_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "text": "Shuffle 3 in any combination of Pokémon and basic Energy cards from your discard pile back into your deck.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "neoRule",
+      "rule": "bw3:superRod"
+    },
+    "tags": [],
+    "deckMeta": {
+      "roles": [
+        "recovery"
+      ],
+      "synergy": [
+        "recovery"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "name": "Kyurem",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 130,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dragon Claw",
+        "cost": "CCC",
+        "damage": 60,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "60"
+      },
+      {
+        "name": "Blizzard",
+        "cost": "WPCC",
+        "damage": 90,
+        "effect": {
+          "type": "benchDamage",
+          "amount": 10,
+          "side": "opponent",
+          "all": true
+        },
+        "text": "10 damage to every opposing Benched Pokémon; no Weakness or Resistance.",
+        "damageText": "90"
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "id": "dv1-21",
+    "setId": "dv1",
+    "number": "21",
+    "rarity": "Rare Secret",
+    "image": "https://images.pokemontcg.io/dv1/21.png",
+    "imageLarge": "https://images.pokemontcg.io/dv1/21_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "spread"
+      ],
+      "synergy": [
+        "spread"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water",
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Water",
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  }
+]
