@@ -502,6 +502,8 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.id==='dc1-25'){own.active=core.makePokemonSlot('dc1-7',3,'audit-aqua-active');own.energyDiscard={Water:1};}
       if(card.id==='dc1-29')own.discard.push({cardId:'dc1-12',uid:'audit-magma-discard'});
       if(card.id==='dc1-22')own.deck.unshift({cardId:'dc1-12',uid:'audit-magma-basic'});
+      if(['dc1-26','dc1-30'].includes(card.id))own.hand.push({cardId:card.id==='dc1-26'?'dc1-7':'dc1-12',uid:'audit-grunt-pay'});
+      if(['dc1-27','dc1-31'].includes(card.id))own.deck.unshift({cardId:card.id==='dc1-27'?'dc1-7':'dc1-12',uid:'audit-ball-basic'},{cardId:'base1-102',uid:'audit-ball-energy'});
     }
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));

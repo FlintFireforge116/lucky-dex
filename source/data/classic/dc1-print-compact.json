@@ -710,6 +710,84 @@
     }
   },
   {
+    "id": "dc1-11",
+    "setId": "dc1",
+    "number": "11",
+    "name": "Team Magma's Claydol",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Beam",
+        "cost": "PCC",
+        "damage": 70,
+        "damageText": "70",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Magma Switch",
+        "type": "activated",
+        "oncePerTurn": true,
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "dc1MagmaSwitch"
+        },
+        "text": "Move one basic Energy from any friendly Pokémon to a different friendly Team Magma Pokémon."
+      }
+    ],
+    "evolvesFrom": "Team Magma's Baltoy",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dc1/11.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/11_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energy-ramp",
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "energy-ramp",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [
+        "Team Magma's Groudon-EX"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
     "id": "dc1-12",
     "setId": "dc1",
     "number": "12",
@@ -1486,6 +1564,128 @@
     }
   },
   {
+    "id": "dc1-23",
+    "setId": "dc1",
+    "number": "23",
+    "name": "Aqua Diffuser",
+    "kind": "trainer",
+    "trainerType": "Tool",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/23.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/23_hires.png",
+    "text": "Attached Team Aqua Pokémon can use the printed attack.",
+    "effect": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "aqua",
+        "status"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiredTeams": [
+        "aqua"
+      ],
+      "team": "aqua"
+    },
+    "attacks": [
+      {
+        "name": "Aqua Diffuser",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "confusion"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "poison"
+            }
+          ]
+        },
+        "text": "Confuse and Poison opposing Active."
+      }
+    ]
+  },
+  {
+    "id": "dc1-24",
+    "setId": "dc1",
+    "number": "24",
+    "name": "Magma Pointer",
+    "kind": "trainer",
+    "trainerType": "Tool",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/24.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/24_hires.png",
+    "text": "Attached Team Magma Pokémon can use the printed attack.",
+    "effect": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "snipe"
+      ],
+      "synergy": [
+        "magma",
+        "snipe"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiredTeams": [
+        "magma"
+      ],
+      "team": "magma"
+    },
+    "attacks": [
+      {
+        "name": "Magma Pointer",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 20
+        },
+        "text": "Deal 20 damage to one opposing Pokémon."
+      }
+    ]
+  },
+  {
     "id": "dc1-25",
     "setId": "dc1",
     "number": "25",
@@ -1527,6 +1727,115 @@
       "conditionalAttackEnergyTypes": [],
       "inflicts": [],
       "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-26",
+    "setId": "dc1",
+    "number": "26",
+    "name": "Team Aqua Grunt",
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/26.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/26_hires.png",
+    "text": "Discard one card from hand; draw three, or four if it was a matching faction Pokémon.",
+    "effect": {
+      "type": "dc1Grunt",
+      "faction": "Aqua"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "aqua",
+        "draw"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredTeams": [
+        "aqua"
+      ],
+      "team": "aqua"
+    }
+  },
+  {
+    "id": "dc1-27",
+    "setId": "dc1",
+    "number": "27",
+    "name": "Team Aqua's Great Ball",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/27.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/27_hires.png",
+    "text": "Search the draw deck for a matching faction Basic Pokémon and a basic Energy card.",
+    "effect": {
+      "type": "sequence",
+      "anyChildLegal": true,
+      "effects": [
+        {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "nameContains": "Team Aqua's ",
+            "stage": "Basic"
+          },
+          "optional": true
+        },
+        {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "energy",
+            "basicEnergy": true
+          },
+          "optional": true
+        }
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "aqua",
+        "search"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiredTeams": [
+        "aqua"
+      ],
+      "team": "aqua"
     }
   },
   {
@@ -1615,6 +1924,257 @@
       "energyTypes": [],
       "preferredEnergyTypes": [],
       "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-30",
+    "setId": "dc1",
+    "number": "30",
+    "name": "Team Magma Grunt",
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/30.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/30_hires.png",
+    "text": "Discard one card from hand; draw three, or four if it was a matching faction Pokémon.",
+    "effect": {
+      "type": "dc1Grunt",
+      "faction": "Magma"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "magma",
+        "draw"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredTeams": [
+        "magma"
+      ],
+      "team": "magma"
+    }
+  },
+  {
+    "id": "dc1-31",
+    "setId": "dc1",
+    "number": "31",
+    "name": "Team Magma's Great Ball",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/31.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/31_hires.png",
+    "text": "Search the draw deck for a matching faction Basic Pokémon and a basic Energy card.",
+    "effect": {
+      "type": "sequence",
+      "anyChildLegal": true,
+      "effects": [
+        {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "nameContains": "Team Magma's ",
+            "stage": "Basic"
+          },
+          "optional": true
+        },
+        {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "energy",
+            "basicEnergy": true
+          },
+          "optional": true
+        }
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "magma",
+        "search"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiredTeams": [
+        "magma"
+      ],
+      "team": "magma"
+    }
+  },
+  {
+    "id": "dc1-32",
+    "setId": "dc1",
+    "number": "32",
+    "name": "Team Magma's Secret Base",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/32.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/32_hires.png",
+    "text": "Whenever either player benches a non-Magma Basic from hand, place two damage counters on it.",
+    "effect": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "magma",
+        "disruption"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiredTeams": [
+        "magma"
+      ],
+      "team": "magma"
+    }
+  },
+  {
+    "id": "dc1-33",
+    "setId": "dc1",
+    "number": "33",
+    "name": "Double Aqua Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/33.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/33_hires.png",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Water",
+    "types": [
+      "Water"
+    ],
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Water": 2
+      },
+      "name": "Double Aqua Energy"
+    },
+    "text": "Only attaches to Team Aqua Pokémon. Provides two Water Energy. Discard at the end of the turn attached, or if attached to an ineligible Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "energy-ramp"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "synergy": [
+        "aqua"
+      ],
+      "requiredTeams": [
+        "aqua"
+      ],
+      "team": "aqua",
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-34",
+    "setId": "dc1",
+    "number": "34",
+    "name": "Double Magma Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/34.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/34_hires.png",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Fighting": 2
+      },
+      "name": "Double Magma Energy"
+    },
+    "text": "Only attaches to Team Magma Pokémon. Provides two Fighting Energy. Discard at the end of the turn attached, or if attached to an ineligible Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "energy-ramp"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "synergy": [
+        "magma"
+      ],
+      "requiredTeams": [
+        "magma"
+      ],
+      "team": "magma",
       "inflicts": [],
       "payoffs": []
     }
