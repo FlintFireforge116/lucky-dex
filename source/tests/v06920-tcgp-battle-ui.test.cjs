@@ -24,7 +24,7 @@ test('battle modules and stylesheet are wired in dependency order', () => {
   assert.ok(fs.existsSync(cssPath));
   assert.ok(fs.existsSync(uiPath));
   assert.match(html,/tcgp-battle\.css/);
-  const names=['tcgp-battle-data.js','tcgp-battle-decks.js','tcgp-battle-effects.js','tcgp-battle-core.js','tcgp-battle-ai.js','tcgp-battle-solo.js','tcgp-battle-progress.js','tcgp-battle-ui.js'];
+  const names=['tcgp-battle-effects.js','tcgp-battle-data.js','tcgp-battle-decks.js','tcgp-battle-core.js','tcgp-battle-ai.js','tcgp-battle-solo.js','tcgp-battle-progress.js','tcgp-battle-ui.js'];
   const positions=names.map(name=>html.indexOf(name));
   positions.forEach((pos,i)=>assert.ok(pos>0,`${names[i]} must be loaded`));
   for(let i=1;i<positions.length;i++)assert.ok(positions[i]>positions[i-1],`${names[i]} must load after ${names[i-1]}`);

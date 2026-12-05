@@ -1127,3 +1127,9 @@ html.android-native-inset body.tcgp-battle-live .tcgp-live-arena:not(.format-cla
 .snap99-eval-result {text-align:center;color:#fff3aa;font-weight:700;}
 .snap99-eval-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .snap99-eval-actions button {flex:1;}
+
+/* Opening toss: keep both choices accessible on the compact battle lane. */
+.tcgp-live-mid-controls.tcgp-opening-toss{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;gap:2px 4px}
+.tcgp-opening-toss>span,.tcgp-opening-toss>b{white-space:normal;line-height:1.05;overflow:visible}
+.tcgp-opening-buttons{grid-column:2;grid-row:1/3;display:flex;flex-wrap:nowrap;align-items:center;gap:4px}
+.tcgp-opening-buttons .tcgp-live-end-turn{flex:0 0 62px;min-width:58px!important;max-width:64px!important;white-space:normal;font-size:8px!important;line-height:1.1!important}

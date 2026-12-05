@@ -435,6 +435,8 @@
     if(action.type==='effectChoice')return 980;
     if(action.type==='promote'||action.type==='setupActive')return 1000+Number(card?.hp||0);
     if(action.type==='setupBench')return 950;
+    if(action.type==='setupTicket')return 1100;
+    if(action.type==='setupFlip'||action.type==='setupContinue')return 1000;
     if(action.type==='setupReady')return 1;
     if(action.type==='evolve')return 900;
     if(action.type==='abilityDiscard'&&['swsh12-140','swsh12-187'].includes(action.cardId))return 30+30*Math.min(4,state.sides[side].discard.filter(r=>data.cardById(r.cardId)?.basicEnergy).length+Object.values(state.sides[side].energyDiscard||{}).reduce((n,v)=>n+Number(v||0),0));
@@ -1002,6 +1004,7 @@
     return state?.format==='pocket'&&side==='opponent'&&state.opponentTacticalDifficulty==='Expert'?'Expert':requested;
   }
   function chooseAction(state,side,difficulty,actionCount){
+    if(state.phase==='setup'&&['choose','result'].includes(state.openingToss?.stage)){const legal=core.legalActions(state,side);return legal.find(a=>a.type==='setupTicket')||legal[0]||null;}
     const level=DIFFICULTIES.indexOf(tacticalDifficulty(state,side,difficulty));
     const legal=core.legalActions(state,side).filter(action=>{
       if(action.type==='swsh10GrantRecover'){const b=state.sides[side];return !b.supporterUsed&&b.swsh10GrantTurn!==state.turnNumber&&!b.hand.some(x=>data.cardById(x.cardId)?.name==='Grant')&&b.hand.length>=3&&effects.effectiveTypes(state,side,b.active,data.cardById).includes('Fighting');}

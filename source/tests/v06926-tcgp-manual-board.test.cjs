@@ -66,10 +66,13 @@ test('v0.69.26+ manual board release metadata stays aligned',()=>{
   const gradle=read('app/build.gradle');
   const app=read('app/src/main/assets/app-v0167.js');
   const html=read('app/src/main/assets/index.html');
-  const version=pkg.version.replace(/\./g,'\\.');
-  assert.ok(Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0)>=7007);
-  assert.match(gradle,new RegExp("versionName '"+version+"'"));
+  // Android/boot/HTML use the shared release invariant. Package version
+  // identifies the asset tooling and no longer tracks each Android patch.
+  const release=gradle.match(/versionName '([0-9]+\.[0-9]+\.[0-9]+)'/)?.[1];
+  assert.ok(release);
+  const version=release.replace(/\./g,'\\.');
+  assert.equal(Number(gradle.match(/versionCode\s+(\d+)/)?.[1]),7000+Number(release.split('.').at(-1)));
   assert.ok(gradle.includes('LuckyDex-asset-builder/'+pkg.version));
-  assert.ok(app.includes("__LUCKYDEX_BUILD='"+pkg.version+"'"));
+  assert.ok(app.includes("__LUCKYDEX_BUILD='"+release+"'"));
   assert.ok((html.match(new RegExp('v'+version,'g'))||[]).length>=2);
 });

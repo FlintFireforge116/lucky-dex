@@ -488,6 +488,13 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.id==='me55c-89'&&ix===1)own.deck.unshift({cardId:'base1-102',uid:'audit-sol-burst-energy'});
       if(card.id==='me55c-106m')own.active.energy.Fairy=3;
     }
+    if(card.effect?.openingOnly==='firstTicket'){
+      s.phase='setup';s.setupSide='player';s.openingToss={stage:'choose'};
+      const action=core.legalActions(s,'player').find(a=>a.type===(side==='player'?'setupTicket':'setupFlip'));
+      if(!action)throw Error('First Ticket opening action unavailable');core.applyAction(s,'player',action);
+      if(s.openingToss.stage!=='result'||s.firstSide!==side||!s.sides[side].discard.some(r=>r.cardId===card.id)||s.openingToss.heads!==null)throw Error('First Ticket opening resolution failed');
+      result.executed++;continue;
+    }
     if(card.effect?.setupOnly){s.phase='setup';s.setupSide=side;s.sides[side].active=null;const setup=core.legalActions(s,side).find(a=>a.type==='setupActive'&&a.cardId===card.id);if(!setup)throw Error('Setup-only card unavailable');core.applyAction(s,side,setup);if(s.sides[side].active?.cardId!==card.id)throw Error('Setup-only placement failed');result.executed++;continue;}
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));

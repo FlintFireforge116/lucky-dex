@@ -151,7 +151,7 @@
 
   // Steam Siege Talonflame's Gale Wings permits ONLY the opening Active
   // placement. It does not make Talonflame Basic for Bench or evolutions.
-  function sm7SetupEligible(state,side,ref){return state?.format==='classic'&&side!==state.firstSide&&ref?.cardId==='sm7-52';}
+  function sm7SetupEligible(state,side,ref){return state?.format==='classic'&&state.openingToss?.stage!=='choose'&&side!==state.firstSide&&ref?.cardId==='sm7-52';}
   function snap99LegendCall(ref,state){return state?.format==='classic'&&data.cardById(ref?.cardId)?.legendCall===true;}
   function setupDoll(ref,state){return state?.format==='classic'&&ref?.cardId==='sv4-175';}
   function isOpeningActive(ref,state,side){return setupDoll(ref,state)||snap99LegendCall(ref,state)||isBasic(ref)||ref?.cardId==='xy11-96'||(state?.format==='classic'&&['swsh12pt5-44','me1-28'].includes(ref?.cardId))||sm7SetupEligible(state,side,ref);}
@@ -241,6 +241,28 @@
     s.prizes=s.deck.splice(0,count);s.prizesTaken=0;
   }
 
+  // First Ticket uses the original Black & White setup order: draw the
+  // opening hand, optionally spend one Ticket, then determine first player.
+  function openingTicketIndex(state,side){return state.sides[side].hand.findIndex(ref=>data.cardById(ref.cardId)?.effect?.openingOnly==='firstTicket');}
+  function resolveOpeningToss(state,playerUsesTicket){
+    const opening=state.openingToss;
+    if(opening?.stage!=='choose')throw new Error('The opening toss has already been resolved.');
+    const used={player:false,opponent:false};
+    for(const side of ['player','opponent']){
+      // CPU policy is independent of the human decision. Both players commit
+      // at most one card from their own opening hand.
+      if(side==='player'&&!playerUsesTicket)continue;
+      const index=openingTicketIndex(state,side);if(index<0)continue;
+      const ss=state.sides[side],ref=ss.hand.splice(index,1)[0];ss.discard.push(ref);used[side]=true;
+      state.log.push({type:'openingTicket',side,cardId:ref.cardId});
+    }
+    const heads=used.player===used.opponent?random(state)<0.5:null;
+    const first=heads===null?(used.player?'player':'opponent'):(heads?'player':'opponent');
+    if(heads!==null)state.log.push({type:'coin',side:'player',reason:'Opening coin toss',heads,results:[heads]});
+    state.firstSide=state.activeSide=first;
+    Object.assign(opening,{stage:'result',used,heads,firstSide:first});
+    state.log.push({type:'openingToss',side:first,heads,used:{...used}});
+  }
   function createBattle(options){
     const opts = options || {},rules=battleRules(opts.format),format=rules.id;
     const playerDeck = Array.isArray(opts.playerDeck) ? opts.playerDeck.slice() : [];
@@ -251,6 +273,9 @@
     if([playerDeck,opponentDeck].some(deck=>!deck.some(id=>{const c=data.cardById(id);return c?.kind==='pokemon'&&(c.stage==='Basic'||format==='classic'&&c.legendCall===true)&&c.id!=='swsh4-66';})))throw new Error('Each deck requires at least one Basic Pokémon.');
     const firstSide = opts.firstSide === 'opponent' ? 'opponent' : 'player';
     const manualPlayerSetup = !!opts.manualPlayerSetup;
+    // Explicit opt-in for the live UI; Ticket decks always use the new rule.
+    // Existing scripted or lab games keep their original setup contract.
+    const useOpeningToss=format==='classic'&&(opts.openingCoinToss===true||[playerDeck,opponentDeck].some(ids=>ids.some(id=>data.cardById(id)?.effect?.openingOnly==='firstTicket')));
     const state = {
       schema:1,format,rules:{...rules},
       rngState:seedValue(opts.seed),
@@ -279,10 +304,12 @@
     }
     // Opening hands are drawn before Prize cards are set aside. Pocket has no
     // Prizes, so its existing setup order is unchanged in observable play.
+    if(useOpeningToss)state.openingToss={stage:'choose'};
     prepareOpeningHand(state,'player');prepareOpeningHand(state,'opponent');
     setupPrizes(state,'player');setupPrizes(state,'opponent');
+    if(useOpeningToss&&!manualPlayerSetup){resolveOpeningToss(state,true);state.openingToss.stage='done';}
     if (!manualPlayerSetup) autoSetup(state,'player');
-    autoSetup(state,'opponent');
+    if(!useOpeningToss||!manualPlayerSetup)autoSetup(state,'opponent');
     if(!manualPlayerSetup&&format==='classic'){const a=state.sides.player.active?.cardId==='dp7-48',b=state.sides.opponent.active?.cardId==='dp7-48';
       if(a!==b){state.firstSide=a?'player':'opponent';state.activeSide=state.firstSide;state.log.push({type:'dp7Overeager',side:state.firstSide});}}
     if (!manualPlayerSetup) beginTurn(state,state.firstSide);
@@ -453,6 +480,13 @@
     if (!state || state.phase !== 'setup' || state.setupSide !== side) return [];
     const s = state.sides[side];
     const actions = [];
+    if(state.openingToss?.stage==='choose'){
+      if(side!=='player')return [];
+      const index=openingTicketIndex(state,side);
+      if(index>=0)actions.push({type:'setupTicket',handIndex:index,cardId:s.hand[index].cardId});
+      actions.push({type:'setupFlip'});return actions;
+    }
+    if(state.openingToss?.stage==='result')return [{type:'setupContinue'}];
     if (!s.active){
       s.hand.forEach((ref,handIndex)=>{
         if (snap99OpeningOptions(state,side).includes(ref)) actions.push({type:'setupActive',handIndex,cardId:ref.cardId,target:'active'});
@@ -1791,7 +1825,7 @@
       actions.push({type:'discardFossil',target:p===s.active?'active':'bench',benchIndex:p===s.active?undefined:Number(p.benchSlot),cardId:p.cardId});
     s.hand.forEach((ref,handIndex)=>{
       const printed = data.cardById(ref.cardId);
-      if(!printed||printed.kind!=='trainer'||!printed.battleEnabled||printed.id==='pl1-117')return;
+      if(!printed||printed.kind!=='trainer'||!printed.battleEnabled||printed.id==='pl1-117'||printed.effect?.openingOnly)return;
       const substituted=trainerType(printed)==='Supporter'&&shiftySubstitutionActive(state,side);
       const card=substituted?{...printed,id:'swsh4-shifty-draw',name:'Shifty Substitution',effect:shiftyDraw}:printed; // Power Spray is an opponent-turn interrupt only.
       if(state.format==='classic'&&card.id==='SNAP99-goal'&&!s.discard.some(r=>data.cardById(r.cardId)?.kind==='trainer'))return;
@@ -4459,6 +4493,10 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       resumeAfterPromotion(state);
       return state;
     }
+    if(matched.type==='setupTicket'||matched.type==='setupFlip'){
+      resolveOpeningToss(state,matched.type==='setupTicket');return state;
+    }
+    if(matched.type==='setupContinue'){state.openingToss.stage='done';if(!state.sides.opponent.active)autoSetup(state,'opponent');return state;}
     if (matched.type === 'setupActive'){
       const [ref] = s.hand.splice(matched.handIndex,1);
       s.active = makePokemonSlot(ref.cardId,0,ref.uid);

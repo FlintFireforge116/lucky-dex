@@ -178,6 +178,9 @@
     if(!action)return'PLAY';
     if(action.type==='setupActive')return`ACTIVE · ${cardName(action.cardId)}`;
     if(action.type==='setupBench')return`BENCH · ${cardName(action.cardId)}`;
+    if(action.type==='setupTicket')return'PLAY FIRST TICKET';
+    if(action.type==='setupFlip')return'FLIP COIN';
+    if(action.type==='setupContinue')return'CONTINUE';
     if(action.type==='setupReady')return'READY';
     if(action.type==='sm7FallingStar')return'FALLING STAR · PLAY MINIOR AS ACTIVE';
     if(action.type==='snap99ZipHand')return 'ZIP UP · RETURN ACTIVE AND PLAY KAKUNA';
@@ -227,6 +230,9 @@
   function actionEventText(entry){
     if(!entry)return'';
     const who=entry.side==='player'?'You':'CPU';
+    if(entry.type==='openingTicket')return `${who} played First Ticket`;
+    if(entry.type==='openingToss')return `${entry.heads===null?'First Ticket':entry.heads?'HEADS':'TAILS'} — ${entry.side==='player'?'You go first':'CPU goes first'}`;
+    if(entry.type==='dp7Overeager')return `Overeager — ${entry.side==='player'?'You go first':'CPU goes first'}`;
     if(entry.type==='setupActive')return`${who} placed ${cardName(entry.cardId)} Active`;
     if(entry.type==='setupBench'||entry.type==='bench'||entry.type==='legendBench')return`${who} placed ${cardName(entry.cardId)} on Bench ${Number(entry.benchIndex||0)+1}`;
     if(entry.type==='evolve')return`${who} evolved into ${cardName(entry.cardId)}${entry.target==='bench'?` on Bench ${Number(entry.benchIndex||0)+1}`:''}`;
@@ -261,6 +267,7 @@
   function eventForAction(action,side,beforeLogLength){
     if(!action||!currentBattle)return'';
     const added=currentBattle.log.slice(Number(beforeLogLength||0));
+    const opening=added.find(entry=>entry.type==='openingToss');if(opening)return actionEventText(opening);
     const snapReveal=added.find(entry=>entry.type==='snap99PublicReveal');if(snapReveal)return actionEventText(snapReveal);
     const quiz=added.find(entry=>entry.type==='sm11QuizReveal');if(quiz)return actionEventText(quiz);
     const attack=added.find(entry=>entry.type==='attack');
@@ -1266,6 +1273,17 @@
   }
   function liveMidControlsHtml(turnText,lastLog){
     if(currentBattle?.phase==='setup'){
+      const opening=currentBattle.openingToss;
+      if(opening?.stage==='choose'){
+        const ticket=battleActionCache.findIndex(a=>a.type==='setupTicket'),flip=battleActionCache.findIndex(a=>a.type==='setupFlip');
+        const button=(index,label)=>index<0?'':`<button type="button" class="tcgp-live-end-turn" data-tcgp-action="battle-action" data-action-index="${index}">${label}</button>`;
+        return `<div class="tcgp-live-mid-controls setup tcgp-opening-toss"><span>OPENING COIN TOSS</span><b>HEADS: YOU · TAILS: CPU</b><em>${ticket>=0?'First Ticket is in your opening hand. Play it to go first, or leave it in hand.':'Flip to determine who goes first.'}</em><div class="tcgp-opening-buttons">${button(ticket,'PLAY FIRST TICKET')}${button(flip,ticket>=0?'SKIP TICKET / FLIP':'FLIP COIN')}</div></div>`;
+      }
+      if(opening?.stage==='result'){
+        const next=battleActionCache.findIndex(a=>a.type==='setupContinue');
+        const detail=opening.used.player&&opening.used.opponent?'Both used First Ticket — normal coin toss.':opening.used.player?'You played First Ticket.':opening.used.opponent?'CPU played First Ticket.':'Opening coin toss.';
+        return `<div class="tcgp-live-mid-controls setup tcgp-opening-toss" role="status"><span>${opening.heads===null?'FIRST TICKET':(opening.used.player&&opening.used.opponent?'BOTH TICKETS · ':'')+(opening.heads?'HEADS':'TAILS')}</span><b>${opening.firstSide==='player'?'YOU GO FIRST':'CPU GOES FIRST'}</b><em>${detail}</em>${next>=0?`<button type="button" class="tcgp-live-end-turn" data-tcgp-action="battle-action" data-action-index="${next}">CONTINUE</button>`:''}</div>`;
+      }
       const readyIndex=battleActionCache.findIndex(action=>action.type==='setupReady');
       return `<div class="tcgp-live-mid-controls setup" data-card-play-zone="1"><span>SETUP</span><b>${currentBattle.sides.player.active?'ADD BENCH OR START':'CHOOSE ACTIVE'}</b><em>Drag a Basic here or directly onto the board.</em>${readyIndex>=0?`<button type="button" class="tcgp-live-end-turn" data-tcgp-action="battle-action" data-action-index="${readyIndex}">READY</button>`:''}</div>`;
     }
@@ -1292,7 +1310,7 @@
     if(currentBattle.pendingChoice?.special==='chooseClassicPrize'&&battleOverlay!=='evaluation')battleOverlay=null;
     const playerCanAct=(currentBattle.phase==='setup'&&currentBattle.setupSide==='player')||(currentBattle.phase==='battle'&&currentBattle.activeSide==='player'&&!cpuPending)||(currentBattle.phase==='promote'&&currentBattle.promotionSide==='player'&&!cpuPending)||(currentBattle.phase==='effectChoice'&&currentBattle.choiceSide==='player'&&!cpuPending);
     battleActionCache=playerCanAct&&battleOverlay!=='evaluation'?core.legalActions(currentBattle,'player'):[];
-    const turnText=currentBattle.phase==='setup'?'SET UP YOUR BOARD':currentBattle.phase==='effectChoice'?(currentBattle.choiceSide==='player'?'MAKE A CHOICE':'CPU CHOOSING'):currentBattle.phase==='promote'?(currentBattle.promotionSide==='player'?'CHOOSE NEW ACTIVE':'CPU CHOOSING ACTIVE'):currentBattle.activeSide==='player'?'YOUR TURN':cpuPending?'CPU PLAYING…':'CPU TURN';
+    const turnText=currentBattle.phase==='setup'?(currentBattle.openingToss&&currentBattle.openingToss.stage!=='done'?'OPENING COIN TOSS':'SET UP YOUR BOARD'):currentBattle.phase==='effectChoice'?(currentBattle.choiceSide==='player'?'MAKE A CHOICE':'CPU CHOOSING'):currentBattle.phase==='promote'?(currentBattle.promotionSide==='player'?'CHOOSE NEW ACTIVE':'CPU CHOOSING ACTIVE'):currentBattle.activeSide==='player'?'YOUR TURN':cpuPending?'CPU PLAYING…':'CPU TURN';
     const lastLog=[...currentBattle.log].reverse().map(logText).find(Boolean)||(currentBattle.phase==='setup'?'Choose an Active Pokémon.':'Battle started');
     const handScroll=el('tcgpBattleContent')?.querySelector('.tcgp-live-hand')?.scrollLeft||0;
     const classic=currentBattle.format==='classic',scoreHtml=classic?`<span>CPU PRIZES <b>${Number(o.prizesTaken||0)}</b>/5</span><i>·</i><span>YOU <b>${Number(p.prizesTaken||0)}</b>/5</span>`:`<span>CPU <b>${o.points}</b>/3</span><i>·</i><span>YOU <b>${p.points}</b>/3</span>`;
@@ -1381,7 +1399,7 @@
     currentPractice=!!practice||sandboxMode;currentClassic=true;currentPlayerDeck=playerCards.slice();currentDeckAppearance=null;currentTestSetup=null;resultInfo=null;cpuPending=false;battleInspect=null;battleOverlay=null;battleEvent='';setBattleLive(true);
     currentPlayerEnergyTypes=practice||!configuredEnergyTypes?classicDecks.analyzeDeck(playerCards).recommendedEnergyTypes:configuredEnergyTypes.slice();
     const opponentEnergyTypes=practice?classicDecks.analyzeDeck(opponentCards).recommendedEnergyTypes:opponent.energyTypes.slice();
-    currentBattle=core.createBattle({format:'classic',playerDeck:playerCards,opponentDeck:opponentCards,seed:Date.now()>>>0,firstSide:Math.random()<.5?'player':'opponent',playerEnergyTypes:currentPlayerEnergyTypes,opponentEnergyTypes,manualPlayerSetup:true,playerBirthday:classicBirthday.player,opponentBirthday:classicBirthday.opponent});
+    currentBattle=core.createBattle({format:'classic',playerDeck:playerCards,opponentDeck:opponentCards,seed:Date.now()>>>0,openingCoinToss:true,playerEnergyTypes:currentPlayerEnergyTypes,opponentEnergyTypes,manualPlayerSetup:true,playerBirthday:classicBirthday.player,opponentBirthday:classicBirthday.opponent});
     classicBirthday={player:false,opponent:false};
     currentBattle.classicOpponent={name:currentClassicOpponent.name,type:currentClassicOpponent.type,sets:opponent?.sets||['base1'],archetypeKey:opponent?.archetypeKey||null,deckDifficulty:practice?null:opponent.deckDifficulty,tacticalDifficulty:classicOpponents.TACTICAL_LEVEL};
     if(!practice){recentClassicOpponentTypes.push(opponent.type);if(recentClassicOpponentTypes.length>=classicOpponents.TYPES.length)recentClassicOpponentTypes.length=0;}

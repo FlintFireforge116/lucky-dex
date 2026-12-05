@@ -1405,7 +1405,8 @@
     "trainerType": "Item",
     "text": "Before the first-player coin toss, play this card to go first. If both players play it, toss as normal. Only one per player.",
     "effect": {
-      "type": "noop"
+      "type": "noop",
+      "openingOnly": "firstTicket"
     },
     "id": "dv1-19",
     "setId": "dv1",
@@ -1413,17 +1414,19 @@
     "rarity": "Rare Holo",
     "image": "https://images.pokemontcg.io/dv1/19.png",
     "imageLarge": "https://images.pokemontcg.io/dv1/19_hires.png",
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Pre-game first-player selection requires a dedicated setup interaction."
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "deckMeta": {
-      "roles": [],
-      "synergy": [],
+      "roles": [
+        "setup"
+      ],
+      "synergy": [
+        "setup"
+      ],
       "inflicts": [],
       "energyTypes": [],
       "preferredEnergyTypes": [],
