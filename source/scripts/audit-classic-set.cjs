@@ -496,6 +496,13 @@ function runSmokes(cards,{data,core,opponents}){
       result.executed++;continue;
     }
     if(card.effect?.setupOnly){s.phase='setup';s.setupSide=side;s.sides[side].active=null;const setup=core.legalActions(s,side).find(a=>a.type==='setupActive'&&a.cardId===card.id);if(!setup)throw Error('Setup-only card unavailable');core.applyAction(s,side,setup);if(s.sides[side].active?.cardId!==card.id)throw Error('Setup-only placement failed');result.executed++;continue;}
+    if(card.setId==='dc1'){
+      const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];
+      if(['dc1-6','dc1-15'].includes(card.id)){const id=card.id==='dc1-6'?'dc1-7':'dc1-12';for(const board of [own,foe])board.bench=[0,1].map(i=>({...core.makePokemonSlot(id,3,board===own?'dc1-own-'+i:'dc1-foe-'+i),benchSlot:i}));}
+      if(card.id==='dc1-25'){own.active=core.makePokemonSlot('dc1-7',3,'audit-aqua-active');own.energyDiscard={Water:1};}
+      if(card.id==='dc1-29')own.discard.push({cardId:'dc1-12',uid:'audit-magma-discard'});
+      if(card.id==='dc1-22')own.deck.unshift({cardId:'dc1-12',uid:'audit-magma-basic'});
+    }
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));
     if(!action){result.skipped++;result.skippedDetails.push({cardId:card.id,side,action:actionName});continue;}

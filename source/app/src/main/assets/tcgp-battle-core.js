@@ -2264,7 +2264,7 @@
         if(ability.lentalSharedOnce==='scavenge'&&s.lentalScavengeUsedTurn===s.turnCount)return;
         if(ability.sharedOncePerTurn&&s.sharedAbilityUsed?.[ability.sharedOncePerTurn]===s.turnCount)return;
         const base={type:'ability',cardId:source.cardId,abilityIndex,target:source===s.active?'active':'bench',...(source.snap99TransformCard?{choiceLabel:ability.name}:ability.name==='Star Alchemy'?{choiceLabel:'Star Alchemy'}:{})};if(source!==s.active)base.benchIndex=Number(source.benchSlot);
-        for(const target of effectChoices(ability.effect,effectContext(state,side,{},source))){const victim=target.target==='opponentActive'?foe.active:target.target==='opponentBench'?foe.bench.find(p=>Number(p.benchSlot)===Number(target.benchIndex)):null;if(victim&&effects.guardianOfLove(state,side==='player'?'opponent':'player',victim,data.cardById))continue;const a={...base};if(target.target)a.effectTarget=target.target;if(target.benchIndex!=null)a.effectBenchIndex=target.benchIndex;actions.push(a);}
+        for(const target of effectChoices(ability.effect,effectContext(state,side,{},source))){const victim=target.target==='opponentActive'?foe.active:target.target==='opponentBench'?foe.bench.find(p=>Number(p.benchSlot)===Number(target.benchIndex)):null;if(victim&&effects.guardianOfLove(state,side==='player'?'opponent':'player',victim,data.cardById))continue;const a={...base};if(target.target)a.effectTarget=target.target;if(target.benchIndex!=null)a.effectBenchIndex=target.benchIndex;if(target.effectEnergyType)a.effectEnergyType=target.effectEnergyType;actions.push(a);}
       });
     }
     if(state.format==='classic'&&Number(state.xy7HexManiacUntil||0)<Number(state.turnNumber)&&

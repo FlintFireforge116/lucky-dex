@@ -65,6 +65,102 @@
     }
   },
   {
+    "id": "dc1-2",
+    "setId": "dc1",
+    "number": "2",
+    "name": "Team Magma's Camerupt",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 110,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flame Ball",
+        "cost": "RCC",
+        "damage": 60,
+        "damageText": "60",
+        "effect": {
+          "type": "moveEnergy",
+          "source": "self",
+          "target": "selfBench",
+          "amount": 1,
+          "allowedEnergyTypes": [
+            "Grass",
+            "Fire",
+            "Water",
+            "Lightning",
+            "Psychic",
+            "Fighting",
+            "Darkness",
+            "Metal",
+            "Fairy"
+          ]
+        },
+        "text": "Move a basic Energy to a friendly Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Burning Draft",
+        "type": "activated",
+        "oncePerTurn": true,
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "attachEnergyFromDiscard",
+          "target": "self",
+          "amount": 1,
+          "allowedEnergyTypes": [
+            "Fire",
+            "Fighting"
+          ]
+        },
+        "text": "Attach a basic Fire or Fighting Energy from discard to this Pokémon."
+      }
+    ],
+    "evolvesFrom": "Team Magma's Numel",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dc1/2.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/2_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energy-ramp",
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "energy-ramp",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
     "id": "dc1-3",
     "setId": "dc1",
     "number": "3",
@@ -210,6 +306,96 @@
     }
   },
   {
+    "id": "dc1-6",
+    "setId": "dc1",
+    "number": "6",
+    "name": "Team Aqua's Kyogre-EX",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 190,
+    "retreat": 4,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Impact",
+        "cost": "WWWC",
+        "damage": 80,
+        "damageText": "80+",
+        "effect": {
+          "type": "retreatCostDamage",
+          "amount": 20
+        },
+        "text": "20 extra damage per opposing Active Retreat Cost."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "type": "passive",
+        "oncePerTurn": false,
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "attackRequirement",
+          "condition": {
+            "type": "dc1FactionCount",
+            "faction": "Aqua",
+            "amount": 5
+          }
+        },
+        "text": "Cannot attack unless at least five matching faction Pokémon are in play across both sides."
+      }
+    ],
+    "evolvesFrom": null,
+    "prizeCards": 2,
+    "rarity": "Rare Ultra",
+    "image": "https://images.pokemontcg.io/dc1/6.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/6_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [
+        "Team Aqua's Poochyena",
+        "Team Aqua's Carvanha",
+        "Team Aqua's Grimer",
+        "Team Aqua's Spheal",
+        "Team Aqua's Seviper"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    },
+    "pokemonEX": true,
+    "isEx": true,
+    "ruleBox": true,
+    "points": 2
+  },
+  {
     "id": "dc1-7",
     "setId": "dc1",
     "number": "7",
@@ -268,6 +454,93 @@
       ],
       "synergy": [
         "aqua",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-8",
+    "setId": "dc1",
+    "number": "8",
+    "name": "Team Aqua's Muk",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 110,
+    "retreat": 3,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pester",
+        "cost": "PCC",
+        "damage": 60,
+        "damageText": "60+",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 60,
+          "condition": {
+            "type": "opponentSpecialCondition"
+          }
+        },
+        "text": "60 extra damage against an Active with a Special Condition."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sludge Festival",
+        "type": "passive",
+        "oncePerTurn": false,
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "scope": "both",
+          "amount": 1,
+          "duration": "whileInPlay",
+          "filter": {
+            "notNameContains": "Team Aqua's "
+          }
+        },
+        "text": "Non-Team Aqua Pokémon on both sides have one extra Retreat Cost."
+      }
+    ],
+    "evolvesFrom": "Team Aqua's Grimer",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/dc1/8.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/8_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "attacker"
+      ],
+      "synergy": [
+        "aqua",
+        "disruption",
         "attacker"
       ],
       "inflicts": [],
@@ -574,6 +847,99 @@
     }
   },
   {
+    "id": "dc1-15",
+    "setId": "dc1",
+    "number": "15",
+    "name": "Team Magma's Groudon-EX",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 190,
+    "retreat": 4,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magma Quake",
+        "cost": "FFFC",
+        "damage": 80,
+        "damageText": "80+",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 80,
+          "condition": {
+            "type": "opponentDamaged"
+          }
+        },
+        "text": "80 extra damage if opposing Active is damaged."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "type": "passive",
+        "oncePerTurn": false,
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "attackRequirement",
+          "condition": {
+            "type": "dc1FactionCount",
+            "faction": "Magma",
+            "amount": 5
+          }
+        },
+        "text": "Cannot attack unless at least five matching faction Pokémon are in play across both sides."
+      }
+    ],
+    "evolvesFrom": null,
+    "prizeCards": 2,
+    "rarity": "Rare Ultra",
+    "image": "https://images.pokemontcg.io/dc1/15.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/15_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [
+        "Team Magma's Zangoose",
+        "Team Magma's Numel",
+        "Team Magma's Aron",
+        "Team Magma's Baltoy",
+        "Team Magma's Poochyena"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    },
+    "pokemonEX": true,
+    "isEx": true,
+    "ruleBox": true,
+    "points": 2
+  },
+  {
     "id": "dc1-16",
     "setId": "dc1",
     "number": "16",
@@ -716,6 +1082,92 @@
       ],
       "preferredEnergyTypes": [
         "Fighting"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-18",
+    "setId": "dc1",
+    "number": "18",
+    "name": "Team Aqua's Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Teampact",
+        "cost": "WC",
+        "damage": 0,
+        "damageText": "30×",
+        "effect": {
+          "type": "coinDamageByPokemon",
+          "amount": 30,
+          "filter": {
+            "kind": "pokemon",
+            "nameContains": "Team Aqua's "
+          }
+        },
+        "text": "Flip once per friendly Team Aqua Pokémon; 30 damage per heads."
+      },
+      {
+        "name": "Crunch",
+        "cost": "WWC",
+        "damage": 80,
+        "damageText": "80",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1,
+            "allowNoTarget": true
+          }
+        },
+        "text": "Heads: discard an Energy from opposing Active."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Team Aqua's Poochyena",
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/18.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/18_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "energy-denial"
+      ],
+      "synergy": [
+        "aqua",
+        "attacker",
+        "energy-denial"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
       ],
       "preferredPartners": [],
       "conditionalAttackEnergyTypes": [],
@@ -947,6 +1399,223 @@
         "Team Aqua's Carvanha"
       ],
       "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-22",
+    "setId": "dc1",
+    "number": "22",
+    "name": "Team Magma's Zangoose",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 2,
+          "choose": true,
+          "filter": {
+            "kind": "pokemon",
+            "nameContains": "Team Magma's ",
+            "stage": "Basic"
+          }
+        },
+        "text": "Bench up to two Basic Team Magma Pokémon from the deck."
+      },
+      {
+        "name": "Team Play",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "20×",
+        "effect": {
+          "type": "benchCountDamage",
+          "amount": 20,
+          "filter": {
+            "kind": "pokemon",
+            "nameContains": "Team Magma's "
+          }
+        },
+        "text": "20 damage per friendly Benched Team Magma Pokémon."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/dc1/22.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/22_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search",
+        "attacker"
+      ],
+      "synergy": [
+        "magma",
+        "search",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-25",
+    "setId": "dc1",
+    "number": "25",
+    "name": "Team Aqua Admin",
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/25.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/25_hires.png",
+    "text": "Attach a basic Energy from your discard pile to your Active Team Aqua Pokémon.",
+    "effect": {
+      "type": "attachEnergyFromDiscard",
+      "target": "selfActive",
+      "amount": 1,
+      "filter": {
+        "kind": "pokemon",
+        "nameContains": "Team Aqua's "
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energy-ramp"
+      ],
+      "synergy": [
+        "aqua",
+        "energy-ramp"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-28",
+    "setId": "dc1",
+    "number": "28",
+    "name": "Team Aqua's Secret Base",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/28.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/28_hires.png",
+    "text": "Non-Team Aqua Pokémon on both sides have one extra Retreat Cost.",
+    "effect": {
+      "type": "modifier",
+      "stat": "retreatCost",
+      "amount": 1,
+      "scope": "both",
+      "duration": "whileInPlay",
+      "filter": {
+        "notNameContains": "Team Aqua's "
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "aqua",
+        "disruption"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "dc1-29",
+    "setId": "dc1",
+    "number": "29",
+    "name": "Team Magma Admin",
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/dc1/29.png",
+    "imageLarge": "https://images.pokemontcg.io/dc1/29_hires.png",
+    "text": "Recover up to three Team Magma Pokémon from discard into hand.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "discard",
+      "amount": 3,
+      "optional": true,
+      "filter": {
+        "kind": "pokemon",
+        "nameContains": "Team Magma's "
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "recovery"
+      ],
+      "synergy": [
+        "magma",
+        "recovery"
+      ],
+      "preferredPartners": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "inflicts": [],
       "payoffs": []
     }
   }

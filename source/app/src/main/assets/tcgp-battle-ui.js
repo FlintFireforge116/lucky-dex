@@ -199,11 +199,11 @@
     if(action.type==='bench')return`BENCH · ${cardName(action.cardId)}`;
     if(action.type==='legendBench')return`BENCH BOTH HALVES · ${cardName(action.cardId)} (2 Prize LEGEND)`;
     if(action.type==='evolve')return`EVOLVE ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.cardId)}`;
-    if(action.type==='trainer'){if(action.cardId==='A3-144')return `PLAY RARE CANDY · ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.evolutionCardId)}`;return (action.cardId==='BASIC-POKE-BALL'?'PLAY POKE BALL':`PLAY ${cardName(action.cardId)}`)+targetLabel(action,state,side);}
+    if(action.type==='trainer'){if(action.cardId==='A3-144')return `PLAY RARE CANDY · ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.evolutionCardId)}`;return (action.cardId==='BASIC-POKE-BALL'?'PLAY POKE BALL':`PLAY ${cardName(action.cardId)}`)+targetLabel(action,state,side)+(action.effectEnergyType?' · '+action.effectEnergyType+' Energy':'');}
     if(action.type==='ability'){
       const s=state?.sides?.[side],slot=action.target==='bench'?(core.benchSlotAt?core.benchSlotAt(s,action.benchIndex):s?.bench?.[action.benchIndex]):s?.active,card=data.cardById(slot?.cardId);
       const ability=cardAbilities(card)[Number(action.abilityIndex||0)];
-      return `${action.choiceLabel||ability?.name||'ABILITY'} · ${cardName(slot?.cardId)}${action.effectTarget?targetLabel(action,state,side):''}`;
+      return `${action.choiceLabel||ability?.name||'ABILITY'} · ${cardName(slot?.cardId)}${action.effectTarget?targetLabel(action,state,side):''}${action.effectEnergyType?' · '+action.effectEnergyType+' Energy':''}`;
     }
     if(action.type==='stadiumAction')return `STADIUM · ${cardName(action.cardId)}`;
     if(action.type==='attach')return`ATTACH ${String(state?.sides?.[side]?.energyType||'Grass').toUpperCase()} → ${slotName(state,side,action.target,action.benchIndex)}`;
