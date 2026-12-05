@@ -3359,6 +3359,47 @@
     "imageLarge": "delta-reign-cards/me06-087_fletchinder.webp"
   },
   {
+    "id": "me6-88",
+    "number": "88",
+    "name": "Talonflame ex",
+    "kind": "pokemon",
+    "hp": 280,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Fletchinder",
+    "attacks": [
+      {
+        "name": "Talon Hunt",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Dive",
+        "text": "Once during your turn, if this Pokémon is in your hand, and if you have any Colorless Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-088_talonflame_ex.webp",
+    "imageLarge": "delta-reign-cards/me06-088_talonflame_ex.webp"
+  },
+  {
     "id": "me6-89",
     "number": "89",
     "name": "Aarune",
@@ -3512,6 +3553,32 @@
     "abilities": []
   },
   {
+    "id": "me6-100",
+    "number": "100",
+    "name": "Mega Rayquaza Cap",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.)"
+    ],
+    "image": "delta-reign-cards/me06-100_mega_rayquaza_cap.webp",
+    "imageLarge": "delta-reign-cards/me06-100_mega_rayquaza_cap.webp",
+    "attacks": [
+      {
+        "name": "Delta Gift",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": "",
+        "text": "For each of your Pokémon that has a Mega Rayquaza Cap attached, search your deck for a Basic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+      }
+    ],
+    "abilities": []
+  },
+  {
     "id": "me6-101",
     "number": "101",
     "name": "Tasty Rice Ball",
@@ -3542,6 +3609,23 @@
     ],
     "image": "delta-reign-cards/me06-102_tate_liza_s_training.webp",
     "imageLarge": "delta-reign-cards/me06-102_tate_liza_s_training.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-103",
+    "number": "103",
+    "name": "Zinnia's Trust",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+    ],
+    "image": "delta-reign-cards/me06-103_zinnia_s_trust.webp",
+    "imageLarge": "delta-reign-cards/me06-103_zinnia_s_trust.webp",
     "attacks": [],
     "abilities": []
   },
@@ -4312,6 +4396,47 @@
     "imageLarge": "delta-reign-cards/me06-123_mega_malamar_ex_ur.webp"
   },
   {
+    "id": "me6-124",
+    "number": "124",
+    "name": "Talonflame ex",
+    "kind": "pokemon",
+    "hp": 280,
+    "types": [
+      "Colorless"
+    ],
+    "subtypes": [
+      "Stage 2",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Fletchinder",
+    "attacks": [
+      {
+        "name": "Talon Hunt",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": "150",
+        "text": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Dive",
+        "text": "Once during your turn, if this Pokémon is in your hand, and if you have any Colorless Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-124_talonflame_ex_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-124_talonflame_ex_ur.webp"
+  },
+  {
     "id": "me6-125",
     "number": "125",
     "name": "Aarune",
@@ -4410,6 +4535,23 @@
     ],
     "image": "delta-reign-cards/me06-130_tate_liza_s_training_ur.webp",
     "imageLarge": "delta-reign-cards/me06-130_tate_liza_s_training_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-131",
+    "number": "131",
+    "name": "Zinnia's Trust",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+    ],
+    "image": "delta-reign-cards/me06-131_zinnia_s_trust_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-131_zinnia_s_trust_ur.webp",
     "attacks": [],
     "abilities": []
   },
@@ -4613,6 +4755,23 @@
     ],
     "image": "delta-reign-cards/me06-139_aarune_sir.webp",
     "imageLarge": "delta-reign-cards/me06-139_aarune_sir.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-140",
+    "number": "140",
+    "name": "Zinnia's Trust",
+    "kind": "trainer",
+    "subtypes": [
+      "Supporter"
+    ],
+    "rarity": "Special Illustration Rare",
+    "rules": [
+      "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+    ],
+    "image": "delta-reign-cards/me06-140_zinnia_s_trust_sir.webp",
+    "imageLarge": "delta-reign-cards/me06-140_zinnia_s_trust_sir.webp",
     "attacks": [],
     "abilities": []
   },

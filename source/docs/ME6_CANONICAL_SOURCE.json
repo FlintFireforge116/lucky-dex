@@ -2,7 +2,7 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/me6.json",
   "blobSha": "fd39a508c142f1be3ff0e26468d5711eac3c3c9e",
   "artSource": "app/src/main/assets/delta-reign-card-art-v069154.js",
-  "stage": 5,
+  "stage": 6,
   "totalPrints": 141,
   "registeredPrints": [
     "me6-1",
@@ -91,6 +91,7 @@
     "me6-85",
     "me6-86",
     "me6-87",
+    "me6-88",
     "me6-89",
     "me6-90",
     "me6-91",
@@ -100,8 +101,10 @@
     "me6-95",
     "me6-96",
     "me6-97",
+    "me6-100",
     "me6-101",
     "me6-102",
+    "me6-103",
     "me6-104",
     "me6-105",
     "me6-106",
@@ -121,12 +124,14 @@
     "me6-120",
     "me6-121",
     "me6-123",
+    "me6-124",
     "me6-125",
     "me6-126",
     "me6-127",
     "me6-128",
     "me6-129",
     "me6-130",
+    "me6-131",
     "me6-132",
     "me6-133",
     "me6-134",
@@ -134,6 +139,7 @@
     "me6-136",
     "me6-138",
     "me6-139",
+    "me6-140",
     "me6-141"
   ],
   "notes": [
@@ -142,6 +148,7 @@
     "Standalone generation remains disabled.",
     "Stage 3: 103 prints; Legendary Pyroduct and Summit, Kyogre/Groudon, Custom Vest, and three Special Energy reprints. Legendary Trench reserved for global healing audit.",
     "Stage 4: 119 prints; Incarnate Solidarity, Raikou, Heat Rotom, Giratina, Delibird, Kommo-o and Mega Rayquaza.",
-    "Stage 5: 130 prints; Adventure Lantern artwork confirms Item (upstream incorrectly labels Tool)."
+    "Stage 5: 130 prints; Adventure Lantern artwork confirms Item (upstream incorrectly labels Tool).",
+    "Stage 6: 136 prints; Excited Dive, Zinnia\u2019s Trust and Mega Rayquaza Cap. Five prints remain."
   ]
 }
