@@ -1,0 +1,2550 @@
+[
+  {
+    "id": "xy0-1",
+    "setId": "xy0",
+    "number": "1",
+    "name": "Weedle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "String Shot",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/1.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/1_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-2",
+    "setId": "xy0",
+    "number": "2",
+    "name": "Pansage",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        },
+        "text": "Draw a card."
+      },
+      {
+        "name": "Fury Swipes",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "10 damage per heads in 3 flips."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/2.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/2_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "attacker"
+      ],
+      "synergy": [
+        "draw",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-3",
+    "setId": "xy0",
+    "number": "3",
+    "name": "Chespin",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vine Whip",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Seed Bomb",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/3.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/3_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-4",
+    "setId": "xy0",
+    "number": "4",
+    "name": "Quilladin",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Leech Seed",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "heal",
+          "target": "self",
+          "amount": 10
+        },
+        "text": "Heal 10 from this Pokémon."
+      },
+      {
+        "name": "Needle Arm",
+        "cost": "GCC",
+        "damage": 50,
+        "damageText": "50",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Chespin",
+    "prizeCards": 1,
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/4.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/4_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "attacker"
+      ],
+      "synergy": [
+        "heal",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-5",
+    "setId": "xy0",
+    "number": "5",
+    "name": "Chesnaught",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 150,
+    "retreat": 4,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Needle Arm",
+        "cost": "GCC",
+        "damage": 50,
+        "damageText": "50",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Tumbling Attack",
+        "cost": "GGCC",
+        "damage": 80,
+        "damageText": "80+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 40
+          }
+        },
+        "text": "Heads: 40 extra damage."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Quilladin",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/xy0/5.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/5_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-6",
+    "setId": "xy0",
+    "number": "6",
+    "name": "Slugma",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/6.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/6_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-7",
+    "setId": "xy0",
+    "number": "7",
+    "name": "Pansear",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        },
+        "text": "Draw a card."
+      },
+      {
+        "name": "Fury Swipes",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "10 damage per heads in 3 flips."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/7.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/7_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "attacker"
+      ],
+      "synergy": [
+        "draw",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-8",
+    "setId": "xy0",
+    "number": "8",
+    "name": "Fennekin",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Live Coal",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/8.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/8_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-9",
+    "setId": "xy0",
+    "number": "9",
+    "name": "Braixen",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Firebreathing",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Heads: 20 extra damage."
+      },
+      {
+        "name": "Flame Tail",
+        "cost": "RCC",
+        "damage": 60,
+        "damageText": "60",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Fennekin",
+    "prizeCards": 1,
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/9.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/9_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-10",
+    "setId": "xy0",
+    "number": "10",
+    "name": "Delphox",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Fire Blast",
+        "cost": "RCCC",
+        "damage": 120,
+        "damageText": "120",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        },
+        "text": "Discard one attached Energy."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Braixen",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/xy0/10.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/10_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-11",
+    "setId": "xy0",
+    "number": "11",
+    "name": "Panpour",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        },
+        "text": "Draw a card."
+      },
+      {
+        "name": "Fury Swipes",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "10 damage per heads in 3 flips."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/11.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/11_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "attacker"
+      ],
+      "synergy": [
+        "draw",
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-12",
+    "setId": "xy0",
+    "number": "12",
+    "name": "Froakie",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Water Drip",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/12.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/12_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-13",
+    "setId": "xy0",
+    "number": "13",
+    "name": "Frogadier",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Water Drip",
+        "cost": "W",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Aqua Wave",
+        "cost": "WWC",
+        "damage": 40,
+        "damageText": "40+",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "add"
+        },
+        "text": "20 extra damage per heads in 2 flips."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Froakie",
+    "prizeCards": 1,
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/13.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/13_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-14",
+    "setId": "xy0",
+    "number": "14",
+    "name": "Greninja",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mat Block",
+        "cost": "W",
+        "damage": 40,
+        "damageText": "40",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          }
+        },
+        "text": "Heads: discard one opposing Active Energy."
+      },
+      {
+        "name": "Aqua Edge",
+        "cost": "WWC",
+        "damage": 80,
+        "damageText": "80",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Frogadier",
+    "prizeCards": 1,
+    "rarity": "Rare Holo",
+    "image": "https://images.pokemontcg.io/xy0/14.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/14_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "energy-denial"
+      ],
+      "synergy": [
+        "attacker",
+        "energy-denial"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-15",
+    "setId": "xy0",
+    "number": "15",
+    "name": "Clauncher",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/15.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/15_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-16",
+    "setId": "xy0",
+    "number": "16",
+    "name": "Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/16.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/16_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-17",
+    "setId": "xy0",
+    "number": "17",
+    "name": "Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Hard Bite",
+        "cost": "DC",
+        "damage": 40,
+        "damageText": "40+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Heads: 20 extra damage."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Poochyena",
+    "prizeCards": 1,
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/17.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/17_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-18",
+    "setId": "xy0",
+    "number": "18",
+    "name": "Inkay",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "D",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/18.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/18_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-19",
+    "setId": "xy0",
+    "number": "19",
+    "name": "Pawniard",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Pierce",
+        "cost": "M",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Cut",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/19.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/19_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-20",
+    "setId": "xy0",
+    "number": "20",
+    "name": "Bisharp",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Wicked Jab",
+        "cost": "M",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active."
+      },
+      {
+        "name": "Metal Claw",
+        "cost": "MCC",
+        "damage": 70,
+        "damageText": "70",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Pawniard",
+    "prizeCards": 1,
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/20.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/20_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status",
+        "attacker"
+      ],
+      "synergy": [
+        "status",
+        "attacker"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-21",
+    "setId": "xy0",
+    "number": "21",
+    "name": "Honedge",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Continuous Slash",
+        "cost": "MC",
+        "damage": 0,
+        "damageText": "30×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "30 damage per consecutive heads."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/21.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/21_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-22",
+    "setId": "xy0",
+    "number": "22",
+    "name": "Snubbull",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Fairy"
+    ],
+    "subtype": "Fairy",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": "Darkness",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "YC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/22.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/22_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fairy"
+      ],
+      "preferredEnergyTypes": [
+        "Fairy"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-23",
+    "setId": "xy0",
+    "number": "23",
+    "name": "Granbull",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Fairy"
+    ],
+    "subtype": "Fairy",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": "Darkness",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "YC",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Double Stomp",
+        "cost": "YCC",
+        "damage": 50,
+        "damageText": "50+",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "add"
+        },
+        "text": "20 extra damage per heads in 2 flips."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": "Snubbull",
+    "prizeCards": 1,
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/23.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/23_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fairy"
+      ],
+      "preferredEnergyTypes": [
+        "Fairy"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-24",
+    "setId": "xy0",
+    "number": "24",
+    "name": "Swirlix",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fairy"
+    ],
+    "subtype": "Fairy",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": "Darkness",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Draining Kiss",
+        "cost": "Y",
+        "damage": 10,
+        "damageText": "10",
+        "effect": {
+          "type": "heal",
+          "target": "self",
+          "amount": 10
+        },
+        "text": "Heal 10 from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/24.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/24_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "inflicts": [],
+      "energyTypes": [
+        "Fairy"
+      ],
+      "preferredEnergyTypes": [
+        "Fairy"
+      ],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-25",
+    "setId": "xy0",
+    "number": "25",
+    "name": "Farfetch'd",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "C",
+        "damage": 30,
+        "damageText": "30",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/25.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/25_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-26",
+    "setId": "xy0",
+    "number": "26",
+    "name": "Snorlax",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 120,
+    "retreat": 4,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rock Smash",
+        "cost": "CCC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        },
+        "text": "Heads: 30 extra damage."
+      },
+      {
+        "name": "Strength",
+        "cost": "CCCC",
+        "damage": 70,
+        "damageText": "70",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/26.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/26_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-27",
+    "setId": "xy0",
+    "number": "27",
+    "name": "Miltank",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sitdown Splash",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Heads: 20 extra damage."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/27.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/27_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-28",
+    "setId": "xy0",
+    "number": "28",
+    "name": "Skitty",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Jump On",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Heads: 20 extra damage."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/28.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/28_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-29",
+    "setId": "xy0",
+    "number": "29",
+    "name": "Bidoof",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "CCC",
+        "damage": 60,
+        "damageText": "60",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/29.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/29_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-30",
+    "setId": "xy0",
+    "number": "30",
+    "name": "Bunnelby",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/30.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/30_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-31",
+    "setId": "xy0",
+    "number": "31",
+    "name": "Fletchling",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "attacks": [
+      {
+        "name": "Razor Wind",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Tails: this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/31.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/31_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [
+        "attacker"
+      ],
+      "inflicts": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-32",
+    "setId": "xy0",
+    "number": "32",
+    "name": "Furfrou",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tight Jaw",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active."
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/32.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/32_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status",
+        "attacker"
+      ],
+      "synergy": [
+        "status",
+        "attacker"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-33",
+    "setId": "xy0",
+    "number": "33",
+    "name": "Furfrou",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tight Jaw",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active."
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "evolvesFrom": null,
+    "prizeCards": 1,
+    "rarity": "Common",
+    "image": "https://images.pokemontcg.io/xy0/33.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/33_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status",
+        "attacker"
+      ],
+      "synergy": [
+        "status",
+        "attacker"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-34",
+    "setId": "xy0",
+    "number": "34",
+    "name": "Crushing Hammer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/34.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/34_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Item",
+    "attacks": [],
+    "text": "Flip a coin. If heads, discard an Energy from 1 of your opponent's Pokémon.\nYou may play any number of Item cards during your turn.",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "chooseTarget",
+        "target": "opponentPokemon",
+        "chooser": "owner",
+        "filter": {
+          "hasAnyEnergy": true
+        },
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "opponentPokemon",
+          "amount": 1
+        }
+      },
+      "tails": {
+        "type": "noop"
+      }
+    },
+    "aceSpec": false,
+    "deckMeta": {
+      "roles": [
+        "energy-denial"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-35",
+    "setId": "xy0",
+    "number": "35",
+    "name": "Poké Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/35.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/35_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      }
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-36",
+    "setId": "xy0",
+    "number": "36",
+    "name": "Pokémon Catcher",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/36.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/36_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Flip a coin. If heads, switch 1 of your opponent's Benched Pokémon with their Active Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "forceOpponentSwitch",
+        "chooseBy": "attacker"
+      }
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "gust"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-37",
+    "setId": "xy0",
+    "number": "37",
+    "name": "Potion",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/37.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/37_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Heal 30 damage from 1 of your Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "chooseTarget",
+      "target": "selfPokemon",
+      "effect": {
+        "type": "heal",
+        "amount": 30,
+        "target": "selfPokemon"
+      }
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-38",
+    "setId": "xy0",
+    "number": "38",
+    "name": "Switch",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/38.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/38_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Switch your Active Pokémon with 1 of your Benched Pokémon.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "switch",
+      "side": "self"
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "switch"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "xy0-39",
+    "setId": "xy0",
+    "number": "39",
+    "name": "Tierno",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "image": "https://images.pokemontcg.io/xy0/39.png",
+    "imageLarge": "https://images.pokemontcg.io/xy0/39_hires.png",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Supporter",
+    "text": "Draw 3 cards.\nYou may play only 1 Supporter card during your turn (before your attack).",
+    "effect": {
+      "type": "draw",
+      "amount": 3
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  }
+]
