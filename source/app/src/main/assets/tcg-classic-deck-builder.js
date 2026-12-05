@@ -1954,7 +1954,9 @@ function buildDeckInternal(rows,options={},attempt={}){
    ['xy12-89',['xy12-2','xy12-100']], // M Venusaur-EX
    ['xyp-XY99',['xyp-XY98']], // M Aerodactyl-EX
    ['xyp-XY105',['xyp-XY104']], // M Mawile-EX
-   ['xyp-XY159',['xyp-XY158']] // M Beedrill-EX
+   ['xyp-XY159',['xyp-XY158']], // M Beedrill-EX
+   ['xyp-XY169',['xyp-XY168']], // M Garchomp-EX
+   ['xyp-XY172',['xyp-XY171']] // M Salamence-EX
  ];
  for(const [id,partners] of xy5SpiritLinks){
    const link=classic.cardById(id);

@@ -7391,3 +7391,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.997 — XY Black Star Promos stage 3 ===
 45/216 playable. XY34–35, XY97–99, XY103–105, XY157–159. Historical Mega-EX ends turn unless matching Spirit Link. Magnetic Laser optional typed Bench-to-attacker movement; Gatling Slug Metal-only boost. Rock Drill Dive both benches, Twin Grapple chosen discard per heads, Double Scrapper up to two opposing tools, Hazard Stinger 40 poison and paralysis. Mixed-only policy retained.
+
+=== v0.69.998 — XY Black Star Promos stage 4 ===
+57/216 playable. Five Mega-EX families (Blaziken, Swampert, Absol, Garchomp, Salamence) plus two Spirit Links. Mud Flood uses four coin flips to sample Energy Zone and returns all sampled Energy. Savage Wind discards chosen basic Fire count only. Strongarm Impact optional symmetric mill; Beastly Fang historical EX only. Mixed-only policy unchanged.

@@ -1,0 +1,5 @@
+# LuckyDex 0.69.998 — XY Black Star Promos stage 4
+
+12 prints newly enabled: XY54–55, XY62–63, XY86–87, XY167–172. 57/216 playable. Five Mega-EX lines, with Spirit Links for Garchomp and Salamence. Fist of Focus retrieves basic or Special Energy from discard. Flare Storm counts Fire-providing cards. Moonsault Blaze bonus clears when switching. Mud Flood adapts the four-card reveal to four coin flips, samples one Energy Zone card per heads, returns all sampled Energy and shuffles. Strongarm Impact optionally mills three from each deck for +30. Dark Edge uses printed 20 reduction (Bulbapedia; Serebii differs). Disaster Wing mills opposing top card, bonus for Trainers. Shred ignores opposing effects; Crimson Edge recoil equals existing damage; Beastly Fang counts historical EX, not modern ex; Savage Wind accepts a chosen count of basic Fire Energy. Mixed-only policy retained; Champions Festival remains gated.
+
+Sources: Serebii XY54, XY55, XY63, XY86, XY87, XY167, XY168, XY171, PokecardDex XY170, Bulbapedia XY62. Artwork URLs from bundled catalogue; live loading, APK compilation and autonomous CPU battles not verified.
