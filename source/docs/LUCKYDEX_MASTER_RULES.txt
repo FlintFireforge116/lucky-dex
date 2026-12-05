@@ -7397,3 +7397,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.999 — XY Black Star Promos stage 5 ===
 65/216 playable; all eight promo BREAK upgrades enabled with existing previous-stage inheritance. Cosmic Circle moves Psychic-providing Energy; Turbo Flame selects one Bench target for two basic Energy from discard. Right Back at You reflects actual attack damage even on KO; Silent Bite optionally paralyzes and shuffles the full stack with attachments; Wings of Disaster ignores matchup and removes opposing Tools. Mixed-only unchanged.
+
+=== v0.69.1000 — XY Black Star Promos stage 6 (milestone) ===
+115/216 playable. 50 additional prints including eight Mythical pairs. Extend chosen Energy discard to the attacking Pokémon for typed or repeated mandatory payment; preserve opposing Energy discard choices. Manaphy searches Water Pokémon only; Darkrai's Abyssal Sleep uses two recovery flips; Keldeo's Justified applies only against Darkness; Ho-Oh's Stoke uses the Energy Zone. Mixed-only unchanged.

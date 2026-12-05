@@ -69,6 +69,6 @@ test('Termux downloader covers every source and version markers track the Androi
   const gradle=fs.readFileSync(path.join(ROOT,'source/app/build.gradle'),'utf8');const version=gradle.match(/versionName '(\d+\.\d+\.\d+)'/)?.[1];assert.ok(version);
   assert.ok(html.includes('id="titleBuildVersion">v'+version));assert.ok(html.includes('id="appBuildVersion">LUCKY DEX · v'+version));
   const app=fs.readFileSync(path.join(ASSETS,'app-v0167.js'),'utf8');assert.ok(app.includes("window.__LUCKYDEX_BUILD='"+version+"'"));
-  assert.match(gradle,/versionCode 7\d{3}/);
+  assert.equal(Number(gradle.match(/\bversionCode\s+(\d+)\b/)?.[1]),7000+Number(version.split('.').pop()),'Android versionCode must match release version');
   assert.match(fs.readFileSync(path.join(ROOT,'source/scripts/download-delta-reign-art.sh'),'utf8'),/Verified all 141/);
 });

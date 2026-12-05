@@ -59,5 +59,5 @@ test('Centre rail, CPU reporting, in-place board choices, and version are presen
  assert.ok(version);assert.ok(html.includes('id="titleBuildVersion">v'+version));
  assert.ok(html.includes('id="appBuildVersion">LUCKY DEX · v'+version));
  assert.ok(gradle.includes("versionName '"+version+"'"));
- assert.match(gradle,/versionCode 7\d{3}/);
+ assert.equal(Number(gradle.match(/\bversionCode\s+(\d+)\b/)?.[1]),7000+Number(version.split('.').pop()),'Android versionCode must match release version');
 });

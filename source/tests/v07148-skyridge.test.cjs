@@ -89,7 +89,7 @@ test('Skyridge CPU-vs-CPU matches advance without invalid or unknown actions',()
 test('Android build version, JS marker and both splash labels always match',()=>{
  const gradle=fs.readFileSync(path.resolve(A,'../../../build.gradle'),'utf8'),html=fs.readFileSync(path.join(A,'index.html'),'utf8'),app=fs.readFileSync(path.join(A,'app-v0167.js'),'utf8');
  const version=gradle.match(/versionName '(\d+\.\d+\.\d+)'/)?.[1];
- assert.ok(version,'Android versionName');assert.match(gradle,/versionCode 7\d{3}/);
+ assert.ok(version,'Android versionName');assert.equal(Number(gradle.match(/\bversionCode\s+(\d+)\b/)?.[1]),7000+Number(version.split('.').pop()),'Android versionCode must match release version');
  assert.ok(app.includes("window.__LUCKYDEX_BUILD='"+version+"'"));
  assert.equal(html.split('v'+version).length-1,2,'both visible labels must match Android/JS');
  assert.ok(html.indexOf('tcg-classic-skyridge.js')<html.indexOf('tcg-classic-battle-data.js'));

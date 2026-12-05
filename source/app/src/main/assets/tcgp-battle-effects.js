@@ -27651,11 +27651,14 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           if(!amount)continue;s.energy[effect.energyType]=Number(s.energy[effect.energyType]||0)+amount;attachedBySide[side]+=amount;if(typeof ctx.onEnergyAttached==='function')ctx.onEnergyAttached(s,effect.energyType,amount,{fromHand:effect.source==='hand'});}log({type:'effectEnergy',amount:effect.amount,totalAmount:attachedBySide.player+attachedBySide.opponent,attachedBySide,energyType:effect.energyType});break;}
       case 'discardEnergyCard':{
         if(effect.xypChooseEnergy){
-          const target=other(ctx).active;
-          if(!target||protectedFromEffects(target,ctx))break;
-          if(!ctx.resolvingChoice){const options=swsh7EnergyRefs(ctx.state,target,ctx.cardById);if(options.length&&ctx.requestChoice)ctx.requestChoice({kind:'option',side:'self',options:options.map(o=>o.label),effect:{...effect,xypOptions:options}});break;}
+          const self=effect.target==='self',target=self?ctx.attacker:other(ctx).active;
+          if(!target||!self&&protectedFromEffects(target,ctx))break;
+          const choices=()=>swsh7EnergyRefs(ctx.state,target,ctx.cardById,effect.energyType);
+          const request=(remaining)=>{const options=choices();if(options.length&&ctx.requestChoice)ctx.requestChoice({kind:'option',side:'self',options:options.map(o=>o.label),effect:{...effect,amount:remaining,xypOptions:options}});};
+          if(!ctx.resolvingChoice){request(Number(effect.amount||1));break;}
           const pick=effect.xypOptions?.[Number(ctx.action?.choiceOption)];if(!pick)break;
-          applyEffect({...effect,xypChooseEnergy:false},{...ctx,action:{effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid}});break;
+          applyEffect({...effect,amount:1,xypChooseEnergy:false,strictEnergyType:!!effect.energyType},{...ctx,action:{effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid}});
+          if(Number(effect.amount)>1)request(Number(effect.amount)-1);break;
         }
         // A simultaneous self-discard of all eligible Energy is one payment.
         // Ask which distinct Grass provider to recover before removing any cards.
