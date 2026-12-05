@@ -579,8 +579,18 @@
         "name": "Scornful Storm",
         "text": "Once during your turn, you may have your opponent discard down to four cards.",
         "effect": {
-          "type": "noop"
-        }
+          "type": "trimHand",
+          "side": "opponent",
+          "maxSize": 4,
+          "chooseBy": "owner",
+          "condition": {
+            "type": "swsh10OpponentHandAtLeast",
+            "amount": 5
+          }
+        },
+        "type": "activated",
+        "oncePerTurn": true,
+        "printedPowerType": "ability"
       }
     ],
     "evolvesFrom": "Shelgon",
@@ -591,13 +601,11 @@
     "rarity": "Rare Holo",
     "image": "https://images.pokemontcg.io/dv1/8.png",
     "imageLarge": "https://images.pokemontcg.io/dv1/8_hires.png",
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Defender-selected hand discard down to four requires dedicated validation."
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "deckMeta": {
       "roles": [
@@ -1070,8 +1078,17 @@
         "name": "Grit",
         "text": "If affected by a Special Condition, attacks do 40 more damage.",
         "effect": {
-          "type": "noop"
-        }
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": 40,
+          "scope": "self",
+          "condition": {
+            "type": "selfSpecialCondition"
+          },
+          "duration": "whileInPlay"
+        },
+        "type": "passive",
+        "printedPowerType": "ability"
       }
     ],
     "evolvesFrom": "Axew",
@@ -1082,13 +1099,11 @@
     "rarity": "Rare Holo",
     "image": "https://images.pokemontcg.io/dv1/14.png",
     "imageLarge": "https://images.pokemontcg.io/dv1/14_hires.png",
-    "battleEnabled": false,
-    "deckEligible": false,
+    "battleEnabled": true,
+    "deckEligible": true,
     "support": {
-      "status": "UNSUPPORTED",
-      "reasons": [
-        "Passive special-condition attack modifier needs validation."
-      ]
+      "status": "FULL",
+      "reasons": []
     },
     "deckMeta": {
       "roles": [

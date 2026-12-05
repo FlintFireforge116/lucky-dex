@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 7965
-        versionName '0.69.965'
+        versionCode 7966
+        versionName '0.69.966'
     }
 
     signingConfigs {
@@ -2437,7 +2437,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Opening coin toss / Dragon Vault setup mechanics: verify before APK assembly.
 tasks.register('auditOpeningTossForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07965-opening-coin.test.cjs', 'tests/v07964-dragon-vault-stage1.test.cjs'
+    commandLine 'node', '--test', 'tests/v07965-opening-coin.test.cjs', 'tests/v07964-dragon-vault-stage1.test.cjs', 'tests/v07966-dragon-vault-complete.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditOpeningTossForApk')
