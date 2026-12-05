@@ -7379,3 +7379,6 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.993 — BW Black Star Promos stage 2 ===
 68/99 playable, mixed-only. Added 19 prints (five same-set alternates). Dragon Rage needs two heads; Bullet Seed counts four coins; Tropical Beach draws to seven and ends the user's turn; Victory Cup flips to search for a Pokémon; Battle City flips once per turn to draw. No Expert scoring changes. 31 prints remain unregistered.
+
+=== v0.69.994 — BW Black Star Promos stage 3 ===
+93/99 playable, mixed-only; 25 more prints (two exact cross-set reprints and one same-set alternate). Justified boosts against Darkness only; Weak Barrier requires Psychic Energy; Intuition optional on evolution from hand; Psyscan Active-only once per turn; next-turn named boosts clear on leaving Active. Team Plasma tags preserved. Six prints remain gated. No Expert scoring changes.

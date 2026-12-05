@@ -23,7 +23,7 @@ function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result
 const id=n=>'bwp-BW'+String(n).padStart(n===4||n===5?3:2,'0');
 const nums=[6,7,8,10,11,12,13,14,16,18,25,26,27,28,29,30,31,39,50];
 test('19 new prints preserve independent identities and valid effects',()=>{
- assert.equal(data.coverage().bwPromos.enabled,68);
+ assert.ok(data.coverage().bwPromos.enabled>=68);
  for(const n of nums){const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible,c?.id);assert.ok(c.image.includes(c.number));for(const e of [...(c.attacks||[]),...(c.effect?[c]:[])])assert.deepEqual(fx.validateEffect(e.effect),[],c.id);if(c.reprintOf){const orig=data.cardById(c.reprintOf);assert.notEqual(c.image,orig.image);assert.deepEqual(c.attacks,orig.attacks);assert.deepEqual(c.effect,orig.effect);}}
 });
 for(const side of ['player','opponent']){
