@@ -268,6 +268,10 @@ WP_NEW[13]={...wpPkm('Venusaur',100,'Grass',2,'Fire',null,[wpAttack('Mega Drain'
 WP_NEW[35]=wpPkm('Pichu',30,'Lightning',0,null,null,[wpAttack("Let's Play",'C',0,wpSeq({type:'attackRequirement',condition:{type:'wpBenchSpace'}},{type:'benchFromDeck',amount:1,choose:true,filter:{kind:'pokemon',baby:true,battleEnabled:true}}),'Search your deck for a Baby Pokémon and put it onto your Bench. Cannot use with a full Bench.')],null,true);
 
 
+// Stage 4: original damage-counter attack, optional board-wide Fire payment and Aquapolis reprint.
+WP_NEW[39]=wpPkm('Misdreavus',50,'Psychic',1,null,'Fighting',[wpAttack('Pain Split','P',0,{type:'placeDamageCounters',target:'opponentActive',amount:10,perOwnDamageCounter:true},'Place one damage counter on the opposing Active for each damage counter on this Pokémon.'),wpAttack('Confuse Ray','PP',10,wpCoin(wpStatus('confusion')),'Heads: Confusion.')]);
+WP_NEW[44]=wpPkm('Magmar',60,'Fire',2,'Water',null,[wpAttack('Burning Fire','R',10,{type:'sm7Rule',rule:'wpBurningFire'},'Discard any number of Fire Energy cards from your Pokémon for 10 additional damage per card.','10+'),wpAttack('Magma Punch','RRC',40)]);
+WP_NEW[53]=wpClone('ecard2-37');WP_NEW[53].reprintOf='ecard2-37';
 const WP_TYPES={G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal'};
 for(const [number,c] of Object.entries(WP_NEW)){
  Object.assign(c,{id:'basep-'+number,setId:'basep',number,rarity:'Promo',image:'https://images.pokemontcg.io/basep/'+number+'.png',imageLarge:'https://images.pokemontcg.io/basep/'+number+'_hires.png'});

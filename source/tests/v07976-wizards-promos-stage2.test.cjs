@@ -19,7 +19,7 @@ function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const 
 function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
 function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result;}
 const added=[4,6,18,21,29,33,41,43,47,48,49,50,51];
-test('stage 2 metadata preserves numbered prints and original stages',()=>{assert.equal(data.coverage().wizardsPromos.enabled,35);assert.ok(added.every(n=>data.cardById('basep-'+n)?.battleEnabled));assert.equal(data.cardById('basep-43').stage,'Stage 2');assert.equal(data.cardById('basep-51').retreat,0);assert.equal(data.cardById('basep-33').resistanceValue,'-30');});
+test('stage 2 metadata preserves numbered prints and original stages',()=>{assert.equal(data.coverage().wizardsPromos.enabled,38);assert.ok(added.every(n=>data.cardById('basep-'+n)?.battleEnabled));assert.equal(data.cardById('basep-43').stage,'Stage 2');assert.equal(data.cardById('basep-51').retreat,0);assert.equal(data.cardById('basep-33').resistanceValue,'-30');});
 for(const side of ['player','opponent']){
  const foe=side==='player'?'opponent':'player';
  test(side+' Recharge accelerates Lightning from the Zone, Thunderbolt discards all',()=>{let {s,us}=scene(side,'basep-4');us.active.energy={Lightning:1};us.energySupply=['Fire','Lightning'];attack(s,side,0);assert.equal(us.active.energy.Lightning,2);assert.deepEqual(us.energySupply,['Fire']);({s,us}=scene(side,'basep-4'));us.active.energy={Lightning:3,Fire:1};const target=s.sides[foe].active;attack(s,side,1);assert.equal(target.damage,50);assert.equal(Object.values(us.active.energy).reduce((a,b)=>a+b,0),0);});

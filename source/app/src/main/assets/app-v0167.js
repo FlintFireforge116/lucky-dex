@@ -188,6 +188,9 @@ function loadState(){
       tcgClassicBattle:{...base.tcgClassicBattle,...(raw.tcgClassicBattle||{}),activeDeck:raw.tcgClassicBattle?.activeDeck?{...raw.tcgClassicBattle.activeDeck,cards:[...(raw.tcgClassicBattle.activeDeck.cards||[])],energyTypes:[...(raw.tcgClassicBattle.activeDeck.energyTypes||[])]}:null,stats:{...base.tcgClassicBattle.stats,...(raw.tcgClassicBattle?.stats||{})}},
       ui:{...base.ui,...(raw.ui||{}),packBrowser:{...base.ui.packBrowser,...(raw.ui?.packBrowser||{})},packMetrics:{...(raw.ui?.packMetrics||{})},dustExchange:{...base.ui.dustExchange,...(raw.ui?.dustExchange||{})}}
     };
+    // Remove the optional birthday setting introduced in v0.69.977, including from imported saves.
+    const removeLegacyBirthday=Object.prototype.hasOwnProperty.call(migrated.settings,'classicBirthday');
+    delete migrated.settings.classicBirthday;
     // v0.69.14 economy audit: the old Golden Ball vanilla rate was too common for a 10× stake bonus.
     // Only migrate the former vanilla value; explicit Off/Test/Always developer choices remain untouched.
     if(Number(raw.settings?.rareOdds?.rouletteGoldenBall)===.02)migrated.settings.rareOdds={...(migrated.settings.rareOdds||{}),rouletteGoldenBall:.004};
@@ -223,6 +226,7 @@ function loadState(){
     migrated.saveVersion=7;
     resetDaily(migrated);
     window.LuckyDexAdventureModel?.ensureState(migrated);
+    if(removeLegacyBirthday){try{localStorage.setItem('luckyDexSave',JSON.stringify(migrated));}catch(_){/* next successful save will also remove it */}}
     return migrated;
   }catch(e){ const s=cloneDefault(); resetDaily(s); window.LuckyDexAdventureModel?.ensureState(s); return s; }
 }
@@ -257,6 +261,7 @@ function save(){
   let stored=false;
   try{
     window.LuckyDexProgression?.ensureSave(state);state.saveVersion=7;resetDaily();
+    if(state.settings)delete state.settings.classicBirthday;
     stored=persistLuckyDexSave(JSON.stringify(state));
   }catch(error){console.error('[LuckyDex] save preparation/serialization failed',error);}
   // Persistence must never fail just because a secondary HUD renderer has a bug.
@@ -2015,7 +2020,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    before the app could finish wiring. That single runtime exception explained
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
-window.__LUCKYDEX_BUILD='0.69.977';
+window.__LUCKYDEX_BUILD='0.69.978';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD,message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });
