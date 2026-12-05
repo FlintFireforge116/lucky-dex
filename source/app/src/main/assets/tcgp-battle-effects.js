@@ -795,6 +795,7 @@
   }
   function clearTemporaryEffects(state,slot,evolving=false){if(!slot)return;
     const preserve=evolving&&state?.format==='classic'&&activeStadium(state,slot,newMoonLookup)?.cardId==='me2-88'?slot.conditions?.confusion:null,confusionMarker=slot.sm10AbilityConditions?.confusion;
+    delete slot.wpLightScreenUntil;delete slot.wpDamageDebuff;if(state?.sides)for(const b of Object.values(state.sides))for(const p of pokemonOn(b))if(p.wpDamageDebuff?.sourceUid===slot.uid)delete p.wpDamageDebuff;
     revertShapeshift(state,slot);delete slot.snap99TransformCard;delete slot.snap99ClampTurn;if(slot.cardId!=='SNAP99-144')delete slot.snap99FrozenMelody;
     // In Classic TCG, evolving or moving to the Bench clears attack effects on
     // that Pokémon, including a Special Condition scheduled for a later turn.
@@ -16041,6 +16042,29 @@
   }
 
   function neoRule(e,ctx){
+    if(String(e.rule||'').startsWith('wp:')){
+      const us=own(ctx),foe=other(ctx),a=ctx.attacker,d=ctx.defender,turn=Number(ctx.state.turnNumber);
+      if(e.rule==='wp:growl'||e.rule==='wp:snivel'){if(a&&d)d.wpDamageDebuff={sourceUid:a.uid,turn:turn+1,amount:e.rule==='wp:growl'?10:20,before:e.rule==='wp:snivel'};return;}
+      if(e.rule==='wp:lightScreen'){if(a)a.wpLightScreenUntil=turn+1;return;}
+      if(e.rule==='wp:delivery'){
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceHandIndex;if(Number.isInteger(i)&&us.hand[i])us.deck.unshift(...us.hand.splice(i,1));return;}
+        if(ctx.drawCard?.(us))ctx.requestChoice?.({kind:'handCard',side:'self',effect:e});return;
+      }
+      if(e.rule==='wp:devolution'){
+        const eligible=board=>pokemonOn(board).filter(p=>(p.stack||[]).length>1&&!returnBlocked(ctx,p));
+        const sides=[...(eligible(us).length?['self']:[]),...(eligible(foe).length?['opponent']:[])];
+        if(!e.targetSide){if(ctx.resolvingChoice){const targetSide=sides[Number(ctx.action?.choiceOption)];if(targetSide)neoRule({...e,targetSide},{...ctx,resolvingChoice:false});}else if(sides.length)ctx.requestChoice?.({kind:'option',side:'self',options:sides.map(x=>x==='self'?'Your Pokémon':'Opposing Pokémon'),effect:e});return;}
+        const board=e.targetSide==='self'?us:foe,valid=eligible(board);
+        if(ctx.resolvingChoice){const p=selected(ctx,board);if(!valid.includes(p))return;const top=p.stack.pop();board.hand.push({uid:p.uid+'-wp-devolve-'+turn,cardId:top});p.cardId=p.stack.at(-1);clearTemporaryEffects(ctx.state,p,true);p.evolvedOnTurn=null;ctx.state.log.push({type:'devolve',cardId:top,toCardId:p.cardId});return;}
+        if(valid.length)ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide:e.targetSide==='self'?ctx.side:ctx.foeSide,allowedUids:valid.map(p=>p.uid),effect:e});return;
+      }
+      if(e.rule==='wp:catPunch'){
+        if(ctx.resolvingChoice){applyEffect({type:'benchDamage',side:'opponent',amount:20},ctx);return;}
+        if(foe.bench.length)ctx.requestChoice?.({kind:'pokemon',side:'opponent',selectionSide:ctx.foeSide,includeActive:false,effect:e});return;
+      }
+      return;
+    }
+
     if(e.rule==='cel25c:revealPrizes'){
       ctx.state.cel25cOpenPrizes=true;
       for(const who of ['player','opponent'])for(const ref of ctx.state.sides[who].prizes||[])ref.faceUp=true;
@@ -33834,6 +33858,8 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       // Passive bodies remain active when their Pokemon is affected by a Condition.
       let finalValue=Math.max(0,Number(value||0));
       if(ignoreDefenderEffects)return finalValue;
+      if(state?.format==='classic'&&attackerSlot.wpDamageDebuff?.sourceUid===defenderSlot.uid&&attackerSlot.wpDamageDebuff.turn===state.turnNumber&&!attackerSlot.wpDamageDebuff.before)finalValue=Math.max(0,finalValue-10);
+      if(state?.format==='classic'&&defenderSlot.wpLightScreenUntil===state.turnNumber)finalValue=10*Math.floor(finalValue/20);
       if(finalValue>0)finalValue+=modifierAmount(state,defenderSide,defenderSlot,'postWeaknessDamageTaken',cardById);
       finalValue=Math.max(0,finalValue-snap99MtReduction(state,attackSide,attackerSlot,defenderSide,defenderSlot,cardById));
       if(state?.format==='classic'&&finalValue>0){
@@ -33967,6 +33993,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(!ignoreDefenderEffects&&state?.format==='classic'&&n>0&&state.sides[defenderSide]?.active&&
        !abilitiesSuppressed(state,defenderSide,state.sides[defenderSide].active,cardById)&&
        upgradeAbilities(state.sides[defenderSide].active,cardById).some(a=>a.name==='Pressure'&&a.type==='passive'))n=Math.max(0,n-20);
+    if(!ignoreDefenderEffects&&state?.format==='classic'&&attackerSlot.wpDamageDebuff?.sourceUid===defenderSlot.uid&&attackerSlot.wpDamageDebuff.turn===state.turnNumber&&attackerSlot.wpDamageDebuff.before)n=Math.max(0,n-20);
     const guard=defenderSlot.weaknessGuard;if(state?.format==='classic'){
       const ownerActive=state.sides?.[defenderSide]?.active;
       if(n>0&&state.sides[defenderSide]?.active===defenderSlot&&activeToolsOf(state,attackerSlot,cardById).some(ref=>ref.cardId==='ex8-92'))n+=10;
