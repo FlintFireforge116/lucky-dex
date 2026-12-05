@@ -373,7 +373,7 @@
   function snap99DiscardSecond(state,side){const r=state.snap99SecondStadium;if(r){state.sides[r.ownerSide||side].discard.push({uid:r.uid,cardId:r.cardId});delete state.snap99SecondStadium;}}
   function activeStadium(state,slot,cardById){return xy11WickedWindActive(state)||newMoonProtects(state,slot,cardById)?null:state?.stadium||null;}
   const pokemonStadiumActions=new Set(['gym1-107','gym2-114','gym2-122','neo3-61','ecard2-118','ecard2-138','ecard2-139','ecard3-119','ecard3-137','ecard3-141','dp6-135','pl4-91','bw4-90','sm8-180','swsh7-144','swsh7-230','swsh9-144','swsh9-185','SNAPFLORIO-105','SNAPFLORIO-113']);
-  function newMoonAllowsStadiumAction(state,side,cardById){return !pokemonStadiumActions.has(state.stadium?.cardId)||!newMoonProtects(state,state.sides[side]?.active,cardById);}
+  function newMoonAllowsStadiumAction(state,side,cardById){return !pokemonStadiumActions.has(cardById(state.stadium?.cardId)?.reprintOf||state.stadium?.cardId)||!newMoonProtects(state,state.sides[side]?.active,cardById);}
   function newMoonBeforeStadium(state,cardById){return ['player','opponent'].flatMap(w=>newMoonSources(state,w,cardById).map(p=>p.uid));}
 
   // A legal Tool attachment is not necessarily a useful one. Share the
@@ -33160,7 +33160,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       if(rule&&activeSpecialEnergy(state,slot,cardById).some(ref=>cardById(ref.cardId)?.name===rule.energyName))return rule.types.slice();
     }
     if(state?.format==='classic'&&slot.cardId==='sm7-122'&&activeSpecialEnergy(state,slot,cardById).some(ref=>cardById(ref.cardId)?.name==='Unit Energy LightningPsychicMetal'))return ['Lightning','Psychic','Metal'];
-    if(['pl4-94','pl4-95','pl4-96'].includes(card?.id)&&slot.stack?.length>1){const previous=cardById(slot.stack[slot.stack.length-2]);if(previous?.name==='Arceus')return previous.types?.slice()||[previous.subtype];}
+    if(['pl4-94','pl4-95','pl4-96'].includes(card?.reprintOf||card?.id)&&slot.stack?.length>1){const previous=cardById(slot.stack[slot.stack.length-2]);if(previous?.name==='Arceus')return previous.types?.slice()||[previous.subtype];}
     if(card?.id==='bw9-94'&&state.sides?.[side]?.active===slot){const opponent=state.sides[side==='player'?'opponent':'player']?.active;return opponent?effectiveTypes(state,side==='player'?'opponent':'player',opponent,cardById):[...out];}
     if(card?.id==='pl2-67')return ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless'];
     if(card?.id==='ex2-18'){const types=Object.entries(slot.energy||{}).filter(([,n])=>Number(n)>0).map(([t])=>t);if(types.length)return types;}
@@ -33611,7 +33611,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         !abilitiesSuppressed(state,side,slot,cardById))return {type:'preventDamage',reason:'EX Legend Maker Reactive Shield',effects:true};
       if(slot.cardId==='ex12-86'&&attackerCard?.pokemonEx&&!abilitiesSuppressed(state,side,slot,cardById))
         return {type:'preventDamage',reason:'EX Legend Maker Safeguard',effects:true};
-      if(slot.cardId==='dp6-144'&&!abilitiesSuppressed(state,side,slot,cardById)&&
+      if(['dp6-144','dpp-DP28'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cardById)&&
          !(['Stage 1','Stage 2'].includes(attackerCard?.stage)||
            (attacker?.stack||[]).some(id=>['Stage 1','Stage 2'].includes(cardById(id)?.stage))))
         return {type:'preventDamage',reason:'Psybarrier',effects:true};
@@ -34107,7 +34107,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       // Darkness Pokemon gains the +10 attack bonus. Special Darkness is
       // handled separately; multiple Dark Shadows never stack.
       if(n>0&&effectiveTypes(state,attackSide,attackerSlot,cardById).includes('Darkness')&&Number(attackerSlot?.energy?.Darkness||0)>0&&
-          pokemonOn(state.sides[attackSide]).some(p=>p.cardId==='dp4-104'&&!abilitiesSuppressed(state,attackSide,p,cardById)))
+          pokemonOn(state.sides[attackSide]).some(p=>['dp4-104','dpp-DP19'].includes(p.cardId)&&!abilitiesSuppressed(state,attackSide,p,cardById)))
         n+=10*Number(attackerSlot.energy.Darkness||0);
       if(n>0&&attackerSlot?.cardId==='ex11-44'&&state.sides[attackSide]?.prizes?.length>state.sides[defenderSide]?.prizes?.length&&
         !abilitiesSuppressed(state,attackSide,attackerSlot,cardById)&&defenderSlot===state.sides[defenderSide].active)n+=20;

@@ -1418,7 +1418,7 @@
     const printed=slot.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard)||current:current;
     const out=(printed.attacks||[]).map((attack,attackIndex)=>({cardId:printed.id,attackIndex,attack,previous:false,borrowed:printed!==current}));
     if(state.format==='classic'&&current.id==='dp6-27'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const other=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(other&&other.id!==current.id)for(const [attackIndex,attack] of (other.attacks||[]).entries())out.push({cardId:other.id,attackIndex,attack,borrowed:true});}
-    if(state.format==='classic'&&current.id==='pl4-94'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+    if(state.format==='classic'&&(current.reprintOf||current.id)==='pl4-94'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
       for(const p of pokemonOn(state.sides[side])){const c=data.cardById(p.cardId);if(p===slot||c?.name!=='Arceus'||!c.battleEnabled)continue;
         for(const [attackIndex,attack] of (c.attacks||[]).entries()){const key=c.id+':'+attackIndex;if(seen.has(key))continue;seen.add(key);out.push({cardId:c.id,attackIndex,attack,borrowed:true});}}
@@ -2016,7 +2016,7 @@
     if(state.format==='classic'&&Number(s.dp7EmperorAuraUntil||0)<Number(state.turnNumber))s.dp7EmperorAuraUntil=0;
     if(state.format==='classic'&&Number(s.dp7EmperorAuraUntil||0)<Number(state.turnNumber)){s.hand.forEach((ref,handIndex)=>{const card=data.cardById(ref.cardId),battery=card?.id==='sm10-58'&&!effects.abilitiesSuppressed(state,side,{cardId:card.id,uid:ref.uid,conditions:{}},data.cardById),crazy=!!card?.specialEnergy&&pokemonOn(s).some(p=>p.cardId==='sm10-157'&&!effects.abilitiesSuppressed(state,side,p,data.cardById));if(card?.aceSpec&&pokemonOn(foe).some(p=>p.cardId==='sv6pt5-40'&&toolsOf(p).length&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById)))return;if(!(battery||card?.specialEnergy||card?.basicEnergy||card?.holonEnergyPokemon)||card.battleEnabled===false&& !card.basicEnergy)return;if((battery||card?.specialEnergy||card?.holonEnergyPokemon)&&effects.isActionLocked(state,side,'SpecialEnergy',data.cardById))return;if((battery||card.specialEnergy)&&state.sides[side==='player'?'opponent':'player']?.active?.cardId==='bw10-23'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById))return;if(!battery&&!crazy&&s.handEnergyUsed&&!(s.sm8Harmonics?.turn===state.turnNumber&&pokemonOn(s).some(p=>p.cardId==='sm8-67'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))&&Number(s.xy5GrowthBonus?.turn)!==Number(state.turnNumber)&&Number(s.sm1UnlimitedHandEnergyTurn)!==Number(state.turnNumber))return;const aqValid=slot=>physicalHandEnergyTargetLegal(state,side,card,slot);
        if(aqValid(s.active))actions.push({type:'attachSpecial',handIndex,cardId:card.id,target:'active'});for(const slot of s.bench)if(aqValid(slot))actions.push({type:'attachSpecial',handIndex,cardId:card.id,target:'bench',benchIndex:Number(slot.benchSlot)});});}
-    if(state.stadium){const stadium=data.cardById(activeStadium(state)?.cardId),actionEffect=stadium?.effect?.type==='stadiumAction'?stadium.effect.effect:null,used=s.stadiumActionUsedTurn===state.turnNumber&&s.stadiumActionUsedUid===state.stadium.uid;if(actionEffect&&effects.newMoonAllowsStadiumAction(state,side,data.cardById)&&(!used||stadium?.id==='pl4-91')&&(!['xy5-138','xy10-110'].includes(stadium?.id)||s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&['Fire','Fighting'].includes(c.energyType||c.subtype);} ))&&(stadium?.id!=='ex11-96'||s.deck.length&&s.hand.length<Number(s.handLimit||8)&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.deltaSpecies))&&effectChoices(actionEffect,{...effectContext(state,side),isStadium:true}).length)actions.push({type:'stadiumAction',cardId:stadium.id});}
+    if(state.stadium){const stadium=data.cardById(activeStadium(state)?.cardId),actionEffect=stadium?.effect?.type==='stadiumAction'?stadium.effect.effect:null,used=s.stadiumActionUsedTurn===state.turnNumber&&s.stadiumActionUsedUid===state.stadium.uid;if(actionEffect&&effects.newMoonAllowsStadiumAction(state,side,data.cardById)&&(!used||(stadium?.reprintOf||stadium?.id)==='pl4-91')&&(!['xy5-138','xy10-110'].includes(stadium?.id)||s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&['Fire','Fighting'].includes(c.energyType||c.subtype);} ))&&(stadium?.id!=='ex11-96'||s.deck.length&&s.hand.length<Number(s.handLimit||8)&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.deltaSpecies))&&effectChoices(actionEffect,{...effectContext(state,side),isStadium:true}).length)actions.push({type:'stadiumAction',cardId:stadium.id});}
     if(state.snap99SecondStadium&&effects.snap99HasSign(state,2,null,data.cardById)&&effects.snap99SignNumber(state.snap99SecondStadium)===2&&effectChoices({type:'snap99Pinsir'},{...effectContext(state,side),isStadium:true}).length)actions.push({type:'stadiumAction',cardId:state.snap99SecondStadium.cardId,snap99Second:true});
     if (s.energyAvailable && !s.energyUsed){
       if (s.active&&!s.active.gymEnergyLock&&!effects.isActionLocked(state,side,'EnergyActive',data.cardById)) actions.push({type:'attach',target:'active'});
@@ -2138,9 +2138,9 @@
         if(source.cardId==='dp2-11'&&ability.name==='Lure Ring'&&!state.sides[side==='player'?'opponent':'player'].bench.some(p=>Number(data.cardById(p.cardId)?.hp||0)>=100))return;
         if(source.cardId==='dp1-3'&&(!(source.stack||[]).some(id=>data.cardById(id)?.name==='Elekid')||!pokemonOn(s).some(p=>p!==source&&(Number(p.energy?.Lightning||0)>0||(p.specialEnergy||[]).some(r=>Number((effects.attachedSpecialProvider(state,r,data.cardById)).Lightning||0)>0)))))return;
         if(source.cardId==='dp1-14'&&(!state.sides[side==='player'?'opponent':'player'].bench.some(p=>p?.stack?.length>1)))return;
-        if(source.cardId==='dp1-120'&&!state.sides[side==='player'?'opponent':'player'].hand.length)return;
-        if(source.cardId==='dp1-121'&&!s.deck.length)return;
-        if(source.cardId==='dp1-122'&&((s.prizes||[]).length<=(state.sides[side==='player'?'opponent':'player'].prizes||[]).length||!state.sides[side==='player'?'opponent':'player'].bench.filter(Boolean).length))return;
+        if((data.cardById(source.cardId)?.reprintOf||source.cardId)==='dp1-120'&&!state.sides[side==='player'?'opponent':'player'].hand.length)return;
+        if((data.cardById(source.cardId)?.reprintOf||source.cardId)==='dp1-121'&&!s.deck.length)return;
+        if((data.cardById(source.cardId)?.reprintOf||source.cardId)==='dp1-122'&&((s.prizes||[]).length<=(state.sides[side==='player'?'opponent':'player'].prizes||[]).length||!state.sides[side==='player'?'opponent':'player'].bench.filter(Boolean).length))return;
         if(source.cardId==='ex15-95'&&!s.hand.some(ref=>data.cardById(ref.cardId)?.basicEnergy))return;
         // Altaria ex Extra Boost is also HAND-only, and it needs an allied
         // Stage 2 Pokémon-ex. Hide the Power when it has no legal outcome,
@@ -2349,7 +2349,7 @@
         if(state.format==='classic'&&attackCardId==='xy11-88'&&attack.name==='Stall'&&
            (state.turnNumber!==2||side===state.firstSide||s.turnCount!==1))continue;
         if(state.format==='classic'&&attack.name==='Angelite'&&s.lastAttackName==='Angelite'&&s.lastAttackOwnTurn===s.turnCount-1)continue;
-        if(state.format==='classic'&&['pl3-145','cel25c-145_A'].includes(s.active.cardId)&&attack.name==='Dragon Rush'&&Number(s.active.pl3DragonRushUsedTurn||-100)===Number(state.turnNumber)-2)continue;
+        if(state.format==='classic'&&(['pl3-145','cel25c-145_A'].includes(s.active.cardId)||s.active.cardId==='dpp-DP46')&&attack.name==='Dragon Rush'&&Number(s.active.pl3DragonRushUsedTurn||-100)===Number(state.turnNumber)-2)continue;
         if(state.format==='classic'&&foe.active?.cardId==='sm3-6'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)&&data.cardById(s.active.cardId)?.stage==='Basic')continue;
         if(attack.vstarPower&&s.vstarPowerUsed)continue;
         if(state.format==='classic'&&Number(s.active?.bw9NoAttackUntil||0)>=Number(state.turnNumber))continue;
@@ -2628,7 +2628,7 @@
       if(slot.cardId==='dp4-30'&&c.sleep&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))
         slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
       if(c.poison){const base=typeof c.poison==='object'?Number(c.poison.amount??10):10,amount=Math.max(0,base+effects.modifierAmount(state,side,slot,'poisonDamageBonus',data.cardById));const virus=state.format==='classic'?['player','opponent'].reduce((n,who)=>n+pokemonOn(state.sides[who]).filter(p=>p.cardId==='dp4-31'&&!effects.abilitiesSuppressed(state,who,p,data.cardById)).length,0)*10:0;const bw8Virbank=state.format==='classic'&&activeStadium(state,slot)?.cardId==='bw8-126'?20:0;const sm3MorePoison=state.format==='classic'?pokemonOn(state.sides[side==='player'?'opponent':'player']).reduce((n,p)=>n+(effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById)?0:['sm3-50','sma-SV15'].includes(p.cardId)?10:p.cardId==='swsh11-123'?20:data.cardById(p.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh1MorePoison')?20:0),0):0;slot.damage+=amount+virus+bw8Virbank+sm3MorePoison;state.log.push({type:'statusDamage',side,status:'poison',amount:amount+virus+bw8Virbank+sm3MorePoison});effects.snap99EvaluationRecord(state,side==='player'?'opponent':'player',slot,'tick',amount+virus+bw8Virbank+sm3MorePoison,'poison');}
-      if(c.burn){const heatMetal=state.format==='classic'&&[side==='player'?'opponent':'player'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='dp7-97'&&!effects.abilitiesSuppressed(state,w,p,data.cardById)));const fullFlame=state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex12-74';const aura=state.format==='classic' &&['player','opponent'].some(w=>{const p=state.sides[w].active;return p?.cardId==='ex6-13'&&!effects.abilitiesSuppressed(state,w,p,data.cardById);});// BW5 Scorching Scales: four instead of two counters on the opposing
+      if(c.burn){const heatMetal=state.format==='classic'&&[side==='player'?'opponent':'player'].some(w=>pokemonOn(state.sides[w]).some(p=>['dp7-97','dpp-DP31'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,w,p,data.cardById)));const fullFlame=state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex12-74';const aura=state.format==='classic' &&['player','opponent'].some(w=>{const p=state.sides[w].active;return p?.cardId==='ex6-13'&&!effects.abilitiesSuppressed(state,w,p,data.cardById);});// BW5 Scorching Scales: four instead of two counters on the opposing
       // Burned Active between turns; independent of ordinary burn coin flips.
       const scorch=state.format==='classic'&&pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>['bw5-22','swsh11-29'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
       const sm5FlamingFighter=state.format==='classic'&&pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>p.cardId==='sm5-23'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
@@ -2892,7 +2892,7 @@
       if(active&&prior){active.dp7DiscardedBasicAttack={};for(const [t,n] of Object.entries(prior)){const amount=Math.max(0,Number(n||0)-Number(active.energy?.[t]||0));if(amount)active.dp7DiscardedBasicAttack[t]=amount;}active.dp7DiscardedBasicAttackTurn=state.turnNumber;delete active.dp7PreAttackEnergy;}
     }
     if(state.format==='classic'&&!state.dp7HeatWaveEndDone){const owner=state.activeSide,board=state.sides[owner],active=board.active;
-      const lvx=pokemonOn(board).find(p=>p.cardId==='dp7-97'&&p!==active&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
+      const lvx=pokemonOn(board).find(p=>['dp7-97','dpp-DP31'].includes(p.cardId)&&p!==active&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
       if(lvx&&active&&Number(active.dp7DiscardedBasicAttackTurn)===Number(state.turnNumber)&&Object.keys(active.dp7DiscardedBasicAttack||{}).some(t=>Number(board.energyDiscard?.[t]||0)>0)){
         state.dp7HeatWaveEndDone=true;beginEffectChoice(state,owner,lvx,{kind:'option',side:'self',options:['Skip Heat Wave','Reattach Energy discarded by the Active attack'],effect:{type:'neoRule',rule:'dp7:97:heatWave',stage:'offer'}});
         state.pendingChoice.resume='dp7ContinueEndTurn';return;
@@ -4681,7 +4681,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(!levelUp){
         const keepPoison=!!target.conditions?.poison&&[foeSide].some(opp=>[state.sides[opp].active,...state.sides[opp].bench].some(p=>['sv1-127','dp2-36','sm9-63'].includes(p?.cardId)&&!effects.abilitiesSuppressed(state,opp,p,data.cardById)));
-        const poison=keepPoison?target.conditions.poison:null,burn=activeStadium(state,target)?.cardId==='ex12-74'||[side==='player'?'opponent':'player'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='dp7-97'&&!effects.abilitiesSuppressed(state,w,p,data.cardById)))?target.conditions?.burn:null;
+        const poison=keepPoison?target.conditions.poison:null,burn=activeStadium(state,target)?.cardId==='ex12-74'||[side==='player'?'opponent':'player'].some(w=>pokemonOn(state.sides[w]).some(p=>['dp7-97','dpp-DP31'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,w,p,data.cardById)))?target.conditions?.burn:null;
         const keepSM4=activeStadium(state,target)?.cardId==='sm4-99'?{...(target.conditions||{})}:null;
         effects.clearTemporaryEffects(state,target,true);if(keepSM4)target.conditions={...keepSM4};if(poison)target.conditions.poison=poison;if(burn)target.conditions.burn=burn;
       }
@@ -4697,7 +4697,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         }
       }
       if(levelUp)triggerAbilities(state,'levelUp',side,target,{fromHand:true});
-      if(levelUp&&ref.cardId==='dp2-122'&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
+      if(levelUp&&['dp2-122','dpp-DP12'].includes(ref.cardId)&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
         beginEffectChoice(state,side,target,{kind:'option',side:'self',options:['Decline Stance','Use Stance to prevent the next attack'],effect:{type:'neoRule',rule:'dp2:122:stance',stage:'offer'},resume:'trainer'});
       }
       if(state.format==='classic'&&ref.cardId==='ex5-12'&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
