@@ -7400,3 +7400,10 @@ DP24 Enigma Berry: mark incoming Fighting attack damage, then heal 40 at the end
 
 === v0.69.1000 — XY Black Star Promos stage 6 (milestone) ===
 115/216 playable. 50 additional prints including eight Mythical pairs. Extend chosen Energy discard to the attacking Pokémon for typed or repeated mandatory payment; preserve opposing Energy discard choices. Manaphy searches Water Pokémon only; Darkrai's Abyssal Sleep uses two recovery flips; Keldeo's Justified applies only against Darkness; Ho-Oh's Stoke uses the Energy Zone. Mixed-only unchanged.
+
+=== v0.69.1001 — XY Black Star Promos stage 7 ===
+151/216 playable; 36 additional prints including five reprints. Latios-EX Fast Raid permits the first-player opening attack, Photon Wave reduces defending Pokémon's attack damage before matchup, Overspark counts and discards Lightning-providing cards only. Darkrai Deep Wind requires Sleep for its bonus and healing; Snorlax Immunity clears existing conditions while unsuppressed. Partner metadata for Latias/Latios and Pikachu/Hoopa; Black Kyurem favours Water/Lightning. Pikachu Charge uses Energy Zone. Mixed-only, Champions Festival deferred.
+
+=== v0.69.1002 — BREAK deck completion recovery ===
+BREAK and LV.X are optional evolution upgrades, not mandatory endpoints in the deck builder. Actual selected BREAK cards still require their previous evolution and Basic. Ordinary Stage 2 completion requirements are unchanged. Regression: Supreme Victors Arcanine pl3-50 remains a legal focus without the XY promo BREAK. Keep all v0.69.1000 and v0.69.1001 card additions.
+Reject a selected evolution family whose required Energy exceeds the configured Zone limit; automatic deck generation retries another family instead of silently truncating its Energy types. Stellar Crown Joltik/Galvantula ex is a regression fixture.

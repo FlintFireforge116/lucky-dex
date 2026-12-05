@@ -257,8 +257,9 @@ function openingParentScore(card,types){
 // PARTIAL, unowned or excluded by the selected sets. Check the full catalogue
 // before treating the end of the playable subset as a terminal evolution.
 // A future staged set's GATED evolutions must not retroactively invalidate
-// old one-set Stage-1 builds. Legacy EX pool rules still apply unchanged.
-const FULL_EVOLUTION_NAMES=new Set(classic.CARDS.filter(c=>c.kind==='pokemon'&&c.evolvesFrom&&c.stage!=='Level-Up'&&(!['dp1','dp2','dp3','dp4'].includes(c.setId)||c.battleEnabled)).map(c=>classicCardName(c.evolvesFrom)));
+// old one-set Stage-1 builds. BREAK and LV.X are optional upgrades, not
+// mandatory ordinary evolution stages. Legacy EX pool rules still apply unchanged.
+const FULL_EVOLUTION_NAMES=new Set(classic.CARDS.filter(c=>c.kind==='pokemon'&&c.evolvesFrom&&!['Level-Up','BREAK'].includes(c.stage)&&(!['dp1','dp2','dp3','dp4'].includes(c.setId)||c.battleEnabled)).map(c=>classicCardName(c.evolvesFrom)));
 function hasKnownEvolution(card){return !!(card?.kind==='pokemon'&&parentKeys(card.name).some(k=>FULL_EVOLUTION_NAMES.has(k)));}
 function abilityEnergy(card){return decks.dualArmorProfile(card)?.energyType||null;}
 function effectiveTypes(card){return [...new Set([...(card?.types||[]),...(decks.dualArmorProfile(card)?.types||[])])];}
@@ -766,7 +767,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Annihilape must not retroactively invalidate 2009 Primeape decks. An
  // earlier known Stage 2 still requires its complete line when selected.
  const latestEra=Math.max(...scope.map(id=>SET_IDS.indexOf(id)).filter(i=>i>=0));
- const knownEvolutionParentsInEra=new Set(classic.CARDS.filter(c=>c.kind==='pokemon'&&c.evolvesFrom&&c.stage!=='Level-Up'&&SET_IDS.indexOf(c.setId)<=latestEra&&(!['dp1','dp2','dp3','dp4'].includes(c.setId)||c.battleEnabled)).map(c=>classicCardName(c.evolvesFrom)));
+ const knownEvolutionParentsInEra=new Set(classic.CARDS.filter(c=>c.kind==='pokemon'&&c.evolvesFrom&&!['Level-Up','BREAK'].includes(c.stage)&&SET_IDS.indexOf(c.setId)<=latestEra&&(!['dp1','dp2','dp3','dp4'].includes(c.setId)||c.battleEnabled)).map(c=>classicCardName(c.evolvesFrom)));
  const hasKnownEvolutionInEra=card=>!!(card?.kind==='pokemon'&&parentKeys(card.name).some(k=>knownEvolutionParentsInEra.has(k)));
  // Rayquaza C LV.X explicitly costs Water + Psychic + Fighting. Only an
  // explicit focus on this printed card opts its Energy Zone into three
@@ -943,6 +944,10 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Never grant that second type to an unrelated support attacker.
  attempt.featuredId=(featured||main).id;attempt.anchorId=main.id;
  const mainRoot=familyRoot(main,evolutionPool),lineEnergy=familyEssentialTypes(mainLine),selectedTypes=[...new Set([...requestedEnergy,...lineEnergy])];
+ // Randomly featured pre-evolutions can resolve to a more demanding endpoint.
+ // Reject the entire core before truncating its Energy plan; automatic builds
+ // use the existing bounded core recovery to choose a different family.
+ if(selectedTypes.length>maxEnergyTypes)return fail(`Cannot power the complete ${main.name} evolution family within the selected Energy Zone limit.`);
  // Conditional attack payoffs require actual attached Basic Energy. Typhlosion
  // δ has a Psychic attack cost, but Burning Ball only Burns with two Fire.
  // Don't promise the bonus when a locked dual-type filter has no room.
