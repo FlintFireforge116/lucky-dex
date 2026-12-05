@@ -296,7 +296,7 @@
         const id=ref.cardId,healing=id==='neo1-93'?40:id==='neo1-99'?20:0;
         const index=toolsOf(slot).findIndex(x=>x.uid===ref.uid);
         const cure=id==='neo1-94'&&Object.keys(slot.conditions||{}).length>0;
-        if((healing&&slot.damage>=healing)||cure){if(healing)slot.damage=Math.max(0,slot.damage-healing);if(cure)slot.conditions={};
+        if((healing&&slot.damage>=healing)||cure){if(healing)slot.damage=Math.max(0,slot.damage-effects.legendaryHealAmount(state,slot,data.cardById,(healing)));if(cure)slot.conditions={};
           if(slot.tool?.uid===ref.uid){slot.tool=null;if(slot.extraTools?.length)slot.tool=slot.extraTools.shift();}
           else slot.extraTools=(slot.extraTools||[]).filter(x=>x.uid!==ref.uid);
           ss.discard.push(ref);state.log.push({type:'neoTool',side,cardId:id,healed:healing,statusCured:cure});
@@ -588,7 +588,7 @@
         return beginEffectChoice(state,side,attacker||state.sides[side].active,controlled);
       }
       return beginEffectChoice(state,side,attacker||state.sides[side].active,{...spec,trainerRef:action?.trainerRef||spec.trainerRef||null});
-    },placeActiveDoll:ref=>{const ss=state.sides[side],i=ss.hand.indexOf(ref);if(ss.active||i<0||!data.cardById(ref.cardId)?.effect?.sm12Doll||!eternalZoneCanPlace(state,side,ref.cardId))return false;ss.hand.splice(i,1);ss.active=makePokemonSlot(ref.cardId,ss.turnCount,ref.uid);return true;},queuePrize:(which,amount=1)=>{const q=state.pendingPrizeClaims=state.pendingPrizeClaims||[];const owner=state.sides[which];if(owner?.prizes?.length)q.push({side:which,remaining:Math.min(Number(amount||1),owner.prizes.length)});},canCastOffShell:ref=>['swsh4-14','bw6-11','me1-17','me1-137'].includes(attacker?.cardId)&&pokemonOn(state.sides[side]).includes(attacker)&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById)&&emptyBenchSlots(state.sides[side]).length>0&&state.sides[side].deck.includes(ref)&&data.cardById(ref?.cardId)?.name==='Shedinja'&&data.cardById(ref.cardId)?.battleEnabled&&eternalZoneCanPlace(state,side,ref.cardId,true),castOffShell:(ref)=>{const ss=state.sides[side],source=attacker,idx=emptyBenchSlots(ss)[0];if(!['swsh4-14','bw6-11','me1-17','me1-137'].includes(source?.cardId)||!pokemonOn(ss).includes(source)||effects.abilitiesSuppressed(state,side,source,data.cardById)||idx==null||!ss.deck.includes(ref)||data.cardById(ref?.cardId)?.name!=='Shedinja'||!data.cardById(ref.cardId)?.battleEnabled||!eternalZoneCanPlace(state,side,ref.cardId,true))return false;ss.deck.splice(ss.deck.indexOf(ref),1);const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),idx);triggerAbilities(state,'benched',side,placed,{fromDeck:true});shuffle(state,ss.deck);state.log.push({type:'swsh4CastOffShell',side,cardId:ref.cardId});return true;},canPutInPlay:(ss,ref)=>eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId),benchCard:(ss,ref)=>{const slot=emptyBenchSlots(ss)[0];if(slot==null||!eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId))return null;const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),slot),targetSide=ss===state.sides.player?'player':'opponent';triggerAbilities(state,'benched',targetSide,placed,{fromDeck:true});return slot;},onEnergyAttached:(target,energyType,amount,sourceMeta)=>{if(state.format==='classic'&&energyType==='Water'&&['ex7-26','ex7-81'].includes(target?.cardId)){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-(target.cardId==='ex7-26'?20:10));}const targetSide=pokemonOn(state.sides.player).includes(target)?'player':'opponent';
+    },placeActiveDoll:ref=>{const ss=state.sides[side],i=ss.hand.indexOf(ref);if(ss.active||i<0||!data.cardById(ref.cardId)?.effect?.sm12Doll||!eternalZoneCanPlace(state,side,ref.cardId))return false;ss.hand.splice(i,1);ss.active=makePokemonSlot(ref.cardId,ss.turnCount,ref.uid);return true;},queuePrize:(which,amount=1)=>{const q=state.pendingPrizeClaims=state.pendingPrizeClaims||[];const owner=state.sides[which];if(owner?.prizes?.length)q.push({side:which,remaining:Math.min(Number(amount||1),owner.prizes.length)});},canCastOffShell:ref=>['swsh4-14','bw6-11','me1-17','me1-137'].includes(attacker?.cardId)&&pokemonOn(state.sides[side]).includes(attacker)&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById)&&emptyBenchSlots(state.sides[side]).length>0&&state.sides[side].deck.includes(ref)&&data.cardById(ref?.cardId)?.name==='Shedinja'&&data.cardById(ref.cardId)?.battleEnabled&&eternalZoneCanPlace(state,side,ref.cardId,true),castOffShell:(ref)=>{const ss=state.sides[side],source=attacker,idx=emptyBenchSlots(ss)[0];if(!['swsh4-14','bw6-11','me1-17','me1-137'].includes(source?.cardId)||!pokemonOn(ss).includes(source)||effects.abilitiesSuppressed(state,side,source,data.cardById)||idx==null||!ss.deck.includes(ref)||data.cardById(ref?.cardId)?.name!=='Shedinja'||!data.cardById(ref.cardId)?.battleEnabled||!eternalZoneCanPlace(state,side,ref.cardId,true))return false;ss.deck.splice(ss.deck.indexOf(ref),1);const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),idx);triggerAbilities(state,'benched',side,placed,{fromDeck:true});shuffle(state,ss.deck);state.log.push({type:'swsh4CastOffShell',side,cardId:ref.cardId});return true;},canPutInPlay:(ss,ref)=>eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId),benchCard:(ss,ref)=>{const slot=emptyBenchSlots(ss)[0];if(slot==null||!eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId))return null;const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),slot),targetSide=ss===state.sides.player?'player':'opponent';triggerAbilities(state,'benched',targetSide,placed,{fromDeck:true});return slot;},onEnergyAttached:(target,energyType,amount,sourceMeta)=>{if(state.format==='classic'&&energyType==='Water'&&['ex7-26','ex7-81'].includes(target?.cardId)){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,((target.cardId==='ex7-26'?20:10))));}const targetSide=pokemonOn(state.sides.player).includes(target)?'player':'opponent';
       if(state.format==='classic'&&sourceMeta?.fromHand&&target?.cardId==='sm2-114'&&state.sides[targetSide]?.active===target&&
          !effects.abilitiesSuppressed(state,targetSide,target,data.cardById))target.conditions={...(target.conditions||{}),sleep:true};
       for(let i=0;i<Number(amount||1);i++){
@@ -831,7 +831,7 @@
     // Record real from-hand attachments for printed same-turn attack conditions.
     // Energy Zone attachments deliberately do not count as from-hand events.
     if(state.format==='classic'&&event==='levelUp'&&meta.fromHand&&onlySource&&activeStadium(state,onlySource)?.cardId==='pl3-134'&&!effects.healingIsBlocked(state,onlySource,data.cardById)){
-      onlySource.damage=Math.max(0,Number(onlySource.damage||0)-40);state.log.push({type:'pl3BattleTower',side,targetUid:onlySource.uid,healed:40});
+      onlySource.damage=Math.max(0,Number(onlySource.damage||0)-effects.legendaryHealAmount(state,onlySource,data.cardById,(40)));state.log.push({type:'pl3BattleTower',side,targetUid:onlySource.uid,healed:40});
     }
     if(state.format==='classic'&&event==='benched'&&meta.fromHand&&onlySource){const defending=state.sides[side==='player'?'opponent':'player'];
       if(Number(defending?.pl3SilverFeatherUntil||0)>=Number(state.turnNumber)&&data.cardById(onlySource.cardId)?.stage==='Basic'){
@@ -853,12 +853,12 @@
        onlySource.cardId==='hgss4-22'&&meta.energyType==='Water'&&
        !effects.abilitiesSuppressed(state,side,onlySource,data.cardById)&&
        !effects.healingIsBlocked(state,onlySource,data.cardById)){
-      onlySource.damage=Math.max(0,Number(onlySource.damage||0)-20);
+      onlySource.damage=Math.max(0,Number(onlySource.damage||0)-effects.legendaryHealAmount(state,onlySource,data.cardById,(20)));
       state.log.push({type:'hgss4NaturalRemedy',side,targetUid:onlySource.uid});
     }
     if(state.format==='classic'&&event==='energyAttached'&&meta.fromHand&&onlySource){
       const active=ss.active;if(data.cardById(active?.cardId)?.abilities?.some(a=>a.type==='passive'&&a.effect?.rule==='moomooMalt')&&!effects.abilitiesSuppressed(state,side,active,data.cardById)&&
-         !effects.healingIsBlocked(state,onlySource,data.cardById)){const before=Number(onlySource.damage||0);onlySource.damage=Math.max(0,before-90);
+         !effects.healingIsBlocked(state,onlySource,data.cardById)){const before=Number(onlySource.damage||0);onlySource.damage=Math.max(0,before-effects.legendaryHealAmount(state,onlySource,data.cardById,(90)));
         state.log.push({type:'sm4MoomooMalt',side,targetUid:onlySource.uid,healed:before-onlySource.damage});}
     }
     if(state.format==='classic'&&event==='energyAttached'&&onlySource&&meta.fromHand&&meta.energyCardId==='me3-88'&&effects.activeSpecialEnergy(state,onlySource,data.cardById).some(r=>r.cardId==='me3-88')&&effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Psychic')){
@@ -870,7 +870,7 @@
       onlySource.lastHandEnergyType=meta.energyType;onlySource.lastHandEnergyAttachedTurn=state.turnNumber;
       if(state.format==='classic'&&onlySource.cardId==='pl2-35'&&meta.energyType==='Grass'&&
          !effects.abilitiesSuppressed(state,side,onlySource,data.cardById)){
-        onlySource.damage=Math.max(0,Number(onlySource.damage||0)-10);
+        onlySource.damage=Math.max(0,Number(onlySource.damage||0)-effects.legendaryHealAmount(state,onlySource,data.cardById,(10)));
         state.log.push({type:'pl2RoyalGain',side,amount:10,targetUid:onlySource.uid});
       }
     }
@@ -883,18 +883,18 @@
       // Attaching from Energy Zone, discard, deck, or an attack never heals.
       if(activeToolsOf(state,onlySource).some(ref=>ref.cardId==='xy6-84')&&!effects.healingIsBlocked(state,onlySource,data.cardById)){
         const before=Number(onlySource.damage||0);
-        onlySource.damage=Math.max(0,before-20);
+        onlySource.damage=Math.max(0,before-effects.legendaryHealAmount(state,onlySource,data.cardById,(20)));
         state.log.push({type:'xy6HealingScarf',side,targetUid:onlySource.uid,healed:before-onlySource.damage});
       }
       const active=ss.active;
       if(active?.cardId==='pl2-45'&&!effects.abilitiesSuppressed(state,side,active,data.cardById)){
-        for(const target of pokemonOn(ss))if(!effects.healingIsBlocked(state,target,data.cardById))target.damage=Math.max(0,Number(target.damage||0)-20);
+        for(const target of pokemonOn(ss))if(!effects.healingIsBlocked(state,target,data.cardById))target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(20)));
         state.log.push({type:'pl2EnergyRefresh',side,targetUid:onlySource.uid});
       }
     }
     if(event==='energyAttached'&&meta.fromHand&&onlySource&&meta.energyCardId==='dp5-94'){
       const before=Number(onlySource.damage||0);
-      if(!effects.healingIsBlocked(state,onlySource,data.cardById))onlySource.damage=Math.max(0,before-10);
+      if(!effects.healingIsBlocked(state,onlySource,data.cardById))onlySource.damage=Math.max(0,before-effects.legendaryHealAmount(state,onlySource,data.cardById,(10)));
       state.log.push({type:'majesticHealthEnergy',side,targetCardId:onlySource.cardId,healed:before-onlySource.damage});
     }
     if(event==='energyAttached'&&meta.fromHand&&onlySource&&meta.energyCardId==='dp5-96'){
@@ -905,7 +905,7 @@
     // whether Basic or Special Energy. The generated Energy Zone is excluded.
     if(event==='energyAttached'&&meta.fromHand&&onlySource&&activeStadium(state,onlySource)?.cardId==='dp5-79'&&
        data.cardById(onlySource.cardId)?.types?.some(t=>t==='Grass'||t==='Water')){
-      onlySource.damage=Math.max(0,Number(onlySource.damage||0)-10);
+      onlySource.damage=Math.max(0,Number(onlySource.damage||0)-effects.legendaryHealAmount(state,onlySource,data.cardById,(10)));
       onlySource.conditions={};state.log.push({type:'dawnStadium',side,cardId:onlySource.cardId});
     }
 
@@ -913,7 +913,7 @@
     if(event==='evolved'&&state.format==='classic'&&eventData?.fromHand&&!effects.guardianOfLove(state,side,onlySource,data.cardById)){const foe=side==='player'?'opponent':'player';for(const source of pokemonOn(state.sides[foe]))if(source.cardId==='ex7-2'&&!effects.abilitiesSuppressed(state,foe,source,data.cardById)&&Number(source.ex7DarkestImpulseTurn)!==state.turnNumber){source.ex7DarkestImpulseTurn=state.turnNumber;onlySource.damage=Number(onlySource.damage||0)+20;state.log.push({type:'ex7DarkestImpulse',side:foe,damaged:onlySource.cardId});}}
     if(event==='evolved'&&state.format==='classic'&&meta.fromHand&&onlySource){const foe=side==='player'?'opponent':'player';if(pokemonOn(state.sides[foe]).some(p=>p.cardId==='sv10-74'&&!effects.abilitiesSuppressed(state,foe,p,data.cardById))&&!effects.guardianOfLove(state,side,onlySource,data.cardById)){const source=pokemonOn(state.sides[foe]).find(p=>p.cardId==='sv10-74'&&!effects.abilitiesSuppressed(state,foe,p,data.cardById));effects.applyEffect({type:'placeDamageCounters',target:'eventPokemon',amount:40},{...effectContext(state,foe,{},source),isAbility:true,eventData:{target:onlySource}});}}
     if(event==='evolved'&&state.format==='classic'&&onlySource?.cardId==='ex7-1'&&state.sides[side]?.active===onlySource&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById)){const defender=state.sides[side==='player'?'opponent':'player']?.active;if(defender&&!effects.guardianOfLove(state,side==='player'?'opponent':'player',defender,data.cardById))defender.conditions={...(defender.conditions||{}),paralysis:{appliedTurn:state.turnNumber}};}
-    if(event==='evolved'&&activeStadium(state,onlySource)?.cardId==='gym2-123'&&onlySource&&data.cardById(onlySource.cardId)?.name?.startsWith("Giovanni's"))onlySource.damage=Math.max(0,Number(onlySource.damage||0)-20);
+    if(event==='evolved'&&activeStadium(state,onlySource)?.cardId==='gym2-123'&&onlySource&&data.cardById(onlySource.cardId)?.name?.startsWith("Giovanni's"))onlySource.damage=Math.max(0,Number(onlySource.damage||0)-effects.legendaryHealAmount(state,onlySource,data.cardById,(20)));
     for(const source of [ss.active,...ss.bench].filter(Boolean)){if(onlySource&&source!==onlySource)continue;if(Number(source.neoDestinyPowerLockUntil||0)>=state.turnNumber||effects.abilitiesSuppressed(state,side,source,data.cardById)||Number(state.sides[side]?.gym2PowerLockUntil||0)>=state.turnNumber)continue;
       for(const ability of abilitiesFor(data.cardById(source.cardId),source,state)){if(state.format==='classic'&&data.cardById(source.cardId)?.pokemonEx&&ability.printedPowerType==='power'&&
           ['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='ex14-96'&&!effects.abilitiesSuppressed(state,w,p,data.cardById))))continue;
@@ -2425,25 +2425,25 @@
           if(active.cardId==='pl2-27')for(const p of [active,foe.active].filter(Boolean))if(!effects.effectiveTypes(state,p===active?side:side==='player'?'opponent':'player',p,data.cardById).includes('Water'))p.damage=Number(p.damage||0)+10;
           if(active.cardId==='pl2-105'&&foe.deck.length)effects.discardFromDeck(state,side,foe,0,1,data.cardById);
         }
-        if(pokemonOn(ss).some(p=>p.cardId==='pl2-30'&&live(side,p)))for(const p of pokemonOn(ss))if(!effects.healingIsBlocked(state,p,data.cardById))p.damage=Math.max(0,Number(p.damage||0)-10);
+        if(pokemonOn(ss).some(p=>p.cardId==='pl2-30'&&live(side,p)))for(const p of pokemonOn(ss))if(!effects.healingIsBlocked(state,p,data.cardById))p.damage=Math.max(0,Number(p.damage||0)-effects.legendaryHealAmount(state,p,data.cardById,(10)));
       }
     }
     if(state.format==='classic')for(const side of ['player','opponent'])for(const p of pokemonOn(state.sides[side]))
       if(p.cardId==='pl1-57'&&Object.keys(p.conditions||{}).length&&!effects.abilitiesSuppressed(state,side,p,data.cardById)&&
-         !effects.healingIsBlocked(state,p,data.cardById))p.damage=Math.max(0,Number(p.damage||0)-20);
+         !effects.healingIsBlocked(state,p,data.cardById))p.damage=Math.max(0,Number(p.damage||0)-effects.legendaryHealAmount(state,p,data.cardById,(20)));
     // Bastiodon's Poké-Body works on Bench as well as Active, once between
     // turns while it holds a Pokémon Tool. Suppressed Bodies do not heal.
     if(state.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side])){
       if(slot.cardId!=='pl1-20'||!toolsOf(slot).length||effects.abilitiesSuppressed(state,side,slot,data.cardById)||
          effects.healingIsBlocked(state,slot,data.cardById))continue;
-      const before=Number(slot.damage||0);slot.damage=Math.max(0,before-10);
+      const before=Number(slot.damage||0);slot.damage=Math.max(0,before-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
       if(before!==slot.damage)state.log.push({type:'platinumMetalTrait',side,cardId:slot.cardId,healed:before-slot.damage});
     }
     if(state.format==='classic')ex9MiloticScaleCleanup(state);
     if(state.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side]))for(const ref of [...toolsOf(slot)]){
       const lum=ref.cardId==='ex9-78',oran=ref.cardId==='ex9-80',sitrus=ref.cardId==='ex10-91';
       if(!lum&&!oran&&!sitrus||lum&&!Object.keys(slot.conditions||{}).length||oran&&Number(slot.damage||0)<20||sitrus&&Number(slot.damage||0)<30)continue;
-      if(lum)slot.conditions={};else slot.damage=Math.max(0,Number(slot.damage||0)-(sitrus?30:20));
+      if(lum)slot.conditions={};else slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,((sitrus?30:20))));
       if(slot.tool?.uid===ref.uid)slot.tool=slot.extraTools?.shift()||null;
       else slot.extraTools=(slot.extraTools||[]).filter(x=>x.uid!==ref.uid);
       state.sides[side].discard.push(ref);state.log.push({type:'ex9Berry',side,cardId:ref.cardId,target:slot.cardId});
@@ -2454,12 +2454,12 @@
       const ros= pokemonOn(state.sides[side]).find(slot=>slot.cardId==='ex12-42'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById));
       if(ros)for(const target of pokemonOn(state.sides[side]))if(!data.cardById(target.cardId)?.pokemonEx&&
         effects.activeSpecialEnergy(state,target,data.cardById).some(r=>r.cardId==='ex12-82')&&!effects.healingIsBlocked(state,target,data.cardById))
-        target.damage=Math.max(0,Number(target.damage||0)-10);
+        target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(10)));
     }
     if(state.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side])){
-      if(['ex12-80','ex13-93'].includes(slot.cardId)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-10);
-      if(slot.cardId==='ex16-86'&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-10);
-      if(slot.cardId==='ex16-2'&&activeStadium(state,slot)?.cardId==='ex16-72'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-10);
+      if(['ex12-80','ex13-93'].includes(slot.cardId)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
+      if(slot.cardId==='ex16-86'&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
+      if(slot.cardId==='ex16-2'&&activeStadium(state,slot)?.cardId==='ex16-72'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
       if(activeStadium(state,slot)?.cardId==='ex12-72'&&data.cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='power'))
         slot.damage=Number(slot.damage||0)+10;
 
@@ -2473,7 +2473,7 @@
       const typhlosions=actives.filter(x=>x.slot.cardId==='ex10-17'&&!effects.abilitiesSuppressed(state,x.side,x.slot,data.cardById));
       for(const t of typhlosions)for(const x of actives){x.slot.damage=Number(x.slot.damage||0)+10;state.log.push({type:'ex10BurningAura',side:t.side,target:x.slot.cardId,amount:10});}
       for(const {side,slot} of actives)if(slot.cardId==='ex10-9'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))for(const player of ['player','opponent'])for(const mon of pokemonOn(state.sides[player])){
-        if(data.cardById(mon.cardId)?.pokemonEx||effects.healingIsBlocked(state,mon,data.cardById))continue;mon.damage=Math.max(0,Number(mon.damage||0)-10);
+        if(data.cardById(mon.cardId)?.pokemonEx||effects.healingIsBlocked(state,mon,data.cardById))continue;mon.damage=Math.max(0,Number(mon.damage||0)-effects.legendaryHealAmount(state,mon,data.cardById,(10)));
       }
     }
     if(state.format==='classic')for(const who of ['player','opponent']){
@@ -2501,7 +2501,7 @@
         }
     }
     if(state.format==='classic')sandstormToolLock(state);
-    if(state.format==='classic'&&activeStadium(state)?.cardId==='SNAPFOUNJA-081')for(const side of ['player','opponent']){const slot=state.sides[side].active;if(slot&&!effects.newMoonProtects(state,slot,data.cardById)&&data.cardById(slot.cardId)?.name?.includes('Illumina')&&!effects.healingIsBlocked(state,slot,data.cardById)){const before=Number(slot.damage||0);slot.damage=Math.max(0,before-20);if(before!==slot.damage)state.log.push({type:'founjaTreeHeal',side,amount:before-slot.damage});}}
+    if(state.format==='classic'&&activeStadium(state)?.cardId==='SNAPFOUNJA-081')for(const side of ['player','opponent']){const slot=state.sides[side].active;if(slot&&!effects.newMoonProtects(state,slot,data.cardById)&&data.cardById(slot.cardId)?.name?.includes('Illumina')&&!effects.healingIsBlocked(state,slot,data.cardById)){const before=Number(slot.damage||0);slot.damage=Math.max(0,before-effects.legendaryHealAmount(state,slot,data.cardById,(20)));if(before!==slot.damage)state.log.push({type:'founjaTreeHeal',side,amount:before-slot.damage});}}
     effects.applyContinuousRules?.(state,data.cardById);
     if(state.format==='classic')for(const side of ['player','opponent']){
       const ss=state.sides[side],slot=ss.active;if(!slot)continue;
@@ -2517,23 +2517,23 @@
     }
     if(state.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side])){
       if(state.sides[side].active===slot&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
-        if(slot.cardId==='ex6-15'&&slot.conditions?.sleep&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-20);
+        if(slot.cardId==='ex6-15'&&slot.conditions?.sleep&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(20)));
         if(slot.cardId==='ex6-17'){const enemy=side==='player'?'opponent':'player',opp=state.sides[enemy].active;if(opp&&!effects.guardianOfLove(state,enemy,opp,data.cardById))opp.damage=Number(opp.damage||0)+10;}
         if(slot.cardId==='ex6-25'){for(const who of ['player','opponent']){const target=state.sides[who].active;if(target?.conditions?.sleep&&(who===side||!effects.guardianOfLove(state,who,target,data.cardById)))target.damage=Number(target.damage||0)+20;}}
       }
-            if(slot.cardId==='ex7-104'&&Number(slot.energy?.Darkness||0)>0&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-10);
+            if(slot.cardId==='ex7-104'&&Number(slot.energy?.Darkness||0)>0&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
       if(state.sides[side].active===slot&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&['ex7-20','ex7-42'].includes(slot.cardId)){const opponent=state.sides[side==='player'?'opponent':'player'];for(const target of slot.cardId==='ex7-20'?opponent.bench.filter(p=>data.cardById(p.cardId)?.stage==='Basic'):[opponent.active].filter(p=>p?.conditions?.poison))if(!effects.guardianOfLove(state,side==='player'?'opponent':'player',target,data.cardById))target.damage=Number(target.damage||0)+10;}
-      if(slot.cardId==='ex5-98'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-10);
+      if(slot.cardId==='ex5-98'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
       if(activeStadium(state,slot)?.cardId==='ex5-88'&&data.cardById(slot.cardId)?.pokemonEx&&maxHp(state,side,slot)>=100){slot.damage=Number(slot.damage||0)+10;state.log.push({type:'ex5DesertRuins',side,cardId:slot.cardId,amount:10});}
     }
     if(state.format==='classic')for(const side of ['player','opponent']){
-      const active=state.sides[side].active;if(active?.cardId==='ex6-2'&&!effects.abilitiesSuppressed(state,side,active,data.cardById))for(const mon of pokemonOn(state.sides[side]))if(!effects.healingIsBlocked(state,mon,data.cardById))mon.damage=Math.max(0,Number(mon.damage||0)-10);
+      const active=state.sides[side].active;if(active?.cardId==='ex6-2'&&!effects.abilitiesSuppressed(state,side,active,data.cardById))for(const mon of pokemonOn(state.sides[side]))if(!effects.healingIsBlocked(state,mon,data.cardById))mon.damage=Math.max(0,Number(mon.damage||0)-effects.legendaryHealAmount(state,mon,data.cardById,(10)));
     }
         for(const side of [state.activeSide,state.activeSide==='player'?'opponent':'player'])triggerAbilities(state,'checkup',side);
     const first=state.activeSide,second=first==='player'?'opponent':'player';
     for(const side of [first,second]){neoToolCheck(state,side);if(state.format==='classic')for(const slot of pokemonOn(state.sides[side]))for(const ref of activeToolsOf(state,slot)){
       const cure=ref.cardId==='swsh1-168'&&Object.keys(slot.conditions||{}).length>0,heal=ref.cardId==='swsh1-182'&&slot.damage>=30&&!effects.healingIsBlocked(state,slot,data.cardById);
-      if(!cure&&!heal)continue;if(cure)slot.conditions={};if(heal)slot.damage-=30;
+      if(!cure&&!heal)continue;if(cure)slot.conditions={};if(heal)slot.damage-=Math.min(slot.damage,effects.legendaryHealAmount(state,slot,data.cardById,30));
       if(slot.tool?.uid===ref.uid){slot.tool=null;if(slot.extraTools?.length)slot.tool=slot.extraTools.shift();}else slot.extraTools=(slot.extraTools||[]).filter(x=>x.uid!==ref.uid);
       state.sides[side].discard.push(ref);
     }}
@@ -2559,7 +2559,7 @@
     }
     if(state.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side])){
       if(['ex2-7','ex2-45','ex2-66','ex2-92'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!effects.healingIsBlocked(state,slot,data.cardById))
-        slot.damage=Math.max(0,Number(slot.damage||0)-10);
+        slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
     }
     if(state.format==='classic'&&['player','opponent'].some(owner=>state.sides[owner].active?.cardId==='ex12-89'&&
       !effects.abilitiesSuppressed(state,owner,state.sides[owner].active,data.cardById))){
@@ -2577,7 +2577,7 @@
       if(slot.gym2ShapeshiftSource&&(c.sleep||c.confusion||c.paralysis))effects.revertShapeshift(state,slot);
       // Great Encounters: Sleeping Pulse heals a Sleeping Wailord between turns.
       if(slot.cardId==='dp4-30'&&c.sleep&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))
-        slot.damage=Math.max(0,Number(slot.damage||0)-10);
+        slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(10)));
       if(c.poison){const base=typeof c.poison==='object'?Number(c.poison.amount??10):10,amount=Math.max(0,base+effects.modifierAmount(state,side,slot,'poisonDamageBonus',data.cardById));const virus=state.format==='classic'?['player','opponent'].reduce((n,who)=>n+pokemonOn(state.sides[who]).filter(p=>p.cardId==='dp4-31'&&!effects.abilitiesSuppressed(state,who,p,data.cardById)).length,0)*10:0;const bw8Virbank=state.format==='classic'&&activeStadium(state,slot)?.cardId==='bw8-126'?20:0;const sm3MorePoison=state.format==='classic'?pokemonOn(state.sides[side==='player'?'opponent':'player']).reduce((n,p)=>n+(effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById)?0:['sm3-50','sma-SV15'].includes(p.cardId)?10:p.cardId==='swsh11-123'?20:data.cardById(p.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh1MorePoison')?20:0),0):0;slot.damage+=amount+virus+bw8Virbank+sm3MorePoison;state.log.push({type:'statusDamage',side,status:'poison',amount:amount+virus+bw8Virbank+sm3MorePoison});effects.snap99EvaluationRecord(state,side==='player'?'opponent':'player',slot,'tick',amount+virus+bw8Virbank+sm3MorePoison,'poison');}
       if(c.burn){const heatMetal=state.format==='classic'&&[side==='player'?'opponent':'player'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='dp7-97'&&!effects.abilitiesSuppressed(state,w,p,data.cardById)));const fullFlame=state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex12-74';const aura=state.format==='classic' &&['player','opponent'].some(w=>{const p=state.sides[w].active;return p?.cardId==='ex6-13'&&!effects.abilitiesSuppressed(state,w,p,data.cardById);});// BW5 Scorching Scales: four instead of two counters on the opposing
       // Burned Active between turns; independent of ordinary burn coin flips.
@@ -2779,7 +2779,7 @@
         const remaining=maxHp(state,owner,p)-Number(p.damage||0);
         if(remaining<=0||remaining>30||!p.damage||effects.healingIsBlocked(state,p,data.cardById))continue;
         const ref=activeToolsOf(state,p).find(r=>r.cardId==='swsh12-155');if(!ref)continue;
-        const healed=Math.min(120,Number(p.damage));p.damage-=healed;
+        const healed=Math.min(effects.legendaryHealAmount(state,p,data.cardById,120),Number(p.damage));p.damage-=healed;
         if(p.tool?.uid===ref.uid)p.tool=p.extraTools?.shift()||null;else p.extraTools=(p.extraTools||[]).filter(r=>r.uid!==ref.uid);
         board.discard.push(ref);state.log.push({type:'heal',side:owner,targetUid:p.uid,amount:healed,reason:'Emergency Jelly'});
       }
@@ -2790,7 +2790,7 @@
       const board=state.sides[who];
       const healers=pokemonOn(board).filter(p=>p.cardId==='bw11-8'&&!effects.abilitiesSuppressed(state,who,p,data.cardById));
       if(healers.length)for(const p of pokemonOn(board))if(p.damage>0){
-        const before=p.damage;p.damage=Math.max(0,p.damage-10*healers.length);
+        const before=p.damage;p.damage=Math.max(0,p.damage-effects.legendaryHealAmount(state,p,data.cardById,(10*healers.length)));
         state.log.push({type:'heal',side:who,reason:'Royal Heal',targetUid:p.uid,amount:before-p.damage});
       }
     }
@@ -2894,7 +2894,7 @@
         for(const ref of [...toolsOf(slot)]){
           const lum=ref.cardId==='ex1-84',oran=ref.cardId==='ex1-85';
           if(!(lum&&Object.keys(slot.conditions||{}).length||oran&&Number(slot.damage||0)>=20))continue;
-          if(lum)slot.conditions={};else slot.damage=Math.max(0,Number(slot.damage||0)-20);
+          if(lum)slot.conditions={};else slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(20)));
           if(slot.tool?.uid===ref.uid)slot.tool=slot.extraTools?.shift()||null;
           else slot.extraTools=(slot.extraTools||[]).filter(r=>r.uid!==ref.uid);
           board.discard.push(ref);state.log.push({type:'ex1Berry',side:who,cardId:ref.cardId,pokemon:slot.cardId});
@@ -2914,7 +2914,7 @@
         const board=state.sides[who];for(const slot of pokemonOn(board)){
           for(const ref of [...toolsOf(slot)]){
             if(ref.cardId!=='ecard2-125'||Number(data.cardById(slot.cardId)?.hp||0)-Number(slot.damage||0)>20)continue;
-            slot.damage=Math.max(0,Number(slot.damage||0)-30);
+            slot.damage=Math.max(0,Number(slot.damage||0)-effects.legendaryHealAmount(state,slot,data.cardById,(30)));
             if(slot.tool?.uid===ref.uid)slot.tool=slot.extraTools?.shift()||null;
             else slot.extraTools=(slot.extraTools||[]).filter(r=>r.uid!==ref.uid);
             board.discard.push(ref);state.log.push({type:'aquapolisHealingBerry',side:who,healed:30});
@@ -3929,8 +3929,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(s.handEnergyUsed)delete s.sm8Harmonics;else if(state.format==='classic'&&pokemonOn(s).some(p=>p.cardId==='sm8-67'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))s.sm8Harmonics={turn:state.turnNumber,uid:target.uid};
       s.handEnergyUsed=true;}
       if(energyTextActive&&card.id==='sv8-191'){for(let i=0;i<4&&s.deck.length;i++)drawCard(s,state);}
-       if(energyTextActive&&card.id==='sv4-182'&&!effects.healingIsBlocked(state,target,data.cardById)){const before=Number(target.damage||0);target.damage=Math.max(0,before-30);if(target.damage<before)target.xy8HealedTurn=Number(state.turnNumber);state.log.push({type:'sv4MedicalEnergy',side,targetUid:target.uid,healed:before-target.damage});}
-      if(energyTextActive&&card.id==='xy3-103'&&!effects.healingIsBlocked(state,target,data.cardById)){target.damage=Math.max(0,Number(target.damage||0)-30);state.log.push({type:'xy3HerbalEnergy',side,targetUid:target.uid,healed:30});}
+       if(energyTextActive&&card.id==='sv4-182'&&!effects.healingIsBlocked(state,target,data.cardById)){const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,(30)));if(target.damage<before)target.xy8HealedTurn=Number(state.turnNumber);state.log.push({type:'sv4MedicalEnergy',side,targetUid:target.uid,healed:before-target.damage});}
+      if(energyTextActive&&card.id==='xy3-103'&&!effects.healingIsBlocked(state,target,data.cardById)){target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(30)));state.log.push({type:'xy3HerbalEnergy',side,targetUid:target.uid,healed:30});}
       if(card.holonEnergyPokemon&&['ex11-21','ex11-22','ex13-44'].includes(card.id)){
         const eligible=[...Object.entries(target.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({type,label:'Return '+type+' Basic Energy'})),
           ...(target.specialEnergy||[]).filter(r=>r.uid!==ref.uid).map(r=>({uid:r.uid,label:'Return '+data.cardById(r.cardId)?.name}))];
@@ -3980,20 +3980,20 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
            else if((target.specialEnergy||[]).length){const ref=target.specialEnergy.shift();if(!effects.snap99DiscardAttachedSpecial(state,s,target,ref,data.cardById))s.discard.push(ref);}
         }
       }
-      if(activeStadium(state,target)?.cardId==='ecard2-131'&&matched.target==='bench'&&Number(target.damage||0)>0)target.damage=Math.max(0,target.damage-10);
+      if(activeStadium(state,target)?.cardId==='ecard2-131'&&matched.target==='bench'&&Number(target.damage||0)>0)target.damage=Math.max(0,target.damage-effects.legendaryHealAmount(state,target,data.cardById,(10)));
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Fire'&&target.cardId==='ex16-29'&&
         !effects.abilitiesSuppressed(state,side,target,data.cardById)){
         target.conditions={};state.log.push({type:'ex16NaturalCure',side,targetUid:target.uid});
       }
       if(card.basicEnergy&&card.subtype==='Fire'&&target.cardId==='ex12-83'&&
         !effects.abilitiesSuppressed(state,side,target,data.cardById)){
-        target.damage=Math.max(0,Number(target.damage||0)-10);target.conditions={};
+        target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(10)));target.conditions={};
         state.log.push({type:'ex12FireRemedy',side,target:target.uid});
       }
       if(card.id==='ex12-82'&&target.cardId==='ex12-44'&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
         target.damage=0;state.log.push({type:'ex12ReactiveHealing',side,target:target.uid});
       }
-      if(energyTextActive&&card.id==='ex8-94'&&!data.cardById(target.cardId)?.pokemonEx){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-10);}
+      if(energyTextActive&&card.id==='ex8-94'&&!data.cardById(target.cardId)?.pokemonEx){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(10)));}
 
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Water'&&target.cardId==='ex8-34')target.conditions={};
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Darkness'&&target.cardId==='ex8-108'&&foe.bench.length&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
@@ -4003,7 +4003,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(energyTextActive&&['base5-81','base6-100'].includes(card.id)){
         target.conditions={};state.log.push({type:'specialEnergyFullHeal',side,cardId:target.cardId});
       }else if(energyTextActive&&['base5-82','base6-101'].includes(card.id)){
-        const before=Number(target.damage||0);target.damage=Math.max(0,before-10);
+        const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,(10)));
         state.log.push({type:'specialEnergyPotion',side,cardId:target.cardId,healed:before-target.damage});
       }
       if(state.format==='classic'&&activeStadium(state,target)?.cardId==='ex5-89'&&data.cardById(target.cardId)?.types?.some(t=>['Water','Fighting','Metal'].includes(t))){target.conditions={};state.log.push({type:'ex5IslandCave',side,cardId:target.cardId});}
@@ -4632,7 +4632,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if(matched.type==='bw7Busybody'){
       const [ref]=s.hand.splice(matched.handIndex,1);if(!ref||ref.cardId!=='bw7-126')throw new Error('Audino left the hand.');
-      s.discard.push(ref);if(s.active){s.active.damage=Math.max(0,Number(s.active.damage||0)-10);
+      s.discard.push(ref);if(s.active){s.active.damage=Math.max(0,Number(s.active.damage||0)-effects.legendaryHealAmount(state,s.active,data.cardById,(10)));
         const statuses=['poison','burn','sleep','paralysis','confusion'].filter(key=>s.active.conditions?.[key]);
         if(statuses.length===1)delete s.active.conditions[statuses[0]];
         if(statuses.length>1)beginEffectChoice(state,side,s.active,{kind:'option',side:'self',options:statuses.map(status=>'Remove '+status),effect:{type:'neoRule',rule:'bw7:busybodyCondition',statuses},resume:'ability'});
@@ -4907,7 +4907,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(incoming){effects.switchPokemon(foe,Number(incoming.benchSlot),state);matched.ex5MetalReversalResolved=true;}
       }
       if(state.format==='classic'&&attacker.cardId==='ex5-12'&&attack.name==='Distorted Wave'&&foe.active){
-        foe.active.damage=Math.max(0,Number(foe.active.damage||0)-30);matched.ex5DistortedWaveResolved=true;
+        foe.active.damage=Math.max(0,Number(foe.active.damage||0)-effects.legendaryHealAmount(state,foe.active,data.cardById,(30)));matched.ex5DistortedWaveResolved=true;
       }
       if(state.format==='classic'&&attacker.cardId==='ex4-2'&&attack.name==='Aqua Reverse'&&matched.effectSelection){
         const incoming=foe.bench.find(p=>p.uid===matched.effectSelection);

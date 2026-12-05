@@ -1798,6 +1798,48 @@
     "imageLarge": "delta-reign-cards/me06-046_golett.webp"
   },
   {
+    "id": "me6-47",
+    "number": "47",
+    "name": "Mega Golurk ex",
+    "kind": "pokemon",
+    "hp": 350,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Double Rare",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Golett",
+    "attacks": [
+      {
+        "name": "Goliath's Punch",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "300",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Restricted Activation",
+        "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-047_mega_golurk_ex.webp",
+    "imageLarge": "delta-reign-cards/me06-047_mega_golurk_ex.webp"
+  },
+  {
     "id": "me6-48",
     "number": "48",
     "name": "Enamorus",
@@ -3553,6 +3595,40 @@
     "abilities": []
   },
   {
+    "id": "me6-98",
+    "number": "98",
+    "name": "Legendary Trench",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Whenever a Pokémon (yours or your opponent’s) is healed, double the amount of damage healed."
+    ],
+    "image": "delta-reign-cards/me06-098_legendary_ocean_trench_a.webp",
+    "imageLarge": "delta-reign-cards/me06-098_legendary_ocean_trench_a.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-99",
+    "number": "99",
+    "name": "Legendary Trench",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Whenever a Pokémon (yours or your opponent’s) is healed, double the amount of damage healed."
+    ],
+    "image": "delta-reign-cards/me06-099_legendary_ocean_trench_b.webp",
+    "imageLarge": "delta-reign-cards/me06-099_legendary_ocean_trench_b.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
     "id": "me6-100",
     "number": "100",
     "name": "Mega Rayquaza Cap",
@@ -4350,6 +4426,48 @@
     "imageLarge": "delta-reign-cards/me06-121_raikou_ex_ur.webp"
   },
   {
+    "id": "me6-122",
+    "number": "122",
+    "name": "Mega Golurk ex",
+    "kind": "pokemon",
+    "hp": 350,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Ultra Rare",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Golett",
+    "attacks": [
+      {
+        "name": "Goliath's Punch",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "300",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Restricted Activation",
+        "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-122_mega_golurk_ex_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-122_mega_golurk_ex_ur.webp"
+  },
+  {
     "id": "me6-123",
     "number": "123",
     "name": "Mega Malamar ex",
@@ -4697,6 +4815,48 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-136_raikou_ex_sir.webp",
     "imageLarge": "delta-reign-cards/me06-136_raikou_ex_sir.webp"
+  },
+  {
+    "id": "me6-137",
+    "number": "137",
+    "name": "Mega Golurk ex",
+    "kind": "pokemon",
+    "hp": 350,
+    "types": [
+      "Psychic"
+    ],
+    "subtypes": [
+      "Stage 1",
+      "MEGA",
+      "ex"
+    ],
+    "rarity": "Special Illustration Rare",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Golett",
+    "attacks": [
+      {
+        "name": "Goliath's Punch",
+        "cost": [
+          "Psychic",
+          "Psychic"
+        ],
+        "damage": "300",
+        "text": "This Pokémon also does 30 damage to itself."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Restricted Activation",
+        "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand.",
+        "type": "Ability"
+      }
+    ],
+    "image": "delta-reign-cards/me06-137_mega_golurk_ex_sir.webp",
+    "imageLarge": "delta-reign-cards/me06-137_mega_golurk_ex_sir.webp"
   },
   {
     "id": "me6-138",

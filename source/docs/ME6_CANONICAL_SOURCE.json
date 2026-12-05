@@ -2,7 +2,7 @@
   "source": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/me6.json",
   "blobSha": "fd39a508c142f1be3ff0e26468d5711eac3c3c9e",
   "artSource": "app/src/main/assets/delta-reign-card-art-v069154.js",
-  "stage": 6,
+  "stage": 7,
   "totalPrints": 141,
   "registeredPrints": [
     "me6-1",
@@ -51,6 +51,7 @@
     "me6-44",
     "me6-45",
     "me6-46",
+    "me6-47",
     "me6-48",
     "me6-49",
     "me6-50",
@@ -101,6 +102,8 @@
     "me6-95",
     "me6-96",
     "me6-97",
+    "me6-98",
+    "me6-99",
     "me6-100",
     "me6-101",
     "me6-102",
@@ -123,6 +126,7 @@
     "me6-119",
     "me6-120",
     "me6-121",
+    "me6-122",
     "me6-123",
     "me6-124",
     "me6-125",
@@ -137,6 +141,7 @@
     "me6-134",
     "me6-135",
     "me6-136",
+    "me6-137",
     "me6-138",
     "me6-139",
     "me6-140",
@@ -149,6 +154,7 @@
     "Stage 3: 103 prints; Legendary Pyroduct and Summit, Kyogre/Groudon, Custom Vest, and three Special Energy reprints. Legendary Trench reserved for global healing audit.",
     "Stage 4: 119 prints; Incarnate Solidarity, Raikou, Heat Rotom, Giratina, Delibird, Kommo-o and Mega Rayquaza.",
     "Stage 5: 130 prints; Adventure Lantern artwork confirms Item (upstream incorrectly labels Tool).",
-    "Stage 6: 136 prints; Excited Dive, Zinnia\u2019s Trust and Mega Rayquaza Cap. Five prints remain."
+    "Stage 6: 136 prints; Excited Dive, Zinnia\u2019s Trust and Mega Rayquaza Cap. Five prints remain.",
+    "Complete: 141 prints. Restricted Activation uses 8 cards (Classic hand cap); Legendary Trench doubles finite healing."
   ]
 }
