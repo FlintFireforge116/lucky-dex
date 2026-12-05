@@ -901,6 +901,50 @@
     "imageLarge": "delta-reign-cards/me06-025_mantine.webp"
   },
   {
+    "id": "me6-26",
+    "number": "26",
+    "name": "Kyogre",
+    "kind": "pokemon",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Waterfall",
+        "cost": [
+          "Water",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Brutal Whirlpool",
+        "cost": [
+          "Water",
+          "Water",
+          "Colorless"
+        ],
+        "damage": "100",
+        "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack also does 50 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-026_kyogre.webp",
+    "imageLarge": "delta-reign-cards/me06-026_kyogre.webp"
+  },
+  {
     "id": "me6-27",
     "number": "27",
     "name": "Frillish",
@@ -1648,6 +1692,50 @@
     ],
     "image": "delta-reign-cards/me06-052_steelix.webp",
     "imageLarge": "delta-reign-cards/me06-052_steelix.webp"
+  },
+  {
+    "id": "me6-53",
+    "number": "53",
+    "name": "Groudon",
+    "kind": "pokemon",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Rare",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Strength",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Brutal Lands",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack does 170 more damage."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-053_groudon.webp",
+    "imageLarge": "delta-reign-cards/me06-053_groudon.webp"
   },
   {
     "id": "me6-55",
@@ -2756,6 +2844,23 @@
     "abilities": []
   },
   {
+    "id": "me6-91",
+    "number": "91",
+    "name": "Custom Vest",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, it takes 60 less damage from attacks from your opponent's Mega Evolution Pokémon ex (after applying Weakness and Resistance)."
+    ],
+    "image": "delta-reign-cards/me06-091_custom_vest.webp",
+    "imageLarge": "delta-reign-cards/me06-091_custom_vest.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
     "id": "me6-92",
     "number": "92",
     "name": "Emcee's Hype",
@@ -2786,6 +2891,74 @@
     ],
     "image": "delta-reign-cards/me06-093_grisham.webp",
     "imageLarge": "delta-reign-cards/me06-093_grisham.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-94",
+    "number": "94",
+    "name": "Legendary Pyroduct",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Evolution Pokémon in play (both yours and your opponent's) have no Abilities."
+    ],
+    "image": "delta-reign-cards/me06-094_legendary_pyroduct_a.webp",
+    "imageLarge": "delta-reign-cards/me06-094_legendary_pyroduct_a.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-95",
+    "number": "95",
+    "name": "Legendary Pyroduct",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Evolution Pokémon in play (both yours and your opponent's) have no Abilities."
+    ],
+    "image": "delta-reign-cards/me06-095_legendary_pyroduct_b.webp",
+    "imageLarge": "delta-reign-cards/me06-095_legendary_pyroduct_b.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-96",
+    "number": "96",
+    "name": "Legendary Summit",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Whenever a Colorless Pokémon (yours or your opponent's) is Knocked Out by damage from an attack from the opponent's Pokémon, that player takes 1 fewer Prize card."
+    ],
+    "image": "delta-reign-cards/me06-096_legendary_summit.webp",
+    "imageLarge": "delta-reign-cards/me06-096_legendary_summit.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-97",
+    "number": "97",
+    "name": "Legendary Summit",
+    "kind": "trainer",
+    "subtypes": [
+      "Stadium"
+    ],
+    "rarity": "Uncommon",
+    "rules": [
+      "Whenever a Colorless Pokémon (yours or your opponent's) is Knocked Out by damage from an attack from the opponent's Pokémon, that player takes 1 fewer Prize card."
+    ],
+    "image": "delta-reign-cards/me06-097_legendary_summit.webp",
+    "imageLarge": "delta-reign-cards/me06-097_legendary_summit.webp",
     "attacks": [],
     "abilities": []
   },
@@ -2939,6 +3112,50 @@
     "abilities": [],
     "image": "delta-reign-cards/me06-109_pincurchin_ir.webp",
     "imageLarge": "delta-reign-cards/me06-109_pincurchin_ir.webp"
+  },
+  {
+    "id": "me6-111",
+    "number": "111",
+    "name": "Groudon",
+    "kind": "pokemon",
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "subtypes": [
+      "Basic"
+    ],
+    "rarity": "Illustration Rare",
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Strength",
+        "cost": [
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "40",
+        "text": ""
+      },
+      {
+        "name": "Brutal Lands",
+        "cost": [
+          "Fighting",
+          "Fighting",
+          "Colorless"
+        ],
+        "damage": "100+",
+        "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack does 170 more damage."
+      }
+    ],
+    "abilities": [],
+    "image": "delta-reign-cards/me06-111_groudon_ir.webp",
+    "imageLarge": "delta-reign-cards/me06-111_groudon_ir.webp"
   },
   {
     "id": "me6-112",
@@ -3278,6 +3495,23 @@
     "abilities": []
   },
   {
+    "id": "me6-127",
+    "number": "127",
+    "name": "Custom Vest",
+    "kind": "trainer",
+    "subtypes": [
+      "Pokémon Tool"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, it takes 60 less damage from attacks from your opponent's Mega Evolution Pokémon ex (after applying Weakness and Resistance)."
+    ],
+    "image": "delta-reign-cards/me06-127_custom_vest_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-127_custom_vest_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
     "id": "me6-128",
     "number": "128",
     "name": "Emcee's Hype",
@@ -3308,6 +3542,60 @@
     ],
     "image": "delta-reign-cards/me06-129_pokemon_catcher_ur.webp",
     "imageLarge": "delta-reign-cards/me06-129_pokemon_catcher_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-132",
+    "number": "132",
+    "name": "Bubbly Water Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Water Energy.\n\nThe Water Pokémon this card is attached to recovers from all Special Conditions and can't be affected by any Special Conditions."
+    ],
+    "energyType": "Water",
+    "image": "delta-reign-cards/me06-132_bubbly_water_energy_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-132_bubbly_water_energy_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-133",
+    "number": "133",
+    "name": "Growing Grass Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Grass Energy.\n\nThe Grass Pokémon this card is attached to gets +20 HP."
+    ],
+    "energyType": "Grass",
+    "image": "delta-reign-cards/me06-133_growing_grass_energy_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-133_growing_grass_energy_ur.webp",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me6-134",
+    "number": "134",
+    "name": "Nitro Fire Energy",
+    "kind": "energy",
+    "subtypes": [
+      "Special"
+    ],
+    "rarity": "Ultra Rare",
+    "rules": [
+      "As long as this card is attached to a Pokémon, it provides Fire Energy.\n\nIf this card is discarded by an effect of an attack used by the Fire Pokémon this card is attached to, put this card into your hand after attack damage and effects."
+    ],
+    "energyType": "Fire",
+    "image": "delta-reign-cards/me06-134_nitro_fire_energy_ur.webp",
+    "imageLarge": "delta-reign-cards/me06-134_nitro_fire_energy_ur.webp",
     "attacks": [],
     "abilities": []
   },
