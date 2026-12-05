@@ -909,6 +909,7 @@
       if(state.phase==='effectChoice'&&state.pendingChoice)state.pendingChoice.afterEffects.push(fx);else effects.applyEffect(fx,effectContext(state,side,{},onlySource));
       if(state.phase==='effectChoice')state.pendingChoice.resume=state.pendingChoice.resume||'trainer';
     }
+    if(state.format==='classic'&&event==='energyAttached'&&onlySource&&meta.fromHand&&data.cardById(onlySource.cardId)?.abilities?.some(a=>a.effect?.rule==='hsp:fermentingLiquid')&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById))effects.applyEffect({type:'draw',amount:1},effectContext(state,side,{},onlySource));
     if(event==='energyAttached'&&onlySource&&meta.fromHand){
       onlySource.lastHandEnergyType=meta.energyType;onlySource.lastHandEnergyAttachedTurn=state.turnNumber;
       if(state.format==='classic'&&onlySource.cardId==='pl2-35'&&meta.energyType==='Grass'&&
@@ -2072,13 +2073,13 @@
         // so an empty action would also tempt the CPU into a no-progress loop.
         if(state.format==='classic'&&source.cardId==='hgss1-7'&&
            !s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&c.energyType==='Fire';}))return;
-        if(state.format==='classic'&&source.cardId==='hgss1-108'&&(
+        if(state.format==='classic'&&['hgss1-108','hgssp-HGSS07'].includes(source.cardId)&&(
            !s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&c.energyType==='Water';})||
            !pokemonOn(s).some(p=>data.cardById(p.cardId)?.types?.includes('Water'))))return;
-        if(state.format==='classic'&&source.cardId==='hgss1-109'&&(
+        if(state.format==='classic'&&['hgss1-109','hgssp-HGSS08'].includes(source.cardId)&&(
            pokemonOn(s).length<2||!pokemonOn(s).some(p=>Number(p.energy?.Grass||0)>0||
               (p.specialEnergy||[]).some(ref=>Number((effects.attachedSpecialProvider(state,ref,data.cardById)).Grass||0)>0))))return;
-        if(state.format==='classic'&&source.cardId==='hgss1-110'&&
+        if(state.format==='classic'&&['hgss1-110','hgssp-HGSS09'].includes(source.cardId)&&
            !Number(s.energyDiscard?.Fire||0)&&!s.discard.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy&&c.energyType==='Fire';}))return;
         if(source.cardId==='dp5-99'&&ability.name==='Energy Forcing'&&!s.hand.some(ref=>{const c=data.cardById(ref.cardId);return c?.basicEnergy||c?.specialEnergy;}))return;
         if(source.cardId==='dp5-100'&&ability.name==='Decode'&&!s.deck.length)return;

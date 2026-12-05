@@ -16122,10 +16122,11 @@
         if(pool.length)ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:pool.map(p=>p.uid),optional:true,effect:e});else ctx.shuffle?.(ctx.state,us.deck);return;
       }
     }
+    if(e.rule==='hsp:infiniteWind'){if(own(ctx).bench.some(p=>ctx.cardById(p.cardId)?.name==='Latios'))applyEffect({type:'heal',target:'selfBenchAll',amount:20},ctx);return;}
     if(e.rule==='np:tropicalHeal'){for(const target of ['selfActive','opponentActive'])applyEffect({type:'heal',target,amount:20},ctx);return;}
     if(e.rule==='np:tidalWave'){
       const who=e.side==='self'?ctx.side:ctx.foeSide,board=ctx.state.sides[who];
-      const eligible=ref=>ctx.cardById(ref.cardId)?.kind==='trainer'&&(e.side!=='self'||ctx.cardById(ref.cardId)?.trainerType!=='Supporter');
+      const eligible=ref=>ctx.cardById(ref.cardId)?.kind==='trainer'&&(e.includeSupporters||e.side!=='self'||ctx.cardById(ref.cardId)?.trainerType!=='Supporter');
       for(const p of pokemonOn(board)){
         if(protectedFromEffects(p,ctx))continue;
         const list=toolsOf(p),removed=list.filter(eligible),keep=list.filter(r=>!eligible(r));
