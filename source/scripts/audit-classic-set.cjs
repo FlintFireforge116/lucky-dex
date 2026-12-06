@@ -485,6 +485,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='mcd24-9'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));
     if(card.setId==='smp'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(["Moon's Eclipse-GX","Sun's Eclipse-GX"].includes(card.attacks?.[ix]?.name))foe.prizes=foe.prizes.slice(0,own.prizes.length-1);if(card.attacks?.[ix]?.name==='Sky-Scorching Light-GX'){own.prizes=own.prizes.slice(0,3);foe.prizes=foe.prizes.slice(0,3);}}
+    if(card.setId==='smp'&&card.attacks?.[ix]?.name==='Dusk Shot'){const foe=s.sides[side==='player'?'opponent':'player'];foe.bench[0]={...core.makePokemonSlot('smp-SM16',3,'audit-dusk-gx'),benchSlot:0};}
     if(['smp-SM75','smp-SM91'].includes(card.id)&&ix===0)s.sides[side].energyDiscard={Water:1};
     if(card.id==='smp-SM16'&&ix===1)s.sides[side].deck.unshift({cardId:'base1-102',uid:'audit-smp-sol-burst-energy'});
     if(card.id==='smp-SM37'&&ix===1)s.sides[side].discard.push(...['sm1-9','sm1-10','sm1-11'].map((cardId,i)=>({cardId,uid:'audit-smp-hollow-hunt-'+i})));
