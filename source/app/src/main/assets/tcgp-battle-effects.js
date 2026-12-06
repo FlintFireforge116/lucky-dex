@@ -33114,7 +33114,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(zone==='play'&&state?.format==='classic'&&['swsh6-148','swsh10-213'].includes(activeStadium(state,slot,cardById)?.cardId)&&swsh5RuleBox(cardById(slot?.cardId)))return true;
     if(zone==='play'&&state?.format==='classic'&&slot&&cardById(slot.cardId)?.stage==='Basic'&&!swsh5RuleBox(cardById(slot.cardId))){
       const foe=side==='player'?'opponent':'player',emp=state.sides[foe]?.active;
-      if(['swsh5-40','swsh5-145','swsh5-146'].includes(emp?.cardId)&&!abilitiesSuppressed(state,foe,emp,cardById))return true;
+      if(['swsh5-40','swsh5-145','swsh5-146','swshp-SWSH108'].includes(emp?.cardId)&&!abilitiesSuppressed(state,foe,emp,cardById))return true;
     }
     if(state?.format==='classic'&&slot&&awakeningSuppresses(state,side,slot,cardById))return true;
     if(zone==='play'&&state?.format==='classic'&&slot&&!['swsh2-113','swsh45-42','swsh45sv-SV077'].includes(slot.cardId)&&((cardById(slot.cardId)?.abilities||[]).some(a=>a.printedPowerType==='ability')||slot.swsh12StarCipher&&cardById(slot.cardId)?.name==='Unown VSTAR')){
@@ -33381,7 +33381,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       const sm5Memory=activeToolsOf(state,slot,cardById).find(r=>['sm5-121','sm5-123'].includes(r.cardId));
       if(sm5Memory)return [sm5Memory.cardId==='sm5-121'?'Lightning':'Fire'];
     }
-    if(state?.format==='classic'&&['swsh8-253','swsh12pt5gg-GG53'].includes(slot?.cardId)&&!abilitiesSuppressed(state,side,slot,cardById)){out.add('Psychic');out.add('Darkness');}
+    if(state?.format==='classic'&&['swsh8-253','swsh12pt5gg-GG53','swshp-SWSH176'].includes(slot?.cardId)&&!abilitiesSuppressed(state,side,slot,cardById)){out.add('Psychic');out.add('Darkness');}
     if(slot&&activeToolsOf(state,slot,cardById).some(ref=>ref.cardId==='ex14-76'))return ['Colorless'];
     if(slot&&activeToolsOf(state,slot,cardById).some(ref=>['ecard3-122','ex8-85'].includes(ref.cardId)))return ['Colorless'];
     // Ancient Origins Eeveelution Abilities affect Stage 1 Pokémon across

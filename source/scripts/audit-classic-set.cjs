@@ -482,6 +482,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.id==='base4-117')own.active.damage=40;
     }
     if(card.id==='mcd24-6'&&ix===0){const own=s.sides[side];own.bench[0]={...core.makePokemonSlot('swsh12-87',3,'audit-mcd-dreepy'),benchSlot:0};}
+    if(card.setId==='swshp'&&card.attacks?.[ix]?.name==='Zen Shot'){const foe=s.sides[side==='player'?'opponent':'player'];foe.bench[0]={...core.makePokemonSlot('swsh7-28',3,'audit-zen-v'),benchSlot:0};}
     if(card.id==='mcd24-9'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));
     if(card.setId==='smp'){const own=s.sides[side],foe=s.sides[side==='player'?'opponent':'player'];if(["Moon's Eclipse-GX","Sun's Eclipse-GX"].includes(card.attacks?.[ix]?.name))foe.prizes=foe.prizes.slice(0,own.prizes.length-1);if(card.attacks?.[ix]?.name==='Sky-Scorching Light-GX'){own.prizes=own.prizes.slice(0,3);foe.prizes=foe.prizes.slice(0,3);}}

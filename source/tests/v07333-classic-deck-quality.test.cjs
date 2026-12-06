@@ -206,7 +206,17 @@ test('partial SWSH promos retain exact prerequisites, reject standalone drafts, 
   if(['Beginner','Intermediate'].includes(difficulty))assert.ok(!result.cards.some(id=>id.startsWith('swshp-')&&classic.prizeValue(classic.cardById(id))>1));
   if(['Advanced','Expert'].includes(difficulty)){
    assert.ok(result.cards.some(id=>id.startsWith('swshp-')),difficulty+' exercises the mixed promo pool');
-   assert.ok(result.cards.some(id=>['swsh12pt5gg-GG44','swsh12pt5gg-GG45','swsh12pt5gg-GG46'].includes(id)),difficulty+' exercises a Gallery evolution');
+   // The expanded promo pool gives the CPU other legal evolution families.
+   // Require Gallery evolutions to remain reachable across fixed seeds,
+   // while checking the legality of every generated candidate.
+   const galleryIds=['swsh12pt5gg-GG44','swsh12pt5gg-GG45','swsh12pt5gg-GG46'];
+   const candidates=[result,...[2,3,4].map(seed=>cpu.generate({sets,type:'Psychic',seed,difficulty}))];
+   for(const candidate of candidates){
+    assertDeckQuality(candidate,owned,'mixed Gallery/promo CPU/'+difficulty+'/alternate seed');
+    assert.ok(cpu.deckMatchesDifficulty(candidate.cards,difficulty));
+    assert.ok(candidate.cards.every(id=>sets.includes(classic.cardById(id).setId)));
+   }
+   assert.ok(candidates.some(candidate=>candidate.cards.some(id=>galleryIds.includes(id))),difficulty+' exercises a Gallery evolution across fixed seeds');
   }
  }
 
