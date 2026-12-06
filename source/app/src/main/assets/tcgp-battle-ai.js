@@ -445,6 +445,7 @@
     if(action.type==='swsh10GrantRecover')return 690;
     if(action.type==='trainer')return !action.swsh4Substitution&&dangerous(card?.effect)?-100:700;
     if(action.type==='stadiumAction')return worthwhileStadiumAction(state,side,action)?850:-100;
+    if(action.type==='vUnionBench')return 850;
     if(action.type==='bench'||action.type==='legendBench')return action.type==='legendBench'?720:600;
     if(action.type==='attach'||action.type==='attachSpecial')return 400+attachScore(action,state,side);
     if(action.type==='attack'){
@@ -1045,6 +1046,7 @@
       return true;
     });
     if(!legal.length)return null;
+    const assemble=legal.find(a=>a.type==='vUnionBench');if(assemble)return assemble;
     // Fury Strikes is a defender-owned allocation, not an attacking snipe.
     if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.effect?.type==='bpFuryStrikes'){
       const board=state.sides[side],pending=state.pendingChoice,source=state.sides[pending.originSide].active;

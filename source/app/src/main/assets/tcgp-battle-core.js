@@ -115,7 +115,8 @@
       !effects.abilitiesSuppressed(state,side,p,data.cardById)))return false;
     return slots.every(p=>effects.effectiveTypes(state,side,p,data.cardById).includes('Darkness'));
   }
-  function eternalZoneCanPlace(state,side,cardId,castOff=false){
+  function eternalZoneCanPlace(state,side,cardId,castOff=false,assemblingUnion=false){
+    if(data.cardById(cardId)?.pokemonVUnion&&!assemblingUnion)return false;
     if(['sv6-61','sv6-193','sv8pt5-151'].includes(cardId))return false;
     if(cardId==='swsh4-66'&&!castOff)return false;
     if(!eternalZoneActive(state,side))return true;
@@ -1823,6 +1824,15 @@
           empty.forEach(benchIndex=>actions.push({type:'bench',handIndex,cardId:card.id,benchIndex}));
         }
       });
+    }
+    // V-UNION is assembled from four distinct discarded pieces, not evolved.
+    if(state.format==='classic'&&s.bench.length<maxBenchSize(s)){
+      const groups=new Set();
+      for(const ref of s.discard){const c=data.cardById(ref.cardId);if(!c?.pokemonVUnion||!c.battleEnabled||groups.has(c.vUnionGroup))continue;
+        groups.add(c.vUnionGroup);if(s.vUnionUsed?.includes(c.vUnionGroup)||pokemonOn(s).some(p=>data.cardById(p.cardId)?.vUnionGroup===c.vUnionGroup))continue;
+        const ids=c.vUnionParts;if(!Array.isArray(ids)||ids.length!==4||new Set(ids).size!==4||!ids.every(id=>s.discard.some(r=>r.cardId===id)&&data.cardById(id)?.battleEnabled)||!eternalZoneCanPlace(state,side,ids[0],false,true))continue;
+        for(const benchIndex of emptyBenchSlots(s))actions.push({type:'vUnionBench',cardId:ids[0],benchIndex});
+      }
     }
     // A LEGEND is exactly TWO physical halves played TOGETHER onto an empty
     // Bench position, never as either half alone. Both remain recoverable.
@@ -4589,6 +4599,16 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     const foeSide = side === 'player' ? 'opponent' : 'player';
     const foe = state.sides[foeSide];
 
+    if(matched.type==='vUnionBench'){
+      const c=data.cardById(matched.cardId),parts=c.vUnionParts.map(id=>s.discard.find(r=>r.cardId===id));
+      if(parts.some(r=>!r)||s.vUnionUsed?.includes(c.vUnionGroup)||!emptyBenchSlots(s).includes(matched.benchIndex))throw new Error('V-UNION needs all four distinct pieces in your discard pile and an empty Bench slot.');
+      for(const ref of parts)s.discard.splice(s.discard.indexOf(ref),1);
+      const placed=makePokemonSlot(c.id,s.turnCount,parts[0].uid);placed.vUnionParts=parts.map(r=>({...r}));
+      // One logical Pokémon: the physical pieces are NOT evolution stages.
+      (s.vUnionUsed||(s.vUnionUsed=[])).push(c.vUnionGroup);placeOnBench(s,placed,matched.benchIndex);
+      state.log.push({type:'vUnionBench',side,cardId:c.id,benchIndex:matched.benchIndex,parts:parts.map(r=>r.cardId)});
+      triggerAbilities(state,'benched',side,placed,{fromDiscard:true,vUnion:true});resolveKnockOut(state,null);return state;
+    }
     if(matched.type==='legendBench'){
       const first=s.hand[matched.handIndex],second=s.hand[matched.secondHandIndex];
       const pairs={'hgss1-111':'hgss1-112','hgss1-113':'hgss1-114','hgss2-90':'hgss2-91','hgss2-92':'hgss2-93','hgss2-94':'hgss2-95','hgss3-87':'hgss3-88','hgss3-89':'hgss3-90','hgss4-99':'hgss4-100','me55c-99':'me55c-100','hgss4-101':'hgss4-102'};const required=pairs[first?.cardId]||null;
@@ -5717,6 +5737,24 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     return null;
   }
   function neoMonitoredAction(state,side,action){
+    if(state.format!=='classic')return neoMonitoredActionRaw(state,side,action);
+    const unions=['player','opponent'].flatMap(who=>pokemonOn(state.sides[who]).filter(p=>p.vUnionParts?.length===4).map(p=>({who,uid:p.uid,parts:p.vUnionParts.map(r=>({...r})),cardId:p.cardId})));
+    if(!unions.length)return neoMonitoredActionRaw(state,side,action);
+    const zones=['hand','deck','discard','lostZone','prizes'];
+    const old=new Set(['player','opponent'].flatMap(w=>zones.flatMap(z=>(state.sides[w][z]||[]).map(r=>r.uid))));
+    const result=neoMonitoredActionRaw(state,side,action);
+    for(const u of unions){
+      if(['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.uid===u.uid&&p.vUnionParts?.length===4)))continue;
+      const board=state.sides[u.who];let destination=null;
+      for(const who of [u.who,u.who==='player'?'opponent':'player'])for(const zone of zones){const list=state.sides[who][zone];if(!list)continue;const i=list.findIndex(r=>r.cardId===u.cardId&&(r.uid===u.uid||!old.has(r.uid)));if(i>=0&&!destination)destination={list,i};}
+      // Generic move/KO paths transfer the logical card. Preserve every other physical piece in the same destination.
+      if(destination){destination.list.splice(destination.i,1,...u.parts.map(r=>({...r})));}
+      else{board.discard.push(...u.parts.map(r=>({...r})));state.log.push({type:'vUnionFallbackDiscard',side:u.who,cardId:u.cardId});}
+    }
+    enforceHandLimit(state);
+    return result;
+  }
+  function neoMonitoredActionRaw(state,side,action){
     const sporesSource=swsh12SporesSource(state,side,action),sporesOwner=sporesSource==='player'?'opponent':'player';
     const sporesHand=sporesSource?(state.sides[sporesOwner].hand||[]).filter(r=>data.cardById(r.cardId)?.battleEnabled&&data.cardById(r.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh12SurpriseSpores')&&!effects.abilitiesSuppressed(state,sporesOwner,r,data.cardById,'hand')):[];
     const before=Object.fromEntries(['player','opponent'].map(who=>{

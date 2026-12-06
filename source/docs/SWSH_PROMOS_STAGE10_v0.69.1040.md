@@ -1,0 +1,9 @@
+# SWSH Black Star Promos — Stage 10 (0.69.1040)
+
+8 additional physical prints, 288/304 enabled. Pikachu V-UNION SWSH139–142 and Zacian V-UNION SWSH163–166, based on the pinned Pokémon TCG data already used in Stages 6–9 (commit `90f27d0e14cefe48ccb2b8922a7a356b2fcf0072`, blob `96d70b133737c11cdab856bfcb4839ed8b3e6ad6`).
+
+- Four different pieces from the owner's discard pile, not hand; assembly requires an empty Bench slot and is allowed once per named family per game. Separate collector IDs remain intact.
+- Assembly creates one non-evolution stack with the original piece references stored separately. This avoids treating four pieces as four stages for devolution. Knockout grants three prizes, and the zone reconciliation path restores all four physical references; tested KO and Scoop Up on both sides. Unclassified exits fall back to the owner's discard and emit a `vUnionFallbackDiscard` log for follow-up.
+- Player assembly is offered from their discard panel; the live board shows a four-image montage. CPU action selection assembles an available legal family. Automated deck generation excludes pieces pending package-aware construction and discard strategy; manual decks are supported. Duplicate physical pieces are rejected by Classic30 validation as a deliberate deck-building constraint.
+- Union Gain recovers up to two typed Energy from discard. Pikachu Shocking Shock, Disconnect and Electro Ball Together; Zacian Dance of the Crowned Sword, Steel Cut and Master Blade. Crowned Sword targets the original defending Pokémon rather than a replacement Active.
+- Remaining V-UNION: Greninja, Mewtwo, and both Morpeko print groups (16 prints). Cross-era unusual zone transfers, full AI deck generation, live UI and APK compilation still require testing. Lusamine TODO and McDonald's hotfix retained.

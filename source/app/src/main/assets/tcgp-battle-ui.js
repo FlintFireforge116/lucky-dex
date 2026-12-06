@@ -91,7 +91,7 @@
   function cpuActionCardId(action,entries){
     if(!action)return null;
     const log=[...(entries||[])].reverse().find(e=>e.type==='trainer'||e.type==='evolve'||e.type==='attack'||e.type==='ability'||e.type==='attachSpecial'||e.type==='bench'||e.type==='promote');
-    const cardId=action.type==='trainer'||action.type==='evolve'||action.type==='attachSpecial'||action.type==='bench'||action.type==='legendBench'||action.type==='setupActive'||action.type==='setupBench'?action.cardId:
+    const cardId=action.type==='trainer'||action.type==='evolve'||action.type==='attachSpecial'||action.type==='bench'||action.type==='legendBench'||action.type==='vUnionBench'||action.type==='setupActive'||action.type==='setupBench'?action.cardId:
       action.type==='attack'?action.attackCardId||log?.cardId||currentBattle?.sides?.opponent?.active?.cardId:
       action.type==='ability'?log?.cardId||currentBattle?.sides?.opponent?.active?.cardId:
       action.type==='effectChoice'?action.choiceCardId||log?.cardId:
@@ -199,6 +199,7 @@
     if(action.type==='effectChoice'){const c=action.choiceCardId?cardName(action.choiceCardId):'';if(state?.pendingChoice?.effect?.rule==='energyFlow'){const slot=action.choiceTarget==='active'?state.sides?.[side]?.active:state.sides?.[side]?.bench?.find(x=>x.benchSlot===Number(action.choiceBenchIndex));const special=slot?.specialEnergy?.find(r=>r.uid===action.effectSpecialEnergyUid);if(special)return `RETURN ${cardName(special.cardId)} · ${c}`;if(action.effectEnergyType)return `RETURN ${action.effectEnergyType} ENERGY · ${c}`;}if(action.choiceAttackIndex!=null){const attack=data.cardById(action.choiceCardId)?.attacks?.[Number(action.choiceAttackIndex)];return `CHOOSE ${c} · ${attack?.name||'ATTACK '+(Number(action.choiceAttackIndex)+1)}`;}if(action.choiceTarget==='bench')return `CHOOSE ${c||'BENCH '+(Number(action.choiceBenchIndex)+1)}`;if(action.choiceTarget==='active')return `CHOOSE ${c||'ACTIVE'}`;if(action.choiceHandIndex!=null)return `CHOOSE ${c||'HAND CARD'}`;if(action.choiceDiscardIndex!=null)return `CHOOSE ${c||'DISCARD CARD'}`;if(action.choiceDeckIndex!=null)return `CHOOSE ${c||'DECK CARD'}`;if(action.choiceOption!=null)return action.choiceLabel||`OPTION ${Number(action.choiceOption)+1}`;if(action.choiceSkip)return 'SKIP';return 'CHOOSE';}
     if(action.type==='promote')return`PROMOTE · ${slotName(state,side,'bench',action.benchIndex)}`;
     if(action.type==='bench')return`BENCH · ${cardName(action.cardId)}`;
+    if(action.type==='vUnionBench')return `ASSEMBLE ${cardName(action.cardId)} · BENCH ${Number(action.benchIndex)+1}`;
     if(action.type==='legendBench')return`BENCH BOTH HALVES · ${cardName(action.cardId)} (2 Prize LEGEND)`;
     if(action.type==='evolve')return`EVOLVE ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.cardId)}`;
     if(action.type==='trainer'){if(action.cardId==='A3-144')return `PLAY RARE CANDY · ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.evolutionCardId)}`;return (action.cardId==='BASIC-POKE-BALL'?'PLAY POKE BALL':`PLAY ${cardName(action.cardId)}`)+targetLabel(action,state,side)+(action.effectEnergyType?' · '+action.effectEnergyType+' Energy':'');}
@@ -236,7 +237,7 @@
     if(entry.type==='openingToss')return `${entry.heads===null?'First Ticket':entry.heads?'HEADS':'TAILS'} — ${entry.side==='player'?'You go first':'CPU goes first'}`;
     if(entry.type==='dp7Overeager')return `Overeager — ${entry.side==='player'?'You go first':'CPU goes first'}`;
     if(entry.type==='setupActive')return`${who} placed ${cardName(entry.cardId)} Active`;
-    if(entry.type==='setupBench'||entry.type==='bench'||entry.type==='legendBench')return`${who} placed ${cardName(entry.cardId)} on Bench ${Number(entry.benchIndex||0)+1}`;
+    if(entry.type==='setupBench'||entry.type==='bench'||entry.type==='legendBench'||entry.type==='vUnionBench')return`${who} placed ${cardName(entry.cardId)} on Bench ${Number(entry.benchIndex||0)+1}`;
     if(entry.type==='evolve')return`${who} evolved into ${cardName(entry.cardId)}${entry.target==='bench'?` on Bench ${Number(entry.benchIndex||0)+1}`:''}`;
     if(entry.type==='trainer')return`${who} played ${cardName(entry.cardId)}`;
     if(entry.type==='ability')return`${who} used ${entry.ability||entry.abilityName||'an ability'} · ${cardName(entry.cardId)}`;
@@ -358,7 +359,7 @@
   function targetKeyForAction(action,side){
     if(!action)return boardSlotKey(side,'active',0);
     if(action.type==='setupActive')return boardSlotKey(side,'active',0);
-    if(action.type==='setupBench'||action.type==='bench'||action.type==='legendBench')return boardSlotKey(side,'bench',action.benchIndex);
+    if(action.type==='setupBench'||action.type==='bench'||action.type==='legendBench'||action.type==='vUnionBench')return boardSlotKey(side,'bench',action.benchIndex);
     if(action.type==='evolve'||action.type==='attach'||action.type==='attachSpecial'||action.type==='ability'||action.type==='trainer'){
       let target=action.effectTarget||action.target||'active',index=action.effectTarget?action.effectBenchIndex:action.benchIndex,targetSide=side;
       if(String(target).startsWith('opponent')){targetSide=side==='player'?'opponent':'player';target=String(target).toLowerCase().includes('bench')?'bench':'active';}
@@ -691,7 +692,8 @@
     const discoveryAdaptation=card.id==='neo2-48'||card.id==='neo2-51'?'<p><b>Classic compact-board adaptation:</b> This game has three Bench slots. Count the four named Unown across your Active Pokémon and Bench rather than requiring four Benched Unown.</p>':card.id==='neo2-44'||card.id==='neo2-75'?'<p><b>Classic Energy Zone adaptation:</b> Basic Energy is generated separately, so this effect supplies the corresponding Basic Energy directly from the Energy Zone.</p>':'';
     const trainer=card.kind==='trainer'?`<article><div><b>${esc(card.name)}</b><strong>${esc(subtype)}</strong></div>${paragraph(text(card.text)||text(card.printedRules)||summarizeEffect(card.effect))}${classicAdaptation}${florioAdaptation}${paragraph(text(card.timing)||defaultTiming)}</article>`:'';
     const energy=card.kind==='energy'?`<article><div><b>${esc(card.name)}</b><strong>${card.specialEnergy?'Special Energy':'Basic Energy'}</strong></div>${paragraph(text(card.text)||summarizeEffect(card.effect))}</article>`:'';
-    return abilityHtml+handEnergyNote+attacks+trainer+energy+discoveryAdaptation+(options?.developer?paragraph(supportText(card)):'');
+    const unionRule=card.pokemonVUnion?`<article><div><b>V-UNION rule · Piece ${Number(card.vUnionPart)} of 4</b></div>${paragraph(text(card.text))}${paragraph('Open your discard pile to assemble the four pieces.')}</article>`:'';
+    return unionRule+abilityHtml+handEnergyNote+attacks+trainer+energy+discoveryAdaptation+(options?.developer?paragraph(supportText(card)):'');
   }
   function energyCostHtml(cost){
     const letters=(Array.isArray(cost)?cost.join(''):String(cost||'')).split('').filter(Boolean);
@@ -968,7 +970,7 @@
     const settings=opts||{},compact=!!settings.compact,side=settings.side||'player',zone=settings.zone||'active',index=Number(settings.index||0),showActions=settings.showActions!==false,energyAttrs=energyTargetAttrs(side,zone,index),dropAttrs=cardDropAttrs(side,zone,index);
     if(!slot)return `<div data-board-slot="${side}-${zone}-${index}" class="tcgp-live-card-wrap ${compact?'compact':''}" ${dropAttrs}><button type="button" class="tcgp-live-card ${compact?'compact ':''}empty" ${inspectAttrs(side,zone,index)} ${energyAttrs}><span>${zone==='active'?'ACTIVE':'BENCH '+(index+1)}</span></button></div>`;
     const info=hpInfo(slot,side),card=info.card,art=cardArtUrl(slot.cardId,side),conditions=[...Object.keys(slot.conditions||{}).filter(key=>slot.conditions[key]).map(key=>key.toUpperCase()),...(slot.cardId==='SNAP99-151'?[effects.snap99BubbleIntact(slot)?'BUBBLE INTACT':'BUBBLE BROKEN']:[]),...(slot.snap99TransformCard?['COPIED: '+cardName(slot.snap99TransformCard)]:[]),...(slot.wpColoring?['PAINT: '+slot.wpColoring.toUpperCase()]:[]),...(slot.wpLightningRod?['LIGHTNING ROD']:[])].join(' · '),interactionAttrs=pokemonInteractionAttrs(side,zone,index,slot);
-    return `<div data-board-slot="${boardSlotKey(side,zone,index)}" class="tcgp-live-card-wrap ${compact?'compact':''}" ${dropAttrs} ${side==='player'&&currentBattle?.format==='classic'?interactionAttrs:''}><button type="button" class="tcgp-live-card ${compact?'compact':''}" ${interactionAttrs} ${energyAttrs}>${art?`<img src="${esc(art)}" alt="${esc(card?.name||slot.cardId)}">`:''}<span class="tcgp-live-hp">${info.left}</span>${conditions?`<span class="tcgp-live-condition">${esc(conditions)}</span>`:''}${liveAttachedEnergyHtml(info)}<span class="tcgp-live-name">${esc(card?.name||slot.cardId)}</span></button>${liveToolMiniCardsHtml(side,zone,index,slot,compact)}${showActions?livePokemonActionsHtml(side,zone,index):''}</div>`;
+    return `<div data-board-slot="${boardSlotKey(side,zone,index)}" class="tcgp-live-card-wrap ${compact?'compact':''}" ${dropAttrs} ${side==='player'&&currentBattle?.format==='classic'?interactionAttrs:''}><button type="button" class="tcgp-live-card ${compact?'compact':''}" ${interactionAttrs} ${energyAttrs}>${slot.vUnionParts?.length===4?`<span aria-label="Assembled V-UNION" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;">${slot.vUnionParts.map(r=>`<img style="position:static;width:100%;height:100%;object-fit:fill;" src="${esc(cardArtUrl(r.cardId,side))}" alt="">`).join('')}</span>`:art?`<img src="${esc(art)}" alt="${esc(card?.name||slot.cardId)}">`:''}<span class="tcgp-live-hp">${info.left}</span>${conditions?`<span class="tcgp-live-condition">${esc(conditions)}</span>`:''}${liveAttachedEnergyHtml(info)}<span class="tcgp-live-name">${esc(card?.name||slot.cardId)}</span></button>${liveToolMiniCardsHtml(side,zone,index,slot,compact)}${showActions?livePokemonActionsHtml(side,zone,index):''}</div>`;
   }
   function liveBenchHtml(sideName,bench){
     const slots=[];
@@ -1265,7 +1267,8 @@
     const energyIcons=basic.map(([type,count])=>`<div class="tcgp-live-discard-energy-tile">${energyIconHtml(type,{className:'discard'})}<b>${esc(type)}</b><span>×${Number(count)}</span></div>`).join('');
     const energyCards=energyRefs.map(({ref,index})=>{const card=data.cardById(ref.cardId),art=cardArtUrl(ref.cardId,battleDiscardSide);return `<button type="button" class="tcgp-live-discard-card" ${inspectAttrs(battleDiscardSide,'discard',index)}>${art?`<img src="${esc(art)}" alt="${esc(card?.name||ref.cardId)}">`:''}<span>${esc(card?.name||ref.cardId)}</span></button>`;}).join('');
     const energyFirst=battleOverlay==='energy-discard';
-    const cardSection=`<section class="tcgp-live-discard-section"><h4>Discarded cards · ${cardRefs.length}</h4><div class="tcgp-live-discard-grid">${cardsHtml||'<p class="tcgp-battle-note">No discarded cards.</p>'}</div></section>`;
+    const unionButtons=battleDiscardSide==='player'?battleActionCache.map((a,index)=>a.type==='vUnionBench'?`<button type="button" class="tcgp-battle-action" data-tcgp-action="battle-action" data-action-index="${index}">${esc(actionLabel(a,currentBattle,'player'))}</button>`:'').join(''):'';
+    const cardSection=`<section class="tcgp-live-discard-section"><h4>Discarded cards · ${cardRefs.length}</h4>${unionButtons}<div class="tcgp-live-discard-grid">${cardsHtml||'<p class="tcgp-battle-note">No discarded cards.</p>'}</div></section>`;
     const energySection=`<section class="tcgp-live-discard-section" id="tcgp-energy-discard-section"><h4>Discarded Energy · ${energyCount}</h4><p class="tcgp-battle-note">Basic Energy lost from Pokémon is held separately here. Energy recovery cards search this pile; Special Energy keeps its printed card identity.</p><div class="tcgp-live-discard-energy-grid">${energyIcons}${energyCards||''}${!energyCount?'<p class="tcgp-battle-note">No discarded Energy.</p>':''}</div></section>`;
     return `<div class="tcgp-live-overlay"><button class="tcgp-live-overlay-scrim" type="button" data-tcgp-action="close-overlay" aria-label="Close discard pile"></button><section class="tcgp-live-sheet tcgp-live-discard-sheet"><div class="tcgp-live-sheet-head"><div><small>${label.toUpperCase()}</small><h3>Discard piles · ${cardRefs.length} cards / ${energyCount} Energy</h3></div><button class="tcgp-live-sheet-close" type="button" data-tcgp-action="close-overlay">×</button></div>${energyFirst?energySection+cardSection:cardSection+energySection}</section></div>`;
   }
