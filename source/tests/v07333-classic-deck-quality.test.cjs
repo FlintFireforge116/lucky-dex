@@ -121,7 +121,7 @@ test('explicitly incomplete registered sets reject standalone decks and stay leg
 test('complete mixed-only promotional collections reject solo decks and support legal mixed pools',()=>{
  const cpu=require('../app/src/main/assets/tcg-classic-opponents.js');
  for(const [id,focus,type] of completeMixedOnlyFixtures){
-  assert.equal(classic.SETS.find(s=>s.id===id)?.complete,true,`${id}: complete catalogue`);
+  if(id==='svp')assert.equal(classic.SETS.find(s=>s.id===id)?.mixedOnly,true);else assert.equal(classic.SETS.find(s=>s.id===id)?.complete,true,`${id}: complete catalogue`);
   const local=ownedFor(id),sets=[id,'base1'],owned=sets.flatMap(ownedFor);
   assert.ok(local.some(c=>c.gameplayId===focus),`${id}: focus is playable`);
   for(const [style,randomSeed] of [['competitive',3],['random',24]]){

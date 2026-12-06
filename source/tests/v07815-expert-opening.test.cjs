@@ -125,9 +125,9 @@ test('Expert rescue can compare against the previous mature pool after SV promos
 // verified on the fully regenerated catalogue, without removing battle cards.
 test('1045 broad Expert review gate preserves battle eligibility and all narrower pools',()=>{
  const ids=O.EXPERT_SVP_REVIEW_IDS;
- assert.equal(ids.length,23);assert.equal(new Set(ids).size,23);
+ assert.equal(ids.length,41);assert.equal(new Set(ids).size,41);
  const rows=C.CARDS.filter(c=>c.setId==='svp'&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));
- assert.equal(rows.length,165);
+ assert.equal(rows.length,183);
  const stable=O.expertPoolRows(rows,true);assert.equal(stable.length,142);
  assert.deepEqual(rows.filter(r=>!stable.includes(r)).map(r=>r.gameplayId).sort(),[...ids].sort());
  assert.equal(O.expertPoolRows(rows,false),rows);
