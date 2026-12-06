@@ -333,7 +333,7 @@
    if(allowed.length===1&&allowed[0]==='me6'&&!classic.SETS.find(s=>s.id==='me6')?.complete)return {ok:false,error:'Delta Reign is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me55c')return {ok:false,error:'30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return {ok:false,error:'30th Celebration is partially implemented. Select another set alongside it.'};
-   if(allowed.length===1&&allowed[0]==='svp')return {ok:false,error:'Scarlet & Violet Black Star Promos is partially implemented. Select another set alongside it (e.g. Scarlet & Violet).'};
+   if(allowed.length===1&&allowed[0]==='svp')return {ok:false,error:'Scarlet & Violet Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Scarlet & Violet).'};
  if(allowed.length===1&&allowed[0]==='swshp')return {ok:false,error:'SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).'};
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while

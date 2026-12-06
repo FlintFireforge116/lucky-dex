@@ -1414,6 +1414,12 @@
         return picks[0];
       }
       if(pending.special==='sm7BeforeAttack'&&['czPsyPurge','wpBurningFire','me2InfernoX','swsh7ExtremeFreeze','swsh9DynamicSpark'].includes(pending.rule)){const me=state.sides[side],target=state.sides[foeOf(side)].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip);const hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,(pending.rule==='wpBurningFire'?10:0)+(pending.rule==='wpBurningFire'?10:['czPsyPurge','me2InfernoX'].includes(pending.rule)?90:60)*Number(pending.count||0),data.cardById):0;if(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)||!picks.length)return stop||legal[0];return picks.find(a=>a.choiceTarget==='bench')||picks[0];}
+      if(pending.special==='sm7BeforeAttack'&&['svpThunderstrikeTail','svpTwoBumpBolt'].includes(pending.rule)){
+        const me=state.sides[side],target=state.sides[foeOf(side)].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip),amph=pending.rule==='svpThunderstrikeTail';
+        const raw=amph?140+(pending.count===2?100:0):10+80*Number(pending.count||0),hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,raw,data.cardById):0;
+        if(stop&&(!target||hit>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0)))return stop;
+        return picks[0]||stop||legal[0];
+      }
       if(pending.special==='sm7BeforeAttack'&&['swsh6MaxLance','swsh6RepeatedStrike'].includes(pending.rule)){
         const me=state.sides[side],target=state.sides[foeOf(side)].active,stop=legal.find(a=>a.choiceSkip),picks=legal.filter(a=>!a.choiceSkip),max=pending.rule==='swsh6MaxLance';
         const hit=target?effects.attackDamageWithState(state,side,me.active,foeOf(side),target,(data.cardById(me.active?.cardId)?.attacks?.[pending.attackAction?.attackIndex]?.damage??(max?10:120))+(max?120:30)*Number(pending.count||0),data.cardById):0;
