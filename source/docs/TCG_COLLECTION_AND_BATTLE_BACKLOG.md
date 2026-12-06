@@ -4,6 +4,8 @@ Baseline: uploaded 0.69.715 source and repository `card-art-index.json` (200 set
 
 ## Work queues
 
+- **TODO — EXPERT SVP CPU POOL REVIEW (0.69.1045):** The final 23 pinned SVP prints remain playable and deck-eligible, but are temporarily held out of unrestricted all-set automatic Expert CPU construction to retain the last green 0.69.1044 pool. Restore their inclusion only after the full generated-catalogue Expert pressure audit passes. Restricted CPU pools and player decks retain all 165 prints. Do not lower the acceptance thresholds or remove the CI regression.
+
 - **TODO — TO DELETE FROM NORMAL BOOSTER POOLS (after all TCG promo integration):** Audit tournament/League-stamped, staff and prerelease promotional variants currently obtainable in ordinary expansion packs. Example: Ultra Prism Lusamine SM5-153a (League-stamped), observed in a regular pack. Remove inappropriate variants from ordinary booster pools only, not the artwork catalogue, battle registry or existing player collections. Verify exact print IDs and preserve legitimate booster variants; move excluded promos to appropriate reward/acquisition routes later. No gameplay or pack changes during current integration.
 
 - Finish Twilight Masquerade: 182/226 battle-enabled prints after stage 13; 44 still unregistered. Finish and independently audit before standalone deck generation.

@@ -119,3 +119,22 @@ test('Expert rescue can compare against the previous mature pool after SV promos
  assert.ok(O.SETS.includes('svp'));
  assert.equal(O.expertPromoComparisonPool(['sv1','svp']),null);
 });
+
+// The two 1045 CI attempts failed with identical pressure diagnostics. Keep
+// the last green 1044 broad Expert candidate pool until its expansion is
+// verified on the fully regenerated catalogue, without removing battle cards.
+test('1045 broad Expert review gate preserves battle eligibility and all narrower pools',()=>{
+ const ids=O.EXPERT_SVP_REVIEW_IDS;
+ assert.equal(ids.length,23);assert.equal(new Set(ids).size,23);
+ const rows=C.CARDS.filter(c=>c.setId==='svp'&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));
+ assert.equal(rows.length,165);
+ const stable=O.expertPoolRows(rows,true);assert.equal(stable.length,142);
+ assert.deepEqual(rows.filter(r=>!stable.includes(r)).map(r=>r.gameplayId).sort(),[...ids].sort());
+ assert.equal(O.expertPoolRows(rows,false),rows);
+ for(const id of ids){const c=C.cardById(id);assert.ok(c.battleEnabled&&c.deckEligible!==false);assert.ok(B.allowedInSetPool(c,['svp','sv1']));}
+ const expert=O.deckPolicy('Expert');
+ assert.equal(O.useStableExpertPool({},expert),true);
+ assert.equal(O.useStableExpertPool({sets:O.SETS},expert),true);
+ for(const opts of [{sets:['svp','sv1']},{theme:'healing'},{rarityFocus:'rare'},{basicOnly:true}])assert.equal(O.useStableExpertPool(opts,expert),false);
+ for(const level of ['Beginner','Intermediate','Advanced'])assert.equal(O.useStableExpertPool({},O.deckPolicy(level)),false);
+});

@@ -14,6 +14,18 @@
  const ALL_PLAYABLE=Object.freeze(classic.CARDS.filter(card=>card.battleEnabled&&card.deckEligible!==false).map(card=>Object.freeze({gameplayId:card.id,quantity:card.setId==='pl4'&&(/^AR[1-9]$/.test(String(card.number))||['94','95','96'].includes(String(card.number)))?30:4})));
  const TYPES=builder.ARCHETYPE_TYPES.slice();
  const SETS=['base1','basep','np','dpp','hgssp','bwp','xyp','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','tk1b','tk1a','ex6','ex7','ex8','ex9','ex10','ex11','ex12','tk2b','tk2a','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','g1','xy9','xy10','xy11','xy12','smp','sm1','sm2','sm3','sm35','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh10tg','pgo','swsh11','swsh11tg','swsh12','swsh12tg','swsh12pt5','swsh12pt5gg','swshp','svp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','me1','me2','me2pt5','me3','me4','me5','me6','me55','me55c','mcd11','mcd12','mcd14','mcd15','mcd16','mcd17','mcd18','mcd19','mcd21','mcd22','mcd23','mcd24','SNAP99'];
+ // Temporary release-quality gate: 1044 was the last fully green automatic
+ // Expert pool. These 23 prints stay battle-enabled, usable in manual and
+ // player-generated decks and deliberately restricted CPU decks.
+ // Re-review the broad automatic pool with the full generated catalogue.
+ const EXPERT_SVP_REVIEW_IDS=Object.freeze([4,12,16,18,27,35,42,45,54,85,86,94,95,114,121,129,132,139,149,150,155,156,158].map(n=>'svp-'+n));
+ const expertSVPReviewSet=new Set(EXPERT_SVP_REVIEW_IDS);
+ function useStableExpertPool(options,policy){
+   const scope=options.sets||SETS;
+   return policy.difficulty==='Expert'&&SETS.every(id=>scope.includes(id))&&
+     !options.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any';
+ }
+ function expertPoolRows(rows,stable){return stable?rows.filter(row=>!expertSVPReviewSet.has(row.gameplayId)):rows;}
  function pick(seed,size){let x=(Number(seed)||0x9e3779b9)>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%size;}
  function pickType({seed=Date.now(),excludeTypes=[],includeColorless=false}={}){
    const availableTypes=includeColorless?TYPES:decks.ENERGY_TYPES.slice();
@@ -227,7 +239,7 @@
  }
  function generate(options={}){
    const policy=deckPolicy(options.difficulty);
-   options={...options,seed:options.seed??Date.now()};
+   options={...options,seed:options.seed??Date.now(),_stableExpertPool:useStableExpertPool(options,policy)};
    // A preference, not a new hard user filter: restricted pools or themes
    // may need evolutions. Keep explicit Basic-only, type, rarity and sets.
    const preferred=policy.preferBasics&&!options.basicOnly;
@@ -253,7 +265,7 @@
      // This preserves access to new cards without letting a work-in-progress
      // catalogue crowd out a proven competitive alternative. Once complete,
      // the new set automatically participates in both seeded candidates.
-     const matureSets=result.sets.filter(id=>classic.SETS.find(s=>s.id===id)?.complete!==false);
+     const matureSets=result.sets.filter(id=>classic.SETS.find(s=>s.id===id)?.complete!==false&&!(options._stableExpertPool&&id==='svp'));
      const comparisonSets=policy.difficulty==='Expert'&&matureSets.length>=20&&matureSets.length<result.sets.length?matureSets:null;
      let alternative=generateWithPolicy({...options,...(comparisonSets?{sets:comparisonSets}:{}),type:result.type,policy,basicOnly:result.basicOnly===true,comparison:true,seed:((Number(options.seed??Date.now())||0)+104729)>>>0});
      if(alternative.ok&&comparisonSets)alternative={...alternative,sets:result.sets.slice()};
@@ -298,7 +310,11 @@
          const excluded=[result.archetypeKey,alternative.archetypeKey].filter(Boolean);
          const familyExcluded=expertPressureExclusions(result,alternative);
          const promoComparison=expertPromoComparisonPool(diverseBase);
-         const trials=[...cohorts.slice(tried).map(sets=>()=>candidate(sets,104729)),
+         const originalTrials=[...cohorts.slice(tried).map(sets=>()=>candidate(sets,104729)),
+           ()=>candidate(diverseBase,209459,excluded),
+           ()=>candidate(cohorts[0]||diverseBase,314159,excluded),
+           ()=>candidate(cohorts[cohorts.length-1]||diverseBase,419431,excluded)];
+         const trials=options._stableExpertPool?originalTrials:[...cohorts.slice(tried).map(sets=>()=>candidate(sets,104729)),
            // Retain established seed paths, then explore genuinely different
            // named cores rather than repeatedly selecting alternate prints.
            ...(promoComparison?[()=>candidate(promoComparison,104729)]:[]),
@@ -320,7 +336,7 @@
    return {...result,basicOnly:options.basicOnly===true,deckDifficulty:policy.difficulty,constructionStyle:policy.style,
      generatedBasicOnly:result.cards.every(id=>{const c=classic.cardById(id);return c?.kind!=='pokemon'||c.stage==='Basic';}),tacticalDifficulty:TACTICAL_LEVEL};
  }
- function generateWithPolicy({policy,preferred=false,comparison=false,seed=Date.now(),excludeTypes=[],excludeArchetypes=[],sets=SETS,type=null,includeColorless=false,rarityFocus='any',basicOnly=false,theme='any'}={}){
+ function generateWithPolicy({policy,preferred=false,comparison=false,_stableExpertPool=false,seed=Date.now(),excludeTypes=[],excludeArchetypes=[],sets=SETS,type=null,includeColorless=false,rarityFocus='any',basicOnly=false,theme='any'}={}){
    // A shuffle-bag of Energy types: a new random opponent never repeats a type
    // until all available types have been encountered, then a new cycle begins.
    const availableTypes=includeColorless||type==='Colorless'?TYPES:decks.ENERGY_TYPES.slice();
@@ -360,7 +376,7 @@
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while
    // preserving the requested type, set filter and all legality checks.
-   const eligibleRows=ALL_PLAYABLE.filter(row=>allowedForDifficulty(classic.cardById(row.gameplayId),policy.difficulty));
+   const eligibleRows=expertPoolRows(ALL_PLAYABLE,_stableExpertPool).filter(row=>allowedForDifficulty(classic.cardById(row.gameplayId),policy.difficulty));
    const attempts=comparison?1:allowed.length===1&&allowed[0]==='neo3'&&candidates.length===1?3:preferred?(candidates.length===1?3:candidates.length):allowed.length===1&&['cel25','cel25c','swsh12pt5gg','sv2','sv3'].includes(allowed[0])?candidates.length:(candidates.length===1?22:candidates.length);
    for(let step=0;step<attempts;step++){
      const type=candidates[(first+step)%candidates.length];
@@ -433,5 +449,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster};
 });
