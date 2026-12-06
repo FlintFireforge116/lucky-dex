@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8029
-        versionName '0.69.1029'
+        versionCode 8030
+        versionName '0.69.1030'
     }
 
     signingConfigs {
@@ -2441,4 +2441,15 @@ tasks.register('auditOpeningTossForApk', Exec) {
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditOpeningTossForApk')
+}
+
+// Final XY promos must be audited after their historical EX parents are generated.
+tasks.register('auditXYPromosCompleteForApk', Exec) {
+    dependsOn tasks.named('auditXY5ForApk')
+    workingDir rootProject.projectDir
+    environment 'LUCKYDEX_REQUIRE_XY_PROMOS', '1'
+    commandLine 'node', '--test', 'tests/v08030-xy-promos-complete.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditXYPromosCompleteForApk')
 }

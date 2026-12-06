@@ -776,7 +776,23 @@ XYP_CARDS.push(
  xypM(93,'Celebi',70,'Grass',1,'Fire',null,[wpAttack('Sparkle Motion','G',0,{type:'placeDamageCounters',target:'opponentAll',amount:10},'Place one damage counter on each opposing Pokémon.')],null,null,[],[],[bwpPassive('Leap Through Time','When Knocked Out, flip a coin. Heads: shuffle this Pokémon and attached cards into the deck and award no Prizes.',{type:'noop'})])
 );
 XYP_CARDS.push(...['XY27','XY91','XY176'].map(n=>festivalPrint('xyp',n)));
-const XYP_SET=Object.freeze({id:'xyp',name:'XY Black Star Promos',series:'XY',releaseDate:'2013-11-08',cardCount:XYP_CARDS.length,printedTotal:216,complete:false,mixedOnly:true});
+// Final XY families require the genuine generated historical EX catalogue.
+// In an offline/pre-generation checkout these definitions remain gated; no duplicate parents.
+for(const n of ['166','198','198a','199','200','200a','201','211'])xypMegaArt['XY'+n]=`https://images.pokemontcg.io/xyp/XY${n}.png`;
+const xypParentReady=species=>CARDS.some(c=>c.name===species+'-EX'&&c.kind==='pokemon'&&c.stage==='Basic'&&c.pokemonEX===true&&c.battleEnabled&&c.deckEligible!==false);
+if(xypParentReady('Gengar'))XYP_CARDS.push(
+ xypEx(166,'M Gengar-EX',210,'Psychic',2,'Darkness','Fighting',[wpAttack('Hollow Geist','PPPC',120,xypSequence(wpStatus('poison'),wpStatus('confusion')),'The opposing Active becomes Poisoned and Confused.')],'Gengar-EX',['status'],['poison','confusion'])
+);
+if(xypParentReady('Camerupt')){
+ XYP_CARDS.push(xypEx(198,'M Camerupt-EX',230,'Fire',4,'Water',null,[wpAttack('Magma Eruption','RRCC',120,xypRule('xypMagmaEruption'),'You may discard the top three cards of each deck; add 40 damage per Energy card discarded.','120+')],'Camerupt-EX',['control']),xypLink(199,'Camerupt'));
+ XYP_CARDS.push(xypPair('198a',198));
+}
+if(xypParentReady('Sharpedo')){
+ XYP_CARDS.push(xypEx(200,'M Sharpedo-EX',210,'Darkness',0,'Lightning',null,[wpAttack('Torpedo Dive','DDC',120,{type:'benchDamage',side:'opponent',all:true,amount:10,perTargetRetreatCost:true},'Deal 10 damage to each opposing Benched Pokémon per Colorless in its Retreat Cost.')],'Sharpedo-EX',['spread']),xypLink(201,'Sharpedo'));
+ XYP_CARDS.push(xypPair('200a',200));
+}
+if(xypParentReady('Lucario')&&CARDS.some(c=>c.name==='M Lucario-EX'&&c.megaEvolution&&c.evolvesFrom==='Lucario-EX'&&c.battleEnabled&&c.deckEligible!==false))XYP_CARDS.push(xypLink(211,'Lucario'));
+const XYP_SET=Object.freeze({id:'xyp',name:'XY Black Star Promos',series:'XY',releaseDate:'2013-11-08',cardCount:XYP_CARDS.length,printedTotal:216,complete:XYP_CARDS.length===216&&XYP_CARDS.every(c=>c.battleEnabled),mixedOnly:true});
 CARDS.push(...XYP_CARDS);
 
 // Sun & Moon Black Star Promos stage 1: printed-stat checked reprints and native basics.
