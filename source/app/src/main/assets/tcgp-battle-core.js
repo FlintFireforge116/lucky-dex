@@ -2329,7 +2329,7 @@
       if(emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById))for(const ref of s.discard||[])if(['swsh12-140','swsh12-187'].includes(ref.cardId)&&data.cardById(ref.cardId)?.battleEnabled&&eternalZoneCanPlace(state,side,ref.cardId)&&s.swsh12RevivingUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard'))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
       if(emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&eternalZoneCanPlace(state,side,'swsh11-66'))for(const ref of s.discard||[])if((data.cardById(ref.cardId)?.reprintOf||ref.cardId)==='swsh11-66'&&s.swsh11GateUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard'))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
       if(!s.hand.length&&emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById))for(const ref of s.discard||[])if(ref.cardId==='swsh9-37'&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard')&&eternalZoneCanPlace(state,side,ref.cardId))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
-      if(emptyBenchSlots(s).length)for(const ref of s.discard||[])if(ref.cardId==='sm8-97'&&s.sm8DoorUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
+      if(emptyBenchSlots(s).length&&!effects.isActionLocked(state,side,'Ability',data.cardById))for(const ref of s.discard||[])if(['sm8-97','smp-SM151'].includes(ref.cardId)&&s.sm8DoorUsed?.[ref.uid]!==s.turnCount&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'abilityDiscard',cardId:ref.cardId,sourceUid:ref.uid});
       if(emptyBenchSlots(s).length&&sm11LightningCards(s,state)>=4&&!effects.isActionLocked(state,side,'Ability',data.cardById))s.hand.forEach((ref,handIndex)=>{if(ref.cardId==='sm11-66'&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'sm11ElectricSwamp',cardId:ref.cardId,sourceUid:ref.uid,handIndex});});
       if(foe.deck.length)s.hand.forEach((ref,handIndex)=>{if(ref.cardId==='sm8-165'&&!effects.abilitiesSuppressed(state,side,ref,data.cardById))actions.push({type:'sm8HandAbility',cardId:ref.cardId,sourceUid:ref.uid,handIndex});});
     }
@@ -2416,7 +2416,7 @@
          (data.cardById(a.cardId)?.abilities?.length||data.cardById(a.cardId)?.ability))actions.splice(i,1);
       }
     }
-    if(eternalZoneActive(state,side))for(let i=actions.length-1;i>=0;i--){const a=actions[i];if(['sm7FallingStar','sm11ElectricSwamp'].includes(a.type)||a.type==='abilityDiscard'&&a.cardId==='sm8-97'){if(!eternalZoneCanPlace(state,side,a.cardId))actions.splice(i,1);}}
+    if(eternalZoneActive(state,side))for(let i=actions.length-1;i>=0;i--){const a=actions[i];if(['sm7FallingStar','sm11ElectricSwamp'].includes(a.type)||a.type==='abilityDiscard'&&['sm8-97','smp-SM151'].includes(a.cardId)){if(!eternalZoneCanPlace(state,side,a.cardId))actions.splice(i,1);}}
     actions.push({type:'endTurn'});
     if(state.format==='classic'&&state.xy5BarrageSecond?.side===side&&Number(state.xy5BarrageSecond.turn)===Number(state.turnNumber))
       return actions.filter(a=>a.type==='endTurn'||a.type==='attack'&&(!state.xy5BarrageSecond.festival||sv6FestivalLead(state,side,s.active)&&a.attackIndex===state.xy5BarrageSecond.attackIndex&&a.attackCardId===state.xy5BarrageSecond.attackCardId&&s.active?.uid===state.xy5BarrageSecond.sourceUid));
@@ -4791,7 +4791,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const i=s.discard.findIndex(r=>r.uid===matched.sourceUid&&r.cardId===matched.cardId),[ref]=s.discard.splice(i,1);const p=placeOnBench(s,makePokemonSlot(ref.cardId,s.turnCount,ref.uid),emptyBenchSlots(s)[0]);
       state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Emergency Surfacing',fromDiscard:true});for(let j=0;j<3;j++)effectContext(state,side,{}).drawCard(s);return state;
     }
-    if(matched.type==='abilityDiscard'&&matched.cardId==='sm8-97'){
+    if(matched.type==='abilityDiscard'&&['sm8-97','smp-SM151'].includes(matched.cardId)){
       const i=s.discard.findIndex(r=>r.uid===matched.sourceUid),ref=s.discard.splice(i,1)[0],p=makePokemonSlot(ref.cardId,s.turnCount,ref.uid);placeOnBench(s,p,emptyBenchSlots(s)[0]);(s.sm8DoorUsed||(s.sm8DoorUsed={}))[ref.uid]=s.turnCount;
       if(foe.bench.length)beginEffectChoice(state,side,p,{kind:'pokemon',side:'self',selectionSide:foeSide,includeActive:false,effect:{type:'sm7Rule',rule:'sm8DistortionDoor',left:2,used:[]},resume:'trainer'});return state;
     }
@@ -5828,7 +5828,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     // including resolved choices and Trainer/attack/evolution heals.
     if(state.format==='classic')for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who])){
       const old=healingBefore[who][p.uid];
-      if(old!=null&&Number(p.damage||0)<old)p.xy8HealedTurn=turnOfAction;
+      if(old!=null&&Number(p.damage||0)<old){p.xy8HealedTurn=turnOfAction;if(effects.effectiveTypes(state,who,p,data.cardById).includes('Water'))state.sides[who].smpWaterHealedTurn=turnOfAction;}
       if(old==null||data.cardById(p.cardId)?.ancientTrait?.name!=='α Recovery')continue;
       const healed=Math.max(0,Number(old)-Number(p.damage||0));
       if(healed&&!effects.healingIsBlocked(state,p,data.cardById)){

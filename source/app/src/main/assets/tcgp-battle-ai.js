@@ -440,7 +440,7 @@
     if(action.type==='setupReady')return 1;
     if(action.type==='evolve')return 900;
     if(action.type==='abilityDiscard'&&['swsh12-140','swsh12-187'].includes(action.cardId))return 30+30*Math.min(4,state.sides[side].discard.filter(r=>data.cardById(r.cardId)?.basicEnergy).length+Object.values(state.sides[side].energyDiscard||{}).reduce((n,v)=>n+Number(v||0),0));
-    if(action.type==='swsh8Pitch'||action.type==='sm11ElectricSwamp'||action.type==='sm8HandAbility'||action.type==='abilityDiscard'&&['sm8-97','swsh9-37','swsh11-66'].includes(action.cardId))return 800;
+    if(action.type==='swsh8Pitch'||action.type==='sm11ElectricSwamp'||action.type==='sm8HandAbility'||action.type==='abilityDiscard'&&['sm8-97','smp-SM151','swsh9-37','swsh11-66'].includes(action.cardId))return 800;
     if(action.type==='ability')return dangerous(abilityEffect(card,action.abilityIndex))?-100:800;
     if(action.type==='swsh10GrantRecover')return 690;
     if(action.type==='trainer')return !action.swsh4Substitution&&dangerous(card?.effect)?-100:700;
