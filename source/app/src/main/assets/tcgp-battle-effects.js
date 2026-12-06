@@ -33260,7 +33260,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(state?.format==='classic'&&slot&&['swsh6-22','swsh6-33','swsh6-34','swsh6-121'].includes(cardById(slot.cardId)?.reprintOf||slot.cardId)&&!abilitiesSuppressed(state,side,slot,cardById)&&(state.sides[side].discard||[]).filter(x=>cardById(x.cardId)?.trainerType==='Stadium').length>=8)return '';
     if(state?.format==='classic'&&slot?.cardId==='swsh5-53'&&attack?.name==='Defiant Spark'&&slot.damage>0)return 'L';
     if(state?.format==='classic'&&cardById(slot?.cardId)?.attacks?.some(a=>a.name==='Caturday')&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sm10-148'&&!abilitiesSuppressed(state,side,p,cardById)))return '';
-    if(state?.format==='classic'&&['sm7-100','sma-SV32'].includes(slot?.cardId)&&attack?.name==='Moon Raker'&&state.sides.player.prizes.length+state.sides.opponent.prizes.length===6)return 'M';
+    if(state?.format==='classic'&&['sm7-100','sma-SV32'].includes(cardById(slot?.cardId)?.reprintOf||slot?.cardId)&&attack?.name==='Moon Raker'&&state.sides.player.prizes.length+state.sides.opponent.prizes.length===6)return 'M';
     if(state?.format==='classic'&&slot&&!abilitiesSuppressed(state,side,slot,cardById)&&
        upgradeAbilities(slot,cardById).some(ab=>ab.name==='Roto Motor'&&ab.type==='passive'&&ab.effect?.type==='conditionalAttackCost')&&
        (state.sides[side]?.discard||[]).filter(ref=>{const c=cardById(ref.cardId);return c?.kind==='trainer'&&['Tool','Pokémon Tool'].includes(c.trainerType);}).length>=9)return '';

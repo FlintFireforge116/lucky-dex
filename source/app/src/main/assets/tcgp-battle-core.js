@@ -151,7 +151,7 @@
 
   // Steam Siege Talonflame's Gale Wings permits ONLY the opening Active
   // placement. It does not make Talonflame Basic for Bench or evolutions.
-  function sm7SetupEligible(state,side,ref){return state?.format==='classic'&&state.openingToss?.stage!=='choose'&&side!==state.firstSide&&ref?.cardId==='sm7-52';}
+  function sm7SetupEligible(state,side,ref){return state?.format==='classic'&&state.openingToss?.stage!=='choose'&&side!==state.firstSide&&(data.cardById(ref?.cardId)?.reprintOf||ref?.cardId)==='sm7-52';}
   function snap99LegendCall(ref,state){return state?.format==='classic'&&data.cardById(ref?.cardId)?.legendCall===true;}
   function setupDoll(ref,state){return state?.format==='classic'&&ref?.cardId==='sv4-175';}
   function isOpeningActive(ref,state,side){return setupDoll(ref,state)||snap99LegendCall(ref,state)||isBasic(ref)||ref?.cardId==='xy11-96'||(state?.format==='classic'&&['swsh12pt5-44','me1-28'].includes(ref?.cardId))||sm7SetupEligible(state,side,ref);}
