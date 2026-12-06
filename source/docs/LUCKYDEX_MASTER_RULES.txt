@@ -7419,3 +7419,6 @@ v0.69.1006 — XY promo stage 11: active Ditto may borrow opposing Active attack
 
 === v0.69.1007 — Sun & Moon Black Star Promos stage 1 ===
 23/251 playable (SM01–04, SM06–24); mixed-only player/CPU pools and canonical ownership. Source-checked print identities, artwork and inherited battle rules; SM05 Snorlax-GX deferred pending sleep attack handling. XY remains 205/216; existing gates unchanged. Restored missing XY stage 10 test program; new SM promo tests included in APK preparation. No Expert scoring changes.
+
+=== v0.69.1036 — Sword & Shield Black Star Promos stage 6 ===
+196/304 printed promos playable, mixed-only. 46 source-signature-matched reprints preserve independent ownership and artwork and inherit verified gameplay, including shared VSTAR limits. Remaining 108 prints are deferred. See docs/SWSH_PROMOS_STAGE6_v0.69.1036.md.
