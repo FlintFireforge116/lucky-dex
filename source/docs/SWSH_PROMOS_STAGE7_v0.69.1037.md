@@ -1,0 +1,69 @@
+# SWSH Black Star Promos — Stage 7 (0.69.1037)
+
+59 additional printed cards, 255/304 enabled. Source: PokemonTCG/pokemon-tcg-data commit `90f27d0e14cefe48ccb2b8922a7a356b2fcf0072`, swshp blob `96d70b133737c11cdab856bfcb4839ed8b3e6ad6`. Printed attack text, cost, weakness, resistance, stage and prize rules transcribed; descriptors reuse existing shared engine mechanics. Five same-set alternates and two mechanically equivalent Trainers included. V-UNION assembly and remaining specialized effects deferred. All prints retain their own artwork and collection identity. Booster pool TODO unchanged.
+
+- SWSH001 Grookey
+- SWSH002 Scorbunny
+- SWSH003 Sobble
+- SWSH004 Meowth V
+- SWSH005 Meowth VMAX
+- SWSH010 Gossifleur
+- SWSH011 Wooloo
+- SWSH012 Morpeko
+- SWSH013 Galarian Ponyta
+- SWSH017 Toxtricity V
+- SWSH020 Pikachu
+- SWSH028 Duraludon
+- SWSH029 Rayquaza
+- SWSH033 Zacian
+- SWSH039 Pikachu
+- SWSH063 Pikachu V
+- SWSH065 Eevee V
+- SWSH070 Grookey
+- SWSH071 Scorbunny
+- SWSH073 Sobble
+- SWSH074 Special Delivery Pikachu
+- SWSH075 Special Delivery Charizard
+- SWSH094 Jolteon
+- SWSH095 Eevee
+- SWSH100 Venusaur V
+- SWSH101 Blastoise V
+- SWSH102 Venusaur VMAX
+- SWSH103 Blastoise VMAX
+- SWSH106 Single Strike Urshifu V
+- SWSH107 Rapid Strike Urshifu V
+- SWSH119 Snorlax
+- SWSH126 Galarian Slowpoke
+- SWSH127 Eevee
+- SWSH130 Ice Rider Calyrex V
+- SWSH131 Shadow Rider Calyrex V
+- SWSH133 Lance's Charizard V
+- SWSH134 Dark Sylveon V
+- SWSH143 Pikachu V
+- SWSH174 Espeon
+- SWSH177 Special Delivery Bidoof
+- SWSH191 Leafeon
+- SWSH192 Glaceon
+- SWSH193 Galarian Obstagoon
+- SWSH214 Lucario VSTAR
+- SWSH234 Pikachu
+- SWSH244 Scorbunny
+- SWSH247 Regigigas
+- SWSH252 Infernape V
+- SWSH285 Pikachu V
+- SWSH303 Bulbasaur
+- SWSH304 Arcanine
+- SWSH305 Greninja
+- SWSH145 Pikachu V (mechanical source `swshp-SWSH143`)
+- SWSH175 Eevee (mechanical source `swshp-SWSH127`)
+- SWSH190 Eevee (mechanical source `swshp-SWSH127`)
+- SWSH212 Eevee (mechanical source `swshp-SWSH127`)
+- SWSH291 Lucario VSTAR (mechanical source `swshp-SWSH214`)
+- SWSH146 Poké Ball (mechanical source `swsh2-164`)
+- SWSH302 Klara (mechanical source `swsh6-145`)
+
+## Validation
+- Shared release version guard and Gradle source guard passed.
+- 69/69 SWSH promo regression tests passed, including 11 new tests covering identity, descriptors, Item search, Grass board scaling, bench-only Water ramp, VSTAR allowance, and hand attachment on both sides.
+- Strict audit: 255/255 enabled, 790/790 battle smokes, zero errors and warnings, six existing review annotations.
+- Gradle APK gate now includes Stage 6 and Stage 7 regression files. Full Android compilation, full expansion suite, CPU balance audit and device/artwork validation were not run in this environment.

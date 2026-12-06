@@ -4,6 +4,8 @@ Baseline: uploaded 0.69.715 source and repository `card-art-index.json` (200 set
 
 ## Work queues
 
+- **TODO — TO DELETE FROM NORMAL BOOSTER POOLS (after all TCG promo integration):** Audit tournament/League-stamped, staff and prerelease promotional variants currently obtainable in ordinary expansion packs. Example: Ultra Prism Lusamine SM5-153a (League-stamped), observed in a regular pack. Remove inappropriate variants from ordinary booster pools only, not the artwork catalogue, battle registry or existing player collections. Verify exact print IDs and preserve legitimate booster variants; move excluded promos to appropriate reward/acquisition routes later. No gameplay or pack changes during current integration.
+
 - Finish Twilight Masquerade: 182/226 battle-enabled prints after stage 13; 44 still unregistered. Finish and independently audit before standalone deck generation.
 - Main/special expansions after SV6: Shrouded Fable, Stellar Crown, Surging Sparks, Prismatic Evolutions, Journey Together, Destined Rivals, Black Bolt, White Flare, followed by Mega Evolution and subsequent released sets. The art snapshot includes these through Delta Reign (not necessarily complete for current releases). Check release status and source coverage for later products before enabling them.
 - Earlier official releases absent from the Classic picker: Base Set 2, Southern Islands, Best of Game, Rumble, Dragon Vault, Double Crisis, Generations, Kalos Starter Set, Shining Legends, Pokémon GO, POP 1–9, and promo collections. Some are mainly reprints; verify exact printed gameplay equivalence before aliasing. Gallery and shiny subsets sometimes use the parent set's artwork key; count individual print IDs rather than assuming a separate missing expansion.
