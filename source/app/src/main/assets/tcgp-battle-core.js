@@ -35,7 +35,7 @@
     return (state.rngState >>> 0) / 4294967296;
   }
 
-  function flipTurnCoin(state,side){const roll=random(state);return !effects.overthinkForcesTails(state,side)&&roll<0.5;}
+  function flipTurnCoin(state,side){const roll=random(state);return !effects.overthinkForcesTails(state,side,data.cardById)&&roll<0.5;}
 
   function shuffle(state, list){
     for (let i=list.length-1;i>0;i--){
@@ -1420,7 +1420,7 @@
     const slot=state?.sides?.[side]?.active,current=data.cardById(slot?.cardId);if(!slot||!current)return[];
     const printed=slot.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard)||current:current;
     const out=(printed.attacks||[]).map((attack,attackIndex)=>({cardId:printed.id,attackIndex,attack,previous:false,borrowed:printed!==current}));
-    if(state.format==='classic'&&current.id==='dp6-27'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const other=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(other&&other.id!==current.id)for(const [attackIndex,attack] of (other.attacks||[]).entries())out.push({cardId:other.id,attackIndex,attack,borrowed:true});}
+    if(state.format==='classic'&&['dp6-27','xyp-XY40'].includes(current.id)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const other=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(other&&other.id!==current.id)for(const [attackIndex,attack] of (other.attacks||[]).entries())out.push({cardId:other.id,attackIndex,attack,borrowed:true});}
     if(state.format==='classic'&&(current.reprintOf||current.id)==='pl4-94'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
       for(const p of pokemonOn(state.sides[side])){const c=data.cardById(p.cardId);if(p===slot||c?.name!=='Arceus'||!c.battleEnabled)continue;
@@ -3490,7 +3490,9 @@
         const me2Concealment=swsh11AttackDamageKO&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true})&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness')&&pokemonOn(s).some(p=>['me2-56','me2pt5-125','me2pt5-269','me2pt5-284'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side,p,data.cardById))?1:0;
         const me1FragileHusk=swsh11AttackDamageKO&&['me1-61','me1-144'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&effects.matchesFilter(data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId),{modernEx:true});
         const swsh11NoPrize=swsh11AttackDamageKO&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&((slot.cardId==='swsh11-17'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV)||(slot.cardId==='swsh11-149'&&!!slot.conditions?.sleep)||((data.cardById(slot.cardId)?.reprintOf||slot.cardId)==='swsh12-62'&&data.cardById(eventSource.cardId||pokemonOn(foe).find(p=>p.uid===eventSource.uid)?.cardId)?.pokemonV));
-        if(slot.pl1LostZoneOnKO)discardKnockedOut(state,s,slot);
+        let celebiLeap=false;if(state.format==='classic'&&countsAsKnockout&&slot.cardId==='xyp-XY93'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){celebiLeap=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Leap Through Time',heads:celebiLeap,results:[celebiLeap]});}
+        if(celebiLeap){effects.applyEffect({type:'shuffleIntoDeck',target:'self',includeAttached:true},{...effectContext(state,side,{},slot),isAbility:true});}
+        else if(slot.pl1LostZoneOnKO)discardKnockedOut(state,s,slot);
         else if(state.format==='classic'&&countsAsKnockout&&activeStadium(state,slot)?.cardId==='swsh11-161'){
           // Lost City replaces the Pokemon stack destination only, never its attachments.
           for(const [i,id] of (slot.stack||[slot.cardId]).entries())(s.lostZone||(s.lostZone=[])).push({uid:slot.uid+'-lost-city-'+i,cardId:id});
@@ -3578,10 +3580,10 @@
             if(state.stadium){const old=state.stadium;const oldOwner=state.sides[old.ownerSide||side];
               if(old.cardId==='dp7-96')oldOwner.hand.push(old);else oldOwner.discard.push(old);}
             state.stadium={...ref,ownerSide:side,dp7Ectoplasm:true};state.log.push({type:'dp7EctoplasmStadium',side});
-          }if(transform&&target){target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push({uid:`${slot.uid}-transformed-energy`,cardId:card.id,provides:{...transform.provides},transformedPokemon:true});state.log.push({type:'transformEnergy',side,cardId:card.id,targetCardId:target.cardId,provides:{...transform.provides}});}}if(slot===s.active)s.active=null;else s.bench.splice(s.bench.indexOf(slot),1);
+          }if(transform&&target){target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push({uid:`${slot.uid}-transformed-energy`,cardId:card.id,provides:{...transform.provides},transformedPokemon:true});state.log.push({type:'transformEnergy',side,cardId:card.id,targetCardId:target.cardId,provides:{...transform.provides}});}}if(slot===s.active)s.active=null;else if(s.bench.includes(slot))s.bench.splice(s.bench.indexOf(slot),1);
         const attacker=source&&[foe.active,...foe.bench].find(x=>x&&x.uid===source.uid);let points=0;
         if(state.rules?.winMode==='prizes'){
-          const awardsPrize=!me1FragileHusk&&!sv2NoPrize&&!swsh11NoPrize&&!(Number(slot.sm6NoPrizeUntil||-1)===Number(state.turnNumber)&&resume!=='advanceTurn')&&!(slot.cardId==='pl2-87'&&slot.conditions?.confusion&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))&&!(slot.cardId==='dp3-26'&&slot.transformOnKO)&&!slot.dp2ForcedDiscard&&card?.effect?.noPrize!==true&&!(card?.noPrize===true&&(slot.cardId!=='bw6-48'||!effects.abilitiesSuppressed(state,side,slot,data.cardById)))&&!['ex16-84','ex16-85','ex16-86'].includes(card?.id);
+          const awardsPrize=!celebiLeap&&!me1FragileHusk&&!sv2NoPrize&&!swsh11NoPrize&&!(Number(slot.sm6NoPrizeUntil||-1)===Number(state.turnNumber)&&resume!=='advanceTurn')&&!(slot.cardId==='pl2-87'&&slot.conditions?.confusion&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))&&!(slot.cardId==='dp3-26'&&slot.transformOnKO)&&!slot.dp2ForcedDiscard&&card?.effect?.noPrize!==true&&!(card?.noPrize===true&&(slot.cardId!=='bw6-48'||!effects.abilitiesSuppressed(state,side,slot,data.cardById)))&&!['ex16-84','ex16-85','ex16-86'].includes(card?.id);
           let awarded=0;const extraMoonSkip=attacker?.cardId==='dp4-103'&&source?.attack&&source?.side===foeSide&&foe.lastAttackName==='Moon Skip'?1:0;
           const arceusExtra=state.format==='classic'&&source?.side===foeSide&&source?.attack&&foe.pl4DoubleFallUntil===state.turnNumber&&['pl4-98'].includes(attacker?.cardId)?1:0;
           const hgss3SpaceVirus=awardsPrize&&cause==='attack'&&eventSource?.attack&&
