@@ -3348,7 +3348,7 @@
               state.log.push({type:'damageCounters',side,sourceCardId:boxes[0].cardId,targetCardId:target.cardId,amount});}
           }
           if(card?.pokemonV&&card.stage==='Basic'&&!card.pokemonVMAX&&!card.pokemonVSTAR){
-            const seen=slot.swsh10WishSeen||(slot.swsh10WishSeen=[]),types=Object.keys(slot.energy||{}).filter(t=>Number(slot.energy[t])>0),targets=pokemonOn(s).filter(p=>p!==slot&&p.damage<maxHp(state,side,p)&&!p.gymEnergyLock&&Number(p.swsh7PrimevalUntil||0)!==state.turnNumber),source=pokemonOn(s).find(p=>p.cardId==='swsh10-170'&&!seen.includes(p.uid)&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
+            const seen=slot.swsh10WishSeen||(slot.swsh10WishSeen=[]),types=Object.keys(slot.energy||{}).filter(t=>Number(slot.energy[t])>0),targets=pokemonOn(s).filter(p=>p!==slot&&p.damage<maxHp(state,side,p)&&!p.gymEnergyLock&&Number(p.swsh7PrimevalUntil||0)!==state.turnNumber),source=pokemonOn(s).find(p=>['swsh10-170','swshp-SWSH299'].includes(p.cardId)&&!seen.includes(p.uid)&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
             if(source&&types.length&&targets.length){
               seen.push(source.uid);const opts=targets.flatMap(p=>types.map(type=>({uid:p.uid,type,label:data.cardById(p.cardId)?.name+': '+type+' Energy'})));
               beginEffectChoice(state,side,source,{kind:'option',side:'self',optional:true,options:opts.map(o=>o.label),effect:{type:'sm7Rule',rule:'swsh10WishConnector',fromUid:slot.uid,opts}});

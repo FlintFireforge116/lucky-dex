@@ -19,7 +19,8 @@
  // player-generated decks and deliberately restricted CPU decks.
  // Re-review the broad automatic pool with the full generated catalogue.
  const EXPERT_SVP_REVIEW_IDS=Object.freeze([4,12,16,18,27,35,42,45,54,85,86,94,95,114,121,129,132,139,149,150,155,156,158].map(n=>'svp-'+n));
- const expertSVPReviewSet=new Set(EXPERT_SVP_REVIEW_IDS);
+ const EXPERT_SWSHP_REVIEW_IDS=Object.freeze(['swshp-SWSH299','swshp-SWSH300','swshp-SWSH301']);
+ const expertSVPReviewSet=new Set([...EXPERT_SVP_REVIEW_IDS,...EXPERT_SWSHP_REVIEW_IDS]);
  function useStableExpertPool(options,policy){
    const scope=options.sets||SETS;
    return policy.difficulty==='Expert'&&SETS.every(id=>scope.includes(id))&&
@@ -372,7 +373,7 @@
    if(allowed.length===1&&allowed[0]==='me55c')return {ok:false,error:'30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return {ok:false,error:'30th Celebration is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='svp')return {ok:false,error:'Scarlet & Violet Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Scarlet & Violet).'};
- if(allowed.length===1&&allowed[0]==='swshp')return {ok:false,error:'SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).'};
+ if(allowed.length===1&&allowed[0]==='swshp')return {ok:false,error:'SWSH Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).'};
    // One unlucky seed must not make an otherwise buildable selected-type
    // opponent unavailable. Retry with distinct seeded candidate mixes while
    // preserving the requested type, set filter and all legality checks.
@@ -449,5 +450,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,EXPERT_SWSHP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster};
 });

@@ -29,7 +29,7 @@ const id=n=>'swshp-SWSH'+String(n).padStart(3,'0');
 const omitted=new Set(['id','setId','number','rarity','image','imageLarge','reprintOf']);
 const mechanics=c=>Object.fromEntries(Object.entries(c).filter(([k])=>!omitted.has(k)));
 test('Stage 6 reprints preserve mechanics, independent ownership, and complete coverage accounting',()=>{
- const coverage=data.coverage().swshPromos;assert.equal(coverage.total,304);assert.ok(coverage.enabled>=196);
+ const coverage=data.coverage().swshPromos;assert.equal(coverage.total,307);assert.ok(coverage.enabled>=196);
  const cards=data.CARDS.filter(c=>c.setId==='swshp');assert.equal(cards.length,coverage.enabled);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
  assert.equal(data.SETS.find(s=>s.id==='swshp').cardCount,cards.length);
  for(const [n,original] of Object.entries(pairs)){

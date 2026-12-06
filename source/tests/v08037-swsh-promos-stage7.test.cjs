@@ -27,7 +27,7 @@ function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result
 const id=n=>'swshp-SWSH'+String(n).padStart(3,'0');
 const ids=[1, 2, 3, 4, 5, 10, 11, 12, 13, 17, 20, 28, 29, 33, 39, 63, 65, 70, 71, 73, 74, 75, 94, 95, 100, 101, 102, 103, 106, 107, 119, 126, 127, 130, 131, 133, 134, 143, 174, 177, 191, 192, 193, 214, 234, 244, 247, 252, 285, 303, 304, 305, 145, 175, 190, 212, 291, 146, 302];
 test('Stage 7 prints are independent, enabled and schema valid',()=>{
- assert.equal(data.coverage().swshPromos.total,304);assert.ok(data.coverage().swshPromos.enabled>=255);
+ assert.equal(data.coverage().swshPromos.total,307);assert.ok(data.coverage().swshPromos.enabled>=255);
  const cards=data.CARDS.filter(c=>c.setId==='swshp');assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
  for(const n of ids){const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible,id(n));assert.equal(c.image,`https://images.pokemontcg.io/swshp/${c.number}.png`);assert.equal(data.projectOwnedCards([{id:c.id,quantity:2}])[0]?.gameplayId,c.id);for(const a of [...(c.attacks||[]),...(c.effect?[c]:[])])assert.deepEqual(fx.validateEffect(a.effect),[],c.id+' '+a.name);}
  for(const [a,b] of [[145,143],[175,127],[190,127],[212,127],[291,214]]){assert.deepEqual(data.cardById(id(a)).attacks,data.cardById(id(b)).attacks);assert.equal(data.cardById(id(a)).reprintOf,id(b));}

@@ -27,7 +27,7 @@ function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result
 const id=n=>'swshp-SWSH'+String(n).padStart(3,'0');
 const ids=[21,128,135,144,189,230,257,286];
 test('Stage 9 enables all eight individual prints and preserves unique collection identities',()=>{
- assert.equal(data.coverage().swshPromos.total,304);assert.ok(data.coverage().swshPromos.enabled>=280);
+ assert.equal(data.coverage().swshPromos.total,307);assert.ok(data.coverage().swshPromos.enabled>=280);
  for(const n of ids){const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible,id(n));assert.equal(c.image,`https://images.pokemontcg.io/swshp/${c.number}.png`);assert.equal(data.projectOwnedCards([{id:c.id,quantity:2}])[0]?.gameplayId,c.id);for(const a of [...(c.attacks||[]),...(c.abilities||[])])assert.deepEqual(fx.validateEffect(a.effect),[],c.id+' '+a.name);}
  assert.equal(data.cardById(id(135)).levelUpFrom,'Zacian');assert.equal(data.cardById(id(144)).pokemonStar,true);assert.equal(data.cardById(id(230)).radiant,true);assert.equal(data.cardById(id(286)).prizeCards,3);
 });

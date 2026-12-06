@@ -741,7 +741,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(scope.length===1&&scope[0]==='me55c')return fail('30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return fail('30th Celebration is partially implemented. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='svp')return fail('Scarlet & Violet Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Scarlet & Violet).');
- if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos is partially implemented. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
+ if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
  indexEvolutionPool(evolutionPool,style==='competitive'&&theme==='any'&&scope.length>=20&&!options.focusCardId&&!options.cards?.length&&!basicOnly&&rarityFocus==='any');
  const strictCopy=theme==='attack-copy'&&!options.cards?.length;
  let copyAnchor=null;const copyDonorIds=new Set();

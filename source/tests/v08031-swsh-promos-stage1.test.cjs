@@ -28,7 +28,7 @@ const id=n=>'swshp-SWSH'+String(n).padStart(3,'0');
 const omitted=new Set(['id','setId','number','rarity','image','imageLarge','reprintOf']);
 const mechanics=c=>Object.fromEntries(Object.entries(c).filter(([k])=>!omitted.has(k)));
 test('SWSH stage 1 exact reprints, set registration, separate ownership and valid effects',()=>{
- const coverage=data.coverage().swshPromos;assert.equal(coverage.total,304);assert.ok(coverage.enabled>=19);
+ const coverage=data.coverage().swshPromos;assert.equal(coverage.total,307);assert.ok(coverage.enabled>=19);
  const set=data.SETS.find(s=>s.id==='swshp');assert.equal(set.cardCount,coverage.enabled);assert.equal(set.mixedOnly,true);assert.equal(set.complete,coverage.enabled===coverage.total);
  for(const [n,original] of Object.entries(pairs)){
   const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible);assert.equal(c.reprintOf,original);assert.deepEqual(mechanics(c),mechanics(data.cardById(original)),c.id);assert.equal(c.image,'https://images.pokemontcg.io/swshp/SWSH'+String(n).padStart(3,'0')+'.png');
