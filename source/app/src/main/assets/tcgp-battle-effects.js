@@ -820,7 +820,7 @@
   }
   function spikemuthSwitch(state,board,outgoing){
     snap99LavaEntry(state,board);
-    if(state?.format==='classic'&&state.sides[state.activeSide]===board&&outgoing?.cardId==='sv6-60'&&outgoing.sv6ZeroTurn!==state.turnNumber&&newMoonLookup&&!abilitiesSuppressed(state,state.activeSide,outgoing,newMoonLookup)&&board.deck.some(r=>['sv6-61','sv6-193','sv8pt5-151'].includes(r.cardId))){
+    if(state?.format==='classic'&&state.sides[state.activeSide]===board&&outgoing?.cardId==='sv6-60'&&outgoing.sv6ZeroTurn!==state.turnNumber&&newMoonLookup&&!abilitiesSuppressed(state,state.activeSide,outgoing,newMoonLookup)&&board.deck.some(r=>['sv6-61','sv6-193','sv8pt5-151','svp-126'].includes(r.cardId))){
       outgoing.sv6ZeroTurn=state.turnNumber;(state.sv6ZeroQueue||(state.sv6ZeroQueue=[])).push({side:state.activeSide,uid:outgoing.uid,turn:state.turnNumber});
     }
     if(state?.format==='classic'&&outgoing&&board.active&&state.sides[state.activeSide]===board&&newMoonLookup){
@@ -20677,7 +20677,7 @@
           if(types.length)applyEffect({type:'searchChosen',source:'deck',amount:5,filter:{kind:'pokemon',subtype:types},optional:true},fresh);break;
         }
         if(r==='sv6ZeroToHero'||r==='sv6OgreMask'){
-          const hero=r==='sv6ZeroToHero',zone=hero?ss.deck:ss.discard,isOgre=p=>card(p)?.pokemonEx&&card(p)?.name?.includes('Ogerpon'),valid=ref=>hero?['sv6-61','sv6-193','sv8pt5-151'].includes(ref?.cardId):isOgre(ref)&&ctx.canPutInPlay?.(ss,ref)!==false;
+          const hero=r==='sv6ZeroToHero',zone=hero?ss.deck:ss.discard,isOgre=p=>card(p)?.pokemonEx&&card(p)?.name?.includes('Ogerpon'),valid=ref=>hero?['sv6-61','sv6-193','sv8pt5-151','svp-126'].includes(ref?.cardId):isOgre(ref)&&ctx.canPutInPlay?.(ss,ref)!==false;
           const pool=zone.filter(valid),targets=hero?[a].filter(p=>ss.bench.includes(p)&&p.cardId==='sv6-60'&&!abilitiesSuppressed(ctx.state,ctx.side,p,ctx.cardById)):pokemonOn(ss).filter(isOgre);
           if(skip||!targets.length||!pool.length)break;
           if(!res){ask({kind:hero?'deckCard':'discardCard',allowedUids:pool.map(p=>p.uid),optional:hero},{stage:'incoming'});break;}
@@ -33143,9 +33143,9 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(zone==='play'&&sv6InitializationSuppresses(state,side,slot,cardById))return true;
     // Midnight Fluttering affects only the opposing Active's printed Abilities.
     // Its own Ability is exempt; guard the source lookup against mutual locks.
-    if(zone==='play'&&state?.format==='classic'&&slot===state.sides[side]?.active&&slot&&!['sv5-78','sv8pt5-43'].includes(slot.cardId)&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability')&&!sv5MidnightChecking.has(slot)){
+    if(zone==='play'&&state?.format==='classic'&&slot===state.sides[side]?.active&&slot&&!['sv5-78','sv8pt5-43','svp-97'].includes(slot.cardId)&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability')&&!sv5MidnightChecking.has(slot)){
       const foe=side==='player'?'opponent':'player',source=state.sides[foe]?.active;
-      if(['sv5-78','sv8pt5-43'].includes(source?.cardId)){
+      if(['sv5-78','sv8pt5-43','svp-97'].includes(source?.cardId)){
         sv5MidnightChecking.add(slot);
         try{if(!abilitiesSuppressed(state,foe,source,cardById))return true;}finally{sv5MidnightChecking.delete(slot);}
       }
@@ -33530,7 +33530,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(stat==='damageReduction')values.push(snap99Exoskeleton(state,side,slot,cardById));
     if(state?.format==='classic'&&stat==='damageReduction'&&slot.cardId==='SNAP99-080'&&state.activeSide!==side&&slot.evolvedOnTurn===state.turnNumber-1&&!abilitiesSuppressed(state,side,slot,cardById))values.push(60);
     if(state?.format==='classic'&&stat==='retreatCost'&&state.sides[side]?.active===slot)for(const w of ['player','opponent'])values.push(activeToolsOf(state,state.sides[w].active,cardById).filter(r=>r.cardId==='sv7-137').length);
-    if(state?.format==='classic'&&stat==='attackCost'&&['sv7-42','sv7-45','sv7-149'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cardById))values.push(-state.sides[side].discard.filter(r=>cardById(r.cardId)?.name==='Kofu').length);
+    if(state?.format==='classic'&&stat==='attackCost'&&['sv7-42','sv7-45','sv7-149','svp-134'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cardById))values.push(-state.sides[side].discard.filter(r=>cardById(r.cardId)?.name==='Kofu').length);
     if(state?.format==='classic'&&stat==='maxHp'&&slot.cardId==='sv5-21'&&!abilitiesSuppressed(state,side,slot,cardById))values.push(50*Number(state.sides[side==='player'?'opponent':'player'].prizesTaken||0));
     if(state?.format==='classic'&&stat==='attackCost'&&['sv5-34','sv5-187'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cardById))values.push(-state.sides[side==='player'?'opponent':'player'].bench.filter(Boolean).length);
     if(state?.format==='classic'&&stat==='maxHp'&&(cardById(slot.cardId)?.reprintOf||slot.cardId)==='swsh11-88'&&state.sides[side==='player'?'opponent':'player'].prizes.length<=3&&!abilitiesSuppressed(state,side,slot,cardById))values.push(150);

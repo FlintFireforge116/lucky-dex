@@ -117,7 +117,7 @@
   }
   function eternalZoneCanPlace(state,side,cardId,castOff=false,assemblingUnion=false){
     if(data.cardById(cardId)?.pokemonVUnion&&!assemblingUnion)return false;
-    if(['sv6-61','sv6-193','sv8pt5-151'].includes(cardId))return false;
+    if(['sv6-61','sv6-193','sv8pt5-151','svp-126'].includes(cardId))return false;
     if(cardId==='swsh4-66'&&!castOff)return false;
     if(!eternalZoneActive(state,side))return true;
     const card=data.cardById(cardId);
@@ -746,7 +746,7 @@
     // Freezing Shroud: each unsuppressed Froslass adds one counter per checkup.
     // Other Froslass, printed Powers/Bodies and Pokémon with no live Ability are exempt.
     if(state.format==='classic'&&event==='checkup')for(const source of pokemonOn(ss)){
-      if(!['sv6-53','sv6-174'].includes(source.cardId)||effects.abilitiesSuppressed(state,side,source,data.cardById))continue;
+      if(!['sv6-53','sv6-174','svp-117'].includes(source.cardId)||effects.abilitiesSuppressed(state,side,source,data.cardById))continue;
       for(const owner of ['player','opponent'])for(const target of pokemonOn(state.sides[owner])){
         const card=data.cardById(target.cardId);
         if(card?.name==='Froslass'||!card?.abilities?.some(ab=>ab.printedPowerType==='ability')||effects.abilitiesSuppressed(state,owner,target,data.cardById))continue;
@@ -2925,7 +2925,7 @@
     }
     if(state.format==='classic'){
       const owner=state.activeSide,board=state.sides[owner];
-      const source=pokemonOn(board).find(p=>p.cardId==='sv3-85'&&p.sv3PreciousGiftTurn!==state.turnNumber&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
+      const source=pokemonOn(board).find(p=>['sv3-85','svp-38'].includes(p.cardId)&&p.sv3PreciousGiftTurn!==state.turnNumber&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
       if(source&&board.lastAttackTurn===state.turnNumber&&board.hand.length<8&&board.deck.length){source.sv3PreciousGiftTurn=state.turnNumber;beginEffectChoice(state,owner,source,{kind:'option',side:'self',options:['Draw until 8 cards','Skip Precious Gift'],effect:{type:'sm7Rule',rule:'sv3PreciousGift'},resume:'dp7ContinueEndTurn'});return;}
     }
     if(state.format==='classic'){
