@@ -1247,7 +1247,7 @@
   }
   for(const a of card.abilities||[]){const r=a.effect?.rule;
    if(r==='memoriesDawn'&&card.id==='xy10-29')out.push({source:'bench',filter:'basic',cost:'donor',ability:a.name});
-   if(r==='sm11Perfection'&&['sm11-71','sm11-222','sm11-242'].includes(card.id))out.push({source:'bench-or-discard',filter:'ex-gx',cost:'donor',ability:a.name});
+   if(r==='sm11Perfection'&&['sm11-71','sm11-222','sm11-242','smp-SM191'].includes(card.id))out.push({source:'bench-or-discard',filter:'ex-gx',cost:'donor',ability:a.name});
   }
   return out;
  }
