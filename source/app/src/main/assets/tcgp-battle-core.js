@@ -1828,8 +1828,8 @@
     // V-UNION is assembled from four distinct discarded pieces, not evolved.
     if(state.format==='classic'&&s.bench.length<maxBenchSize(s)){
       const groups=new Set();
-      for(const ref of s.discard){const c=data.cardById(ref.cardId);if(!c?.pokemonVUnion||!c.battleEnabled||groups.has(c.vUnionGroup))continue;
-        groups.add(c.vUnionGroup);if(s.vUnionUsed?.includes(c.vUnionGroup)||pokemonOn(s).some(p=>data.cardById(p.cardId)?.vUnionGroup===c.vUnionGroup))continue;
+      for(const ref of s.discard){const c=data.cardById(ref.cardId);if(!c?.pokemonVUnion||!c.battleEnabled||groups.has(c.vUnionParts?.[0]))continue;
+        groups.add(c.vUnionParts?.[0]);if(s.vUnionUsed?.includes(c.vUnionGroup)||pokemonOn(s).some(p=>data.cardById(p.cardId)?.vUnionGroup===c.vUnionGroup))continue;
         const ids=c.vUnionParts;if(!Array.isArray(ids)||ids.length!==4||new Set(ids).size!==4||!ids.every(id=>s.discard.some(r=>r.cardId===id)&&data.cardById(id)?.battleEnabled)||!eternalZoneCanPlace(state,side,ids[0],false,true))continue;
         for(const benchIndex of emptyBenchSlots(s))actions.push({type:'vUnionBench',cardId:ids[0],benchIndex});
       }
