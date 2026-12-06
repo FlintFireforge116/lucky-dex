@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8031
-        versionName '0.69.1031'
+        versionCode 8033
+        versionName '0.69.1033'
     }
 
     signingConfigs {
@@ -2459,7 +2459,7 @@ tasks.register('auditSWSHPromosStage1ForApk', Exec) {
     dependsOn tasks.named('auditSM1ForApk')
     dependsOn tasks.named('auditXYPromosCompleteForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v08031-swsh-promos-stage1.test.cjs', 'tests/v07602-galarian-gallery.test.cjs'
+    commandLine 'node', '--test', 'tests/v08031-swsh-promos-stage1.test.cjs', 'tests/v08032-swsh-promos-stage2.test.cjs', 'tests/v08033-swsh-promos-stage3.test.cjs', 'tests/v07602-galarian-gallery.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditSWSHPromosStage1ForApk')

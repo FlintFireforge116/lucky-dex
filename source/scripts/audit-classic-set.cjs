@@ -519,6 +519,12 @@ function runSmokes(cards,{data,core,opponents}){
       if(card.name==='Raihan'){own.lastKnockoutTurn=s.turnNumber-1;own.energyDiscard={Water:2};}
       if(card.name==='Sordward & Shielbert')own.discard.push({cardId:'swsh12tg-TG23',uid:'audit-sordward-trainer'});
     }
+    // Repeated Strike permits any number of discards; use a finite realistic
+    // fixture rather than exhausting the chooser cap on 108 synthetic Energy.
+    if(card.attacks?.[ix]?.effect?.rule==='swsh6RepeatedStrike'){
+      s.sides[side].active.energy={Grass:2,Colorless:1};
+      s.sides[side].bench[0].energy={Water:2};
+    }
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));
     if(!action){result.skipped++;result.skippedDetails.push({cardId:card.id,side,action:actionName});continue;}

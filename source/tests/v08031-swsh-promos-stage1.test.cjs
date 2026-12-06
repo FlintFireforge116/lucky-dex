@@ -28,8 +28,8 @@ const id=n=>'swshp-SWSH'+String(n).padStart(3,'0');
 const omitted=new Set(['id','setId','number','rarity','image','imageLarge','reprintOf']);
 const mechanics=c=>Object.fromEntries(Object.entries(c).filter(([k])=>!omitted.has(k)));
 test('SWSH stage 1 exact reprints, set registration, separate ownership and valid effects',()=>{
- assert.deepEqual(data.coverage().swshPromos,{total:304,enabled:19});
- const set=data.SETS.find(s=>s.id==='swshp');assert.equal(set.cardCount,19);assert.equal(set.mixedOnly,true);assert.equal(set.complete,false);
+ const coverage=data.coverage().swshPromos;assert.equal(coverage.total,304);assert.ok(coverage.enabled>=19);
+ const set=data.SETS.find(s=>s.id==='swshp');assert.equal(set.cardCount,coverage.enabled);assert.equal(set.mixedOnly,true);assert.equal(set.complete,coverage.enabled===coverage.total);
  for(const [n,original] of Object.entries(pairs)){
   const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible);assert.equal(c.reprintOf,original);assert.deepEqual(mechanics(c),mechanics(data.cardById(original)),c.id);assert.equal(c.image,'https://images.pokemontcg.io/swshp/SWSH'+String(n).padStart(3,'0')+'.png');
   for(const row of [{id:c.id.toUpperCase()},{id:'library:swshp:SWSH'+String(n).padStart(3,'0')},{setId:'swshp',localId:n}])assert.equal(data.projectOwnedCards([{...row,quantity:2}])[0]?.gameplayId,c.id);
@@ -37,7 +37,7 @@ test('SWSH stage 1 exact reprints, set registration, separate ownership and vali
  }
  for(const n of [223,229,266])assert.ok(data.cardById(id(n))?.battleEnabled);
  assert.ok(!data.projectOwnedCards([{setId:'swshp',number:'SWSH999',quantity:1}]).length);
- assert.equal(new Set(data.CARDS.filter(c=>c.setId==='swshp').map(c=>c.id)).size,19);
+ assert.equal(new Set(data.CARDS.filter(c=>c.setId==='swshp').map(c=>c.id)).size,coverage.enabled);
  assert.ok(data.validateDeck([...Array(3).fill(id(18)),...Array(2).fill(id(76))]).errors.some(e=>/Zacian V/.test(e)));
 });
 for(const side of ['player','opponent']){
