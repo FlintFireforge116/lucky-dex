@@ -30,7 +30,7 @@ test('23 source-checked SM promos, unique identity, valid effects and promo owne
  assert.ok(data.coverage().smPromos.enabled>=23);assert.equal(data.coverage().smPromos.total,251);
  assert.ok(data.SETS.some(s=>s.id==='smp'&&s.mixedOnly));assert.ok(builder.SET_IDS.includes('smp'));assert.ok(picker.rows.some(r=>r[0]==='smp'));
  for(const n of included){const c=data.cardById(id(n));assert.ok(c?.battleEnabled&&c.deckEligible&&c.image&&c.rarity==='Promo',id(n));for(const a of [...c.attacks,...c.abilities||[]])assert.deepEqual(fx.validateEffect(a.effect),[],id(n));const owned=data.projectOwnedCards([{id:'SMP-SM'+String(n).padStart(2,'0'),quantity:2}]);assert.equal(owned.length,1);assert.equal(owned[0].gameplayId,id(n));assert.equal(owned[0].quantity,2);}
- assert.equal(data.cardById(id(5)),null);assert.equal(data.projectOwnedCards([{setId:'SMP',number:'SM04',quantity:3}])[0].quantity,3);
+ assert.ok(data.cardById(id(5))?.battleEnabled,'Snorlax-GX enabled in Stage 16');assert.equal(data.projectOwnedCards([{setId:'SMP',number:'SM04',quantity:3}])[0].quantity,3);
 });
 test('reprint mechanics are inherited but collector ID and art are distinct',()=>{for(const [n,source] of [[9,'sm1-53'],[10,'sm1-17'],[12,'sm1-73'],[13,'sm1-113'],[14,'sm3-136'],[16,'sm1-89'],[17,'sm1-66'],[18,'sm2-20'],[19,'sm2-56'],[20,'sm2-76'],[21,'sm2-97'],[22,'sm1-9'],[24,'sm1-39']]){const a=data.cardById(id(n)),b=data.cardById(source);assert.equal(a.reprintOf,source);assert.deepEqual(a.attacks,b.attacks);assert.deepEqual(a.abilities,b.abilities);assert.notEqual(a.image,b.image);assert.equal(data.prizeValue(a),data.prizeValue(b));}});
 for(const side of ['player','opponent']){

@@ -623,8 +623,6 @@
       }
       return beginEffectChoice(state,side,attacker||state.sides[side].active,{...spec,trainerRef:action?.trainerRef||spec.trainerRef||null});
     },placeActiveDoll:ref=>{const ss=state.sides[side],i=ss.hand.indexOf(ref);if(ss.active||i<0||!data.cardById(ref.cardId)?.effect?.sm12Doll||!eternalZoneCanPlace(state,side,ref.cardId))return false;ss.hand.splice(i,1);ss.active=makePokemonSlot(ref.cardId,ss.turnCount,ref.uid);return true;},queuePrize:(which,amount=1)=>{const q=state.pendingPrizeClaims=state.pendingPrizeClaims||[];const owner=state.sides[which];if(owner?.prizes?.length)q.push({side:which,remaining:Math.min(Number(amount||1),owner.prizes.length)});},canCastOffShell:ref=>['swsh4-14','bw6-11','me1-17','me1-137'].includes(attacker?.cardId)&&pokemonOn(state.sides[side]).includes(attacker)&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById)&&emptyBenchSlots(state.sides[side]).length>0&&state.sides[side].deck.includes(ref)&&data.cardById(ref?.cardId)?.name==='Shedinja'&&data.cardById(ref.cardId)?.battleEnabled&&eternalZoneCanPlace(state,side,ref.cardId,true),castOffShell:(ref)=>{const ss=state.sides[side],source=attacker,idx=emptyBenchSlots(ss)[0];if(!['swsh4-14','bw6-11','me1-17','me1-137'].includes(source?.cardId)||!pokemonOn(ss).includes(source)||effects.abilitiesSuppressed(state,side,source,data.cardById)||idx==null||!ss.deck.includes(ref)||data.cardById(ref?.cardId)?.name!=='Shedinja'||!data.cardById(ref.cardId)?.battleEnabled||!eternalZoneCanPlace(state,side,ref.cardId,true))return false;ss.deck.splice(ss.deck.indexOf(ref),1);const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),idx);triggerAbilities(state,'benched',side,placed,{fromDeck:true});shuffle(state,ss.deck);state.log.push({type:'swsh4CastOffShell',side,cardId:ref.cardId});return true;},canPutInPlay:(ss,ref)=>eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId),benchCard:(ss,ref)=>{const slot=emptyBenchSlots(ss)[0];if(slot==null||!eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId))return null;const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),slot),targetSide=ss===state.sides.player?'player':'opponent';triggerAbilities(state,'benched',targetSide,placed,{fromDeck:true});return slot;},onEnergyAttached:(target,energyType,amount,sourceMeta)=>{if(state.format==='classic'&&energyType==='Water'&&['ex7-26','ex7-81'].includes(target?.cardId)){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,((target.cardId==='ex7-26'?20:10))));}const targetSide=pokemonOn(state.sides.player).includes(target)?'player':'opponent';
-      if(state.format==='classic'&&sourceMeta?.fromHand&&target?.cardId==='sm2-114'&&state.sides[targetSide]?.active===target&&
-         !effects.abilitiesSuppressed(state,targetSide,target,data.cardById))target.conditions={...(target.conditions||{}),sleep:true};
       for(let i=0;i<Number(amount||1);i++){
         const fromHand=!!sourceMeta?.fromHand;if(fromHand)sm11MarkLazyHowl(state,targetSide,target);
         triggerAbilities(state,'energyAttached',targetSide,target,{energyType,energyCardId:sourceMeta?.energyCardId,fromZone:!fromHand,fromHand});
@@ -722,6 +720,10 @@
   }
   function triggerAbilities(state,event,side,onlySource,eventData){
     const ss=state.sides[side],meta=eventData||{};
+    // Comatose reacts to physical hand Energy, not the generated Energy Zone.
+    if(state.format==='classic'&&event==='energyAttached'&&meta.fromHand&&onlySource&&ss.active===onlySource&&['sm2-114','smp-SM41'].includes(onlySource.cardId)&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById)&&!effects.statusIsPrevented(state,onlySource,data.cardById,'sleep')){
+      onlySource.conditions=onlySource.conditions||{};for(const k of ['sleep','confusion','paralysis'])delete onlySource.conditions[k];onlySource.conditions.sleep=true;
+    }
     if(state.format==='classic'&&event==='benched'&&state.activeSide===side&&onlySource&&ss.bench.includes(onlySource)&&data.cardById(onlySource.cardId)?.stage==='Basic'&&activeStadium(state,onlySource)?.cardId==='me1-127'&&!effects.effectiveTypes(state,side,onlySource,data.cardById).includes('Darkness')){
       onlySource.damage=Number(onlySource.damage||0)+20;onlySource.me1RuinsTurn=state.turnNumber;state.log.push({type:'stadiumDamage',side,cardId:onlySource.cardId,stadium:'me1-127',amount:20});
     }
@@ -3855,7 +3857,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(card.id==='xy8-141'&&Number(data.cardById(target.cardId)?.retreat||0)>=3){
         delete target.conditions?.confusion;state.log.push({type:'xy8HeavyBoots',side,targetUid:target.uid});
       }
-      if(state.format==='classic'&&target.cardId==='sm8-150'&&card.name?.includes('Fairy Charm')&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
+      if(state.format==='classic'&&['sm8-150','smp-SM152'].includes(target.cardId)&&card.name?.includes('Fairy Charm')&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
         beginEffectChoice(state,side,target,{kind:'option',side:'self',options:['Do not use Charmed Charm','Confuse opposing Active'],effect:{type:'sm7Rule',rule:'sm8CharmedCharm'},resume:'trainer'});return;
       }
       const ctx=effectContext(state,side,action,target);effects.applyEffect(card.onAttach,ctx);effects.applyPersistentEvent(card.effect,'onAttach',ctx);if(['sv4-159','sv5-140'].includes(card.id))effects.applyContinuousRules(state,data.cardById);resolveKnockOut(state,null);return;}
