@@ -1,0 +1,5 @@
+# Scarlet & Violet Black Star Promos — Stage 1 (0.69.1043)
+
+100 exact reprints enabled with independent print IDs, artwork, ownership projection and mixed-set deck pools. Verified against PokemonTCG/pokemon-tcg-data commit 90f27d0e14cefe48ccb2b8922a7a356b2fcf0072: cards/en/svp.json (165 entries) and the 16 Scarlet & Violet expansion files. Matched name, type, subtypes, HP, evolution, attacks and costs/damage/text, abilities and text, weakness, resistance, retreat, rules. The 165 denominator is the pinned snapshot, not a claim that the complete physical promo catalogue ends there.
+
+Five matching reprints deferred due to card-ID-specific engine dispatch: 38 Togekiss, 97 Flutter Mane, 117 Froslass, 126 Palafin ex, 134 Crabominable. Remaining 60 entries in the pinned snapshot need individual matching or implementation. No change to V-UNION deck generation, booster-pool TODO, or other existing engine behavior. SVP standalone deck generation remains gated until appropriate support is available.
