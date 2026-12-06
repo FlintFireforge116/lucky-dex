@@ -2040,7 +2040,7 @@
     // Dragalge Poison Barrier: a Poisoned Active cannot retreat while an
     // opponent's unsuppressed Dragalge is anywhere in play.
     const xy2PoisonBarrier=state.format==='classic'&&!!s.active?.conditions?.poison&&
-      pokemonOn(foe).some(p=>p.cardId==='xy2-71'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
+      pokemonOn(foe).some(p=>['xy2-71','xyp-XY10'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
     // bw8:block — Snorlax Block and Spiritomb Cursed Whirlpool are continuous Active-only retreat locks.
     const sm12Strangle=state.format==='classic'&&Object.values(s.active?.conditions||{}).some(Boolean)&&pokemonOn(foe).some(p=>p.cardId==='sm12-11'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
     const wpGuard=state.format==='classic'&&foe.active?.cardId==='basep-49'&&!Object.values(foe.active.conditions||{}).some(Boolean)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById);
