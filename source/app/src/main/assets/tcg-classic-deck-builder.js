@@ -129,8 +129,8 @@ const allowedInSetPool=(card,sets)=>!!card&&(sets.includes(card.setId)||isDiscov
 function specialCosts(_cards){return {D:0,M:0};} // Basic Darkness/Metal satisfies typed attack costs; Special Energy is optional.
 
 function classicCardName(name){return String(name||'').replace(/^Imposter Professor Oak$/,'Impostor Professor Oak').replace(/[’]/g,"'").replace(/^Boss's Orders \([^)]*\)$/,"Boss's Orders").replace(/\s+(?=[♀♂])/g,'').replace(/\s*δ\s*$/u,'').trim();}
-function classicEvolutionMatches(baseName,parentName){const a=classicCardName(baseName),p=classicCardName(parentName);return a===p||(p==='Burmy'&&/^Burmy (?:Plant|Sandy|Trash) Cloak$/.test(a));}
-function parentKeys(baseName){const n=classicCardName(baseName);return /^Burmy (?:Plant|Sandy|Trash) Cloak$/.test(n)?[n,'Burmy']:[n];}
+function classicEvolutionMatches(baseName,parentName){const a=classicCardName(baseName),p=classicCardName(parentName);return a===p||(p==='Eevee'&&a==='Eevee-GX')||(p==='Burmy'&&/^Burmy (?:Plant|Sandy|Trash) Cloak$/.test(a));}
+function parentKeys(baseName){const n=classicCardName(baseName);return n==='Eevee-GX'?[n,'Eevee']:/^Burmy (?:Plant|Sandy|Trash) Cloak$/.test(n)?[n,'Burmy']:[n];}
 // A Fossil printed as a playable Trainer is an evolution prerequisite, not
 // a generic Item or a disposable 30th card. Clefairy Doll also uses the
 // playFossil engine path, but must NOT be mistaken for an evolution Fossil.

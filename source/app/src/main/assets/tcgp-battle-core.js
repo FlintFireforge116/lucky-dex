@@ -450,6 +450,7 @@
       const evolvesName=asName?.name||base?.name;if((state.format==='classic'?!classicEvolutionMatches(evolvesName,evo.evolvesFrom):evolvesName!==evo.evolvesFrom))return false;
       const fighterRoar=state.format==='classic'&&base?.abilities?.some(a=>a.effect?.rule==='sm12FighterRoar')&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!!(data.cardById(dialga?.cardId)?.pokemonGX||data.cardById(dialga?.cardId)?.pokemonEx||data.cardById(dialga?.cardId)?.pokemonEX);
       const firstTurn=s.turnCount<=1,sameTurn=Number(slot.playedOnSideTurn)>=Number(s.turnCount);
+      if(base?.name==='Eevee-GX'&&(firstTurn||sameTurn||effects.isActionLocked(state,side,'Ability',data.cardById)))return false;
       // Flashfire Caterpie and Metapod: their own Adaptive Evolution ability
       // permits both first-turn evolution and evolving on the turn played.
       // Ability suppression removes the permission, without overriding any
@@ -1815,7 +1816,7 @@
       s.hand.forEach((ref,handIndex)=>{
         const card = data.cardById(ref.cardId);
         const swelling=state.format==='classic'&&["sv2-71","sv4pt5-137"].includes(card?.id)&&s.prizes.length>foe.prizes.length&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand');
-        const elusive=state.format==='classic'&&card?.id==='swsh4-3'&&s.hand.length===1&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand');
+        const elusive=state.format==='classic'&&['swsh4-3','smp-SM197'].includes(card?.id)&&s.hand.length===1&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand');
         const emergencyRotation=state.format==='classic'&&card?.id==='sv7-101'&&pokemonOn(foe).some(p=>data.cardById(p.cardId)?.stage==='Stage 2')&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand')&&!(s.sv7EmergencyRotationUsed?.turn===state.turnNumber&&s.sv7EmergencyRotationUsed.uids.includes(ref.uid));
         const excitedDive=state.format==='classic'&&['me6-88','me6-124'].includes(card?.id)&&!(s.me6ExcitedDiveUsed?.turn===state.turnNumber&&s.me6ExcitedDiveUsed.uids.includes(ref.uid))&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.megaEvolutionEx&&effects.effectiveTypes(state,side,p,data.cardById).includes('Colorless'))&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand');
         if (card && card.kind === 'pokemon' && (card.stage === 'Basic'||excitedDive||elusive||swelling||emergencyRotation||snap99LegendCall(ref,state)&&!effects.isActionLocked(state,side,'Ability',data.cardById)&&!effects.abilitiesSuppressed(state,side,ref,data.cardById,'hand')) && card.battleEnabled&&eternalZoneCanPlace(state,side,card.id)){
@@ -4601,7 +4602,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         s.sv7EmergencyRotationUsed.uids.push(ref.uid);
         state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Emergency Rotation',fromHand:true});
       }
-      if(state.format==='classic'&&ref.cardId==='swsh4-3'){
+      if(state.format==='classic'&&['swsh4-3','smp-SM197'].includes(ref.cardId)){
         state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Elusive Master',fromHand:true});
         for(let i=0;i<3;i++)drawCard(s);
       }
@@ -4675,6 +4676,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         ['xy10-25','xy10-117','xy10-125'].includes(target.cardId)&&
         !effects.abilitiesSuppressed(state,side,target,data.cardById);
       const dp2SlakothWasAsleep=target.cardId==='dp2-99'&&!!target.conditions?.sleep;
+      if(state.format==='classic'&&data.cardById(target.cardId)?.name==='Eevee-GX'&&effects.evolutionRule(state,side,target,'evolutionAsName',data.cardById)?.name==='Eevee'&&!effects.healingIsBlocked(state,target,data.cardById)){const healed=Number(target.damage||0);target.damage=0;state.log.push({type:'ability',side,cardId:target.cardId,ability:'Ascension DNA',healed});}
       target.cardId = ref.cardId;
       target.stack.push(ref.cardId);
       if(ref.cardId==='dp2-68')target.dp2EvolvedFromSleep=dp2SlakothWasAsleep;
