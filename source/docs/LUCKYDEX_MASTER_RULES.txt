@@ -7425,3 +7425,9 @@ v0.69.1006 — XY promo stage 11: active Ditto may borrow opposing Active attack
 
 === v0.69.1037 — Sword & Shield Black Star Promos stage 7 ===
 255/304 printed promos playable, mixed-only. 59 added using existing shared mechanics and independent print identities. V-UNION and remaining specialized effects deferred. See docs/SWSH_PROMOS_STAGE7_v0.69.1037.md.
+
+=== v0.69.1038 — Sword & Shield Black Star Promos stage 8 ===
+272/304 printed promos playable, mixed-only. 17 additional prints; Champions Festival adapted to one Active and three Benched as in earlier promos. Hisuian Basculin can use Submerge Silently only on the second player’s first turn. See docs/SWSH_PROMOS_STAGE8_v0.69.1038.md.
+
+=== v0.69.1039 — Sword & Shield Black Star Promos stage 9 ===
+280/304 printed promos playable, mixed-only. All eight remaining individual cards implemented. V-UNION four-piece assembly remains deferred. Ice Bonus pays from hand; Flight Up and Tail Charge recover actual discarded Energy to one recipient (Flight Up Bench only; Tail Charge Lightning only), not fresh Energy Zone. Twinkle Gathering counts distinct effective board Pokémon types and searches the physical deck. Lost Hack moves a chosen opposing Special Energy into Lost Zone. Teapot triggers on active damage from an opposing attack even on KO. Zacian LV.X inherits prior-level attacks, with Bladed Armament ignoring defender effects but not Weakness or Resistance. Greninja Star and Radiant Eevee retain their deck-wide single-copy restrictions. Keep McDonald's hotfix and Lusamine booster TODO.

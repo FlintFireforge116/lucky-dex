@@ -2344,6 +2344,7 @@
       for(const entry of attackOptions(state,side)){
         const {cardId:attackCardId,attackIndex,attack}=entry;
         if(!openingAttackAllowed(state,side,s.active,attack))continue;
+        if(state.format==='classic'&&attackCardId==='swshp-SWSH273'&&attack.name==='Submerge Silently'&&(state.firstSide===side||s.turnCount!==1))continue;
         if(state.format==='classic'&&attackCardId==='sv6-10'&&attack.name==='Slowing Perfume'&&(state.firstSide===side||s.turnCount!==1))continue;
         if(state.format==='classic'&&['sv6-94','sv6-197'].includes(attackCardId)&&attack.name==='Scream'&&(state.firstSide===side||s.turnCount!==1))continue;
         if(attack.name==='Cold Snap'&&s.sm12ColdSnapTurn===s.turnCount-1)continue;
@@ -5233,7 +5234,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(state.format==='classic'&&activeToolsOf(state,attacker).some(r=>r.cardId==='neo4-101'))result.damageRules={...(result.damageRules||{}),ignoreResistance:true};
       // Platinum Rampardos Iron Skull: attacks bypass resistance and defending effects.
       if(state.format==='classic'&&attacker.cardId==='pl1-13'&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))result.damageRules={...(result.damageRules||{}),ignoreResistance:true,ignoreEffects:true};
-      if(state.format==='classic'&&attackerCard.abilities?.some(a=>['Azure Seas','Despotic Fang'].includes(a.name)&&a.effect?.type==='damageRule')&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))result.damageRules={...(result.damageRules||{}),ignoreEffects:true};
+      if(state.format==='classic'&&attackerCard.abilities?.some(a=>['Azure Seas','Despotic Fang','Bladed Armament'].includes(a.name)&&a.effect?.type==='damageRule')&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))result.damageRules={...(result.damageRules||{}),ignoreEffects:true};
       if(attack.lentalSnore&&foe.active?.conditions?.sleep){result.damage=Number(result.damage||0)+100;delete foe.active.conditions.sleep;state.log.push({type:'lentalSnore',side,bonus:100});}
       const repeatEffect=(result.pendingEffects||[]).find(e=>e?.type==='repeatAttack');
       if(repeatEffect)state.pendingRepeatAttack={side,sourceUid:attacker.uid,attackName:attack.name,amount:Number(repeatEffect.secondDamage||0)};

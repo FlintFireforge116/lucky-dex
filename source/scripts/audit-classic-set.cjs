@@ -346,6 +346,8 @@ function runSmokes(cards,{data,core,opponents}){
     }
     if(fixtureCard.id==='sv6-159'){const own=s.sides[side];own.bench[0].cardId='sv6-25';own.bench[0].stack=['sv6-25'];own.discard.push({cardId:'sv6-40',uid:'audit-ogre-mask'});}
     if(fixtureCard.id==='sv6-163')s.sides[side].hand.push(...[1,2,3].map(i=>({cardId:'sv6-1',uid:'audit-box-pay'+i})));
+    if(card.id==='swshp-SWSH273'&&ix===0){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;s.sides[s.firstSide].turnCount=1;}
+    if(card.id==='swshp-SWSH129'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(fixtureCard.id==='sv6-10'&&ix===0){s.firstSide=side==='player'?'opponent':'player';s.turnNumber=2;s.sides[side].turnCount=1;}
     if(fixtureCard.setId==='sv6'&&fixtureCard.name==='Lucian')s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'sv6-1',uid:'audit-lucian-hand'});
     if(fixtureCard.setId==='sv6'&&fixtureCard.name==='Love Ball')s.sides[side].deck.unshift({cardId:'dp1-17',uid:'audit-love-ball-match'});
