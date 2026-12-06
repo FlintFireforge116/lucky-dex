@@ -23,7 +23,7 @@ function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result
 const id=n=>'bwp-BW'+String(n).padStart(n===4||n===5?3:2,'0');
 const xy=[127,128,129,130,144,145,146,147];
 test('BW coverage and mixed-only XY reprints retain print identity',()=>{
- assert.equal(data.coverage().bwPromos.total,99);assert.ok(data.coverage().bwPromos.enabled>=98);assert.equal(data.cardById(id(95)).battleEnabled,false);assert.equal(data.cardById(id(95)).deckEligible,false);
+ assert.equal(data.coverage().bwPromos.total,99);assert.equal(data.coverage().bwPromos.enabled,99);assert.equal(data.cardById(id(95)).battleEnabled,true);assert.equal(data.cardById(id(95)).deckEligible,true);
  assert.equal(data.SETS.find(s=>s.id==='xyp').mixedOnly,true);
  for(const n of [19,56,67,76,84]){const c=data.cardById(id(n));assert.ok(c.battleEnabled&&c.deckEligible&&c.image.includes(c.number));for(const a of [...c.attacks,...c.abilities])assert.deepEqual(fx.validateEffect(a.effect),[],c.id);}
  for(const n of xy){const c=data.cardById('xyp-XY'+n),o=data.cardById(c.reprintOf);assert.ok(c.battleEnabled&&c.deckEligible&&o.battleEnabled);assert.notEqual(c.image,o.image);assert.deepEqual(c.attacks,o.attacks);assert.deepEqual(c.abilities,o.abilities);}

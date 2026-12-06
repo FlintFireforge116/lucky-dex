@@ -23,7 +23,7 @@ function flip(s,us,result){us.sm12WillTurn=s.turnNumber;us.sm12WillResult=result
 const id=n=>'bwp-BW'+String(n).padStart(n===4||n===5?3:2,'0');
 const cards=data.CARDS.filter(c=>c.setId==='bwp'&&c.reprintOf&&!c.reprintOf.startsWith('bwp-'));
 test('49 issued BW promos preserve original mechanics and independent identity',()=>{
- const set=data.SETS.find(s=>s.id==='bwp');assert.equal(set.complete,false);assert.equal(set.mixedOnly,true);assert.equal(set.printedTotal,99);assert.ok(cards.length>=49);assert.ok(data.coverage().bwPromos.enabled>=49);
+ const set=data.SETS.find(s=>s.id==='bwp');assert.equal(set.complete,true);assert.equal(set.mixedOnly,true);assert.equal(set.printedTotal,99);assert.ok(cards.length>=49);assert.ok(data.coverage().bwPromos.enabled>=49);
  assert.ok(!data.cardById(id(77))&&!data.cardById(id(78)));assert.equal(data.cardById(id(4)).number,'BW004');assert.equal(data.cardById(id(5)).number,'BW005');
  for(const c of cards){const original=data.cardById(c.reprintOf);assert.ok(c.battleEnabled&&c.deckEligible&&original?.battleEnabled,c.id);assert.notEqual(c.id,original.id);assert.notEqual(c.image,original.image);assert.equal(c.name,original.name);for(const key of ['attacks','abilities','effect','stage','hp','types','weakness','resistance','retreat','prizeCards','pokemonEX','teamPlasma','deckMeta'])assert.deepEqual(c[key],original[key],c.id+' '+key);for(const a of [...(c.attacks||[]),...(c.abilities||[]),...(c.effect?[c]:[])])assert.deepEqual(fx.validateEffect(a.effect),[],c.id);}
 });
