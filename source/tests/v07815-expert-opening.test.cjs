@@ -100,3 +100,22 @@ test('Expert weak-pressure rescue accepts a material payoff without sacrificing 
  // Not a blanket permission to sacrifice early readiness on healthy decks.
  assert.equal(O.preferTierRoster('Expert',{...first,prizeAdjustedPeakPressure:46},better),false);
 });
+
+// 1045 CI: both selected and alternative Charizard ex prints had the same
+// 39.55 prize-adjusted pressure. A different art is not a new rescue core.
+test('Expert pressure rescue excludes all named-core artwork variants, not support cards',()=>{
+ const a=C.cardById('sv3pt5-6'),b=C.cardById('sv3pt5-199');
+ assert.equal(a.name,b.name);
+ const exclusions=O.expertPressureExclusions({selectionReport:{anchorId:a.id},archetypeKey:B.archetypeKey(a)},{selectionReport:{anchorId:b.id},archetypeKey:B.archetypeKey(b)});
+ for(const card of C.CARDS.filter(c=>c.kind==='pokemon'&&c.name===a.name))assert.ok(exclusions.includes(B.archetypeKey(card)),card.id);
+ assert.ok(exclusions.includes(B.archetypeKey(C.cardById('svp-161'))));
+ assert.ok(!exclusions.includes(B.archetypeKey(C.cardById('base1-4'))));
+ assert.ok(!exclusions.includes(B.archetypeKey(C.cardById('base1-46'))));
+});
+test('Expert rescue can compare against the previous mature pool after SV promos complete',()=>{
+ assert.equal(C.SETS.find(s=>s.id==='svp').complete,true);
+ const pool=O.expertPromoComparisonPool(O.SETS);
+ assert.deepEqual(pool,O.SETS.filter(id=>id!=='svp'));
+ assert.ok(O.SETS.includes('svp'));
+ assert.equal(O.expertPromoComparisonPool(['sv1','svp']),null);
+});

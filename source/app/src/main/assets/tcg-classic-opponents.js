@@ -149,6 +149,22 @@
    const selected=preferTierRoster('Expert',first,alternative)?alternative:first;
    return selected.prizeAdjustedPeakPressure<EXPERT_PRESSURE_TARGET;
  }
+ // Only pressure-rescue candidates diversify by name. Regular generation
+ // keeps print-level variety and users can still select any legal artwork.
+ function expertPressureExclusions(...rosters){
+   const names=new Set(rosters.map(r=>classic.cardById(r?.selectionReport?.anchorId)?.name).filter(Boolean));
+   return [...new Set([...rosters.map(r=>r?.archetypeKey).filter(Boolean),...classic.CARDS.filter(c=>c.kind==='pokemon'&&names.has(c.name)).map(builder.archetypeKey)])];
+ }
+ function expertPromoComparisonPool(sets){
+   // Promos are still legal support and initial candidates. For a weak broad
+   // roster, try a main-catalogue comparison without the newest mixed-only
+   // Black Star set, even when it has just become complete. This avoids
+   // changing the rescue path merely because a collection completion flag flips.
+   const promos=sets.filter(id=>classic.SETS.some(s=>s.id===id&&s.mixedOnly&&/Black Star Promos/i.test(s.name)));
+   const held=promos[promos.length-1];
+   const reduced=held?sets.filter(id=>id!==held):[];
+   return reduced.length>=20?reduced:null;
+ }
  function preferExpertPressureCandidate(first,current,candidate){
    if(!candidate||!preferTierRoster('Expert',first,candidate))return false;
    const selected=preferTierRoster('Expert',first,current)?current:first;
@@ -280,10 +296,16 @@
        const broad=SETS.every(id=>result.sets.includes(id));
        if(broad&&!result.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any'&&needsExpertPressureSearch(first,second)){
          const excluded=[result.archetypeKey,alternative.archetypeKey].filter(Boolean);
+         const familyExcluded=expertPressureExclusions(result,alternative);
+         const promoComparison=expertPromoComparisonPool(diverseBase);
          const trials=[...cohorts.slice(tried).map(sets=>()=>candidate(sets,104729)),
-           ()=>candidate(diverseBase,209459,excluded),
-           ()=>candidate(cohorts[0]||diverseBase,314159,excluded),
-           ()=>candidate(cohorts[cohorts.length-1]||diverseBase,419431,excluded)];
+           // Retain established seed paths, then explore genuinely different
+           // named cores rather than repeatedly selecting alternate prints.
+           ...(promoComparison?[()=>candidate(promoComparison,104729)]:[]),
+           ()=>candidate(diverseBase,209459,familyExcluded),
+           ()=>candidate(cohorts[0]||diverseBase,314159,familyExcluded),
+           ()=>candidate(cohorts[cohorts.length-1]||diverseBase,419431,familyExcluded),
+           ()=>candidate(diverseBase,209459,excluded)];
          const best=improveExpertPressure(first,{deck:alternative,strength:second},trials);
          alternative=best.deck;second=best.strength;
        }
@@ -411,5 +433,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster};
 });
