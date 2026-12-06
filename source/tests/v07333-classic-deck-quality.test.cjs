@@ -181,8 +181,8 @@ test('Detective Pikachu mixed-set owned decks and CPU remain legal in both style
 });
 test('partial SWSH promos retain exact prerequisites, reject standalone drafts, and build legal mixed Gallery decks',()=>{
  const sets=['swsh12pt5gg','swshp'],promo=ownedFor('swshp'),owned=sets.flatMap(ownedFor),cpu=require('../app/src/main/assets/tcg-classic-opponents.js');
- assert.deepEqual(promo.map(c=>c.gameplayId).sort(),['swshp-SWSH223','swshp-SWSH229','swshp-SWSH266']);
- assert.equal(classic.CARDS.filter(c=>c.setId==='swshp').length,3,'revisit this explicit mixed-only audit when the promo catalogue expands');
+ for(const id of ['swshp-SWSH223','swshp-SWSH229','swshp-SWSH266'])assert.ok(promo.some(c=>c.gameplayId===id),id);
+ assert.equal(promo.length,classic.SETS.find(s=>s.id==='swshp').cardCount,'all enabled promos visible to builder');
  for(const style of ['competitive','random']){
   assert.equal(builder.buildDeck(promo,{sets:['swshp'],style,types:['Psychic'],randomSeed:3}).ok,false);
   for(const [suffix,parents] of [['GG44',['swshp-SWSH223','swshp-SWSH229']],['GG45',['swshp-SWSH266']],['GG46',['swshp-SWSH266']]]){
@@ -194,7 +194,7 @@ test('partial SWSH promos retain exact prerequisites, reject standalone drafts, 
   }
  }
  assert.equal(cpu.generate({sets:['swshp'],type:'Psychic',seed:42}).ok,false);
- // All three available promo prerequisites are two-Prize Pokémon V.
+ // The three Gallery evolution prerequisites are two-Prize Pokémon V.
  // Beginner and Intermediate must exclude them. Exercise the V evolution
  // path explicitly with an upper-tier opponent.
  for(const difficulty of ['Beginner','Intermediate','Advanced','Expert']){
@@ -203,7 +203,7 @@ test('partial SWSH promos retain exact prerequisites, reject standalone drafts, 
   assert.equal(result.deckDifficulty,difficulty);
   assert.ok(cpu.deckMatchesDifficulty(result.cards,difficulty));
   assert.ok(result.cards.every(id=>sets.includes(classic.cardById(id).setId)));
-  if(['Beginner','Intermediate'].includes(difficulty))assert.ok(!result.cards.some(id=>id.startsWith('swshp-')));
+  if(['Beginner','Intermediate'].includes(difficulty))assert.ok(!result.cards.some(id=>id.startsWith('swshp-')&&classic.prizeValue(classic.cardById(id))>1));
   if(['Advanced','Expert'].includes(difficulty)){
    assert.ok(result.cards.some(id=>id.startsWith('swshp-')),difficulty+' exercises the mixed promo pool');
    assert.ok(result.cards.some(id=>['swsh12pt5gg-GG44','swsh12pt5gg-GG45','swsh12pt5gg-GG46'].includes(id)),difficulty+' exercises a Gallery evolution');
