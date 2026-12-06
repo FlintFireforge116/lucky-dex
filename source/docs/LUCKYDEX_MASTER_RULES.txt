@@ -7437,3 +7437,5 @@ v0.69.1006 — XY promo stage 11: active Ditto may borrow opposing Active attack
 
 === v0.69.1041 — Sword & Shield Black Star Promos stage 11 ===
 300/304 playable; Mewtwo and both Morpeko V-UNION quartets. Professor Oak synergy tested for both sides. Morpeko draws toward ten subject to locked eight-card Classic cap. Burst Wheel counts physical Energy cards. Alternate Morpeko quartets share once-per-game by name; mixed-art assembly not yet supported. Greninja Item immunity and automatic deck generation deferred.
+
+SWSH Promos Stage 12 (0.69.1042): 304/304 printed promo IDs enabled. Greninja V-UNION has typed Union Gain, Aqua Edge 130, Twister Shuriken 100 to each opposing Bench, Waterfall Blind 180 and retreat lock. Ninja Body protects only this Pokémon from opposing Item effects, not Supporters or own Items; Antidote Jutsu prevents Poison; Feel the Way reveals opposing hand once per turn. Ability suppression applies. All five V-UNION families retain four-piece assembly, once per named V-UNION, 3 prizes, mixed-only catalogue. Automatic generation and mixed-art Morpeko remain follow-up. Preserve Lusamine TODO.

@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8041
-        versionName '0.69.1041'
+        versionCode 8042
+        versionName '0.69.1042'
     }
 
     signingConfigs {
@@ -2459,7 +2459,7 @@ tasks.register('auditSWSHPromosStage1ForApk', Exec) {
     dependsOn tasks.named('auditSM1ForApk')
     dependsOn tasks.named('auditXYPromosCompleteForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v08031-swsh-promos-stage1.test.cjs', 'tests/v08032-swsh-promos-stage2.test.cjs', 'tests/v08033-swsh-promos-stage3.test.cjs', 'tests/v08034-swsh-promos-stage4.test.cjs', 'tests/v08035-swsh-promos-stage5.test.cjs', 'tests/v08036-swsh-promos-stage6.test.cjs', 'tests/v08037-swsh-promos-stage7.test.cjs', 'tests/v08038-swsh-promos-stage8.test.cjs', 'tests/v08039-swsh-promos-stage9.test.cjs', 'tests/v08040-swsh-promos-stage10.test.cjs', 'tests/v08041-swsh-promos-stage11.test.cjs', 'tests/v07602-galarian-gallery.test.cjs'
+    commandLine 'node', '--test', 'tests/v08031-swsh-promos-stage1.test.cjs', 'tests/v08032-swsh-promos-stage2.test.cjs', 'tests/v08033-swsh-promos-stage3.test.cjs', 'tests/v08034-swsh-promos-stage4.test.cjs', 'tests/v08035-swsh-promos-stage5.test.cjs', 'tests/v08036-swsh-promos-stage6.test.cjs', 'tests/v08037-swsh-promos-stage7.test.cjs', 'tests/v08038-swsh-promos-stage8.test.cjs', 'tests/v08039-swsh-promos-stage9.test.cjs', 'tests/v08040-swsh-promos-stage10.test.cjs', 'tests/v08041-swsh-promos-stage11.test.cjs', 'tests/v08042-swsh-promos-stage12.test.cjs', 'tests/v07602-galarian-gallery.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditSWSHPromosStage1ForApk')

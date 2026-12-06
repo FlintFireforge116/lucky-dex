@@ -836,9 +836,13 @@
   function snap99CanEnterActive(state,board,p){if(state?.format!=='classic'||p?.cardId!=='SNAP99-149'||!newMoonLookup)return true;const side=state.sides.player===board?'player':'opponent';return abilitiesSuppressed(state,side,p,newMoonLookup)||activeStadium(state,p,newMoonLookup)?.cardId==='SNAP99-whirlpool';}
   function snap99SwitchBlocked(board,state){if(state?.format!=='classic'||board.active?.cardId!=='SNAP99-115'||!newMoonLookup)return false;const side=state.sides.player===board?'player':'opponent';return !abilitiesSuppressed(state,side,board.active,newMoonLookup);}
   function switchPokemon(side,benchIndex,state){if(snap99SwitchBlocked(side,state)){state.log.push({type:'snap99SwitchPrevented',side:state.sides.player===side?'player':'opponent',reason:'Parental Ignorance'});return false;}const index=side.bench.findIndex(s=>s&&Number(s.benchSlot)===Number(benchIndex));if(index<0||!side.active||!snap99CanEnterActive(state,side,side.bench[index]))return false;const incoming=side.bench[index],outgoing=side.active;outgoing.benchSlot=Number(incoming.benchSlot);incoming.benchSlot=null;incoming.movedToActiveTurn=state?.turnNumber;outgoing.xy8DragonDance=false;side.bench[index]=outgoing;side.active=incoming;clearTemporaryEffects(state,outgoing);spikemuthSwitch(state,side,outgoing);snap99WaterfallEntry(state,side);return true;}
+  function ninjaBodyProtects(ctx,slot,trainer=ctx.cardById((ctx.trainerRef||ctx.action?.trainerRef)?.cardId)){
+    return !!(ctx.state?.format==='classic'&&!ctx.isAttack&&!ctx.isAbility&&!ctx.isStadium&&trainer?.trainerType==='Item'&&slot&&pokemonOn(other(ctx)).includes(slot)&&ctx.cardById(slot.cardId)?.abilities?.some(a=>a.name==='Ninja Body'&&a.effect?.itemOnly)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById));
+  }
   function sm8TrainerProtected(ctx,slot,trainer){
     if(!slot||!trainer||!['Item','Supporter'].includes(trainer.trainerType))return false;
     const board=other(ctx);if(!pokemonOn(board).includes(slot))return false;
+    if(ninjaBodyProtects(ctx,slot,trainer))return true;
     if(trainer.trainerType==='Supporter'&&slot.cardId==='me3-69'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(trainer.trainerType==='Supporter'&&board.active?.cardId==='sv7-76'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,board.active,ctx.cardById))return true;
     if(['sv10-65','sv10-210','sv6pt5-45','sv6pt5-77'].includes(slot.cardId)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
@@ -27856,6 +27860,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       case 'searchRandomBasic':case 'search':{const ss=own(ctx),source=ss[effect.source||'deck'];for(let i=0;i<effect.amount&&ss.hand.length<10;i++){const candidates=source.map((r,index)=>({r,index})).filter(({r})=>matchesFilter(ctx.cardById(r.cardId),effect.type==='searchRandomBasic'?{kind:'pokemon',stage:'Basic'}:effect.filter));if(!candidates.length)break;const hit=candidates[Math.floor(ctx.random(ctx.state)*candidates.length)];const [found]=source.splice(hit.index,1);ss.hand.push(found);log({type:'search',cardId:found.cardId});}if((effect.source||'deck')==='deck'&&ctx.shuffle)ctx.shuffle(ctx.state,ss.deck);break;}
       case 'switch':{
         const a=ctx.action||{},side=effect.side==='opponent'?other(ctx):own(ctx);
+        if(effect.side==='opponent'&&ninjaBodyProtects(ctx,side.active))break;
         if(snap99SwitchBlocked(side,ctx.state)||effect.requireActiveType&&(!side.active||!effectiveTypes(ctx.state,effect.side==='opponent'?ctx.foeSide:ctx.side,side.active,ctx.cardById).includes(effect.requireActiveType)))break;
         const index=effect.source?ctx.attacker?.benchSlot:(a.choiceBenchIndex??a.effectBenchIndex??a.benchIndex);
         // A switch nested inside a printed optional action (e.g. Spoink Bounce)
@@ -31696,9 +31701,9 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   function targetChoices(selector,ctx){
     const ownSide=own(ctx),foe=other(ctx);const bench=(ss,prefix)=>ss.bench.filter(Boolean).map(s=>({target:prefix+'bench',benchIndex:Number(s.benchSlot)}));
     if(selector==='selfBench')return bench(ownSide,'');
-    if(selector==='opponentBench')return bench(foe,'opponent').map(a=>({...a,target:'opponentBench'}));
+    if(selector==='opponentBench')return bench(foe,'opponent').filter(a=>!ninjaBodyProtects(ctx,foe.bench.find(p=>Number(p.benchSlot)===a.benchIndex))).map(a=>({...a,target:'opponentBench'}));
     if(selector==='selfPokemon')return [...(ownSide.active?[{target:'active'}]:[]),...bench(ownSide,'')];
-    if(selector==='opponentPokemon')return [...(foe.active?[{target:'opponentActive'}]:[]),...bench(foe,'opponent').map(a=>({...a,target:'opponentBench'}))];
+    if(selector==='opponentPokemon')return [...(foe.active&&!ninjaBodyProtects(ctx,foe.active)?[{target:'opponentActive'}]:[]),...bench(foe,'opponent').filter(a=>!ninjaBodyProtects(ctx,foe.bench.find(p=>Number(p.benchSlot)===a.benchIndex))).map(a=>({...a,target:'opponentBench'}))];
     return [{}];
   }
   function choicesForEffect(effect,ctx){
