@@ -7410,3 +7410,5 @@ Reject a selected evolution family whose required Energy exceeds the configured 
 
 === v0.69.1003 — XY Black Star Promos stage 8 ===
 171/216 playable; 20 added, including three same-set alternate prints. Poison Barrier applies from anywhere in play, Clear Humming protects friendly Colorless only, both respect Ability suppression. Hoopa-EX's Scoundrel Ring searches historical Pokémon-EX only and excludes Hoopa-EX. Gallade's Assault Sword requires no attached Basic or Special Energy. Stoke and Stormy Seas reuse the Energy Zone adaptation. Preserve 1002's BREAK and Energy-plan recovery checks; mixed-only, Champions Festival still gated.
+
+XY promos stage 9 (0.69.1004): 190/216 enabled. Preserve historical EX-only Diamond Force, BREAK-specific Devour Light, optional Mist Concealment, and printed hand-only Energy interactions. Remaining prints deferred.
