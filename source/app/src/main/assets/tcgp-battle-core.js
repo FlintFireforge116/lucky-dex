@@ -1451,7 +1451,7 @@
       if(required&&c?.battleEnabled&&current.attacks?.some(a=>a.name===required))for(const [attackIndex,attack] of (c.attacks||[]).entries())out.push({cardId:c.id,attackIndex,attack,borrowed:true});
     }
     // SM11 Perfection: borrow printed attacks of friendly Benched or discarded EX/GX.
-    if(state.format==='classic'&&['sm11-71','sm11-222','sm11-242'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+    if(state.format==='classic'&&['sm11-71','sm11-222','sm11-242'].includes(data.cardById(slot.cardId)?.reprintOf||slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
       for(const ref of [...state.sides[side].bench,...state.sides[side].discard]){const c=data.cardById(ref.cardId);if(!c?.battleEnabled||!effects.matchesFilter(c,{isExOrGX:true}))continue;
         for(const [attackIndex,attack] of (c.attacks||[]).entries()){const key=c.id+':'+attackIndex;if(seen.has(key))continue;seen.add(key);out.push({cardId:c.id,attackIndex,attack,borrowed:true});}}
@@ -4616,7 +4616,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       triggerAbilities(state,'benched',side,placed,{fromHand:true});triggerAbilities(state,'opponentBenched',foeSide,null,{target:placed,fromHand:true,sourceSide:side});if(state.format==='classic')triggerAbilities(state,'opponentBenched',side,null,{target:placed,fromHand:true,sourceSide:side});
       if(state.format==='classic'&&state.phase==='battle'&&data.cardById(placed.cardId)?.attacks?.some(a=>a.name==='Spore')){
-        const sources=pokemonOn(s).filter(p=>p.cardId==='sm11-14'&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
+        const sources=pokemonOn(s).filter(p=>(data.cardById(p.cardId)?.reprintOf||p.cardId)==='sm11-14'&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
         if(sources.length)beginEffectChoice(state,side,sources[0],{kind:'option',side:'self',options:['Make opposing Active Asleep and Poisoned','Skip Bursting Spores'],effect:{type:'sm7Rule',rule:'sm11BurstingSpores'},isAbility:true});
       }
       if(['SNAPFLORIO-106','ex4-83','dc1-32','pl1-111','swsh10-142','swsh12-213','me1-127'].includes(activeStadium(state)?.cardId))resolveKnockOut(state,null);

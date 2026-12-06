@@ -26,7 +26,9 @@ test('Random varies donors; missing source or missing anchor cannot masquerade a
 test('Mew, Mewtwo and Mew-GX, Mew VMAX use their actual source filters and stay legal; CPU shares the theme',()=>{
  for(const id of ['xy10-29','sm11-71','swsh8-114']){const r=make({...opts,focusCardId:id,types:['Psychic']});assert.ok(r.cards.includes(id));assert.ok(r.plan.attackCopy.routes.length);assert.deepEqual(r.energyTypes,['Psychic']);assert.ok(!r.cards.some(id=>card(id).name==='Tera Orb'));}
  assert.ok(B.THEMES.some(x=>x.id==='attack-copy'));assert.ok(O.THEMES.some(x=>x.id==='attack-copy'));assert.ok(!P.THEMES.some(x=>x.id==='attack-copy'));
- for(const type of ['Dragon','Psychic']){const r=O.generate({sets,type,theme:'attack-copy',seed:17});assert.ok(r.ok,r.error);assert.ok(C.validateDeck(r.cards).ok);assert.equal(D.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes.length,0);}
+ // Dragon copy anchors in this pool require multi-prize cards, forbidden at Intermediate.
+ assert.equal(O.generate({sets,type:'Dragon',theme:'attack-copy',seed:17,difficulty:'Intermediate'}).ok,false);
+ for(const type of ['Dragon','Psychic']){const r=O.generate({sets,type,theme:'attack-copy',seed:17,difficulty:type==='Dragon'?'Advanced':'Intermediate'});assert.ok(r.ok,r.error);assert.ok(C.validateDeck(r.cards).ok);assert.equal(D.analyzeDeck(r.cards,r.energyTypes).missingEnergyTypes.length,0);}
 });
 const slot=(id,uid,energy={})=>({...core.makePokemonSlot(id,1,uid),energy});
 function fixture(side,id,energy){const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:C.CLASSIC30_LOANER_DECK,opponentDeck:C.CLASSIC30_LOANER_DECK,seed:782,firstSide:side});s.phase='battle';s.activeSide=side;s.turnNumber=8;const us=s.sides[side],them=s.sides[foe];us.turnCount=4;them.turnCount=4;us.active=slot(id,'anchor',energy);us.hand=[];us.bench=[];us.discard=[];them.active=slot('sv8-133','foe');them.bench=[{...slot('sv8-69','foe-bench'),benchSlot:0}];return {s,us,them,side};}
