@@ -27954,7 +27954,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(e.type==='topDeckDiscardBonus'){const ss=e.side==='opponent'?other(ctx):own(ctx);const [ref]=mill(ctx,ss,0,1);if(ref){const card=ctx.cardById(ref.cardId);if(matchesFilter(card,e.filter,ref))damage+=Number(e.amount||0);}return;}
       if(e.type==='sm7Rule'&&e.rule==='czPsyPurge'){damage=90*Number(ctx.action?.sm7SelectedCount||0);return;}
       if(e.type==='sm7Rule'&&e.rule==='czFireballFever'){const ss=own(ctx),n=Math.min(5,ss.deck.length,Math.max(0,Number(ctx.action?.effectSelection)||0));const refs=ss.deck.splice(0,n);ss.discard.push(...refs);damage+=40*refs.length;return;}
-      if(e.type==='sm7Rule'&&e.rule==='czEmberStar'){const ss=own(ctx);damage=(e.addPrintedDamage?damage:0)+Number(e.amount??30)*(Object.values(ss.energyDiscard||{}).reduce((n,x)=>n+Number(x||0),0)+ss.discard.filter(ref=>ctx.cardById(ref.cardId)?.kind==='energy').length);return;}
+      if(e.type==='sm7Rule'&&e.rule==='czEmberStar'){const ss=own(ctx),t=e.energyType;damage=(e.addPrintedDamage?damage:0)+Number(e.amount??30)*(Object.entries(ss.energyDiscard||{}).filter(([type])=>!t||type===t).reduce((n,[,x])=>n+Number(x||0),0)+ss.discard.filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.kind==='energy'&&(!t||c.subtype===t||c.energyType===t);}).length);return;}
       if(e.type==='sm7Rule'&&e.rule==='swsh4FlyingFury'){damage+=40*Number(ctx.action?.sm7SelectedCount||0);return;}
       if(e.type==='sm7Rule'&&e.rule==='sv2Graffiti'){damage=40*Number(ctx.action?.sm7SelectedCount||0);return;}
       if(e.type==='sm7Rule'&&e.rule==='sv2Raid'){
