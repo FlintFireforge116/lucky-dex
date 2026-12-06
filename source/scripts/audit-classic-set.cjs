@@ -485,6 +485,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='mcd24-9'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));
     if(card.id==='smp-SM16'&&ix===1)s.sides[side].deck.unshift({cardId:'base1-102',uid:'audit-smp-sol-burst-energy'});
+    if(card.id==='smp-SM37'&&ix===1)s.sides[side].discard.push(...['sm1-9','sm1-10','sm1-11'].map((cardId,i)=>({cardId,uid:'audit-smp-hollow-hunt-'+i})));
     if(card.setId==='me55c'){
       const own=s.sides[side];
       if(card.id==='me55c-18')own.hand.push({cardId:'me55c-58',uid:'audit-misty-pay-1'},{cardId:'me55c-58',uid:'audit-misty-pay-2'});
