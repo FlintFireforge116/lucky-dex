@@ -2715,7 +2715,7 @@
     if(state.format==='classic'&&damage>0&&defender.cardId==='dp2-61'&&Number(defender.dp2SpikeArmorUntil||0)>=state.turnNumber){attacker.damage=Number(attacker.damage||0)+40;state.log.push({type:'dp2SpikeArmor',side:foeSide,target:attacker.cardId,amount:40});}if(damage>0)defender.lastDamageSource={side,uid:attacker.uid,cardId:attacker.cardId,attack:true,turn:state.turnNumber,damage,damageKo:Number(defender.damage)>=maxHp(state,foeSide,defender)};
     if(damage>0&&defender.legendaryMirrorShellUntil>=state.turnNumber&&state.format==='classic'){attacker.damage=Number(attacker.damage||0)+damage;state.log.push({type:'legendaryMirrorShell',side:foeSide,amount:damage,cardId:defender.cardId});}
       if(damage>0&&state.format==='classic'&&!effects.guardianOfLove(state,side,attacker,data.cardById)&&defender===state.sides[foeSide].active&&['ex16-41','ex16-47'].includes(defender.cardId)&&!effects.abilitiesSuppressed(state,foeSide,defender,data.cardById)){attacker.damage=Number(attacker.damage||0)+10;state.log.push({type:'ex16RoughSkin',side:foeSide,cardId:defender.cardId,amount:10});}
-      if(damage>0&&state.format==='classic'&&!effects.guardianOfLove(state,side,attacker,data.cardById)&&defender.cardId==='xy1-14'&&
+      if(damage>0&&state.format==='classic'&&!effects.guardianOfLove(state,side,attacker,data.cardById)&&(defender.cardId==='xy1-14'||(defender.cardId==='smp-SM236'&&defender===state.sides[foeSide].active))&&
          !effects.abilitiesSuppressed(state,foeSide,defender,data.cardById)){
         attacker.damage=Number(attacker.damage||0)+30;
         state.log.push({type:'spikyShield',side:foeSide,amount:30,sourceUid:defender.uid});
@@ -5511,7 +5511,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     // Chesnaught's Spiky Shield reacts even if the hit itself knocks it out;
     // apply the return counters before checking either player's Prizes.
-    if(!hoodAttacker&&state.format==='classic'&&damage>0&&defender.cardId==='xy1-14'&&attacker&&
+    if(!hoodAttacker&&state.format==='classic'&&damage>0&&(defender.cardId==='xy1-14'||(defender.cardId==='smp-SM236'&&defender===state.sides[foeSide].active))&&attacker&&
        !effects.abilitiesSuppressed(state,foeSide,defender,data.cardById)){
       attacker.damage=Number(attacker.damage||0)+30;
       state.log.push({type:'spikyShield',side:foeSide,amount:30,sourceUid:defender.uid});

@@ -26914,6 +26914,15 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'searchChosen':{
         const ss=own(ctx),source=ss[effect.source||'deck'];
+        if(effect.distinctNames&&(effect.source||'deck')==='deck'){
+          const names=new Set(effect.selectedNames||[]),eligible=ref=>{const c=ctx.cardById(ref?.cardId);return c&&matchesFilter(c,effect.filter)&&!names.has(c.name);};
+          let left=Number(effect.remaining||effect.amount||1);
+          if(ctx.resolvingChoice){if(ctx.action?.choiceSkip){ctx.shuffle?.(ctx.state,ss.deck);break;}const i=ctx.action?.choiceDeckIndex,ref=ss.deck[i];if(!eligible(ref)||(ss.handLimit!=null&&ss.hand.length>=ss.handLimit)){ctx.shuffle?.(ctx.state,ss.deck);break;}ss.hand.push(...ss.deck.splice(i,1));names.add(ctx.cardById(ref.cardId).name);left--;log({type:'search',cardId:ref.cardId});log({type:'snap99PublicReveal',cardId:ref.cardId});}
+          const allowed=ss.deck.filter(eligible).map(ref=>ref.uid);
+          if(left>0&&allowed.length&&(ss.handLimit==null||ss.hand.length<ss.handLimit))ctx.requestChoice?.({kind:'deckCard',side:'self',filter:effect.filter,allowedUids:allowed,optional:true,effect:{...effect,remaining:left,selectedNames:[...names]}});else ctx.shuffle?.(ctx.state,ss.deck);
+          break;
+        }
+
         if(ctx.resolvingChoice&&ctx.action?.choiceSkip&&effect.optional){if((effect.source||'deck')==='deck')ctx.shuffle?.(ctx.state,ss.deck);break;}
         // Classic keeps most discarded Basic Energy from attachments in
         // energyDiscard[type], while physical Special Energy and some Basic
