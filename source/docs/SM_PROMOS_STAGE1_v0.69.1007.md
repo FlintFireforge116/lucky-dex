@@ -1,0 +1,7 @@
+# LuckyDex v0.69.1007 — Sun & Moon Black Star Promos Stage 1
+
+23/251 catalogue prints enabled: SM01–SM04 and SM06–SM24. SM05 Snorlax-GX remains gated pending its sleep-permitted attack implementation. XY remains 205/216 enabled; Champions Festival and missing historical Mega-EX base families remain deferred, unchanged.
+
+Source: PokémonTCG/pokemon-tcg-data cards/en/smp.json, SM01–SM24, printed attacks, stats, evolution, and powers checked against existing implementations. Artwork URLs and the 251-print denominator are from the uploaded catalogue (SMP). Thirteen exact cross-set reprints preserve independent collector identity, plus Bruxish with singular Psychic Fang and equivalent base-set mechanics. Nine native Basic definitions reuse existing battle effects. SM promo selection is mixed-only for player and CPU decks; ownership accepts canonical SMP identifiers. No changes to Expert scoring or the battle engine.
+
+Restored missing v08005 XY stage 10 regression test program from the current nine card implementations (not a byte-identical recovery); added focused Stage 1 tests to APK build gate. Added a Sol Burst-GX smoke fixture with searchable Energy. Local focused preparation: 73 tests pass, SM promo strict audit 80/80 actions, zero errors/warnings. Wider historical regression command timed out after 320 reported passing tests before the reconstruction was added; not certified complete. The longer chain remains available via scripts/prepare-sm-promos-regression.sh. APK, live artwork, and autonomous CPU play are unverified here.
