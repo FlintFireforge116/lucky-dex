@@ -33642,7 +33642,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       const atkCard=cardById(attacker.cardId);
       if(slot.cardId==='sm3-28'&&(atkCard?.pokemonGX||atkCard?.pokemonEX||atkCard?.pokemonEx))
         return {type:'preventDamage',reason:'Luminous Barrier',effects:true};
-      if(['sm3-63','sm3-134','sm3-153'].includes(slot.cardId)&&atkCard?.types?.includes('Colorless'))
+      if(['sm3-63','sm3-134','sm3-153'].includes(cardById(slot.cardId)?.reprintOf||slot.cardId)&&atkCard?.types?.includes('Colorless'))
         return {type:'preventDamage',reason:"Light's End",effects:false};
     }
     // XY12 Evolutions defensive Abilities: card state, not source-script flags.

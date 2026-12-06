@@ -484,6 +484,7 @@ function runSmokes(cards,{data,core,opponents}){
     if(card.id==='mcd24-6'&&ix===0){const own=s.sides[side];own.bench[0]={...core.makePokemonSlot('swsh12-87',3,'audit-mcd-dreepy'),benchSlot:0};}
     if(card.id==='mcd24-9'&&ix===0)s.sides[side==='player'?'opponent':'player'].bench[0].damage=10;
     if(card.id==='mcd18-9'&&ix===0)s.sides[side].deck.unshift(...['sm1-94','sm1-95','sm1-96'].map((cardId,i)=>({cardId,uid:'audit-mcd-dratini-'+i})));
+    if(['smp-SM75','smp-SM91'].includes(card.id)&&ix===0)s.sides[side].energyDiscard={Water:1};
     if(card.id==='smp-SM16'&&ix===1)s.sides[side].deck.unshift({cardId:'base1-102',uid:'audit-smp-sol-burst-energy'});
     if(card.id==='smp-SM37'&&ix===1)s.sides[side].discard.push(...['sm1-9','sm1-10','sm1-11'].map((cardId,i)=>({cardId,uid:'audit-smp-hollow-hunt-'+i})));
     if(card.setId==='me55c'){

@@ -1434,7 +1434,7 @@
     // SM3 Marshadow-GX Shadow Hunt: borrow only Basic Pokémon attacks from our
     // actual physical discard (not Energy Zone). Printed Energy costs and the
     // once-per-game GX restriction still apply to borrowed attacks.
-    if(state.format==='classic'&&['sm3-80','sm3-137','sm3-156'].includes(slot.cardId)&&
+    if(state.format==='classic'&&['sm3-80','sm3-137','sm3-156'].includes(current.reprintOf||current.id)&&
        !effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
       for(const ref of state.sides[side].discard||[]){
