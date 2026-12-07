@@ -11,7 +11,7 @@ const ui=require(path.join(assets,'tcgp-battle-ui.js'));
 const css=()=>fs.readFileSync(path.join(assets,'tcgp-battle.css'),'utf8');
 const src=()=>fs.readFileSync(path.join(assets,'tcgp-battle-ui.js'),'utf8');
 
-function match(){const b=core.createBattle({format:'classic',playerDeck:decks.LOANER_DECK.slice(),opponentDeck:decks.LOANER_DECK.slice(),seed:73});b.phase='battle';b.activeSide='player';b.sides.player.active=core.makePokemonSlot('base1-3',0,'chansey');const mewtwo=core.makePokemonSlot('base1-10',0,'mewtwo');mewtwo.benchSlot=0;mewtwo.energy={Psychic:1};mewtwo.specialEnergy=[{uid:'dce-1',cardId:'base1-96'}];b.sides.player.bench=[mewtwo];b.sides.opponent.active=core.makePokemonSlot('base1-7',0,'hitmonchan');return b;}
+function match(){const b=core.createBattle({format:'classic',playerDeck:decks.LOANER_DECK.slice(),opponentDeck:decks.LOANER_DECK.slice(),seed:73});b.phase='battle';b.activeSide='player';b.turnNumber=5;b.sides.player.turnCount=3;b.sides.opponent.turnCount=2;b.sides.player.active=core.makePokemonSlot('base1-3',0,'chansey');const mewtwo=core.makePokemonSlot('base1-10',0,'mewtwo');mewtwo.benchSlot=0;mewtwo.energy={Psychic:1};mewtwo.specialEnergy=[{uid:'dce-1',cardId:'base1-96'}];b.sides.player.bench=[mewtwo];b.sides.opponent.active=core.makePokemonSlot('base1-7',0,'hitmonchan');return b;}
 
 test('Mewtwo on Bench has no attack actions; as Active Psychic works with 1 Psychic + DCE while Barrier still needs 2 Psychic',()=>{
  const b=match();assert.equal(core.legalActions(b,'player').filter(a=>a.type==='attack').length,0,'Chansey on Active does not have Energy');
@@ -48,3 +48,5 @@ test('Classic player cards grow without affecting Pocket sizing and Special Ener
  assert.match(style,/\.tcgp-live-special-energy-count/);
  assert.match(style,/\.format-classic\s+\.tcgp-live-attached-energy/);
 });
+
+test('Classic first player still cannot attack on the opening turn with affordable Energy',()=>{const b=match();b.turnNumber=1;b.firstSide='player';b.sides.player.active=b.sides.player.bench[0];b.sides.player.bench=[];assert.equal(core.attackAvailability(b,'player',0).usable,false);assert.match(core.attackAvailability(b,'player',0).reason,/first player cannot attack/i);});

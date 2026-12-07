@@ -1,6 +1,6 @@
 # LuckyDex — active development roadmap
 
-**Approved:** 7 December 2026. **Baseline:** v0.69.1113, recovery 177/177. **Status:** active; implementation not yet started under this roadmap. This is the only active development plan until the user changes it or all phases are accepted as complete.
+**Approved:** 7 December 2026. **Baseline:** v0.69.1113, recovery 177/177. **Status:** active; Phase 1 underway as of v0.69.1114. This is the only active development plan until the user changes it or all phases are accepted as complete.
 
 ## Read this first in every future development chat
 
@@ -10,15 +10,15 @@ Read this file and `docs/LUCKYDEX_MASTER_RULES.txt` before editing code. Verify 
 
 177/177 outstanding records resolved or reconciled in v1113. Fossil 62/62, Neo Revelation 66/66, Crystal Guardians 100/100; main regression suite reported 522/522, dedicated Ditto suite 25/25. User screenshot shows 21,403 Classic collection entries (not a proof of all worldwide releases, deck eligibility or all interactions). APK/device status must be verified separately. Three pre-existing Florio test failures and bespoke cross-era Ditto interactions remain open. See `docs/FOSSIL_RECOVERY_COMPLETE_v0.69.1113.md`.
 
-## Phase 1 — gameplay correctness and choice UI [next]
+## Phase 1 — gameplay correctness and choice UI [in progress]
 
 Use actual playtests and bilateral outcome regressions. Prefer shared engine/UI repairs over card-specific patches. Reproduce each issue; distinguish rules defects, UI ambiguity and generator/CPU policy. Do not assume a screenshot proves a particular root cause.
 
 | ID | Reported issue | Acceptance criteria |
 |---|---|---|
 | P1-01 | M Altaria-EX / Mist Purge | Focused generated decks include a compatible Special Energy route when feasible, including featured evolution lines. Explicitly diagnose unavailable payoff support. Test 100 base damage and 130 plus team healing with a qualifying attachment. |
-| P1-02 | Alolan Exeggutor-GX / Tower-Go-Round-GX | Zero Energy movements is legal, as is stopping after any number; 180 damage and GX usage resolve correctly; no fabricated mandatory target. Test no eligible movement and both sides. |
-| P1-03 | Mega Dragonite ex / ambiguous Energy choices | Shared UI shows exact Energy card/type, artwork where available, source, destination if relevant, physical card identity and supplied units; distinguish multiple selections and provide legal cancel/finish. Do not label Energy choices with repeated attacker art. Reuse for discard, move, retreat, recovery and attachment. |
+| P1-02 | Alolan Exeggutor-GX / Tower-Go-Round-GX **[implemented; device pending]** | Zero Energy movements is legal, as is stopping after any number; 180 damage and GX usage resolve correctly; no fabricated mandatory target. Test no eligible movement and both sides. |
+| P1-03 | Mega Dragonite ex / ambiguous Energy choices **[partly implemented; device pending]** | Shared UI shows exact Energy card/type, artwork where available, source, destination if relevant, physical card identity and supplied units; distinguish multiple selections and provide legal cancel/finish. Do not label Energy choices with repeated attacker art. Reuse for discard, move, retreat, recovery and attachment. |
 | P1-04 | Reverse Valley | Explicit reversible Stadium selector for both click and drag, showing your/opposing effects before play; rotate, confirm or cancel; persist orientation and inspect it in play. Test both orientations, owners and damage order. Reuse for Parallel City and similar Stadiums. |
 | P1-05 | Ultra Necrozma sole attacker | Reproduce exact print and attack restriction. Auto-generated focused decks need a playable early backup attacker or a legal, reliable suppression/enabling strategy. Reject or explain impossible automatic builds; do not ban legal manual decks merely for weakness. |
 | P1-06 | Lycanroc-GX | Exact print identification and outcome tests for Crunch, Accelerock, Lycanfang-GX, typed payments, discard choice and once-per-game GX use. User does not recall specific symptom; do not invent one. |
@@ -89,5 +89,7 @@ Build on validated shared Ruleset and quality lab. Fixed cups first, then Chaos 
 |---|---|---|---|
 | 2026-12-07 / v0.69.1113 | 0 | Recovery reported 177/177. User playtest and Dot's v1103 sample supplied; this roadmap approved. | Phase 1 P1-01–09 open. CPU policy direction revised, not implemented. |
 | 2026-12-07 / documentation overlay | Planning | Active roadmap replaces competing schedules; current source version unchanged. | Start v1114 gameplay fixes after verifying latest applied baseline and CI. |
+
+| 2026-12-07 / v0.69.1114 | 1 | Tower-Go-Round optional initial movement in all 3 prints; Ryuno Glide two individually selected discards in all 5 prints; shared Energy source/target choice tiles and direct simple discard attack labels show actual Energy. Updated SM4 generator, Ascended Heroes override, shared effects/UI, new v08114 tests and old Mewtwo fixture. 16/16 new tests, 522/522 recovery suite, 281/282 wider suite before fixing one pre-existing Mewtwo test fixture (opening turn); corrected fixture suite 5/5, including new opening restriction test. | P1-02 source implementation complete, device pending. P1-03 partial: remaining generic multi-card choices, exact effective provided units, other UI flows, device testing. P1-01, P1-04–09 open. Next: Reverse Valley orientation, Wigglytuff/Lycanroc outcomes and CPU loop guard. No APK or device verification. |
 
 Each entry must name changed files/mechanics, tests actually run (pass/fail/not run), remaining issues, build/device status and next concrete task. Mark a phase complete only against its acceptance criteria and documented evidence; no claims of exhaustive correctness based solely on catalogue registration or test counts. Keep this as the active plan until user accepts completion or explicitly changes direction.

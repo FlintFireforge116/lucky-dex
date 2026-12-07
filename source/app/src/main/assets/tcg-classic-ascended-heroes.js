@@ -23,6 +23,7 @@ const discard=(amount,energyType)=>({type:'discardEnergyCard',target:'self',amou
 const lock=(target,action,duration)=>({type:'lock',target,action,duration});
 const zonePair={type:'sm7Rule',rule:'sm9SearchAttach',amount:2,optional:true};
 const OVERRIDES={
+ 'me2pt5-152':{'Ryuno Glide':{...discard(2),chooseEachEnergy:true}},
  'me2pt5-40':{'Hydro Pump':{type:'energyDamage',source:'self',energyType:'Water',countProvidedType:true,amount:20,mode:'add'}},
  'me2pt5-62':{'Pouncing Trap':seq(lock('opponentActive','retreat','opponentTurn'),{type:'modifier',target:'opponentActive',scope:'self',stat:'postWeaknessDamageTaken',amount:100,duration:'nextOwnTurn'})},
  'me2pt5-78':{'Tri Kinesis':{type:'coinFlip',coins:3,minHeads:3,heads:{type:'chooseTarget',target:'opponentPokemon',forceChoose:true,afterCoin:true,effect:{type:'knockOut',target:'opponentPokemon',respectAttackEffects:true}}},'Double-Edge':{type:'selfDamage',amount:30}},

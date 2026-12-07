@@ -222,7 +222,7 @@ SM4_CONTINUATION_ATTACKS_2={
  'Fixer of the Forest':E('searchChosen',source='discard',amount=3,filter={'trainerType':'Pokémon Tool'}),
  'Revenge Cannon':E('damageFromDamage',source='self',all=True,benchOnly=True,amount=1,mode='add'),
  'Punishing Slap':BONUS(60,{'type':'pokemonPresent','side':'opponent','zone':'inPlay','filter':{'hasEnergyType':'Darkness'}}),
- 'Tower-Go-Round-GX':E('redistributeEnergy',includeSpecialEnergy=True),
+ 'Tower-Go-Round-GX':E('redistributeEnergy',includeSpecialEnergy=True,optional=True),
  'Draco Melody':E('coinFlip',heads=E('benchFromDeck',amount=1,choose=True,filter={'subtype':'Dragon','kind':'pokemon'}),tails=N),
 }
 for _name,_effect in SM4_CONTINUATION_ATTACKS_2.items():
