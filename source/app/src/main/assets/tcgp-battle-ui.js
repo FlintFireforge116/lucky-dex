@@ -693,7 +693,8 @@
     const trainer=card.kind==='trainer'?`<article><div><b>${esc(card.name)}</b><strong>${esc(subtype)}</strong></div>${paragraph(text(card.text)||text(card.printedRules)||summarizeEffect(card.effect))}${classicAdaptation}${florioAdaptation}${paragraph(text(card.timing)||defaultTiming)}</article>`:'';
     const energy=card.kind==='energy'?`<article><div><b>${esc(card.name)}</b><strong>${card.specialEnergy?'Special Energy':'Basic Energy'}</strong></div>${paragraph(text(card.text)||summarizeEffect(card.effect))}</article>`:'';
     const unionRule=card.pokemonVUnion?`<article><div><b>V-UNION rule · Piece ${Number(card.vUnionPart)} of 4</b></div>${paragraph(text(card.text))}${paragraph('Open your discard pile to assemble the four pieces.')}</article>`:'';
-    return unionRule+abilityHtml+handEnergyNote+attacks+trainer+energy+discoveryAdaptation+(options?.developer?paragraph(supportText(card)):'');
+    const heldItem=card.heldItem?`<article><div><b>Held item · ${esc(card.heldItem)}</b></div>${paragraph(text(card.heldItemText))}</article>`:'';
+    return unionRule+heldItem+abilityHtml+handEnergyNote+attacks+trainer+energy+discoveryAdaptation+(options?.developer?paragraph(supportText(card)):'');
   }
   function energyCostHtml(cost){
     const letters=(Array.isArray(cost)?cost.join(''):String(cost||'')).split('').filter(Boolean);

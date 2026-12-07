@@ -93,6 +93,7 @@
   }
 
   const SPECIAL=Object.freeze({
+    'pop series 6':{id:'pop_6',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},
     'pop series 5':{id:'pop_5',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},
     'pop series 4':{id:'pop_4',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},
     'pop series 3':{id:'pop_3',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},

@@ -2940,6 +2940,10 @@
       }
     }
     if(state.format==='classic')for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who]))if(p.cardId==='dpp-DP24'&&p.dppEnigmaBerryTurn===state.turnNumber){delete p.dppEnigmaBerryTurn;if(p.damage<maxHp(state,who,p))effects.applyEffect({type:'healSelf',amount:40},effectContext(state,who,{},p));}
+    // Printed held berries are not abilities or attached Tools.
+    if(state.format==='classic')for(const p of pokemonOn(state.sides[state.activeSide]))if(data.cardById(p.cardId)?.heldItem==='Oran Berry'&&p.popOranBerryTurn!==state.turnNumber&&p.damage>0&&p.damage<maxHp(state,state.activeSide,p)){
+      p.popOranBerryTurn=state.turnNumber;const before=p.damage;effects.applyEffect({type:'healSelf',amount:10},effectContext(state,state.activeSide,{},p));if(p.damage<before)state.log.push({type:'heldItem',side:state.activeSide,cardId:p.cardId,name:'Oran Berry',amount:before-p.damage});
+    }
     triggerAbilities(state,'endTurn','player');triggerAbilities(state,'endTurn','opponent');
     triggerPersistent(state,'endTurn','player');triggerPersistent(state,'endTurn','opponent');
     effects.resolveDelayedEffects?.(state,state.activeSide,data.cardById,(side,source)=>effectContext(state,side,{},source));

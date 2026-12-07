@@ -7863,7 +7863,7 @@
       ctx.requestChoice?.({kind:'option',side:'self',options:['Do not use Memory Out','Prevent '+name+' on opponent’s next turn'],effect:{...e,stage:'offer',attackName:name,attackerUid:attacked.uid}});return;
     }
     if(n===21&&rule==='angerRevenge'){
-      if(ctx.resolvingChoice){const p=selected('opponent');if(p&&foe.bench.includes(p)&&!protectedFromEffects(p,ctx))p.damage=Number(p.damage||0)+40;return;}
+      if(ctx.resolvingChoice){const p=selected('opponent');if(p&&foe.bench.includes(p)&&!protectedFromEffects(p,ctx,true)&&!attackIsPrevented(ctx.state,ctx.foeSide,p,a,ctx.cardById)&&!fossilTransparencyBlocks(ctx,ctx.foeSide,p)){const amount=Math.max(0,wideLensBenchMatchup(ctx.state,ctx.side,a,ctx.foeSide,p,40,ctx.cardById)-modifierAmount(ctx.state,ctx.foeSide,p,'damageReduction',ctx.cardById));p.damage=Number(p.damage||0)+amount;if(amount>0)p.lastDamageSource={side:ctx.side,uid:a.uid,cardId:a.cardId,attack:true,turn:ctx.state.turnNumber,damage:amount,damageKo:p.damage>=(ctx.maxHp?.(ctx.foeSide,p)??ctx.cardById(p.cardId)?.hp)};}return;}
       if(foe.bench.length)choose('opponent',false);return;
     }
     if(n===23&&rule==='evolutionaryToxic'){
@@ -33881,7 +33881,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       return {type:'preventDamage',reason:'Marvel Scale',effects:true};
     if(state?.format==='classic'&&slot){
       // Bastiodon's Protective Wall shields every friendly Bench, including Fossils.
-      if(state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side]).some(p=>p.cardId==='dp2-21'&&!abilitiesSuppressed(state,side,p,cardById)))
+      if(state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side]).some(p=>['dp2-21','pop6-1'].includes(p.cardId)&&!abilitiesSuppressed(state,side,p,cardById)))
         return {type:'preventDamage',reason:'Protective Wall',effects:false};
       if(slot.cardId==='dp2-30'&&!abilitiesSuppressed(state,side,slot,cardById)&&
         (Number(attacker?.dp2AttackEnergyCountAtDeclarationTurn)===Number(state.turnNumber)

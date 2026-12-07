@@ -7475,3 +7475,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1062 — POP Series 5 ===
 17 numbered prints; mixed only; two-card boosters; one Pokémon Star per deck.
+
+=== v0.69.1063 — POP Series 6 ===
+17 numbered prints; mixed only; two-card boosters; printed Oran Berry heals 10 at end of owner turn, including Bench.
