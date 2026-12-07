@@ -208,7 +208,7 @@
       const ability=cardAbilities(card)[Number(action.abilityIndex||0)];
       return `${action.choiceLabel||ability?.name||'ABILITY'} · ${cardName(slot?.cardId)}${action.effectTarget?targetLabel(action,state,side):''}${action.effectEnergyType?' · '+action.effectEnergyType+' Energy':''}`;
     }
-    if(action.type==='stadiumAction')return `STADIUM · ${cardName(action.cardId)}`;
+    if(action.type==='stadiumAction')return `STADIUM · ${cardName(action.cardId)}${data.cardById(action.cardId)?.effect?.endTurnIfHealed?' · END TURN IF HEALED':''}`;
     if(action.type==='attach')return`ATTACH ${String(state?.sides?.[side]?.energyType||'Grass').toUpperCase()} → ${slotName(state,side,action.target,action.benchIndex)}`;
     if(action.type==='attachSpecial')return`ATTACH ${cardName(action.cardId)} → ${slotName(state,side,action.target,action.benchIndex)}`;
     if(action.type==='retreat')return`RETREAT → ${slotName(state,side,'bench',action.benchIndex)}`;
@@ -1288,7 +1288,7 @@
     return [0,1].map(index=>{const model=stadiumSlotModel(currentBattle,battleActionCache,'player',index);
     if(!model.cardId)return '';
     const card=data.cardById(model.cardId),art=cardArtUrl(model.cardId,model.ownerSide),used=model.status==='USED';
-    return `<div class="tcgp-live-stadium-slot" data-stadium-slot="${index+1}"><button type="button" class="tcgp-live-stadium-card${used?' used':''}" ${inspectAttrs(model.ownerSide||'player','stadium',index)} aria-label="Inspect Stadium ${esc(card?.name||model.cardId)}">${art?`<img src="${esc(art)}" alt="${esc(card?.name||model.cardId)}">`:`<span>${esc(String(card?.name||model.cardId).slice(0,1))}</span>`}</button>${model.canActivate?`<button type="button" class="tcgp-live-stadium-activate" data-tcgp-action="battle-action" data-action-index="${model.actionIndex}">ACTIVATE</button>`:''}</div>`;}).join('');
+    return `<div class="tcgp-live-stadium-slot" data-stadium-slot="${index+1}"><button type="button" class="tcgp-live-stadium-card${used?' used':''}" ${inspectAttrs(model.ownerSide||'player','stadium',index)} aria-label="Inspect Stadium ${esc(card?.name||model.cardId)}">${art?`<img src="${esc(art)}" alt="${esc(card?.name||model.cardId)}">`:`<span>${esc(String(card?.name||model.cardId).slice(0,1))}</span>`}</button>${model.canActivate?`<button type="button" class="tcgp-live-stadium-activate" data-tcgp-action="battle-action" data-action-index="${model.actionIndex}"${card?.effect?.endTurnIfHealed?' aria-label="Heal team; ends turn if damage is healed" title="Ends turn if damage is healed"':''}>${card?.effect?.endTurnIfHealed?'HEAL / END TURN':'ACTIVATE'}</button>`:''}</div>`;}).join('');
   }
   function liveMidControlsHtml(turnText,lastLog){
     if(currentBattle?.phase==='setup'){

@@ -444,7 +444,7 @@
     if(action.type==='ability')return dangerous(abilityEffect(card,action.abilityIndex))?-100:800;
     if(action.type==='swsh10GrantRecover')return 690;
     if(action.type==='trainer')return !action.swsh4Substitution&&dangerous(card?.effect)?-100:700;
-    if(action.type==='stadiumAction')return worthwhileStadiumAction(state,side,action)?850:-100;
+    if(action.type==='stadiumAction'){if(card?.effect?.endTurnIfHealed)return 10;return worthwhileStadiumAction(state,side,action)?850:-100;}
     if(action.type==='vUnionBench')return 850;
     if(action.type==='bench'||action.type==='legendBench')return action.type==='legendBench'?720:600;
     if(action.type==='attach'||action.type==='attachSpecial')return 400+attachScore(action,state,side);
@@ -1749,7 +1749,7 @@
     // no reason to throw that opportunity away while a legal target exists.
     // Finish draws/evolutions/Trainers first if the search wants them, but
     // attach before committing to an attack or voluntarily ending the turn.
-    if(state.format==='classic'&&state.phase==='battle'&&['attack','endTurn'].includes(selected.type)){
+    if(state.format==='classic'&&state.phase==='battle'&&(['attack','endTurn'].includes(selected.type)||selected.type==='stadiumAction'&&data.cardById(selected.cardId)?.effect?.endTurnIfHealed)){
       const options=legal.filter(action=>action.type==='attach'||action.type==='attachSpecial');
       if(options.length){
         options.sort((a,b)=>attachScore(b,state,side)-attachScore(a,state,side));
