@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core'),fx=require('../app/src/main/assets/tcgp-battle-effects'),O=require('../app/src/main/assets/tcg-classic-opponents'),B=require('../app/src/main/assets/tcg-classic-deck-builder');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const types=Object.keys(codes).filter(t=>!['Dragon','Colorless'].includes(t));
+const ref=(cardId,uid)=>({cardId,uid});
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+function scene(side,id){
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:types,opponentEnergyTypes:types});
+ s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?id:'sv10-104',who+'a');b.active.energy={};b.bench=[slot('sv10-104',who+'b',0),slot('sv10-104',who+'c',1)];b.hand=[];b.discard=[];b.energySupply=[];b.energyDiscard={};b.deck=Array.from({length:10},(_,i)=>ref('sv1-30',who+'d'+i));}
+ return {s,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
+// Partial cards are intentionally injected into controlled test fixtures only.
+function context(x,side,extra={}){return {state:x.s,side,foeSide:side==='player'?'opponent':'player',attacker:x.us.active,defender:x.them.active,cardById:data.cardById,random:()=>0.1,action:{},...extra};}
+const remove={type:'discardEnergyCard',target:'opponentActive',amount:1};
+function keepScene(side){const x=scene(side,'sv10-104');x.them.active=slot('neo3-39','unown-b');x.them.bench[0]=slot('neo3-58','keep',0);x.them.active.energy={Psychic:2};x.them.active.specialEnergy=[ref('base1-96','dce')];return x;}
+test('Keep retains printed Power metadata while gated',()=>{const c=data.cardById('neo3-58');assert.equal(c.abilities[0].printedPowerType,'power');assert.equal(c.abilities[0].disabledByStatus,false);assert.equal(data.isBattleEnabled(c),false);assert.deepEqual(fx.validateEffect(c.attacks[0].effect),[]);});
+for(const side of ['player','opponent']){
+ test(side+' Keep protects Basic and Special Energy from attacks, Powers and Trainers',()=>{for(const source of [{isAttack:true},{isAbility:true},{trainerRef:ref('base1-92','trainer')}]){const x=keepScene(side);for(const act of [{effectEnergyType:'Psychic'},{effectSpecialEnergyUid:'dce'}])fx.applyEffect(remove,context(x,side,{...source,action:act}));assert.equal(x.them.active.energy.Psychic,2);assert.equal(x.them.active.specialEnergy.length,1);assert.equal(x.them.discard.length,0);assert.deepEqual(x.them.energyDiscard,{});}});
+ test(side+' Keep remains operational under all three historical Special Conditions',()=>{for(const status of ['sleep','confusion','paralysis']){const x=keepScene(side);x.them.bench[0].conditions={[status]:true};fx.applyEffect({type:'discardEnergy',target:'opponentActive',amount:1,energyType:'Psychic'},context(x,side,{isAttack:true}));assert.equal(x.them.active.energy.Psychic,2);}});
+ test(side+' Keep protects itself and other Unown, not non-Unown Pokémon',()=>{const x=keepScene(side);x.them.bench[0].energy={Psychic:1};x.them.bench[1].energy={Psychic:1};fx.applyEffect({type:'discardEnergyCard',target:'opponentAll',amount:1},context(x,side,{isAttack:true,action:{effectEnergyType:'Psychic'}}));assert.equal(x.them.active.energy.Psychic,2);assert.equal(x.them.bench[0].energy.Psychic,1);assert.equal(x.them.bench[1].energy.Psychic,0);});
+ test(side+' protection disappears when the Keep source leaves play',()=>{const x=keepScene(side);x.them.bench.splice(0,1);fx.applyEffect(remove,context(x,side,{isAttack:true,action:{effectEnergyType:'Psychic'}}));assert.equal(x.them.active.energy.Psychic,1);assert.equal(x.them.energyDiscard.Psychic,1);});
+ test(side+' own Unown attack costs still discard Energy',()=>{const x=scene(side,'neo3-39');x.us.active.energy={Psychic:2};x.us.bench[0]=slot('neo3-58','keep',0);fx.applyEffect({...remove,target:'self'},context(x,side,{isAttack:true,action:{effectEnergyType:'Psychic'}}));assert.equal(x.us.active.energy.Psychic,1);assert.equal(x.us.energyDiscard.Psychic,1);});
+ test(side+' Twister skips protected Energy selections',()=>{const x=keepScene(side);let prompts=[];fx.applyEffect({type:'neoRule',rule:'revelation:twisterDiscard',uid:x.them.active.uid,left:2},context(x,side,{isAttack:true,requestChoice:q=>prompts.push(q)}));assert.equal(prompts.length,0);assert.equal(x.them.active.energy.Psychic,2);});
+ test(side+' damage and statuses remain effective',()=>{const x=keepScene(side);fx.applyEffect({type:'sequence',effects:[remove,{type:'status',target:'opponentActive',status:'poison'},{type:'damage',target:'opponentActive',amount:10}]},context(x,side,{isAttack:true,action:{effectEnergyType:'Psychic'}}));assert.equal(x.them.active.energy.Psychic,2);assert.equal(x.them.active.damage,10);assert.ok(x.them.active.conditions.poison);});
+ test(side+' removing an entire Pokémon still discards its attachments',()=>{const x=keepScene(side);fx.applyEffect({type:'discardPokemon',target:'opponentActive'},context(x,side,{isAttack:true}));assert.equal(x.them.active,null);assert.equal(x.them.energyDiscard.Psychic,2);assert.ok(x.them.discard.some(r=>r.uid==='dce'));});
+ test(side+' Stadium is not blocked by Keep',()=>{const x=keepScene(side);fx.applyEffect(remove,context(x,side,{isStadium:true,trainerRef:ref('neo1-84','stadium'),action:{effectEnergyType:'Psychic'}}));assert.equal(x.them.active.energy.Psychic,1);});
+}
