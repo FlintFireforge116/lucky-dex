@@ -17416,8 +17416,8 @@
       const list=[...dp3All(ss),...dp3All(foe)].filter(p=>p!==a);if(!list.length)return;
       const hp=p=>Number(ctx.maxHp?.(dp3All(ss).includes(p)?ctx.side:ctx.foeSide,p)||ctx.cardById(p.cardId)?.hp||0)-Number(p.damage||0);
       const min=Math.min(...list.map(hp)),eligible=list.filter(p=>hp(p)===min);
-      if(e.stage==='lowest'&&ctx.resolvingChoice){const uid=(e.uids||[])[Number(ctx.action.choiceOption)],p=list.find(x=>x.uid===uid);if(p&&eligible.includes(p)&&(!['me1-41','me1-142'].includes(a?.cardId)||!dp3All(foe).includes(p)||!protectedFromEffects(p,ctx)))p.damage=Number(p.damage||0)+Math.max(0,hp(p));return;}
-      if(eligible.length===1){const p=eligible[0];if(!['me1-41','me1-142'].includes(a?.cardId)||!dp3All(foe).includes(p)||!protectedFromEffects(p,ctx))p.damage+=Math.max(0,hp(p));return;}
+      if(e.stage==='lowest'&&ctx.resolvingChoice){const uid=(e.uids||[])[Number(ctx.action.choiceOption)],p=list.find(x=>x.uid===uid);if(p&&eligible.includes(p)&&(!['me1-41','me1-142','mep-2'].includes(a?.cardId)||!dp3All(foe).includes(p)||!protectedFromEffects(p,ctx)))p.damage=Number(p.damage||0)+Math.max(0,hp(p));return;}
+      if(eligible.length===1){const p=eligible[0];if(!['me1-41','me1-142','mep-2'].includes(a?.cardId)||!dp3All(foe).includes(p)||!protectedFromEffects(p,ctx))p.damage+=Math.max(0,hp(p));return;}
       ctx.requestChoice?.({kind:'option',side:'self',options:eligible.map(p=>dp3Name(p)+' ('+hp(p)+' HP left)'),optionCardIds:eligible.map(p=>p.cardId),effect:{...e,stage:'lowest',uids:eligible.map(p=>p.uid)}});return;
     }
     if(dp3Rule==='131:teleportation'){
@@ -33137,7 +33137,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(zone==='play'&&state?.format==='classic'&&cardById(slot?.cardId)?.stage==='BREAK'&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='xyp-XY184'&&!abilitiesSuppressed(state,w,p,cardById))))return true;
     if(zone==='play'&&state?.format==='classic'&&slot&&['me6-94','me6-95'].includes(activeStadium(state,slot,cardById)?.cardId)&&cardById(slot.cardId)?.stage!=='Basic')return true;
     if(zone==='play'&&state?.format==='classic'&&slot&&!dampChecking.has(slot)&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability'&&(requiresSelfKo(a.effect)||/this Pokémon is Knocked Out|Knock Out this Pokémon/i.test(a.text||''))&&a.type==='activated')){
-      dampChecking.add(slot);try{if(['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>['me2pt5-39','me2pt5-40','me2pt5-226'].includes(p.cardId)&&!abilitiesSuppressed(state,w,p,cardById))))return true;}finally{dampChecking.delete(slot);}
+      dampChecking.add(slot);try{if(['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>['me2pt5-39','me2pt5-40','me2pt5-226','mep-7','mep-8'].includes(p.cardId)&&!abilitiesSuppressed(state,w,p,cardById))))return true;}finally{dampChecking.delete(slot);}
     }
 
     if(zone==='play'&&state?.format==='classic'&&['sv10-180','me2pt5-210'].includes(activeStadium(state,slot,cardById)?.cardId)&&cardById(slot?.cardId)?.types?.includes('Colorless'))return true;

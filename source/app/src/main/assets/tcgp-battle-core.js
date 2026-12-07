@@ -975,12 +975,12 @@
           const targets=pokemonOn(state.sides[side==='player'?'opponent':'player']);
           if(targets.length<2||!targets.some(p=>Number(p.damage||0)>=30))continue;
         }
-        if(pl1PowerBlocked(state,side,source,ability)||abilityBlockedByStatus(ability,source)||ability.type!=='triggered'||(ability.event!==event&&!((ability.effect?.rule==='swsh12BullyOfTheSands'||['me2-53','me2-101'].includes(source.cardId)&&ability.name==='Sandy Flapping')&&event==='knockedOutByAttack'))||ability.activeOnly&&ss.active!==source||ability.benchOnly&&ss.active===source)continue;if(event==='endTurn'){const ownersTurn=state.activeSide===side,turn=ability.turn||'owner';if(turn==='owner'&&!ownersTurn||turn==='opponent'&&ownersTurn)continue;}if(ability.opponentAttackOnly&&!(meta.source?.attack&&meta.source.side===(side==='player'?'opponent':'player')))continue;if(ability.energyType&&ability.energyType!==meta.energyType)continue;if(ability.fromHandOnly&&!meta.fromHand)continue;if(ability.firstTurnOnly&&ss.turnCount!==1)continue;
+        if(pl1PowerBlocked(state,side,source,ability)||abilityBlockedByStatus(ability,source)||ability.type!=='triggered'||(ability.event!==event&&!((ability.effect?.rule==='swsh12BullyOfTheSands'||['me2-53','me2-101','mep-16'].includes(source.cardId)&&ability.name==='Sandy Flapping')&&event==='knockedOutByAttack'))||ability.activeOnly&&ss.active!==source||ability.benchOnly&&ss.active===source)continue;if(event==='endTurn'){const ownersTurn=state.activeSide===side,turn=ability.turn||'owner';if(turn==='owner'&&!ownersTurn||turn==='opponent'&&ownersTurn)continue;}if(ability.opponentAttackOnly&&!(meta.source?.attack&&meta.source.side===(side==='player'?'opponent':'player')))continue;if(ability.energyType&&ability.energyType!==meta.energyType)continue;if(ability.fromHandOnly&&!meta.fromHand)continue;if(ability.firstTurnOnly&&ss.turnCount!==1)continue;
         if(ability.attackDamageKoOnly&&!(meta.source?.attack&&meta.source.side!==side&&Number(meta.source.damage||0)>0&&meta.source.damageKo!==false&&Number(meta.source.turn)===Number(state.turnNumber)))continue;
         if(ability.effect?.rule==='sv3PreciousGift')continue;
         if(ability.effect?.rule==='sv10DiversCatch'){const p=meta.knockedOut;if(!p||p.sv10DiversCatchOffered||!Number(p.energy?.Water)||!effects.effectiveTypes(state,side,p,data.cardById).includes('Water')||state.phase!=='battle')continue;p.sv10DiversCatchOffered=true;}
         if(source.cardId==='sv10-125'&&ability.name==='Smog Signals'){(state.sv10SmogQueue||(state.sv10SmogQueue=[])).push({side,uid:source.uid});continue;}
-        if((ability.effect?.rule==='swsh12BullyOfTheSands'||['me2-53','me2-101'].includes(source.cardId)&&ability.name==='Sandy Flapping')&&!(event==='evolved'&&meta.fromHand||event==='knockedOutByAttack'&&source===ss.active&&meta.source?.attack&&meta.source.side!==side&&Number(meta.source.damage||0)>0&&meta.source.damageKo!==false&&meta.source.turn===state.turnNumber))continue;
+        if((ability.effect?.rule==='swsh12BullyOfTheSands'||['me2-53','me2-101','mep-16'].includes(source.cardId)&&ability.name==='Sandy Flapping')&&!(event==='evolved'&&meta.fromHand||event==='knockedOutByAttack'&&source===ss.active&&meta.source?.attack&&meta.source.side!==side&&Number(meta.source.damage||0)>0&&meta.source.damageKo!==false&&meta.source.turn===state.turnNumber))continue;
         effects.applyEffect(ability.effect,{...effectContext(state,side,{},source),isAbility:true,eventData:meta});state.log.push({type:'ability',side,cardId:source.cardId,ability:ability.name,event});
         ex14DarkEyes(state,side,source,ability);
       }
@@ -5823,7 +5823,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if(state.format==='classic'&&state.turnNumber===turnOfAction){
       const owner=state.activeSide,board=state.sides[owner],outgoing=board.bench.find(p=>p.uid===before[owner].uid),incoming=board.active;
-      if(incoming&&['me1-100','me1-163','me1-181'].includes(incoming.cardId)&&before[owner].bench.has(incoming.uid)&&incoming.uid!==before[owner].uid){
+      if(incoming&&['me1-100','me1-163','me1-181','mep-11'].includes(incoming.cardId)&&before[owner].bench.has(incoming.uid)&&incoming.uid!==before[owner].uid){
         const sources=pokemonOn(board).filter(p=>p.cardId==='me1-101'&&p.me1AssistTurn!==turnOfAction&&!effects.abilitiesSuppressed(state,owner,p,data.cardById));
         if(sources.length)board.me1AssistPending={turn:turnOfAction,targetUid:incoming.uid,uids:sources.map(p=>p.uid)};
       }

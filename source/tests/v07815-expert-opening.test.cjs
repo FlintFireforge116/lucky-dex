@@ -121,8 +121,11 @@ test('Expert rescue can compare against the previous mature pool regardless of S
  assert.equal(svp.complete,svp.cardCount===svp.printedTotal);
  assert.ok(svp.cardCount>=165&&svp.cardCount<=svp.printedTotal);
  const scope=O.SETS.slice();
- const pool=O.expertPromoComparisonPool(scope);
- assert.deepEqual(pool,scope.filter(id=>id!=='svp'));
+ // The historical SV comparison still works for a scope without MEP.
+ const legacyScope=scope.filter(id=>id!=='mep');
+ assert.deepEqual(O.expertPromoComparisonPool(legacyScope),legacyScope.filter(id=>id!=='svp'));
+ // The newest mixed-only promo catalogue is now MEP. No other set is lost.
+ assert.deepEqual(O.expertPromoComparisonPool(scope),scope.filter(id=>id!=='mep'));
  assert.deepEqual(scope,O.SETS);
  assert.ok(O.SETS.includes('svp'));
  assert.equal(O.expertPromoComparisonPool(['sv1','svp']),null);
@@ -146,6 +149,7 @@ test('1045 broad Expert review gate preserves battle eligibility and all narrowe
  const expert=O.deckPolicy('Expert');
  assert.equal(O.useStableExpertPool({},expert),true);
  assert.equal(O.useStableExpertPool({sets:O.SETS},expert),true);
+ assert.equal(O.useStableExpertPool({sets:O.SETS.filter(id=>id!=='mep')},expert),true);
  for(const opts of [{sets:['svp','sv1']},{theme:'healing'},{rarityFocus:'rare'},{basicOnly:true}])assert.equal(O.useStableExpertPool(opts,expert),false);
  for(const level of ['Beginner','Intermediate','Advanced'])assert.equal(O.useStableExpertPool({},O.deckPolicy(level)),false);
 });
