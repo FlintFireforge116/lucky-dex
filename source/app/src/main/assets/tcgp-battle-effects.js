@@ -16181,7 +16181,51 @@
     const pool=pokemonOn(own(ctx)).filter(p=>['Magnemite','Magneton','Dark Magneton'].includes(ctx.cardById(p.cardId)?.name));
     return pool.flatMap(p=>swsh7EnergyRefs(ctx.state,p,ctx.cardById).flatMap(energy=>pool.filter(q=>q!==p).map(q=>({from:p,to:q,energy,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId).name+' — '+energy.label+' → '+(q===own(ctx).active?'Active':'Bench '+(q.benchSlot+1))+' '+ctx.cardById(q.cardId).name}))));
   }
+  // Temporary Basic Energy projections: preserve the physical ledger. This is
+  // staged infrastructure; Energy Converter stays gated until movement and
+  // typed discard paths can carry the identity of individual Basic units.
+  const NEO_CONVERTER_TYPES=Object.freeze(ENERGY_TYPES.filter(t=>t!=='Colorless'));
+  function neoConverterSourceActive(state,side,source,cardById){
+    return state.format==='classic'&&source?.cardId==='neo3-12'&&
+      !['sleep','confusion','paralysis'].some(k=>source.conditions?.[k])&&
+      !abilitiesSuppressed(state,side,source,cardById);
+  }
+  function neoConverterRecords(state,side,cardById){
+    const board=state.sides[side],pool=pokemonOn(board);
+    return (board.neoEnergyConversions||[]).filter(r=>r.turn===state.turnNumber&&
+      neoConverterSourceActive(state,side,pool.find(p=>p.uid===r.sourceUid),cardById));
+  }
+  function projectedBasicEnergy(state,side,slot,cardById){
+    const raw={...(slot?.energy||{})};
+    if(!slot||state.format!=='classic'||!state.sides[side]?.neoEnergyConversions?.length)return raw;
+    const available={...raw};
+    for(const r of neoConverterRecords(state,side,cardById)){
+      if(r.targetUid!==slot.uid||!NEO_CONVERTER_TYPES.includes(r.from)||!NEO_CONVERTER_TYPES.includes(r.to)||!(available[r.from]>0))continue;
+      available[r.from]--;raw[r.from]--;raw[r.to]=Number(raw[r.to]||0)+1;
+    }
+    return raw;
+  }
+  function neoConverterChoices(ctx){
+    const records=neoConverterRecords(ctx.state,ctx.side,ctx.cardById);
+    return pokemonOn(own(ctx)).flatMap(p=>NEO_CONVERTER_TYPES.filter(t=>Number(p.energy?.[t]||0)>records.filter(r=>r.targetUid===p.uid&&r.from===t).length)
+      .flatMap(from=>NEO_CONVERTER_TYPES.filter(to=>to!==from).map(to=>({targetUid:p.uid,from,to,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId)?.name+' — '+from+' → '+to}))));
+  }
   function neoRule(e,ctx){
+    if(e.rule==='revelation:energyconverter'){
+      const board=own(ctx),source=ctx.attacker;
+      if(!pokemonOn(board).includes(source)||!neoConverterSourceActive(ctx.state,ctx.side,source,ctx.cardById))return;
+      const current=(board.neoEnergyConversions||[]).filter(r=>r.turn===ctx.state.turnNumber);
+      if(current.some(r=>r.sourceUid===source.uid))return;
+      const rows=neoConverterChoices(ctx);
+      if(ctx.resolvingChoice){
+        const key=e.keys?.[Number(ctx.action?.choiceOption)],row=rows.find(r=>[r.targetUid,r.from,r.to].join('|')===key);
+        if(!row)return;
+        board.neoEnergyConversions=[...current,{turn:ctx.state.turnNumber,sourceUid:source.uid,targetUid:row.targetUid,from:row.from,to:row.to}];
+        ctx.state.log.push({type:'neoEnergyConversion',side:ctx.side,sourceUid:source.uid,targetUid:row.targetUid,from:row.from,to:row.to});return;
+      }
+      if(rows.length)ctx.requestChoice?.({kind:'option',side:'self',options:rows.map(r=>r.label),effect:{...e,keys:rows.map(r=>[r.targetUid,r.from,r.to].join('|'))},prompt:'Energy Converter — choose one Basic Energy and its temporary type'});
+      return;
+    }
     if(e.rule==='revelation:deltaBeam'){
       const statuses=['sleep','confusion','paralysis'];
       if(ctx.resolvingChoice){const status=statuses[Number(ctx.action?.choiceOption)];if(status)applyEffect({type:'status',target:'opponentActive',status},ctx);}
@@ -28270,7 +28314,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         }
         if(side.bench.some(p=>p&&Number(p.benchSlot)===Number(index)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&switchPokemon(side,index,ctx.state)){log({type:'switch'});if(effect.afterSuccess)applyEffect(effect.afterSuccess,{...ctx,defender:other(ctx).active,...(effect.freshAfterSuccess?{resolvingChoice:false,action:{}}:{})});}break;
       }
-      case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){if(['sleep','confusion','paralysis'].includes(effect.status))delete s.neo3SubmergeTurn;s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
+      case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){if(['sleep','confusion','paralysis'].includes(effect.status)){delete s.neo3SubmergeTurn;const board=s===own(ctx).active?own(ctx):other(ctx);if(board.neoEnergyConversions)board.neoEnergyConversions=board.neoEnergyConversions.filter(r=>r.sourceUid!==s.uid);}s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
         if(s===other(ctx).active){if(ctx.isAbility){s.sm10AbilityConditions=s.sm10AbilityConditions||{};s.sm10AbilityConditions[effect.status]=JSON.stringify(s.conditions[effect.status]);}else if(s.sm10AbilityConditions)delete s.sm10AbilityConditions[effect.status];}
         if(ctx.isAttack&&s===other(ctx).active&&['ecard3-45','ex8-29','ex8-66','pop2-4'].includes(s.cardId)&&['poison','burn'].includes(effect.status)&&
            !abilitiesSuppressed(ctx.state,ctx.foeSide,s,ctx.cardById)&&ctx.attacker&&!activeToolsOf(ctx.state,ctx.attacker,ctx.cardById).some(r=>r.cardId==='sm10-186')){
@@ -35146,5 +35190,5 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}
-  return {effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
+  return {projectedBasicEnergy,neoConverterChoices,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
 });

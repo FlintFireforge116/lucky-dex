@@ -1209,7 +1209,7 @@
       const preferred=cost.includes('C')?cost.replace('C',''):options[0];
       return (effects.canPayCost(en,preferred)?preferred:options.find(c=>effects.canPayCost(en,c)))??preferred;
     }return cost;}
-  function energyValues(state,side,slot){const values={};for(const type of Object.keys(slot?.energy||{})){
+  function energyValues(state,side,slot,basic=slot?.energy||{}){const values={};for(const type of Object.keys(basic)){
     const mult=effects.modifierAmount(state,side,slot,'energyMultiplier',data.cardById);
     const meg=state.format==='classic'&&type==='Grass'&&data.cardById(slot?.cardId)?.types?.includes('Grass')&&pokemonOn(state.sides[side]).some(p=>p.cardId==='neo1-11'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)&&!p.conditions?.sleep&&!p.conditions?.confusion&&!p.conditions?.paralysis)?2:1;
     const founja=state.format==='classic'&&activeStadium(state,slot)?.cardId==='SNAPFOUNJA-080'&&data.cardById(slot?.cardId)?.types?.some(t=>t==='Grass'||t==='Darkness')?2:1;
@@ -1226,7 +1226,7 @@
     for(const bird of state.sides[side].bench.filter(p=>data.cardById(p.cardId)?.name==='Articuno'))for(const [type,amount] of Object.entries(effectiveEnergy(state,side,bird))){if(Array.isArray(amount))own[type]=[...(own[type]||[]),...amount];else if(Number.isFinite(Number(amount)))own[type]=Number(own[type]||0)+Number(amount);}
     return own;
   }
-  function effectiveEnergy(state,side,slot){const next={...(slot?.energy||{})},values=energyValues(state,side,slot);for(const [type,n] of Object.entries(next))next[type]=Number(n||0)*Number(values[type]||1);const miracleWind=miraculousWindActive(state);
+  function effectiveEnergy(state,side,slot){const basic=effects.projectedBasicEnergy(state,side,slot,data.cardById),next={...basic},values=energyValues(state,side,slot,basic);for(const [type,n] of Object.entries(next))next[type]=Number(n||0)*Number(values[type]||1);const miracleWind=miraculousWindActive(state);
     // Expedition Burning Energy converts ONLY Basic Energy for this turn.
     // Keep the card's special Energy units unchanged.
     if(slot?.expeditionBasicFireUntil===state.turnNumber){
@@ -1237,14 +1237,14 @@
       if(['ecard3-31','ecard3-H29'].includes(slot.cardId)){
         let n=0;for(const [type,amount] of Object.entries(next)){if(type.startsWith('__'))continue;n+=Number(amount||0);delete next[type];}next.Metal=Number(next.Metal||0)+n;
       }else if(slot.cardId==='ecard3-51'){
-        let n=0;for(const [type,amount] of Object.entries(slot.energy||{})){if(type.startsWith('__'))continue;n+=Number(amount||0);delete next[type];}next.Miracle=Number(next.Miracle||0)+n;
+        let n=0;for(const [type,amount] of Object.entries(basic)){if(type.startsWith('__'))continue;n+=Number(amount||0);delete next[type];}next.Miracle=Number(next.Miracle||0)+n;
       }
     }
     // Next Destinies Gardevoir: only Basic Psychic Energy on friendly Psychic
     // Pokemon doubles; does not duplicate physical Energy cards or Prism.
     if(state.format==='classic'&&data.cardById(slot?.cardId)?.types?.includes('Psychic')&&
       pokemonOn(state.sides[side]).some(p=>p.cardId==='bw4-57'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))
-      next.Psychic=Number(next.Psychic||0)+Number(slot?.energy?.Psychic||0);
+      next.Psychic=Number(next.Psychic||0)+Number(basic.Psychic||0);
     for(const ref of slot?.specialEnergy||[]){
       if(!effects.specialEnergyTextActive(state,ref,data.cardById,slot)){next.Colorless=Number(next.Colorless||0)+1;continue;}
       if(ref.cardId==='swsh8-244'&&!data.cardById(slot?.cardId)?.fusionStrike)continue;
@@ -1342,7 +1342,7 @@
       if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;continue;}
       if(['ex2-93','ex6-103','ex9-89','ex13-96','ex16-89','dp2-118'].includes(ref.cardId)&&!miracleWind){const another=(slot.specialEnergy||[]).some(x=>x!==ref&&x.uid!==ref.uid);const t=another?'Colorless':'Miracle';next[t]=Number(next[t]||0)+1;continue;}
       if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;continue;}
-      if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(slot?.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>type);
+      if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(basic).filter(([,n])=>Number(n)>0).map(([type])=>type);
         if(!basicTypes.length)next.Colorless=Number(next.Colorless||0)+1;
         else {next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed=Object.fromEntries(basicTypes.map(type=>[type,true]));}
       }else for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
@@ -1365,7 +1365,7 @@
     if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex11-94'&&data.cardById(slot?.cardId)?.deltaSpecies){
       // Every Basic Energy attached to δ Pokémon provides its original type OR
       // Metal (not both simultaneously). Preserve token identity in cost checks.
-      next.__towerBasics={...slot.energy};
+      next.__towerBasics={...basic};
     }
     if(state.format==='classic'&&slot?.cardId==='bw3-79'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const units=Object.entries(next).filter(([type])=>!type.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0);return {Darkness:units};}
     if(slot?.cardId==='gym1-47'){const count=Object.values(next).reduce((n,x)=>n+Number(x||0),0);return {Grass:count};}if(state.format==='classic'&&slot?.cardId==='xy12-11'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
@@ -2088,6 +2088,7 @@
         if(state.format==='classic'&&ability.printedPowerType==='power'&&
            state.sides[side==='player'?'opponent':'player']?.active?.cardId==='dp5-98'&&
            !effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById))return;
+        if(ability.name==='Energy Converter'&&source.cardId==='neo3-12'&&!effects.neoConverterChoices({state,side,cardById:data.cardById}).length)return;
         if(ability.name==='Energy Link'&&(!pokemonOn(s).some(p=>p!==source&&toolsOf(p).some(ref=>ref.cardId==='dp7-83'))||
            !Object.values(source.energy||{}).some(n=>Number(n)>0)&&!(source.specialEnergy||[]).length))return;
         // HGSS Prime powers must not advertise inert actions. In particular,
