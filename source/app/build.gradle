@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8110
-        versionName '0.69.1110'
+        versionCode 8111
+        versionName '0.69.1111'
     }
 
     signingConfigs {
@@ -502,7 +502,7 @@ tasks.named('auditBW7ForApk').configure { dependsOn tasks.named('generateBW8ForA
 tasks.register('auditBW8ForApk', Exec) {
     dependsOn tasks.named('auditBW7ForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07312-plasma-mechanics.test.cjs', 'tests/v07312-plasma-storm.test.cjs', 'tests/v07313-plasma-storm-checklist.test.cjs', 'tests/v08105-plasma-storm-complete.test.cjs', 'tests/v08106-crystal-guardians-celebi.test.cjs', 'tests/v08107-crystal-guardians-alakazam.test.cjs', 'tests/v08108-crystal-guardians-delcatty.test.cjs', 'tests/v08109-crystal-guardians-swampert.test.cjs', 'tests/v08110-porygon2-release.test.cjs'
+    commandLine 'node', '--test', 'tests/v07312-plasma-mechanics.test.cjs', 'tests/v07312-plasma-storm.test.cjs', 'tests/v07313-plasma-storm-checklist.test.cjs', 'tests/v08105-plasma-storm-complete.test.cjs', 'tests/v08106-crystal-guardians-celebi.test.cjs', 'tests/v08107-crystal-guardians-alakazam.test.cjs', 'tests/v08108-crystal-guardians-delcatty.test.cjs', 'tests/v08109-crystal-guardians-swampert.test.cjs', 'tests/v08110-porygon2-release.test.cjs', 'tests/v08111-parasect-release.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditBW8ForApk')

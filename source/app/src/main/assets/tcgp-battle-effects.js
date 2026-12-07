@@ -1548,13 +1548,42 @@
   const neoBasicIds={Fighting:'neo1-106',Fire:'neo1-107',Grass:'neo1-108',Lightning:'neo1-109',Psychic:'neo1-110',Water:'neo1-111',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy1-140'};
   // Allergic Pollen: both discard piles are protected from attacks and
   // Pokemon Powers, not Trainers, new discards or read-only discard counts.
-  // The card remains catalogue-gated until bespoke handlers are audited.
+  // Shared policy for both physical cards and the hybrid Basic Energy ledger.
   function allergicPollenProtectsDiscard(ctx){
     if(ctx?.state?.format!=='classic'||!(ctx.isAttack||ctx.isAbility)||ctx.isStadium||ctx.trainerRef||ctx.isTrainer)return false;
     return ['player','opponent'].some(w=>pokemonOn(ctx.state.sides[w]).some(p=>p.cardId==='neo3-35'&&!p.conditions?.sleep&&!p.conditions?.confusion&&!p.conditions?.paralysis&&!abilitiesSuppressed(ctx.state,w,p,ctx.cardById)));
   }
+  // These named payloads only move cards from discard or perform a follow-up
+  // conditional on successful recovery. Damage calculation remains independent.
+  const POLLEN_RECOVERY_ONLY=new Set([
+    "challenge:invigorate","challenge:pranks","skyridge:warpHoleChoose","ex1:charge","ex1:energyCall",
+    "ex1:energyAbsorption","ex3:magneticField","ex3:energyRecall","ex5:26:0","ex6:power:4",
+    "ex6:48:0","ex7:47:0","ex7:58:0","ex8:41:0","ex9:99:0",
+    "ex10:65:0","ex10:72:0","ex10:101:0","ex11:power:3","ex11:77:0",
+    "ex12:6:0","ex12:power:87","ex14:52:0","ex14:99:0","ex15:3:0",
+    "ex16:5:firestarter","ex16:16:magneticField","dp1:24:windWave","dp1:121:flareUp","dp2:16:firestarter",
+    "dp3:25:motorDrive","dp4:1:fireDance","dp6:145:upthrow","dp7:40:hoodwink","dp7:45:electricCircuit",
+    "pl1:reverseTime","pl2:51:mend","pl2:53:energyTyphoon","pl2:86:rescueString","bw1:energize",
+    "bw3:fieryDance","bw3:dynamotor","bw3:garbageCollection","bw3:abundantHarvest","bw3:energyStream",
+    "bw5:energyAssist","bw5:fireDiscardAttach","bw5:digUppercut","bw5:junkHunt","bw6:rebirth",
+    "bw6:energyAssist","bw6:pullOut","bw6:drawIn","bw7:drawInFire","bw8:doubleAssist",
+    "bw9:raidenKnuckle","bw9:dragonVortex","bw9:transferJunk","bw10:fossilHunt","powerHeater",
+    "spaceBeacon","energyAbsorption","hollowHunt","flowerSupply","treasureHunt",
+    "eternalFlame","restoration","twilight","danceOfFlames","blessingsFrost",
+    "deepCurrents","prismDiscardEnergy","resourceManagement","turboDrive","discardAttach",
+    "secretBlessings","redEyes","dreamyMist","dragonporter","sm75Recycle",
+    "sm75DragonWisdom","sm8DiscardAttach","sm8Molting","sm8RecycleItems","sm8LostCards",
+    "sm9DanceAncients","sm9Recycle","sm10MindReport","sm10DarkUnion","sm115EternalLight",
+    "sm12RecoverFire","sm12DiscardAttach","swsh2RecoverBasic","swsh2TarGenerator","swsh45VTransformation",
+    "swsh5PowerSplit","swsh6DiscardAttach","swsh6BlissfulBlast","swsh7BubblePod","swsh7PhantomTransformation",
+    "swsh10BorneAshore","swsh10AncientWisdom","swsh12SummoningStar","founja:gentleGlide","founja:spiralScatter",
+    "founja:harvester","sv151SpiritReturn","sv4Volcanion","sv4BurstBraying","sv1:psychicEmbrace",
+    "sv1:dinoCry","sv6PickAndStick","ex13:103:0","sv8Painting","sv9SpikeClad",
+    "sv10ChargingUp","me3TailGenerator","xy1:oblivionWing","swshpSingleRecipient","bw2:chargeBeam",
+    "pl3:45:lunaTurn","headWalking","ragingRoar","extraBomb","flareUp",
+  ]);
   function neoAllergicPollenPure(effect){
-    return slimePureRecovery(effect)||['attachEnergyFromDiscard','attachRandomEnergyFromDiscard','distributeDiscardEnergy','distributeDiscardEnergyDistinct','benchFromDiscard','stealRandomFromDiscard','ex16DigDeep'].includes(effect?.type);
+    return slimePureRecovery(effect)||POLLEN_RECOVERY_ONLY.has(effect?.rule)||['xy10DiamondGift','attachEnergyFromDiscard','attachRandomEnergyFromDiscard','distributeDiscardEnergy','distributeDiscardEnergyDistinct','benchFromDiscard','stealRandomFromDiscard','ex16DigDeep'].includes(effect?.type);
   }
   function neoDiscardAvailable(ctx,ss,type){
     return Math.max(0,Number(ss?.energyDiscard?.[type]||0))+(ss?.discard||[]).filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&c.subtype===type;}).length;
@@ -8545,9 +8574,10 @@
     if(rule==='67:castOffShell'){
       if(us.bench.length>=Number(us.benchLimit||3))return;
       if(e.stage==='choose'&&ctx.resolvingChoice){const opt=e.candidates?.[Number(ctx.action.choiceOption)];if(!opt)return;
+        if(opt.zone==='discard'&&neoAllergicPollenBlocks(ctx))return;
         const zone=opt.zone==='hand'?us.hand:us.discard,ix=zone.findIndex(ref=>ref.uid===opt.uid),ref=zone[ix];if(ix<0||!ref||card(ref)?.name!=='Shedinja'||ctx.canPutInPlay?.(us,ref)===false)return;
         if(ctx.benchCard?.(us,ref)==null)return;zone.splice(ix,1);finalReveal({castOffShell:ref.cardId,from:opt.zone});return;}
-      const candidates=[...us.hand.map(ref=>({ref,zone:'hand'})),...us.discard.map(ref=>({ref,zone:'discard'}))].filter(x=>card(x.ref)?.name==='Shedinja'&&ctx.canPutInPlay?.(us,x.ref)!==false).map(x=>({uid:x.ref.uid,zone:x.zone}));
+      const candidates=[...us.hand.map(ref=>({ref,zone:'hand'})),...(neoAllergicPollenBlocks(ctx)?[]:us.discard.map(ref=>({ref,zone:'discard'})))].filter(x=>card(x.ref)?.name==='Shedinja'&&ctx.canPutInPlay?.(us,x.ref)!==false).map(x=>({uid:x.ref.uid,zone:x.zone}));
       if(candidates.length)choose('option','choose',{effect:{...e,candidates},options:[...candidates.map(x=>'Bench Shedinja from '+x.zone), 'Do not bench Shedinja']});return;
     }
     if(rule==='75:dangerousPoison'){
@@ -9430,7 +9460,7 @@
           return dp7Rule({...e,stage:'energy',used:0},{...ctx,resolvingChoice:false});}
         pokemon('knockout','self');return;}
       if(e.stage==='energy'){
-        if(Number(e.used||0)>=2)return dp7Rule({...e,stage:'heal'},{...ctx,resolvingChoice:false});
+        if(Number(e.used||0)>=2||neoAllergicPollenBlocks(ctx))return dp7Rule({...e,stage:'heal'},{...ctx,resolvingChoice:false});
         const opts=discardChoices(us,c=>c?.basicEnergy);if(!opts.length)return dp7Rule({...e,stage:'heal'},{...ctx,resolvingChoice:false});
         if(ctx.resolvingChoice){const pick=picked();if(pick?.done)return dp7Rule({...e,stage:'heal'},{...ctx,resolvingChoice:false});
           const ref=takeDiscard(us,pick);if(ref)toBasic(us,actor,ref);
@@ -10048,7 +10078,7 @@
       actor.damage=Math.max(0,Number(actor.damage||0)-legendaryHealAmount(ctx.state,actor,ctx.cardById,(40)));return;
     }
     if(key==='47:pickupPower'){
-      if(e.stage==='recover'&&ctx.resolvingChoice){if(ctx.action?.choiceSkip)return;
+      if(e.stage==='recover'&&ctx.resolvingChoice){if(ctx.action?.choiceSkip||neoAllergicPollenBlocks(ctx))return;
         const basic=ss.discard.filter(ref=>card(ref)?.basicEnergy),types=Object.keys(ss.energyDiscard||{}).filter(type=>virtualEnergy(type)>0),i=index();
         if(i<basic.length){const ref=basic[i],at=ss.discard.findIndex(x=>x.uid===ref.uid);if(at<0)return;ss.hand.push(ss.discard.splice(at,1)[0]);}
         else if(types[i-basic.length])takeDiscard(types[i-basic.length]);else return;
@@ -10056,7 +10086,7 @@
       }
       const n=e.stage==='recover'?Number(e.remaining||0):[flip('Pickup Power'),flip('Pickup Power'),flip('Pickup Power')].filter(Boolean).length;
       const physical=ss.discard.filter(ref=>card(ref)?.basicEnergy),types=Object.keys(ss.energyDiscard||{}).filter(type=>virtualEnergy(type)>0);
-      if(n&&(physical.length||types.length))options('recover',[...physical.map(ref=>'Recover '+card(ref).name),...types.map(type=>'Recover '+type+' Energy')],true,{remaining:n});return;
+      if(n&&!neoAllergicPollenBlocks(ctx)&&(physical.length||types.length))options('recover',[...physical.map(ref=>'Recover '+card(ref).name),...types.map(type=>'Recover '+type+' Energy')],true,{remaining:n});return;
     }
     if(key==='50:aquaRecycle'){
       const eligible=physicalEnergy('Water'),zone=virtualEnergy('Water')>0;
@@ -11180,7 +11210,7 @@
     const stage=e.stage||'start',i=Number(act.choiceOption),isDone=()=>act.choiceSkip||i===Number(e.doneIndex);
     if(key==='4:psychicFloat')return; // Passive Retreat Cost reads the Body in battle-core.
     if(key==='1:stardustSong'){
-      const available=()=>discarded('Psychic');
+      const available=()=>neoAllergicPollenBlocks(ctx)?[]:discarded('Psychic');
       if(ctx.resolvingChoice&&stage==='offer'&&i!==1)return;
       if(ctx.resolvingChoice&&stage==='attach'){const hit=available()[i];if(hit&&source)attach(source,takeDiscard(hit));if(Number(e.left||1)>1&&available().length)options('attach',available().map(v=>'Attach '+v.label).concat('Done'),{effect:{left:Number(e.left)-1,doneIndex:available().length}});return;}
       if(!ctx.resolvingChoice){options('offer',['Decline Stardust Song','Flip 3 coins for Stardust Song']);return;}
@@ -12024,9 +12054,9 @@
     }
     if(key==='odorSleuth'){
       const remaining=Number(e.remaining||0);
-      if(stage==='discard'&&ctx.resolvingChoice){const j=Number(act.choiceDiscardIndex),ref=ss.discard[j];if(ref){ss.discard.splice(j,1);ss.hand.push(ref);}
+      if(stage==='discard'&&ctx.resolvingChoice){if(neoAllergicPollenBlocks(ctx))return;const j=Number(act.choiceDiscardIndex),ref=ss.discard[j];if(ref){ss.discard.splice(j,1);ss.hand.push(ref);}
         if(remaining>1&&ss.discard.length)ctx.requestChoice?.({kind:'discardCard',side:'self',effect:{...e,stage:'discard',remaining:remaining-1}});return;}
-      const rolls=[coin(ctx),coin(ctx),coin(ctx)];const heads=rolls.filter(Boolean).length;log({coinResults:rolls});if(heads&&ss.discard.length)ctx.requestChoice?.({kind:'discardCard',side:'self',effect:{...e,stage:'discard',remaining:heads}});return;
+      const rolls=[coin(ctx),coin(ctx),coin(ctx)];const heads=rolls.filter(Boolean).length;log({coinResults:rolls});if(heads&&!neoAllergicPollenBlocks(ctx)&&ss.discard.length)ctx.requestChoice?.({kind:'discardCard',side:'self',effect:{...e,stage:'discard',remaining:heads}});return;
     }
     if(key==='professorJuniper'){const discarded=ss.hand.splice(0);ss.discard.push(...discarded);for(let i=0;i<7;i++)ctx.drawCard?.(ss);log({discarded:discarded.length});return;}
     if(key==='revive'){
@@ -13269,6 +13299,7 @@
     if(key==='seafaring'||key==='doubleAssist'){
       let left=Number(e.remaining??(key==='seafaring'?3:2));
       if(key==='seafaring'&&stage==='start'){left=[flip(),flip(),flip()].filter(Boolean).length;if(!left)return;}
+      if(neoAllergicPollenBlocks(ctx))return;
       const avail=basicSources();
       if(stage==='target'&&ctx.resolvingChoice){const p=selectedTarget(us),x=e.pick;if(!p||!x||!((key==='seafaring')?us.bench.includes(p):mons(us).includes(p)))return;
         const energy=takeBasic(x);if(energy)attachBasic(us,p,energy,x.type);left=Number(e.remaining||1)-1;
@@ -20073,7 +20104,7 @@
       case 'mudBath':{
         const count=Math.min(Math.max(0,Number(a.choiceOption||0)),Number(self?.energy?.Fighting||0));if(!count||!self)return;
         self.energy.Fighting-=count;ss.energySupply=ss.energySupply||[];for(let i=0;i<count;i++)ss.energySupply.push('Fighting');
-        for(let i=0;i<count*2&&ss.discard.length;i++){if(ss.handLimit!=null&&ss.hand.length>=ss.handLimit)break;ss.hand.push(ss.discard.shift());}ss.nextEnergyType=ss.energySupply?.[0]||null;note({fightingReturned:count,cardsRetrieved:Math.min(2*count,ss.hand.length)});return;
+        for(let i=0;i<count*2&&ss.discard.length&&!neoAllergicPollenBlocks(ctx);i++){if(ss.handLimit!=null&&ss.hand.length>=ss.handLimit)break;ss.hand.push(ss.discard.shift());}ss.nextEnergyType=ss.energySupply?.[0]||null;note({fightingReturned:count,cardsRetrieved:Math.min(2*count,ss.hand.length)});return;
       }
       case 'bogTorrent':{if(Number(a.choiceOption||0)>0&&self&&drop(ss,self))applyEffect({type:'status',target:'opponentActive',status:'poison'},ctx);return;}
       case 'sitUpSnooze':{const basics=foe.hand.filter(r=>card(r)?.kind==='pokemon'&&card(r)?.stage==='Basic').length;if(foe.active)foe.active.damage=Number(foe.active.damage||0)+20*basics;applyEffect({type:'status',target:'self',status:'sleep'},ctx);note({revealed:foe.hand.map(r=>r.cardId),basicCount:basics});return;}
@@ -21741,7 +21772,7 @@
           if(foe.deck.length>=2&&[0,1].includes(act.choiceOption)){const [ref]=foe.deck.splice(1-act.choiceOption,1);foe.deck.push(ref);}break;
         }
         if(r==='sv2Hearsay'){
-          const filter={kind:'trainer',trainerType:'Supporter'},opts=['discard','deck'].filter(z=>(z!=='discard'||!slimeMoldBlocks(ctx))&&ss[z].some(x=>matchesFilter(card(x),filter)));
+          const filter={kind:'trainer',trainerType:'Supporter'},opts=['discard','deck'].filter(z=>(z!=='discard'||!slimeMoldBlocks(ctx)&&!neoAllergicPollenBlocks(ctx))&&ss[z].some(x=>matchesFilter(card(x),filter)));
           if(!res){if(opts.length)ask({kind:'option',options:opts.map(z=>'Take Supporter from '+z),optional:true},{sources:opts});break;}
           if(!skip&&effect.sources?.[act.choiceOption])applyEffect({type:'searchChosen',source:effect.sources[act.choiceOption],amount:1,filter},fresh);break;
         }
@@ -21861,7 +21892,7 @@
         if(r==='swsh12StarCipher'){if(a)a.swsh12StarCipher=true;break;}
         if(r==='swsh12RevivingFlame'){
           const pool=()=>[...ss.discard.filter(ref=>basicType(ref)).map(ref=>({uid:ref.uid,type:basicType(ref)})),...Object.entries(ss.energyDiscard||{}).filter(([,n])=>Number(n)>0).map(([type])=>({type}))],left=Number(effect.left??4);
-          if(skip||!a||!ss.bench.includes(a)||primevalLocked(ctx,a)||a.gymEnergyLock){ctx.endTurn?.();break;}
+          if(skip||!a||!ss.bench.includes(a)||primevalLocked(ctx,a)||a.gymEnergyLock||neoAllergicPollenBlocks(ctx)){ctx.endTurn?.();break;}
           if(res){const pick=effect.opts?.[act.choiceOption];if(!pick||!pool().some(x=>x.uid===pick.uid&&x.type===pick.type)){ctx.endTurn?.();break;}
             if(pick.uid)ss.discard.splice(ss.discard.findIndex(ref=>ref.uid===pick.uid),1);else ss.energyDiscard[pick.type]--;
             attach(a,pick.type);
@@ -22475,7 +22506,7 @@
           const pool=pokemonOn(foe).filter(p=>eligible(p)&&!counterPlacementBlocked(ctx,p));
           if(res){const p=selected(ctx,foe);if(pool.includes(p)){p.damage=Number(p.damage||0)+10;placed++;left--;}}
           if(left>0&&pool.length){ask({kind:'pokemon',selectionSide:ctx.foeSide,includeActive:pool.includes(foe.active),allowedUids:pool.map(p=>p.uid)},{left,placed});break;}
-          if(placed){const refs=foe.discard.filter(ref=>card(ref)?.kind==='pokemon');foe.discard=foe.discard.filter(ref=>!refs.includes(ref));foe.deck.push(...refs);ctx.shuffle?.(ctx.state,foe.deck);}break;
+          if(placed&&!neoAllergicPollenBlocks(ctx)){const refs=foe.discard.filter(ref=>card(ref)?.kind==='pokemon');foe.discard=foe.discard.filter(ref=>!refs.includes(ref));foe.deck.push(...refs);ctx.shuffle?.(ctx.state,foe.deck);}break;
         }
         if(r==='swsh6Peonia'){
           let taken=effect.taken||0,returned=effect.returned||0;
@@ -23998,11 +24029,11 @@
           else if(ss.bench.length)ask({kind:'switchBench'});break;
         }
         if(r==='flamingHonk'){
-          if(!res){const top=ss.deck.splice(0,4);ss.discard.push(...top);const fire=top.filter(x=>basicType(x)==='Fire').map(x=>x.uid);if(fire.length)ask({kind:'pokemon',includeActive:true},{fire});break;}
-          const p=selected(ctx,ss),uid=effect.fire?.[0],i=ss.discard.findIndex(x=>x.uid===uid&&basicType(x)==='Fire');if(!p||i<0)break;ss.discard.splice(i,1);attach(p,'Fire');if(effect.fire.length>1)ask({kind:'pokemon',includeActive:true},{fire:effect.fire.slice(1)});break;
+          if(!res){const top=ss.deck.splice(0,4);ss.discard.push(...top);const fire=neoAllergicPollenBlocks(ctx)?[]:top.filter(x=>basicType(x)==='Fire').map(x=>x.uid);if(fire.length)ask({kind:'pokemon',includeActive:true},{fire});break;}
+          const p=selected(ctx,ss),uid=effect.fire?.[0],i=ss.discard.findIndex(x=>x.uid===uid&&basicType(x)==='Fire');if(!p||i<0||neoAllergicPollenBlocks(ctx))break;ss.discard.splice(i,1);attach(p,'Fire');if(effect.fire.length>1)ask({kind:'pokemon',includeActive:true},{fire:effect.fire.slice(1)});break;
         }
         if(r==='stormyWinds'){
-          if(!effect.stage){if(res){if(skip||act.choiceOption!==1)break;ss.discard.push(...ss.deck.splice(0,3));const types=discardTypes();if(types.length)ask({kind:'option',options:types},{stage:'attach',types});}else if(ss.deck.length>=3)ask({kind:'option',options:['Do not use Stormy Winds','Discard top 3 and attach a Basic Energy']});break;}
+          if(!effect.stage){if(res){if(skip||act.choiceOption!==1)break;ss.discard.push(...ss.deck.splice(0,3));const types=neoAllergicPollenBlocks(ctx)?[]:discardTypes();if(types.length)ask({kind:'option',options:types},{stage:'attach',types});}else if(ss.deck.length>=3)ask({kind:'option',options:['Do not use Stormy Winds','Discard top 3 and attach a Basic Energy']});break;}
           if(res){const type=effect.types?.[act.choiceOption];if(type&&a&&neoTakeDiscard(ctx,ss,type))attach(a,type);}break;
         }
         if(r==='legendaryAscent'){
@@ -24162,7 +24193,7 @@
           if(ctx.resolvingChoice){const p=selected(ctx,foe);if(foe.bench.includes(p)&&eligible(p)&&eligible(foe.active)&&switchPokemon(foe,p.benchSlot,ctx.state))applyEffect({type:'switch'},fresh);break;}
           const allowed=foe.bench.filter(eligible).map(p=>p.uid);if(allowed.length&&eligible(foe.active))ask({kind:'pokemon',side:'self',selectionSide:ctx.foeSide,includeActive:false,allowedUids:allowed});break;
         }
-        if(r==='wondrousGift'){if(ctx.resolvingChoice){const i=ctx.action?.choiceDiscardIndex,ref=ss.discard[i];if(ref&&['Item','Tool'].includes(card(ref)?.trainerType))ss.deck.unshift(...ss.discard.splice(i,1));break;}if(flip()&&ss.discard.some(x=>['Item','Tool'].includes(card(x)?.trainerType)))ask({kind:'discardCard',side:'self',filter:{trainerType:['Item','Tool']}});break;}
+        if(r==='wondrousGift'){if(ctx.resolvingChoice){const i=ctx.action?.choiceDiscardIndex,ref=ss.discard[i];if(ref&&['Item','Tool'].includes(card(ref)?.trainerType)&&!neoAllergicPollenBlocks(ctx))ss.deck.unshift(...ss.discard.splice(i,1));break;}if(flip()&&!neoAllergicPollenBlocks(ctx)&&ss.discard.some(x=>['Item','Tool'].includes(card(x)?.trainerType)))ask({kind:'discardCard',side:'self',filter:{trainerType:['Item','Tool']}});break;}
         if(r==='hydration'){if(ctx.eventData?.fromHand&&ctx.eventData?.energyType==='Water')applyEffect({type:'heal',target:'self',amount:20},ctx);break;}
         if(r==='poisonPoint'){const attacker=ctx.eventData?.attacker;if(attacker&&pokemonOn(foe).includes(attacker))applyEffect({type:'status',target:'opponentActive',status:'poison'},ctx);break;}
         if(r==='finalHour'){if(!ctx.resolvingChoice&&(!ctx.eventData?.source?.attack||Number(ctx.eventData.source.turn)!==Number(ctx.state.turnNumber)||Number(ctx.eventData.source.damage||0)<=0||Number(a?.sm6DamageKOOnTurn||-1)!==Number(ctx.state.turnNumber)))break;if(ctx.resolvingChoice){const p=selected(ctx,foe);if(p&&eligible(p))p.damage=Number(p.damage||0)+30;break;}const allowed=pokemonOn(foe).filter(eligible).map(p=>p.uid);if(allowed.length)ask({kind:'pokemon',side:'self',selectionSide:ctx.foeSide,includeActive:true,allowedUids:allowed});break;}
@@ -25015,6 +25046,7 @@
           if(Number(foe.active.damage||0)>=Number(hp||999999))ask({kind:'switchBench',selectionSide:who});break;
         }
         if(k==='amazingPlea'){
+          if(neoAllergicPollenBlocks(ctx)&&effect.stage!=='respond')break;
           const picked=effect.uids||[];
           if(effect.stage==='pick'){
             if(ctx.action.choiceSkip)break;
@@ -25023,7 +25055,7 @@
             else ask({kind:'discardCard',excludeUids:next,optional:true},{stage:'pick',uids:next});break;
           }
           if(effect.stage==='respond'){
-            if(Number(ctx.action.choiceOption)===0){for(const uid of picked){const i=ss.discard.findIndex(r=>r.uid===uid);if(i>=0)ss.hand.push(...ss.discard.splice(i,1));}}
+            if(Number(ctx.action.choiceOption)===0){if(neoAllergicPollenBlocks(ctx))break;for(const uid of picked){const i=ss.discard.findIndex(r=>r.uid===uid);if(i>=0)ss.hand.push(...ss.discard.splice(i,1));}}
             else if(foe.active){const hit=attackDamageWithState(ctx.state,ctx.side,a,ctx.foeSide,foe.active,80,ctx.cardById);foe.active.damage=Number(foe.active.damage||0)+hit;
               if(hit>0)foe.active.lastDamageSource={side:who,attack:true,uid:a?.uid,cardId:a?.cardId,damage:hit,turn:ctx.state.turnNumber,damageKo:Number(foe.active.damage)>=(ctx.maxHp?.(ctx.foeSide,foe.active)??ctx.cardById(foe.active.cardId)?.hp)};}
             break;
@@ -25406,7 +25438,7 @@
         if(k==='odorSleuth'){
           if(effect.coins===3&&!ctx.resolvingChoice){const results=Array.from({length:3},()=>coin(ctx)),heads=results.filter(Boolean).length;log({type:'coin',side:ctx.side,reason:'Odor Sleuth',results,heads});if(heads)applyEffect({type:'searchChosen',source:'discard',amount:heads,optional:true,filter:{}},ctx);break;}
           if(ctx.resolvingChoice){
-            if(ctx.action?.choiceSkip)break;
+            if(ctx.action?.choiceSkip||neoAllergicPollenBlocks(ctx))break;
             const i=Number(ctx.action?.choiceDiscardIndex),ref=ss.discard[i];
             if(ref&&ss.hand.length<10){ss.hand.push(...ss.discard.splice(i,1));log({type:'sm3OdorSleuthRecover',cardId:ref.cardId});}
             if(Number(effect.remaining||1)>1&&ss.discard.length&&ss.hand.length<10)
@@ -25414,7 +25446,7 @@
           }else{
             const results=Array.from({length:Number(effect.coins||2)},()=>coin(ctx)),heads=results.filter(Boolean).length;
             log({type:'coin',side:ctx.side,reason:'Odor Sleuth',results,heads});
-            if(heads&&ss.discard.length&&ss.hand.length<10)
+            if(heads&&!neoAllergicPollenBlocks(ctx)&&ss.discard.length&&ss.hand.length<10)
               request({kind:'discardCard',side:'self',optional:true,effect:{...effect,remaining:heads}});
           }break;
         }
@@ -28620,6 +28652,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       }
       if(e.type==='sm7Rule'&&e.rule==='swsh11UpstreamSpirits'){
         const ss=own(ctx),returned=[];let n=0;
+        if(neoAllergicPollenBlocks(ctx)){damage=20*(Object.entries(ss.energyDiscard||{}).filter(([type])=>neoBasicIds[type]).reduce((n,[,v])=>n+Math.max(0,Number(v||0)),0)+ss.discard.filter(r=>ctx.cardById(r.cardId)?.basicEnergy).length);return;}
         for(const [type,count] of Object.entries(ss.energyDiscard||{}))if(neoBasicIds[type]&&count>0){for(let i=0;i<count;i++)returned.push(type);n+=count;ss.energyDiscard[type]=0;}
         const refs=ss.discard.filter(r=>ctx.cardById(r.cardId)?.basicEnergy);ss.discard=ss.discard.filter(r=>!refs.includes(r));n+=refs.length;
         for(const ref of refs){const type=ctx.cardById(ref.cardId)?.subtype;if(ref.zoneGenerated&&neoBasicIds[type])returned.push(type);else ss.deck.push(ref);}
@@ -28691,7 +28724,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(keys.length===2&&new Set(keys).size===2&&picked.every(Boolean)){const basic={},specials=[];for(const x of picked){if(x.uid)specials.push(ctx.attacker.specialEnergy.find(r=>r.uid===x.uid));else basic[x.type]=(basic[x.type]||0)+1;}if(!snap99PayExactEnergy(ctx,own(ctx),ctx.attacker,basic,specials))return;pending.push({type:'status',target:'opponentActive',status:'paralysis'});}return;
       }
       if(e.type==='sm7Rule'&&e.rule==='swsh4GulpMissile'){const ss=own(ctx),ids=new Set(String(ctx.action?.effectSelection||'').split(',')),picked=ss.bench.filter(p=>ids.has(p.uid)&&ctx.cardById(p.cardId)?.name==='Arrokuda');const tree=picked.some(p=>snap99RecoveryOptions(ctx.state,ss,p,ctx.cardById).length);if(tree&&!snap99PayExactGroup(ctx,ss,picked.map(slot=>({slot,basic:{...slot.energy},specials:(slot.specialEnergy||[]).slice()})))){damage=0;return;}damage=60*picked.length;for(const p of picked){ss.bench.splice(ss.bench.indexOf(p),1);for(const [i,id] of p.stack.entries())ss.discard.push({uid:p.uid+'-gulp-'+i,cardId:id});ss.discard.push(...toolsOf(p),...temporaryTrainersOf(p),...(tree?[]:p.specialEnergy||[]));if(!tree)for(const [type,n] of Object.entries(p.energy||{}))recordDiscardedEnergy(ss,type,Number(n||0));}return;}
-      if(e.type==='sm7Rule'&&e.rule==='swsh4TrashCyclone'){const ss=own(ctx),tools=ss.discard.filter(x=>ctx.cardById(x.cardId)?.trainerType==='Tool');damage=30*tools.length;if(tools.length){ss.discard=ss.discard.filter(x=>!tools.includes(x));ss.deck.push(...tools);ctx.shuffle?.(ctx.state,ss.deck);}return;}
+      if(e.type==='sm7Rule'&&e.rule==='swsh4TrashCyclone'){const ss=own(ctx),tools=ss.discard.filter(x=>ctx.cardById(x.cardId)?.trainerType==='Tool');damage=30*tools.length;if(tools.length&&!neoAllergicPollenBlocks(ctx)){ss.discard=ss.discard.filter(x=>!tools.includes(x));ss.deck.push(...tools);ctx.shuffle?.(ctx.state,ss.deck);}return;}
       if(e.type==='sm7Rule'&&e.rule==='sv3SuctionShock'){const foe=other(ctx),p=foe.bench.find(x=>x.uid===ctx.action?.effectSelection);if(p&&foe.active&&!protectedFromEffects(p,ctx)&&!protectedFromEffects(foe.active,ctx)&&switchPokemon(foe,p.benchSlot,ctx.state)){damageTarget=foe.active;damage=60;pending.push({...e,switched:true});}else damage=0;return;}
       if(e.type==='sm7Rule'&&e.rule==='swsh4ThunderSnipe'){const p=selected(ctx,other(ctx));const c=ctx.cardById(p?.cardId);damageTarget=c&&(c.pokemonV||c.pokemonGX)?p:undefined;damage=damageTarget?160:0;pending.push({type:'discardEnergyCard',target:'self',amount:'all'});return;}
       if(e.type==='sm7Rule'&&e.rule==='swsh4EruptionShot'){const ss=own(ctx),ref=ss.deck.shift();if(ref){const c=ctx.cardById(ref.cardId);if(c?.kind==='energy'){damage+=90;if(c.basicEnergy){const t=c.energyType||c.subtype;ctx.attacker.energy[t]=Number(ctx.attacker.energy[t]||0)+1;ctx.onEnergyAttached?.(ctx.attacker,t,1);}else{(ctx.attacker.specialEnergy||(ctx.attacker.specialEnergy=[])).push(ref);ctx.onEnergyAttached?.(ctx.attacker,c.energyType||c.subtype,1);}}else ss.discard.push(ref);}return;}
@@ -31562,7 +31595,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
             return;
           }
           case 'metalTail':damage=ctx.action?.effectSelection==='flip'?(flipSky()?80:0):40;return;
-          case 'warpHole':if(flipSky()&&us.discard.length)pending.push({type:'neoRule',rule:'skyridge:warpHoleChoose'});return;
+          case 'warpHole':if(flipSky()&&!neoAllergicPollenBlocks(ctx)&&us.discard.length)pending.push({type:'neoRule',rule:'skyridge:warpHoleChoose'});return;
           default:pending.push(e);return;
         }
       }
