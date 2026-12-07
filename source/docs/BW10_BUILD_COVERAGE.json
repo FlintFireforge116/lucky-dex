@@ -1,18 +1,12 @@
 {
   "printed": 105,
-  "battleReady": 101,
+  "battleReady": 103,
   "gated": {
     "bw10-33": [
       "Crush and Burn: multi-source, multi-Pokémon Energy choice requires exact physical source accounting."
     ],
-    "bw10-41": [
-      "Toolbox requires four Tools and replacement selection when Ability is lost."
-    ],
     "bw10-86": [
       "Reversal Trigger requires a KO-on-opponent-attack triggered search."
-    ],
-    "bw10-95": [
-      "Scoop Up Cyclone must return the whole stack with exact attached Basic and Special Energy references."
     ]
   },
   "attacks": 139,

@@ -3207,10 +3207,10 @@
   function swsh7ToolOverflow(state,resume,cause){
     if(state.format!=='classic'||state.phase!=='battle')return false;
     for(const side of [state.activeSide,state.activeSide==='player'?'opponent':'player'])for(const p of pokemonOn(state.sides[side])){
-      const garb=['swsh7-101','swsh7-216'].includes(p.cardId),boss=['swsh9-88','swsh9-161','swsh9-162'].includes(p.cardId),tune=['sv3-156','sv3-216','sv3-224'].includes(p.cardId);const rotom=String(data.cardById(p.cardId)?.name||'').includes('Rotom');if((garb||boss||tune||rotom)&&toolsOf(p).length>1)p.swsh7DoubleTool=true;
-      if(!garb&&!boss&&!tune&&!rotom&&!p.swsh7DoubleTool)continue;
+      const toolbox=p.cardId==='bw10-41'||data.cardById(p.cardId)?.reprintOf==='bw10-41';const garb=['swsh7-101','swsh7-216'].includes(p.cardId),boss=['swsh9-88','swsh9-161','swsh9-162'].includes(p.cardId),tune=['sv3-156','sv3-216','sv3-224'].includes(p.cardId);const rotom=String(data.cardById(p.cardId)?.name||'').includes('Rotom');if((garb||boss||tune||rotom||toolbox)&&toolsOf(p).length>1)p.swsh7DoubleTool=true;
+      if(!garb&&!boss&&!tune&&!rotom&&!toolbox&&!p.swsh7DoubleTool)continue;
       if(toolsOf(p).length<=1){delete p.swsh7DoubleTool;continue;}
-      if(toolsOf(p).length>effects.toolCapacity(state,side,p,data.cardById)){beginEffectChoice(state,side,p,{kind:'toolCard',side:'self',targetUid:p.uid,special:'swsh7ToolOverflow',prompt:(rotom?'Multi Adapter':tune?'Tune-Up':boss?'Boss Pockets':'Rubbish Collecting')+': discard a Pokémon Tool',koResume:resume||null,koCause:cause||null});return true;}
+      if(toolsOf(p).length>effects.toolCapacity(state,side,p,data.cardById)){beginEffectChoice(state,side,p,{kind:'toolCard',side:'self',targetUid:p.uid,special:'swsh7ToolOverflow',prompt:(toolbox?'Toolbox':rotom?'Multi Adapter':tune?'Tune-Up':boss?'Boss Pockets':'Rubbish Collecting')+': discard a Pokémon Tool',koResume:resume||null,koCause:cause||null});return true;}
     }return false;
   }
   function sv5HeavyBatonChoice(state,side,slot,left,resume,cause){

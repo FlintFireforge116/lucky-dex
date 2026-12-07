@@ -25966,6 +25966,25 @@
       }
       case 'scoopUp':{
         const slot=affected()[0],ss=slot&&energyOwner(ctx,slot);if(!slot||!ss||returnBlocked(ctx,slot))break;
+        if(ctx.state.format==='classic'&&effect.returnAll){
+          // Scoop Up Cyclone: preserve each physical attachment, and synthesize
+          // original-type Basic Energy refs from the Classic Energy Zone ledger.
+          // The shared Classic hand-cap operation handles overflow after play.
+          const ids={...neoBasicIds,Grass:'bw1-105',Fire:'bw1-106',Water:'bw1-107',Lightning:'bw1-108',Psychic:'bw1-109',Fighting:'bw1-110',Darkness:'bw1-111',Metal:'bw1-112'};
+          const refs=(slot.stack?.length?slot.stack:[slot.cardId]).map((cardId,i)=>({uid:`${slot.uid}-cyclone-${i}`,cardId}));
+          for(const [i,unit] of neoBasicUnits(ctx.state,slot,ctx.cardById).entries()){
+            if(!neoConsumeBasicUnit(ctx.state,slot,unit))continue;
+            const type=unit.originalType,cardId=ids[type];
+            if(cardId)refs.push({uid:`${slot.uid}-cyclone-energy-${type}-${i}`,cardId,zoneGenerated:true});
+            else {ss.energyDiscard=ss.energyDiscard||{};ss.energyDiscard[type]=Number(ss.energyDiscard[type]||0)+1;}
+          }
+          ss.hand.push(...refs);
+          for(const ref of [...(slot.specialEnergy||[]),...toolsOf(slot),...(slot.temporaryTrainers||[])]){
+            const owner=ctx.state.sides[ref.ownerSide]||ss;owner.hand.push(ref);
+          }
+          if(ss.active===slot)ss.active=null;else{const index=ss.bench.indexOf(slot);if(index>=0)ss.bench.splice(index,1);}
+          log({type:'scoopUp',cardId:slot.cardId,allAttachments:true});break;
+        }
         if(ctx.state.format==='classic'&&['neo1-98','ecard1-151','ex6-99','dp1-115'].includes(ctx.trainerRef?.cardId)){
           // Unlike Base Set Scoop Up, Super Scoop Up returns the entire evolution
           // stack and every attachment to hand on heads.

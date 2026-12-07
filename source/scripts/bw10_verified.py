@@ -56,7 +56,7 @@ ABILITY={
  'Cursed Glare':{'type':'passive','effect':R('cursedGlare')},
  'Drifting Balloon':{'type':'passive','effect':R('driftingBalloon')},
  'Mental Shroud':{'type':'passive','effect':R('mentalShroud')},
- 'Toolbox':{'type':'passive','effect':R('toolbox')},
+ 'Toolbox':{'type':'passive','effect':E('toolCapacity',amount=4)},
  'Badge of Discipline':{'type':'passive','effect':R('badgeDiscipline')},
  'Stellar Guidance':{'type':'triggered','event':'benched','fromHandOnly':True,'effect':E('searchChosen',source='deck',amount=1,filter={'kind':'trainer','trainerType':'Supporter'},optional=True)},
  'Breakwing':{'type':'triggered','event':'evolved','fromHandOnly':True,'effect':R('breakwing')},
@@ -73,15 +73,13 @@ TRAINERS={
  '88':('Tool',R('silverBangle')),'89':('Tool',R('silverMirror')),
  '90':('Item',P.TRAINERS['122'][1]),
  '92':('Tool',R('gBoosterTool')),'93':('Tool',R('gScopeTool')),
- '94':('Item',R('masterBall')),'95':('Item',R('scoopUpCyclone')),
+ '94':('Item',R('masterBall')),'95':('Item',E('scoopUp',target='selfPokemon',returnAll=True)),
  '101':('Supporter',R('iris')),'105':('Item',R('rareCandy')),
 }
 # No silent no-ops: these prints need explicit zones, ability triggers or
 # control flows before they are eligible for the live CPU/deck builder.
 GATE={
  '33':'Crush and Burn: multi-source, multi-Pokémon Energy choice requires exact physical source accounting.',
- '41':'Toolbox requires four Tools and replacement selection when Ability is lost.',
- '95':'Scoop Up Cyclone must return the whole stack with exact attached Basic and Special Energy references.',
  '86':'Reversal Trigger requires a KO-on-opponent-attack triggered search.',
 }
 # Extra gating is intentionally conservative on abilities / high-level effects.
