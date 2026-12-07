@@ -1281,7 +1281,7 @@
       // Energy Zone (slot.energy) completely separate.
       if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex14-75'&&!miracleWind){
         const printed=specialEnergyProvides(ref,slot,state),units=Object.values(printed).reduce((n,v)=>n+Number(v||0),0),
-          doubling=(ref.cardId==='ex9-87'||ref.cardId==='ex14-88'||['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)||
+          doubling=(ref.cardId==='ex9-87'||['ex14-88','pop5-4'].includes(ref.cardId)||['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)||
             ref.cardId==='ex13-44'||ref.provides?.Miracle>=2||
             ref.cardId==='ex12-82'&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
               pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)));
@@ -1318,7 +1318,7 @@
         const key=behind&&eligible?'Miracle':'Colorless',units=behind&&eligible?2:1;next[key]=Number(next[key]||0)+units;continue;
       }
       if(ref.cardId==='pl2-102'&&!miracleWind){const behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length,levelX=data.cardById(slot.cardId)?.stage==='Level-Up';next.Colorless=Number(next.Colorless||0)+(behind&&!levelX?2:1);continue;}
-      if(ref.cardId==='ex14-88'&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;continue;}
+      if(['ex14-88','pop5-4'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;continue;}
       if(ref.cardId==='ex12-82'&&!miracleWind&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
           pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))){
         next.Miracle=Number(next.Miracle||0)+2;continue;
@@ -1333,7 +1333,7 @@
       // EX Holon Phantoms: Dark Metal provides ONE unit usable as D or M, not two.
       if(ref.cardId==='ex13-97'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};continue;}
       // Delta Rainbow works only as rainbow while attached to a delta-species Pokemon.
-      if(['ex13-98','ex15-88'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;continue;}
+      if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;continue;}
       if(['ex2-93','ex6-103','ex9-89','ex13-96','ex16-89','dp2-118'].includes(ref.cardId)&&!miracleWind){const another=(slot.specialEnergy||[]).some(x=>x!==ref&&x.uid!==ref.uid);const t=another?'Colorless':'Miracle';next[t]=Number(next[t]||0)+1;continue;}
       if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;continue;}
       if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(slot?.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>type);
@@ -1682,7 +1682,7 @@
         if(state.format==='classic'&&!effects.spectralBreachActive(snapshot,data.cardById,attacker)&&!miraculousWindActive(snapshot)&&
           (card?.types?.includes('Darkness')||/Dark/i.test(card?.name||'')))
           damage+=10*(attacker.specialEnergy||[]).filter(ref=>['ex1-93','ex9-86','ex10-96','ex11-103','ex13-94','ex16-87','dp2-119','dp3-129','dp5-93'].includes(ref.cardId)).length;
-        damage=Math.max(0,damage-10*effects.activeSpecialEnergy(state,attacker,data.cardById).filter(ref=>['ex9-87','ex14-88'].includes(ref.cardId)).length);
+        damage=Math.max(0,damage-10*effects.activeSpecialEnergy(state,attacker,data.cardById).filter(ref=>['ex9-87','ex14-88','pop5-4'].includes(ref.cardId)).length);
         if(attacker.cardId==='ex9-1'&&!effects.abilitiesSuppressed(snapshot,side,attacker,data.cardById)&&Number(data.cardById(attacker.cardId).hp||0)-Number(attacker.damage||0)<=40)damage+=40;
         if(Number(snapshot.sides[side]?.ex9DragonDanceUntil||0)===Number(snapshot.turnNumber))damage+=30;
         damage+=effects.modifierAmount(snapshot,side,attacker,'attackDamage',data.cardById)
@@ -2058,7 +2058,7 @@
     // bw8:block — Snorlax Block and Spiritomb Cursed Whirlpool are continuous Active-only retreat locks.
     const sm12Strangle=state.format==='classic'&&Object.values(s.active?.conditions||{}).some(Boolean)&&pokemonOn(foe).some(p=>p.cardId==='sm12-11'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById));
     const wpGuard=state.format==='classic'&&foe.active?.cardId==='basep-49'&&!Object.values(foe.active.conditions||{}).some(Boolean)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById);
-    if (!wpGuard && !(state.format==='classic'&&['swsh3-91','sv3pt5-139'].includes(foe.active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)) && !(state.format==='classic'&&conditions.poison&&effects.isActionLocked(state,side,'RetreatPoisoned',data.cardById)) && !sm12Strangle && !xy2PoisonBarrier && !(state.format==='classic'&&['bw8-101','pgo-55','sm35-47'].includes(state.sides[side==='player'?'opponent':'player'].active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && !pl2SnorlaxLock && !ex10Octillery && !s.retreated && s.active && !(state.format==='classic'&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex2-3'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && Number(s.skyridgeMirageFailedTurn)!==state.turnNumber && !effects.activeSpecialEnergy(state,s.active,data.cardById).some(r=>['ecard2-145','ex8-93','ex10-98','ex15-87'].includes(r.cardId)) && s.bench.length&&(s.active.cardId==='SNAPFLORIO-073'||!neoTrapActive(state,side,s.active,'retreat'))&&(!conditions.sleep&&!conditions.paralysis||
+    if (!wpGuard && !(state.format==='classic'&&['swsh3-91','sv3pt5-139'].includes(foe.active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)) && !(state.format==='classic'&&conditions.poison&&effects.isActionLocked(state,side,'RetreatPoisoned',data.cardById)) && !sm12Strangle && !xy2PoisonBarrier && !(state.format==='classic'&&['bw8-101','pgo-55','sm35-47'].includes(state.sides[side==='player'?'opponent':'player'].active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && !pl2SnorlaxLock && !ex10Octillery && !s.retreated && s.active && !(state.format==='classic'&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex2-3'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && Number(s.skyridgeMirageFailedTurn)!==state.turnNumber && !effects.activeSpecialEnergy(state,s.active,data.cardById).some(r=>['ecard2-145','ex8-93','ex10-98','ex15-87','pop5-8'].includes(r.cardId)) && s.bench.length&&(s.active.cardId==='SNAPFLORIO-073'||!neoTrapActive(state,side,s.active,'retreat'))&&(!conditions.sleep&&!conditions.paralysis||
         activeToolsOf(state,s.active).some(ref=>['sm5-122','sm5-122a','sm5-167'].includes(ref.cardId))||
         s.active.cardId==='ex5-33'&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById))&&(s.active.cardId==='SNAPFLORIO-073'||!effects.isLocked(state,s.active,'retreat'))&&data.cardById(s.active.cardId).effect?.type!=='playFossil'){
       if (s.active.cardId!=='xy4-102'&&effects.totalEnergy(effectiveEnergy(state,side,s.active)) >= retreatCost(state,side)){
@@ -3985,12 +3985,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(slot.conditions?.sleep&&pokemonOn(state.sides[opposing]).some(p=>p.cardId==='ex11-23'&&!effects.abilitiesSuppressed(state,opposing,p,data.cardById)))return false;
        if(energyTextActive&&['ex4-86','dc1-33'].includes(card.id)&&!mon?.name?.startsWith("Team Aqua's"))return false;
        if(energyTextActive&&card.id==='ex7-95'&&!/^(?:Dark |Rocket's )/.test(mon?.name||''))return false;
-       if(energyTextActive&&['ex8-93','ex8-95','ex15-87','ex15-89','pop4-10'].includes(card.id)&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
+       if(energyTextActive&&['ex8-93','ex8-95','ex15-87','ex15-89','pop4-10','pop5-8'].includes(card.id)&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
        if(energyTextActive&&['ex8-95','ex15-89','pop4-10'].includes(card.id)&&mon?.pokemonEx)return false;
        if(energyTextActive&&card.id==='xy8-151'&&!mon?.types?.includes('Fire'))return false;
        if(energyTextActive&&card.id==='xy9-113'&&!mon?.types?.includes('Water'))return false;
        if(energyTextActive&&['ex4-87','dc1-34'].includes(card.id)&&!mon?.name?.startsWith("Team Magma's"))return false;
-       if(energyTextActive&&['ex4-88','ex9-87','ex14-88'].includes(card.id)&&(!['Stage 1','Stage 2'].includes(mon?.stage)||mon?.pokemonEx))return false;
+       if(energyTextActive&&['ex4-88','ex9-87','ex14-88','pop5-4'].includes(card.id)&&(!['Stage 1','Stage 2'].includes(mon?.stage)||mon?.pokemonEx))return false;
        if((battery||card.specialEnergy)&&Number(s.dp2BindPulseUntil||0)>=state.turnNumber)return false;
        if((battery||card.specialEnergy)&&slot===s.active&&
          state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex14-17'&&
@@ -5357,7 +5357,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           damage+=10*(attacker.specialEnergy||[]).filter(r=>['ex1-93','ex9-86','ex10-96','ex11-103','ex13-94','ex16-87','dp2-119','dp3-129','dp5-93'].includes(r.cardId)).length;
         if(!kartenvoy)damage+=effects.modifierAmount(state,foeSide,defender,'damageTaken',data.cardById);
         if(state.format==='classic'&&damage>0){const metal=miraculousWindActive(state)?0:effects.activeSpecialEnergy(state,attacker,data.cardById).filter(r=>['neo1-19','ecard1-159','ecard2-143'].includes(r.cardId)).length;if(metal&&!attackerCard.types?.includes('Metal'))damage=Math.max(0,damage-metal*10);}
-        if(state.format==='classic'&&damage>0)damage=Math.max(0,damage-10*effects.activeSpecialEnergy(state,attacker,data.cardById).filter(r=>['ex9-87','ex14-88'].includes(r.cardId)).length);
+        if(state.format==='classic'&&damage>0)damage=Math.max(0,damage-10*effects.activeSpecialEnergy(state,attacker,data.cardById).filter(r=>['ex9-87','ex14-88','pop5-4'].includes(r.cardId)).length);
         if(result.damageRules?.ignoreWeakness&&damage>0){if(!result.damageRules?.ignoreEffects)damage+=effects.modifierAmount(state,foeSide,defender,'postWeaknessDamageTaken',data.cardById);if(s.sm12AlteredCreation)damage+=30;damage+=effects.swsh3ActiveDamageBonus(state,side,attacker,foeSide,defender,data.cardById);damage=effects.outgoingAttackDamage(state,side,attacker,foeSide,damage,data.cardById);if(!result.damageRules?.ignoreEffects)damage=Math.max(0,damage-effects.snap99MtReduction(state,side,attacker,foeSide,defender,data.cardById));}
         if(!result.damageRules?.ignoreWeakness){
           const beforeMatchup=damage,defCard=data.cardById(defender.cardId),resistance=defender.resistanceOverride||defCard?.resistance;

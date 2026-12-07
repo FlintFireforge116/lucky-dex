@@ -242,6 +242,8 @@
     if(!ref||!type)return false;
     if(state&&!specialEnergyTextActive(state,ref,cardById))return type==='Colorless';
     const sv2=sv2SpecialProvider(state,ref,slot,cardById);if(sv2)return !!(sv2[type]||sv2.Miracle);
+    if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId))return type==='Colorless'||!!cardById(slot?.cardId)?.deltaSpecies;
+    if(['ex9-87','ex14-88','pop5-4'].includes(ref.cardId))return true;
     if(ref.cardId==='swsh8-244')return !!cardById(slot?.cardId)?.fusionStrike;
     if(['swsh6-157','swsh6-159'].includes(ref.cardId))return !!cardById(slot?.cardId)?.[ref.cardId==='swsh6-157'?'singleStrike':'rapidStrike'];
     if(['sv10-182','me2pt5-217'].includes(ref.cardId))return activeStadium(state,slot,cardById)?.cardId==='ex14-75'?type==='Colorless':String(cardById(slot?.cardId)?.name||'').startsWith("Team Rocket's ")&&['Psychic','Darkness'].includes(type);
@@ -3539,7 +3541,7 @@
       if(n===82){draw(Math.max(0,6-us.hand.length));return;}
       if(n===83){ // EX Emerald Rare Candy: Basic -> Stage 1 OR Basic -> Stage 2 through an actual evolution line.
         const valid=(evo,p)=>{const base=card(p);if(!base||base.stage!=='Basic'||Number(p?.playedOnSideTurn||0)>=Number(us.turnCount||0)||Number(us.turnCount||0)<=1)return false;
-          return evo?.kind==='pokemon'&&(evo.stage==='Stage 1'&&evo.evolvesFrom===base.name||evo.stage==='Stage 2'&&ctx.rareCandyMatches?.(evo,base));};
+          return evo?.kind==='pokemon'&&(evo.stage==='Stage 1'&&String(evo.evolvesFrom||'').replace(/\s*δ$/u,'')===String(base.name||'').replace(/\s*δ$/u,'')||evo.stage==='Stage 2'&&ctx.rareCandyMatches?.(evo,base));};
         if(e.step==='evolution'&&ctx.resolvingChoice){const p=board(us).find(x=>x.uid===e.pokemonUid),idx=Number(choice.choiceOption),matching=us.hand.map((r,i)=>({r,i,c:card(r)})).filter(x=>valid(x.c,p));
           const next=matching[idx];if(!p||!next)return;us.hand.splice(next.i,1);p.cardId=next.r.cardId;p.stack=[...(p.stack||[]),next.r.cardId];p.evolvedOnTurn=turn;ctx.onEvolved?.(p);return;}
         if(ctx.resolvingChoice){const p=picked(us);if(!p)return;const opts=us.hand.filter(r=>valid(card(r),p));
@@ -16080,6 +16082,17 @@
   }
   function dppHasBody(p,ctx){return !!p&&upgradeAbilities(p,ctx.cardById).some(a=>a.printedPowerType==='body');}
   function neoRule(e,ctx){
+    if(e.rule==='pop5:purpleRay'){
+      if(ctx.resolvingChoice){if(ctx.action?.choiceSkip||Number(ctx.action?.choiceOption)!==0)return;for(const target of ['self','opponentActive'])applyEffect({type:'status',target,status:'confusion'},{...ctx,attacker:own(ctx).active});return;}
+      ctx.requestChoice?.({kind:'option',side:'self',options:['Confuse both Active Pokémon'],optional:true,effect:e});return;
+    }
+    if(e.rule==='pop5:extraDraw'){
+      const ss=own(ctx),foe=other(ctx);if(!pokemonOn(foe).some(p=>{const c=ctx.cardById(p.cardId);return c?.pokemonEx&&/^(?:ex\d+|pop\d+|np|tk\d|cel25c)/i.test(c.setId||'')&&!c.megaEvolutionEx;}))return;
+      let remaining=Number(e.remaining??2);if(ctx.resolvingChoice){if(ctx.action?.choiceSkip){ctx.shuffle?.(ctx.state,ss.deck);return;}if(e.zoneTypes){const type=e.zoneTypes[Number(ctx.action?.choiceOption)];if(type){remaining--;if(neoSupplyTake({...ctx,basicEnergyDeckSearch:true},ss,type,1)){ctx.attacker.energy[type]=Number(ctx.attacker.energy[type]||0)+1;ctx.onEnergyAttached?.(ctx.attacker,type,1,{fromZone:true});}}}else{const i=ctx.action?.choiceDeckIndex,ref=ss.deck[i],c=ctx.cardById(ref?.cardId);if(c?.basicEnergy){ss.deck.splice(i,1);ctx.attacker.energy[c.subtype]=Number(ctx.attacker.energy[c.subtype]||0)+1;ctx.onEnergyAttached?.(ctx.attacker,c.subtype,1);remaining--;}}}
+      if(remaining>0){const physical=ss.deck.filter(r=>ctx.cardById(r.cardId)?.basicEnergy);if(physical.length){ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'energy',basicEnergy:true},allowedUids:physical.map(r=>r.uid),optional:true,effect:{type:'neoRule',rule:e.rule,remaining}});return;}const zoneTypes=neoAvailableSupplyTypes(ctx,ss,{kind:'energy',basicEnergy:true});if(zoneTypes.length){ctx.requestChoice?.({kind:'option',side:'self',options:zoneTypes.map(t=>'Attach '+t+' Basic Energy'),optional:true,effect:{type:'neoRule',rule:e.rule,remaining,zoneTypes}});return;}}
+      ctx.shuffle?.(ctx.state,ss.deck);return;
+    }
+
     if(e.rule==='pop3:cheer'){const us=own(ctx);applyEffect({type:'draw',amount:pokemonOn(us).some(p=>ctx.cardById(p.cardId)?.name===e.partner)?2:1},ctx);return;}
     if(e.rule==='pop3:bolt'){
       const foe=other(ctx),eligible=pokemonOn(foe).filter(p=>ctx.cardById(p.cardId)?.abilities?.some(a=>a.printedPowerType===e.powerType));
@@ -27532,7 +27545,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       case 'chainLightning':{const defenderType=ctx.cardById(ctx.defender?.cardId)?.types?.[0];if(!defenderType||defenderType==='Colorless')break;for(const side of [ctx.side,ctx.foeSide]){for(const slot of ctx.state.sides[side].bench||[]){if(!slot||!ctx.cardById(slot.cardId)?.types?.includes(defenderType))continue;const reduced=modifierAmount(ctx.state,side,slot,'damageReduction',ctx.cardById);const guard=attackIsPrevented(ctx.state,side,slot,ctx.attacker,ctx.cardById)||fossilTransparencyBlocks(ctx,side,slot);let amount=guard?0:Math.max(0,(ctx.isAttack?outgoingAttackDamage(ctx.state,ctx.side,ctx.attacker,side,Number(effect.amount||10),ctx.cardById):Number(effect.amount||10))-reduced);if(amount>0)amount=ctx.gymBenchRedirect?.(side,slot,amount)??amount;if(ctx.isAttack)amount=det1EvasionDamage(ctx.state,side,slot,amount,ctx.cardById,ctx.random);slot.damage=Number(slot.damage||0)+amount;if(amount)log({type:'benchDamage',targetSide:side,targetCardId:slot.cardId,sourceCardId:ctx.attacker?.cardId,amount,attack:ctx.attack?.name});}}break;}
       case 'benchDamage':{const ss=effect.side==='self'?own(ctx):other(ctx);if(ctx.isAttack&&['SNAPFLORIO-112','xy3-97'].includes(activeStadium(ctx.state,ss.active,ctx.cardById)?.cardId))break;const list=effect.all?ss.bench:targets(effect.side==='self'?'selfBench':'opponentBench',ctx);for(const s of list.filter(s=>s&&!protectedFromEffects(s,ctx,true)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s))){const side=effect.side==='self'?ctx.side:ctx.foeSide;const baseAmount=Number(effect.amount||0)*(effect.perTargetRetreatCost?Math.max(0,Number(ctx.retreatCost?.(side,s)??(Number(ctx.cardById(s.cardId)?.retreat||0)+modifierAmount(ctx.state,side,s,'retreatCost',ctx.cardById)))):1);if(effect.perTargetRetreatCost&&!baseAmount)continue;const guard=ctx.isAttack&&attackIsPrevented(ctx.state,side,s,ctx.attacker,ctx.cardById)||fossilTransparencyBlocks(ctx,side,s);const bonus=ctx.isAttack&&ctx.attacker?modifierAmount(ctx.state,ctx.side,ctx.attacker,'attackDamageAllTargets',ctx.cardById):0;
         const charm=ctx.isAttack&&ctx.attacker&&baseAmount+bonus>0?activeToolsOf(ctx.state,ctx.attacker,ctx.cardById).find(r=>r.cardId==='ecard1-150'):null;
-        const doubleRainbowPenalty=ctx.isAttack&&effect.side==='opponent'?10*(ctx.attacker?.specialEnergy||[]).filter(ref=>['ex9-87','ex14-88'].includes(ref.cardId)).length:0;
+        const doubleRainbowPenalty=ctx.isAttack&&effect.side==='opponent'?10*(ctx.attacker?.specialEnergy||[]).filter(ref=>['ex9-87','ex14-88','pop5-4'].includes(ref.cardId)).length:0;
         const bwEvioliteReduction=ctx.isAttack&&ctx.state.format==='classic'&&ctx.cardById(s.cardId)?.stage==='Basic'&&activeToolsOf(ctx.state,s,ctx.cardById).some(ref=>['bw3-91','bw8-122'].includes(ref.cardId))?20:0;
         // XY: Hard Charm and Furfrou Fur Coat reduce attacking damage to
         // Benched Pokemon too, after only Active-only matchup calculations.
@@ -27969,6 +27982,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
     function visit(e){
+      if(e?.type==='neoRule'&&e.rule==='pop5:aerowing'){if(ctx.action?.effectSelection==='flip'){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Aerowing'});damage=heads?60:0;}return;}
+      if(e?.type==='neoRule'&&e.rule==='pop5:heavyMetal'){const n=Number(ctx.attacker.energy?.Metal||0)+(ctx.attacker.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Metal',ctx.attacker,ctx.cardById,ctx.state)).length;const results=Array.from({length:n},()=>coin(ctx));ctx.state.log.push({type:'coin',side:ctx.side,heads:results.filter(Boolean).length,results});damage+=20*results.filter(Boolean).length;return;}
       if(!e)return;assertEffect(e);if(me4PureCounterMove(e)&&me4CounterMoveBlocked(ctx)){ctx.state.log.push({type:'me4WatchfulEye',side:ctx.side});return;}if(ctx.ignoreUseCosts&&e.useCost)return;if(e.type==='attackDamageGate'){if(!conditionMatches(e.condition,ctx))damage=0;return;}if(e.type==='attackRequirement'){if(!conditionMatches(e.condition,ctx)){damage=0;attackDoesNothing=true;pending.length=0;}return;}if(!conditionMatches(e.condition,ctx))return;
       if(e.type==='sequence'){for(const child of e.effects){visit(child);if(attackDoesNothing)break;}return;}
       
@@ -30116,7 +30131,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(key==='96:0')damage=60+10*(Number(ctx.state.prizeCount||5)-(foe.prizes?.length||0));
         if(key==='97:1')damage=70;
         if(key==='98:0')damage=60+(ctx.action?.effectSelection==='boost'?20:0);
-        if(key==='10:0'||key==='30:0')damage=10;
+        if(key==='10:0')damage=10;
+        if(key==='30:0')damage=20;
         if(key==='16:1'&&Number(a?.ex14HighKickUntil||0)===ctx.state.turnNumber)damage=70;
         if(key==='35:0'||key==='41:1')damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true,ignoreEffects:true};
         if(key==='27:0'||key==='32:1')damageRules={...damageRules,ignoreResistance:true};
@@ -31721,6 +31737,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(effect?.type==='neoRule'&&effect.rule==='pop5:aerowing')return [{effectSelection:'keep',choiceLabel:'30 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 60 or 0 damage'}];
+
     if(effect?.type==='sm7Rule'&&effect.rule==='xypMagmaEruption')return [{effectSelection:'keep',choiceLabel:'120 damage — keep decks'},{effectSelection:'boost',choiceLabel:'Discard up to 3 cards from each deck — +40 per Energy'}];
     if(effect?.type==='sm7Rule'&&effect.rule==='xypStrongarmImpact')return [{effectSelection:'keep',choiceLabel:'130 damage — keep decks'},{effectSelection:'boost',choiceLabel:'160 damage — discard 3 cards from each deck'}];
     if(effect?.type==='sm7Rule'&&effect.rule==='xypSavageWind')return Array.from({length:Number(ctx.attacker?.energy?.Fire||0)+1},(_,n)=>({effectSelection:String(n),choiceLabel:`Discard ${n} basic Fire Energy — ${100+40*n} damage`}));
@@ -34524,7 +34542,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         if(defender?.id==='ex11-54')n=Math.max(0,n-10); // EX Delta Species Shelgon δ: Exoskeleton.
         if(defender?.id==='ex11-114'&&types.some(t=>['Fire','Water'].includes(t)))n=Math.max(0,n-30); // Secret Azumarill: Thick Fat.
         if(defender?.id==='ex10-22'&&Array.isArray(defenderSlot.stack)&&defenderSlot.stack.length>1&&(attackerSlot.specialEnergy||[]).length)n=Math.max(0,n-40);
-        if(defender?.id==='ex9-90'&&attacker?.stage==='Stage 2')n=Math.max(0,n-30);
+        if(['ex9-90','pop5-14'].includes(defender?.id)&&attacker?.stage==='Stage 2')n=Math.max(0,n-30);
         if(defender?.id==='ex9-97'&&attacker?.pokemonEx)n=Math.max(0,n-30);
         if(defender?.id==='ex8-6')n=Math.max(0,n-Math.min(20,10*Number(defenderSlot.energy?.Darkness||0)));
         if(defender?.id==='ex8-15'&&state.sides[defenderSide].active===defenderSlot&&attacker?.pokemonEx)n=Math.max(0,n-30);

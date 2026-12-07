@@ -865,7 +865,7 @@
   // a dead card regardless of its generic 'search' or 'disruption' tag.
   if(p.requiredTeams.length&&!p.requiredTeams.some(t=>ctx.teams?.has(t)))return -Infinity;
   if(['ex7-87','ex7-89','ex7-90'].includes(card.id)&&!ctx.pokemon.some(p=>/^(Dark |Rocket's )/.test(p.name||'')))return -Infinity;
-  if(['ex8-93','ex8-95','pop4-10'].includes(card.id)&&!ctx.pokemon.some(p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx))return -Infinity;
+  if(['ex8-93','ex8-95','pop4-10','pop5-4','pop5-8'].includes(card.id)&&!ctx.pokemon.some(p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx))return -Infinity;
   if(card.id==='ex8-89'&&!ctx.pokemon.some(p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx))return -Infinity;
   // Ancient Technical Machines only attach to non-ex Evolved Pokémon without an owner name.
   // A Stage 1 Pokémon-ex does not make these Tools playable.
