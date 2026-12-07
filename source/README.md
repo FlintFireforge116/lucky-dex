@@ -1,3 +1,9 @@
+# LuckyDex source - current development entry point
+
+**Active plan (7 December 2026):** [Post-integration development roadmap](docs/LUCKYDEX_ACTIVE_ROADMAP.md). Read it first, then [Master rules](docs/LUCKYDEX_MASTER_RULES.txt). Current source baseline v0.69.1113; historical release notes below are not the current plan. The roadmap is the single active development schedule; update its progress ledger each release until complete.
+
+---
+
 # LuckyDex v0.69.37 — Pocket QA, decks and Solo progression
 
 Built only from the supplied `lucky-dex-main.zip` (SHA256 `40bbd6a980e3a8bd64cd4ce7af87abbfc9dcff8ec34635bc2a4a507ad7ef4e70`). The user confirmed its v0.69.36 features despite stale v0.69.35/7016 labels. This release uses Android **7018**, the existing application ID and permanent signer.

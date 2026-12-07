@@ -1,0 +1,3 @@
+# LuckyDex development instructions
+
+Before any implementation, read `docs/LUCKYDEX_ACTIVE_ROADMAP.md` and `docs/LUCKYDEX_MASTER_RULES.txt`. Verify current source and latest CI/device status. The roadmap is the only active development plan until the user changes it or accepts completion. Earlier plans are historical/deferred; preserve locked gameplay rules and outstanding issues. Follow the current phase and append evidence to the progress ledger with each release. CPU policy has changed: shared legality, Beginner current-turn-only tactics, Expert 4–5 alternating-turn adversarial planning on legitimately known information. Do not treat planned features as implemented.

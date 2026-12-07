@@ -1,8 +1,8 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.80
-Compiled: 23 November 2026
-Current verified APK: v0.69.398 Evolutions independent audit (GitHub Actions run 693 succeeded on 22 November 2026). v0.69.400 SM1 completion has local tests only until its GitHub APK build is confirmed.
+Document version: 2.81
+Active roadmap updated: 7 December 2026
+Current source baseline: v0.69.1113 (recovery 177/177); APK/device verification not established by this documentation overlay. Historical APK statuses below are not current.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -19,6 +19,36 @@ Use these labels consistently:
   [CHECK]     Historical disagreement, unverified interpretation or unresolved issue.
   [PROPOSED] New recommendation; not agreed until user accepts it.
   [BUG]       Behaviour known to be wrong; do not memorialise as a rule.
+
+===============================================================================
+[LOCKED] v2.81 / 7 DEC 2026 — ACTIVE POST-INTEGRATION ROADMAP
+===============================================================================
+READ docs/LUCKYDEX_ACTIVE_ROADMAP.md FIRST in every new development chat.
+This is the single active development schedule until accepted completion or
+new user instruction. Recovery v1113 is complete for its 177-record scope.
+Next: gameplay correctness and shared choice UI; genuine CPU intelligence;
+deck generation diversity and dependencies; shared strict Ruleset; automated
+stress testing; tournaments/challenges. Other development plans and earlier
+"next expansion" directives are historical/deferred, not competing work queues.
+Keep existing game rules, safety/legality, reuse-first gates and release evidence.
+
+CPU POLICY OVERRIDE (explicit user decision): the earlier v0.69.799 and later
+fixed-Expert-for-all-tiers requirements are SUPERSEDED for Classic. Use shared
+legal engine and fair information, but different tactical horizons. Beginner
+optimises its own current turn only, no simulated opponent response. Expert
+simulates 4–5 alternating turns, including predicted player responses, using
+public board and legitimately observed/revealed information plus its own known
+cards; never read unknown opponent hand/deck/Prizes or future RNG. Intermediate
+and Advanced use graduated bounded horizons; see roadmap for implementation
+defaults. Deck strength remains an independent difficulty axis. No pointless
+optional action loops or deliberate illegal/cheating decisions at any tier.
+The new policy is an implementation requirement, NOT a claim it already works.
+Preserve historical fixed-policy benchmarks; update conflicting tests only with
+explicit rationale and new coverage. Pocket parity is separate/deferred.
+
+Maintain the roadmap progress ledger each release. Do not mark a phase complete
+without outcome tests and documented remaining limitations. Do not delete old
+locked game rules, history or unresolved defects merely to retire old plans.
 
 ===============================================================================
 [LOCKED] v2.80 / 29 NOV 2026 — FULL-CATALOGUE REUSE-FIRST GATE
@@ -6788,7 +6818,7 @@ v0.69.798 DECK BUILDER REWORK STAGE 27 — PRESERVE VARIETY; CPU OPENING SETUP. 
 
 Matched replay stage 27: exact frozen stage 26 Balanced Metagross vs Ditto lists, same Intermediate policy for both sides within each version, generation seed 17, battle seeds 795/796/797, four seat/start permutations each. 24/24 completed; Competitive won 4/12 in both versions, Basic deployment attack uses 4 -> 19 (Competitive), exact anchor in play and attacks 8/12 -> 9/12. Random deployment attack uses 0 in both. This single matchup does not establish improved win rates or general superiority. Report: docs/CLASSIC_CPU_SETUP_AUDIT.json. Next: review Energy attachment targets and CPU evolution sequencing using fixed decks, without additional hard print-selection gates.
 
-v0.69.799 DECK BUILDER REWORK STAGE 28 — OPPONENT DECK DIFFICULTY, FIXED CPU TACTICS. USER REQUIREMENT: difficulty means the strength/complexity of the deck, not deliberately poor CPU decisions. Classic live opponents and practice use one fixed Expert tactical policy (the existing emergency fallback remains shared across all tiers). Beginner prefers Basic-only generation and affordable damaging attacks, with a fallback to complete evolution lines when necessary; explicit Basic-only remains strict. Intermediate uses varied Random generation; Advanced uses existing seeded Competitive generation; Expert uses stronger core-score weighting within seeded Competitive generation. These are initial heuristics, not a measured or guaranteed monotonic win-rate ladder. Preserve explicit set/type/theme/rarity restrictions, Energy legality, complete required families and all cross-era dependencies. No rarity or generation age defines difficulty. Do not exclude ordinary pre-evolutions for lack of extra utility. Maintain diverse legal combinations, not static champion deck lists. Existing saved opponentDifficulty preference is reused; callers that omit difficulty retain Random construction via Intermediate. Pocket and player deck generation stay unchanged; later adapt Pocket separately. CPU tactical improvements must apply equally to every Classic deck tier. Next: calibrate tier strength via matched simulation with fixed policy; improve Energy attachment, setup and tactical use of existing engines; monitor Expert runtime on actual devices. The initial eight full-pool generation scenarios passed; Advanced/Expert can overlap and tournament-level strength is not established. No full recursive preparation or Android build was performed for this patch. See docs/CLASSIC_OPPONENT_DIFFICULTY_AUDIT.json and tests/v07799-opponent-deck-difficulty.test.cjs.
+v0.69.799 DECK BUILDER REWORK STAGE 28 — OPPONENT DECK DIFFICULTY, FIXED CPU TACTICS. HISTORICAL POLICY SUPERSEDED 7 DEC 2026 BY v2.81 ABOVE. THEN-USER REQUIREMENT: difficulty means the strength/complexity of the deck, not deliberately poor CPU decisions. Classic live opponents and practice use one fixed Expert tactical policy (the existing emergency fallback remains shared across all tiers). Beginner prefers Basic-only generation and affordable damaging attacks, with a fallback to complete evolution lines when necessary; explicit Basic-only remains strict. Intermediate uses varied Random generation; Advanced uses existing seeded Competitive generation; Expert uses stronger core-score weighting within seeded Competitive generation. These are initial heuristics, not a measured or guaranteed monotonic win-rate ladder. Preserve explicit set/type/theme/rarity restrictions, Energy legality, complete required families and all cross-era dependencies. No rarity or generation age defines difficulty. Do not exclude ordinary pre-evolutions for lack of extra utility. Maintain diverse legal combinations, not static champion deck lists. Existing saved opponentDifficulty preference is reused; callers that omit difficulty retain Random construction via Intermediate. Pocket and player deck generation stay unchanged; later adapt Pocket separately. CPU tactical improvements must apply equally to every Classic deck tier. Next: calibrate tier strength via matched simulation with fixed policy; improve Energy attachment, setup and tactical use of existing engines; monitor Expert runtime on actual devices. The initial eight full-pool generation scenarios passed; Advanced/Expert can overlap and tournament-level strength is not established. No full recursive preparation or Android build was performed for this patch. See docs/CLASSIC_OPPONENT_DIFFICULTY_AUDIT.json and tests/v07799-opponent-deck-difficulty.test.cjs.
 
 
 v0.69.800 DECK BUILDER REWORK STAGE 29 — CLASSIC CPU ENERGY ATTACHMENT. All live Classic difficulty tiers continue to share Expert tactics; no deck eligibility, composition, difficulty or Pocket policy change. Classic attachment scoring now evaluates each printed attack independently, rather than the minimum deficit across attacks (which becomes zero when any cheap attack is ready). Reward useful typed deficit reduction and actual printed-cost affordability using shared effects.canPayCost, with bounded damage preference; utility and ordinary attacks remain viable. Complex flexible Energy pools use exact affordability transitions only, not estimated partial progress. Forecast at most one ordinary Stage 1/2 evolution visible in the CPU's own hand with an exact printed parent name, using prospective effective Energy, capped at 40 points; this is a soft forecast, not a guarantee of legal evolution this turn. No lookahead into hidden Classic deck identity for Double Colorless speculative evolution; use own hand instead. Preserve separate Zone and physical hand attachments, existing Holon/React and DCE special preferences, engine legality and projected attack/KO evaluation. Classic projected attachment bonus weighting .12 -> .30; Pocket retains old weighting and selection. Seven focused tests cover both sides, affordable stronger attacks, wrong typed Energy, visible vs hidden evolution, reserve preparation, independent Zone/hand attachments and speculative DCE. Initial six focused tests plus historical Classic/Pocket AI and Holon/Double Turbo/setup regressions passed 217/217; final seven focused tests passed. No full matched tournament, monotonic tier calibration, full recursive preparation or Android compilation performed. Next: evaluate exact frozen deck lists under shared Expert policy; improve acceleration target choices, dynamic attack-cost and Energy-scaling valuation, and CPU evolution sequencing. No hard card-selection gates or recency bias. Tests: tests/v07800-attachment-ai.test.cjs.
@@ -7096,9 +7126,10 @@ Validation: 18/18 focused tests; 120 effects accepted; strict SV10 smoke 234/234
 Validation: 16/16 focused tests, 164 effects accepted; strict SV10 smoke 316/316, SV9 smoke 526/526, both zero errors/warnings/review/skips. Exact Gradle gate commands: auditRecentClassicForApk 1816/1816, auditClassicTacticsForApk 275/275, auditSM1ForApk 52/52, zero failures/skips. Manifest unit tests 12/12. Android compilation, full recursive preparation and older assertions outside these gates remain unverified locally. Overlay targets v875 only. Retain all prior manifest entries.
 
 
-[LOCKED] 3 DEC 2026 — TOURNAMENT AND DECK DIVERSITY ROADMAP
-See docs/LUCKYDEX_TOURNAMENTS_AND_CHALLENGES.txt for the agreed long-term direction,
-Dugtrio benchmark and proposed rulesets. Resume standard Classic integration first.
+[HISTORICAL — SUPERSEDED 7 DEC 2026] 3 DEC 2026 — TOURNAMENT AND DECK DIVERSITY ROADMAP
+See docs/LUCKYDEX_TOURNAMENTS_AND_CHALLENGES.txt for historical direction,
+Dugtrio benchmark and proposed rulesets. Active schedule is now
+docs/LUCKYDEX_ACTIVE_ROADMAP.md. Standard recovery scope completed v1113.
 Do not treat proposed tournament mechanics as implemented or locked rules.
 
 

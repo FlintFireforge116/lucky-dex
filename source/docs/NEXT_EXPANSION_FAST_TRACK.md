@@ -1,3 +1,6 @@
+> **ARCHIVED / SUPERSEDED AS AN ACTIVE PLAN — 7 December 2026**
+> Active schedule: docs/LUCKYDEX_ACTIVE_ROADMAP.md. The following text is historical reference, not current priorities, counts or CPU policy. Retain relevant rules, evidence and unresolved obligations; the new plan takes precedence for scheduling and CPU tactical difficulty.
+
 # LuckyDex — next-expansion fast track (23 November 2026)
 
 The full rules are in `docs/LUCKYDEX_MASTER_RULES.txt` v2.79. This page is a short operational checklist, not a replacement for the existing gameplay contract.

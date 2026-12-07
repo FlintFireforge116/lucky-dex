@@ -1,3 +1,6 @@
+> **ARCHIVED / SUPERSEDED AS AN ACTIVE PLAN — 7 December 2026**
+> Active schedule: docs/LUCKYDEX_ACTIVE_ROADMAP.md. The following text is historical reference, not current priorities, counts or CPU policy. Retain relevant rules, evidence and unresolved obligations; the new plan takes precedence for scheduling and CPU tactical difficulty.
+
 # Collection and battle backlog — 0.69.716
 
 Baseline: uploaded 0.69.715 source and repository `card-art-index.json` (200 set records, 21,478 artwork records). An artwork record is not proof a pack is offered or that it has battle rules. The Classic deck picker and the card-art catalogue are separate registries. Never mark an expansion complete merely because its artwork exists.

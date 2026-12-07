@@ -1,3 +1,6 @@
+> **ARCHIVED / SUPERSEDED AS AN ACTIVE PLAN — 7 December 2026**
+> Active schedule: docs/LUCKYDEX_ACTIVE_ROADMAP.md. The following text is historical reference, not current priorities, counts or CPU policy. Retain relevant rules, evidence and unresolved obligations; the new plan takes precedence for scheduling and CPU tactical difficulty.
+
 # Classic deck builder: anchor-first rebuild (next development priority)
 
 Status: design and acceptance criteria only, recorded in v0.69.771. Existing deck selection unchanged. Prioritize this before the next expansion.
