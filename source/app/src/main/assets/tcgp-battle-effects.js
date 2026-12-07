@@ -821,6 +821,15 @@
     p.conditions={...(p.conditions||{}),burn:true};state.log.push({type:'snap99LavaEntry',side:state.sides.player===board?'player':'opponent',targetUid:p.uid});
   }
   function spikemuthSwitch(state,board,outgoing){
+    // Magma Pool is mandatory on a completed Active-to-Bench move. The
+    // retreat path reaches here only after its chosen Energy payment.
+    if(state?.format==='classic'&&outgoing?.cardId==='neo3-33'&&board.active&&board.bench.includes(outgoing)&&newMoonLookup){
+      const side=state.sides.player===board?'player':'opponent';
+      if(!abilitiesSuppressed(state,side,outgoing,newMoonLookup)){
+        const pick=swsh7EnergyRefs(state,outgoing,newMoonLookup,'Fire')[0];
+        if(pick&&swsh7MoveOne(outgoing,board.active,pick))state.log.push({type:'energyMove',side,reason:'Magma Pool',sourceUid:outgoing.uid,targetUid:board.active.uid,energyType:'Fire',specialUid:pick.uid||null});
+      }
+    }
     snap99LavaEntry(state,board);
     if(state?.format==='classic'&&state.sides[state.activeSide]===board&&outgoing?.cardId==='sv6-60'&&outgoing.sv6ZeroTurn!==state.turnNumber&&newMoonLookup&&!abilitiesSuppressed(state,state.activeSide,outgoing,newMoonLookup)&&board.deck.some(r=>['sv6-61','sv6-193','sv8pt5-151','svp-126'].includes(r.cardId))){
       outgoing.sv6ZeroTurn=state.turnNumber;(state.sv6ZeroQueue||(state.sv6ZeroQueue=[])).push({side:state.activeSide,uid:outgoing.uid,turn:state.turnNumber});
@@ -16097,6 +16106,17 @@
     return n;
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
+  function neoLavaFlowChoices(ctx){
+    const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Fire'),basic=picks.filter(p=>!p.uid),special=picks.filter(p=>p.uid),out=[];
+    const subsets=[[]];
+    if(special.length<=6){for(const p of special)for(const prior of subsets.slice())subsets.push([...prior,p]);}
+    else for(let i=1;i<=special.length;i++)subsets.push(special.slice(0,i));
+    for(let n=0;n<=basic.length;n++)for(const group of subsets){
+      const keys=[...basic.slice(0,n),...group].map(p=>p.key),total=keys.length;
+      out.push({effectSelection:keys.join('|')||'keep',choiceLabel:total?`Discard ${n} basic Fire${group.length?' + '+group.map(p=>p.label).join(', '):''} — ${40+20*total} damage`:'40 damage — keep Energy'});
+    }
+    return out;
+  }
   function neoMagneticMoves(ctx){
     const pool=pokemonOn(own(ctx)).filter(p=>['Magnemite','Magneton','Dark Magneton'].includes(ctx.cardById(p.cardId)?.name));
     return pool.flatMap(p=>swsh7EnergyRefs(ctx.state,p,ctx.cardById).flatMap(energy=>pool.filter(q=>q!==p).map(q=>({from:p,to:q,energy,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId).name+' — '+energy.label+' → '+(q===own(ctx).active?'Active':'Bench '+(q.benchSlot+1))+' '+ctx.cardById(q.cardId).name}))));
@@ -31381,6 +31401,14 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
           case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
+          case 'revelation:lavaFlow':{
+            const keys=(ctx.action?.effectSelection||'keep').split('|'),picks=swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Fire');
+            if(keys[0]==='keep')return;
+            const chosen=keys.map(k=>picks.find(p=>p.key===k));
+            if(!chosen.every(Boolean)||new Set(keys).size!==keys.length)return;
+            for(const pick of chosen)applyEffect({type:'discardEnergyCard',target:'self',amount:1,energyType:'Fire',strictEnergyType:true,timing:'beforeDamage'},{...ctx,action:{...ctx.action,effectSpecialEnergyUid:pick.uid,effectEnergyType:pick.type}});
+            damage+=20*chosen.length;return;
+          }
           case 'revelation:twister':{const results=[coin(ctx),coin(ctx)],heads=results.filter(Boolean).length;ctx.state.log.push({type:'coin',side:ctx.side,reason:'Twister',heads,results});if(!heads){damage=0;attackDoesNothing=true;}else pending.push({type:'neoRule',rule:'revelation:twisterDiscard',left:heads,uid:ctx.defender?.uid});return;}
           case 'revelation:crystalWave':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Crystal Wave',heads,results:[heads]});if(heads)damage+=10;else pending.push({type:'forceOpponentSwitch',chooseBy:'defender'});return;}
           case 'revelation:outrage':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Outrage'});if(heads)damage+=Number(a.damage||0);else{damage=0;attackDoesNothing=true;}return;}
@@ -32030,6 +32058,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:lavaFlow')return neoLavaFlowChoices(ctx);
     if(effect?.type==='neoRule'&&effect.rule==='revelation:electromagneticpower')return neoMagneticMoves(ctx).length?[{}]:[];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:bear'){const a=ctx.attacker;return a&&(ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)>10&&pokemonOn(own(ctx)).some(p=>p!==a&&/^Unown(?: \[|$)/.test(ctx.cardById(p.cardId)?.name||'')&&Number(p.damage||0)>=10)?[{}]:[];}
     if(effect?.type==='neoRule'&&effect.rule==='revelation:yield')return own(ctx).energySupply?.includes('Psychic')||own(ctx).deck.some(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Psychic')?[{}]:[];
