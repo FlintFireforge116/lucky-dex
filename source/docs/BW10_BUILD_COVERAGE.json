@@ -1,14 +1,7 @@
 {
   "printed": 105,
-  "battleReady": 103,
-  "gated": {
-    "bw10-33": [
-      "Crush and Burn: multi-source, multi-Pokémon Energy choice requires exact physical source accounting."
-    ],
-    "bw10-86": [
-      "Reversal Trigger requires a KO-on-opponent-attack triggered search."
-    ]
-  },
+  "battleReady": 105,
+  "gated": {},
   "attacks": 139,
   "abilities": 21,
   "sourceGitBlob": "ccddde115a17152e330d29736a3f1665e006d67f"

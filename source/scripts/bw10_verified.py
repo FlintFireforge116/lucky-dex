@@ -78,10 +78,7 @@ TRAINERS={
 }
 # No silent no-ops: these prints need explicit zones, ability triggers or
 # control flows before they are eligible for the live CPU/deck builder.
-GATE={
- '33':'Crush and Burn: multi-source, multi-Pokémon Energy choice requires exact physical source accounting.',
- '86':'Reversal Trigger requires a KO-on-opponent-attack triggered search.',
-}
+GATE={}
 # Extra gating is intentionally conservative on abilities / high-level effects.
 
 # BW10 new per-print attack texts not in A must be exact-rule safe; defer to

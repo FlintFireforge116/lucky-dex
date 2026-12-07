@@ -13,7 +13,7 @@ const E=k=>({type:'neoRule',rule:'bw10:'+k});
 function fire(s,e,{resume=false,action={},extraCtx={}}={}){let choice=null;effects.applyEffect(e,{state:s,side:'player',foeSide:'opponent',attacker:s.sides.player.active,defender:s.sides.opponent.active,cardById:data.cardById,action,resolvingChoice:resume,random:()=>.1,shuffle:(_,deck)=>deck.reverse(),drawCard:ss=>{const r=ss.deck.shift();if(r)ss.hand.push(r);return r;},requestChoice:q=>choice=q,...extraCtx});return choice;}
 function resolve(s,rule,damage=30,action={}){return effects.resolveAttack({name:rule,damage,cost:['C'],effect:E(rule)},{state:s,side:'player',foeSide:'opponent',attacker:s.sides.player.active,defender:s.sides.opponent.active,cardById:data.cardById,action,isAttack:true,random:()=>.1,retreatCost:()=>3});}
 const SRC=path.join(root,'data/classic/bw10-print-compact.json');
-test('BW10 source registration, print conservation and explicit unsupported gates',{skip:!fs.existsSync(SRC)},()=>{
+test('BW10 source registration, print conservation and full battle eligibility',{skip:!fs.existsSync(SRC)},()=>{
  const prints=JSON.parse(fs.readFileSync(SRC,'utf8'));assert.equal(prints.length,105);assert.equal(set.CARDS.length,105);
  assert.deepEqual(set.CARDS.map(c=>c.number),Array.from({length:105},(_,i)=>''+(i+1)));
  assert.equal(prints.reduce((n,c)=>n+c[7].length,0),139);assert.equal(prints.reduce((n,c)=>n+c[8].length,0),21);
@@ -21,7 +21,7 @@ test('BW10 source registration, print conservation and explicit unsupported gate
  assert.equal(data.coverage().plasmaBlast.printed,105);
  for(const n of [3,27,53,102,2,4,8,9,11,23,28,35,36,37,38,41,49,54,60,64,69,74,95,96,97,98,104])
    assert.equal(set.cardById('bw10-'+n).battleEnabled,true,'completion regression for BW10 print '+n);
- for(const n of [33,86])assert.equal(set.cardById('bw10-'+n).battleEnabled,false,'must gate nonstandard effect '+n);
+ for(const n of [33,86])assert.equal(set.cardById('bw10-'+n).battleEnabled,true,'recovered effect '+n);
  assert.equal(set.cardById('bw10-91').kind,'energy');assert.equal(set.cardById('bw10-91').specialEnergy,true);
  for(const n of [11,30,60,65,66,96,97,98,99,100])if(set.cardById('bw10-'+n)?.pokemonEX)assert.equal(set.cardById('bw10-'+n).prizeCards,2);
 });

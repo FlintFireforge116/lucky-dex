@@ -1,0 +1,6 @@
+# Plasma Blast complete — 0.69.1102
+
+- Eelektross (BW10-33): Crush and Burn uses pre-damage, optional sequential selections from all friendly Pokémon. Each Basic or physical Special Energy card counts once, including Double Colorless. Converted Basic Energy pays using its displayed type and enters discard as its original type. Existing attachment recovery hooks remain active. Damage uses the normal attack pipeline, including weakness and resistance. Thunder Tempest retains its four-coin attack.
+- Reversal Trigger (BW10-86): an unsuppressed Tool on a Team Plasma Pokémon (including Team Plasma Badge) triggers before the Pokémon is removed when opposing attack damage causes its KO, on Active or Bench. Each Tool resolves once; searches a physical deck card, then shuffles. No search if the deck is empty or the app hand is full. Damage-counter/checkup KOs do not trigger. This depends on the existing attack-damage provenance marker; older handlers without the explicit damage-KO marker are not treated as damage KOs.
+- Generator: no remaining gates; 105/105 battle-ready. Historical catalogue assertion updated to require the restored cards. New tests are wired into Gradle. Neo Revelation gating unchanged; broad Expert CPU pool not recalibrated.
+- Full Android APK compilation remains CI-only.
