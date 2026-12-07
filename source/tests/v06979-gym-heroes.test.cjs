@@ -8,7 +8,7 @@ test('Gym Heroes catalogue has 132 distinct original print IDs, named Gym evolut
  assert.equal(gym.cardById('gym1-1').name,"Blaine's Moltres");
  assert.equal(gym.cardById('gym1-56').evolvesFrom,"Misty's Staryu");
  assert.equal(gym.cardById('gym1-127').basicEnergy,true);
- for(const c of gym.CARDS){assert.equal(c.setId,'gym1');assert.equal(c.source,'tcg');assert.ok(c.image.includes('/gym1/'));assert.ok(c.support);if(!c.battleEnabled)assert.ok(c.support.reasons.length,c.id);}
+ for(const c of gym.CARDS){assert.equal(c.setId,'gym1');assert.equal(c.source,'tcg');assert.ok(c.image.includes('/gym1/'));assert.ok(c.support);if(!c.battleEnabled&&!c.basicEnergy)assert.ok(c.support.reasons.length,c.id);if(c.basicEnergy){assert.equal(c.support.status,'FULL');assert.equal(c.deckEligible,false);}}
 });
 test('Classic card catalogue, physical ownership and mixed set pools include Gym Heroes',()=>{
  const D=read('tcg-classic-battle-data.js'),B=read('tcg-classic-deck-builder.js'),O=read('tcg-classic-opponents.js');
@@ -24,8 +24,10 @@ test('Classic card catalogue, physical ownership and mixed set pools include Gym
  const enemy=O.generate({seed:48,type:'Water',sets:['gym1']});assert.equal(enemy.ok,true,enemy.error);assert.ok(enemy.cards.every(id=>D.cardById(id).setId==='gym1'));
 });
 test('Gym Heroes is visible as set option in Auto Builder, card filter and CPU opponent selector',()=>{
- assert.match(src('tcg-classic-deck-editor.js'),/value:'gym1',label:'Gym Heroes'/);
- assert.match(src('tcgp-battle-ui.js'),/id==='gym1'\?'Gym Heroes'/);
+ assert.match(src('tcg-classic-deck-editor.js'),/LuckyDexClassicSetPicker/);
+ assert.match(src('tcgp-battle-ui.js'),/LuckyDexClassicSetPicker/);
+ const picker=read('tcg-classic-set-picker.js');
+ for(const mode of ['classic','opponent']){const html=picker.html({ids:['gym1'],selected:['gym1'],mode});assert.match(html,/Gym Heroes/);assert.match(html,/data-set-choice="gym1"/);}
  assert.match(src('index.html'),/tcg-classic-gym-heroes\.js/);
 });
 test('Gym Heroes does not enable printed attacks and powers without implemented effects',()=>{

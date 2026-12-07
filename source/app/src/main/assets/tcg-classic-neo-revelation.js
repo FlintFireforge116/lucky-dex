@@ -97,7 +97,10 @@ set(15,0,{type:'coinAttackGate',heads:{type:'preventDamage',target:'self',durati
 set(21,0,coin(status('paralysis')));
 set(23,0,multi(2,10));
 set(23,1,coin({type:'preventDamage',target:'self',duration:'opponentTurn',effects:true}));
+set(24,0,coin({type:'neoRule',rule:'revelation:swipe'}));
 set(24,1,coin(bonus(20)));
+set(41,0,{type:'neoRule',rule:'revelation:grab'});
+set(41,1,noop);
 set(25,0,coin(status('confusion')));
 set(26,0,multi(2,20));
 set(28,0,noop);
@@ -150,7 +153,7 @@ set(66,1,{type:'neoRule',rule:'revelation:dragonBond'});
 // More intricate rules require a dedicated engine implementation, not a no-op.
 const PLAIN=new Set('9:1 28:0 43:0 44:0 47:1 48:0 52:0 53:0 55:0 56:0 57:0 59:0'.split(' '));
 const POWER_NAMES={2:'Softboiled',3:'Time Travel',6:'Howl',10:'Electromagnetic Power',12:'Energy Converter',13:'Lightning Burst',14:'Crystal Body',15:'Prehistoric Memory',17:'Legendary Body',22:'Legendary Body',26:'Mimic',27:'Legendary Body',32:'Submerge',33:'Magma Pool',35:'Allergic Pollen',39:'[Bear]',40:'[Yield]',51:'Hard Shell',58:'[Keep]'};
-const POWER_IMPLEMENTED=new Set([51]);
+const POWER_IMPLEMENTED=new Set([2,32,51]);
 const POWER_MODE={2:'triggered',3:'passive',6:'triggered',10:'activated',12:'activated',13:'triggered',14:'passive',15:'passive',17:'passive',22:'passive',26:'passive',27:'passive',32:'activated',33:'passive',35:'passive',39:'activated',40:'activated',51:'passive',58:'passive'};
 const TRAINER_TEXT={
 60:'Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.',
@@ -159,6 +162,7 @@ const TRAINER_TEXT={
 63:'Stadium: Pokémon with Dark in their names have 20 extra HP.',
 64:'Flip twice. Both heads retrieve a Pokémon from discard; both tails retrieve a Trainer.'};
 const TRAINER_EFFECTS={
+60:{type:'neoRule',rule:'ex3:balloonBerry'},
 61:{type:'stadiumAction',effect:coin({type:'healSelf',amount:20})},
 63:{type:'modifier',stat:'maxHp',amount:20,scope:'both',duration:'whileInPlay',filter:{nameContains:'Dark'}},
 64:{type:'neoRule',rule:'revelation:oldRod'}
@@ -270,7 +274,7 @@ const CARDS=DATA.map(line=>{
   return {name:title,cost,damage,damageText:variable?printed:null,effect:effect||null,text:ATTACK_TEXT[n]?.[i]||'',unimplemented:!Object.prototype.hasOwnProperty.call(ATTACK,n+':'+i)||!effectSupported(effect)};
  });
  // Retain printed Power identity even if the bespoke effect is not yet executable.
- const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.'}]:[];
+ const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:{})}]:[];
  const reasons=[];
  if(kind==='pokemon'){
    for(const atk of attacks)if(atk.unimplemented)reasons.push('Printed '+atk.name+' effect needs engine support');

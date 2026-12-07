@@ -584,6 +584,7 @@
   function sm11MarkLazyHowl(state,side,target){if(state.format==='classic'&&state.activeSide===side&&(target?.sm11LazyHowlUntil===state.turnNumber||target?.sv65DaydreamUntil===state.turnNumber))state.sm11LazyEnd={side,turn:state.turnNumber};}
   function toolTargetLegal(state,side,card,slot){
     if(!card||!slot)return false;
+    if(card.id==='neo3-60'&&toolsOf(slot).length)return false;
     if(['xy4-97','xy4-98'].includes(card.id))return !!data.cardById(slot.cardId)?.pokemonEX;
     if(card.id==='pl1-116')return !!data.cardById(slot.cardId)?.isPokemonSP;
           if(/^ecard3-(129|130|131)$/.test(card.id)){
@@ -1054,7 +1055,7 @@
       const finRelief=effects.effectiveTypes(state,side,slot,data.cardById).includes('Water')?2*fins:0;
       slot.dp2RetreatAdjustment=(activeName==='Ariados'?0:sticky)-finRelief;
     }
-    if(state.format==='classic'&&slot&&activeToolsOf(state,slot).some(ref=>['ex3-82','ex8-84'].includes(ref.cardId)))return 0;
+    if(state.format==='classic'&&slot&&activeToolsOf(state,slot).some(ref=>['neo3-60','ex3-82','ex8-84'].includes(ref.cardId)))return 0;
     // DP1 Magnezone's Metal-dependent Magnetize is a continuous Poké-Body;
     // it applies to any allied Active Pokémon and respects Body suppression.
     if(state.format==='classic'&&slot&&Number(effectiveEnergy(state,side,slot).Metal||0)>0&&
@@ -4177,7 +4178,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const incoming=s.bench[benchArray];
       const outgoing=s.active;
       const vinePull=state.format==='classic'&&outgoing.cardId==='bp-6'&&!effects.abilitiesSuppressed(state,side,outgoing,data.cardById);
-      if(balloon){if(outgoing.tool?.uid===balloon.uid)outgoing.tool=outgoing.extraTools?.shift()||null;else outgoing.extraTools=(outgoing.extraTools||[]).filter(x=>x.uid!==balloon.uid);s.discard.push(balloon);state.log.push({type:balloon.cardId==='ex8-84'?'ex8BalloonBerry':'ex3BalloonBerry',side});}
+      if(balloon){if(outgoing.tool?.uid===balloon.uid)outgoing.tool=outgoing.extraTools?.shift()||null;else outgoing.extraTools=(outgoing.extraTools||[]).filter(x=>x.uid!==balloon.uid);s.discard.push(balloon);state.log.push({type:balloon.cardId==='neo3-60'?'neo3BalloonBerry':balloon.cardId==='ex8-84'?'ex8BalloonBerry':'ex3BalloonBerry',side});}
       const physical=Number(incoming.benchSlot);
       incoming.benchSlot=null;
       incoming.movedToActiveTurn=state.turnNumber;
@@ -4970,7 +4971,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           if(resolveKnockOut(state,null,'effect'))return state;if(!s.active)return state;
         }
       }
-      const balloon=state.format==='classic'?activeToolsOf(state,s.active).find(ref=>['ex3-82','ex8-84'].includes(ref.cardId)):null;
+      const balloon=state.format==='classic'?activeToolsOf(state,s.active).find(ref=>['neo3-60','ex3-82','ex8-84'].includes(ref.cardId)):null;
       const beforeEnergy={...(s.active.energy||{})},paid=spendRetreatEnergy(state,side,s.active,balloon?0:retreatCost(state,side));
       if (!paid) throw new Error('Not enough Energy to retreat.');
       const pouch=state.format==='classic'&&activeToolsOf(state,s.active).some(r=>r.cardId==='sm4-92');

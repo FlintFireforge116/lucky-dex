@@ -7521,3 +7521,6 @@ Broad automatic Expert candidate pool temporarily retains the 1075 roster scope;
 
 === v0.69.1077 — Team Rocket recovery completion ===
 Sinkhole: retreating opponent flips, tails deals 20 to outgoing Pokémon. Knock Down: opposing coin flip. Hay Fever blocks all Trainer classes on both sides, not Energy. Petal Whirlwind: three flips determine damage and self confusion. Frenzy adds 30 while Confused, including failed confusion self hit. Trickery exchanges selected Prize and deck top without changing count. Goop Gas Attack suppresses original Pokémon Powers on both sides through the opponent’s next turn, including newly arriving Pokémon.
+
+=== v0.69.1078 — Neo Revelation recovery stage 1 ===
+Softboiled optional coin after hand evolution heals 80/40. Swipe discards opposing attached Trainers on heads. Grab shuffles one chosen attached opposing Trainer into its owner deck. Submerge changes Lanturn type to Water until end of turn or status. Balloon Berry pays retreat instead of Energy. Gym Basic Energy prints are fully represented collectibles, not deck cards.

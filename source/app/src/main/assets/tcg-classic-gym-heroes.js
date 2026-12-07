@@ -438,15 +438,14 @@ const CARDS=DATA.map(row=>{
  if(abilities.some(power=>!fx?.supportsEffect?.(power.effect)))reasons.push('Pokémon Power effect not supported by engine');
  if(kind==='trainer'&&!TRAINERS[number])reasons.push('Printed Gym Trainer effect not yet implemented');
  if(kind==='trainer'&&TRAINERS[number]&&!fx?.supportsEffect?.(TRAINERS[number].effect))reasons.push('Gym Trainer effect not supported by engine');
- if(basicEnergy)reasons.push('Basic Energy is supplied separately by the Classic Energy Zone');
  if(attacks.some(a=>a.effect&&!fx?.supportsEffect?.(a.effect)))reasons.push('Attack effect not supported by current battle engine');
  if(kind==='pokemon'&&attacks.length&&attacks.some(a=>a.effect?.type==='notImplemented'))reasons.push('Printed attack effect not yet implemented');
- const battleEnabled=!reasons.length;
+ const battleEnabled=!basicEnergy&&!reasons.length;
  return {id:`gym1-${number}`,setId:'gym1',number:String(number),name,source:'tcg',battleFormat:'classic',kind,
    ...(kind==='pokemon'?{stage:stage==='0'?'Basic':`Stage ${stage}`,hp:Number(hp),retreat:Number(ret),types:[TYPE[type]],subtype:TYPE[type],evolvesFrom:evolvesFrom||null,
     weakness:TYPE[weak]||null,weaknessValue:weak?'×2':null,resistance:TYPE[res]||null,resistanceValue:res?'-30':null,attacks,abilities}:{}),
    ...(kind==='trainer'?{trainerType:STADIUM_NUMBERS.has(number)?'Stadium':'Item',text:TRAINERS[number]?.text||TRAINER_DESCRIPTIONS[number]||'',effect:TRAINERS[number]?.effect||null,...(number===117?{expires:'endOwnTurn'}:{})}:{}),...(basicEnergy?{basicEnergy:true,subtype:TYPE[type],types:[TYPE[type]]}:{}),
-   battleEnabled,deckEligible:battleEnabled,support:{status:battleEnabled?'FULL':'PARTIAL',reasons},
+   battleEnabled,deckEligible:battleEnabled,support:{status:reasons.length?'PARTIAL':'FULL',reasons},
    rarity:number<=19?'Rare Holo':number<=34?'Rare':number<=60?'Uncommon':number<=96?'Common':number<=104?'Rare':number<=120?'Uncommon':'Common',
    image:`https://images.pokemontcg.io/gym1/${number}.png`,imageLarge:`https://images.pokemontcg.io/gym1/${number}_hires.png`};
 });
@@ -454,5 +453,5 @@ if(CARDS.length!==132||new Set(CARDS.map(c=>c.id)).size!==132)throw new Error('G
 const byId=new Map(CARDS.map(c=>[c.id,c]));
 return {SET,CARDS:Object.freeze(CARDS),cardById:id=>byId.get(String(id||'').toLowerCase())||null,
   coverage:()=>({total:CARDS.length,battleEnabled:CARDS.filter(c=>c.battleEnabled).length,
-   partial:CARDS.filter(c=>!c.battleEnabled).map(c=>`${c.id} ${c.name}: ${c.support.reasons.join('; ')}`)})};
+   partial:CARDS.filter(c=>c.support.status==='PARTIAL').map(c=>`${c.id} ${c.name}: ${c.support.reasons.join('; ')}`)})};
 });
