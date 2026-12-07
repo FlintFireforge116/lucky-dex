@@ -7478,3 +7478,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1063 — POP Series 6 ===
 17 numbered prints; mixed only; two-card boosters; printed Oran Berry heals 10 at end of owner turn, including Bench.
+
+=== v0.69.1064 — POP Series 7 ===
+17 numbered prints; mixed only; two-card boosters; Delibird Present searches any card, Mothim Silver Wind targets the defending Pokémon.

@@ -185,7 +185,7 @@ const EFFECTS={
  33:[seq(bonus(40,{type:'opponentStatus',status:'poison'}),stat('poison')),flip(stat('paralysis'))],
  34:[{type:'coinDamage',coins:3,amount:20,mode:'replace'},bonus(20,{type:'opponentDamaged'})],
  35:[mod('attackDamage',30,'self','nextOwnTurn'),{type:'coinDamage',coins:2,amount:50,mode:'replace'}],
- 36:[flip(search({kind:'pokemon'},1)),N],
+ 36:[flip(search({},1)),N],
  37:[flip({type:'preventDamage',target:'self',duration:'opponentTurn'}),flip({type:'benchDamage',side:'opponent',amount:10})],
  39:[mod('attackDamage',-20,'opponentActive','opponentTurn'),{type:'damageFromDamage',source:'self',amount:1}],
  40:[search({kind:'energy',basicEnergy:true,subtype:'Grass'},2),stat('poison')],
