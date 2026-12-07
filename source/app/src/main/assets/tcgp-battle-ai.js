@@ -428,6 +428,17 @@
     candidates.sort((a,b)=>b.score-a.score);
     return candidates[0]?.action||null;
   }
+  // A conversion expires this turn, so favour an immediate attack improvement.
+  function converterGain(state,side,sourceUid,row){
+    const b=state.sides[side],p=slots(b).find(x=>x.uid===row.targetUid);
+    if(!p||p!==b.active||p.conditions?.sleep||p.conditions?.paralysis)return 0;
+    const attacks=data.cardById(p.cardId)?.attacks||[];
+    const quality=en=>Math.max(0,...attacks.filter(a=>effects.canPayCost(en,a.cost||'')).map(a=>1+Number(a.damage||0)));
+    const before=quality(core.effectiveEnergy(state,side,p));
+    const rec={turn:state.turnNumber,sourceUid,targetUid:p.uid,from:row.from,to:row.to};
+    const preview={...state,sides:{...state.sides,[side]:{...b,neoEnergyConversions:[...(b.neoEnergyConversions||[]),rec]}}};
+    return quality(core.effectiveEnergy(preview,side,p))-before;
+  }
   function abilityEffect(card,index){return (card?.abilities?.length?card.abilities:[].concat(card?.ability||[]))[Number(index||0)]?.effect;}
   function dangerous(effect){return effect?.type==='discardSelf'||effect?.effects?.some(dangerous);}
   function beginner(action,state,side){
@@ -1018,6 +1029,7 @@
       const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(source?.cardId),index=Number(action.abilityIndex||0),power=(card?.abilities||[])[index];
       // Powers remain freely repeatable for the human. The CPU may use them
       // once per turn so it cannot oscillate Energy/Damage forever.
+      if(power?.effect?.rule==='revelation:energyconverter')return effects.neoConverterChoices({state,side,cardById:data.cardById}).some(row=>converterGain(state,side,source.uid,row)>0);
       if(power?.name==='Solar Transfer'){
         const b=state.sides[side],active=b.active;
         // Only move Basic Grass from the Bench toward a usable Active attack.
@@ -1163,6 +1175,10 @@
     // All choices are drawn from its own known Zone and public Pokémon.
     if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===side){
       const pending=state.pendingChoice,e=pending.effect||{},choices=legal.filter(a=>a.type==='effectChoice');
+      if(e.rule==='revelation:energyconverter'){
+        const score=a=>{const [targetUid,from,to]=String(e.keys?.[a.choiceOption]||'').split('|');return converterGain(state,side,e.sourceUid,{targetUid,from,to});};
+        return choices.slice().sort((a,b)=>score(b)-score(a))[0]||legal[0];
+      }
       if(e.rule==='swsh10FrontierRoad'){
         const board=state.sides[side],target=state.sides[foeOf(side)].active,stop=choices.find(a=>a.choiceSkip),picks=choices.filter(a=>!a.choiceSkip),units=effects.totalEnergy(core.effectiveEnergy(state,side,board.active));
         if(!picks.length||target&&units>=3&&effects.attackDamageWithState(state,side,board.active,foeOf(side),target,40*units,data.cardById)>=core.maxHp(state,foeOf(side),target)-Number(target.damage||0))return stop||choices[0];

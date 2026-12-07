@@ -16290,8 +16290,8 @@
     return pool.flatMap(p=>swsh7EnergyRefs(ctx.state,p,ctx.cardById).flatMap(energy=>pool.filter(q=>q!==p).map(q=>({from:p,to:q,energy,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId).name+' — '+energy.label+' → '+(q===own(ctx).active?'Active':'Bench '+(q.benchSlot+1))+' '+ctx.cardById(q.cardId).name}))));
   }
   // Temporary Basic Energy projections: preserve the physical ledger. This is
-  // staged infrastructure; Energy Converter stays gated until movement and
-  // typed discard paths can carry the identity of individual Basic units.
+  // Energy Converter uses temporary projections and keeps physical Basic
+  // identity for movement, retreat, return and typed discard.
   const NEO_CONVERTER_TYPES=Object.freeze(ENERGY_TYPES.filter(t=>t!=='Colorless'));
   function neoConverterSourceActive(state,side,source,cardById){
     return state.format==='classic'&&source?.cardId==='neo3-12'&&
@@ -16336,7 +16336,8 @@
     if(!owner||!slot||!pokemonOn(owner).includes(slot))return false;
     const unit=neoBasicUnits(ctx.state,slot,ctx.cardById).find(u=>u.type===type);
     if(!unit)return false;
-    const cardId=ids[unit.originalType]||neoBasicIds[unit.originalType];
+    const preferred=ids[unit.originalType]||neoBasicIds[unit.originalType];
+    const cardId=unit.originalType==='Fairy'&&!ctx.cardById(preferred)?.basicEnergy?'xy12-99':preferred;
     if(!cardId||!ctx.cardById(cardId)?.basicEnergy||!neoConsumeBasicUnit(ctx.state,slot,unit))return false;
     owner.hand.push({uid:`${prefix}-${ctx.state.turnNumber}-${slot.uid}-${owner.hand.length}`,cardId,zoneGenerated});
     return true;
@@ -16358,7 +16359,7 @@
         board.neoEnergyConversions=[...current,{turn:ctx.state.turnNumber,sourceUid:source.uid,targetUid:row.targetUid,from:row.from,to:row.to}];
         ctx.state.log.push({type:'neoEnergyConversion',side:ctx.side,sourceUid:source.uid,targetUid:row.targetUid,from:row.from,to:row.to});return;
       }
-      if(rows.length)ctx.requestChoice?.({kind:'option',side:'self',options:rows.map(r=>r.label),effect:{...e,keys:rows.map(r=>[r.targetUid,r.from,r.to].join('|'))},prompt:'Energy Converter — choose one Basic Energy and its temporary type'});
+      if(rows.length)ctx.requestChoice?.({kind:'option',side:'self',options:rows.map(r=>r.label),effect:{...e,sourceUid:source.uid,keys:rows.map(r=>[r.targetUid,r.from,r.to].join('|'))},prompt:'Energy Converter — choose one Basic Energy and its temporary type'});
       return;
     }
     if(e.rule==='revelation:deltaBeam'){

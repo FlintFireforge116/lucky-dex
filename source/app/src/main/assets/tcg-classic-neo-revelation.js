@@ -180,7 +180,7 @@ set(66,1,{type:'neoRule',rule:'revelation:dragonBond'});
 // More intricate rules require a dedicated engine implementation, not a no-op.
 const PLAIN=new Set('9:1 28:0 43:0 44:0 47:1 48:0 52:0 53:0 55:0 56:0 57:0 59:0'.split(' '));
 const POWER_NAMES={2:'Softboiled',3:'Time Travel',6:'Howl',10:'Electromagnetic Power',12:'Energy Converter',13:'Lightning Burst',14:'Crystal Body',15:'Prehistoric Memory',17:'Legendary Body',22:'Legendary Body',26:'Mimic',27:'Legendary Body',32:'Submerge',33:'Magma Pool',35:'Allergic Pollen',39:'[Bear]',40:'[Yield]',51:'Hard Shell',58:'[Keep]'};
-const POWER_IMPLEMENTED=new Set([2,3,6,10,13,14,15,17,22,26,27,32,33,39,40,51]);
+const POWER_IMPLEMENTED=new Set([2,3,6,10,12,13,14,15,17,22,26,27,32,33,39,40,51]);
 const POWER_MODE={2:'triggered',3:'passive',6:'triggered',10:'activated',12:'activated',13:'triggered',14:'passive',15:'passive',17:'passive',22:'passive',26:'passive',27:'passive',32:'activated',33:'passive',35:'passive',39:'activated',40:'activated',51:'passive',58:'passive'};
 const TRAINER_TEXT={
 60:'Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.',

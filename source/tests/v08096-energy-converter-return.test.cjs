@@ -15,7 +15,7 @@ function scene(side,id){
 function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
 function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
 function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
-// Test-only injection: the card remains gated while attachment identity is completed.
+// Controlled fixtures for the now battle-enabled Porygon2.
 const power={type:'neoRule',rule:'revelation:energyconverter'};
 function converter(side){const x=scene(side,'neo3-12');x.us.active.energy={Water:2};x.us.bench[0].energy={Fire:2};x.us.bench[0].specialEnergy=[ref('base1-96','dce')];return x;}
 function ctx(x,side,extra={}){return {state:x.s,side,foeSide:side==='player'?'opponent':'player',attacker:x.us.active,defender:x.them.active,cardById:data.cardById,isAbility:true,action:{},random:()=>0.1,...extra};}
@@ -42,6 +42,11 @@ for(const side of ['player','opponent']){
    x.us.bench[0]=x.us.active;x.us.active=p;
    fx.applyEffect({type:'lentalRule',rule:'sv1:trickCape'},ctx(x,foe,{attacker:x.them.active,defender:p,isAbility:false,isAttack:true,action:{effectSelection:'Water'}}));
    assert.equal(p.energy.Fire,1);assert.equal(data.cardById(x.us.hand[0].cardId).subtype,'Fire');assert.equal(x.us.neoEnergyConversions[0].targetUid,null);assert.deepEqual(x.us.energyDiscard,{});
+ });
+ test(side+' returning converted Fairy uses a valid physical Basic Energy card',()=>{
+   const x=converter(side),p=x.us.bench[0];p.energy={Fairy:1};convert(x,side,p.uid,'Fairy','Water');
+   fx.applyEffect({type:'neoRule',rule:'aquapolis:energyReturn',sourceUid:p.uid,energyType:'Water'},ctx(x,side,{resolvingChoice:true}));
+   assert.equal(p.energy.Fairy,0);assert.equal(x.us.hand.length,1);const c=data.cardById(x.us.hand[0].cardId);assert.ok(c?.basicEnergy);assert.equal(c.subtype,'Fairy');assert.equal(x.us.neoEnergyConversions[0].targetUid,null);
  });
  test(side+' invalid or expired converted selection does not remove another unit',()=>{
    const x=converter(side),p=x.us.bench[0];convert(x,side,p.uid,'Fire','Water');x.s.turnNumber++;
