@@ -7518,3 +7518,6 @@ Dark Arbok Stare targets a single opposing Pokémon and suppresses original Pok�
 === v0.69.1076 — Classic recovery stage 5 ===
 Playing with Fire discards a Fire-providing Energy card on heads. Flame Pillar optionally pays one Fire Energy for 10 chosen opposing Bench damage. Vanish shuffles the Pokémon into deck and discards attachments. Gather Fire moves one Fire Energy from another friendly Pokémon. Magnetism counts exact printed species names on own Bench. Afternoon Nap searches actual Psychic Basic Energy, or coin-gated Zone supply.
 Broad automatic Expert candidate pool temporarily retains the 1075 roster scope; six recovered 1076 prints remain battle/deck eligible and available in restricted pools. Re-review at final catalogue calibration.
+
+=== v0.69.1077 — Team Rocket recovery completion ===
+Sinkhole: retreating opponent flips, tails deals 20 to outgoing Pokémon. Knock Down: opposing coin flip. Hay Fever blocks all Trainer classes on both sides, not Energy. Petal Whirlwind: three flips determine damage and self confusion. Frenzy adds 30 while Confused, including failed confusion self hit. Trickery exchanges selected Prize and deck top without changing count. Goop Gas Attack suppresses original Pokémon Powers on both sides through the opponent’s next turn, including newly arriving Pokémon.

@@ -69,6 +69,7 @@ const noop={type:'noop'};
 const status=kind=>({type:'status',target:'opponentActive',status:kind});
 const coin=(heads,tails)=>({type:'coinFlip',heads,tails});
 const fxByKey={
+ petalWhirlwind:{type:'coinDamageStatus',coins:3,amount:30,minHeads:2,status:'confusion',statusTarget:'self',mode:'replace'},
  playingWithFire:{type:'sequence',effects:[{type:'attackRequirement',condition:{type:'selfEnergyAtLeast',energyType:'Fire',amount:1,countPhysical:true}},coin({type:'sequence',effects:[{type:'bonusDamage',amount:20},{type:'discardEnergyCard',target:'self',amount:1,energyType:'Fire',strictEnergyType:true,xypChooseEnergy:true}]})]},
  flamePillar:{type:'neoRule',rule:'base5:flamePillar'},
  vanish:{type:'shuffleIntoDeck',target:'self',includeAttached:false},
@@ -95,7 +96,7 @@ const fxByKey={
  hydrocannon:{type:'energyDamage',source:'self',energyType:'Water',extraAbove:2,maxCount:2,amount:20},
  rocketTackle:{type:'sequence',effects:[{type:'selfDamage',amount:10},coin({type:'preventDamage',target:'self',duration:'opponentTurn'})]},
  continuousFireball:{type:'coinDamageByEnergy',energyType:'Fire',amount:50,discardHeads:true},
- knockDown:coin(noop,{type:'bonusDamage',amount:20}),
+ knockDown:{type:'coinFlip',coinByOpponent:true,heads:noop,tails:{type:'bonusDamage',amount:20}},
  stunGas:coin(status('poison'),status('paralysis')),
  fireball:{type:'coinAttackGate',heads:{type:'discardEnergy',target:'self',energyType:'Fire',amount:1}},
  rage:{type:'damageFromDamage',source:'self',amount:1},
@@ -119,6 +120,7 @@ function statusSelf(s){return {type:'status',target:'self',status:s};}
 // Each description is a concise rendition of the printed gameplay. The card's
 // exact printed rules remain visible in the artwork. No placeholders.
 const descriptions={
+ petalWhirlwind:'Flip three coins; deal 30 damage per heads. With at least two heads, Confuse Dark Vileplume after damage.',
  teleport:'After dealing damage, you may switch Dark Alakazam with a Benched Pokémon.',
  noWeakness:'Ignore Weakness and Resistance for this attack.',
  stare:'Choose an opposing Pokémon; deal 10 damage, ignoring Weakness and Resistance, and disable its Power through the opponent’s next turn.',
@@ -177,12 +179,16 @@ const powerText={
  36:['Pollen Stench','Once per turn, flip a coin. Heads Confuses the defender; tails Confuses your Active Pokémon.'],
  39:['Matter Exchange','Once per turn, discard a card from your hand to draw one card.'],
  41:['Sticky Goo','While Dark Muk is Active, the opponent pays two additional Colorless Energy to retreat.'],
- 43:['Frenzy','When Dark Primeape deals damage while Confused, it deals 30 extra damage.'],
+ 43:['Frenzy','When Dark Primeape deals damage while Confused, even to itself, it deals 30 extra damage.'],
  50:['Gather Fire','Once per turn, move one Fire Energy from another of your Pokémon to Charmander.'],
  54:['Long-Distance Hypnosis','Once per turn, flip a coin. Heads puts the defender to Sleep; tails puts your Active Pokémon to Sleep.'],
  66:['Trickery','Once per turn, exchange a Prize with the top card of your deck.']
 };
 const powerEffect={
+ 6:{type:'neoRule',rule:'base5:sinkhole'},
+ 13:{type:'actionLock',side:'both',cardType:'Trainer',duration:'whileInPlay'},
+ 43:{type:'neoRule',rule:'base5:frenzy'},
+ 66:{type:'neoRule',rule:'base5:trickery'},
  50:{type:'neoRule',rule:'base5:gatherFire'},
  7:{type:'neoRule',rule:'base5:golbatSneakAttack'},
  8:{type:'neoRule',rule:'cel25c:finalBeam'},
@@ -198,7 +204,7 @@ const power=[5,6,7,8,12,13,33,36,39,41,43,50,54,66];
 const UNIQUE=new Map();
 for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const n=Number(number);
  const attacks=(moves||'').split(';').filter(Boolean).map(raw=>{const [name,cost,rawDamage,key='']=raw.split('~');const effect=key?(fxByKey[key]||{type:'notImplemented',key}):noop;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|surpriseThunder|continuousFireball|petalWhirlwind|massExplosion|benchManipulation/.test(key)?'×':/bonus|hydrocannon|rage|waterGun|stickyHands|magnetism|knockDown|playingWithFire/.test(key)?'+':null,effect,text:descriptions[key]||''};});
- const abilities=powerText[n]?[{name:powerText[n][0],text:powerText[n][1],type:[5,7,8,12].includes(n)?'triggered':n===41?'passive':'activated',...([5,7,12].includes(n)?{event:'evolved',fromHandOnly:true}:n===8?{event:'knockedOutByAttack',opponentAttackOnly:true}:n===41?{activeOnly:true}:{oncePerTurn:true}),disabledByStatus:n!==7,...([7,8].includes(n)?{printedPowerType:'power'}:{}),effect:powerEffect[n]||null}]:[];
+ const abilities=powerText[n]?[{name:powerText[n][0],text:powerText[n][1],type:[5,7,8,12].includes(n)?'triggered':[6,13,41,43].includes(n)?'passive':'activated',...([5,7,12].includes(n)?{event:'evolved',fromHandOnly:true}:n===8?{event:'knockedOutByAttack',opponentAttackOnly:true}:n===41?{activeOnly:true}:[6,13,43].includes(n)?{}:{oncePerTurn:true}),disabledByStatus:![7,43].includes(n),...([6,7,8,13,43,66].includes(n)?{printedPowerType:'power'}:{}),effect:powerEffect[n]||null}]:[];
  const reasons=[...attacks.filter(a=>a.effect?.type==='notImplemented'||a.effect&&!fx?.supportsEffect?.(a.effect)).map(a=>`${a.name}: printed effect not implemented`)];
  if(power.includes(n)&&!powerEffect[n])reasons.push(`${powerText[n][0]}: Pokémon Power not implemented`);
  if(powerEffect[n]&&!fx?.supportsEffect?.(powerEffect[n]))reasons.push('Pokémon Power unsupported');
@@ -224,6 +230,7 @@ for(let n=1;n<=83;n++){
  const isTrainer=[15,16,73,74,75,76,77,78,79].includes(actual),isSpecial=[17,81,82].includes(actual);
  let card;
  if(isTrainer||isSpecial){const [name,text]=TRAINERS[actual];let effect=null;let reasons=['Printed Trainer or Special Energy mechanic requires engine integration'];
+  if(actual===78){effect={type:'neoRule',rule:'base5:goopGas'};reasons=[];}
   if(actual===16){effect={type:'neoRule',rule:'base5:sneakAttack'};reasons=[];}
   if(actual===76){effect={type:'sequence',effects:[{type:'discardChosenHand',side:'self',amount:1,required:true},{type:'handShuffle',side:'opponent',draw:4}]};reasons=[];}
   if(actual===77){effect={type:'sm7Rule',rule:'sm9Recycle',amount:3,filter:{classicRecoverable:true},optional:true};reasons=[];}

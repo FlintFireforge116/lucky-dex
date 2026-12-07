@@ -4216,6 +4216,9 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         outgoing.damage=Number(outgoing.damage||0)+20;
         state.log.push({type:'platinumSinkhole',side:side==='player'?'opponent':'player',targetUid:outgoing.uid,amount:20});
       }
+      if(state.format==='classic')for(const source of pokemonOn(foe))if(['base5-6','base5-23'].includes(source.cardId)&&!source.conditions?.sleep&&!source.conditions?.confusion&&!source.conditions?.paralysis&&!effects.abilitiesSuppressed(state,foeSide,source,data.cardById)){
+        const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,heads,results:[heads],reason:'Sinkhole'});if(!heads){outgoing.damage=Number(outgoing.damage||0)+20;state.log.push({type:'base5Sinkhole',side:foeSide,targetUid:outgoing.uid,amount:20});}
+      }
       s.retreated = true;
       if(state.format==='classic')outgoing.lastRetreatedTurn=state.turnNumber;
       state.log.push({type:'retreat',side,cardId:outgoing.cardId,toCardId:incoming.cardId,benchIndex:physical,spentEnergy,spentSpecialEnergy:paid.discardSpecial.length});const retaliator=state.sides[foeSide].active;if(retaliator?.retreatRetaliation&&(retaliator.retreatRetaliation.expiresTurn==null||state.turnNumber<=retaliator.retreatRetaliation.expiresTurn)){s.active.damage=Number(s.active.damage||0)+Number(retaliator.retreatRetaliation.amount||0);state.log.push({type:'retreatRetaliation',side:foeSide,amount:Number(retaliator.retreatRetaliation.amount||0)});resolveKnockOut(state,null);}
@@ -4231,7 +4234,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         effects.applyEffect(effect,{...effectContext(state,side,{},outgoing),isAbility:true});
         if(state.phase==='effectChoice'){state.pendingChoice.resume='ability';state.pendingChoice.isAbility=true;state.log.push({type:'ability',side,cardId:outgoing.cardId,ability:'Vine Pull',event:'retreated'});return state;}
       }
-      if(state.format==='classic'&&(snap99WasTransformed||activeStadium(state)?.cardId==='swsh3-170'||foe&&pokemonOn(foe).some(p=>p.cardId==='pl1-24')))resolveKnockOut(state,null,'effect');return state;
+      if(state.format==='classic'&&(snap99WasTransformed||activeStadium(state)?.cardId==='swsh3-170'||foe&&pokemonOn(foe).some(p=>['pl1-24','base5-6','base5-23'].includes(p.cardId))))resolveKnockOut(state,null,'effect');return state;
   }
 
   function snap99DiscardFossilResolved(state,side,slot){
@@ -5027,7 +5030,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(attacker===s.active&&snap99SurgeDash(state,foeSide,foe.active)){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,heads,reason:'Surge Dash',results:[heads]});if(!heads){state.log.push({type:'attackFailed',side,reason:'Surge Dash'});endTurn(state);return state;}}
       if(attacker.attackGate&&(attacker.attackGate.expiresTurn==null||state.turnNumber<=attacker.attackGate.expiresTurn)){const flips=Math.max(1,Math.min(2,Number(attacker.attackGate.coins||1)));const results=Array.from({length:flips},()=>flipTurnCoin(state,side)),heads=results.every(Boolean);state.log.push({type:'coin',side,heads,reason:'attackGate',results});if(!heads){state.log.push({type:'attackFailed',side,reason:'attackGate'});endTurn(state);return state;}}
-      if(attacker.conditions?.confusion){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,heads,status:'confusion',results:[heads]});if(!heads){const amount=state.format==='classic'?(Number(attacker.conditions.confusion?.selfDamage)||30):0;if(amount){attacker.damage=Number(attacker.damage||0)+amount;state.log.push({type:'selfDamage',side,amount,status:'confusion'});}state.log.push({type:'attackFailed',side,reason:'confusion'});endTurn(state);return state;}}
+      if(attacker.conditions?.confusion){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,heads,status:'confusion',results:[heads]});if(!heads){const amount=state.format==='classic'?(Number(attacker.conditions.confusion?.selfDamage)||30)+(attacker.cardId==='base5-43'&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById)?30:0):0;if(amount){attacker.damage=Number(attacker.damage||0)+amount;state.log.push({type:'selfDamage',side,amount,status:'confusion'});}state.log.push({type:'attackFailed',side,reason:'confusion'});endTurn(state);return state;}}
       if(attacker.cardId==='gym2-13'&&!(attacker.conditions?.sleep||attacker.conditions?.paralysis)){
         const first=flipTurnCoin(state,side),second=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Misty Gyarados Rebellion',heads:[first,second].filter(Boolean).length,results:[first,second]});
         if(!first&&!second){effects.applyEffect({type:'shuffleIntoDeck',target:'self',includeAttached:true},{...effectContext(state,side,matched,attacker),isAttack:true});state.log.push({type:'attackFailed',side,reason:'Rebellion'});resolveKnockOut(state,'endTurn');if(state.phase==='battle')endTurn(state);return state;}
@@ -5317,6 +5320,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           if(pokemonOn(s).some(p=>p.cardId==='neo4-30'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))){let bonus=0;for(let i=0;i<100;i++){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Neo Destiny Unown XXXXX',heads,results:[heads]});if(!heads)break;bonus+=10;}damage+=bonus;}
         }
       }
+      if(state.format==='classic'&&attacker.cardId==='base5-43'&&attacker.conditions?.confusion&&damage>0&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))damage+=30;
       // Neo Genesis Heracross #6: Final Blow changes Megahorn's base to 120
       // only while Heracross has 20 HP or less and its Power is functioning.
       if(state.format==='classic'&&attackerCard.id==='neo1-6'&&attack.name==='Megahorn'&&
@@ -5324,7 +5328,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
          !effects.abilitiesSuppressed(state,side,attacker,data.cardById)&&
          !attacker.conditions?.sleep&&!attacker.conditions?.confusion&&!attacker.conditions?.paralysis&&damage>0){damage=120;}
       if(!isActive&&damage>0&&state.format==='classic'&&attacker.cardId==='sm6-26'&&attack.name==='Sharpshooting')for(const boost of attacker.nextAttackBonuses||[])if(Number(boost.turn)===state.turnNumber&&boost.attackName===attack.name)damage+=Number(boost.amount||0);
-      if(!isActive&&damage>0&&state.format==='classic'){if(result.damageRules?.ignoreWeakness&&result.damageRules?.ignoreResistance&&result.damageRules?.ignoreEffects)damage=effects.outgoingAttackDamage(state,side,attacker,foeSide,damage,data.cardById);else damage=effects.wideLensBenchMatchup(state,side,attacker,foeSide,defender,damage,data.cardById);}
+      if(!isActive&&damage>0&&state.format==='classic'){if(result.damageRules?.ignoreWeakness&&result.damageRules?.ignoreResistance&&result.damageRules?.ignoreEffects)damage=effects.outgoingAttackDamage(state,side,attacker,foeSide,damage,data.cardById);else damage=effects.wideLensBenchMatchup(state,side,attacker,foeSide,defender,damage,data.cardById,result.pendingEffects?.some(e=>e.type==='neoRule'&&e.rule==='base5:stare'));}
       if(!isActive&&damage>0&&state.format==='classic'&&activeToolsOf(state,attacker).some(ref=>ref.cardId==='ecard1-150')){
         // Direct attacks on the Bench have no Weakness/Resistance; Strength
         // Charm still adds ten to an attack that dealt nonzero damage.
@@ -5666,7 +5670,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(state.format==='classic'&&(data.cardById(attacker.cardId)?.ancientTrait?.name==='Ω Barrage'||data.cardById(attacker.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh7FluffyBarrage')&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById))&&
          !state.xy5BarrageSecond&&!state.xy5BarragePending)
         state.xy5BarragePending={side,turn:state.turnNumber,sourceUid:attacker.uid,...(data.cardById(attacker.cardId)?.abilities?.some(a=>a.effect?.rule==='swsh7FluffyBarrage')?{fluffy:true,sourceCardId:attacker.cardId}:{})};
-      if(guard?.effects||Number(defender.neoDestinyPreventEffectsUntil||0)>=state.turnNumber||effects.attackEffectsPrevented(state,foeSide,defender,attacker,data.cardById)||state.sides[foeSide].active!==defender&&attack.effect?.rule!=='swsh7YogaLoop')context.preventedTargets=new Set([defender.uid,...[state.sides[foeSide].active?.uid].filter(Boolean)]);context.dealtDamage=damage;
+      if(guard?.effects||Number(defender.neoDestinyPreventEffectsUntil||0)>=state.turnNumber||effects.attackEffectsPrevented(state,foeSide,defender,attacker,data.cardById)||state.sides[foeSide].active!==defender&&attack.effect?.rule!=='swsh7YogaLoop'&&!result.pendingEffects?.some(e=>e.type==='neoRule'&&e.rule==='base5:stare'))context.preventedTargets=new Set([defender.uid,...[state.sides[foeSide].active?.uid].filter(Boolean)]);context.dealtDamage=damage;
       if(state.format==='classic'&&damage>0&&defender.cardId==='SNAPFLORIO-005'&&Object.values(defender.energy||{}).some(n=>Number(n)>0))result.pendingEffects.unshift({type:'lentalRule',rule:'pinsirWait114',defenderUid:defender.uid,damage});
       for(let i=0;i<result.pendingEffects.length;i++){effects.applyEffect(result.pendingEffects[i],context);if(state.phase==='effectChoice'){state.pendingChoice.afterEffects=[...(state.pendingChoice.afterEffects||[]),...result.pendingEffects.slice(i+1)];state.pendingChoice.resume='attack';state.pendingChoice.isAttack=true;return state;}}
       if(matched.sourceUid&&attacker!==s.active){attacker.conditions={};delete attacker.sm10AbilityConditions;}
