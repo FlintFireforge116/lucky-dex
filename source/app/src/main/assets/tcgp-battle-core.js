@@ -1120,7 +1120,7 @@
     if(gym==='SNAPFLORIO-111'&&data.cardById(slot.cardId)?.stage==='Basic')stadiumCost-=1;
     if(gym==='ex16-79'&&data.cardById(slot.cardId)?.types?.includes('Psychic'))stadiumCost-=2;
     if(state.format==='classic'&&gym==='ex4-78'&&!ownerName.startsWith("Team Aqua's"))stadiumCost+=1;
-    if(state.format==='classic'&&gym==='ex3-85'&&data.cardById(slot.cardId)?.types?.some(t=>['Fire','Water'].includes(t)))stadiumCost-=1;
+    if(state.format==='classic'&&['ex3-85','pop3-10'].includes(gym)&&data.cardById(slot.cardId)?.types?.some(t=>['Fire','Water'].includes(t)))stadiumCost-=1;
     if(['sv1-167','sv4-263'].includes(gym)&&data.cardById(slot.cardId)?.stage==='Basic')stadiumCost-=1;
     if(gym==='bw4-91'&&data.cardById(slot.cardId)?.stage==='Basic')stadiumCost-=1;
     if(state.format==='classic'&&gym==='neo4-92'&&['Basic','Baby'].includes(data.cardById(slot.cardId)?.stage))stadiumCost+=1;
@@ -2293,6 +2293,7 @@
         if(ability.name==='Rocket Brain'&&!pokemonOn(s).some(p=>String(data.cardById(p.cardId)?.name||'').startsWith("Team Rocket's ")&&p.damage>=10&&pokemonOn(s).some(q=>q!==p)))return;
         const used=(s.abilityUsed||{})[s.swsh45TransformedTurns?.[source.uid]===s.turnCount?source.uid+':name:'+ability.name:source.uid+':'+abilityIndex];if(ability.oncePerTurn!==false&&used===s.turnCount)return;
         if(ability.lentalSharedOnce==='scavenge'&&s.lentalScavengeUsedTurn===s.turnCount)return;
+        if(ability.name==='Duplicate'&&s.sharedAbilityUsed?.duplicate===s.turnCount)return;
         if(ability.sharedOncePerTurn&&s.sharedAbilityUsed?.[ability.sharedOncePerTurn]===s.turnCount)return;
         const base={type:'ability',cardId:source.cardId,abilityIndex,target:source===s.active?'active':'bench',...(source.snap99TransformCard?{choiceLabel:ability.name}:ability.name==='Star Alchemy'?{choiceLabel:'Star Alchemy'}:{})};if(source!==s.active)base.benchIndex=Number(source.benchSlot);
         for(const target of effectChoices(ability.effect,effectContext(state,side,{},source))){const victim=target.target==='opponentActive'?foe.active:target.target==='opponentBench'?foe.bench.find(p=>Number(p.benchSlot)===Number(target.benchIndex)):null;if(victim&&effects.guardianOfLove(state,side==='player'?'opponent':'player',victim,data.cardById))continue;const a={...base};if(target.target)a.effectTarget=target.target;if(target.benchIndex!=null)a.effectBenchIndex=target.benchIndex;if(target.effectEnergyType)a.effectEnergyType=target.effectEnergyType;actions.push(a);}
@@ -4882,6 +4883,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(source.cardId==='ex5-16')s.ex5HealDanceUsedTurn=state.turnNumber;
       if(['ex5-23','ex5-25','ex5-26','ex5-30'].includes(source.cardId))s.ex5TemperamentalWeatherTurn=s.turnCount;
       if(ability.lentalSharedOnce==='scavenge')s.lentalScavengeUsedTurn=s.turnCount;
+      if(ability.name==='Duplicate')(s.sharedAbilityUsed||(s.sharedAbilityUsed={})).duplicate=s.turnCount;
       if(ability.sharedOncePerTurn)(s.sharedAbilityUsed||(s.sharedAbilityUsed={}))[ability.sharedOncePerTurn]=s.turnCount;
       if(ability.vstarPower)s.vstarPowerUsed=true;
       if(state.format==='classic'&&ability.printedPowerType==='power'&&
