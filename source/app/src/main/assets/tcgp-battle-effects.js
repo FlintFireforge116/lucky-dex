@@ -982,6 +982,11 @@
   // intact; return a success value so follow-up effects cannot claim payment.
   function effectDiscardBasic(ctx,owner,slot,type,amount){
     if(!owner||!pokemonOn(owner).includes(slot)||!effectOperationAllowed(ctx,{kind:'discardAttachedEnergy',slot}))return 0;
+    if(['player','opponent'].some(side=>ctx.state.sides[side].neoEnergyConversions?.length)&&neoBasicUnits(ctx.state,slot,ctx.cardById).some(u=>u.conversion)){
+      const units=neoBasicUnits(ctx.state,slot,ctx.cardById).filter(u=>u.type===type).slice(0,Math.max(0,Math.floor(Number(amount)||0)));let removed=0;
+      for(const unit of units)if(neoConsumeBasicUnit(ctx.state,slot,unit)){snap99DiscardAttachedBasic(ctx.state,owner,slot,unit.originalType,1,ctx.cardById);removed++;}
+      return removed;
+    }
     const before=Number(slot.energy?.[type]||0),count=Math.min(before,Math.max(0,Number(amount)||0));
     if(!count){slot.energy[type]=before;return 0;}
     slot.energy[type]=before-count;snap99DiscardAttachedBasic(ctx.state,owner,slot,type,count,ctx.cardById);return count;
@@ -16195,19 +16200,37 @@
     return (board.neoEnergyConversions||[]).filter(r=>r.turn===state.turnNumber&&
       neoConverterSourceActive(state,side,pool.find(p=>p.uid===r.sourceUid),cardById));
   }
+  // Materialize only a transient list of Basic units. A conversion record is
+  // the identity of the altered unit; ordinary units of one type are fungible.
+  // A record remains owned by its Power source even after cross-board movement.
+  function neoBasicUnits(state,slot,cardById){
+    const units=Object.entries(slot?.energy||{}).flatMap(([type,n])=>Array.from({length:Math.max(0,Math.floor(Number(n)||0))},()=>({type,originalType:type})));
+    if(state?.format!=='classic'||!slot)return units;
+    for(const side of ['player','opponent'])for(const r of neoConverterRecords(state,side,cardById)){
+      if(r.targetUid!==slot.uid||!NEO_CONVERTER_TYPES.includes(r.from)||!NEO_CONVERTER_TYPES.includes(r.to))continue;
+      const unit=units.find(u=>!u.conversion&&u.originalType===r.from);
+      if(unit){unit.type=r.to;unit.conversion=r;}
+    }
+    return units;
+  }
   function projectedBasicEnergy(state,side,slot,cardById){
     const raw={...(slot?.energy||{})};
-    if(!slot||state.format!=='classic'||!state.sides[side]?.neoEnergyConversions?.length)return raw;
-    const available={...raw};
-    for(const r of neoConverterRecords(state,side,cardById)){
-      if(r.targetUid!==slot.uid||!NEO_CONVERTER_TYPES.includes(r.from)||!NEO_CONVERTER_TYPES.includes(r.to)||!(available[r.from]>0))continue;
-      available[r.from]--;raw[r.from]--;raw[r.to]=Number(raw[r.to]||0)+1;
-    }
+    if(!slot||state?.format!=='classic'||!['player','opponent'].some(who=>state.sides[who]?.neoEnergyConversions?.length))return raw;
+    for(const u of neoBasicUnits(state,slot,cardById))if(u.conversion){raw[u.originalType]--;raw[u.type]=Number(raw[u.type]||0)+1;}
     return raw;
   }
+  function neoConsumeBasicUnit(state,slot,unit,destination=null){
+    if(!unit||Number(slot.energy?.[unit.originalType]||0)<1)return false;
+    slot.energy[unit.originalType]--;
+    if(destination){destination.energy=destination.energy||{};destination.energy[unit.originalType]=Number(destination.energy[unit.originalType]||0)+1;}
+    if(unit.conversion){
+      if(destination)unit.conversion.targetUid=destination.uid;
+      else unit.conversion.targetUid=null;
+    }
+    return true;
+  }
   function neoConverterChoices(ctx){
-    const records=neoConverterRecords(ctx.state,ctx.side,ctx.cardById);
-    return pokemonOn(own(ctx)).flatMap(p=>NEO_CONVERTER_TYPES.filter(t=>Number(p.energy?.[t]||0)>records.filter(r=>r.targetUid===p.uid&&r.from===t).length)
+    return pokemonOn(own(ctx)).flatMap(p=>NEO_CONVERTER_TYPES.filter(t=>neoBasicUnits(ctx.state,p,ctx.cardById).some(u=>!u.conversion&&u.originalType===t))
       .flatMap(from=>NEO_CONVERTER_TYPES.filter(to=>to!==from).map(to=>({targetUid:p.uid,from,to,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId)?.name+' — '+from+' → '+to}))));
   }
   function neoRule(e,ctx){
@@ -28241,7 +28264,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           }
         }
         const target=effect.extraSameBasicType?other(ctx).active:null,before=Number(target?.energy?.[effect.extraSameBasicType]||0);for(const s of affected()){if(ctx.standSentryView&&other(ctx).bench.includes(s)&&ctx.action?.effectEnergyType&&!ctx.action?.effectSpecialEnergyUid&&totalEnergy(s.energy)===0)continue;if(neoKeepBlocks(ctx,s)||energyOwner(ctx,s)===other(ctx)&&brazenTail(ctx))continue;const providesTypedDiscardEnergy=(r,type)=>attachedSpecialProvidesType(r,type,s,ctx.cardById,ctx.state);const owner=energyOwner(ctx,s);if(!owner)continue;if(owner!==own(ctx)&&ctx.state?.format==='classic'&&ctx.cardById(s.cardId)?.stage==='Basic'&&pokemonOn(owner).some(p=>p.cardId==='xy10-49'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,p,ctx.cardById))){log({type:'xy10EnergyKeeper',targetUid:s.uid});continue;}const protectedByBrock=(s.temporaryTrainers||[]).some(r=>ctx.cardById(r.cardId)?.id==='gym2-101');if(protectedByBrock&&owner!==own(ctx))continue;let left=effect.amount==='all'?(effect.strictEnergyType&&effect.energyType?(effect.specialOnly?0:Number(s.energy?.[effect.energyType]||0))+(s.specialEnergy||[]).filter(r=>providesTypedDiscardEnergy(r,effect.energyType)).length:(effect.specialOnly?0:Object.values(s.energy||{}).reduce((n,x)=>n+Number(x||0),0))+(s.specialEnergy||[]).length):Number(effect.amount||1);while(left>0){const special=s.specialEnergy||[];const chosenUid=ctx.action?.effectSpecialEnergyUid;if(chosenUid){const index=special.findIndex(r=>r.uid===chosenUid);if(index>=0&&(!effect.strictEnergyType||!effect.energyType||providesTypedDiscardEnergy(special[index],effect.energyType))){const [ref]=special.splice(index,1);if(ref.cardId==='neo1-105'||activeStadium(ctx.state)?.cardId==='neo1-84'&&owner!==own(ctx)&&ctx.cardById(ref.cardId)?.subtype!=='Colorless')owner.hand.push(ref);else if(!snap99DiscardAttachedSpecial(ctx.state,owner,s,ref,ctx.cardById))owner.discard.push(ref);left--;continue;}}const chosenType=effect.energyType||ctx.action?.effectEnergyType;if(!effect.specialOnly&&chosenType&&Number(s.energy?.[chosenType]||0)>0){s.energy[chosenType]--;if(activeStadium(ctx.state)?.cardId==='neo1-84'&&owner!==own(ctx)&&chosenType!=='Colorless')neoRecoveredEnergyToHand(ctx,owner,chosenType,1);else snap99DiscardAttachedBasic(ctx.state,owner,s,chosenType,1,ctx.cardById);left--;continue;}if(effect.strictEnergyType&&effect.energyType){const idx=special.findIndex(r=>providesTypedDiscardEnergy(r,effect.energyType));if(idx>=0){const [ref]=special.splice(idx,1);if(!snap99DiscardAttachedSpecial(ctx.state,owner,s,ref,ctx.cardById))owner.discard.push(ref);left--;continue;}break;}const generated=effect.specialOnly?null:Object.entries(s.energy||{}).find(([,n])=>Number(n)>0);if(generated){s.energy[generated[0]]--;if(activeStadium(ctx.state)?.cardId==='neo1-84'&&owner!==own(ctx)&&generated[0]!=='Colorless')neoRecoveredEnergyToHand(ctx,owner,generated[0],1);else snap99DiscardAttachedBasic(ctx.state,owner,s,generated[0],1,ctx.cardById);left--;continue;}if(special.length){const ref=special.shift();if(ref.cardId==='neo1-105'||activeStadium(ctx.state)?.cardId==='neo1-84'&&owner!==own(ctx)&&ctx.cardById(ref.cardId)?.subtype!=='Colorless')owner.hand.push(ref);else if(!snap99DiscardAttachedSpecial(ctx.state,owner,s,ref,ctx.cardById))owner.discard.push(ref);left--;continue;}break;}}if(target&&before>Number(target.energy?.[effect.extraSameBasicType]||0)&&Number(target.energy?.[effect.extraSameBasicType]||0)>0){applyEffect({type:'chooseOption',options:[{label:'Discard one more '+effect.extraSameBasicType+' Energy',effect:{type:'discardEnergy',target:'opponentActive',amount:1,energyType:effect.extraSameBasicType}},{label:'Keep remaining Energy',effect:{type:'noop'}}]},{...ctx,resolvingChoice:false,action:{}});}break;}
-      case 'discardEnergy':for(const s of affected()){const owner=energyOwner(ctx,s);if(neoKeepBlocks(ctx,s)||owner===other(ctx)&&brazenTail(ctx))continue;if(effect.random){const count=effect.amount==='all'?totalEnergy(s.energy):effect.amount;for(let i=0;i<count;i++){const units=Object.entries(s.energy).flatMap(([type,n])=>Array(Math.max(0,Math.floor(n))).fill(type));if(!units.length)break;const type=units[Math.floor(ctx.random(ctx.state)*units.length)];effectDiscardBasic(ctx,owner,s,type,1);}}else if(effect.energyType){const before=Number(s.energy[effect.energyType]||0),after=effect.amount==='all'?0:Math.max(0,before-effect.amount);effectDiscardBasic(ctx,owner,s,effect.energyType,before-after);}else if(ctx.action?.effectEnergyType){const type=ctx.action.effectEnergyType,before=Number(s.energy[type]||0),after=effect.amount==='all'?0:Math.max(0,before-Number(effect.amount||0));effectDiscardBasic(ctx,owner,s,type,before-after);}else{const before={...(s.energy||{})};s.energy=effect.amount==='all'?{}:spendGenericEnergy(s.energy,Math.min(effect.amount,totalEnergy(s.energy)));for(const [type,n] of Object.entries(before))snap99DiscardAttachedBasic(ctx.state,owner,s,type,Number(n||0)-Number(s.energy?.[type]||0),ctx.cardById);}}break;
+      case 'discardEnergy':for(const s of affected()){const owner=energyOwner(ctx,s);if(neoKeepBlocks(ctx,s)||owner===other(ctx)&&brazenTail(ctx))continue;if(['player','opponent'].some(w=>ctx.state.sides[w].neoEnergyConversions?.length)&&neoBasicUnits(ctx.state,s,ctx.cardById).some(u=>u.conversion)){const type=effect.energyType||ctx.action?.effectEnergyType;let units=neoBasicUnits(ctx.state,s,ctx.cardById).filter(u=>effect.random||!type||u.type===type),left=effect.amount==='all'?units.length:Math.min(units.length,Math.max(0,Number(effect.amount)||0));if(!effect.random&&!type){const counts=projectedBasicEnergy(ctx.state,ctx.side,s,ctx.cardById);units.sort((a,b)=>Number(counts[b.type]||0)-Number(counts[a.type]||0));}while(left-->0&&units.length){const i=effect.random?Math.floor(ctx.random(ctx.state)*units.length):0,[unit]=units.splice(i,1);if(neoConsumeBasicUnit(ctx.state,s,unit))snap99DiscardAttachedBasic(ctx.state,owner,s,unit.originalType,1,ctx.cardById);}continue;}if(effect.random){const count=effect.amount==='all'?totalEnergy(s.energy):effect.amount;for(let i=0;i<count;i++){const units=Object.entries(s.energy).flatMap(([type,n])=>Array(Math.max(0,Math.floor(n))).fill(type));if(!units.length)break;const type=units[Math.floor(ctx.random(ctx.state)*units.length)];effectDiscardBasic(ctx,owner,s,type,1);}}else if(effect.energyType){const before=Number(projectedBasicEnergy(ctx.state,ctx.side,s,ctx.cardById)[effect.energyType]||0),after=effect.amount==='all'?0:Math.max(0,before-effect.amount);effectDiscardBasic(ctx,owner,s,effect.energyType,before-after);}else if(ctx.action?.effectEnergyType){const type=ctx.action.effectEnergyType,before=Number(projectedBasicEnergy(ctx.state,ctx.side,s,ctx.cardById)[type]||0),after=effect.amount==='all'?0:Math.max(0,before-Number(effect.amount||0));effectDiscardBasic(ctx,owner,s,type,before-after);}else{const before={...(s.energy||{})};s.energy=effect.amount==='all'?{}:spendGenericEnergy(s.energy,Math.min(effect.amount,totalEnergy(s.energy)));for(const [type,n] of Object.entries(before))snap99DiscardAttachedBasic(ctx.state,owner,s,type,Number(n||0)-Number(s.energy?.[type]||0),ctx.cardById);}}break;
       case 'moveEnergy':{
         if(effect.xypOptionalTypedMove){
           const ss=own(ctx),dest=ctx.attacker||ss.active;
@@ -28266,6 +28289,10 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           const specialUid=effect.moveSpecialUid||ctx.action?.effectSpecialEnergyUid;
           if(specialUid){const index=(source.specialEnergy||[]).findIndex(ref=>ref.uid===specialUid);
             if(index>=0){destination.specialEnergy=destination.specialEnergy||[];destination.specialEnergy.push(...source.specialEnergy.splice(index,1));remaining--;}
+          }else if(['player','opponent'].some(side=>ctx.state.sides[side].neoEnergyConversions?.length)){
+            const chosenType=ctx.action?.effectEnergyType||effect.energyType;
+            const units=neoBasicUnits(ctx.state,source,ctx.cardById);
+            for(const unit of units){if(remaining<=0)break;if(chosenType&&unit.type!==chosenType||effect.allowedEnergyTypes&&!effect.allowedEnergyTypes.includes(unit.type))continue;if(neoConsumeBasicUnit(ctx.state,source,unit,destination))remaining--;}
           }else for(const type of Object.keys(source.energy||{})){
             const chosenType=ctx.action?.effectEnergyType||effect.energyType;
             if(chosenType&&type!==chosenType)continue;
@@ -28314,7 +28341,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         }
         if(side.bench.some(p=>p&&Number(p.benchSlot)===Number(index)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&switchPokemon(side,index,ctx.state)){log({type:'switch'});if(effect.afterSuccess)applyEffect(effect.afterSuccess,{...ctx,defender:other(ctx).active,...(effect.freshAfterSuccess?{resolvingChoice:false,action:{}}:{})});}break;
       }
-      case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){if(['sleep','confusion','paralysis'].includes(effect.status)){delete s.neo3SubmergeTurn;const board=s===own(ctx).active?own(ctx):other(ctx);if(board.neoEnergyConversions)board.neoEnergyConversions=board.neoEnergyConversions.filter(r=>r.sourceUid!==s.uid);}s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
+      case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){if(['sleep','confusion','paralysis'].includes(effect.status)){delete s.neo3SubmergeTurn;const board=s===own(ctx).active?own(ctx):other(ctx);if(board.neoEnergyConversions)for(const r of board.neoEnergyConversions)if(r.sourceUid===s.uid)r.targetUid=null;}s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
         if(s===other(ctx).active){if(ctx.isAbility){s.sm10AbilityConditions=s.sm10AbilityConditions||{};s.sm10AbilityConditions[effect.status]=JSON.stringify(s.conditions[effect.status]);}else if(s.sm10AbilityConditions)delete s.sm10AbilityConditions[effect.status];}
         if(ctx.isAttack&&s===other(ctx).active&&['ecard3-45','ex8-29','ex8-66','pop2-4'].includes(s.cardId)&&['poison','burn'].includes(effect.status)&&
            !abilitiesSuppressed(ctx.state,ctx.foeSide,s,ctx.cardById)&&ctx.attacker&&!activeToolsOf(ctx.state,ctx.attacker,ctx.cardById).some(r=>r.cardId==='sm10-186')){
@@ -33512,15 +33539,15 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(['forceOpponentSwitch','searchChosen','selectTopToHand','swapHandWithRandomDeck','discardBenchPokemon','chooseOption','shuffleHandMatching','pokemonCenter'].includes(effect.type))return [{}];
     if(effect.type==='coinUntilTails'||effect.type==='coinRepeatEffect')return choicesForEffect(effect.effect,ctx);
     if(effect.type==='discardEnergyCard'){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),out=[];for(const slot of list){const count=(effect.specialOnly?0:Object.values(slot.energy||{}).reduce((n,x)=>n+Number(x||0),0))+(slot.specialEnergy||[]).length,needed=effect.amount==='all'?1:Number(effect.amount||1);if(count<needed)continue;if(!effect.specialOnly)for(const [type,n] of Object.entries(slot.energy||{}))if(Number(n)>0&&(!effect.energyType||type===effect.energyType))out.push({...action,effectEnergyType:type});for(const ref of slot.specialEnergy||[]){const card=ctx.cardById(ref.cardId),provides=ref?.provides||card?.effect?.provides||{};if(!effect.energyType||(effect.strictEnergyType?attachedSpecialProvidesType(ref,effect.energyType,slot,ctx.cardById,ctx.state):Number(provides[effect.energyType]||0)>0))out.push({...action,effectSpecialEnergyUid:ref.uid});}}return out;});return choices.length?choices:ctx.isAttack&&(effect.specialOnly||effect.allowNoTarget)&&selector==='opponentActive'?[{}]:[];}
-    if(effect.type==='discardEnergy'&&!effect.energyType&&!effect.random){const selector=effect.target||'self';return targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),types=new Set();for(const slot of list)for(const [type,n] of Object.entries(slot.energy||{}))if(Number(n)>0)types.add(type);return [...types].map(type=>({...action,effectEnergyType:type}));});}
+    if(effect.type==='discardEnergy'&&!effect.energyType&&!effect.random){const selector=effect.target||'self';return targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),types=new Set();for(const slot of list)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))if(Number(n)>0)types.add(type);return [...types].map(type=>({...action,effectEnergyType:type}));});}
     if(effect.type==='attachEnergyFromDiscard'&&!effect.energyType){const selector=effect.target||'self';return targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>matchesFilter(ctx.cardById(s.cardId),effect.filter,s));if(!list.length)return[];const owner=own(ctx),types=[...new Set([...Object.keys(owner.energyDiscard||{}),...(owner.discard||[]).map(ref=>ctx.cardById(ref.cardId)).filter(c=>c?.basicEnergy).map(c=>c.subtype)])].filter(type=>(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.includes(type))&&neoDiscardAvailable(ctx,owner,type)>=Number(effect.amount||1));return types.map(type=>({...action,effectEnergyType:type}));});}
     if(effect.type==='moveEnergy'){
       const selector=effect.source==='selfBench'?'selfBench':effect.target;
       const choices=targetChoices(selector,ctx).flatMap(action=>{
         const slots=targets(effect.source,{...ctx,action}).filter(s=>matchesFilter(ctx.cardById(s.cardId),effect.sourceFilter,s));
-        const types=new Set();for(const slot of slots)for(const [type,n] of Object.entries(slot.energy||{}))
+        const types=new Set();for(const slot of slots)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))
           if(Number(n)>0&&(!effect.energyType||type===effect.energyType)&&(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.includes(type)))types.add(type);
-        if(effect.energyType)return slots.some(s=>Number(s.energy?.[effect.energyType]||0)>0)?[action]:[];
+        if(effect.energyType)return slots.some(s=>Number(projectedBasicEnergy(ctx.state,ctx.side,s,ctx.cardById)[effect.energyType]||0)>0)?[action]:[];
         if(effect.allowedEnergyTypes)return [...[...types].map(type=>({...action,effectEnergyType:type})),...(effect.includeSpecialEnergy&&effect.amount===1?slots.flatMap(s=>(s.specialEnergy||[]).map(ref=>({...action,effectSpecialEnergyUid:ref.uid}))):[])];
         // Printed DP6 Lanturn Rushing Water moves a *chosen physical Energy card*
         // from the opponent's Active to their Bench, including Special Energy.
