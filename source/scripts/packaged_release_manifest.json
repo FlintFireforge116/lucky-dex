@@ -408,8 +408,11 @@
     "scripts/xy11_release_contract.json": "4c08551dbe59ff3d4e0c128d6cbb34b923b7e373a8ff679442d3b17dc451e467",
     "scripts/xy12_release_contract.json": "bab4e941f2063905fde1d2ca1ac54ef68ac1cb67c7aa3a264a9375ac6ce8a70b",
     "scripts/xy9_release_contract.json": "5886d5ea7950194c84ec1682c2ec39ad477d802bd5bce56cd31a92c2bea2796b",
+    "tests/v08080-neo-revelation-recovery-stage3.test.cjs": "c55cb0ba90185b13da819f2153a46e641b2dab9a3c7cb4ec8cca9cd50295e891",
+    "tests/v08081-neo-revelation-recovery-stage4.test.cjs": "f9e3f81d28b04791a82cdeae330dc9e94814eb41b52bec9bc931f95353fdb27d",
+    "tests/v08082-neo-revelation-recovery-stage5.test.cjs": "5441a1732ee395442dcc5af4e41c5a081aa46ab783972c5446ddb83d8b20921e",
     "tests/v08083-neo-revelation-recovery-stage6.test.cjs": "2cd535fe08d6db541055ff43e8c7f8e29d89e519c14f37ddfb272b1cec0f9a63",
-    "tests/v08084-neo-revelation-recovery-stage7.test.cjs": "0f2bbec92555175dfb2e616481c8bc68de681af1de8973580c7709b1d6a18667"
+    "tests/v08084-neo-revelation-recovery-stage7.test.cjs": "1cec6a8e2ebcda61c8d64916eb88ff47c0e29c20c483d84692c181119cf65332"
   },
   "fullPrepare": "prepare-neo-revelation-recovery-stage7.sh",
   "release": "0.69.1084",
