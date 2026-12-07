@@ -1010,7 +1010,7 @@
     if(state.format==='classic'&&top?.pokemonV&&/Leafeon|Glaceon/.test(top.name)&&activeToolsOf(state,slot).some(r=>r.cardId==='swsh7-159'))return 0;
     // Fairy Garden (XY 117): all Pokemon with Fairy-providing attached Energy
     // have free retreat, including opposing Pokemon and flexible Rainbow.
-    if(state.format==='classic'&&['sm6-21','sma-SV11'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const en=effectiveEnergy(state,side,slot);if(effects.canPayCost(en,'W'))return 0;}
+    if(state.format==='classic'&&['sm6-21','sma-SV11','clb-10'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const en=effectiveEnergy(state,side,slot);if(effects.canPayCost(en,'W'))return 0;}
     if(state.format==='classic'&&['sm3-16','sma-SV4'].includes(slot?.cardId)&&state.sides[side]?.turnCount===1&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))return 0;
     if(state.format==='classic'&&slot&&activeStadium(state,slot)?.cardId==='xy1-117'){
       const en=effectiveEnergy(state,side,slot);
@@ -5365,7 +5365,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(result.damageRules?.ignoreWeakness&&damage>0){if(!result.damageRules?.ignoreEffects)damage+=effects.modifierAmount(state,foeSide,defender,'postWeaknessDamageTaken',data.cardById);if(s.sm12AlteredCreation)damage+=30;damage+=effects.swsh3ActiveDamageBonus(state,side,attacker,foeSide,defender,data.cardById);damage=effects.outgoingAttackDamage(state,side,attacker,foeSide,damage,data.cardById);if(!result.damageRules?.ignoreEffects)damage=Math.max(0,damage-effects.snap99MtReduction(state,side,attacker,foeSide,defender,data.cardById));}
         if(!result.damageRules?.ignoreWeakness){
           const beforeMatchup=damage,defCard=data.cardById(defender.cardId),resistance=defender.resistanceOverride||defCard?.resistance;
-          if(!result.damageRules?.ignoreResistance&&state.format==='classic'&&activeStadium(state,defender)?.cardId!=='hgss3-76'&&beforeMatchup>0&&resistance&&effects.effectiveTypes(state,side,attacker,data.cardById).includes(resistance)){
+          if(!result.damageRules?.ignoreResistance&&!effects.dampeningShieldActive(state,data.cardById)&&state.format==='classic'&&activeStadium(state,defender)?.cardId!=='hgss3-76'&&beforeMatchup>0&&resistance&&effects.effectiveTypes(state,side,attacker,data.cardById).includes(resistance)){
             resistanceReason=`${resistance} resistance (${defCard?.resistanceValue||'-30'})`;
           }
           if(activeStadium(state,defender)?.cardId==='gym2-113'&&attackerCard.types?.includes('Water')&&data.cardById(defender.cardId)?.name?.startsWith("Blaine's"))result.damageRules={...result.damageRules,ignoreWeakness:true};
@@ -5394,7 +5394,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
             if(defender.cardId==='dp2-45'&&defender.conditions?.sleep)damage=Math.max(0,damage-40);
             if(defender.cardId==='dp2-25'&&isActive&&attackerCard.stage==='Stage 2')damage=Math.max(0,damage-20);
           }
-          if(!result.damageRules?.ignoreResistance&&activeStadium(state,defender)?.cardId==='gym2-109'&&defender.resistanceOverride!==null&&data.cardById(defender.cardId)?.resistance&&attackerCard.types?.includes(data.cardById(defender.cardId).resistance))damage+=20;if(!result.damageRules?.ignoreResistance&&state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-115'&&attackerCard.name?.startsWith("Brock's")&&damage>0){const defenderRes=data.cardById(defender.cardId)?.resistance;if(defenderRes&&attackerCard.types?.includes(defenderRes))damage+=30;}if(state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-120'&&attackerCard.name?.startsWith("Lt. Surge's")){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Vermilion City Gym',heads,results:[heads]});if(heads&&damage>0)damage+=10;else if(!heads)attacker.damage=Number(attacker.damage||0)+10;}
+          if(!result.damageRules?.ignoreResistance&&!effects.dampeningShieldActive(state,data.cardById)&&activeStadium(state,defender)?.cardId==='gym2-109'&&defender.resistanceOverride!==null&&data.cardById(defender.cardId)?.resistance&&attackerCard.types?.includes(data.cardById(defender.cardId).resistance))damage+=20;if(!result.damageRules?.ignoreResistance&&!effects.dampeningShieldActive(state,data.cardById)&&state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-115'&&attackerCard.name?.startsWith("Brock's")&&damage>0){const defenderRes=data.cardById(defender.cardId)?.resistance;if(defenderRes&&attackerCard.types?.includes(defenderRes))damage+=30;}if(state.format==='classic'&&activeStadium(state,defender)?.cardId==='gym1-120'&&attackerCard.name?.startsWith("Lt. Surge's")){const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Vermilion City Gym',heads,results:[heads]});if(heads&&damage>0)damage+=10;else if(!heads)attacker.damage=Number(attacker.damage||0)+10;}
         }
         if(state.format==='classic'&&damage>0){
           const rainbowCount=effects.activeSpecialEnergy(state,attacker,data.cardById).filter(ref=>ref.cardId==='ex4-88').length;damage=Math.max(0,damage-10*rainbowCount);

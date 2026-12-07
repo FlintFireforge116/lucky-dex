@@ -1,0 +1,5 @@
+# Pokémon TCG Classic – Blastoise
+
+34 numbered English prints, 32 deck-enabled and 2 Basic Energy collection-only. Mixed-set only, fixed-set Promo Vault, remote artwork references. Sources: https://www.justinbasil.com/set-lists/classic and https://pokemoncard.io/card/suicune-ex-clb-10 and https://pokemoncard.io/card/mr-mime-clb-13 and https://pokemoncard.io/card/drops-in-the-ocean-clb-21. Dampening Shield removes both sides’ matchup modifiers while Mr. Mime is Benched; Aqua Lift recognises Water-providing Energy.
+
+Final print-specific checks: Super Fang halves remaining HP via damage counters (not attack damage), Fisherman is optional up to four Basic Energy, and Lapras Ice Blade applies matchup modifiers only against the Active. The 62 Blastoise focused tests plus 98 prior Classic tests pass on the final source. The wider 1,855-test preparation run passed before the final print-specific refinements; final Classic tests and CLB smoke audit were rerun. Full Android compilation and exhaustive historical matchup combinations are not verified.

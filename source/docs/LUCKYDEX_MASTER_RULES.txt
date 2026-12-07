@@ -7496,3 +7496,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1069 — Pokémon TCG Classic Charizard ===
 34 English prints including 2 collection-only Basic Energy. Mixed-set only, Promo Vault. Scorching Charcoal +100 to opposing Active only for exact Charizard name. Phoenix Breath uses discard recovery; Buzzap supplies two rainbow units.
+
+=== v0.69.1070 — Pokémon TCG Classic Blastoise ===
+34 English prints including 2 collection-only Basic Energy. Mixed-set only, Promo Vault. Drops in the Ocean +100 to opposing Active only for exact Blastoise name. Aqua Lift free retreat with Water; Dampening Shield removes Weakness and Resistance while Benched.
