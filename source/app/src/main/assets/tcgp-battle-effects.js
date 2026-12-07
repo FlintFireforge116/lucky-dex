@@ -855,7 +855,7 @@
     return trainer.trainerType==='Supporter'&&ctx.cardById(slot.cardId)?.pokemonV&&/Espeon|Umbreon/.test(ctx.cardById(slot.cardId)?.name||'')&&activeToolsOf(ctx.state,slot,ctx.cardById).some(r=>r.cardId==='swsh7-151')||Number(slot.sm8TrappingThreadUntil||0)>=ctx.state.turnNumber||trainer.trainerType==='Supporter'&&effectiveTypes(ctx.state,ctx.foeSide,slot,ctx.cardById).includes('Fairy')&&board.bench.some(p=>p.cardId==='sm8-146'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,p,ctx.cardById));
   }
   function swsh4TypedEnergy(state,side,slot,cardById,id,type){return state?.format==='classic'&&!!slot&&activeSpecialEnergy(state,slot,cardById).some(r=>(r.cardId===id||id==='me4-84'&&r.cardId==='me6-132'))&&effectiveTypes(state,side,slot,cardById).includes(type);}
-  function swsh2EnergyGuard(state,side,slot,cardById,id){return state?.format==='classic'&&slot&&(totalEnergy(slot.energy)+(slot.specialEnergy||[]).length)>0&&pokemonOn(state.sides[side]).some(p=>p.cardId===id&&!abilitiesSuppressed(state,side,p,cardById));}
+  function swsh2EnergyGuard(state,side,slot,cardById,id){return state?.format==='classic'&&slot&&(totalEnergy(slot.energy)+(slot.specialEnergy||[]).length)>0&&pokemonOn(state.sides[side]).some(p=>(cardById(p.cardId)?.reprintOf||p.cardId)===id&&!abilitiesSuppressed(state,side,p,cardById));}
   function snap99FrozenSources(ctx){const p=ctx.attacker;if(!p)return [];return [p,...(p.cardId==='SNAP99-delta-6'&&!abilitiesSuppressed(ctx.state,ctx.side,p,ctx.cardById)?own(ctx).bench.filter(q=>ctx.cardById(q.cardId)?.name==='Articuno'):[])];}
   function snap99FrozenPayments(ctx){return snap99FrozenSources(ctx).flatMap(p=>[...Object.entries(p.energy||{}).filter(([t,n])=>!t.startsWith('__')&&Number(n)>0).map(([type])=>({source:p.uid,type,label:ctx.cardById(p.cardId)?.name+' — '+type+' Energy'})),...(p.specialEnergy||[]).map(r=>({source:p.uid,uid:r.uid,label:ctx.cardById(p.cardId)?.name+' — '+ctx.cardById(r.cardId)?.name}))]);}
   function snap99SonicBarrier(state,side,slot,cb){return state?.format==='classic'&&slot?.cardId==='SNAP99-mystery-magnemite'&&!abilitiesSuppressed(state,side,slot,cb);}
@@ -33512,7 +33512,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(!slot)return false;
     const targetSide=pokemonOn(state.sides.player).includes(slot)?'player':'opponent';
     if(Number(state.sides[targetSide]?.founjaNoHealUntil||0)>=Number(state.turnNumber))return true;
-    const enemy=targetSide==='player'?'opponent':'player';if(state.format==='classic'&&state.sides[targetSide].bench.includes(slot)&&pokemonOn(state.sides[enemy]).some(p=>p.cardId==='swsh3-81'&&!abilitiesSuppressed(state,enemy,p,cardById)))return true;
+    const enemy=targetSide==='player'?'opponent':'player';if(state.format==='classic'&&state.sides[targetSide].bench.includes(slot)&&pokemonOn(state.sides[enemy]).some(p=>(cardById(p.cardId)?.reprintOf||p.cardId)==='swsh3-81'&&!abilitiesSuppressed(state,enemy,p,cardById)))return true;
     if(state.format==='classic')for(const who of ['player','opponent']){
       const board=state.sides[who];if(pokemonOn(board).some(p=>p.cardId==='hgss4-9'&&!abilitiesSuppressed(state,who,p,cardById))&&
         pokemonOn(board).some(p=>cardById(p.cardId)?.name==='Lunatone'))return true;
