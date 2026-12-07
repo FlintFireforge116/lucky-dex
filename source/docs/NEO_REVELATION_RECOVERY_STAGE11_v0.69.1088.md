@@ -1,0 +1,5 @@
+# Neo Revelation recovery stage 11 — 0.69.1088
+
+Engine foundation for Parasect (neo3-35) Allergic Pollen: protect both discard piles from Pokémon attacks and Powers, unless the source is asleep, confused, paralyzed or ability-suppressed. Trainers and Stadiums are exempt; fresh discards and reading discard counts are not prohibited. Covers shared typed/basic Energy recovery and recycle helpers, generic discard recovery, discard benching, and known pure recovery handlers. Bespoke paths that manipulate discard arrays or ledgers directly still require an audit; Parasect remains PARTIAL, intentionally excluded from normal deck building and CPU decks. Test fixtures inject it directly only for controlled verification.
+
+Porygon2 Delta Beam is implemented: heads offers a choice of Sleep, Confusion or Paralysis; tails gives no status. Energy Converter still needs temporary attachment identity handling. Unown [K] Hidden Power is marked as the printed plain 10-damage attack; Keep still needs Energy-discard protection and its printed conditions. All three remain PARTIAL; no additional cards promoted, and no exact global backlog assertions added. Expert pool unchanged.

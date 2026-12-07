@@ -130,6 +130,8 @@ set(33,0,{type:'neoRule',rule:'revelation:lavaFlow'});
 set(34,0,coin(status('paralysis')));
 set(34,1,coin({type:'attackCoinGate',target:'opponentActive',duration:'opponentTurn'}));
 set(35,0,coin(status('sleep')));
+set(12,0,coin({type:'neoRule',rule:'revelation:deltaBeam'}));
+set(58,0,noop);
 set(36,0,{type:'healSelf',amount:30});
 set(36,1,seq({type:'selfDamage',amount:30},{type:'lock',target:'self',action:'attack',attackName:'High-Speed Charge',duration:'nextOwnTurn'}));
 set(37,0,coin(bonus(10)));
@@ -263,7 +265,7 @@ const POWER_TEXT={
   3:`If an opposing attack would knock out Celebi, flip a coin. On heads, shuffle Celebi and its attached cards into your deck instead. Disabled by status conditions.`,
   6:`When played from hand, optionally resolve up to five top-deck cards: attach revealed Fire Energy to your Fire Pokémon. Energy Zone substitution: heads attach Fire and keep the top card; tails discard it. Using this Power ends your turn.`,
   10:`Move an attached Energy between your Magnemite, Magneton or Dark Magneton as often as you like before attacking. Disabled by status conditions.`,
-  12:`Once a turn, temporarily change an attached Basic Energy on one of your Pokémon to a chosen type. Disabled by status conditions.`,
+  12:`Once per turn, change one attached Basic Energy to a chosen type until your turn ends. If Porygon2 becomes Asleep, Confused or Paralyzed, it reverts immediately; the Power cannot be used under those conditions.`,
   13:`When Lightning Energy is attached from hand to Raikou, the opponent must switch their Active Pokémon with a Benched Pokémon if possible. Disabled by Sleep, Confusion or Paralysis.`,
   14:`Suicune ignores effects of opposing attacks other than damage. This protection stops during Sleep, Confusion or Paralysis.`,
   15:`Evolved Pokémon may use attacks from their previous Evolution stages, paying the printed Energy costs. Applies to both players. Disabled during Sleep, Confusion or Paralysis.`,
@@ -300,7 +302,7 @@ const CARDS=DATA.map(line=>{
   return {name:title,cost,damage,damageText:variable?printed:null,effect:effect||null,text:ATTACK_TEXT[n]?.[i]||'',unimplemented:!Object.prototype.hasOwnProperty.call(ATTACK,n+':'+i)||!effectSupported(effect)};
  });
  // Retain printed Power identity even if the bespoke effect is not yet executable.
- const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===3?{printedPowerType:'power',disabledByStatus:true}:n===6?{event:'benched',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===10?{oncePerTurn:false,printedPowerType:'power',disabledByStatus:true}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:n===33?{printedPowerType:'power',disabledByStatus:false}:[17,22,27].includes(n)?{printedPowerType:'power',disabledByStatus:false,activeOnly:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
+ const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:[3,35].includes(n)?{printedPowerType:'power',disabledByStatus:true}:n===6?{event:'benched',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===10?{oncePerTurn:false,printedPowerType:'power',disabledByStatus:true}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:n===33?{printedPowerType:'power',disabledByStatus:false}:[17,22,27].includes(n)?{printedPowerType:'power',disabledByStatus:false,activeOnly:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
  const reasons=[];
  if(kind==='pokemon'){
    for(const atk of attacks)if(atk.unimplemented)reasons.push('Printed '+atk.name+' effect needs engine support');

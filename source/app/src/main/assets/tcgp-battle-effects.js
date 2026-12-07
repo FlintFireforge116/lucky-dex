@@ -1480,11 +1480,21 @@
   // Johto mechanics use the same seeded RNG, choices and board as other
   // Classic cards. Basic Energy remains in the separate Energy Zone.
   const neoBasicIds={Fighting:'neo1-106',Fire:'neo1-107',Grass:'neo1-108',Lightning:'neo1-109',Psychic:'neo1-110',Water:'neo1-111',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy1-140'};
+  // Allergic Pollen: both discard piles are protected from attacks and
+  // Pokemon Powers, not Trainers, new discards or read-only discard counts.
+  // The card remains catalogue-gated until bespoke handlers are audited.
+  function neoAllergicPollenBlocks(ctx){
+    if(ctx?.state?.format!=='classic'||!(ctx.isAttack||ctx.isAbility)||ctx.isStadium||ctx.trainerRef||ctx.isTrainer)return false;
+    return ['player','opponent'].some(w=>pokemonOn(ctx.state.sides[w]).some(p=>p.cardId==='neo3-35'&&!p.conditions?.sleep&&!p.conditions?.confusion&&!p.conditions?.paralysis&&!abilitiesSuppressed(ctx.state,w,p,ctx.cardById)));
+  }
+  function neoAllergicPollenPure(effect){
+    return slimePureRecovery(effect)||['attachEnergyFromDiscard','attachRandomEnergyFromDiscard','distributeDiscardEnergy','distributeDiscardEnergyDistinct','benchFromDiscard','stealRandomFromDiscard','ex16DigDeep'].includes(effect?.type);
+  }
   function neoDiscardAvailable(ctx,ss,type){
     return Math.max(0,Number(ss?.energyDiscard?.[type]||0))+(ss?.discard||[]).filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&c.subtype===type;}).length;
   }
   function neoTakeDiscard(ctx,ss,type,count=1){
-    if(!ss||!type)return 0;
+    if(!ss||!type||neoAllergicPollenBlocks(ctx))return 0;
     let taken=0;
     for(let i=0;i<count;i++){
       if(Number(ss.energyDiscard?.[type]||0)>0){ss.energyDiscard[type]--;taken++;continue;}
@@ -1692,6 +1702,7 @@
     return count;
   }
   function neoDiscardedEnergyToDeck(ctx,ss,type,amount=1){
+    if(neoAllergicPollenBlocks(ctx))return 0;
     let count=0;
     for(let i=0;i<amount;i++){
       const index=(ss.discard||[]).findIndex(ref=>{
@@ -16122,6 +16133,13 @@
     return pool.flatMap(p=>swsh7EnergyRefs(ctx.state,p,ctx.cardById).flatMap(energy=>pool.filter(q=>q!==p).map(q=>({from:p,to:q,energy,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId).name+' — '+energy.label+' → '+(q===own(ctx).active?'Active':'Bench '+(q.benchSlot+1))+' '+ctx.cardById(q.cardId).name}))));
   }
   function neoRule(e,ctx){
+    if(e.rule==='revelation:deltaBeam'){
+      const statuses=['sleep','confusion','paralysis'];
+      if(ctx.resolvingChoice){const status=statuses[Number(ctx.action?.choiceOption)];if(status)applyEffect({type:'status',target:'opponentActive',status},ctx);}
+      else ctx.requestChoice?.({kind:'option',side:'self',options:['Sleep','Confusion','Paralysis'],effect:e});
+      return;
+    }
+
     if(e.rule==='revelation:howl'){
       const ss=own(ctx),eligible=()=>pokemonOn(ss).filter(p=>effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes('Fire')&&!p.gymEnergyLock&&!primevalLocked(ctx,p));
       const ask=(spec,next)=>ctx.requestChoice?.({side:'self',isAbility:true,...spec,effect:{type:'neoRule',rule:'revelation:howl',...next}});
@@ -20498,6 +20516,8 @@
     const snapshot=wpTowerSnapshot(ctx.state);try{return me4TrackNitro(ctx,()=>applyEffectGuarded(effect,ctx));}finally{wpTowerRestore(ctx.state,snapshot,ctx.cardById);}
   }
   function applyEffectGuarded(effect,ctx){
+    if(neoAllergicPollenPure(effect)&&neoAllergicPollenBlocks(ctx)){ctx.state.log.push({type:'neo3AllergicPollen',side:ctx.side});return;}
+
     // Legendary Body also blocks the owner's Trainer effects. Reuse the
     // legacy mutation guard for custom handlers which bypass target helpers.
     if(!ctx.neoLegendaryGuard&&ctx.state?.format==='classic'){
@@ -32082,6 +32102,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(neoAllergicPollenPure(effect)&&neoAllergicPollenBlocks(ctx))return ctx.isAttack?[{}]:[];
+
     if(effect?.type==='neoRule'&&effect.rule==='revelation:lavaFlow')return neoLavaFlowChoices(ctx);
     if(effect?.type==='neoRule'&&effect.rule==='revelation:electromagneticpower')return neoMagneticMoves(ctx).length?[{}]:[];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:bear'){const a=ctx.attacker;return a&&(ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)>10&&pokemonOn(own(ctx)).some(p=>p!==a&&/^Unown(?: \[|$)/.test(ctx.cardById(p.cardId)?.name||'')&&Number(p.damage||0)>=10)?[{}]:[];}
