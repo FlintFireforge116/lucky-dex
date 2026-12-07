@@ -723,6 +723,10 @@
   }
   function triggerAbilities(state,event,side,onlySource,eventData){
     const ss=state.sides[side],meta=eventData||{};
+    // Classic Energy Zone manual attachment substitutes for printed hand attachment.
+    if(state.format==='classic'&&event==='energyAttached'&&(meta.fromHand||meta.normalZoneAttachment)&&meta.energyType==='Lightning'&&onlySource?.cardId==='neo3-13'&&!['sleep','confusion','paralysis'].some(k=>onlySource.conditions?.[k])&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById)){
+      effects.applyEffect({type:'forceOpponentSwitch',chooseBy:'opponent'},{...effectContext(state,side,{},onlySource),isAbility:true});
+    }
     // Comatose reacts to physical hand Energy, not the generated Energy Zone.
     if(state.format==='classic'&&event==='energyAttached'&&meta.fromHand&&onlySource&&ss.active===onlySource&&['sm2-114','smp-SM41'].includes(onlySource.cardId)&&!effects.abilitiesSuppressed(state,side,onlySource,data.cardById)&&!effects.statusIsPrevented(state,onlySource,data.cardById,'sleep')){
       onlySource.conditions=onlySource.conditions||{};for(const k of ['sleep','confusion','paralysis'])delete onlySource.conditions[k];onlySource.conditions.sleep=true;

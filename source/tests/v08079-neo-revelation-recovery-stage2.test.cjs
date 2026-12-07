@@ -19,7 +19,7 @@ function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='
 
 
 const ids=[4,20,21,38,42];
-test('five cards restored, 23 Neo Revelation cards still restricted',()=>{for(const n of ids){const c=data.cardById('neo3-'+n);assert.equal(c.support.status,'FULL');assert.ok(data.isBattleEnabled(c));for(const a of c.attacks)assert.deepEqual(fx.validateEffect(a.effect),[]);}assert.equal(data.CARDS.filter(c=>c.setId==='neo3'&&c.support?.status==='PARTIAL').length,23);});
+test('five stage 2 cards remain restored',()=>{for(const n of ids){const c=data.cardById('neo3-'+n);assert.equal(c.support.status,'FULL');assert.ok(data.isBattleEnabled(c));for(const a of c.attacks)assert.deepEqual(fx.validateEffect(a.effect),[]);}assert.ok(data.CARDS.filter(c=>c.setId==='neo3'&&c.support?.status==='PARTIAL').length<=23);});
 for(const side of ['player','opponent']){
  const foe=side==='player'?'opponent':'player';
  test(side+' Aerowing safe damage and both coin outcomes',()=>{let x=scene(side,'neo3-20');x.us.active.energy={Water:4};attackWith(x,side,0,'keep');assert.equal(x.them.active.damage,40);const seen=new Set();for(let seed=1;seed<=60&&seen.size<2;seed++){x=scene(side,'neo3-20');x.s.rngState=seed*1234567;x.us.active.energy={Water:4};attackWith(x,side,0,'flip');const h=x.s.log.find(l=>l.reason==='Aerowing').heads;assert.equal(x.them.active.damage,h?80:0);seen.add(h);}assert.equal(seen.size,2);});

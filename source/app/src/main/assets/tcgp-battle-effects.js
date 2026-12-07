@@ -16095,6 +16095,23 @@
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
   function neoRule(e,ctx){
+    if(e.rule==='revelation:lightningburst')return; // Manual attachment trigger in core.
+    if(e.rule==='revelation:auroraWave'){
+      const results=[coin(ctx),coin(ctx)],heads=results.filter(Boolean).length;ctx.state.log.push({type:'coin',side:ctx.side,heads,results,reason:'Aurora Wave'});
+      if(heads)applyEffect({type:'status',target:'opponentActive',status:heads===2?'paralysis':'sleep'},ctx);return;
+    }
+    if(e.rule==='revelation:darkFlameRecover'){
+      const ss=own(ctx),a=ctx.attacker;if(!a)return;
+      const options=[...(Number(ss.energyDiscard?.Darkness||0)>0?[{type:'Darkness',label:'Basic Darkness Energy'}]:[]),...ss.discard.filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.kind==='energy'&&(c.basicEnergy&&c.subtype==='Darkness'||c.specialEnergy&&c.name==='Darkness Energy')&&ctx.canAttachRecoveredSpecial?.(ref,a)!==false;}).map(ref=>({uid:ref.uid,label:ctx.cardById(ref.cardId).name}))];
+      if(ctx.resolvingChoice){const pick=e.options?.[Number(ctx.action?.choiceOption)],match=options.find(o=>o.uid===pick?.uid&&o.type===pick?.type);if(!match)return;
+        if(match.type){applyEffect({type:'attachEnergyFromDiscard',target:'self',energyType:'Darkness',amount:1},{...ctx,resolvingChoice:false});return;}
+        const i=ss.discard.findIndex(r=>r.uid===match.uid),[ref]=ss.discard.splice(i,1),c=ctx.cardById(ref.cardId);if(c.basicEnergy)a.energy.Darkness=Number(a.energy.Darkness||0)+1;else (a.specialEnergy||(a.specialEnergy=[])).push(ref);ctx.onEnergyAttached?.(a,'Darkness',1,{energyCardId:ref.cardId,fromHand:false});return;
+      }
+      if(options.length)ctx.requestChoice?.({kind:'option',side:'self',options:options.map(o=>o.label),effect:{...e,options},prompt:'Dark Flame — recover one Darkness Energy'});return;
+    }
+    if(e.rule==='revelation:coreStreamBench'){
+      for(const p of other(ctx).bench.filter(p=>swsh7EnergyRefs(ctx.state,p,ctx.cardById,e.energyType).length))applyEffect({type:'benchDamage',side:'opponent',amount:20},{...ctx,action:{...ctx.action,effectTarget:'opponentBench',effectBenchIndex:p.benchSlot}});return;
+    }
     if(e.rule==='revelation:triggeredPoison'){
       applyEffect({type:'energyAttachStatusTrap',target:'opponentActive',status:'poison',neo3TriggeredPoison:true},ctx);return;
     }
@@ -31263,6 +31280,15 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
           case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
+          case 'revelation:darkFlame':{
+            const pick=swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Fire').find(p=>p.key===ctx.action?.effectSelection);
+            if(!pick){damage=0;attackDoesNothing=true;return;}
+            applyEffect({type:'discardEnergyCard',target:'self',amount:1,energyType:'Fire',strictEnergyType:true,timing:'beforeDamage'},{...ctx,action:{...ctx.action,effectSpecialEnergyUid:pick.uid,effectEnergyType:pick.type}});pending.push({type:'neoRule',rule:'revelation:darkFlameRecover'});return;
+          }
+          case 'revelation:blackFang':damage+=10*rolls(swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Darkness').length);return;
+          case 'revelation:coreStream':{
+            const type=ctx.action?.effectEnergyType;damage=type&&swsh7EnergyRefs(ctx.state,ctx.defender,ctx.cardById,type).length?20:0;damageRules.ignoreWeakness=true;damageRules.ignoreResistance=true;if(type)pending.push({type:'neoRule',rule:'revelation:coreStreamBench',energyType:type});return;
+          }
           case 'revelation:aerowing':{
             if(ctx.action?.effectSelection==='flip'){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Aerowing'});damage=heads?80:0;if(!heads)attackDoesNothing=true;}return;
           }
@@ -31894,6 +31920,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:darkFlame'){const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Fire');return picks.length?picks.map(p=>({effectSelection:p.key,choiceLabel:'Discard '+p.label})): [{}];}
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:coreStream')return ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy'].map(type=>({effectEnergyType:type,choiceLabel:'Core Stream — '+type}));
     if(effect?.type==='neoRule'&&effect.rule==='revelation:aerowing')return [{effectSelection:'keep',choiceLabel:'40 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 80 or 0 damage'}];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:lightningStrike')return [{effectSelection:'keep',choiceLabel:'40 damage — keep Energy'},...(swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Lightning').length?[{effectSelection:'discard',choiceLabel:'80 damage — discard all Lightning Energy'}]:[])];
     if(effect?.type==='neoRule'&&effect.rule==='pop5:aerowing')return [{effectSelection:'keep',choiceLabel:'30 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 60 or 0 damage'}];
