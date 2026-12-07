@@ -84,7 +84,7 @@ function set(n,i,effect){ATTACK[n+':'+i]=effect;}
 set(1,0,{type:'neoRule',rule:'revelation:attractCurrent'});
 set(1,1,coin(bonus(20),status('paralysis')));
 set(2,0,coin(status('paralysis')));
-set(3,0,multi(3,10));
+set(3,0,{type:'coinFlip',coins:3,scaleAmountByHeads:true,heads:{type:'placeDamageCounters',target:'opponentActive',amount:10},tails:noop});
 set(8,0,{type:'neoRule',rule:'revelation:darkFlame'});
 set(8,1,{type:'neoRule',rule:'revelation:blackFang'});
 set(14,0,{type:'neoRule',rule:'revelation:auroraWave'});
@@ -177,7 +177,7 @@ set(66,1,{type:'neoRule',rule:'revelation:dragonBond'});
 // More intricate rules require a dedicated engine implementation, not a no-op.
 const PLAIN=new Set('9:1 28:0 43:0 44:0 47:1 48:0 52:0 53:0 55:0 56:0 57:0 59:0'.split(' '));
 const POWER_NAMES={2:'Softboiled',3:'Time Travel',6:'Howl',10:'Electromagnetic Power',12:'Energy Converter',13:'Lightning Burst',14:'Crystal Body',15:'Prehistoric Memory',17:'Legendary Body',22:'Legendary Body',26:'Mimic',27:'Legendary Body',32:'Submerge',33:'Magma Pool',35:'Allergic Pollen',39:'[Bear]',40:'[Yield]',51:'Hard Shell',58:'[Keep]'};
-const POWER_IMPLEMENTED=new Set([2,10,13,14,15,17,22,26,27,32,33,39,40,51]);
+const POWER_IMPLEMENTED=new Set([2,3,10,13,14,15,17,22,26,27,32,33,39,40,51]);
 const POWER_MODE={2:'triggered',3:'passive',6:'triggered',10:'activated',12:'activated',13:'triggered',14:'passive',15:'passive',17:'passive',22:'passive',26:'passive',27:'passive',32:'activated',33:'passive',35:'passive',39:'activated',40:'activated',51:'passive',58:'passive'};
 const TRAINER_TEXT={
 60:'Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.',
@@ -259,7 +259,7 @@ const ATTACK_TEXT={
 };
 const POWER_TEXT={
   2:`When you evolve Chansey into Blissey, flip a coin. Heal 80 damage on heads or 40 on tails.`,
-  3:`If an attack would knock out Celebi, flip a coin. On heads, shuffle Celebi and its attached cards into your deck instead. Disabled by status conditions.`,
+  3:`If an opposing attack would knock out Celebi, flip a coin. On heads, shuffle Celebi and its attached cards into your deck instead. Disabled by status conditions.`,
   6:`When you play Entei, you may discard five cards from your deck; attach any Fire Energy revealed to Fire Pokémon. Using this Power ends your turn.`,
   10:`Move an attached Energy between your Magnemite, Magneton or Dark Magneton as often as you like before attacking. Disabled by status conditions.`,
   12:`Once a turn, temporarily change an attached Basic Energy on one of your Pokémon to a chosen type. Disabled by status conditions.`,
@@ -299,7 +299,7 @@ const CARDS=DATA.map(line=>{
   return {name:title,cost,damage,damageText:variable?printed:null,effect:effect||null,text:ATTACK_TEXT[n]?.[i]||'',unimplemented:!Object.prototype.hasOwnProperty.call(ATTACK,n+':'+i)||!effectSupported(effect)};
  });
  // Retain printed Power identity even if the bespoke effect is not yet executable.
- const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===10?{oncePerTurn:false,printedPowerType:'power',disabledByStatus:true}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:n===33?{printedPowerType:'power',disabledByStatus:false}:[17,22,27].includes(n)?{printedPowerType:'power',disabledByStatus:false,activeOnly:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
+ const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===3?{printedPowerType:'power',disabledByStatus:true}:n===10?{oncePerTurn:false,printedPowerType:'power',disabledByStatus:true}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:n===33?{printedPowerType:'power',disabledByStatus:false}:[17,22,27].includes(n)?{printedPowerType:'power',disabledByStatus:false,activeOnly:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
  const reasons=[];
  if(kind==='pokemon'){
    for(const atk of attacks)if(atk.unimplemented)reasons.push('Printed '+atk.name+' effect needs engine support');

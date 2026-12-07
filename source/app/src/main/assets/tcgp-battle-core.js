@@ -3337,6 +3337,16 @@
           if(koGuard.mode==='surviveCoin'){const resumed=slot.snap99KORecoveryPick&&slot.snap99FailedGuardTurn===state.turnNumber;const heads=resumed?false:flipTurnCoin(state,side);if(!resumed)state.log.push({type:'coin',side,heads,reason:'koGuard',results:[heads]});if(heads){slot.damage=Math.max(0,maxHp(state,side,slot)-Number(koGuard.remainingHp||10));state.log.push({type:'koPrevented',side,cardId:card.id});continue;}cuboneFailedGuard=true;}
           if(koGuard.mode==='survive'){slot.damage=Math.max(0,maxHp(state,side,slot)-Number(koGuard.remainingHp||10));state.log.push({type:'koPrevented',side,cardId:card.id});continue;}
         }
+        // Time Travel replaces an opposing attack KO, including attack effects
+        // (damage counters/direct KO). Never trigger during checkup or own attacks.
+        // Resolve before any KO abilities, Prize claims or attachment recovery.
+        if(state.format==='classic'&&slot.cardId==='neo3-3'&&!slot.dp2ForcedDiscard&&cause==='attack'&&state.activeSide===foeSide&&slot.neo3TimeTravelTurn!==state.turnNumber&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k])&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+          slot.neo3TimeTravelTurn=state.turnNumber;
+          const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Time Travel',heads,results:[heads]});
+          if(heads){effects.applyEffect({type:'shuffleIntoDeck',target:'self',includeAttached:true},{...effectContext(state,side,{},slot),isAbility:true});
+            if(!pokemonOn(s).includes(slot)){state.log.push({type:'koPrevented',side,cardId:slot.cardId,reason:'Time Travel'});continue;}
+          }
+        }
         const eventSource=slot.dp2ForcedDiscard?null:cause==='attack'?source:null;
         const legacyEligible=state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false&&effects.activeSpecialEnergy(state,slot,data.cardById).some(r=>r.cardId==='sv6-167');
         // Fusion Strike: only a fresh opposing attack-damage KO triggers these cards.
