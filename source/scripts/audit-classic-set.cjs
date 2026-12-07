@@ -225,7 +225,9 @@ function runSmokes(cards,{data,core,opponents}){
    const actionName=card.kind==='trainer'?'trainer':`attack ${card.attacks[ix]?.name||ix}`;
    try{
     const s=scene(card.kind==='pokemon'?card.id:'dp1-17',side);
-    const fixtureCard=card.setId==='me2pt5'&&card.reprintOf?data.cardById(card.reprintOf):card;
+    // Later SV promo reprints need the same synthetic prerequisites as their expansion source.
+    const sourceCard=card.reprintOf?data.cardById(card.reprintOf):null;
+    const fixtureCard=sourceCard&&(card.setId==='me2pt5'||(card.setId==='svp'&&['sv10','zsv10pt5','rsv10pt5'].includes(sourceCard.setId)))?sourceCard:card;
     if(fixtureCard.kind==='trainer'){
       s.sides[side].hand=[{cardId:card.id,uid:'auditor-trainer'}];
       // Ultra Ball requires two other cards as payment, plus a searchable Pokémon.

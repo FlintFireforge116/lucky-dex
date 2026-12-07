@@ -134,9 +134,11 @@ test('Expert rescue can compare against the previous mature pool regardless of S
 // verified on the fully regenerated catalogue, without removing battle cards.
 test('1045 broad Expert review gate preserves battle eligibility and all narrower pools',()=>{
  const ids=O.EXPERT_SVP_REVIEW_IDS;
- assert.equal(ids.length,41);assert.equal(new Set(ids).size,41);
+ assert.equal(new Set(ids).size,ids.length);
+ const previous=[4,12,16,18,27,35,42,45,54,85,86,94,95,114,121,129,132,139,149,150,155,156,158,166,167,168,169,170,171,173,174,175,176,181,182,183,184,189,193,194,195].map(n=>'svp-'+n);
+ for(const id of previous)assert.ok(ids.includes(id),id);
  const rows=C.CARDS.filter(c=>c.setId==='svp'&&c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:4}));
- assert.equal(rows.length,183);
+ assert.equal(rows.length,C.coverage().svPromos.enabled);assert.equal(rows.length-ids.length,142);
  const stable=O.expertPoolRows(rows,true);assert.equal(stable.length,142);
  assert.deepEqual(rows.filter(r=>!stable.includes(r)).map(r=>r.gameplayId).sort(),[...ids].sort());
  assert.equal(O.expertPoolRows(rows,false),rows);

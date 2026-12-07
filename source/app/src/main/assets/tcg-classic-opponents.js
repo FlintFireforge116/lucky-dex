@@ -18,7 +18,7 @@
  // Expert pool. These 23 prints stay battle-enabled, usable in manual and
  // player-generated decks and deliberately restricted CPU decks.
  // Re-review the broad automatic pool with the full generated catalogue.
- const EXPERT_SVP_REVIEW_IDS=Object.freeze([4,12,16,18,27,35,42,45,54,85,86,94,95,114,121,129,132,139,149,150,155,156,158,166,167,168,169,170,171,173,174,175,176,181,182,183,184,189,193,194,195].map(n=>'svp-'+n));
+ const EXPERT_SVP_REVIEW_IDS=Object.freeze([4,12,16,18,27,35,42,45,54,85,86,94,95,114,121,129,132,139,149,150,155,156,158,166,167,168,169,170,171,173,174,175,176,181,182,183,184,189,193,194,195,172,177,196,200,203,204,205,206,207,208,209,210,211,212,216,217,218,219,220,221,222,223,224].map(n=>'svp-'+n));
  const EXPERT_SWSHP_REVIEW_IDS=Object.freeze(['swshp-SWSH299','swshp-SWSH300','swshp-SWSH301']);
  const expertSVPReviewSet=new Set([...EXPERT_SVP_REVIEW_IDS,...EXPERT_SWSHP_REVIEW_IDS]);
  function useStableExpertPool(options,policy){

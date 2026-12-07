@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+python3 -B scripts/release_version.py
+python3 -B scripts/check-gradle-source.py
+node --test tests/v07815-expert-opening.test.cjs
+node --test tests/v07938-mcdonalds-early.test.cjs tests/v07939-mcdonalds-later.test.cjs tests/v07940-mcdonalds-modern.test.cjs tests/v0803[1-9]-swsh-promos-stage*.test.cjs tests/v08040-swsh-promos-stage10.test.cjs tests/v08041-swsh-promos-stage11.test.cjs tests/v08042-swsh-promos-stage12.test.cjs tests/v08046-swsh-promos-gap.test.cjs tests/v08043-sv-promos-stage1.test.cjs tests/v08044-sv-promos-stage2.test.cjs tests/v08045-sv-promos-stage3.test.cjs tests/v08047-sv-promos-gap1.test.cjs tests/v08048-sv-promos-gap2.test.cjs tests/v07855-prismatic-evolutions-complete.test.cjs tests/v07699-temporal-forces-stage17.test.cjs tests/v07716-twilight-masquerade-stage13.test.cjs tests/v07723-twilight-masquerade-stage20.test.cjs tests/v07737-stellar-crown-stage4.test.cjs tests/v07602-galarian-gallery.test.cjs tests/v07256-legends-awakened-lvx-reuse.test.cjs tests/v07374-breakthrough-lvx-reuse.test.cjs tests/v07333-classic-deck-quality.test.cjs tests/v07536-brilliant-stars.test.cjs
+node scripts/audit-classic-set.cjs --set swshp --strict-smoke --no-cpu --no-write
+node scripts/audit-classic-set.cjs --set svp --strict-smoke --no-cpu --no-write
