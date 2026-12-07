@@ -93,6 +93,7 @@
   }
 
   const SPECIAL=Object.freeze({
+    'pop series 1':{id:'pop_2',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},
     'trick or trade 2022':{id:'trick_or_trade_3',cardCount:3,price:250,rateFamily:'special-flexible',slots:[slot('non-holo-1','core',['common','uncommon'],{excludeRarities:['Rare Holo']}),slot('non-holo-2','core',['common','uncommon'],{excludeRarities:['Rare Holo']}),slot('holo','core',['rare'],{finish:'holo',requiredRarity:'Rare Holo'})]},
     'trick or trade 2023':{id:'trick_or_trade_3',cardCount:3,price:250,rateFamily:'special-flexible',slots:[slot('non-holo-1','core',['common','uncommon','rare'],{excludeRarities:['Rare Holo']}),slot('non-holo-2','core',['common','uncommon','rare'],{excludeRarities:['Rare Holo']}),slot('holo','core',['rare'],{finish:'holo',requiredRarity:'Rare Holo'})]},
     'trick or trade 2024':{id:'trick_or_trade_3',cardCount:3,price:250,rateFamily:'special-flexible',slots:[slot('non-holo-1','core',['common','uncommon','rare'],{excludeRarities:['Rare Holo']}),slot('non-holo-2','core',['common','uncommon','rare'],{excludeRarities:['Rare Holo']}),slot('holo','core',['rare'],{finish:'holo',requiredRarity:'Rare Holo'})]},
@@ -424,6 +425,7 @@
     }
     if((descriptor.replacements||[]).some(r=>r.family==='lucky-hit'))return ['secret','special-illustration','illustration','ultra','double-rare','historic-chase'];
     const family=rateFamilyOverride(set,resolve(set,source).rateFamily);
+    if(descriptor.id==='pop-mixed')return [weighted([['common',.60],['uncommon',.35],['rare',.05]],random)];
     if(descriptor.allowedClasses.length===1)return descriptor.allowedClasses.slice();
     if((descriptor.finish==='reverse-holo'||descriptor.finish==='reverse-or-holo')&&!descriptor.rareOrHigher){
       if(family==='sv-standard'||family==='sv-high-density'){

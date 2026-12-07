@@ -28328,6 +28328,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(target&&ctx.attacker?.cardId==='SNAP99-126'&&!abilitiesSuppressed(ctx.state,ctx.side,ctx.attacker,ctx.cardById)){damage=0;pending.push({...e,targetUid:target.uid});}
         pending.push({type:'discardEnergyCard',target:'self',amount:'all'});return;
       }
+      if(e.type==='discardEnergy'&&e.pop1RequiredBasic){if(totalEnergy(ctx.attacker?.energy||{})<2){damage=0;attackDoesNothing=true;pending.length=0;return;}pending.push(e);return;}
       if(e.type==='damageRule'){damageRules={...damageRules,...e};return;}
       // Undaunted: both heads of Doduo and heads-only Fly must decide
       // damage before matchup, not undo damage after it has landed.
