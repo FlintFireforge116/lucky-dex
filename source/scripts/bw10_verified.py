@@ -58,7 +58,7 @@ ABILITY={
  'Mental Shroud':{'type':'passive','effect':R('mentalShroud')},
  'Toolbox':{'type':'passive','effect':R('toolbox')},
  'Badge of Discipline':{'type':'passive','effect':R('badgeDiscipline')},
- 'Stellar Guidance':{'type':'triggered','event':'benched','fromHandOnly':True,'effect':R('stellarGuidance')},
+ 'Stellar Guidance':{'type':'triggered','event':'benched','fromHandOnly':True,'effect':E('searchChosen',source='deck',amount=1,filter={'kind':'trainer','trainerType':'Supporter'},optional=True)},
  'Breakwing':{'type':'triggered','event':'evolved','fromHandOnly':True,'effect':R('breakwing')},
  'Plasma Transfer':{'type':'activated','effect':R('plasmaTransfer'),'oncePerTurn':False},
  'Propagation':{'type':'passive','effect':R('propagation')},
