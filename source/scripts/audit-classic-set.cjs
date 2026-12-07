@@ -230,6 +230,9 @@ function runSmokes(cards,{data,core,opponents}){
     const fixtureCard=sourceCard&&(card.setId==='me2pt5'||card.setId==='mep'||/^tot202[234]$/.test(card.setId)||(card.setId==='svp'&&['sv10','zsv10pt5','rsv10pt5'].includes(sourceCard.setId)))?sourceCard:card;
     if(fixtureCard.kind==='trainer'){
       s.sides[side].hand=[{cardId:card.id,uid:'auditor-trainer'}];
+      if(card.id==='base5-76')s.sides[side].hand.push({cardId:'base5-50',uid:'audit-imposter-payment'});
+      if(['base5-16','base5-72'].includes(card.id))s.sides[side==='player'?'opponent':'player'].hand.push({cardId:'base5-73',uid:'audit-sneak-trainer'});
+      if(card.id==='base5-77'){s.sides[side].discard.push({cardId:'base5-50',uid:'audit-garbage-pokemon'});s.sides[side].energyDiscard={Fire:2};}
       // Ultra Ball requires two other cards as payment, plus a searchable Pokémon.
       if(card.id==='me55-128'){const own=s.sides[side];own.hand.push({cardId:'me55-23',uid:'audit-me55-ball-pay1'},{cardId:'me55-24',uid:'audit-me55-ball-pay2'});own.deck.unshift({cardId:'me55-53',uid:'audit-me55-ball-target'});}
       // Healing Items are legal only when there is a damaged recipient.
@@ -534,6 +537,7 @@ function runSmokes(cards,{data,core,opponents}){
       s.sides[side].active.energy={Grass:2,Colorless:1};
       s.sides[side].bench[0].energy={Water:2};
     }
+    if(card.id==='base5-47'&&ix===1)s.sides[side].deck.unshift({cardId:'base1-6',uid:'audit-rapid-evolution'});
     const actions=core.legalActions(s,side);
     const action=actions.find(a=>card.kind==='trainer'?a.type==='trainer'&&a.cardId===card.id:a.type==='attack'&&a.attackIndex===ix&&(!a.attackCardId||a.attackCardId===card.id));
     if(!action){result.skipped++;result.skippedDetails.push({cardId:card.id,side,action:actionName});continue;}

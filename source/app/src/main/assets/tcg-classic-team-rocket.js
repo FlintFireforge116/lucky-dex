@@ -69,6 +69,8 @@ const noop={type:'noop'};
 const status=kind=>({type:'status',target:'opponentActive',status:kind});
 const coin=(heads,tails)=>({type:'coinFlip',heads,tails});
 const fxByKey={
+ dragOff:{type:'sequence',effects:[{type:'attackRequirement',condition:{type:'benchAtLeast',side:'opponent',amount:1}},{type:'neoRule',rule:'skyridge:dragOff'}]},
+ rapidEvolution:{type:'neoRule',rule:'base5:rapidEvolution'},
  teleport:{type:'neoRule',rule:'ex9:29:1'},
  benchManipulation:{type:'sequence',effects:[{type:'coinDamageByPokemon',side:'opponent',benchOnly:true,tails:true,amount:20,mode:'replace'},{type:'damageRule',ignoreWeakness:true,ignoreResistance:true}]},
  magneticLines:{type:'neoRule',rule:'skyridge:moveOpposingEnergy'},
@@ -169,6 +171,7 @@ const powerText={
  66:['Trickery','Once per turn, exchange a Prize with the top card of your deck.']
 };
 const powerEffect={
+ 39:{type:'sequence',effects:[{type:'discardChosenHand',side:'self',amount:1,required:true},{type:'draw',amount:1}]},
  5:{type:'neoRule',rule:'legendary:summonMinions'},
  12:{type:'neoRule',rule:'legendary:reelIn'},
  33:{type:'searchChosen',source:'deck',amount:1,filter:{kind:'pokemon',stage:['Stage 1','Stage 2']}},
@@ -206,6 +209,10 @@ for(let n=1;n<=83;n++){
  const isTrainer=[15,16,73,74,75,76,77,78,79].includes(actual),isSpecial=[17,81,82].includes(actual);
  let card;
  if(isTrainer||isSpecial){const [name,text]=TRAINERS[actual];let effect=null;let reasons=['Printed Trainer or Special Energy mechanic requires engine integration'];
+  if(actual===16){effect={type:'neoRule',rule:'base5:sneakAttack'};reasons=[];}
+  if(actual===76){effect={type:'sequence',effects:[{type:'discardChosenHand',side:'self',amount:1,required:true},{type:'handShuffle',side:'opponent',draw:4}]};reasons=[];}
+  if(actual===77){effect={type:'sm7Rule',rule:'sm9Recycle',amount:3,filter:{classicRecoverable:true},optional:true};reasons=[];}
+  if(actual===75){effect={type:'neoRule',rule:'base5:digger'};reasons=[];}
   if(actual===15){effect={type:'neoRule',rule:'cel25c:revealPrizes'};reasons=[];}
   if(actual===17){effect={type:'specialEnergy',provides:{Miracle:1}};reasons=[];}
   if(actual===79){effect={type:'coinFlip',heads:status('sleep')};reasons=fx?.supportsEffect?.(effect)?[]:['Sleep! coin-flip effect not supported'];}

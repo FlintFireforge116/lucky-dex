@@ -7505,3 +7505,6 @@ Five unique numbered prints, mixed-set only, Promo Vault. Preserve full printed 
 
 === v0.69.1072 — Classic recovery stage 1 ===
 Re-enable only tested effects; Energy Search uses existing hybrid search coin gate, Rainbow Energy provides one flexible unit and puts 10 damage on hand attachment. Original Here Comes Team Rocket! is an Item, not a Supporter.
+
+=== v0.69.1073 — Classic recovery stage 2 ===
+Team Rocket recovery uses exact printed targets, mandatory Drag Off bench, chosen named evolution, alternating Digger flips and discard-only recovery.

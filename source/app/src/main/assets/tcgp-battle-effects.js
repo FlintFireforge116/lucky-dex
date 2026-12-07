@@ -16082,6 +16082,21 @@
   }
   function dppHasBody(p,ctx){return !!p&&upgradeAbilities(p,ctx.cardById).some(a=>a.printedPowerType==='body');}
   function neoRule(e,ctx){
+    if(e.rule==='base5:sneakAttack'){
+      const foe=other(ctx),filter={kind:'trainer'};
+      if(!ctx.resolvingChoice){applyEffect({type:'revealHand',side:'opponent'},ctx);if(foe.hand.some(r=>matchesFilter(ctx.cardById(r.cardId),filter)))ctx.requestChoice?.({kind:'opponentHandCard',side:'self',filter,effect:e});return;}
+      const i=ctx.action?.choiceHandIndex,ref=foe.hand[i];if(ref&&matchesFilter(ctx.cardById(ref.cardId),filter)){foe.deck.push(...foe.hand.splice(i,1));ctx.shuffle?.(ctx.state,foe.deck);}return;
+    }
+    if(e.rule==='base5:rapidEvolution'){
+      const ss=own(ctx),slot=ctx.attacker,eligible=ref=>{const c=ctx.cardById(ref?.cardId);return c?.battleEnabled&&c.evolvesFrom==='Magikarp'&&['Gyarados','Dark Gyarados'].includes(c.name)&&ctx.canPutInPlay?.(ss,ref)!==false;};
+      if(!slot||ctx.cardById(slot.cardId)?.name!=='Magikarp')return;
+      if(!ctx.resolvingChoice){const allowed=ss.deck.filter(eligible).map(r=>r.uid);if(allowed.length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:allowed,optional:true,effect:e});else ctx.shuffle?.(ctx.state,ss.deck);return;}
+      const i=ctx.action?.choiceDeckIndex,ref=ss.deck[i];if(!ctx.action?.choiceSkip&&eligible(ref)){ss.deck.splice(i,1);clearTemporaryEffects(ctx.state,slot,true);slot.cardId=ref.cardId;slot.stack.push(ref.cardId);slot.evolvedOnTurn=ctx.state.turnNumber;slot.playedOnSideTurn=ss.turnCount;ctx.state.log.push({type:'evolve',side:ctx.side,cardId:ref.cardId,fromDeck:true});ctx.onEvolved?.(slot);}ctx.shuffle?.(ctx.state,ss.deck);return;
+    }
+    if(e.rule==='base5:digger'){
+      let side=ctx.side;for(let n=0;n<256;n++){const heads=coin(ctx);ctx.state.log.push({type:'coin',side,reason:'Digger',heads,results:[heads]});if(!heads){const slot=ctx.state.sides[side].active;if(slot)slot.damage=Number(slot.damage||0)+10;return;}side=side==='player'?'opponent':'player';}return;
+    }
+
     if(e.rule==='pop9:typeShift'){const actor=ctx.attacker;if(actor)actor.typeOverride={type:'Psychic',expiresTurn:ctx.state.turnNumber};return;}
     if(e.rule==='pop9:dive'){
       const us=own(ctx),count=Math.min(7,us.deck.length);

@@ -1862,6 +1862,7 @@
       if(state.format==='classic'&&card.id==='SNAP99-zero-one'&&s.deck.length<2)return;
       if(state.format==='classic'&&card.id==='sm5-120'&&(!s.active||!effects.effectiveTypes(state,side,s.active,data.cardById).some(t=>t==='Water'||t==='Metal')))return; // Cyrus Prism: printed Active requirement, human and CPU.
       if(state.format==='classic'&&card.setId==='sv6pt5'&&card.name==='Cassiopeia'&&(s.hand.length!==1||!s.deck.length))return;
+      if(state.format==='classic'&&card.id==='base5-76'&&s.hand.length<2)return; // Imposter Oak's Revenge requires another card.
       if(state.format==='classic'&&card.id==='pl2-89'&&s.hand.length<2)return; // Bebe must return a second card.
       if(state.format==='classic'&&['hgss4-85','hgss4-89'].includes(card.id)&&s.prizes.length<=foe.prizes.length)return;
       if(state.format==='classic'&&card.id==='hgss4-87'&&
