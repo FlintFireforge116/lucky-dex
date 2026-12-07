@@ -41,7 +41,7 @@ A={
 ('89','Growl'):R('growl'),('90','Signs of Evolution'):R('signsOfEvolution'),
 ('91','Dual Draw'):R('dualDraw'),('92','Powerful Vision'):R('powerfulVision'),
 ('92','Fly'):R('fly'),('93','Max Milk'):R('maxMilk'),
-('94','Imittack'):R('imittack'),('97','Strong Breeze'):E('shuffleIntoDeck',target='opponentActive'),
+('94','Imittack'):E('copyAttack',source='opponentActive',requiresCopiedCost=True,det1Copy=True),('97','Strong Breeze'):E('shuffleIntoDeck',target='opponentActive'),
 ('98','Windfall'):R('windfall'),('98','Jet Blast'):R('jetBlast'),
 ('109','Heat Boiler'):R('heatBoiler'),('109','Dynamite Press'):R('dynamitePress'),
 ('110','Raiden Knuckle'):R('raidenKnuckle'),('110','Thunderous Noise'):R('thunderousNoise'),
@@ -77,7 +77,6 @@ TRAINERS={
 }
 GATE={
  # These mechanics need nonstandard source-zone UI / cross-turn exclusions.
- '94':'Imittack must present target attack choice and recursively execute its actual effect with copied energy requirements.',
 }
 
 def attack(row,a):

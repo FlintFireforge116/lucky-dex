@@ -164,7 +164,7 @@
     const copied=copiedAttackOption(action,state,side);if(!copied)return null;
     const outcome=copied.damage==='0'||!copied.damage?'EFFECT ONLY':`${copied.damage} DMG`;
     const description=copied.text?` · ${copied.text}`:'';
-    const nested=action.copiedEffectSelection&&['Copy Anything','Apex Dragon','Secret Attack'].includes(copied.originalName)?JSON.parse(action.copiedEffectSelection):null;
+    const nested=action.copiedEffectSelection&&['Copy Anything','Apex Dragon','Secret Attack','Imittack'].includes(copied.originalName)?JSON.parse(action.copiedEffectSelection):null;
     const suffix=nested?(action.choiceLabel||nested.choiceLabel||(nested.choiceTarget==='bench'?'Target Bench '+(Number(nested.choiceBenchIndex)+1):nested.choiceTarget==='active'?'Target Active':nested.effectSelection||nested.choiceCardId||'')):'';
     return `${copied.originalName} → COPY ${copied.source.name}: ${copied.attack.name} (${outcome})${description}${suffix?' · '+suffix:''}`;
   }

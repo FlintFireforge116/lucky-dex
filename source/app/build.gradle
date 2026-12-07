@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8103
-        versionName '0.69.1103'
+        versionCode 8104
+        versionName '0.69.1104'
     }
 
     signingConfigs {
@@ -525,7 +525,7 @@ tasks.register('generateBW9ForApk', Exec) {
 tasks.register('auditBW9ForApk', Exec) {
     dependsOn tasks.named('generateBW9ForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v07314-plasma-freeze.test.cjs', 'tests/v07315-plasma-freeze-checklist.test.cjs', 'tests/v08103-plasma-freeze-recovery.test.cjs'
+    commandLine 'node', '--test', 'tests/v07314-plasma-freeze.test.cjs', 'tests/v07315-plasma-freeze-checklist.test.cjs', 'tests/v08103-plasma-freeze-recovery.test.cjs', 'tests/v08104-plasma-freeze-complete.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditBW9ForApk')

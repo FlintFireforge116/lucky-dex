@@ -16,7 +16,7 @@ test('BW9 exact pinned catalogue, attack and ability print conservation, explici
  const source=JSON.parse(fs.readFileSync(path.join(root,'data/classic/bw9-print-compact.json'),'utf8'));
  assert.equal(source.length,122);assert.equal(set.CARDS.length,122);
  assert.deepEqual(set.CARDS.map(c=>c.number),Array.from({length:122},(_,i)=>String(i+1)));
- assert.equal(set.coverage().battleEnabled,121);assert.deepEqual(set.coverage().gated,['bw9-94']);
+ assert.equal(set.coverage().battleEnabled,122);assert.deepEqual(set.coverage().gated,[]);
  for(let i=0;i<122;i++){const card=set.CARDS[i];assert.equal(card.name,source[i][1]);assert.strictEqual(data.cardById(card.id),card);assert.equal((card.attacks||[]).length,source[i][7].length);assert.equal((card.abilities||[]).length,source[i][8].length);assert.equal(card.deckEligible,card.battleEnabled);if(card.battleEnabled)for(const a of card.attacks||[])assert.notEqual(a.effect.type,'unsupported');}
  assert.equal(source.reduce((n,x)=>n+x[7].length,0),175);
  assert.equal(source.reduce((n,x)=>n+x[8].length,0),17);

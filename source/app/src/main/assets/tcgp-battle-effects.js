@@ -34009,7 +34009,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return [...own,...(prior?.abilities||[])];
   }
   function swsh8MysteriousNest(state,side,slot,cardById){return state?.format==='classic'&&effectiveTypes(state,side,slot,cardById).includes('Colorless')&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>['swsh8-207','swsh12pt5gg-GG23'].includes(p.cardId)&&!abilitiesSuppressed(state,w,p,cardById)));}
-  function effectiveTypes(state,side,slot,cardById){
+  function effectiveTypes(state,side,slot,cardById,colorChangeSeen=new Set()){
     const card=cardById(slot?.cardId),printed=card?.breakEvolution?(previousUpgradeCard(slot,cardById)||card):card,
       out=new Set(['SNAPFLORIO-049','SNAPFLORIO-072'].includes(printed?.id)?[printed.subtype].filter(Boolean):printed?.types?.length?printed.types:[printed?.subtype].filter(Boolean));
     if(state?.format==='classic'&&slot?.wpColoring)return [slot.wpColoring];
@@ -34041,7 +34041,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     }
     if(state?.format==='classic'&&slot.cardId==='sm7-122'&&activeSpecialEnergy(state,slot,cardById).some(ref=>cardById(ref.cardId)?.name==='Unit Energy LightningPsychicMetal'))return ['Lightning','Psychic','Metal'];
     if(['pl4-94','pl4-95','pl4-96'].includes(card?.reprintOf||card?.id)&&slot.stack?.length>1){const previous=cardById(slot.stack[slot.stack.length-2]);if(previous?.name==='Arceus')return previous.types?.slice()||[previous.subtype];}
-    if(card?.id==='bw9-94'&&state.sides?.[side]?.active===slot){const opponent=state.sides[side==='player'?'opponent':'player']?.active;return opponent?effectiveTypes(state,side==='player'?'opponent':'player',opponent,cardById):[...out];}
+    if(card?.id==='bw9-94'&&state.sides?.[side]?.active===slot){const foeSide=side==='player'?'opponent':'player',opponent=state.sides[foeSide]?.active;if(!opponent||colorChangeSeen.has(slot))return [...out];return effectiveTypes(state,foeSide,opponent,cardById,new Set([...colorChangeSeen,slot]));}
     if(card?.id==='pl2-67')return ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless'];
     if(card?.id==='ex2-18'){const types=Object.entries(slot.energy||{}).filter(([,n])=>Number(n)>0).map(([t])=>t);if(types.length)return types;}
     if(card?.id==='ex12-10'&&slot.ex12MewTypes?.expiresTurn===state.turnNumber)return slot.ex12MewTypes.types.slice();

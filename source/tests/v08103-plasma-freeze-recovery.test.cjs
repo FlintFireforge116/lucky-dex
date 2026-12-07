@@ -46,4 +46,4 @@ for(const side of ['player','opponent']){
  });
  test(side+' Six Feet Under not offered under Hex Maniac',()=>{const x=scene(side,'bw9-56');x.s.xy7HexManiacUntil=x.s.turnNumber;assert.ok(!core.legalActions(x.s,side).some(z=>z.type==='ability'&&z.cardId==='bw9-56'));});
 }
-test('Plasma Freeze recovery enables exactly Exeggcute and Cofagrigus, Kecleon remains gated',()=>{const set=require('../app/src/main/assets/tcg-classic-plasma-freeze');assert.equal(set.coverage().battleEnabled,121);assert.deepEqual(set.coverage().gated,['bw9-94']);for(const id of ['bw9-4','bw9-56'])assert.ok(data.cardById(id).deckEligible);});
+test('Plasma Freeze recovery retains enabled Exeggcute and Cofagrigus',()=>{const set=require('../app/src/main/assets/tcg-classic-plasma-freeze');for(const id of ['bw9-4','bw9-56'])assert.ok(data.cardById(id).deckEligible);});

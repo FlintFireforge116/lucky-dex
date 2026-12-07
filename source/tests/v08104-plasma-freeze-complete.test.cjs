@@ -1,0 +1,29 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core'),fx=require('../app/src/main/assets/tcgp-battle-effects'),O=require('../app/src/main/assets/tcg-classic-opponents'),B=require('../app/src/main/assets/tcg-classic-deck-builder');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const types=Object.keys(codes).filter(t=>!['Dragon','Colorless'].includes(t));
+const ref=(cardId,uid)=>({cardId,uid});
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+function scene(side,id){
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:types,opponentEnergyTypes:types});
+ s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?id:'sv10-104',who+'a');b.active.energy={};b.bench=[slot('sv10-104',who+'b',0),slot('sv10-104',who+'c',1)];b.hand=[];b.discard=[];b.energySupply=[];b.energyDiscard={};b.deck=Array.from({length:10},(_,i)=>ref('sv1-30',who+'d'+i));}
+ return {s,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
+const choose=(x,side,part)=>act(x.s,side,a=>a.type==='effectChoice'&&a.choiceLabel?.includes(part));
+const typesOf=(x,side,p=x.us.active)=>fx.effectiveTypes(x.s,side,p,data.cardById);
+const copy=(x,side,id,index)=>act(x.s,side,a=>a.type==='attack'&&a.choiceCardId===id&&a.choiceAttackIndex===index);
+for(const side of ['player','opponent']){
+ test(side+' Color Change follows opposing Active only and suppression restores Colorless',()=>{const x=scene(side,'bw9-94');x.them.active=slot('bw9-1','grass');x.us.bench[0]=slot('bw9-94','benched',0);assert.deepEqual(typesOf(x,side),['Grass']);assert.deepEqual(typesOf(x,side,x.us.bench[0]),['Colorless']);x.them.active=slot('det1-12','psychic');assert.deepEqual(typesOf(x,side),['Psychic']);x.s.xy7HexManiacUntil=x.s.turnNumber;assert.deepEqual(typesOf(x,side),['Colorless']);delete x.s.xy7HexManiacUntil;x.us.active.conditions={confusion:true};assert.deepEqual(typesOf(x,side),['Psychic']);});
+ test(side+' opposing Kecleon mirror has a stable type and copied Imittack terminates',()=>{const x=scene(side,'bw9-94');x.them.active=slot('bw9-94','mirror');x.us.active.energy={Colorless:1};assert.deepEqual(typesOf(x,side),['Colorless']);assert.deepEqual(typesOf(x,side==='player'?'opponent':'player',x.them.active),['Colorless']);copy(x,side,'bw9-94',0);finish(x.s);assert.equal(x.them.active.damage,0);});
+ test(side+' Imittack offers only opposing Active attacks, insufficient typed cost does nothing',()=>{const x=scene(side,'bw9-94');x.them.active=slot('det1-12','mewtwo');x.them.bench[0]=slot('bw9-84','kingdra',0);x.us.active.energy={Colorless:3};const attacks=core.legalActions(x.s,side).filter(a=>a.type==='attack');assert.deepEqual([...new Set(attacks.map(a=>a.choiceCardId))],['det1-12']);assert.ok(attacks.some(a=>a.choiceAttackIndex===1&&a.choiceLabel.includes('Insufficient Energy')));copy(x,side,'det1-12',1);finish(x.s);assert.equal(x.them.active.damage,0);assert.equal(x.us.active.energy.Colorless,3);});
+ test(side+' Imittack uses own energy and executes copied typed discard',()=>{const x=scene(side,'bw9-94');x.them.active=slot('det1-12','mewtwo');x.us.active.energy={Psychic:2,Fire:1};const target=x.them.active;copy(x,side,'det1-12',1);finish(x.s);assert.ok(target.damage>=130);assert.equal(x.us.active.energy.Psychic||0,0);assert.equal(x.us.energyDiscard.Psychic,2);assert.equal(x.us.active.energy.Fire,1);});
+ test(side+' Imittack preserves pre-damage staged payment for Lava Flow',()=>{const x=scene(side,'bw9-94');x.them.active=slot('sm8-44','magcargo');x.us.active.energy={Fire:2,Colorless:1};const target=x.them.active;copy(x,side,'sm8-44',0);assert.equal(x.s.pendingChoice.rule,'sm8LavaFlow');const pay=core.legalActions(x.s,side).find(a=>a.effectEnergyType==='Fire');assert.ok(pay);core.applyAction(x.s,side,pay);finish(x.s,a=>a.find(z=>z.choiceSkip));assert.ok(target.damage>=100);assert.ok(x.us.energyDiscard.Fire>=1);});
+ test(side+' Imittack can copy spread Hail without using opposing Energy',()=>{const x=scene(side,'bw9-94');x.them.active=slot('bw9-66','weavile');x.us.active.energy={Fire:1};const target=x.them.active,bench=x.them.bench.slice();copy(x,side,'bw9-66',0);finish(x.s);assert.equal(target.damage,10);assert.ok(bench.every(p=>p.damage===10));assert.equal(x.us.active.energy.Fire,1);});
+}
+test('Plasma Freeze complete — all 122 prints are battle-enabled',()=>{const set=require('../app/src/main/assets/tcg-classic-plasma-freeze');assert.equal(set.coverage().battleEnabled,122);assert.deepEqual(set.coverage().gated,[]);assert.ok(data.cardById('bw9-94').deckEligible);});
