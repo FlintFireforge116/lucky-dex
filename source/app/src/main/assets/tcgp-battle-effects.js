@@ -16082,6 +16082,22 @@
   }
   function dppHasBody(p,ctx){return !!p&&upgradeAbilities(p,ctx.cardById).some(a=>a.printedPowerType==='body');}
   function neoRule(e,ctx){
+    if(e.rule==='pop9:typeShift'){const actor=ctx.attacker;if(actor)actor.typeOverride={type:'Psychic',expiresTurn:ctx.state.turnNumber};return;}
+    if(e.rule==='pop9:dive'){
+      const us=own(ctx),count=Math.min(7,us.deck.length);
+      if(!ctx.resolvingChoice){if(count)ctx.requestChoice?.({kind:'topDeckCard',side:'self',count,effect:e});return;}
+      const i=Number(ctx.action?.choiceDeckIndex);if(Number.isInteger(i)&&i>=0&&i<count){us.hand.push(...us.deck.splice(i,1));ctx.shuffle?.(ctx.state,us.deck);}return;
+    }
+    if(e.rule==='pop9:waterGlow'){
+      const foe=other(ctx);
+      if(!ctx.resolvingChoice){if(pokemonOn(foe).length)ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide:ctx.foeSide,includeActive:true,optional:false,effect:e});return;}
+      const target=selected(ctx,foe);if(!target||attackIsPrevented(ctx.state,ctx.foeSide,target,ctx.attacker,ctx.cardById))return;
+      const before=Number(target.damage||0);
+      if(target===foe.active){const amount=attackDamageWithState(ctx.state,ctx.side,ctx.attacker,ctx.foeSide,target,20,ctx.cardById);target.damage=before+Math.max(0,amount);}
+      else applyEffect({type:'benchDamage',side:'opponent',amount:20},{...ctx,action:{...ctx.action,effectTarget:'opponentBench',effectBenchIndex:target.benchSlot}});
+      const amount=Math.max(0,Number(target.damage||0)-before);if(amount)applyEffect({type:'heal',target:'self',amount},ctx);return;
+    }
+
     if(e.rule==='pop5:purpleRay'){
       if(ctx.resolvingChoice){if(ctx.action?.choiceSkip||Number(ctx.action?.choiceOption)!==0)return;for(const target of ['self','opponentActive'])applyEffect({type:'status',target,status:'confusion'},{...ctx,attacker:own(ctx).active});return;}
       ctx.requestChoice?.({kind:'option',side:'self',options:['Confuse both Active Pokémon'],optional:true,effect:e});return;
@@ -27982,6 +27998,18 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
     function visit(e){
+      if(e?.type==='neoRule'&&e.rule?.startsWith('pop9:')){
+        const rule=e.rule.slice(5),self=ctx.attacker,def=ctx.defender;
+        if(rule==='dragonRage'){const results=[coin(ctx),coin(ctx)];ctx.state.log.push({type:'coin',side:ctx.side,reason:'Dragon Rage',results,heads:results.filter(Boolean).length});if(!results.every(Boolean))damage=0;return;}
+        if(rule==='poltergeist'){damage+=10*other(ctx).hand.filter(r=>ctx.cardById(r.cardId)?.kind==='trainer').length;pending.push({type:'revealHand',side:'opponent'});return;}
+        if(rule==='distortedWave'){if(def&&!healingIsBlocked(ctx.state,def,ctx.cardById))def.damage=Math.max(0,Number(def.damage||0)-legendaryHealAmount(ctx.state,def,ctx.cardById,20));return;}
+        if(rule==='waterSport'){const count=s=>totalEnergy(s?.energy||{})+(s?.specialEnergy||[]).length;if(count(self)<count(def))damage+=10;return;}
+        if(rule==='partner'||rule==='evolved'){
+          const ok=rule==='partner'?pokemonOn(own(ctx)).some(p=>ctx.cardById(p.cardId)?.name===e.partner):Number(self?.evolvedOnTurn)===Number(ctx.state.turnNumber)&&ctx.cardById(self?.stack?.at(-2))?.name===e.fromName;
+          if(ok){damage+=Number(e.bonus||0);if(e.after)visit(e.after);}return;
+        }
+        pending.push(e);return;
+      }
       if(e?.type==='neoRule'&&e.rule==='pop5:aerowing'){if(ctx.action?.effectSelection==='flip'){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Aerowing'});damage=heads?60:0;}return;}
       if(e?.type==='neoRule'&&e.rule==='pop5:heavyMetal'){const n=Number(ctx.attacker.energy?.Metal||0)+(ctx.attacker.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Metal',ctx.attacker,ctx.cardById,ctx.state)).length;const results=Array.from({length:n},()=>coin(ctx));ctx.state.log.push({type:'coin',side:ctx.side,heads:results.filter(Boolean).length,results});damage+=20*results.filter(Boolean).length;return;}
       if(!e)return;assertEffect(e);if(me4PureCounterMove(e)&&me4CounterMoveBlocked(ctx)){ctx.state.log.push({type:'me4WatchfulEye',side:ctx.side});return;}if(ctx.ignoreUseCosts&&e.useCost)return;if(e.type==='attackDamageGate'){if(!conditionMatches(e.condition,ctx))damage=0;return;}if(e.type==='attackRequirement'){if(!conditionMatches(e.condition,ctx)){damage=0;attackDoesNothing=true;pending.length=0;}return;}if(!conditionMatches(e.condition,ctx))return;

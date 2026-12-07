@@ -7484,3 +7484,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1065 — POP Series 8 ===
 17 numbered prints; mixed only; two-card boosters; shared engine effects and existing historical Trainer adaptations.
+
+=== v0.69.1066 — POP Series 9 ===
+17 numbered prints; all nine POP collections registered. Mixed only; two-card boosters. Partner attacks check named Pokémon in play.
