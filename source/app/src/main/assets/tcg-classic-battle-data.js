@@ -2493,6 +2493,7 @@ function validateDeck(ids,options){
  }
  for(const [name,count] of byName){if(count>4&&!['Arceus','Arceus LV.X'].includes(name))errors.push(`${name} exceeds the four-copy limit across all prints (${count}).`);if(name.startsWith('Shining ')&&count>1)errors.push(`${name} is limited to one card per deck.`);if(name==='Miracle Energy'&&count>1)errors.push('Miracle Energy is limited to one copy per deck.');if(count>1&&deck.some(id=>{const c=cardById(id);return c?.prismStar&&classicCardName(c.name)===name;}))errors.push(`${name} is a Prism Star card: only one copy across all prints.`);}
  for(const [id,count] of byId){const c=cardById(id);if(c?.pokemonVUnion&&count>1)errors.push(`${c.name}: physical piece ${c.number} may only appear once.`);}
+ if(deck.some(id=>['neo3-39','neo3-40','neo3-58'].includes(id))&&deck.filter(id=>{const c=cardById(id);return c?.kind==='pokemon'&&c.stage==='Basic'&&c.name.includes('Unown');}).length>4)errors.push('Neo Revelation Unown limit: at most four Basic Unown cards across all letters.');
  if(deck.filter(id=>cardById(id)?.aceSpec).length>1)errors.push('Only one ACE SPEC card is permitted per Classic deck, across all prints.');
  if(deck.filter(id=>cardById(id)?.radiant).length>1)errors.push('Only one Radiant Pokémon is permitted per Classic deck, across all prints.');
  if(deck.filter(id=>cardById(id)?.pokemonStar).length>1)errors.push('Only one Pokémon ★ is permitted per Classic deck.');

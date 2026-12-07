@@ -98,7 +98,10 @@ set(38,1,{type:'neoRule',rule:'revelation:overheadToss'});
 set(42,1,{type:'neoRule',rule:'revelation:negativeIon'});
 set(5,0,{type:'neoRule',rule:'revelation:present'});
 set(7,2,gate());
+set(9,0,{type:'neoRule',rule:'revelation:evolutionarySpore'});
 set(9,1,noop);
+set(39,0,noop);
+set(40,0,noop);
 set(7,0,{type:'neoRule',rule:'revelation:stoke'});
 set(7,1,coin({type:'selectedDamage',target:'opponentPokemon',amount:40,ignoreWeakness:true,ignoreResistance:true}));
 set(11,0,seq(status('sleep'),{type:'neoRule',rule:'revelation:nightEyes'}));
@@ -164,7 +167,7 @@ set(66,1,{type:'neoRule',rule:'revelation:dragonBond'});
 // More intricate rules require a dedicated engine implementation, not a no-op.
 const PLAIN=new Set('9:1 28:0 43:0 44:0 47:1 48:0 52:0 53:0 55:0 56:0 57:0 59:0'.split(' '));
 const POWER_NAMES={2:'Softboiled',3:'Time Travel',6:'Howl',10:'Electromagnetic Power',12:'Energy Converter',13:'Lightning Burst',14:'Crystal Body',15:'Prehistoric Memory',17:'Legendary Body',22:'Legendary Body',26:'Mimic',27:'Legendary Body',32:'Submerge',33:'Magma Pool',35:'Allergic Pollen',39:'[Bear]',40:'[Yield]',51:'Hard Shell',58:'[Keep]'};
-const POWER_IMPLEMENTED=new Set([2,13,14,32,51]);
+const POWER_IMPLEMENTED=new Set([2,13,14,32,39,40,51]);
 const POWER_MODE={2:'triggered',3:'passive',6:'triggered',10:'activated',12:'activated',13:'triggered',14:'passive',15:'passive',17:'passive',22:'passive',26:'passive',27:'passive',32:'activated',33:'passive',35:'passive',39:'activated',40:'activated',51:'passive',58:'passive'};
 const TRAINER_TEXT={
 60:'Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.',
@@ -175,6 +178,7 @@ const TRAINER_TEXT={
 const TRAINER_EFFECTS={
 60:{type:'neoRule',rule:'ex3:balloonBerry'},
 61:{type:'stadiumAction',effect:coin({type:'healSelf',amount:20})},
+62:{type:'neoRule',rule:'revelation:breederFields'},
 63:{type:'modifier',stat:'maxHp',amount:20,scope:'both',duration:'whileInPlay',filter:{nameContains:'Dark'}},
 64:{type:'neoRule',rule:'revelation:oldRod'}
 };
@@ -259,8 +263,8 @@ const POWER_TEXT={
   32:`Once a turn, Lanturn can become Water type until your turn ends. Disabled by status conditions.`,
   33:`When Active Magcargo moves to the Bench, transfer one attached Fire Energy to your new Active Pokémon.`,
   35:`While Parasect is in play, attacks and Pokémon Powers cannot affect cards in either player's discard pile. Disabled by status conditions.`,
-  39:`Once per turn, move one damage counter from another Unown you own onto Unown [B], provided it has more than 10 HP remaining.`,
-  40:`Once per turn, flip a coin. On heads, fetch one Psychic Energy from the supply and attach it to one of your Unown.`,
+  39:`Once per turn, move one damage counter from another Unown you own onto Unown [B], provided Unown [B] has more than 10 HP remaining. Works even during Sleep, Confusion or Paralysis.`,
+  40:`Once per turn, flip a coin. On heads, fetch one Psychic Energy from the supply and attach it to one of your Unown. Works even during Sleep, Confusion or Paralysis.`,
   51:`Whenever Shuckle takes 40 or less attack damage after Weakness/Resistance, reduce that damage to 10. Disabled by status conditions.`,
   58:`Opposing attacks, Pokémon Powers and Trainers cannot discard Energy from your Pokémon with Unown in their names.`
 };
@@ -285,7 +289,7 @@ const CARDS=DATA.map(line=>{
   return {name:title,cost,damage,damageText:variable?printed:null,effect:effect||null,text:ATTACK_TEXT[n]?.[i]||'',unimplemented:!Object.prototype.hasOwnProperty.call(ATTACK,n+':'+i)||!effectSupported(effect)};
  });
  // Retain printed Power identity even if the bespoke effect is not yet executable.
- const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:n===14?{printedPowerType:'power',disabledByStatus:true}:{})}]:[];
+ const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:n===14?{printedPowerType:'power',disabledByStatus:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
  const reasons=[];
  if(kind==='pokemon'){
    for(const atk of attacks)if(atk.unimplemented)reasons.push('Printed '+atk.name+' effect needs engine support');

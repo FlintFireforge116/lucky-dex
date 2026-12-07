@@ -16095,6 +16095,51 @@
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
   function neoRule(e,ctx){
+    if(e.rule==='revelation:bear'||e.rule==='revelation:yield'){
+      const ss=own(ctx),a=ctx.attacker,unown=p=>/^Unown(?: \[|$)/.test(ctx.cardById(p?.cardId)?.name||''),bear=e.rule.endsWith('bear');
+      const pool=pokemonOn(ss).filter(p=>unown(p)&&(bear?p!==a&&Number(p.damage||0)>=10:!p.gymEnergyLock&&!primevalLocked(ctx,p)));
+      if(bear&&(!a||((ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)<=10)))return;
+      if(ctx.resolvingChoice){const p=selected(ctx,ss);if(ctx.action?.choiceSkip||!pool.includes(p))return;
+        if(bear){p.damage-=10;a.damage=Number(a.damage||0)+10;return;}
+        const i=ss.deck.findIndex(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Psychic');
+        if(i>=0){ss.deck.splice(i,1);p.energy.Psychic=Number(p.energy.Psychic||0)+1;ctx.onEnergyAttached?.(p,'Psychic',1,{fromHand:false});ctx.shuffle?.(ctx.state,ss.deck);}
+        else neoSupplyAttach({...ctx,basicEnergyDeckSearch:false},ss,p,'Psychic',1);return;
+      }
+      if(!pool.length)return;
+      if(!bear){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Yield'});if(!heads)return;if(!ss.energySupply?.includes('Psychic')&&!ss.deck.some(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Psychic'))return;}
+      ctx.requestChoice?.({kind:'pokemon',side:'self',allowedUids:pool.map(p=>p.uid),effect:e,prompt:bear?'Bear — move one damage counter':'Yield — attach Psychic Energy'});return;
+    }
+    if(e.rule==='revelation:evolutionarySpore'||e.rule==='revelation:breederFields'){
+      const ss=own(ctx),spore=e.rule.endsWith('evolutionarySpore'),used=e.used||[],card=p=>ctx.cardById(p?.cardId),board=pokemonOn(ss);
+      const candidates=p=>ss.deck.filter(r=>{const c=card(r);return c?.kind==='pokemon'&&c.battleEnabled&&c.evolvesFrom===card(p)?.name&&ctx.canPutInPlay?.(ss,r)!==false;});
+      const eligible=board.filter(p=>!used.includes(p.uid)&&(spore?['Hoppip','Skiploom'].includes(card(p)?.name):card(p)?.kind==='pokemon'&&!card(p)?.baby)&&candidates(p).length);
+      const fresh={...ctx,resolvingChoice:false,action:{}};
+      const next=ids=>neoRule({...e,stage:null,targetUid:null,used:ids},fresh);
+      const finish=()=>ctx.shuffle?.(ctx.state,ss.deck);
+      const breederSearch=ids=>neoRule({...e,stage:'breederSearch',remaining:ids},fresh);
+      if(!spore&&e.stage==='breederSearch'){
+        const [uid,...rest]=e.remaining||[];if(!uid){finish();return;}
+        const p=board.find(x=>x.uid===uid);if(!p){breederSearch(rest);return;}
+        const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Pokémon Breeder Fields'});
+        if(heads&&candidates(p).length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates(p).map(r=>r.uid),optional:true,effect:{...e,stage:'breederCard',targetUid:uid,remaining:rest},prompt:'Find the matching Evolution'});
+        else breederSearch(rest);return;
+      }
+      if(!spore&&e.stage==='breederCard'&&ctx.resolvingChoice){const p=board.find(x=>x.uid===e.targetUid),i=Number(ctx.action?.choiceDeckIndex),ref=ss.deck[i];if(!ctx.action?.choiceSkip&&p&&candidates(p).includes(ref))ss.hand.push(...ss.deck.splice(i,1));breederSearch(e.remaining);return;}
+      if(ctx.resolvingChoice&&e.stage==='card'){
+        const p=board.find(x=>x.uid===e.targetUid),i=Number(ctx.action?.choiceDeckIndex),ref=ss.deck[i];
+        if(!ctx.action?.choiceSkip&&p&&candidates(p).includes(ref)){ss.deck.splice(i,1);
+          if(spore){clearTemporaryEffects(ctx.state,p,true);p.stack=[...(p.stack||[p.cardId]),ref.cardId];p.cardId=ref.cardId;p.evolvedOnTurn=ctx.state.turnNumber;p.playedOnSideTurn=ss.turnCount;p.evolvedOnSideTurn=ss.turnCount;ctx.state.log.push({type:'evolve',side:ctx.side,cardId:ref.cardId,fromDeck:true});ctx.onEvolved?.(p);}
+          else ss.hand.push(ref);
+        }next(used);return;
+      }
+      if(ctx.resolvingChoice){if(ctx.action?.choiceSkip){if(spore)finish();else breederSearch(used);return;}const p=selected(ctx,ss);if(!eligible.includes(p)){finish();return;}const ids=[...used,p.uid];
+        if(!spore){next(ids);return;}
+        ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates(p).map(r=>r.uid),optional:spore,effect:{...e,stage:'card',targetUid:p.uid,used:ids},prompt:spore?'Choose the matching Evolution':'Find the matching Evolution'});return;
+      }
+      if(!spore&&(used.length>=2||!eligible.length)){breederSearch(used);return;}
+      if(!eligible.length){finish();return;}
+      ctx.requestChoice?.({kind:'pokemon',side:'self',allowedUids:eligible.map(p=>p.uid),optional:spore||used.length>0,effect:{...e,stage:'target',used},prompt:spore?'Evolutionary Spore — choose a Hoppip or Skiploom':'Pokémon Breeder Fields — choose a Pokémon'});return;
+    }
     if(e.rule==='revelation:lightningburst')return; // Manual attachment trigger in core.
     if(e.rule==='revelation:auroraWave'){
       const results=[coin(ctx),coin(ctx)],heads=results.filter(Boolean).length;ctx.state.log.push({type:'coin',side:ctx.side,heads,results,reason:'Aurora Wave'});
@@ -31920,6 +31965,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:bear'){const a=ctx.attacker;return a&&(ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)>10&&pokemonOn(own(ctx)).some(p=>p!==a&&/^Unown(?: \[|$)/.test(ctx.cardById(p.cardId)?.name||'')&&Number(p.damage||0)>=10)?[{}]:[];}
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:yield')return own(ctx).energySupply?.includes('Psychic')||own(ctx).deck.some(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Psychic')?[{}]:[];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:darkFlame'){const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Fire');return picks.length?picks.map(p=>({effectSelection:p.key,choiceLabel:'Discard '+p.label})): [{}];}
     if(effect?.type==='neoRule'&&effect.rule==='revelation:coreStream')return ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy'].map(type=>({effectEnergyType:type,choiceLabel:'Core Stream — '+type}));
     if(effect?.type==='neoRule'&&effect.rule==='revelation:aerowing')return [{effectSelection:'keep',choiceLabel:'40 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 80 or 0 damage'}];

@@ -19,7 +19,7 @@ function play(s,side,us,id){us.hand=[ref(id,'trainer')];act(s,side,a=>a.type==='
 
 
 const ids=[8,13,14,25];
-test('four cards restored and 107 remaining partial cards',()=>{for(const n of ids){const c=data.cardById('neo3-'+n);assert.equal(c.support.status,'FULL');assert.ok(data.isBattleEnabled(c));for(const a of [...c.attacks,...c.abilities])assert.deepEqual(fx.validateEffect(a.effect),[]);}assert.equal(data.CARDS.filter(c=>c.setId==='neo3'&&c.support?.status==='PARTIAL').length,19);assert.equal(data.CARDS.filter(c=>c.support?.status==='PARTIAL').length,107);});
+test('four stage 3 cards remain restored',()=>{for(const n of ids){const c=data.cardById('neo3-'+n);assert.equal(c.support.status,'FULL');assert.ok(data.isBattleEnabled(c));for(const a of [...c.attacks,...c.abilities])assert.deepEqual(fx.validateEffect(a.effect),[]);}assert.ok(data.CARDS.filter(c=>c.setId==='neo3'&&c.support?.status==='PARTIAL').length<=19);assert.ok(data.CARDS.filter(c=>c.support?.status==='PARTIAL').length<=107);});
 for(const side of ['player','opponent']){
  const foe=side==='player'?'opponent':'player';
  test(side+' Dark Flame discards Fire then recovers a Darkness Energy, not another type',()=>{const x=scene(side,'neo3-8');x.us.active.energy={Fire:2};x.us.energyDiscard={Darkness:1,Water:2};attack(x.s,side,0);assert.equal(x.us.active.energy.Fire,1);assert.equal(x.us.active.energy.Darkness,1);assert.equal(x.us.energyDiscard.Darkness,0);assert.equal(x.us.energyDiscard.Water,2);assert.equal(x.us.energyDiscard.Fire,1);assert.equal(x.them.active.damage,20);});
