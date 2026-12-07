@@ -21,7 +21,7 @@ test('Fossil evolves Mysterious Fossil, uses existing Koffing, and limits shared
 test('Fossil special rule effects are executable, never placeholder damage',()=>{
  const d=req('tcg-classic-battle-data.js'),fx=req('tcgp-battle-effects.js');
  for(const id of ['base3-1','base3-5','base3-6','base3-8','base3-12','base3-13','base3-15','base3-43','base3-50','base3-52','base3-61'])assert.equal(d.cardById(id).battleEnabled,true,`${id}: ${d.cardById(id).support.reasons.join(', ')}`);
- assert.equal(d.cardById('base3-59').battleEnabled,false,'Energy Search must not invent Basic Energy cards in hybrid format');
+ assert.equal(d.cardById('base3-59').battleEnabled,true,'Energy Search now uses the verified hybrid Energy Zone coin gate');
 });
 test('Aerodactyl locks both players from evolving, status turns the Power off',()=>{
  const c=req('tcgp-battle-core.js'),d=req('tcg-classic-decks.js'),fx=req('tcgp-battle-effects.js');const s=c.createBattle({format:'classic',playerDeck:d.LOANER_DECK,opponentDeck:d.LOANER_DECK,seed:102});s.phase='battle';s.activeSide='player';s.sides.player.bench=[c.makePokemonSlot('base3-1',0,'aero')];

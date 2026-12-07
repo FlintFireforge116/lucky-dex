@@ -114,7 +114,7 @@ const ABILITIES={
 // No approximate stand-ins for powers whose behaviour needs an engine-specific implementation.
 const SPECIAL_ENGINE_REQUIRED=new Set([3]);
 const rows=[];
-for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const attacks=(moves||'').split(';').filter(Boolean).map(move=>{const [name,cost,rawDamage,key='']=move.split('~');const effect=effects[key]||null;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|untilTails|flail|thunderstorm/.test(key)?'×':/waterGun/.test(key)?'+':null,effect,text:TEXT[key]||''};});const n=Number(number);const abilities=ABILITIES[n]||[],reasons=[];
+for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const attacks=(moves||'').split(';').filter(Boolean).map(move=>{const [name,cost,rawDamage,key='']=move.split('~');const effect=key?(effects[key]||null):{type:'noop'};return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|untilTails|flail|thunderstorm/.test(key)?'×':/waterGun/.test(key)?'+':null,effect,text:TEXT[key]||''};});const n=Number(number);const abilities=ABILITIES[n]||[],reasons=[];
  if(SPECIAL_ENGINE_REQUIRED.has(n))reasons.push(`${name} needs special Fossil rules implementation`);
  for(const attack of attacks)if(attack.effect&&fx?.supportsEffect?.(attack.effect)===false)reasons.push(`Unsupported ${attack.name} effect`);
  for(const ability of abilities)if(fx?.supportsEffect?.(ability.effect)===false)reasons.push(`Unsupported ${ability.name} power`);
@@ -122,14 +122,14 @@ for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFr
 }
 const trainers={
  58:{name:'Mr. Fuji',text:'Choose one of your Benched Pokémon and shuffle it, with all attached cards, into your deck.',effect:{type:'shuffleIntoDeck',target:'selfBench',includeAttached:true}},
- 59:{name:'Energy Search',text:'Search your deck for a Basic Energy card, add it to your hand, then shuffle.',effect:{type:'searchChosen',source:'deck',amount:1,filter:{kind:'energy'}}},
+ 59:{name:'Energy Search',text:'Search your deck for a Basic Energy card, add it to your hand, then shuffle.',effect:{type:'searchChosen',source:'deck',amount:1,filter:{basicEnergy:true}}},
  60:{name:'Gambler',text:'Shuffle your hand into your deck. Flip a coin: draw eight on heads, one on tails.',effect:{type:'sequence',effects:[{type:'handShuffle',side:'self',draw:0},{type:'coinFlip',heads:{type:'draw',amount:8},tails:{type:'draw',amount:1}}]}},
  61:{name:'Recycle',text:'Flip a coin; on heads, place one card from your discard pile on top of your deck.',effect:{type:'coinFlip',heads:{type:'fossilRecycle'}}},
  62:{name:'Mysterious Fossil',text:'Play as a 10 HP Basic Pokémon with no attacks, no retreat and no Prize awarded when knocked out. It may evolve into Kabuto, Omanyte or Aerodactyl.',effect:{type:'playFossil',hp:10,subtype:'Colorless',canRetreat:false,noPrize:true,countsAsKnockout:false,statusImmune:['sleep','confusion','paralysis','poison'],discardable:true},abilities:[{name:'Discard Fossil',type:'activated',effect:{type:'discardSelf'},text:'At any time during your turn before attacking, you may discard Mysterious Fossil from play.'}]}
 };
 const CARDS=[];
 for(let n=1;n<=62;n++){
- if(n>=58){const v=trainers[n],reasons=[];if(n===59)reasons.push('Basic Energy is supplied by the Energy Zone; Energy Search requires hybrid rules');if(fx?.supportsEffect?.(v.effect)===false)reasons.push('Unimplemented Trainer effect');CARDS.push({id:`base3-${n}`,name:v.name,setId:'base3',number:String(n),kind:'trainer',trainerType:'Item',text:v.text,effect:v.effect,abilities:v.abilities||[],hp:n===62?10:undefined,battleEnabled:!reasons.length,deckEligible:!reasons.length,support:{status:reasons.length?'PARTIAL':'FULL',reasons},source:'tcg',battleFormat:'classic',image:`https://images.pokemontcg.io/base3/${n}.png`,imageLarge:`https://images.pokemontcg.io/base3/${n}_hires.png`,rarity:n===58?'Uncommon':'Common'});continue;}
+ if(n>=58){const v=trainers[n],reasons=[];if(fx?.supportsEffect?.(v.effect)===false)reasons.push('Unimplemented Trainer effect');CARDS.push({id:`base3-${n}`,name:v.name,setId:'base3',number:String(n),kind:'trainer',trainerType:'Item',text:v.text,effect:v.effect,abilities:v.abilities||[],hp:n===62?10:undefined,battleEnabled:!reasons.length,deckEligible:!reasons.length,support:{status:reasons.length?'PARTIAL':'FULL',reasons},source:'tcg',battleFormat:'classic',image:`https://images.pokemontcg.io/base3/${n}.png`,imageLarge:`https://images.pokemontcg.io/base3/${n}_hires.png`,rarity:n===58?'Uncommon':'Common'});continue;}
  const old=n>=16&&n<=30?n-15:n,card=rows.find(r=>r.number===old);if(!card)throw new Error('Missing Fossil #'+n);
  const {number,...meta}=card;CARDS.push({...meta,id:`base3-${n}`,setId:'base3',number:String(n),source:'tcg',battleFormat:'classic',image:`https://images.pokemontcg.io/base3/${n}.png`,imageLarge:`https://images.pokemontcg.io/base3/${n}_hires.png`,rarity:n<=15?'Rare Holo':n<=30?'Rare':n<=45?'Uncommon':'Common'});
 }

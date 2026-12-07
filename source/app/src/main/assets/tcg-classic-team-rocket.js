@@ -69,6 +69,9 @@ const noop={type:'noop'};
 const status=kind=>({type:'status',target:'opponentActive',status:kind});
 const coin=(heads,tails)=>({type:'coinFlip',heads,tails});
 const fxByKey={
+ teleport:{type:'neoRule',rule:'ex9:29:1'},
+ benchManipulation:{type:'sequence',effects:[{type:'coinDamageByPokemon',side:'opponent',benchOnly:true,tails:true,amount:20,mode:'replace'},{type:'damageRule',ignoreWeakness:true,ignoreResistance:true}]},
+ magneticLines:{type:'neoRule',rule:'skyridge:moveOpposingEnergy'},
  noWeakness:{type:'damageRule',ignoreWeakness:true,ignoreResistance:true},
  paralyze:coin(status('paralysis')),confuseFlip:coin(status('confusion')),
  poison:status('poison'),sleep:status('sleep'),poisonFlip:coin(status('poison')),
@@ -176,7 +179,7 @@ const powerEffect={
 const power=[5,6,7,8,12,13,33,36,39,41,43,50,54,66];
 const UNIQUE=new Map();
 for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const n=Number(number);
- const attacks=(moves||'').split(';').filter(Boolean).map(raw=>{const [name,cost,rawDamage,key='']=raw.split('~');const effect=key?(fxByKey[key]||{type:'notImplemented',key}):null;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|surpriseThunder|continuousFireball|petalWhirlwind|massExplosion|benchManipulation/.test(key)?'×':/bonus|hydrocannon|rage|waterGun|stickyHands|magnetism|knockDown/.test(key)?'+':null,effect,text:descriptions[key]||''};});
+ const attacks=(moves||'').split(';').filter(Boolean).map(raw=>{const [name,cost,rawDamage,key='']=raw.split('~');const effect=key?(fxByKey[key]||{type:'notImplemented',key}):noop;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|surpriseThunder|continuousFireball|petalWhirlwind|massExplosion|benchManipulation/.test(key)?'×':/bonus|hydrocannon|rage|waterGun|stickyHands|magnetism|knockDown/.test(key)?'+':null,effect,text:descriptions[key]||''};});
  const abilities=powerText[n]?[{name:powerText[n][0],text:powerText[n][1],type:[5,12].includes(n)?'triggered':n===41?'passive':'activated',...([5,12].includes(n)?{event:'evolved',fromHandOnly:true}:n===41?{activeOnly:true}:{oncePerTurn:true}),disabledByStatus:true,effect:powerEffect[n]||null}]:[];
  const reasons=[...attacks.filter(a=>a.effect?.type==='notImplemented'||a.effect&&!fx?.supportsEffect?.(a.effect)).map(a=>`${a.name}: printed effect not implemented`)];
  if(power.includes(n)&&!powerEffect[n])reasons.push(`${powerText[n][0]}: Pokémon Power not implemented`);
@@ -203,6 +206,8 @@ for(let n=1;n<=83;n++){
  const isTrainer=[15,16,73,74,75,76,77,78,79].includes(actual),isSpecial=[17,81,82].includes(actual);
  let card;
  if(isTrainer||isSpecial){const [name,text]=TRAINERS[actual];let effect=null;let reasons=['Printed Trainer or Special Energy mechanic requires engine integration'];
+  if(actual===15){effect={type:'neoRule',rule:'cel25c:revealPrizes'};reasons=[];}
+  if(actual===17){effect={type:'specialEnergy',provides:{Miracle:1}};reasons=[];}
   if(actual===79){effect={type:'coinFlip',heads:status('sleep')};reasons=fx?.supportsEffect?.(effect)?[]:['Sleep! coin-flip effect not supported'];}
   if(actual===73){effect={type:'searchChosen',source:'deck',amount:1,filter:{kind:'pokemon',stage:['Stage 1','Stage 2'],nameContains:'Dark'}};reasons=[];}
   if(actual===74){effect={type:'neoRule',rule:'legendary:challenge'};reasons=[];}

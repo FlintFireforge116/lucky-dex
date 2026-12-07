@@ -7502,3 +7502,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1071 — Pokémon Futsal Collection ===
 Five unique numbered prints, mixed-set only, Promo Vault. Preserve full printed names; Make the Assist uses physical Basic Energy from hand.
+
+=== v0.69.1072 — Classic recovery stage 1 ===
+Re-enable only tested effects; Energy Search uses existing hybrid search coin gate, Rainbow Energy provides one flexible unit and puts 10 damage on hand attachment. Original Here Comes Team Rocket! is an Item, not a Supporter.
