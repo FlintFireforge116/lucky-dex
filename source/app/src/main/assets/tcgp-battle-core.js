@@ -1374,6 +1374,20 @@
     }if(state.format==='classic'&&state.sides[side].sm8BlazingTurn===state.turnNumber)return {Fire:Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0)};const override=slot?.energyTypeOverride;if(override&&(override.expiresTurn==null||state.turnNumber<=override.expiresTurn)){const total=Object.values(next).reduce((a,b)=>a+Number(b||0),0);return {[override.type]:total};}return next;}
   function spendRetreatEnergy(state,side,slot,cost){
     let remaining=Math.max(0,Number(cost||0)),generated={...(slot.energy||{})},special=(slot.specialEnergy||[]).slice(),discardSpecial=[];
+    // Plan converted payments without mutating attachments while a retreat
+    // recovery choice is pending. Commit the original units only on resolution.
+    const units=state.format==='classic'&&Object.values(state.sides).some(b=>b.neoEnergyConversions?.length)?effects.neoBasicUnits(state,slot,data.cardById):[];
+    if(units.some(u=>u.conversion)){
+      const projected=effects.projectedBasicEnergy(state,side,slot,data.cardById),values=energyValues(state,side,slot,projected),conversionPayments=[];
+      const types=Object.keys(projected).sort((a,b)=>Number(values[b]||1)-Number(values[a]||1)||Number(projected[b]||0)-Number(projected[a]||0));
+      for(const type of types)for(const unit of units.filter(u=>u.type===type)){
+        if(remaining<=0)break;
+        generated[unit.originalType]--;remaining=Math.max(0,remaining-Number(values[type]||1));
+        if(unit.conversion)conversionPayments.push({sourceUid:unit.conversion.sourceUid,targetUid:unit.conversion.targetUid,turn:unit.conversion.turn});
+      }
+      while(remaining>0&&special.length){const ref=special.shift(),value=Object.values(specialEnergyProvides(ref,slot,state)).reduce((a,b)=>a+Number(b||0),0)||1;discardSpecial.push(ref);remaining-=value;}
+      return remaining<=0?{energy:generated,specialEnergy:special,discardSpecial,conversionPayments}:null;
+    }
     const values=energyValues(state,side,slot),basicTotal=Object.entries(generated).reduce((sum,[type,n])=>sum+Number(n||0)*Number(values[type]||1),0);
     if(basicTotal>=remaining){const paid=effects.spendGenericEnergyWithValue(generated,remaining,values);return paid?{energy:paid,specialEnergy:special,discardSpecial}:null;}
     remaining-=basicTotal;generated={};
@@ -4189,6 +4203,11 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           for(let i=0;i<spent;i++)s.hand.push({uid:'sm4-pouch-'+state.turnNumber+'-'+type+'-'+i+'-'+Math.floor(random(state)*1000000),cardId});
         }else effects.snap99DiscardAttachedBasic(state,s,s.active,type,spent-(pick?.type===type?1:0),data.cardById);spentEnergy[type]=spent;
       }}
+      // Expire paid conversions before the outgoing Pokémon can trigger
+      // movement Powers or receive a replacement Energy. Retained units stay live.
+      for(const key of paid.conversionPayments||[])for(const board of Object.values(state.sides))for(const r of board.neoEnergyConversions||[]){
+        if(r.sourceUid===key.sourceUid&&r.targetUid===key.targetUid&&r.turn===key.turn)r.targetUid=null;
+      }
       for(const ref of paid.discardSpecial){if(pick?.uid===ref.uid)continue;if(pouch)s.hand.push(ref);else snap99RecycleDiscardedSpecial(state,s,s.active,ref);}s.active.energy=paid.energy;s.active.specialEnergy=paid.specialEnergy;
       const benchArray=benchArrayIndex(s,matched.benchIndex);
       if(benchArray<0)throw new Error('That Bench slot is empty.');
