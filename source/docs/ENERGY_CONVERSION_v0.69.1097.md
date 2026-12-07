@@ -1,0 +1,5 @@
+# Temporary Energy Conversion — stage 5 (0.69.1097)
+
+Migrate Gym Challenge Super Removal and Energy Drain to guarded discard operations, Soak Up to projected Basic unit selection and identity-aware transfer, and Saffron City Gym to projected Basic selection and original-identity return. Neo Destiny Thought Wave, Aquapolis Dual Burn and EX Sandstorm Fan Away now use the relevant shared Basic operations. These changes preserve original Energy identity and clear or move the conversion record as appropriate. The existing deterministic selection and coin rules are retained; no claim is made that all historical card behavior is fully audited. Porygon2, Parasect and Unown [K] remain gated; other direct mutations still require migration.
+
+Validation: 12 new focused tests passed on both sides. The wider targeted run passed 142 of 143 tests before the version bump; the only failure was the existing v07145 Aquapolis version assertion expecting 8076 instead of 8096. This historical assertion is unchanged. Full gameplay regression and APK compilation remain pending. This package is cumulative from the 1092 hotfix, using the 1096 patch members plus the new test and notes.
