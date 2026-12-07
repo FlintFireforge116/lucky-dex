@@ -7487,3 +7487,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1066 — POP Series 9 ===
 17 numbered prints; all nine POP collections registered. Mixed only; two-card boosters. Partner attacks check named Pokémon in play.
+
+=== v0.69.1067 — Pokémon Rumble ===
+16 English prints, mixed-set only, Promo Vault acquisition; no booster. Regular TCG rules, not multiplayer Rumble board rules.

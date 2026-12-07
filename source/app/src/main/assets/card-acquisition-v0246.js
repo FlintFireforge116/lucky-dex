@@ -60,6 +60,7 @@
     if(name==='world collection'||name.startsWith('world collection ')||id==='world collection'||id.startsWith('world collection '))return true;
     if(name==='best of game'||id==='best of game')return true;
     if(name==='pokemon futsal collection'||id==='pokemon futsal collection')return true;
+    if(name==='pokemon rumble'||id==='ru1'||id==='library ru1'||id==='pokemon rumble')return true;
     return false;
   }
   function isPromoCard(card,set=null){

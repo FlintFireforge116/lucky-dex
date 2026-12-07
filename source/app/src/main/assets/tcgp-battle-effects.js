@@ -27998,6 +27998,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
     function visit(e){
+      if(e?.type==='neoRule'&&e.rule==='rumble:heatBoiler'){if(ctx.defender&&effectiveTypes(ctx.state,ctx.foeSide,ctx.defender,ctx.cardById).includes('Water'))damage+=40;return;}
       if(e?.type==='neoRule'&&e.rule?.startsWith('pop9:')){
         const rule=e.rule.slice(5),self=ctx.attacker,def=ctx.defender;
         if(rule==='dragonRage'){const results=[coin(ctx),coin(ctx)];ctx.state.log.push({type:'coin',side:ctx.side,reason:'Dragon Rage',results,heads:results.filter(Boolean).length});if(!results.every(Boolean))damage=0;return;}
