@@ -7442,3 +7442,6 @@ SWSH Promos Stage 12 (0.69.1042): 304/304 printed promo IDs enabled. Greninja V-
 
 === v0.69.1051 — Mega Evolution promos stage 2 ===
 48 playable MEP prints, 83 indexed, 117 externally listed; not complete. 18 anniversary starters, Drifloon/Drifblim, Cottonee, Sneasel and three reprints. Drifloon heads selects opposing Bench by attacker; Drifblim returns whole stack and attachments. All remain mixed-only, excluded from unrestricted Expert pool.
+
+=== v0.69.1052 — Mega Evolution promos stage 3 ===
+82 playable MEP prints of 83 indexed and 117 externally listed. 31 alternate prints and three standalone Pokémon: Whimsicott, Weavile, Slowpoke. Photon Cord, Shadowy Concealment, Slimy Sliding and Ancient Bulwark use reprint-aware identity. Celebratory Fanfare pending.
