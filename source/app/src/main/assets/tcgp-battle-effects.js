@@ -21631,7 +21631,7 @@
           const opts=available();if(left>0&&opts.length)ask({kind:'option',options:opts.map(t=>'Attach discarded '+t+' Energy'),optional:true},{stage:'energy',targetUid:p.uid,left,opts});break;
         }
         if(r==='swshpTwinkle'){
-          let left=effect.left??new Set(pokemonOn(ss).flatMap(p=>effectiveTypes(ctx.state,ctx.side,p,ctx.cardById))).size;
+          let left=effect.left??(effect.benchCount?ss.bench.filter(Boolean).length:new Set(pokemonOn(ss).flatMap(p=>effectiveTypes(ctx.state,ctx.side,p,ctx.cardById))).size);
           if(res&&!skip){const ref=ss.deck[act.choiceDeckIndex];if(ref&&(ss.handLimit==null||ss.hand.length<ss.handLimit)){ss.hand.push(...ss.deck.splice(act.choiceDeckIndex,1));log({type:'search',cardId:ref.cardId});left--;}}
           if(!skip&&left>0&&ss.deck.length&&(ss.handLimit==null||ss.hand.length<ss.handLimit))ask({kind:'deckCard',optional:true},{left});else ctx.shuffle?.(ctx.state,ss.deck);break;
         }

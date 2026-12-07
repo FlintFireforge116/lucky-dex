@@ -50,6 +50,11 @@
   // Delta Reign shipped after the last full external index snapshot. Keep this
   // 141-card bundle available even while offline, or if the remote index is stale.
   function withBundledDeltaReign(index){
+    const svp=index?.sets?.find(row=>String(row?.k||row?.key||"")==="svbsp");
+    if(svp&&Array.isArray(svp.c)&&!svp.c.some(row=>String(row?.[1])==="225")){
+      const replacement={...svp,c:[...svp.c,["svbsp-225","225","Pikachu","Promo","https://images.dexli.st/en/svp-225-71433a5af7/low.webp"]]};
+      index={...index,sets:index.sets.map(row=>row===svp?replacement:row),card_count:Number(index.card_count||0)+1};
+    }
     const special=window.LuckyDexDeltaReignArtV069154?.setRow;
     if(!special)return index;
     const old=index&&typeof index==='object'?index:{schema:1,sets:[]};
