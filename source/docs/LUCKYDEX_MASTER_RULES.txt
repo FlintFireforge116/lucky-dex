@@ -7469,3 +7469,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1060 — POP Series 3 ===
 17 numbered prints; mixed only; two-card boosters. Duplicate shared once per turn.
+
+=== v0.69.1061 — POP Series 4 ===
+17 numbered prints; mixed only; two-card boosters. Form Change limits shared across EX-era forms.

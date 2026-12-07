@@ -862,6 +862,7 @@
   function snap99FallenLogs(state,side,slot,cb){return state?.format==='classic'&&state.sides[side]?.active===slot&&activeStadium(state,slot,cb)?.cardId==='SNAP99-fallen-logs';}
   function me5HideGuard(state,side,slot,cb){return state?.format==='classic'&&['me5-5','me5-6','me5-33','me5-34'].includes(slot?.cardId)&&!abilitiesSuppressed(state,side,slot,cb);}
   function protectedFromEffects(slot,ctx,damageOnly=false){
+    if(!damageOnly&&!ctx.snap99DamageOnly&&ctx.isAttack&&slot?.cardId==='pop4-4'&&pokemonOn(other(ctx)).includes(slot)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById)&&activeSpecialEnergy(ctx.state,slot,ctx.cardById).some(r=>r.cardId==='ex12-82'))return true;
     if(ctx.isAttack&&other(ctx).wpProtectiveFlameUntil===ctx.state.turnNumber&&other(ctx).bench.includes(slot))return true;
     if(!damageOnly&&!ctx.snap99DamageOnly&&(ctx.isAttack||ctx.isAbility)&&pokemonOn(other(ctx)).includes(slot)&&me5HideGuard(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(!damageOnly&&!ctx.snap99DamageOnly&&slot&&(ctx.isAttack||ctx.isAbility||ctx.isTrainer||ctx.trainerRef||ctx.isStadium)){
@@ -2946,7 +2947,7 @@
         const i=choiceIndex('choiceDeckIndex'),ref=ss.deck[i];if(ref&&refOK(ref,basic)&&(ss.handLimit==null||ss.hand.length<ss.handLimit)){ss.hand.push(...ss.deck.splice(i,1));const left=Number(e.remaining||1)-1;if(left>0&&ss.deck.some(r=>refOK(r,basic))){request('deckCard',basic,'minorErrand',{optional:true,effect:{...e,remaining:left}});return;}ctx.shuffle?.(ctx.state,ss.deck);}return;
       }
       case 'fanClub':{
-        const filter={kind:'pokemon',stage:['Basic','Baby']};
+        const filter={kind:'pokemon',stage:e.pop4BasicOnly?'Basic':['Basic','Baby']};
         if(ctx.resolvingChoice){const i=choiceIndex('choiceDeckIndex'),ref=ss.deck[i];if(ref&&refOK(ref,filter)&&ss.bench.length<Number(ss.benchLimit||3)){if(ctx.benchCard?.(ss,ref)!=null){ss.deck.splice(i,1);const left=Number(e.remaining||2)-1;if(left>0&&ss.bench.length<Number(ss.benchLimit||3)&&ss.deck.some(r=>refOK(r,filter))){request('deckCard',filter,'fanClub',{optional:true,effect:{...e,remaining:left}});return;}ctx.shuffle?.(ctx.state,ss.deck);}}return;}
         if(ss.bench.length<Number(ss.benchLimit||3)&&ss.deck.some(r=>refOK(r,filter)))request('deckCard',filter,'fanClub',{optional:true,effect:{...e,remaining:2}});return;
       }
@@ -3473,8 +3474,8 @@
       if(entries.length)pick('option',{options:entries.map(x=>x.label)});
     };
     if(rule.startsWith('power:')){
-      if(n===2||n===93){const old=card(a),same=c=>c?.name===old?.name&&c?.pokemonEx===old?.pokemonEx&&c.id!==a.cardId;
-        if(Number(us.ex9FormChangeTurn)===turn||Number(us.ex8FormChangeTurn)===turn)return;
+      if(n===2||n===93){const old=card(a),same=c=>c?.kind==='pokemon'&&c?.stage==='Basic'&&/^Deoxys(?: δ| ex)?$/.test(c.name||'')&&!!c.pokemonEx===!!old?.pokemonEx&&c.id!==a.cardId;
+        if([us.ex9FormChangeTurn,us.ex8FormChangeTurn,us.ex13FormChangeTurn].some(t=>Number(t)===turn))return;
         if(ctx.resolvingChoice){const i=Number(choice.choiceDeckIndex),ref=us.deck[i];if(ref&&same(card(ref))){
           us.deck.splice(i,1);const previous=a.cardId;a.cardId=ref.cardId;a.stack=[ref.cardId];us.deck.push({uid:'ex9-form-'+turn+'-'+a.uid,cardId:previous});ctx.shuffle?.(ctx.state,us.deck);us.ex9FormChangeTurn=turn;us.ex8FormChangeTurn=turn;}}
         else deckFind(same,()=>{},1);return;
@@ -3686,12 +3687,12 @@
       const n=Number(key.slice(6));
       if([16,17,18,97,98,99].includes(n)){ // Form Change respects ex versus non-ex identity.
         if(ctx.resolvingChoice){const i=Number(ctx.action?.choiceDeckIndex),incoming=us.deck[i],card=get(incoming),old=get(a);
-          if(!incoming||!card||card.name!==old.name||card.id===old.id||Number(us.ex8FormChangeTurn)===turn||(us.dp6FormUsed||{}).deoxys===us.turnCount)return;
+          if(!incoming||!card||!/^Deoxys(?: δ| ex)?$/.test(card.name||'')||!!card.pokemonEx!==!!old.pokemonEx||card.id===old.id||[us.ex9FormChangeTurn,us.ex8FormChangeTurn,us.ex13FormChangeTurn].some(t=>Number(t)===turn)||(us.dp6FormUsed||{}).deoxys===us.turnCount)return;
           us.deck.splice(i,1);const previous=a.cardId;a.cardId=incoming.cardId;a.stack=[incoming.cardId];
           us.deck.unshift({uid:'ex8-form-'+turn+'-'+a.uid,cardId:previous});shuffle(us);us.ex8FormChangeTurn=turn;us.dp6FormUsed={...(us.dp6FormUsed||{}),deoxys:us.turnCount};
           ctx.state.log.push({type:'formChange',side:ctx.side,from:previous,to:a.cardId});return;}
-        if(Number(us.ex8FormChangeTurn)===turn||(us.dp6FormUsed||{}).deoxys===us.turnCount)return;
-        searchDeck(c=>c?.name===get(a)?.name&&c.id!==get(a)?.id);return;}
+        if([us.ex9FormChangeTurn,us.ex8FormChangeTurn,us.ex13FormChangeTurn].some(t=>Number(t)===turn)||(us.dp6FormUsed||{}).deoxys===us.turnCount)return;
+        searchDeck(c=>c?.kind==='pokemon'&&c?.stage==='Basic'&&/^Deoxys(?: δ| ex)?$/.test(c.name||'')&&!!c.pokemonEx===!!get(a)?.pokemonEx&&c.id!==get(a)?.id);return;}
       if(n===5){const size=foe.hand.length;us.deck.push(...us.hand.splice(0));shuffle(us);draw(us,size);return;}
       if(n===9){if(ctx.resolvingChoice){const ix=Number(ctx.action?.choiceDeckIndex),ref=us.deck[ix];if(ref&&ix<5){us.hand.push(...us.deck.splice(ix,1));shuffle(us);status('sleep','selfActive');}return;}
         if(us.deck.length)choose('deckCard',{excludeUids:us.deck.slice(5).map(x=>x.uid)});return;}
@@ -5859,7 +5860,7 @@
     if(part==='power'){
       switch(n){
         case 3:case 4:case 5:case 6:{ // Move between the four real Deoxys forms, preserving damage and all attached cards.
-          if(us.ex13FormChangeTurn===turn)return;
+          if([us.ex9FormChangeTurn,us.ex8FormChangeTurn,us.ex13FormChangeTurn].some(t=>Number(t)===turn))return;
           const eligible=us.deck.map((ref,index)=>({ref,index})).filter(x=>x.ref.cardId!==a?.cardId&&
             /^Deoxys(?: δ)?$/.test(card(x.ref)?.name||'')&&card(x.ref)?.kind==='pokemon'&&card(x.ref)?.stage==='Basic'&&!card(x.ref)?.pokemonEx);
           if(ctx.resolvingChoice){const x=eligible.find(x=>x.index===Number(c.choiceDeckIndex));if(!x||c.choiceSkip)return;const [ref]=us.deck.splice(x.index,1),prior=a.cardId;a.cardId=ref.cardId;
@@ -33954,6 +33955,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return matchesAttacker(passive)?passive:null;
   }
   function attackEffectsPrevented(state,side,slot,attacker,cardById){
+    if(state?.format==='classic'&&slot?.cardId==='pop4-4'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!abilitiesSuppressed(state,side,slot,cardById)&&activeSpecialEnergy(state,slot,cardById).some(r=>r.cardId==='ex12-82'))return true;
     if(state?.format==='classic'&&attacker&&state.sides[side]?.wpProtectiveFlameUntil===state.turnNumber&&state.sides[side].bench.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker))return true;
     if(attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&me5HideGuard(state,side,slot,cardById))return true;
     if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&matchesFilter(cardById(slot.cardId),{stage:'Basic',nameContains:"Team Rocket's "})&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv10-51'&&!abilitiesSuppressed(state,side,p,cardById)))return true;
@@ -34532,7 +34534,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         if(defender?.id==='ex8-68'&&['Stage 1','Stage 2'].includes(attacker?.stage))n=Math.max(0,n-20);
         if(Number(defenderSlot.ex8BarrierUntil||0)>=state.turnNumber)n=Math.max(0,n-30);
         if(Number(defenderSlot.ex8PivotVulnerableUntil||0)>=state.turnNumber)n+=10;
-        if(defender?.id==='ex4-46'&&totalEnergy(defenderSlot?.energy||{})+(defenderSlot?.specialEnergy||[]).length>0)n=Math.max(0,n-10);
+        if(['ex4-46','pop4-14'].includes(defender?.id)&&totalEnergy(defenderSlot?.energy||{})+(defenderSlot?.specialEnergy||[]).length>0)n=Math.max(0,n-10);
         if(defender?.id==='ex3-41'&&totalEnergy(defenderSlot?.energy||{})>0)n=Math.max(0,n-10);
         if(defender?.id==='ex3-71')n=Math.max(0,n-10);
         if(defender?.id==='ex3-42'&&Number(defenderSlot?.ex3GraniteHeadUntil||0)>=state.turnNumber)n=Math.max(0,n-10);

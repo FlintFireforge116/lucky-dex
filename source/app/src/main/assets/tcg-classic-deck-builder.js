@@ -28,7 +28,7 @@ const STAPLES=Object.freeze([
  ['base1-83',1], // Maintenance
  ['base1-87',1]  // Pokedex
 ]);
-const SET_IDS=Object.freeze(['base1','basep','np','dpp','hgssp','bwp','xyp','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','tk1b','tk1a','ex6','ex7','ex8','ex9','ex10','ex11','ex12','tk2b','tk2a','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','g1','xy9','xy10','xy11','xy12','smp','sm1','sm2','sm3','sm35','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh10tg','pgo','swsh11','swsh11tg','swsh12','swsh12tg','swsh12pt5','swsh12pt5gg','swshp','svp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','me1','me2','me2pt5','me3','me4','me5','me6','me55','me55c','mep','tot2022','tot2023','tot2024','pop1','pop2','pop3','mcd11','mcd12','mcd14','mcd15','mcd16','mcd17','mcd18','mcd19','mcd21','mcd22','mcd23','mcd24','SNAP99']);
+const SET_IDS=Object.freeze(['base1','basep','np','dpp','hgssp','bwp','xyp','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','tk1b','tk1a','ex6','ex7','ex8','ex9','ex10','ex11','ex12','tk2b','tk2a','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','g1','xy9','xy10','xy11','xy12','smp','sm1','sm2','sm3','sm35','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh10tg','pgo','swsh11','swsh11tg','swsh12','swsh12tg','swsh12pt5','swsh12pt5gg','swshp','svp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','me1','me2','me2pt5','me3','me4','me5','me6','me55','me55c','mep','tot2022','tot2023','tot2024','pop1','pop2','pop3','pop4','mcd11','mcd12','mcd14','mcd15','mcd16','mcd17','mcd18','mcd19','mcd21','mcd22','mcd23','mcd24','SNAP99']);
 // Darkness and Metal are already Basic Energy types. Deduplicate before rendering
 // archetype chips so each energy type has exactly one toggle.
 // Dragon is a Pokémon type, never a Basic Energy type. Include it as an
@@ -740,7 +740,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(scope.length===1&&scope[0]==='me6'&&!classic.SETS.find(s=>s.id==='me6')?.complete)return fail('Delta Reign is partially implemented. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='me55c')return fail('30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.');
    if(scope.length===1&&scope[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return fail('30th Celebration is partially implemented. Select another set alongside it.');
- if(scope.length===1&&['tot2022','tot2023','tot2024','pop1','pop2','pop3'].includes(scope[0]))return fail('This special collection requires another set for Trainer support and evolution families.');
+ if(scope.length===1&&['tot2022','tot2023','tot2024','pop1','pop2','pop3','pop4'].includes(scope[0]))return fail('This special collection requires another set for Trainer support and evolution families.');
  if(scope.length===1&&scope[0]==='mep')return fail('Mega Evolution Black Star Promos uses mixed-set deck generation. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='svp')return fail('Scarlet & Violet Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Scarlet & Violet).');
  if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
@@ -1332,7 +1332,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    }
    // EX Deoxys Lady Outing searches fresh Basic Energy via the Zone in the
    // approved hybrid format; it must no longer be excluded as a dead card.
-   if(['ex8-93','ex8-95'].includes(card?.id)&&!cards.some(id=>{const p=classic.cardById(id);return p?.kind==='pokemon'&&['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx;}))return false;
+   if(['ex8-93','ex8-95','pop4-10'].includes(card?.id)&&!cards.some(id=>{const p=classic.cardById(id);return p?.kind==='pokemon'&&['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx;}))return false;
    if(card?.id==='ex7-95'&&!cards.some(id=>/^(Dark |Rocket's )/.test(classic.cardById(id)?.name||'')))return false;
    if(card?.id==='ex7-94'&&!selectedTypes.some(type=>['Darkness','Metal'].includes(type)))return false;
    // Holon Fossil only searches playable Fossil evolutions; it is dead filler
@@ -1858,7 +1858,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Holon Phantoms Form Change is a real alternate-Pokémon line, not four
  // identical copies of the same Deoxys print. An off-type form is never
  // selected unless its required attack symbols fit the chosen Energy plan.
- const deoxysFormIds=['ex13-3','ex13-4','ex13-5','ex13-6'];
+ const deoxysFormIds=['ex13-3','ex13-4','ex13-5','ex13-6','pop4-2'];
  if(cards.some(id=>deoxysFormIds.includes(id))&&cards.length<30){
    const available=deoxysFormIds.filter(id=>!cards.includes(id)).map(classic.cardById).filter(c=>c&&pool.includes(c)&&
      attackTypes(c).every(t=>selectedTypes.includes(t))&&room(c)>0);

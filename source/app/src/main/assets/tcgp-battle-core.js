@@ -1001,6 +1001,7 @@
     const opponent=side==='player'?'opponent':'player';
     const tangling=state.format==='classic'?pokemonOn(state.sides[opponent]).filter(p=>p.cardId==='sm1-87'&&!effects.abilitiesSuppressed(state,opponent,p,data.cardById)).length:0;
     if(state.format==='classic'&&top?.abilities?.some(a=>a.name==='Synchronized Lift')&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&top.abilities.find(a=>a.name==='Synchronized Lift').effect.condition.names.every(name=>pokemonOn(state.sides[side]).some(p=>data.cardById(p.cardId)?.name===name)))return 0;
+    if(state.format==='classic'&&slot?.cardId==='pop4-3'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&(Object.values(slot.energy||{}).some(n=>Number(n)>0)||(slot.specialEnergy||[]).length))return 0;
     const printedRetreat=Number((slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):previous||top)?.retreat||0)+tangling;
     if(state.format==='classic'&&['sv10-36','me2pt5-24','me2pt5-222'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!Object.values(slot.energy||{}).some(n=>Number(n)>0)&&!(slot.specialEnergy||[]).length)return 0;
     // Rescue Board's low-HP rule is a zero cost, not a finite reduction.
@@ -1280,7 +1281,7 @@
       // Energy Zone (slot.energy) completely separate.
       if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex14-75'&&!miracleWind){
         const printed=specialEnergyProvides(ref,slot,state),units=Object.values(printed).reduce((n,v)=>n+Number(v||0),0),
-          doubling=(ref.cardId==='ex9-87'||ref.cardId==='ex14-88'||['ex8-95','ex15-89'].includes(ref.cardId)||
+          doubling=(ref.cardId==='ex9-87'||ref.cardId==='ex14-88'||['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)||
             ref.cardId==='ex13-44'||ref.provides?.Miracle>=2||
             ref.cardId==='ex12-82'&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
               pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)));
@@ -1323,7 +1324,7 @@
         next.Miracle=Number(next.Miracle||0)+2;continue;
       }
       if(ref.cardId==='ex9-87'&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;continue;}
-      if(['ex8-95','ex15-89'].includes(ref.cardId)&&!miracleWind){
+      if(['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)&&!miracleWind){
         const mon=data.cardById(slot.cardId),behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length;
         const t=behind&&['Stage 1','Stage 2'].includes(mon?.stage)&&!mon?.pokemonEx?'Miracle':'Colorless';
         next[t]=Number(next[t]||0)+(t==='Miracle'?3:1);continue;
@@ -2293,6 +2294,7 @@
         if(ability.name==='Rocket Brain'&&!pokemonOn(s).some(p=>String(data.cardById(p.cardId)?.name||'').startsWith("Team Rocket's ")&&p.damage>=10&&pokemonOn(s).some(q=>q!==p)))return;
         const used=(s.abilityUsed||{})[s.swsh45TransformedTurns?.[source.uid]===s.turnCount?source.uid+':name:'+ability.name:source.uid+':'+abilityIndex];if(ability.oncePerTurn!==false&&used===s.turnCount)return;
         if(ability.lentalSharedOnce==='scavenge'&&s.lentalScavengeUsedTurn===s.turnCount)return;
+        if(ability.name==='Form Change'&&[s.ex8FormChangeTurn,s.ex9FormChangeTurn,s.ex13FormChangeTurn].some(t=>Number(t)===Number(state.turnNumber)))return;
         if(ability.name==='Duplicate'&&s.sharedAbilityUsed?.duplicate===s.turnCount)return;
         if(ability.sharedOncePerTurn&&s.sharedAbilityUsed?.[ability.sharedOncePerTurn]===s.turnCount)return;
         const base={type:'ability',cardId:source.cardId,abilityIndex,target:source===s.active?'active':'bench',...(source.snap99TransformCard?{choiceLabel:ability.name}:ability.name==='Star Alchemy'?{choiceLabel:'Star Alchemy'}:{})};if(source!==s.active)base.benchIndex=Number(source.benchSlot);
@@ -3983,8 +3985,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(slot.conditions?.sleep&&pokemonOn(state.sides[opposing]).some(p=>p.cardId==='ex11-23'&&!effects.abilitiesSuppressed(state,opposing,p,data.cardById)))return false;
        if(energyTextActive&&['ex4-86','dc1-33'].includes(card.id)&&!mon?.name?.startsWith("Team Aqua's"))return false;
        if(energyTextActive&&card.id==='ex7-95'&&!/^(?:Dark |Rocket's )/.test(mon?.name||''))return false;
-       if(energyTextActive&&['ex8-93','ex8-95','ex15-87','ex15-89'].includes(card.id)&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
-       if(energyTextActive&&['ex8-95','ex15-89'].includes(card.id)&&mon?.pokemonEx)return false;
+       if(energyTextActive&&['ex8-93','ex8-95','ex15-87','ex15-89','pop4-10'].includes(card.id)&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
+       if(energyTextActive&&['ex8-95','ex15-89','pop4-10'].includes(card.id)&&mon?.pokemonEx)return false;
        if(energyTextActive&&card.id==='xy8-151'&&!mon?.types?.includes('Fire'))return false;
        if(energyTextActive&&card.id==='xy9-113'&&!mon?.types?.includes('Water'))return false;
        if(energyTextActive&&['ex4-87','dc1-34'].includes(card.id)&&!mon?.name?.startsWith("Team Magma's"))return false;
@@ -4101,7 +4103,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(card.id==='ex12-82'&&target.cardId==='ex12-44'&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
         target.damage=0;state.log.push({type:'ex12ReactiveHealing',side,target:target.uid});
       }
-      if(energyTextActive&&card.id==='ex8-94'&&!data.cardById(target.cardId)?.pokemonEx){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(10)));}
+      if(energyTextActive&&['ex8-94','pop4-8'].includes(card.id)&&!data.cardById(target.cardId)?.pokemonEx){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(10)));}
 
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Water'&&target.cardId==='ex8-34')target.conditions={};
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Darkness'&&target.cardId==='ex8-108'&&foe.bench.length&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
@@ -5871,6 +5873,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           if(!effects.specialEnergyTextActive(state,ref,data.cardById)){kept.push(ref);continue;}
           const mon=data.cardById(pokemon.cardId),wrongStrike=['dc1-33','dc1-34'].includes(ref.cardId)&&!String(mon?.name||'').startsWith(ref.cardId==='dc1-33'?"Team Aqua's ":"Team Magma's ")||['sv10-182','me2pt5-217'].includes(ref.cardId)&&!String(mon?.name||'').startsWith("Team Rocket's ")||ref.cardId==='swsh8-244'&&!mon?.fusionStrike||['swsh5-140','swsh5-182','swsh6-159'].includes(ref.cardId)&&!mon?.rapidStrike||['swsh5-141','swsh5-183','swsh6-157'].includes(ref.cardId)&&!mon?.singleStrike;
           if(wrongStrike){board.discard.push(ref);state.log.push({type:'swsh5StrikeEnergyDiscard',side:owner,cardId:ref.cardId});continue;}
+          if(['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)&&(!['Stage 1','Stage 2'].includes(mon?.stage)||mon?.pokemonEx)){board.discard.push(ref);state.log.push({type:'scrambleEnergyDiscard',side:owner,cardId:ref.cardId});continue;}
           const required=ref.cardId==='xy9-113'?'Water':ref.cardId==='xy8-151'?'Fire':ref.cardId==='xy3-103'?'Grass':['xy3-104','xy10-115'].includes(ref.cardId)?'Fighting':ref.cardId==='xy4-112'?'Psychic':ref.cardId==='xy5-143'?'Metal':ref.cardId==='xy5-144'?'Fairy':ref.cardId==='xy6-97'?'Dragon':null;
           if(required&&!types.includes(required)){
             board.discard.push(ref);state.log.push({type:'xy3SpecialEnergyDiscard',side:owner,uid:ref.uid,reason:'ineligibleAttachedType',cardId:ref.cardId});
