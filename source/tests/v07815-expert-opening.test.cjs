@@ -112,12 +112,21 @@ test('Expert pressure rescue excludes all named-core artwork variants, not suppo
  assert.ok(!exclusions.includes(B.archetypeKey(C.cardById('base1-4'))));
  assert.ok(!exclusions.includes(B.archetypeKey(C.cardById('base1-46'))));
 });
-test('Expert rescue can compare against the previous mature pool after SV promos complete',()=>{
- assert.equal(C.SETS.find(s=>s.id==='svp').complete,true);
- const pool=O.expertPromoComparisonPool(O.SETS);
- assert.deepEqual(pool,O.SETS.filter(id=>id!=='svp'));
+test('Expert rescue can compare against the previous mature pool regardless of SV promo completion',()=>{
+ // Reconciliation in 1047 reopened the previously complete pinned catalogue.
+ // Completion is collection metadata, not a prerequisite for the fallback.
+ const svp=C.SETS.find(s=>s.id==='svp');
+ assert.ok(svp);
+ assert.equal(svp.mixedOnly,true);
+ assert.equal(svp.complete,svp.cardCount===svp.printedTotal);
+ assert.ok(svp.cardCount>=165&&svp.cardCount<=svp.printedTotal);
+ const scope=O.SETS.slice();
+ const pool=O.expertPromoComparisonPool(scope);
+ assert.deepEqual(pool,scope.filter(id=>id!=='svp'));
+ assert.deepEqual(scope,O.SETS);
  assert.ok(O.SETS.includes('svp'));
  assert.equal(O.expertPromoComparisonPool(['sv1','svp']),null);
+ assert.equal(O.expertPromoComparisonPool(scope.filter(id=>!C.SETS.some(s=>s.id===id&&s.mixedOnly&&/Black Star Promos/i.test(s.name)))),null);
 });
 
 // The two 1045 CI attempts failed with identical pressure diagnostics. Keep

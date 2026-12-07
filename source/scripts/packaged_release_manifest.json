@@ -437,7 +437,7 @@
     "scripts/xy12_release_contract.json": "0cc2bbbdf47e174a7ab5fad8215e2ea7d5bbf6eac26b36ddf41cd6f20cc15177",
     "scripts/xy9_release_contract.json": "638a121026074aa52e692f8c4dda0caf0cdbb3b5d703ca5057f45028d4470576",
     "tests/v07333-classic-deck-quality.test.cjs": "fa322a6b0060f94bd3af058aa5c248c83322f4fbf37081f609846aaee4a46531",
-    "tests/v07815-expert-opening.test.cjs": "9c0289e7acb986853a10bd4e7932194cd00cefd9264fdcf237fdd80ffbb1473b",
+    "tests/v07815-expert-opening.test.cjs": "79e184a4009a06620e1b00d6c7a8ecf65ed802bd14116c9364be9e244d8e4779",
     "tests/v07855-prismatic-evolutions-complete.test.cjs": "d2d26471cbb6a07ec15457c7e1620fac64bf0a77218b16536d435290d4aef34e",
     "tests/v08031-swsh-promos-stage1.test.cjs": "985bf929c323086710680988f46393aa9818225aacc652420f5409508581dc4e",
     "tests/v08032-swsh-promos-stage2.test.cjs": "6f6a843f2ab3af4c3090461eb9d47f7e2f77ca18a2e0d5d6ba0b3f64061988ca",
