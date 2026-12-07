@@ -77,8 +77,6 @@ TRAINERS={
 }
 GATE={
  # These mechanics need nonstandard source-zone UI / cross-turn exclusions.
- '4':'Propagation requires playable Ability while Pokémon is in discard, which normal board-only Ability actions do not support.',
- '56':'Six Feet Under requires multi-target damage-counter distribution and KO sequencing.',
  '94':'Imittack must present target attack choice and recursively execute its actual effect with copied energy requirements.',
 }
 

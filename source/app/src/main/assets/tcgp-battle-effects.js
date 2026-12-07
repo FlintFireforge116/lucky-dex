@@ -13927,6 +13927,21 @@
     }
     if(k==='deafen'||k==='blockade'){foe[k==='deafen'?'bw9ItemsLockedUntil':'bw9SupportersLockedUntil']=turn+1;return;}
     if(k==='electriDefuse'){if(d&&card(d)?.pokemonEX)d.bw9NoAttackUntil=turn+1;return;}
+    if(k==='sixFeetUnder'){
+      if(!a||!ownAll().includes(a)||!foeAll().length)return;
+      if(stage==='allocate'&&ctx.resolvingChoice){
+        const allocation=e.allocations?.[Number(act.choiceOption)];if(!allocation||allocation.reduce((n,x)=>n+x.count,0)!==3)return;
+        const targets=allocation.map(x=>({p:foeAll().find(p=>p.uid===x.uid),count:x.count}));if(targets.some(x=>!x.p))return;
+        applyEffect({type:'knockOut',target:'self'},ctx);
+        if(Number(a.damage||0)<Number(ctx.maxHp?.(ctx.side,a)??card(a)?.hp??0))return;
+        for(const x of targets)if(x.count)applyEffect({type:'placeDamageCounters',target:'eventPokemon',amount:10*x.count},{...ctx,eventData:{target:x.p}});
+        return;
+      }
+      const mons=foeAll(),allocations=[];
+      const enumerate=(i,left,picks)=>{if(i===mons.length){if(left===0)allocations.push(picks);return;}for(let n=0;n<=left;n++)enumerate(i+1,left-n,[...picks,{uid:mons[i].uid,count:n}]);};
+      enumerate(0,3,[]);
+      ask('allocate',allocations.map(xs=>xs.filter(x=>x.count).map(x=>{const p=mons.find(p=>p.uid===x.uid);return (p===foe.active?'Active':'Bench '+(Number(p.benchSlot)+1))+' '+label(p)+': '+(10*x.count);}).join(' + ')),{allocations});return;
+    }
     if(k==='slapOfMisfortune'){foe.bw9CoinTailsUntil=turn+1;return;}
     if(k==='metalDefender'){if(a)a.bw9NoWeaknessUntil=turn+1;return;}
     if(k==='growl'){if(d)d.bw9GrowlUntil=turn+1;return;}

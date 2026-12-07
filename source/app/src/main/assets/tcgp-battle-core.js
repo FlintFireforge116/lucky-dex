@@ -2218,7 +2218,7 @@
           const enemy=state.sides[side==='player'?'opponent':'player'];
           if((enemy?.bench||[]).filter(Boolean).length<Math.min(3,Number(enemy?.benchLimit||3)))return;
         }
-        if(ability.effect?.rule==='swsh12RevivingFlame')return; // discard-zone only
+        if(ability.name==='Propagation'||['swsh12RevivingFlame','bw9:propagation','bw10:propagation'].includes(ability.effect?.rule))return; // discard-zone only
         if(ability.vstarPower&&s.vstarPowerUsed)return;
         if(ability.name==='Star Alchemy'&&(!s.deck.length||s.hand.length>=Number(s.handLimit||10)))return;
         // Mesprit Psychic Bind blocks Powers, never printed Poké-Bodies.
@@ -2355,9 +2355,10 @@
     if(state.format==='classic'&&Number(state.xy7HexManiacUntil||0)<Number(state.turnNumber)){
       s.bw10DiscardAbilityUsed=s.bw10DiscardAbilityUsed||{};
       for(const ref of s.discard||[]){
-        if(!['bw10-3','bw10-27','bw10-53','bw10-102'].includes(ref.cardId))continue;
+        if(!['bw10-3','bw10-27','bw10-53','bw10-102','bw9-4'].includes(ref.cardId))continue;
         if(s.bw10DiscardAbilityUsed[ref.uid]===Number(s.turnCount))continue;
-        if(ref.cardId==='bw10-102'&&(s.hand.length>=Number(s.handLimit||8)||effects.slimeMoldActive(state,side,data.cardById)))continue;
+        if(!data.cardById(ref.cardId)?.battleEnabled||effects.isActionLocked(state,side,'Ability',data.cardById)||effects.abilitiesSuppressed(state,side,ref,data.cardById,'discard')||!effects.effectOperationAllowed({state,side,cardById:data.cardById,isAbility:true},{kind:'takeDiscardCard'}))continue;
+        if(['bw9-4','bw10-102'].includes(ref.cardId)&&(s.hand.length>=Number(s.handLimit||8)||effects.slimeMoldActive(state,side,data.cardById)))continue;
         actions.push({type:'bw10DiscardAbility',cardId:ref.cardId,sourceUid:ref.uid});
       }
     }
@@ -4872,12 +4873,13 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if(matched.type==='bw10DiscardAbility'){
       const index=(s.discard||[]).findIndex(ref=>ref.uid===matched.sourceUid&&ref.cardId===matched.cardId);
-      if(index<0||!['bw10-3','bw10-27','bw10-53','bw10-102'].includes(matched.cardId))
+      if(index<0||!['bw10-3','bw10-27','bw10-53','bw10-102','bw9-4'].includes(matched.cardId))
         throw new Error('BW10 discard Ability source is no longer available');
       s.bw10DiscardAbilityUsed=s.bw10DiscardAbilityUsed||{};
       if(s.bw10DiscardAbilityUsed[matched.sourceUid]===Number(s.turnCount))
         throw new Error('BW10 discard Ability already used this turn');
-      const propagation=matched.cardId==='bw10-102';
+      const propagation=['bw9-4','bw10-102'].includes(matched.cardId);
+      if(!effects.effectOperationAllowed({state,side,cardById:data.cardById,isAbility:true},{kind:'takeDiscardCard'}))throw new Error('Discard recovery is protected');
       if(propagation&&s.hand.length>=Number(s.handLimit||8))throw new Error('Hand is full');
       const [ref]=s.discard.splice(index,1);
       // deck[0] is the next draw. Prehistoric Call places the Restored
