@@ -16097,7 +16097,23 @@
     return n;
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
+  function neoMagneticMoves(ctx){
+    const pool=pokemonOn(own(ctx)).filter(p=>['Magnemite','Magneton','Dark Magneton'].includes(ctx.cardById(p.cardId)?.name));
+    return pool.flatMap(p=>swsh7EnergyRefs(ctx.state,p,ctx.cardById).flatMap(energy=>pool.filter(q=>q!==p).map(q=>({from:p,to:q,energy,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId).name+' — '+energy.label+' → '+(q===own(ctx).active?'Active':'Bench '+(q.benchSlot+1))+' '+ctx.cardById(q.cardId).name}))));
+  }
   function neoRule(e,ctx){
+    if(e.rule==='revelation:electromagneticpower'){
+      const moves=neoMagneticMoves(ctx);
+      if(ctx.resolvingChoice){const key=e.keys?.[Number(ctx.action?.choiceOption)],m=moves.find(x=>x.from.uid+'|'+x.to.uid+'|'+x.energy.key===key);if(m&&swsh7MoveOne(m.from,m.to,m.energy))ctx.state.log.push({type:'energyMove',side:ctx.side,reason:'Electromagnetic Power',sourceUid:m.from.uid,targetUid:m.to.uid});return;}
+      if(moves.length)ctx.requestChoice?.({kind:'option',side:'self',options:moves.map(m=>m.label),effect:{...e,keys:moves.map(m=>m.from.uid+'|'+m.to.uid+'|'+m.energy.key)},prompt:'Electromagnetic Power — choose an Energy and destination'});return;
+    }
+    if(e.rule==='revelation:twisterDiscard'){
+      const p=other(ctx).active;if(!p||p.uid!==e.uid||protectedFromEffects(p,ctx)||attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById))return;
+      let left=e.left;const picks=swsh7EnergyRefs(ctx.state,p,ctx.cardById);
+      if(ctx.resolvingChoice){const pick=picks.find(x=>x.key===e.keys?.[Number(ctx.action?.choiceOption)]);if(!pick)return;applyEffect({type:'discardEnergyCard',target:'opponentActive',amount:1},{...ctx,action:{effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid}});left--;}
+      const remaining=swsh7EnergyRefs(ctx.state,p,ctx.cardById);if(left>0&&remaining.length)ctx.requestChoice?.({kind:'option',side:'self',options:remaining.map(x=>x.label),effect:{...e,left,keys:remaining.map(x=>x.key)},prompt:'Twister — discard an opposing Energy'});return;
+    }
+
     if(e.rule==='revelation:legendarybody')return; // continuous rule and Trainer guard
     if(e.rule==='revelation:megaFlame'){
       const a=ctx.attacker;let left=e.left;
@@ -31365,6 +31381,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
           case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
+          case 'revelation:twister':{const results=[coin(ctx),coin(ctx)],heads=results.filter(Boolean).length;ctx.state.log.push({type:'coin',side:ctx.side,reason:'Twister',heads,results});if(!heads){damage=0;attackDoesNothing=true;}else pending.push({type:'neoRule',rule:'revelation:twisterDiscard',left:heads,uid:ctx.defender?.uid});return;}
           case 'revelation:crystalWave':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Crystal Wave',heads,results:[heads]});if(heads)damage+=10;else pending.push({type:'forceOpponentSwitch',chooseBy:'defender'});return;}
           case 'revelation:outrage':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Outrage'});if(heads)damage+=Number(a.damage||0);else{damage=0;attackDoesNothing=true;}return;}
           case 'revelation:devastate':{
@@ -32013,6 +32030,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:electromagneticpower')return neoMagneticMoves(ctx).length?[{}]:[];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:bear'){const a=ctx.attacker;return a&&(ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)>10&&pokemonOn(own(ctx)).some(p=>p!==a&&/^Unown(?: \[|$)/.test(ctx.cardById(p.cardId)?.name||'')&&Number(p.damage||0)>=10)?[{}]:[];}
     if(effect?.type==='neoRule'&&effect.rule==='revelation:yield')return own(ctx).energySupply?.includes('Psychic')||own(ctx).deck.some(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Psychic')?[{}]:[];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:devastate'){const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Fire'),out=[];for(let i=0;i<picks.length;i++)for(let j=i+1;j<picks.length;j++)out.push({effectSelection:picks[i].key+'|'+picks[j].key,choiceLabel:'Discard '+picks[i].label+' and '+picks[j].label});return out.length?out:[{}];}
