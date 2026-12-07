@@ -5608,6 +5608,17 @@
     const names=(arr)=>arr.map(ref=>card(ref)?.name||'Card');
     if(part==='power'){
       switch(n){
+        case 91:{ // Constrain: the Power owner chooses first, then the other player.
+          const step=e.step||'self',board=step==='self'?us:foe;
+          if(ctx.resolvingChoice&&board.hand.length>6){
+            const index=Number(c.choiceHandIndex),ref=board.hand[index];
+            if(!ref)return;
+            board.hand.splice(index,1);board.discard.push(ref);
+            ctx.state.log.push({type:'ex14ConstrainDiscard',side:step==='self'?ctx.side:ctx.foeSide,cardId:ref.cardId,uid:ref.uid});
+          }
+          if(board.hand.length>6){pick('handCard',{side:step,optional:false,effect:{...e,step},prompt:'Constrain — discard until you have six cards'});return;}
+          if(step==='self')ex14Rule({...e,step:'opponent'},{...ctx,resolvingChoice:false});return;
+        }
         case 10:if(ctx.resolvingChoice){if(Number(c.choiceOption)===1&&us.deck.length)us.discard.push(us.deck.shift());return;}
           if(us.deck.length)pick('option',{options:['Keep top deck card','Discard top deck card'],optional:false});return;
         case 12:if(ctx.state.stadium){if(ctx.resolvingChoice){if(Number(c.choiceOption)===1){
@@ -5869,6 +5880,22 @@
           a.damage=Number(a.damage||0)+recoil;
           ctx.state.log.push({type:'ex14BurnAwayRecoil',side:ctx.side,damage:recoil,cardId:a.cardId});}
         return;
+      }
+      case '91:0':{ // Upstream returns real Energy cards and materialized ledger units, not new supply.
+        if(neoAllergicPollenBlocks(ctx))return;
+        const recovered=[];
+        for(let i=us.discard.length-1;i>=0;i--){
+          if(card(us.discard[i])?.kind!=='energy')continue;
+          const ref=effectTakeDiscardCard(ctx,us,i);if(ref){recovered.push(ref);us.deck.push(ref);}
+        }
+        for(const [type,amount] of Object.entries(us.energyDiscard||{})){
+          const id=type==='Fairy'?'xy12-99':neoBasicIds[type];if(!ctx.cardById(id)?.basicEnergy)continue;
+          const n=effectTakeDiscardEnergy(ctx,us,type,amount);
+          if(n){const start=us.deck.length;neoRecoveredToDeck(ctx,us,type,n,id);recovered.push(...us.deck.slice(start));}
+
+        }
+        if(recovered.length){ctx.state.log.push({type:'ex14UpstreamReveal',side:ctx.side,cards:recovered.map(r=>r.cardId)});}
+        ctx.shuffle?.(ctx.state,us.deck);return;
       }
       case '92:0':{const ref=d?.specialEnergy?.shift();if(ref)foe.discard.push(ref);return;}
       case '94:0':foe.ex14PowerLockUntil=turn+1;return;
@@ -30655,7 +30682,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(key==='90:0')damage=0;
         if(key==='90:1')damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true,ignoreEffects:true};
         if(key==='90:1')damage=100;
-        if(key==='91:0')damage=10*(Object.entries(us.energyDiscard||{}).reduce((sum,[,n])=>sum+Number(n||0),0)+us.discard.filter(r=>ctx.cardById(r.cardId)?.kind==='energy').length);
+        if(key==='91:0')damage=10*(Object.entries(us.energyDiscard||{}).reduce((sum,[type,n])=>sum+(ctx.cardById(type==='Fairy'?'xy12-99':neoBasicIds[type])?.basicEnergy?Math.max(0,Number(n)||0):0),0)+us.discard.filter(r=>ctx.cardById(r.cardId)?.kind==='energy').length);
         if(key==='92:1'&&(defender?.abilities||[]).length)damage+=20;
         if(key==='96:0')damage=60+10*(Number(ctx.state.prizeCount||5)-(foe.prizes?.length||0));
         if(key==='97:1')damage=70;

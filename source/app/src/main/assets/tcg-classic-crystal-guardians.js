@@ -18,7 +18,7 @@ const EX=new Set([89,90,91,92,93,94,95,96,97,98]),STAR=new Set([99,100]);
 const SUPPORTER=new Set([71,72,73]),STADIUM=new Set([75,79]),TOOL=new Set([74,76,80,81]);
 // ONLY genuinely implemented, outcome-tested cards belong in an automated battle deck.
 // Printed-but-unimplemented mechanics stay visible with a precise PARTIAL reason.
-const PARTIAL_REASONS=Object.freeze({"91": "Upstream must return exact discarded Energy to the physical draw deck; Constrain must offer proper discard choices to both players.", "98": "Ultra Pump must offer optional two-card hand discard and Bench target; Energy Recycle must attach three chosen discarded Energy and end turn."});
+const PARTIAL_REASONS=Object.freeze({"98": "Ultra Pump must offer optional two-card hand discard and Bench target; Energy Recycle must attach three chosen discarded Energy and end turn."});
 const INCOMPLETE=new Set(Object.keys(PARTIAL_REASONS).map(Number));
 function parse(n){
  const f=SUMMARY.get(n),p=PRINTED.get(n);if(!f||!p)throw Error('Crystal Guardians print missing: '+n);

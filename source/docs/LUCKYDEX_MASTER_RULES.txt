@@ -7524,3 +7524,5 @@ Sinkhole: retreating opponent flips, tails deals 20 to outgoing Pokémon. Knock 
 
 === v0.69.1078 — Neo Revelation recovery stage 1 ===
 Softboiled optional coin after hand evolution heals 80/40. Swipe discards opposing attached Trainers on heads. Grab shuffles one chosen attached opposing Trainer into its owner deck. Submerge changes Lanturn type to Water until end of turn or status. Balloon Berry pays retreat instead of Energy. Gym Basic Energy prints are fully represented collectibles, not deck cards.
+
+v0.69.1108 CRYSTAL GUARDIANS RECOVERY: Delcatty ex Upstream counts actual Energy cards (not supplied units), restores physical refs and typed discarded Basic ledger units to the physical deck via shared operation helpers, publicly reveals and shuffles. Preserve Allergic Pollen's existing distinction between read-only counts and discard mutations. Constrain uses self-first, hand-owner mandatory choices until each hand has at most six; never discard at random or trim the wrong side. Delcatty enabled, Swampert ex remains gated (99/100). See docs/CRYSTAL_GUARDIANS_RECOVERY_v0.69.1108.md for reuse review and validation scope.

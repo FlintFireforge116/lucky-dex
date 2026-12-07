@@ -250,6 +250,8 @@
     if(entry.type==='snap99Bubble')return `${who}’s Psychic Bubble broke — prevented ${entry.prevented} damage; returned ${entry.retaliation} damage`;
     if(entry.type==='snap99Transform')return `${who}’s Ditto transformed into ${cardName(entry.cardId)}`;
     if(entry.type==='snap99BubbleRestored')return `${who} restored Psychic Bubble`;
+    if(entry.type==='ex14UpstreamReveal')return `Upstream — ${who} revealed and returned: ${(entry.cards||[]).map(cardName).join(', ')}`;
+    if(entry.type==='ex14ConstrainDiscard')return `Constrain — ${who} discarded ${cardName(entry.cardId)}`;
     if(entry.type==='snap99PublicReveal')return`${who} revealed ${cardName(entry.cardId)} from the deck`;
     if(entry.type==='revealDeck'&&entry.reason==='Haughty Order')return `Haughty Order — ${who} revealed: ${(entry.cards||[]).map(cardName).join(', ')}`;
     if(entry.type==='sv10BotherBotSwap')return 'Bother-Bot — switched the revealed Prize and hand card';
