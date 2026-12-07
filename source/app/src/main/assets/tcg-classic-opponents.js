@@ -21,7 +21,7 @@
  const EXPERT_SVP_REVIEW_IDS=Object.freeze([4,12,16,18,27,35,42,45,54,85,86,94,95,114,121,129,132,139,149,150,155,156,158,166,167,168,169,170,171,173,174,175,176,181,182,183,184,189,193,194,195,172,177,196,200,203,204,205,206,207,208,209,210,211,212,216,217,218,219,220,221,222,223,224,178,179,180,185,186,187,188,190,191,192,197,198,199,201,202,213,214,215,225].map(n=>'svp-'+n));
  const EXPERT_SWSHP_REVIEW_IDS=Object.freeze(['swshp-SWSH299','swshp-SWSH300','swshp-SWSH301']);
  // 1076: preserve 1075 broad Expert candidate pool until recovery cohort calibration.
- const EXPERT_RECOVERY_REVIEW_IDS=Object.freeze(['base5-35','base5-44','base5-49','base5-50','base5-60','base5-67','base5-6','base5-23','base5-13','base5-30','base5-43','base5-66','base5-78','neo3-2','neo3-24','neo3-32','neo3-41','neo3-60','neo3-4','neo3-20','neo3-21','neo3-38','neo3-42','neo3-8','neo3-13','neo3-14','neo3-25','neo3-9','neo3-39','neo3-40','neo3-62']);
+ const EXPERT_RECOVERY_REVIEW_IDS=Object.freeze(['base5-35','base5-44','base5-49','base5-50','base5-60','base5-67','base5-6','base5-23','base5-13','base5-30','base5-43','base5-66','base5-78','neo3-2','neo3-24','neo3-32','neo3-41','neo3-60','neo3-4','neo3-20','neo3-21','neo3-38','neo3-42','neo3-8','neo3-13','neo3-14','neo3-25','neo3-9','neo3-39','neo3-40','neo3-62','neo3-15','neo3-26','neo3-54','neo3-65']);
  const expertSVPReviewSet=new Set([...EXPERT_SVP_REVIEW_IDS,...EXPERT_SWSHP_REVIEW_IDS,...EXPERT_RECOVERY_REVIEW_IDS]);
  function useStableExpertPool(options,policy){
    const scope=options.sets||SETS;

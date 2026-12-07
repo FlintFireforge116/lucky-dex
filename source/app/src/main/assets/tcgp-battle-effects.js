@@ -16095,6 +16095,24 @@
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
   function neoRule(e,ctx){
+    if(e.rule==='revelation:psykiss'){
+      const foe=other(ctx),pool=pokemonOn(foe).filter(p=>!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById)).flatMap(p=>(p.specialEnergy||[]).map(r=>({p,r})));
+      if(ctx.resolvingChoice){const row=pool.find(o=>o.r.uid===e.uids?.[Number(ctx.action?.choiceOption)]);if(row){row.p.specialEnergy.splice(row.p.specialEnergy.indexOf(row.r),1);foe.deck.push(row.r);ctx.shuffle?.(ctx.state,foe.deck);}return;}
+      if(pool.length)ctx.requestChoice?.({kind:'option',side:'self',options:pool.map(o=>ctx.cardById(o.p.cardId)?.name+' — '+ctx.cardById(o.r.cardId)?.name),effect:{...e,uids:pool.map(o=>o.r.uid)},prompt:'Psykiss — shuffle a Special Energy into the opposing deck'});return;
+    }
+    if(e.rule==='revelation:devastateSpread'){
+      applyEffect({type:'benchDamage',side:'opponent',all:true,amount:10},ctx);
+      const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Devastate'});if(heads)neoRule({type:'neoRule',rule:'revelation:devastateDiscard',used:[]},{...ctx,resolvingChoice:false,action:{}});return;
+    }
+    if(e.rule==='revelation:devastateDiscard'){
+      const foe=other(ctx),used=e.used||[],pool=pokemonOn(foe).filter(p=>!used.includes(p.uid)&&!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById)&&swsh7EnergyRefs(ctx.state,p,ctx.cardById).length);
+      const p=pool[0];if(!p)return;
+      const picks=swsh7EnergyRefs(ctx.state,p,ctx.cardById);
+      if(ctx.resolvingChoice){const pick=picks.find(x=>x.key===e.keys?.[Number(ctx.action?.choiceOption)]);if(pick){const target=p===foe.active?'active':'bench';applyEffect({type:'discardEnergyCard',target:'opponentPokemon',amount:1},{...ctx,action:{effectTarget:target,effectBenchIndex:p.benchSlot,effectSpecialEnergyUid:pick.uid,effectEnergyType:pick.type}});}neoRule({...e,used:[...used,p.uid]},{...ctx,resolvingChoice:false,action:{}});return;}
+      ctx.requestChoice?.({kind:'option',side:'self',options:picks.map(x=>x.label),effect:{...e,keys:picks.map(x=>x.key)},prompt:'Devastate — discard one Energy from '+ctx.cardById(p.cardId)?.name});return;
+    }
+    if(['revelation:prehistoricmemory','revelation:mimic'].includes(e.rule))return; // attack option hooks
+
     if(e.rule==='revelation:bear'||e.rule==='revelation:yield'){
       const ss=own(ctx),a=ctx.attacker,unown=p=>/^Unown(?: \[|$)/.test(ctx.cardById(p?.cardId)?.name||''),bear=e.rule.endsWith('bear');
       const pool=pokemonOn(ss).filter(p=>unown(p)&&(bear?p!==a&&Number(p.damage||0)>=10:!p.gymEnergyLock&&!primevalLocked(ctx,p)));
@@ -31325,6 +31343,13 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
           case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
+          case 'revelation:outrage':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Outrage'});if(heads)damage+=Number(a.damage||0);else{damage=0;attackDoesNothing=true;}return;}
+          case 'revelation:devastate':{
+            const picks=swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Fire'),keys=(ctx.action?.effectSelection||'').split('|'),chosen=keys.map(k=>picks.find(p=>p.key===k));
+            if(chosen.length!==2||!chosen.every(Boolean)||new Set(keys).size!==2){damage=0;attackDoesNothing=true;return;}
+            for(const pick of chosen)applyEffect({type:'discardEnergyCard',target:'self',amount:1,energyType:'Fire',strictEnergyType:true,timing:'beforeDamage'},{...ctx,action:{...ctx.action,effectSpecialEnergyUid:pick.uid,effectEnergyType:pick.type}});
+            pending.push({type:'neoRule',rule:'revelation:devastateSpread'});return;
+          }
           case 'revelation:darkFlame':{
             const pick=swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Fire').find(p=>p.key===ctx.action?.effectSelection);
             if(!pick){damage=0;attackDoesNothing=true;return;}
@@ -31967,6 +31992,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   function choicesForEffect(effect,ctx){
     if(effect?.type==='neoRule'&&effect.rule==='revelation:bear'){const a=ctx.attacker;return a&&(ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)>10&&pokemonOn(own(ctx)).some(p=>p!==a&&/^Unown(?: \[|$)/.test(ctx.cardById(p.cardId)?.name||'')&&Number(p.damage||0)>=10)?[{}]:[];}
     if(effect?.type==='neoRule'&&effect.rule==='revelation:yield')return own(ctx).energySupply?.includes('Psychic')||own(ctx).deck.some(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Psychic')?[{}]:[];
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:devastate'){const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Fire'),out=[];for(let i=0;i<picks.length;i++)for(let j=i+1;j<picks.length;j++)out.push({effectSelection:picks[i].key+'|'+picks[j].key,choiceLabel:'Discard '+picks[i].label+' and '+picks[j].label});return out.length?out:[{}];}
     if(effect?.type==='neoRule'&&effect.rule==='revelation:darkFlame'){const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Fire');return picks.length?picks.map(p=>({effectSelection:p.key,choiceLabel:'Discard '+p.label})): [{}];}
     if(effect?.type==='neoRule'&&effect.rule==='revelation:coreStream')return ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy'].map(type=>({effectEnergyType:type,choiceLabel:'Core Stream — '+type}));
     if(effect?.type==='neoRule'&&effect.rule==='revelation:aerowing')return [{effectSelection:'keep',choiceLabel:'40 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 80 or 0 damage'}];
@@ -33749,6 +33775,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   }
   function canUsePreviousEvolutionAttacks(state,side,slot,cardById){
     if(!slot||!Array.isArray(slot.stack)||slot.stack.length<2)return false;if(state?.format==='classic'&&activeStadium(state,slot,cardById)?.cardId==='xy5-139')return true;if(state?.format==='classic'&&pokemonOn(state.sides[side]).some(p=>['bw7-9','bw7-141'].includes(p.cardId)&&!abilitiesSuppressed(state,side,p,cardById)))return true;if(state?.stadium?.cardId==='ex8-89'&&state.sides[side].active===slot&&['Stage 1','Stage 2'].includes(cardById(slot.cardId)?.stage)&&!cardById(slot.cardId)?.pokemonEx)return true;if(state.sides[side]?.gymRecallTurn===state.turnNumber&&state.sides[side]?.active===slot)return true;
+    if(state?.format==='classic'&&['Stage 1','Stage 2','VMAX','VSTAR','BREAK'].includes(cardById(slot.cardId)?.stage)&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>p.cardId==='neo3-15'&&!abilitiesSuppressed(state,w,p,cardById)&&!['sleep','confusion','paralysis'].some(k=>p.conditions?.[k]))))return true;
     const find=e=>{if(!e)return null;if(e.type==='sequence'){for(const child of e.effects){const r=find(child);if(r)return r;}return null;}return e.type==='previousEvolutionAttacks'?e:null;};
     const ss=state.sides[side];
     if(activeSpecialEnergy(state,slot,cardById).some(ref=>ref.cardId==='sm8-194'))return true;

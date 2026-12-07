@@ -162,12 +162,15 @@ set(57,0,noop);
 set(57,1,{type:'selfDamage',amount:10});
 set(59,0,noop);
 set(59,1,status('poison'));
+set(54,0,coin({type:'neoRule',rule:'revelation:psykiss'}));
+set(65,0,{type:'neoRule',rule:'revelation:outrage'});
+set(65,1,{type:'neoRule',rule:'revelation:devastate'});
 set(66,0,{type:'neoRule',rule:'revelation:goldScale'});
 set(66,1,{type:'neoRule',rule:'revelation:dragonBond'});
 // More intricate rules require a dedicated engine implementation, not a no-op.
 const PLAIN=new Set('9:1 28:0 43:0 44:0 47:1 48:0 52:0 53:0 55:0 56:0 57:0 59:0'.split(' '));
 const POWER_NAMES={2:'Softboiled',3:'Time Travel',6:'Howl',10:'Electromagnetic Power',12:'Energy Converter',13:'Lightning Burst',14:'Crystal Body',15:'Prehistoric Memory',17:'Legendary Body',22:'Legendary Body',26:'Mimic',27:'Legendary Body',32:'Submerge',33:'Magma Pool',35:'Allergic Pollen',39:'[Bear]',40:'[Yield]',51:'Hard Shell',58:'[Keep]'};
-const POWER_IMPLEMENTED=new Set([2,13,14,32,39,40,51]);
+const POWER_IMPLEMENTED=new Set([2,13,14,15,26,32,39,40,51]);
 const POWER_MODE={2:'triggered',3:'passive',6:'triggered',10:'activated',12:'activated',13:'triggered',14:'passive',15:'passive',17:'passive',22:'passive',26:'passive',27:'passive',32:'activated',33:'passive',35:'passive',39:'activated',40:'activated',51:'passive',58:'passive'};
 const TRAINER_TEXT={
 60:'Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.',
@@ -255,10 +258,10 @@ const POWER_TEXT={
   12:`Once a turn, temporarily change an attached Basic Energy on one of your Pokémon to a chosen type. Disabled by status conditions.`,
   13:`When Lightning Energy is attached from hand to Raikou, the opponent must switch their Active Pokémon with a Benched Pokémon if possible. Disabled by Sleep, Confusion or Paralysis.`,
   14:`Suicune ignores effects of opposing attacks other than damage. This protection stops during Sleep, Confusion or Paralysis.`,
-  15:`Evolved Pokémon may use attacks from their previous Evolution stages, paying the printed Energy costs. Disabled if Aerodactyl has a status condition.`,
+  15:`Evolved Pokémon may use attacks from their previous Evolution stages, paying the printed Energy costs. Applies to both players. Disabled during Sleep, Confusion or Paralysis.`,
   17:`While Entei is Active, Trainer effects other than Stadiums cannot affect it or its attached Energy. Attached Trainers are discarded.`,
   22:`While Raikou is Active, Trainer effects other than Stadiums cannot affect it or its attached Energy. Attached Trainers are discarded.`,
-  26:`While Sudowoodo is Active, it can copy the opponent Active Pokémon's attacks and costs. Disabled by status conditions.`,
+  26:`While Sudowoodo is Active, it can copy the opponent Active Pokémon's attacks and costs. Disabled during Sleep, Confusion or Paralysis.`,
   27:`While Suicune is Active, Trainer effects other than Stadiums cannot affect it or its attached Energy. Attached Trainers are discarded.`,
   32:`Once a turn, Lanturn can become Water type until your turn ends. Disabled by status conditions.`,
   33:`When Active Magcargo moves to the Bench, transfer one attached Fire Energy to your new Active Pokémon.`,
@@ -289,17 +292,15 @@ const CARDS=DATA.map(line=>{
   return {name:title,cost,damage,damageText:variable?printed:null,effect:effect||null,text:ATTACK_TEXT[n]?.[i]||'',unimplemented:!Object.prototype.hasOwnProperty.call(ATTACK,n+':'+i)||!effectSupported(effect)};
  });
  // Retain printed Power identity even if the bespoke effect is not yet executable.
- const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:n===14?{printedPowerType:'power',disabledByStatus:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
+ const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
  const reasons=[];
  if(kind==='pokemon'){
    for(const atk of attacks)if(atk.unimplemented)reasons.push('Printed '+atk.name+' effect needs engine support');
    if(abilities.length&&!POWER_IMPLEMENTED.has(n))reasons.push('Pokémon Power '+POWER_NAMES[n]+' needs engine support');
-   if(n===65)reasons.push('Shining Gyarados attacks still need full implementation');
-   if(n===54)reasons.push('Baby Pokémon protection must be verified');
  }else if(!TRAINER_EFFECTS[n]||!effectSupported(TRAINER_EFFECTS[n]))reasons.push('Trainer '+name+' effect needs engine support');
  const battleEnabled=reasons.length===0;
  return {id,setId:'neo3',number:String(n),name,kind,rarity,source:'tcg',battleFormat:'classic',
-   ...(kind==='pokemon'?{stage:Number(stage)===0?'Basic':'Stage '+stage,hp:Number(hp),retreat:Number(ret),types:[TYPE[type]],subtype:TYPE[type],weakness:TYPE[weak]||null,weaknessValue:weak?'×2':null,resistance:TYPE[res]||null,resistanceValue:res?'-30':null,evolvesFrom:evolvesFrom||null,attacks,abilities,baby:n===54,printedRules:RULE_TEXT[n]||''}:{}),
+   ...(kind==='pokemon'?{stage:Number(stage)===0?'Basic':'Stage '+stage,hp:Number(hp),retreat:Number(ret),types:[TYPE[type]],subtype:TYPE[type],weakness:TYPE[weak]||null,weaknessValue:weak?'×2':null,resistance:TYPE[res]||null,resistanceValue:res?'-30':null,evolvesFrom:evolvesFrom||null,attacks,abilities,baby:n===54,...(n===54?{babyEvolvesTo:'Jynx'}:{}),printedRules:RULE_TEXT[n]||''}:{}),
    ...(kind==='trainer'?{trainerType:[60].includes(n)?'Tool':[61,63].includes(n)?'Stadium':'Item',text:TRAINER_TEXT[n],effect:TRAINER_EFFECTS[n]||{type:'neoRule',rule:'revelation:'+n}}:{}),
    battleEnabled,deckEligible:battleEnabled,support:{status:battleEnabled?'FULL':'PARTIAL',reasons},
    image:'https://images.pokemontcg.io/neo3/'+n+'.png',imageLarge:'https://images.pokemontcg.io/neo3/'+n+'_hires.png'};

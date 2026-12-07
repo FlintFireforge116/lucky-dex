@@ -448,7 +448,7 @@
       if(evo.breakEvolution&&(!base||base.breakEvolution||!classicEvolutionMatches(base.name,evo.evolvesFrom)))return false;
       if((evo.pokemonVMAX||evo.pokemonVSTAR)&&(!base?.pokemonV||base.pokemonVMAX||base.pokemonVSTAR||base.name!==evo.evolvesFrom))return false;
       if(asName?.exOnly&&(!/ ex$/.test(evo.name||'')||evo.evolvesFrom!==asName.name))return false;
-      const evolvesName=asName?.name||base?.name;if((state.format==='classic'?!classicEvolutionMatches(evolvesName,evo.evolvesFrom):evolvesName!==evo.evolvesFrom))return false;
+      const evolvesName=asName?.name||base?.name;const babyMatch=state.format==='classic'&&base?.baby&&base.babyEvolvesTo===evo.name&&evo.stage==='Basic';if(!babyMatch&&(state.format==='classic'?!classicEvolutionMatches(evolvesName,evo.evolvesFrom):evolvesName!==evo.evolvesFrom))return false;
       const fighterRoar=state.format==='classic'&&base?.abilities?.some(a=>a.effect?.rule==='sm12FighterRoar')&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!!(data.cardById(dialga?.cardId)?.pokemonGX||data.cardById(dialga?.cardId)?.pokemonEx||data.cardById(dialga?.cardId)?.pokemonEX);
       const firstTurn=s.turnCount<=1,sameTurn=Number(slot.playedOnSideTurn)>=Number(s.turnCount);
       if(base?.name==='Eevee-GX'&&(firstTurn||sameTurn||effects.isActionLocked(state,side,'Ability',data.cardById)))return false;
@@ -471,7 +471,7 @@
       return true;
     };
     s.hand.forEach((ref,handIndex)=>{
-      const evo=data.cardById(ref.cardId);if(!evo||evo.kind!=='pokemon'||evo.stage==='Basic'||!evo.battleEnabled||!eternalZoneCanPlace(state,side,evo.id))return;
+      const evo=data.cardById(ref.cardId);if(!evo||evo.kind!=='pokemon'||(evo.stage==='Basic'&&!(state.format==='classic'&&pokemonOn(s).some(p=>data.cardById(p.cardId)?.babyEvolvesTo===evo.name)))||!evo.battleEnabled||!eternalZoneCanPlace(state,side,evo.id))return;
       if(canEvolveTarget(s.active,evo,'active'))actions.push({type:'evolve',handIndex,cardId:evo.id,target:'active'});
       normalizeBenchSlots(s);s.bench.forEach((slot,index)=>{if(!slot)return;const benchIndex=Number(slot.benchSlot??index);if(canEvolveTarget(slot,evo,'bench'))actions.push({type:'evolve',handIndex,cardId:evo.id,target:'bench',benchIndex});});
     });
@@ -1430,6 +1430,7 @@
     const slot=state?.sides?.[side]?.active,current=data.cardById(slot?.cardId);if(!slot||!current)return[];
     const printed=slot.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard)||current:current;
     const out=(printed.attacks||[]).map((attack,attackIndex)=>({cardId:printed.id,attackIndex,attack,previous:false,borrowed:printed!==current}));
+    if(state.format==='classic'&&current.id==='neo3-26'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k])){const c=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(c?.battleEnabled&&c.id!==current.id)for(const [attackIndex,attack] of (c.attacks||[]).entries())out.push({cardId:c.id,attackIndex,attack,borrowed:true});}
     if(state.format==='classic'&&['dp6-27','xyp-XY40'].includes(current.id)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const other=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(other&&other.id!==current.id)for(const [attackIndex,attack] of (other.attacks||[]).entries())out.push({cardId:other.id,attackIndex,attack,borrowed:true});}
     if(state.format==='classic'&&(current.reprintOf||current.id)==='pl4-94'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const seen=new Set(out.map(x=>x.cardId+':'+x.attackIndex));
