@@ -1342,7 +1342,7 @@
       }else for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
     }
     if(state.format==='classic'&&['hgss1-111','hgss1-112'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const n=Object.values(next).filter(Number.isFinite).reduce((x,y)=>x+Number(y||0),0);return {Fire:n};}
-    if(state.format==='classic'&&slot?.cardId==='dp7-103'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+    if(state.format==='classic'&&(slot?.cardId==='dp7-103'||slot?.cardId==='clc-3'&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k]))&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const n=Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((total,[,v])=>total+Number(v||0),0);
       return {Fire:n};
     }

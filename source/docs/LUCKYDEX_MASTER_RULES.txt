@@ -7493,3 +7493,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1068 — Pokémon TCG Classic Venusaur ===
 34 English prints including 2 collection-only Basic Energy. Mixed-set only, Promo Vault. Lugia Rising Wind uses existing Energy Zone coin gate; Sun Seed +100 to opposing Active only for exact Venusaur name.
+
+=== v0.69.1069 — Pokémon TCG Classic Charizard ===
+34 English prints including 2 collection-only Basic Energy. Mixed-set only, Promo Vault. Scorching Charcoal +100 to opposing Active only for exact Charizard name. Phoenix Breath uses discard recovery; Buzzap supplies two rainbow units.
