@@ -552,7 +552,7 @@
         if(p.onlyBench&&slot===energyBoard.active)continue;
         if((p.excludeUids||[]).includes(slot.uid)||p.energySourceUid&&slot.uid!==p.energySourceUid||p.allowedUids&&!p.allowedUids.includes(slot.uid))continue;
         const target={type:'effectChoice',choiceTarget:slot===energyBoard.active?'active':'bench',choiceBenchIndex:slot===energyBoard.active?undefined:Number(slot.benchSlot),choiceCardId:slot.cardId};
-        for(const [energyType,amount] of Object.entries(slot.energy||{})){
+        for(const [energyType,amount] of Object.entries(p.projectBasicEnergy?effects.projectedBasicEnergy(state,p.selectionSide||side,slot,data.cardById):slot.energy||{})){
           if((p.excludeBasicEnergyUids||[]).includes(slot.uid)||p.specialOnly||Number(amount)<=0||(p.energyTypes&&!p.energyTypes.includes(energyType)))continue;
           out.push({...target,effectEnergyType:energyType,...(p.special==='sm7BeforeAttack'||(['rainbowBrush','swsh10FrontierRoad'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'&&!!p.effect?.maxMoves)?{choiceLabel:`${data.cardById(slot.cardId)?.name}: ${energyType} Energy`}:{})});
         }
