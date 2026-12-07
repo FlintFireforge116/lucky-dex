@@ -163,7 +163,7 @@
   }
   function flexibleSpecialProduct(set){
     const k=keyOf(set);
-    const known=/\btrainer kit\b|\bmcdonald\b|\bmy first battle\b|\b(?:pokemon )?tcg classic\b|\bpokemon trading card game classic\b|^rumble$|\bpokemon rumble\b|\bsouthern islands\b|\bkalos starter set\b|\bbox topper\b|\benerg(?:y|ies)\b/;
+    const known=/\btrainer kit\b|\bmcdonald\b|\bmy first battle\b|\b(?:pokemon )?tcg classic\b|\bpokemon trading card game classic\b|^rumble$|\bpokemon rumble\b|\bpokemon futsal\b|\bsouthern islands\b|\bkalos starter set\b|\bbox topper\b|\benerg(?:y|ies)\b/;
     if(!known.test(k))return null;
     const total=Math.max(0,Number(set?.cardCount?.total??set?.cardCount?.official??set?.total??set?.setTotal)||0);
     const count=!total?4:total<=40?4:total<=70?6:total<=100?8:10;

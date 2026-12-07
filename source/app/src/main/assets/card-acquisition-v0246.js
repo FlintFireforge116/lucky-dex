@@ -60,7 +60,7 @@
     if(name==='world collection'||name.startsWith('world collection ')||id==='world collection'||id.startsWith('world collection '))return true;
     if(name==='best of game'||id==='best of game')return true;
     if(name==='pokemon futsal collection'||id==='pokemon futsal collection')return true;
-    if(id==='clv'||id==='library clv'||name==='pokemon tcg classic venusaur'||id==='clc'||id==='library clc'||name==='pokemon tcg classic charizard'||id==='clb'||id==='library clb'||name==='pokemon tcg classic blastoise')return true;
+    if(id==='clv'||id==='library clv'||name==='pokemon tcg classic venusaur'||id==='clc'||id==='library clc'||name==='pokemon tcg classic charizard'||id==='clb'||id==='library clb'||name==='pokemon tcg classic blastoise'||id==='fut20'||id==='library fut20'||name==='pokemon futsal collection'||name==='pokemon futsal 2020')return true;
     if(name==='pokemon rumble'||id==='ru1'||id==='library ru1'||id==='pokemon rumble')return true;
     return false;
   }

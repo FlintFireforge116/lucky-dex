@@ -7499,3 +7499,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1070 — Pokémon TCG Classic Blastoise ===
 34 English prints including 2 collection-only Basic Energy. Mixed-set only, Promo Vault. Drops in the Ocean +100 to opposing Active only for exact Blastoise name. Aqua Lift free retreat with Water; Dampening Shield removes Weakness and Resistance while Benched.
+
+=== v0.69.1071 — Pokémon Futsal Collection ===
+Five unique numbered prints, mixed-set only, Promo Vault. Preserve full printed names; Make the Assist uses physical Basic Energy from hand.
