@@ -5577,6 +5577,16 @@
 
   // EX Crystal Guardians, August 2006. Printed outcomes and player decisions are
   // kept separate from pre-Weakness/Resistance damage calculations in resolveAttack.
+  function ex14RecycleOptions(ctx){
+    if(neoAllergicPollenBlocks(ctx))return [];
+    const us=own(ctx),out=[],targets=pokemonOn(us).filter(p=>!primevalLocked(ctx,p));
+    for(const [type,n] of Object.entries(us.energyDiscard||{}))if(Number(n)>0&&ctx.cardById(type==='Fairy'?'xy12-99':neoBasicIds[type])?.basicEnergy)
+      for(const p of targets)out.push({type,targetUid:p.uid,label:type+' Basic Energy → '+ctx.cardById(p.cardId)?.name+(p===us.active?' (Active)':' (Bench '+(Number(p.benchSlot)+1)+')')});
+    for(const ref of us.discard||[]){const c=ctx.cardById(ref.cardId);if(c?.kind!=='energy')continue;
+      for(const p of targets)if(c.basicEnergy||c.specialEnergy&&ctx.canAttachRecoveredSpecial?.(ref,p)!==false)
+        out.push({uid:ref.uid,type:c.basicEnergy?c.subtype:null,targetUid:p.uid,label:c.name+' → '+ctx.cardById(p.cardId)?.name+(p===us.active?' (Active)':' (Bench '+(Number(p.benchSlot)+1)+')')});}
+    return out;
+  }
   function ex14Rule(e,ctx){
     const key=String(e.rule||'').slice(5),[ns,part]=key.split(':'),n=Number(ns),us=own(ctx),foe=other(ctx),
       a=ctx.attacker||us.active,d=ctx.defender||foe.active,c=ctx.action||{},turn=Number(ctx.state.turnNumber),
@@ -5608,6 +5618,22 @@
     const names=(arr)=>arr.map(ref=>card(ref)?.name||'Card');
     if(part==='power'){
       switch(n){
+        case 98:{ // Energy Recycle: one card at a time; all legal placements until three or exhausted.
+          const options=ex14RecycleOptions(ctx),remaining=Number(e.remaining??3);
+          if(ctx.resolvingChoice){
+            const option=options[Number(c.choiceOption)],target=my.find(p=>p.uid===option?.targetUid);
+            if(!option||!target)return;
+            if(option.uid){const i=us.discard.findIndex(r=>r.uid===option.uid),ref=effectTakeDiscardCard(ctx,us,i);if(!ref)return;
+              if(!option.type)(target.specialEnergy||(target.specialEnergy=[])).push(ref);
+            }else if(!effectTakeDiscardEnergy(ctx,us,option.type,1))return;
+            if(option.type){target.energy[option.type]=Number(target.energy[option.type]||0)+1;ctx.onEnergyAttached?.(target,option.type,1);}
+            else {const ref=target.specialEnergy.at(-1);ctx.onEnergyAttached?.(target,Object.keys(card(ref)?.effect?.provides||{})[0]||'Colorless',1);}
+            ctx.state.log.push({type:'ex14EnergyRecycle',side:ctx.side,targetUid:target.uid,energyType:option.type,cardUid:option.uid});
+            if(remaining>1&&ex14RecycleOptions(ctx).length){ex14Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});return;}
+            ctx.endTurn?.();return;
+          }
+          if(options.length)pick('option',{options:options.map(x=>x.label),optional:false,prompt:'Energy Recycle — choose Energy and destination ('+remaining+' remaining)'});return;
+        }
         case 91:{ // Constrain: the Power owner chooses first, then the other player.
           const step=e.step||'self',board=step==='self'?us:foe;
           if(ctx.resolvingChoice&&board.hand.length>6){
@@ -5880,6 +5906,9 @@
           a.damage=Number(a.damage||0)+recoil;
           ctx.state.log.push({type:'ex14BurnAwayRecoil',side:ctx.side,damage:recoil,cardId:a.cardId});}
         return;
+      }
+      case '98:0':{ // Ultra Pump's hand payment has already been validated and paid before damage.
+        if(e.paid){const target=foe.bench.find(p=>p.uid===e.benchUid);if(target)damage(foe,target,20);}return;
       }
       case '91:0':{ // Upstream returns real Energy cards and materialized ledger units, not new supply.
         if(neoAllergicPollenBlocks(ctx))return;
@@ -30686,7 +30715,13 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(key==='92:1'&&(defender?.abilities||[]).length)damage+=20;
         if(key==='96:0')damage=60+10*(Number(ctx.state.prizeCount||5)-(foe.prizes?.length||0));
         if(key==='97:1')damage=70;
-        if(key==='98:0')damage=60+(ctx.action?.effectSelection==='boost'?20:0);
+        if(key==='98:0'){
+          const [one,two,benchUid]=String(ctx.action?.effectSelection||'').split('|'),r1=us.hand.find(r=>r.uid===one),r2=us.hand.find(r=>r.uid===two);
+          const valid=r1&&r2&&r1!==r2&&(foe.bench.length?foe.bench.some(p=>p.uid===benchUid):!benchUid);
+          damage=valid?80:60;
+          if(valid){for(const ref of [r1,r2]){us.hand.splice(us.hand.indexOf(ref),1);us.discard.push(ref);}
+            pending.push({...e,paid:true,benchUid});}return;
+        }
         if(key==='10:0')damage=10;
         if(key==='30:0')damage=20;
         if(key==='16:1'&&Number(a?.ex14HighKickUntil||0)===ctx.state.turnNumber)damage=70;
@@ -32335,6 +32370,13 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     if(neoAllergicPollenPure(effect)&&neoAllergicPollenBlocks(ctx))return ctx.isAttack?[{}]:[];
 
+    if(effect?.type==='neoRule'&&effect.rule==='ex14:98:power')return ex14RecycleOptions({...ctx,isAbility:true}).length?[{}]:[];
+    if(effect?.type==='neoRule'&&effect.rule==='ex14:98:0'){
+      const us=own(ctx),bench=other(ctx).bench,out=[{effectSelection:'',choiceLabel:'60 damage — keep hand'}];
+      for(let i=0;i<us.hand.length;i++)for(let j=i+1;j<us.hand.length;j++)for(const p of bench.length?bench:[null])
+        out.push({effectSelection:us.hand[i].uid+'|'+us.hand[j].uid+'|'+(p?.uid||''),choiceLabel:'Discard '+ctx.cardById(us.hand[i].cardId)?.name+' + '+ctx.cardById(us.hand[j].cardId)?.name+' · 80 damage'+(p?' + 20 to '+ctx.cardById(p.cardId)?.name+' (Bench '+(Number(p.benchSlot)+1)+')':'')});
+      return out;
+    }
     if(effect?.type==='neoRule'&&effect.rule==='revelation:lavaFlow')return neoLavaFlowChoices(ctx);
     if(effect?.type==='neoRule'&&effect.rule==='revelation:electromagneticpower')return neoMagneticMoves(ctx).length?[{}]:[];
     if(effect?.type==='neoRule'&&effect.rule==='revelation:bear'){const a=ctx.attacker;return a&&(ctx.maxHp?.(ctx.side,a)??ctx.cardById(a.cardId)?.hp??0)-Number(a.damage||0)>10&&pokemonOn(own(ctx)).some(p=>p!==a&&/^Unown(?: \[|$)/.test(ctx.cardById(p.cardId)?.name||'')&&Number(p.damage||0)>=10)?[{}]:[];}
