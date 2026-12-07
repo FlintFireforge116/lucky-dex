@@ -238,6 +238,7 @@ function runSmokes(cards,{data,core,opponents}){
       if(fixtureCard.name==='Anthea & Concordia'){const own=s.sides[side];own.active=core.makePokemonSlot('me2pt5-155',3,'audit-n-active');own.benchLimit=8;own.bench=['me2pt5-33','me2pt5-137','me2pt5-51','sv9-105','me2pt5-154','sv8-57'].map((id,i)=>({...core.makePokemonSlot(id,3,'audit-n-'+i),benchSlot:i}));s.stadium={cardId:'sv7-131',uid:'audit-area-zero',ownerSide:side};}
       if(fixtureCard.name==='Canari'){s.sides[side].hand.push({cardId:'me2pt5-1',uid:'audit-canari-payment'});s.sides[side].deck.unshift({cardId:'me2pt5-55',uid:'audit-canari-target'});}
       if(fixtureCard.effect?.type==='heal'||(fixtureCard.setId==='sm35'&&fixtureCard.name==='Pokémon Breeder'))s.sides[side].active.damage=20;
+      if(card.id==='pop8-10'){const own=s.sides[side];own.bench[0]={...core.makePokemonSlot('pop8-12',3,'audit-pop8-chimchar'),benchSlot:0};own.hand.push({cardId:'dp1-56',uid:'audit-pop8-monferno'});}
       if(card.id==='np-26'){s.sides[side].active.damage=30;s.sides[side==='player'?'opponent':'player'].active.damage=20;}
       if(['np-27','np-36'].includes(card.id)){for(const who of ['player','opponent'])s.sides[who].active.tool={cardId:'sv4-164',uid:'audit-np-tidal-'+who};}
       // The autobuilder intentionally excludes orphan Fossils. Supply a

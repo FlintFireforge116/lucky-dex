@@ -7481,3 +7481,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1064 — POP Series 7 ===
 17 numbered prints; mixed only; two-card boosters; Delibird Present searches any card, Mothim Silver Wind targets the defending Pokémon.
+
+=== v0.69.1065 — POP Series 8 ===
+17 numbered prints; mixed only; two-card boosters; shared engine effects and existing historical Trainer adaptations.
