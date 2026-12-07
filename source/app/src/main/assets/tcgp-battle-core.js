@@ -865,7 +865,7 @@
       if(copies&&!effects.metalGogglesActive(state,meta.source.side,meta.attacker,data.cardById))meta.attacker.damage=Number(meta.attacker.damage||0)+100*copies;
     }
     // Delayed attack effect: only a physical hand attachment to the same Active Pokémon on the next turn.
-    if(state.format==='classic'&&event==='energyAttached'&&meta.fromHand&&onlySource===ss.active&&onlySource?.energyAttachStatusTrap?.expiresTurn===state.turnNumber){
+    if(state.format==='classic'&&event==='energyAttached'&&(meta.fromHand||meta.normalZoneAttachment&&onlySource?.energyAttachStatusTrap?.neo3TriggeredPoison)&&onlySource===ss.active&&onlySource?.energyAttachStatusTrap?.expiresTurn===state.turnNumber){
       if(onlySource.energyAttachStatusTrap.damageCounters){const amount=onlySource.energyAttachStatusTrap.damageCounters;if(!effects.metalGogglesActive(state,side,onlySource,data.cardById)){onlySource.damage=Number(onlySource.damage||0)+amount;state.log.push({type:'me1ElectrifiedIncisors',side,targetUid:onlySource.uid,amount});}}else effects.applyEffect({type:'status',target:'self',status:onlySource.energyAttachStatusTrap.status},effectContext(state,side,{},onlySource));
     }
     if(state.format==='classic'&&event==='energyAttached'&&meta.fromHand&&onlySource){
@@ -4941,7 +4941,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       s.energyUsed = true;
       if(state.format==='classic'&&type==='Fairy'&&pokemonOn(s).some(p=>p.cardId==='xy1-95'&&
         !effects.abilitiesSuppressed(state,side,p,data.cardById)))target.conditions={};
-      state.log.push({type:'attach',side,target:matched.target,benchIndex:matched.benchIndex,cardId:target.cardId,energyType:type});triggerAbilities(state,'energyAttached',side,target,{energyType:type,fromZone:true});triggerAbilities(state,'opponentEnergyAttached',side==='player'?'opponent':'player',null,{target,energyType:type,fromZone:true,sourceSide:side});
+      state.log.push({type:'attach',side,target:matched.target,benchIndex:matched.benchIndex,cardId:target.cardId,energyType:type});triggerAbilities(state,'energyAttached',side,target,{energyType:type,fromZone:true,normalZoneAttachment:true});triggerAbilities(state,'opponentEnergyAttached',side==='player'?'opponent':'player',null,{target,energyType:type,fromZone:true,sourceSide:side});
       offerExpeditionHarvestBounty(state,side,target);if(state.phase!=='effectChoice')resolveKnockOut(state,null);
       return state;
     }

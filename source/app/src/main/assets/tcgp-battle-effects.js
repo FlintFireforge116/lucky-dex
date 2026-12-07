@@ -16095,6 +16095,19 @@
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
   function neoRule(e,ctx){
+    if(e.rule==='revelation:triggeredPoison'){
+      applyEffect({type:'energyAttachStatusTrap',target:'opponentActive',status:'poison',neo3TriggeredPoison:true},ctx);return;
+    }
+    if(e.rule==='revelation:terrorize'){
+      const p=other(ctx).active;if(p&&ctx.cardById(p.cardId)?.stage==='Basic'&&!protectedFromEffects(p,ctx))applyEffect({type:'chooseAttackLock',duration:'opponentTurn'},ctx);return;
+    }
+    if(e.rule==='revelation:overheadToss'){
+      if(ctx.resolvingChoice){applyEffect({type:'selectedSelfBenchDamage',amount:10},ctx);return;}
+      if(own(ctx).bench.length){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Overhead Toss'});if(!heads)ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:false,effect:e});}return;
+    }
+    if(e.rule==='revelation:negativeIon'){
+      const p=other(ctx).active;if(p&&ctx.attacker&&!protectedFromEffects(p,ctx))p.wpDamageDebuff={sourceUid:ctx.attacker.uid,turn:ctx.state.turnNumber+1,amount:10,before:true};return;
+    }
     if(e.rule==='revelation:softboiled'){
       const a=ctx.attacker;if(!a||!a.damage||ctx.action?.choiceSkip)return;
       if(!ctx.resolvingChoice){ctx.requestChoice?.({kind:'option',side:'self',optional:true,options:['Flip for Softboiled'],effect:e,prompt:'Softboiled — optionally flip to heal'});return;}
@@ -25572,7 +25585,7 @@
       case 'forceFirstCoinHead':{const ss=own(ctx);ss.forceFirstCoinHeadTurn=ctx.state.turnNumber;ss.forceFirstCoinHeadUsed=false;break;}
       case 'coinReroll':case 'toolCapacity':case 'repeatAttack':case 'chooseDiscardForBonus':case 'weaknessMultiplier':case 'statusRecoveryAura':case 'copyRandomAttackFromPrivate':break;
       case 'weaknessGuard':for(const target of affected())target.weaknessGuard={duration:effect.duration||'opponentTurn',expiresTurn:effect.duration==='opponentTurn'?ctx.state.turnNumber+1:null};break;
-      case 'energyAttachStatusTrap':for(const target of affected())target.energyAttachStatusTrap={status:effect.status,damageCounters:effect.damageCounters,expiresTurn:ctx.state.turnNumber+1};break;
+      case 'energyAttachStatusTrap':for(const target of affected())target.energyAttachStatusTrap={status:effect.status,damageCounters:effect.damageCounters,neo3TriggeredPoison:!!effect.neo3TriggeredPoison,expiresTurn:ctx.state.turnNumber+1};break;
       case 'copyRandomTrainerEffect':{if(effect.source==='selfTop'){const [ref]=mill(ctx,own(ctx),0,1),card=ref&&ctx.cardById(ref.cardId);if(ref)log({type:'revealDeck',side:ctx.side,cards:[ref.cardId]});if(card?.trainerType==='Supporter'&&card.effect&&card.battleEnabled&&Number(ctx.copyDepth||0)<3){log({type:'copyTrainer',cardId:card.id,source:'selfTop'});applyEffect(card.effect,{...ctx,copyDepth:Number(ctx.copyDepth||0)+1});}break;}const ss=effect.source==='opponentHand'?other(ctx).hand:other(ctx).deck,candidates=ss.map((r,index)=>({r,index,card:ctx.cardById(r.cardId)})).filter(x=>x.card?.kind==='trainer'&&x.card?.trainerType===effect.trainerType&&x.card?.effect&&(!effect.excludeName||x.card.name!==effect.excludeName));if(candidates.length){const hit=candidates[Math.floor(ctx.random(ctx.state)*candidates.length)];log({type:'copyTrainer',cardId:hit.card.id,source:effect.source});applyEffect(hit.card.effect,ctx);if(effect.shuffleAfter&&effect.source==='opponentDeck')ctx.shuffle?.(ctx.state,other(ctx).deck);}break;}
       case 'healActiveReturnTrainer':{const slot=own(ctx).active,before=Number(slot?.damage||0),healed=Math.min(before,Number(effect.amount||0));if(slot)slot.damage=Math.max(0,before-legendaryHealAmount(ctx.state,slot,ctx.cardById,(healed)));const ref=ctx.trainerRef;if(ref){if(healed>0){const heads=coin(ctx);log({type:'coin',heads,results:[heads]});if(heads)own(ctx).hand.push(ref);else own(ctx).discard.push(ref);}else own(ctx).discard.push(ref);}break;}
       case 'selfKoAttachAsEnergy':{
@@ -31250,6 +31263,12 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
           case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
+          case 'revelation:aerowing':{
+            if(ctx.action?.effectSelection==='flip'){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Aerowing'});damage=heads?80:0;if(!heads)attackDoesNothing=true;}return;
+          }
+          case 'revelation:lightningStrike':{
+            if(ctx.action?.effectSelection==='discard'&&swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Lightning').length){applyEffect({type:'discardEnergyCard',target:'self',amount:'all',energyType:'Lightning',strictEnergyType:true,timing:'beforeDamage'},ctx);damage=80;}return;
+          }
           case 'revelation:psychicLeaf':{
             const amount=totalEnergy(ctx.defender?.energy||{})+(ctx.defender?.specialEnergy||[]).length;
             damage=10+10*rolls(amount);
@@ -31875,6 +31894,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     return [{}];
   }
   function choicesForEffect(effect,ctx){
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:aerowing')return [{effectSelection:'keep',choiceLabel:'40 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 80 or 0 damage'}];
+    if(effect?.type==='neoRule'&&effect.rule==='revelation:lightningStrike')return [{effectSelection:'keep',choiceLabel:'40 damage — keep Energy'},...(swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,'Lightning').length?[{effectSelection:'discard',choiceLabel:'80 damage — discard all Lightning Energy'}]:[])];
     if(effect?.type==='neoRule'&&effect.rule==='pop5:aerowing')return [{effectSelection:'keep',choiceLabel:'30 damage — no coin flip'},{effectSelection:'flip',choiceLabel:'Flip a coin — 60 or 0 damage'}];
 
     if(effect?.type==='sm7Rule'&&effect.rule==='xypMagmaEruption')return [{effectSelection:'keep',choiceLabel:'120 damage — keep decks'},{effectSelection:'boost',choiceLabel:'Discard up to 3 cards from each deck — +40 per Energy'}];
@@ -34535,7 +34556,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(!ignoreDefenderEffects&&state?.format==='classic'&&n>0&&state.sides[defenderSide]?.active&&
        !abilitiesSuppressed(state,defenderSide,state.sides[defenderSide].active,cardById)&&
        upgradeAbilities(state.sides[defenderSide].active,cardById).some(a=>a.name==='Pressure'&&a.type==='passive'))n=Math.max(0,n-20);
-    if(!ignoreDefenderEffects&&state?.format==='classic'&&attackerSlot.wpDamageDebuff?.sourceUid===defenderSlot.uid&&attackerSlot.wpDamageDebuff.turn===state.turnNumber&&attackerSlot.wpDamageDebuff.before)n=Math.max(0,n-20);
+    if(!ignoreDefenderEffects&&state?.format==='classic'&&attackerSlot.wpDamageDebuff?.sourceUid===defenderSlot.uid&&attackerSlot.wpDamageDebuff.turn===state.turnNumber&&attackerSlot.wpDamageDebuff.before)n=Math.max(0,n-Number(attackerSlot.wpDamageDebuff.amount??20));
     const guard=defenderSlot.weaknessGuard;if(state?.format==='classic'){
       const ownerActive=state.sides?.[defenderSide]?.active;
       if(n>0&&state.sides[defenderSide]?.active===defenderSlot&&activeToolsOf(state,attackerSlot,cardById).some(ref=>ref.cardId==='ex8-92'))n+=10;
