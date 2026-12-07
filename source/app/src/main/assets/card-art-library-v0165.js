@@ -46,10 +46,20 @@
   async function dbPut(value){
     try{const db=await openDb();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(value,DB_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}catch(_){ }
   }
+  const MEP_STARTER_ROWS=[["mebsp-055","055","Treecko","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_055_R_EN.png"],["mebsp-056","056","Torchic","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_056_R_EN.png"],["mebsp-057","057","Mudkip","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_057_R_EN.png"],["mebsp-058","058","Chespin","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_058_R_EN.png"],["mebsp-059","059","Fennekin","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_059_R_EN.png"],["mebsp-060","060","Froakie","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_060_R_EN.png"],["mebsp-061","061","Sprigatito","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_061_R_EN.png"],["mebsp-062","062","Fuecoco","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_062_R_EN.png"],["mebsp-063","063","Quaxly","Promo","https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEP/MEP_063_R_EN.png"]];
   function validIndex(index){return !!(index&&Array.isArray(index.sets)&&index.sets.length&&Number(index.schema||0)>=1);}
   // Delta Reign shipped after the last full external index snapshot. Keep this
   // 141-card bundle available even while offline, or if the remote index is stale.
   function withBundledDeltaReign(index){
+    const mep=index?.sets?.find(row=>String(row?.k||row?.key||"").toLowerCase()==="mebsp");
+    if(mep){
+      const existing=setCards(mep), numbers=new Set(existing.map(row=>normalizeNumber(recordFields(row).number)));
+      const added=MEP_STARTER_ROWS.filter(row=>!numbers.has(normalizeNumber(row[1])));
+      if(added.length){
+        const replacement={...mep,c:[...existing,...added].sort((a,b)=>Number(recordFields(a).number)-Number(recordFields(b).number))};
+        index={...index,sets:index.sets.map(row=>row===mep?replacement:row),card_count:Number(index.card_count||0)+added.length};
+      }
+    }
     const svp=index?.sets?.find(row=>String(row?.k||row?.key||"")==="svbsp");
     if(svp&&Array.isArray(svp.c)&&!svp.c.some(row=>String(row?.[1])==="225")){
       const replacement={...svp,c:[...svp.c,["svbsp-225","225","Pikachu","Promo","https://images.dexli.st/en/svp-225-71433a5af7/low.webp"]]};
@@ -201,6 +211,12 @@
     const manifest=installedManifest(set._libraryKey);
     if(manifest?.cards?.length){
       const cards=manifest.cards.filter(row=>row?.id&&row?.file).map(row=>cardFromInstalledRecord(row,set));
+      // An older installed Mega promo ZIP must not hide the newly indexed starters.
+      if(String(set._libraryKey).toLowerCase()==='mebsp'){
+        const numbers=new Set(cards.map(card=>normalizeNumber(card.number)));
+        for(const record of MEP_STARTER_ROWS)if(!numbers.has(normalizeNumber(record[1])))cards.push(cardFromIndexRecord(record,set));
+        cards.sort((a,b)=>Number(a.number)-Number(b.number));
+      }
       const total=cards.length;return {...set,cards,cardCount:{total,official:total},_libraryInstalled:true};
     }
     const index=await getIndex();const row=findIndexSet(index,set._libraryKey);if(!row)throw new Error('exact card index is unavailable for this set');
