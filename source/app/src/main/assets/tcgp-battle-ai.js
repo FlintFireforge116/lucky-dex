@@ -36,7 +36,7 @@
     const before=core.effectiveEnergy(state,side,slot);
     const after=core.effectiveEnergy(state,side,{...slot,specialEnergy:[...(slot.specialEnergy||[]),ref]});
     const value=attack=>Math.max(0,missingForCost(attack.cost,before)-missingForCost(attack.cost,after));
-    const current=data.cardById(slot.cardId);
+    const current=effects.fossilDittoEffectiveCard(state,side,slot,data.cardById);
     const attackGain=Math.max(0,...(current?.attacks||[]).map(value));
     if(attackGain>0)return attackGain*50;
     // A speculative attachment is only worthwhile if a *real* evolution of
@@ -95,7 +95,7 @@
   // repeatedly yet never attach the real cards in its hand.
   function attachScore(action,state,side){
     const s=state.sides[side],slot=slotFor(s,action.target,action.benchIndex);if(!slot)return -100;
-    const card=data.cardById(slot.cardId),attacks=card?.attacks||[];
+    const card=effects.fossilDittoEffectiveCard(state,side,slot,data.cardById),attacks=card?.attacks||[];
     const energyType=action.type==='attach'?s.energyType:null;
     const ref=action.type==='attachSpecial'?s.hand[action.handIndex]:null,handCard=ref?data.cardById(ref.cardId):null;
     const after={...slot,energy:{...(slot.energy||{})},specialEnergy:[...(slot.specialEnergy||[])]};

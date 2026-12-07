@@ -101,7 +101,7 @@ const TEXT={
 };
 const ABILITIES={
  1:[{name:'Prehistoric Power',type:'passive',disabledByStatus:true,effect:{type:'actionLock',cardType:'Evolution',duration:'whileInPlay'},text:'Neither player may evolve Pokémon while Aerodactyl’s Power is active.'}],
- 3:[{name:'Transform',type:'passive',activeOnly:true,disabledByStatus:true,effect:{type:'noop'},text:'While Active, copy the defending Pokémon’s card, stats and attacks (except evolution), and treat attached Energy as any type.'}],
+ 3:[{name:'Transform',type:'passive',activeOnly:true,disabledByStatus:true,effect:{type:'noop'},text:'While Active, copy the defending Pokémon’s printed card and Powers, except Ditto cannot evolve and keeps Transform. Attached Energy may provide any type. Stops while Asleep, Confused or Paralyzed.'}],
  4:[{name:'Step In',type:'activated',benchOnly:true,oncePerTurn:true,effect:{type:'switch',side:'self',source:'bench'},text:'Once per turn, switch Benched Dragonite with your Active Pokémon.'}],
  5:[{name:'Curse',type:'activated',oncePerTurn:true,disabledByStatus:true,effect:{type:'fossilMoveCounter',side:'opponent'},text:'Move one damage counter from one opposing Pokémon to another, including for a knockout.'}],
  6:[{name:'Transparency',type:'passive',disabledByStatus:true,effect:{type:'fossilTransparency'},text:'Flip a coin when an attack would affect Haunter; on heads, prevent all effects including damage.'}],
@@ -112,7 +112,7 @@ const ABILITIES={
  56:[{name:'Cowardice',type:'activated',disabledByStatus:true,effect:{type:'returnToHand',target:'self',discardAttached:true,requirePlayedBeforeTurn:true},text:'Return Tentacool to your hand; discard attached cards. Cannot be used the turn Tentacool enters play.'}]
 };
 // No approximate stand-ins for powers whose behaviour needs an engine-specific implementation.
-const SPECIAL_ENGINE_REQUIRED=new Set([3]);
+const SPECIAL_ENGINE_REQUIRED=new Set();
 const rows=[];
 for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const attacks=(moves||'').split(';').filter(Boolean).map(move=>{const [name,cost,rawDamage,key='']=move.split('~');const effect=key?(effects[key]||null):{type:'noop'};return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|untilTails|flail|thunderstorm/.test(key)?'×':/waterGun/.test(key)?'+':null,effect,text:TEXT[key]||''};});const n=Number(number);const abilities=ABILITIES[n]||[],reasons=[];
  if(SPECIAL_ENGINE_REQUIRED.has(n))reasons.push(`${name} needs special Fossil rules implementation`);

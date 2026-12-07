@@ -1008,7 +1008,7 @@
     const tangling=state.format==='classic'?pokemonOn(state.sides[opponent]).filter(p=>p.cardId==='sm1-87'&&!effects.abilitiesSuppressed(state,opponent,p,data.cardById)).length:0;
     if(state.format==='classic'&&top?.abilities?.some(a=>a.name==='Synchronized Lift')&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&top.abilities.find(a=>a.name==='Synchronized Lift').effect.condition.names.every(name=>pokemonOn(state.sides[side]).some(p=>data.cardById(p.cardId)?.name===name)))return 0;
     if(state.format==='classic'&&slot?.cardId==='pop4-3'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&(Object.values(slot.energy||{}).some(n=>Number(n)>0)||(slot.specialEnergy||[]).length))return 0;
-    const printedRetreat=Number((slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):previous||top)?.retreat||0)+tangling;
+    const printedRetreat=Number((effects.fossilDittoCopy(state,side,slot,data.cardById)||(slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):previous||top))?.retreat||0)+tangling;
     if(state.format==='classic'&&['sv10-36','me2pt5-24','me2pt5-222'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!Object.values(slot.energy||{}).some(n=>Number(n)>0)&&!(slot.specialEnergy||[]).length)return 0;
     // Rescue Board's low-HP rule is a zero cost, not a finite reduction.
     // Check before legacy early-return retreat modifiers; legality still checks locks.
@@ -1347,6 +1347,7 @@
         else {next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed=Object.fromEntries(basicTypes.map(type=>[type,true]));}
       }else for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
     }
+    if(effects.fossilDittoCopy(state,side,slot,data.cardById))return {Miracle:Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0)};
     if(state.format==='classic'&&['hgss1-111','hgss1-112'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const n=Object.values(next).filter(Number.isFinite).reduce((x,y)=>x+Number(y||0),0);return {Fire:n};}
     if(state.format==='classic'&&(slot?.cardId==='dp7-103'||slot?.cardId==='clc-3'&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k]))&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
       const n=Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((total,[,v])=>total+Number(v||0),0);
@@ -1395,9 +1396,11 @@
     return remaining<=0?{energy:generated,specialEnergy:special,discardSpecial}:null;
   }
   function abilitiesFor(card,slot,state){
-    const copied=slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):null;
+    const who=['player','opponent'].find(w=>state?.sides?.[w]?.active?.uid===slot?.uid);
+    const fossilCopy=effects.fossilDittoCopy(state,who,slot,data.cardById);
+    const copied=fossilCopy||(slot?.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard):null);
     const printed=copied||card;
-    const own=[...(printed?.abilities?.length?printed.abilities:Array.isArray(printed?.ability)?printed.ability:[printed?.ability]).filter(Boolean)];
+    const own=[...(printed?.abilities?.length?printed.abilities:Array.isArray(printed?.ability)?printed.ability:[printed?.ability]).filter(Boolean),...(fossilCopy?card?.abilities||[]:[])];
     if(card?.pokemonV&&activeToolsOf(state,slot).some(ref=>ref.cardId==='swsh12-156'))own.push({name:'Star Alchemy',type:'activated',oncePerTurn:true,vstarPower:true,printedPowerType:'tool',disabledByStatus:false,effect:{type:'searchChosen',amount:1,filter:{}}});
     if(card?.pokemonV&&activeToolsOf(state,slot).some(ref=>ref.cardId==='swsh12pt5-143'))own.push({name:'Star Order',type:'activated',oncePerTurn:true,vstarPower:true,printedPowerType:'tool',disabledByStatus:false,effect:{type:'sm7Rule',rule:'czStarOrder'}});
     // An attached Call Energy is a usable Active-Pokémon action, not a
@@ -1443,8 +1446,10 @@
   function attackSource(state,side,action){return action?.sourceUid?findSlotByUid(state,side,action.sourceUid):state?.sides?.[side]?.active;}
   function attackOptions(state,side){
     const slot=state?.sides?.[side]?.active,current=data.cardById(slot?.cardId);if(!slot||!current)return[];
-    const printed=slot.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard)||current:current;
+    const fossilCopy=effects.fossilDittoCopy(state,side,slot,data.cardById);
+    const printed=fossilCopy||(slot.cardId==='SNAP99-132'&&slot.snap99TransformCard?data.cardById(slot.snap99TransformCard)||current:current);
     const out=(printed.attacks||[]).map((attack,attackIndex)=>({cardId:printed.id,attackIndex,attack,previous:false,borrowed:printed!==current}));
+    if(effects.isFossilDitto(slot))return out;
     if(state.format==='classic'&&current.id==='neo3-26'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k])){const c=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(c?.battleEnabled&&c.id!==current.id)for(const [attackIndex,attack] of (c.attacks||[]).entries())out.push({cardId:c.id,attackIndex,attack,borrowed:true});}
     if(state.format==='classic'&&['dp6-27','xyp-XY40'].includes(current.id)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const other=data.cardById(state.sides[side==='player'?'opponent':'player'].active?.cardId);if(other&&other.id!==current.id)for(const [attackIndex,attack] of (other.attacks||[]).entries())out.push({cardId:other.id,attackIndex,attack,borrowed:true});}
     if(state.format==='classic'&&(current.reprintOf||current.id)==='pl4-94'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
@@ -2082,7 +2087,7 @@
     const wpGuard=state.format==='classic'&&foe.active?.cardId==='basep-49'&&!Object.values(foe.active.conditions||{}).some(Boolean)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById);
     if (!wpGuard && !(state.format==='classic'&&['swsh3-91','sv3pt5-139'].includes(foe.active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)) && !(state.format==='classic'&&conditions.poison&&effects.isActionLocked(state,side,'RetreatPoisoned',data.cardById)) && !sm12Strangle && !xy2PoisonBarrier && !(state.format==='classic'&&['bw8-101','pgo-55','sm35-47'].includes(state.sides[side==='player'?'opponent':'player'].active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && !pl2SnorlaxLock && !ex10Octillery && !s.retreated && s.active && !(state.format==='classic'&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex2-3'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && Number(s.skyridgeMirageFailedTurn)!==state.turnNumber && !effects.activeSpecialEnergy(state,s.active,data.cardById).some(r=>['ecard2-145','ex8-93','ex10-98','ex15-87','pop5-8'].includes(r.cardId)) && s.bench.length&&(s.active.cardId==='SNAPFLORIO-073'||!neoTrapActive(state,side,s.active,'retreat'))&&(!conditions.sleep&&!conditions.paralysis||
         activeToolsOf(state,s.active).some(ref=>['sm5-122','sm5-122a','sm5-167'].includes(ref.cardId))||
-        s.active.cardId==='ex5-33'&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById))&&(s.active.cardId==='SNAPFLORIO-073'||!effects.isLocked(state,s.active,'retreat'))&&data.cardById(s.active.cardId).effect?.type!=='playFossil'){
+        s.active.cardId==='ex5-33'&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById))&&(s.active.cardId==='SNAPFLORIO-073'||!effects.isLocked(state,s.active,'retreat'))&&data.cardById(s.active.cardId).effect?.type!=='playFossil'&&effects.fossilDittoCopy(state,side,s.active,data.cardById)?.effect?.canRetreat!==false){
       if (s.active.cardId!=='xy4-102'&&effects.totalEnergy(effectiveEnergy(state,side,s.active)) >= retreatCost(state,side)){
         s.bench.forEach(slot=>{if(slot&&effects.snap99CanEnterActive(state,s,slot))actions.push({type:'retreat',benchIndex:Number(slot.benchSlot)});});
       }
@@ -2320,7 +2325,7 @@
         if(ability.name==='Form Change'&&[s.ex8FormChangeTurn,s.ex9FormChangeTurn,s.ex13FormChangeTurn].some(t=>Number(t)===Number(state.turnNumber)))return;
         if(ability.name==='Duplicate'&&s.sharedAbilityUsed?.duplicate===s.turnCount)return;
         if(ability.sharedOncePerTurn&&s.sharedAbilityUsed?.[ability.sharedOncePerTurn]===s.turnCount)return;
-        const base={type:'ability',cardId:source.cardId,abilityIndex,target:source===s.active?'active':'bench',...(source.snap99TransformCard?{choiceLabel:ability.name}:ability.name==='Star Alchemy'?{choiceLabel:'Star Alchemy'}:{})};if(source!==s.active)base.benchIndex=Number(source.benchSlot);
+        const base={type:'ability',cardId:source.cardId,abilityIndex,target:source===s.active?'active':'bench',...((source.snap99TransformCard||effects.isFossilDitto(source))?{choiceLabel:ability.name}:ability.name==='Star Alchemy'?{choiceLabel:'Star Alchemy'}:{})};if(source!==s.active)base.benchIndex=Number(source.benchSlot);
         for(const target of effectChoices(ability.effect,effectContext(state,side,{},source))){const victim=target.target==='opponentActive'?foe.active:target.target==='opponentBench'?foe.bench.find(p=>Number(p.benchSlot)===Number(target.benchIndex)):null;if(victim&&effects.guardianOfLove(state,side==='player'?'opponent':'player',victim,data.cardById))continue;const a={...base};if(target.target)a.effectTarget=target.target;if(target.benchIndex!=null)a.effectBenchIndex=target.benchIndex;if(target.effectEnergyType)a.effectEnergyType=target.effectEnergyType;actions.push(a);}
       });
     }
@@ -2423,7 +2428,7 @@
           // Classic resolves this use cost as one attack, discarding two Energy
           // in the effect resolver's normal deterministic order.
           const automaticCost=state.format==='classic'&&attack.effect?.type==='discardEnergyCard'&&attack.effect?.target==='self'&&attack.effect?.useCost;
-          if(automaticCost&&attack.effect.strictEnergyType&&attack.effect.energyType&&!Number(s.active.energy?.[attack.effect.energyType]||0)&&!(s.active.specialEnergy||[]).some(ref=>Number((effects.attachedSpecialProvider(state,ref,data.cardById))[attack.effect.energyType]||0)>0))continue;
+          if(automaticCost&&!effects.fossilDittoCopy(state,side,s.active,data.cardById)&&attack.effect.strictEnergyType&&attack.effect.energyType&&!Number(s.active.energy?.[attack.effect.energyType]||0)&&!(s.active.specialEnergy||[]).some(ref=>Number((effects.attachedSpecialProvider(state,ref,data.cardById))[attack.effect.energyType]||0)>0))continue;
           for(const target of automaticCost?(choices.length?[{}]:[]):choices)actions.push({type:'attack',attackIndex,attackCardId,cardId:s.active.cardId,...target});
           if(state.format==='classic'&&s.active.cardId==='SNAPFOUNJA-032'&&effects.canPayCost(effectiveEnergy(state,side,s.active),attackCost(state,side,attack)+'C'))for(const b of state.sides[side==='player'?'opponent':'player'].bench){
             actions.push({type:'attack',attackIndex,attackCardId,cardId:s.active.cardId,target:'opponentBench',benchIndex:Number(b.benchSlot)});
@@ -2791,6 +2796,7 @@
     if(startNextPromotion(state))return;
     state.phase='battle';state.promotionSide=null;
     const resume=Object.prototype.hasOwnProperty.call(state,'pendingAfterPromotion')?state.pendingAfterPromotion:'endTurn';state.pendingAfterPromotion=null;
+    if(fossilDittoLethal(state)&&resolveKnockOut(state,resume,'effect'))return;
     if(snap99WaterfallOffer(state,resume,null))return;
     if(resume==='endTurn')endTurn(state);else if(resume==='advanceTurn')advanceTurn(state);else if(resume==='repeatAttack')finishRepeatAttack(state);
   }
@@ -3254,6 +3260,7 @@
     const options=ownKnocked.flatMap(({slot:p})=>effects.snap99RecoveryOptions(state,board,p,data.cardById,{excludeReturns:true}).map(o=>({...o,slotUid:p.uid,label:o.label+' — '+(data.cardById(p.cardId)?.name||'Pokémon')+(p===board.active?' (Active)':' (Bench '+(Number(p.benchSlot)+1)+')')})));
     const basic=options.find(o=>!o.uid);return [...(basic?[basic]:[]),...options.filter(o=>o.uid)];
   }
+  function fossilDittoLethal(state){return state.format==='classic'&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>effects.isFossilDitto(p)&&(p!==state.sides[w].active||state.sides[w==='player'?'opponent':'player'].active)&&Number(p.damage||0)>=maxHp(state,w,p)));}
   function resolveKnockOut(state,resume,cause){
     if(state.snap99Duel&&(resume==='endTurn'||resume==='repeatAttack'||cause==='attack'))snap99DuelRestore(state,true);
     // Resolve the entire Unstable Charge group only after all Item choices finish.
@@ -3320,11 +3327,11 @@
     let any=false;
     while(true){
       const knocked=[];
-      for(const side of ['player','opponent'])for(const slot of [state.sides[side].active,...state.sides[side].bench].filter(Boolean))if(Number(slot.damage||0)>=maxHp(state,side,slot))knocked.push({side,slot});
+      for(const side of ['player','opponent'])for(const slot of [state.sides[side].active,...state.sides[side].bench].filter(Boolean))if(!(effects.isFossilDitto(slot)&&state.sides[side].active===slot&&!state.sides[side==='player'?'opponent':'player'].active)&&Number(slot.damage||0)>=maxHp(state,side,slot))knocked.push({side,slot,dittoForm:effects.fossilDittoCopy(state,side,slot,data.cardById)});
       if(!knocked.length)break;
       const groupOpts=snap99OrdinaryGroupKOOptions(state,knocked);
       if(groupOpts.length>1){const side=state.activeSide;beginEffectChoice(state,side,state.sides[side].active,{kind:'option',side:'self',special:'snap99CuboneGroupKO',opts:groupOpts,options:groupOpts.map(o=>o.label),prompt:'Cubone Tree — choose the Grass Energy to return to hand',koResume:resume||null,koCause:cause||null});return true;}
-      for(const {side,slot} of knocked){
+      for(const {side,slot,dittoForm} of knocked){
         const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide],card=data.cardById(slot.cardId),source=slot.lastDamageSource;
         if(state.format==='classic'&&['sm8-112','swsh3-123'].includes(slot.cardId)&&cause==='attack'&&source?.turn===state.turnNumber&&source?.side===foeSide&&source?.attack&&Number(source.damage||0)>0&&Number(slot.damage||0)-Number(source.damage||0)<=0&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){slot.damage=maxHp(state,side,slot)-10;continue;}
         if(state.format==='classic'&&cause==='attack'&&source?.side===foeSide&&source?.attack&&Number(source.turn)===Number(state.turnNumber)&&source.damageKo===true&&Number(slot.damage)===Number(source.damage)){
@@ -3551,7 +3558,7 @@
           const opts=effects.snap99RecoveryOptions(state,s,slot,data.cardById,{excludeReturns:true});
           if(opts.length>1){if(cuboneFailedGuard)slot.snap99FailedGuardTurn=state.turnNumber;beginEffectChoice(state,side,slot,{kind:'option',side:'self',special:'snap99CuboneKO',opts,options:opts.map(o=>o.label),prompt:'Cubone Tree — choose the Grass Energy to return to hand',koResume:resume||null,koCause:cause||null});return true;}
         }
-        const sm10WasActive=slot===s.active;any=true;const countsAsKnockout=!(slot.cardId==='dp3-26'&&slot.transformOnKO)&&!slot.dp2ForcedDiscard&&card?.effect?.countsAsKnockout!==false&&card?.countsAsKnockout!==false&&!['ex16-84','ex16-85','ex16-86'].includes(card?.id);if(countsAsKnockout){if(state.format==='classic'&&sm10WasActive)s.sm10HypnoPending=true;if(Number(s.lastKnockoutTurn)!==Number(state.turnNumber))s.lastKnockedOutCardIds=[];s.lastKnockoutTurn=state.turnNumber;s.lastKnockedOutCardIds.push(card.id);s.knockoutsTaken=Number(s.knockoutsTaken||0)+1;if(cause==='attack'&&source?.side===foeSide&&source?.attack){if(Number(s.lastOpponentAttackKoTurn)!==Number(state.turnNumber))s.lastOpponentAttackKoCardIds=[];s.lastOpponentAttackKoTurn=state.turnNumber;s.lastOpponentAttackKoCardIds.push(card.id);}}
+        const sm10WasActive=slot===s.active;any=true;const countsAsKnockout=dittoForm?.effect?.countsAsKnockout!==false&&!(slot.cardId==='dp3-26'&&slot.transformOnKO)&&!slot.dp2ForcedDiscard&&card?.effect?.countsAsKnockout!==false&&card?.countsAsKnockout!==false&&!['ex16-84','ex16-85','ex16-86'].includes(card?.id);if(countsAsKnockout){if(state.format==='classic'&&sm10WasActive)s.sm10HypnoPending=true;if(Number(s.lastKnockoutTurn)!==Number(state.turnNumber))s.lastKnockedOutCardIds=[];s.lastKnockoutTurn=state.turnNumber;s.lastKnockedOutCardIds.push(card.id);s.knockoutsTaken=Number(s.knockoutsTaken||0)+1;if(cause==='attack'&&source?.side===foeSide&&source?.attack){if(Number(s.lastOpponentAttackKoTurn)!==Number(state.turnNumber))s.lastOpponentAttackKoCardIds=[];s.lastOpponentAttackKoTurn=state.turnNumber;s.lastOpponentAttackKoCardIds.push(card.id);}}
         if(state.format==='classic'&&cause==='attack'&&source?.turn===state.turnNumber&&source?.side===foeSide&&source?.attack&&Number(source.damage)>0){const p=pokemonOn(foe).find(p=>p.uid===source.uid);if(p&&['sm8-121','sm8-203','sm8-223'].includes(p.cardId)&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))slot.pl1LostZoneOnKO=true;}
         const blackMarket=state.format==='classic'&&activeStadium(state,slot)?.cardId==='sm9-134'&&cause==='attack'&&source?.attack&&source.side===foeSide&&Number(source.damage||0)>0&&effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness')&&(Number(slot.energy?.Darkness||0)>0||(slot.specialEnergy||[]).some(r=>effects.attachedSpecialProvidesType(r,'Darkness',slot,data.cardById,state)))?1:0;
         const swsh3Smoke=state.format==='classic'&&cause==='attack'&&source?.side===foeSide&&source?.attack&&source.turn===state.turnNumber&&Number(source.damage)>0&&activeToolsOf(state,slot).some(r=>r.cardId==='swsh3-158');
@@ -3663,7 +3670,7 @@
           }if(transform&&target){target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push({uid:`${slot.uid}-transformed-energy`,cardId:card.id,provides:{...transform.provides},transformedPokemon:true});state.log.push({type:'transformEnergy',side,cardId:card.id,targetCardId:target.cardId,provides:{...transform.provides}});}}if(slot===s.active)s.active=null;else if(s.bench.includes(slot))s.bench.splice(s.bench.indexOf(slot),1);
         const attacker=source&&[foe.active,...foe.bench].find(x=>x&&x.uid===source.uid);let points=0;
         if(state.rules?.winMode==='prizes'){
-          const awardsPrize=!celebiLeap&&!me1FragileHusk&&!sv2NoPrize&&!swsh11NoPrize&&!(Number(slot.sm6NoPrizeUntil||-1)===Number(state.turnNumber)&&resume!=='advanceTurn')&&!(slot.cardId==='pl2-87'&&slot.conditions?.confusion&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))&&!(slot.cardId==='dp3-26'&&slot.transformOnKO)&&!slot.dp2ForcedDiscard&&card?.effect?.noPrize!==true&&!(card?.noPrize===true&&(slot.cardId!=='bw6-48'||!effects.abilitiesSuppressed(state,side,slot,data.cardById)))&&!['ex16-84','ex16-85','ex16-86'].includes(card?.id);
+          const awardsPrize=dittoForm?.effect?.noPrize!==true&&!celebiLeap&&!me1FragileHusk&&!sv2NoPrize&&!swsh11NoPrize&&!(Number(slot.sm6NoPrizeUntil||-1)===Number(state.turnNumber)&&resume!=='advanceTurn')&&!(slot.cardId==='pl2-87'&&slot.conditions?.confusion&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))&&!(slot.cardId==='dp3-26'&&slot.transformOnKO)&&!slot.dp2ForcedDiscard&&card?.effect?.noPrize!==true&&!(card?.noPrize===true&&(slot.cardId!=='bw6-48'||!effects.abilitiesSuppressed(state,side,slot,data.cardById)))&&!['ex16-84','ex16-85','ex16-86'].includes(card?.id);
           let awarded=0;const extraMoonSkip=attacker?.cardId==='dp4-103'&&source?.attack&&source?.side===foeSide&&foe.lastAttackName==='Moon Skip'?1:0;
           const arceusExtra=state.format==='classic'&&source?.side===foeSide&&source?.attack&&foe.pl4DoubleFallUntil===state.turnNumber&&['pl4-98'].includes(attacker?.cardId)?1:0;
           const hgss3SpaceVirus=awardsPrize&&cause==='attack'&&eventSource?.attack&&
@@ -6041,6 +6048,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     neoSpikesAfterAction(state,before);sandstormToolLock(state);effects.sm11ReturnDiscarded(state,sm11Attachments);normalizePrismStarDiscard(state);effects.sv65EnforceRecovery(state,sv65Recovery);
     if(state.sm11LazyEnd){const pending=state.sm11LazyEnd;if(state.turnNumber!==pending.turn||state.phase==='finished')delete state.sm11LazyEnd;else if(state.phase==='battle'&&state.activeSide===pending.side){delete state.sm11LazyEnd;endTurn(state);}}
+    if(state.phase==='battle'&&fossilDittoLethal(state))resolveKnockOut(state,null,'effect');
     if(state.phase==='battle')effects.snap99ApplyThickSmog(state,data.cardById);
     if(state.phase==='battle')snap99WaterfallOffer(state,null,null);
     if(state.phase==='battle')sv6ZeroOffer(state,null,null);
@@ -6202,5 +6210,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,benchAttackOptions,attackAvailability,attackDamagePreview,effectiveEnergy,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackDamagePreview,effectiveEnergy,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });
