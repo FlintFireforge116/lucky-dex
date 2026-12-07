@@ -4436,7 +4436,21 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(p&&pick){const target=p===state.sides[pending.attackerSide].active?'opponentActive':'opponentBench';effects.applyEffect({type:'discardEnergyCard',target,amount:1},{...effectContext(state,side,{choiceTarget:p===state.sides[pending.attackerSide].active?'active':'bench',choiceBenchIndex:p.benchSlot,effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid},source),isAbility:true});}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
-      if(pending.special==='sm10HypnoticHand'||pending.special==='sm10HypnoticAttack'||pending.special==='sv7SeekAttack'||pending.special==='sv10HaughtyOrderAttack'){
+      if(pending.special==='ex14SkillCopyHand'){
+        const ss=state.sides[side],ref=ss.hand[Number(matched.choiceHandIndex)],card=data.cardById(ref?.cardId);
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        if(!ref||!pending.allowedUids.includes(ref.uid)||card?.kind!=='pokemon')return finishDeclaredAttack(state,side,pending.attackAction);
+        ss.hand.splice(Number(matched.choiceHandIndex),1);ss.discard.push(ref);state.log.push({type:'skillCopyDiscard',side,cardId:ref.cardId,uid:ref.uid});
+        const opts=[],ctx={...effectContext(state,side,{},ss.active),isAttack:true,choiceDepth:1};
+        for(const [i,atk] of (card.attacks||[]).entries()){
+          const blocked=!card.battleEnabled||!effects.supportsEffect(atk.effect)||atk.effect?.type==='copyAttack'||['sm10HypnoticReign','sm10Sv7Seek','sm10Sv10HaughtyOrder'].includes(atk.effect?.rule)||(atk.gxAttack||/\bGX\b/i.test(atk.name))&&(ss.gxAttackUsed||ss.sm11GxLocked)||atk.vstarPower&&ss.vstarPowerUsed;
+          const payable=!blocked&&ctx.canPayCopiedCost(atk),nested=payable?effects.choicesForEffect(atk.effect,{...ctx,attack:atk}):[];
+          for(const sub of nested.length?nested:[{}])opts.push({i,sub,payable,label:atk.name+(!payable?' — unavailable / insufficient Energy':sub.choiceLabel?' — '+sub.choiceLabel:'')});
+        }
+        if(!opts.length)return finishDeclaredAttack(state,side,pending.attackAction);
+        beginEffectChoice(state,side,ss.active,{kind:'option',side:'self',options:opts.map(x=>x.label),optionCardIds:opts.map(()=>card.id),opts,copyCardId:card.id,special:'ex14SkillCopyAttack',optional:false,attackAction:{...pending.attackAction,skillCopyUid:ref.uid},prompt:'Skill Copy — choose an attack from '+card.name});return state;
+      }
+      if(pending.special==='sm10HypnoticHand'||pending.special==='sm10HypnoticAttack'||pending.special==='sv7SeekAttack'||pending.special==='sv10HaughtyOrderAttack'||pending.special==='ex14SkillCopyAttack'){
         const ss=state.sides[side],enemy=state.sides[side==='player'?'opponent':'player'];state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         if(pending.special==='sm10HypnoticHand'){
           if(matched.choiceSkip)return finishDeclaredAttack(state,side,pending.attackAction);
@@ -4447,7 +4461,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         }
         if(matched.choiceSkip)return finishDeclaredAttack(state,side,pending.attackAction);
         const opt=pending.opts[matched.choiceOption],copyCardId=opt.cardId||pending.copyCardId,action={...pending.attackAction,choiceCardId:copyCardId,choiceAttackIndex:opt.i,copiedEffectSelection:JSON.stringify(opt.sub)},rule=data.cardById(copyCardId)?.attacks?.[opt.i]?.effect?.rule;
-        if(['dc1RockStomp','dc1DualBlizzard','sv10LavaBurst','sv10CrescendoWave','sv10ErasureBall','sv8pt5FlashingSpear','sv2Graffiti','sv6SpillTea','czPsyPurge','swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn','wpBurningFire','me2InfernoX','swsh9DynamicSpark','swsh7ExtremeFreeze','svpThunderstrikeTail','svpTwoBumpBolt','swsh7SpiralBurst','swsh7MaxBurst','swsh6Tentacles','sv5TricolorPump','sv5CrossBreaker','sv5BellowingThunder','sv4MagmaPurge','swsh6MaxLance','swsh6RepeatedStrike','swsh4FlyingFury','swsh35Whisk','swsh2MaxBeating','sm12FabledFlarebolts','sm10Fireball','sm10RocketSplash','crushBurn','bw10:crushAndBurn','sandyFear','sm75ExplosiveJet','sm8LavaFlow','sm8MindBlown','sm9ElectromagneticBomb'].includes(rule)&&sm7BeforeAttack(state,side,action,rule,0))return state;
+        if(pending.special==='ex14SkillCopyAttack'){
+          action.det1CopiedCostPaid=!!opt.payable;
+          if(!opt.payable)return finishDeclaredAttack(state,side,action);
+          const chosen=data.cardById(copyCardId)?.attacks?.[opt.i];if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||''))state.sm10GXAttack={side,uid:ss.active.uid,turn:state.turnNumber};
+        }
+        if(['dc1RockStomp','dc1DualBlizzard','sv10LavaBurst' ,'sv10CrescendoWave','sv10ErasureBall','sv8pt5FlashingSpear','sv2Graffiti','sv6SpillTea','czPsyPurge','swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn','wpBurningFire','me2InfernoX','swsh9DynamicSpark','swsh7ExtremeFreeze','svpThunderstrikeTail','svpTwoBumpBolt','swsh7SpiralBurst','swsh7MaxBurst','swsh6Tentacles','sv5TricolorPump','sv5CrossBreaker','sv5BellowingThunder','sv4MagmaPurge','swsh6MaxLance','swsh6RepeatedStrike','swsh4FlyingFury','swsh35Whisk','swsh2MaxBeating','sm12FabledFlarebolts','sm10Fireball','sm10RocketSplash','crushBurn','bw10:crushAndBurn','sandyFear','sm75ExplosiveJet','sm8LavaFlow','sm8MindBlown','sm9ElectromagneticBomb'].includes(rule)&&sm7BeforeAttack(state,side,action,rule,0))return state;
         return finishDeclaredAttack(state,side,action);
       }
       if(pending.special==='sm10HypnoPromote'){
@@ -5199,7 +5218,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(opts.length){beginEffectChoice(state,side,attacker,{kind:'option',side:'opponent',special:'sv4pt5MimedSource',opts,optionCardIds:opts.map(x=>x.choiceCardId),options:opts.map(x=>data.cardById(x.choiceCardId).name+' — '+data.cardById(x.choiceCardId).attacks[x.choiceAttackIndex].name+(x.choiceTarget==='bench'?' (Bench '+(Number(x.choiceBenchIndex)+1)+')':' (Active)')),attackAction:matched,prompt:'Mimed Games — choose an attack for Mime Jr. to use'});return state;}
         return finishDeclaredAttack(state,side,matched);
       }
-      const copiedSource=attack.effect?.type==='copyAttack'&&(attack.name==='Nightcap'||attack.effect.det1Copy||attack.effect.sm12Copy)?slotForTarget(attack.effect.source==='selfBench'?s:foe,matched.choiceTarget,matched.choiceBenchIndex):null;
+      if(attack.effect?.source==='skillCopy'){
+        const pool=s.hand.filter(ref=>{const card=data.cardById(ref.cardId);return card?.kind==='pokemon'&&['Basic','Stage 1','Stage 2','BREAK','VMAX','VSTAR','Mega','Restored'].includes(card.stage);});
+        if(pool.length){beginEffectChoice(state,side,attacker,{kind:'handCard',side:'self',allowedUids:pool.map(r=>r.uid),optional:false,special:'ex14SkillCopyHand',attackAction:matched,prompt:'Skill Copy — discard a Pokémon from your hand'});return state;}
+        return finishDeclaredAttack(state,side,matched);
+      }
+      const copiedSource=attack.effect?.type==='copyAttack' &&(attack.name==='Nightcap'||attack.effect.det1Copy||attack.effect.sm12Copy)?slotForTarget(attack.effect.source==='selfBench'?s:foe,matched.choiceTarget,matched.choiceBenchIndex):null;
       const copiedAttack=attack.effect?.source==='dragonDiscard'&&s.discard.some(r=>r.cardId===matched.choiceCardId)?data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]:attack.effect?.source==='previousEvolution'&&(attacker.stack||[]).slice(0,-1).includes(matched.choiceCardId)?data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]:attack.effect?.type==='sm2Rule'&&attack.effect.rule==='copycat'&&foe.lastAttackTurn===state.turnNumber-1?data.cardById(foe.lastAttackCardId)?.attacks?.find(a=>a.name===foe.lastAttackName&&!a.name.endsWith('-GX')):copiedSource&&data.cardById(copiedSource.cardId)?.attacks?.[matched.choiceAttackIndex];
       if(attack.effect?.det1Copy)matched.det1CopiedCostPaid=!!copiedAttack&&effectContext(state,side).canPayCopiedCost(copiedAttack);
       if(state.format==='classic'){const gx=attack.gxAttack||/\bGX\b/i.test(attack.name)||copiedAttack&&(copiedAttack.gxAttack||/\bGX\b/i.test(copiedAttack.name));if(gx)state.sm10GXAttack={side,uid:attacker.uid,turn:state.turnNumber};else delete state.sm10GXAttack;}

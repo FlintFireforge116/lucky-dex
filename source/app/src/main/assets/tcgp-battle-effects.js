@@ -91,7 +91,7 @@
       case 'status':need(!['selfAll','selfBenchAll','selfBench','opponentBench','selfPokemon','opponentPokemon'].includes(effect.target),'special conditions require Active Pokemon');need(STATUSES.includes(effect.status),'invalid special condition');if(effect.amount!=null)need(nonnegative(effect.amount),'invalid status damage');if(effect.recoveryCoins!=null)need(integer(effect.recoveryCoins)&&effect.recoveryCoins>0,'invalid status recovery coin count');break;
       case 'specialEnergy':{const provides=effect.provides;need(provides&&typeof provides==='object'&&!Array.isArray(provides),'specialEnergy requires provides map');for(const [type,amount] of Object.entries(provides||{})){need(ENERGY_TYPES.includes(type)||type==='Miracle','invalid provided Energy type');need(integer(amount)&&amount>0,'invalid provided Energy amount');}break;}
       case 'xy7EpicSplash':case 'xy7DigOut':case 'xy7BewitchingEyes':case 'xy7LiquidBlow':case 'xy7DataCheck':case 'xy7ShiningBreath':case 'xy7MagneticWarp':case 'xy7RenegadePulse':case 'xy7IronCannon':case 'xy7IronCannonDiscard':case 'xy7ChaosWheel':case 'xy7SolarBirth':case 'xy7BurningRoar':case 'xy7ThunderRod':case 'xy7Exavolt':case 'xy7Rewind':case 'xy7WindyMischief':case 'xy7DigitalReboot':case 'xy7MagikarpRetaliation':case 'xy7EntanglingControl':case 'xy7CyberCrush':case 'xy7SlowingBeam':case 'xy7RecycleTools':case 'xy7RecycleBasics':case 'xy7JaggedSaber':case 'xy7AeroBall':case 'xy7PoisonousNest':case 'ex16EnergyCardPick':case 'ex16DigDeep':case 'selfKoAttachAsEnergy':case 'mirrorLastAttackResult':case 'replayAttackResult':case 'energyTypeOverride':case 'redistributeDamage':case 'chooseAttackLock':case 'chooseTypeOverride':case 'remainingHpFractionDamage':case 'destinyBond':case 'shuffleHandMatching':case 'tradeHandForDeck':case 'scoopUp':case 'energyRetrieval':case 'pokemonCenter':case 'devolutionSpray':case 'multiEnergyRemoval':case 'xy10HandToDeckBottom':case 'xy10RegiPower':case 'xy10LugiaPressure':case 'xy10MegaCatcher':case 'xy10VeilOfDarkness':case 'xy10MetalFortress':case 'xy10DangerousTentacle':case 'xy10WormadamFirst':case 'xy10LightSteps':case 'xy10FlareWitch':case 'xy10DiamondGift':case 'xy10DevolutionSpray':case 'xy10EnergyReset':case 'xy10Final':case 'xy11Rule':case 'xy12Rule':case 'sm1Rule':case 'noop':case 'removeStatus':case 'removeRandomStatus':case 'switch':case 'discardSelf':case 'rareCandy':case 'discardTool':case 'halveRemainingHp':case 'forceOpponentSwitch':case 'revealHand':case 'inspectTop':case 'returnToHand':case 'shuffleIntoDeck':case 'discardChosenHand':case 'shuffleChosenHand':case 'searchChosen':case 'takeTopMatching':case 'selectTopToHand':case 'swapHandWithRandomDeck':case 'moveDamage':case 'discardBenchPokemon':case 'preventAbilityDamage':case 'shuffleDeck':case 'returnAllTools':case 'shuffleAllTools':case 'evolveTargetFromDeck':case 'moveRandomEnergy':case 'stealRandomFromDiscard':case 'previousEvolutionAttacks':break;
-      case 'copyAttack':need(['opponentActive','opponentPokemon','opponentBench','selfBench','previousEvolution','dragonDiscard'].includes(effect.source),'invalid copied-attack source');break;
+      case 'copyAttack':need(['opponentActive','opponentPokemon','opponentBench','selfBench','previousEvolution','dragonDiscard','skillCopy'].includes(effect.source),'invalid copied-attack source');break;
       case 'stackAttackBonus':need(typeof effect.attackName==='string'&&effect.attackName.length>0,'missing stacked attack name');need(typeof effect.amount==='number'&&Number.isFinite(effect.amount),'invalid stacked attack bonus');break;
       case 'firstDamageGuard':break;
       case 'topDeckCountDamage':need(integer(effect.count)&&effect.count>0,'invalid top deck count');need(typeof effect.amount==='number'&&Number.isFinite(effect.amount),'invalid top deck damage amount');if(effect.discardAll!=null)need(typeof effect.discardAll==='boolean'&&!(effect.discardAll&&effect.discardMatches),'invalid discard-all mode');break;
@@ -5893,6 +5893,17 @@
         else ex14Rule({...e,step:'target'},{...ctx,resolvingChoice:false});return;
       }
       case '97:0':{if(ctx.resolvingChoice){const p=chosen(foe);if(p)damage(foe,p,Number(p.damage||0)>0?50:30);return;}if(theirs.length)pokemonPick(foe,{optional:false});return;}
+      case '99:0':{ // Psychic Select — one actual discarded card or ledger Energy.
+        if(neoAllergicPollenBlocks(ctx)||us.hand.length>=Number(us.handLimit??8))return;
+        const types=Object.keys(us.energyDiscard||{}).filter(t=>neoBasicIds[t]&&Number(us.energyDiscard[t])>0);
+        if(e.step==='physical'||!types.length){
+          if(ctx.resolvingChoice){const ref=effectTakeDiscardCard(ctx,us,Number(c.choiceDiscardIndex));if(ref)us.hand.push(ref);return;}
+          if(us.discard.length)pick('discardCard',{optional:false,effect:{...e,step:'physical'}});return;
+        }
+        const options=[...(us.discard.length?[{physical:true,label:'Choose a discarded card'}]:[]),...types.map(type=>({type,label:'Recover '+type+' Basic Energy'}))];
+        if(ctx.resolvingChoice){const opt=options[Number(c.choiceOption)];if(opt?.physical){ex14Rule({...e,step:'physical'},{...ctx,resolvingChoice:false});return;}if(opt?.type&&effectTakeDiscardEnergy(ctx,us,opt.type,1))neoRecoveredEnergyToHand(ctx,us,opt.type,1);return;}
+        if(options.length)pick('option',{optional:false,options:options.map(o=>o.label)});return;
+      }
       case '100:0':{ // Leaf Shade places counters, not ordinary damage.
         const amount=10*totalEnergy(ctx.effectiveEnergy?.(a)||a?.energy||{});
         if(ctx.resolvingChoice){if(!c.choiceSkip&&chosen(foe))applyEffect({type:'placeDamageCounters',target:'opponentPokemon',amount},ctx);return;}
@@ -32184,14 +32195,16 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(e.swsh4CoinCopy&&ctx.action?.swsh4CopyHeads!==true){damage=0;return;}
         const a=ctx.action||{},sourceSide=e.source==='selfBench'?own(ctx):other(ctx);let slot=null;
         if(e.source==='opponentActive')slot=sourceSide.active;else if(e.source==='opponentBench')slot=(sourceSide.bench||[]).find(s=>s&&Number(s.benchSlot)===Number(a.choiceBenchIndex));else if(a.choiceTarget==='active')slot=sourceSide.active;else slot=(sourceSide.bench||[]).find(s=>s&&Number(s.benchSlot)===Number(a.choiceBenchIndex));
-        const sourceCard=e.source==='dragonDiscard'?((own(ctx).discard||[]).some(r=>r.cardId===a.choiceCardId)&&ctx.cardById(a.choiceCardId)?.types?.includes('Dragon')?ctx.cardById(a.choiceCardId):null):e.source==='previousEvolution'?(ctx.attacker?.stack||[]).slice(0,-1).includes(a.choiceCardId)?ctx.cardById(a.choiceCardId):null:slot&&ctx.cardById(slot.cardId),chosen=sourceCard?.attacks?.[Number(a.choiceAttackIndex)];if(!chosen||e.filter&&!matchesFilter(sourceCard,e.filter,slot)||e.nonGxOnly&&(chosen.gxAttack||/\bGX\b/i.test(chosen.name)||chosen.effect?.type==='copyAttack')||(e.allowedNamePrefix&&!sourceCard.name.startsWith(e.allowedNamePrefix))){damage=0;return;}
+        const sourceCard=e.source==='skillCopy'?(a.skillCopyUid&&own(ctx).discard.some(r=>r.uid===a.skillCopyUid&&r.cardId===a.choiceCardId)?ctx.cardById(a.choiceCardId):null):e.source==='dragonDiscard'?((own(ctx).discard||[]).some(r=>r.cardId===a.choiceCardId)&&ctx.cardById(a.choiceCardId)?.types?.includes('Dragon')?ctx.cardById(a.choiceCardId):null):e.source==='previousEvolution'?(ctx.attacker?.stack||[]).slice(0,-1).includes(a.choiceCardId)?ctx.cardById(a.choiceCardId):null:slot&&ctx.cardById(slot.cardId),chosen=sourceCard?.attacks?.[Number(a.choiceAttackIndex)];if(!chosen||e.filter&&!matchesFilter(sourceCard,e.filter,slot)||e.nonGxOnly&&(chosen.gxAttack||/\bGX\b/i.test(chosen.name)||chosen.effect?.type==='copyAttack')||(e.allowedNamePrefix&&!sourceCard.name.startsWith(e.allowedNamePrefix))){damage=0;return;}
         if(e.excludeEx&&sourceCard&&(sourceCard.isEx||sourceCard.points>=2||/ ex$/.test(sourceCard.name))){damage=0;return;}
+        if(e.source==='skillCopy'&&!a.det1CopiedCostPaid){damage=0;return;}
         if(e.requiresCopiedCost&&!(e.det1Copy&&a.det1CopiedCostPaid)&&typeof ctx.canPayCopiedCost==='function'&&!ctx.canPayCopiedCost(chosen)){damage=0;return;}
         if(Number(ctx.copyDepth||0)>4){damage=0;return;}
         if((e.swsh2Copy||e.source==='dragonDiscard')&&chosen.effect?.type==='copyAttack'){damage=0;return;}
         if((ctx.attack?.name==='Nightcap'||e.det1Copy||e.swsh2Copy||e.source==='dragonDiscard')&&(chosen.gxAttack||/\bGX\b/i.test(chosen.name))){if(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked){damage=0;return;}own(ctx).gxAttackUsed=true;if(e.source==='dragonDiscard')own(ctx).sm11LastGxTurn=ctx.state.turnNumber;}
         const nestedAction=(e.det1Copy||e.sm12Copy||e.source==='dragonDiscard')?{...JSON.parse(a.copiedEffectSelection||'{}'),sm7SelectedCount:a.sm7SelectedCount}:a;
         if((e.det1Copy||e.sm35Trickster)&&chosen.effect?.type==='copyAttack'){damage=0;return;}
+        if(e.source==='skillCopy'&&chosen.vstarPower){if(own(ctx).vstarPowerUsed){damage=0;return;}own(ctx).vstarPowerUsed=true;}
         if(e.det1Copy||e.source==='dragonDiscard')ctx.state.log.push({type:'copyAttack',side:ctx.side,fromCardId:sourceCard.id,attack:chosen.name});
         const copied=resolveAttack(chosen,{...ctx,action:nestedAction,attack:chosen,copyDepth:Number(ctx.copyDepth||0)+1,ignoreUseCosts:!!e.ignoreUseCosts});damage=copied.damage;damageTarget=copied.damageTarget;damageRules={...damageRules,...copied.damageRules};pending.push(...copied.pendingEffects);return;
       }
@@ -33563,7 +33576,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     }
     if(effect.type==='copyAttack'){
       if(effect.condition&&!conditionMatches(effect.condition,ctx))return ctx.isAttack?[{}]:[];
-      if(effect.opponentChooses)return [{}];
+      if(effect.opponentChooses||effect.source==='skillCopy')return [{}];
       if(effect.source==='dragonDiscard'){
         const ss=own(ctx),out=[];
         for(const id of new Set((ss.discard||[]).map(r=>r.cardId))){
