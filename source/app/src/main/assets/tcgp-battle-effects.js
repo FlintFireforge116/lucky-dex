@@ -5893,7 +5893,11 @@
         else ex14Rule({...e,step:'target'},{...ctx,resolvingChoice:false});return;
       }
       case '97:0':{if(ctx.resolvingChoice){const p=chosen(foe);if(p)damage(foe,p,Number(p.damage||0)>0?50:30);return;}if(theirs.length)pokemonPick(foe,{optional:false});return;}
-      case '100:0':targetDamage(foe,(ctx.effectiveEnergy?.(a)?Object.values(ctx.effectiveEnergy(a)).reduce((sum,z)=>sum+(typeof z==='number'?z:0),0):Object.values(a?.energy||{}).reduce((x,y)=>x+Number(y||0),0)+(a?.specialEnergy||[]).length)*10);return;
+      case '100:0':{ // Leaf Shade places counters, not ordinary damage.
+        const amount=10*totalEnergy(ctx.effectiveEnergy?.(a)||a?.energy||{});
+        if(ctx.resolvingChoice){if(!c.choiceSkip&&chosen(foe))applyEffect({type:'placeDamageCounters',target:'opponentPokemon',amount},ctx);return;}
+        if(theirs.length&&amount>0)pokemonPick(foe,{optional:false});return;}
+
     }
     // Fully specified normal attack statuses: no invented effects or universal coin flips.
     const text=String(atk?.text||'');

@@ -3363,6 +3363,12 @@
             if(!pokemonOn(s).includes(slot)){state.log.push({type:'koPrevented',side,cardId:slot.cardId,reason:'Time Travel'});continue;}
           }
         }
+        // Gold Star Time Travel is an optional attack-damage KO replacement.
+        // Unlike Neo Revelation Celebi, attachments are discarded and only Celebi returns.
+        if(state.format==='classic'&&slot.cardId==='ex14-100'&&!slot.dp2ForcedDiscard&&cause==='attack'&&state.activeSide===foeSide&&source?.attack&&source.side===foeSide&&Number(source.turn)===Number(state.turnNumber)&&source.damageKo===true&&Number(source.damage)>0&&!slot.ex14TimeTravelOffered&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+          slot.ex14TimeTravelOffered=true;
+          beginEffectChoice(state,side,slot,{kind:'option',side:'self',special:'ex14TimeTravel',options:['Use Time Travel','Decline Time Travel'],prompt:'Time Travel — flip a coin to prevent this knockout?',koResume:resume||null,koCause:cause});return true;
+        }
         const eventSource=slot.dp2ForcedDiscard?null:cause==='attack'?source:null;
         const legacyEligible=state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false&&effects.activeSpecialEnergy(state,slot,data.cardById).some(r=>r.cardId==='sv6-167');
         // Reversal Trigger is a Tool, not an Ability. Resolve the owner's
@@ -4350,6 +4356,25 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(board.active?.uid!==pending.sourceUid||!pick||!paid||!snap99RetreatRecoveryOptions(state,side,paid,pending.retreatPouch).some(o=>pick.uid?o.uid===pick.uid:o.type===pick.type))throw new Error('Cubone Tree retreat recovery is no longer legal.');
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         return snap99CompleteRetreat(state,side,pending.retreatAction,paid,pending.retreatBalloon,pending.retreatPouch,pick);
+      }
+      if(pending.special==='ex14TimeTravel'){
+        const board=state.sides[side],slot=findSlotByUid(state,side,pending.sourceUid);
+        if(!slot||slot.cardId!=='ex14-100')throw new Error('Time Travel source is no longer legal.');
+        if(matched.choiceOption===0&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
+          const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Gold Star Time Travel',heads,results:[heads]});
+          if(heads){
+            // Discard attachments without invoking KO-only recovery or Lost City.
+            board.energyDiscard=board.energyDiscard||{};
+            for(const [type,n] of Object.entries(slot.energy||{}))if(Number(n)>0)board.energyDiscard[type]=Number(board.energyDiscard[type]||0)+Number(n);
+            board.discard.push(...toolsOf(slot),...temporaryTrainersOf(slot),...(slot.specialEnergy||[]));
+            const stack=slot.stack||[slot.cardId];for(const [i,id] of stack.slice(0,-1).entries())board.discard.push({uid:slot.uid+'-time-travel-stack-'+i,cardId:id});
+            board.deck.push({uid:slot.uid,cardId:slot.cardId});
+            if(board.active===slot)board.active=null;else board.bench.splice(board.bench.indexOf(slot),1);
+            state.log.push({type:'koPrevented',side,cardId:slot.cardId,reason:'Gold Star Time Travel'});
+          }
+        }
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='snap99CuboneGroupKO'){
         const board=state.sides[side],pick=pending.opts?.[matched.choiceOption],knocked=snap99KnockedSlots(state),opts=snap99OrdinaryGroupKOOptions(state,knocked),slot=findSlotByUid(state,side,pick?.slotUid);
