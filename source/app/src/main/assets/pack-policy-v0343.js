@@ -93,6 +93,7 @@
   }
 
   const SPECIAL=Object.freeze({
+    'pop series 2':{id:'pop_2',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},
     'pop series 1':{id:'pop_2',cardCount:2,price:150,rateFamily:'special-flexible',slots:[slot('pop-common','core',LOW),slot('pop-mixed','core',['common','uncommon','rare','ultra'])]},
     'trick or trade 2022':{id:'trick_or_trade_3',cardCount:3,price:250,rateFamily:'special-flexible',slots:[slot('non-holo-1','core',['common','uncommon'],{excludeRarities:['Rare Holo']}),slot('non-holo-2','core',['common','uncommon'],{excludeRarities:['Rare Holo']}),slot('holo','core',['rare'],{finish:'holo',requiredRarity:'Rare Holo'})]},
     'trick or trade 2023':{id:'trick_or_trade_3',cardCount:3,price:250,rateFamily:'special-flexible',slots:[slot('non-holo-1','core',['common','uncommon','rare'],{excludeRarities:['Rare Holo']}),slot('non-holo-2','core',['common','uncommon','rare'],{excludeRarities:['Rare Holo']}),slot('holo','core',['rare'],{finish:'holo',requiredRarity:'Rare Holo'})]},

@@ -12076,6 +12076,8 @@
         log({source:'discardedBasicEnergy',energyType:type});
       };
       if(ctx.resolvingChoice){
+        if(ctx.action?.choiceSkip)return;
+        if(stage==='pop2Offer'){if(Number(act.choiceOption)===1)bw2Rule({...e,stage:undefined},{...ctx,resolvingChoice:false});return;}
         if(stage==='physical'){
           const i=Number(act.choiceDiscardIndex),ref=us.discard[i];
           if(!Number.isInteger(i)||i<0||!ref||ref.uid===excluded)return;
@@ -12084,18 +12086,19 @@
         const i=Number(act.choiceOption),types=e.ledgerTypes||[];
         if(!Number.isInteger(i)||i<0)return;
         if(stage==='source'){
-          if(i===0){if(physicalAvailable())ctx.requestChoice?.({kind:'discardCard',side:'self',excludeUids:excluded?[excluded]:[],effect:{...e,stage:'physical'}});return;}
+          if(i===0){if(physicalAvailable())ctx.requestChoice?.({kind:'discardCard',side:'self',optional:!!e.pop2Optional,excludeUids:excluded?[excluded]:[],effect:{...e,stage:'physical'}});return;}
           putSpentOnTop(types[i-1]);return;
         }
         if(stage==='ledger')putSpentOnTop(types[i]);
         return;
       }
       const types=available();
+      if(e.pop2Optional&&!e.pop2Accepted){if(!physicalAvailable()&&!types.length)return;ctx.requestChoice?.({kind:"option",side:"self",options:["Decline Time Reversal","Use Time Reversal"],optional:false,effect:{...e,pop2Accepted:true,stage:"pop2Offer"}});return;}
       if(physicalAvailable()&&types.length)choose('source',
         ['Choose a physical discarded card',...types.map(type=>'Return discarded '+type+' Energy to top of deck')],
-        {ledgerTypes:types});
-      else if(physicalAvailable())ctx.requestChoice?.({kind:'discardCard',side:'self',excludeUids:excluded?[excluded]:[],effect:{...e,stage:'physical'}});
-      else if(types.length)choose('ledger',types.map(type=>'Return discarded '+type+' Energy to top of deck'),{ledgerTypes:types});
+        {ledgerTypes:types,...(e.pop2Optional?{optional:true}: {})});
+      else if(physicalAvailable())ctx.requestChoice?.({kind:'discardCard',side:'self',optional:!!e.pop2Optional,excludeUids:excluded?[excluded]:[],effect:{...e,stage:'physical'}});
+      else if(types.length)choose('ledger',types.map(type=>'Return discarded '+type+' Energy to top of deck'),{ledgerTypes:types,...(e.pop2Optional?{optional:true}: {})});
       return;
     }
     throw new Error('Unimplemented Emerging Powers mechanic: '+key);
@@ -27878,7 +27881,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       }
       case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
         if(s===other(ctx).active){if(ctx.isAbility){s.sm10AbilityConditions=s.sm10AbilityConditions||{};s.sm10AbilityConditions[effect.status]=JSON.stringify(s.conditions[effect.status]);}else if(s.sm10AbilityConditions)delete s.sm10AbilityConditions[effect.status];}
-        if(ctx.isAttack&&s===other(ctx).active&&['ecard3-45','ex8-29','ex8-66'].includes(s.cardId)&&['poison','burn'].includes(effect.status)&&
+        if(ctx.isAttack&&s===other(ctx).active&&['ecard3-45','ex8-29','ex8-66','pop2-4'].includes(s.cardId)&&['poison','burn'].includes(effect.status)&&
            !abilitiesSuppressed(ctx.state,ctx.foeSide,s,ctx.cardById)&&ctx.attacker&&!activeToolsOf(ctx.state,ctx.attacker,ctx.cardById).some(r=>r.cardId==='sm10-186')){
           ctx.attacker.conditions=ctx.attacker.conditions||{};
           ctx.attacker.conditions[effect.status]=effect.status==='poison'?{amount:10}:true;
@@ -33909,7 +33912,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       if(slot.cardId==='ex8-1'&&!abilitiesSuppressed(state,side,slot,cardById)&&attackerCard?.pokemonEx)return {type:'preventDamage',reason:'EX Deoxys Safeguard',effects:true};
       if(slot.cardId==='xy2-20'&&!abilitiesSuppressed(state,side,slot,cardById)&&attackerCard?.stage==='Basic')return {type:'preventDamage',reason:'Intimidating Mane'};
       if(slot.cardId==='ex8-13'&&!abilitiesSuppressed(state,side,slot,cardById)&&attackerCard?.stage==='Basic')return {type:'preventDamage',reason:'EX Deoxys Fast Protection',effects:true};
-      if(slot.cardId==='ex8-99'&&Number(slot.ex8ExShieldUntil||0)>=state.turnNumber&&attackerCard?.pokemonEx)return {type:'preventDamage',reason:'EX Deoxys Psychic Shield',effects:true};
+      if(['ex8-99','pop2-17'].includes(slot.cardId)&&Number(slot.ex8ExShieldUntil||0)>=state.turnNumber&&attackerCard?.pokemonEx&&(slot.cardId!=='pop2-17'||/^(?:ex\d+|pop\d+|np|tk)/.test(attackerCard.setId||'')))return {type:'preventDamage',reason:'EX Deoxys Psychic Shield',effects:true};
       if(slot.cardId==='ex7-14'&&!abilitiesSuppressed(state,side,slot,cardById)&&/^Dark /.test(attackerCard?.name||''))return {type:'preventDamage',reason:'Holy Shield',effects:true};
       if(slot.cardId==='ex3-11'&&!abilitiesSuppressed(state,side,slot,cardById)&&(['Stage 1','Stage 2'].includes(attackerCard?.stage)||attackerCard?.pokemonEx))return {type:'preventDamage',reason:'Wonder Guard',effects:true};
       if(slot.cardId==='ex6-3'&&!abilitiesSuppressed(state,side,slot,cardById)&&attackerCard?.pokemonEx)return {type:'preventDamage',reason:'EX6 Dewgong Safeguard',effects:true};
@@ -33998,7 +34001,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       if(slot.cardId==='ex9-49'&&(state.sides?.[side]?.bench||[]).includes(slot)&&!abilitiesSuppressed(state,side,slot,cardById))return true;
       if(slot.cardId==='ex8-1'&&!abilitiesSuppressed(state,side,slot,cardById)&&cardById(attacker?.cardId)?.pokemonEx)return true;
       if(slot.cardId==='ex8-13'&&!abilitiesSuppressed(state,side,slot,cardById)&&cardById(attacker?.cardId)?.stage==='Basic')return true;
-      if(slot.cardId==='ex8-99'&&Number(slot.ex8ExShieldUntil||0)>=state.turnNumber&&cardById(attacker?.cardId)?.pokemonEx)return true;
+      if(['ex8-99','pop2-17'].includes(slot.cardId)&&Number(slot.ex8ExShieldUntil||0)>=state.turnNumber&&cardById(attacker?.cardId)?.pokemonEx&&(slot.cardId!=='pop2-17'||/^(?:ex\d+|pop\d+|np|tk)/.test(cardById(attacker?.cardId)?.setId||'')))return true;
       if(slot.cardId==='ex7-14'&&!abilitiesSuppressed(state,side,slot,cardById)&&/^Dark /.test(cardById(attacker?.cardId)?.name||''))return true;
       if(slot.cardId==='ex7-96'&&!abilitiesSuppressed(state,side,slot,cardById)&&Number(slot.energy?.Darkness||0)>0)return true;
       if(slot.cardId==='ex8-22'&&!abilitiesSuppressed(state,side,slot,cardById)&&Number(slot.energy?.Fire||0)>0&&Number(slot.energy?.Lightning||0)>0)return true;

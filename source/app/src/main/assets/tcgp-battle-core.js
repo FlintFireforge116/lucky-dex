@@ -4087,7 +4087,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
            else if((target.specialEnergy||[]).length){const ref=target.specialEnergy.shift();if(!effects.snap99DiscardAttachedSpecial(state,s,target,ref,data.cardById))s.discard.push(ref);}
         }
       }
-      if(activeStadium(state,target)?.cardId==='ecard2-131'&&matched.target==='bench'&&Number(target.damage||0)>0)target.damage=Math.max(0,target.damage-effects.legendaryHealAmount(state,target,data.cardById,(10)));
+      if(['ecard2-131','pop2-10'].includes(activeStadium(state,target)?.cardId)&&matched.target==='bench'&&Number(target.damage||0)>0&&!effects.healingIsBlocked(state,target,data.cardById))target.damage=Math.max(0,target.damage-effects.legendaryHealAmount(state,target,data.cardById,(10)));
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Fire'&&target.cardId==='ex16-29'&&
         !effects.abilitiesSuppressed(state,side,target,data.cardById)){
         target.conditions={};state.log.push({type:'ex16NaturalCure',side,targetUid:target.uid});

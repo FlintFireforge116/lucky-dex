@@ -13,7 +13,7 @@
  if(!classic||!decks||!builder)throw new Error('Classic opponent generation dependencies are missing.');
  const ALL_PLAYABLE=Object.freeze(classic.CARDS.filter(card=>card.battleEnabled&&card.deckEligible!==false).map(card=>Object.freeze({gameplayId:card.id,quantity:card.setId==='pl4'&&(/^AR[1-9]$/.test(String(card.number))||['94','95','96'].includes(String(card.number)))?30:4})));
  const TYPES=builder.ARCHETYPE_TYPES.slice();
- const SETS=['base1','basep','np','dpp','hgssp','bwp','xyp','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','tk1b','tk1a','ex6','ex7','ex8','ex9','ex10','ex11','ex12','tk2b','tk2a','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','g1','xy9','xy10','xy11','xy12','smp','sm1','sm2','sm3','sm35','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh10tg','pgo','swsh11','swsh11tg','swsh12','swsh12tg','swsh12pt5','swsh12pt5gg','swshp','svp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','me1','me2','me2pt5','me3','me4','me5','me6','me55','me55c','mep','tot2022','tot2023','tot2024','pop1','mcd11','mcd12','mcd14','mcd15','mcd16','mcd17','mcd18','mcd19','mcd21','mcd22','mcd23','mcd24','SNAP99'];
+ const SETS=['base1','basep','np','dpp','hgssp','bwp','xyp','base2','base3','base4','base5','gym1','gym2','neo1','neo2','neo3','neo4','base6','ecard1','ecard2','ecard3','ex1','ex2','ex3','ex4','ex5','tk1b','tk1a','ex6','ex7','ex8','ex9','ex10','ex11','ex12','tk2b','tk2a','ex13','ex14','ex15','ex16','dp1','dp2','dp3','dp4','dp5','dp6','dp7','pl1','pl2','pl3','pl4','hgss1','hgss2','hgss3','hgss4','col1','bw1','bw2','bw3','bw4','bw5','bw6','bw7','bw8','bw9','bw10','bw11','xy1','xy2','xy3','xy4','xy5','xy6','xy7','xy8','g1','xy9','xy10','xy11','xy12','smp','sm1','sm2','sm3','sm35','sm4','sm5','sm6','sm7','sm75','sm8','sm9','det1','sm10','sm11','sm115','sma','sm12','swsh1','swsh2','swsh3','swsh35','swsh4','swsh45','swsh45sv','swsh5','swsh6','swsh7','cel25','cel25c','swsh8','swsh9','swsh9tg','swsh10','swsh10tg','pgo','swsh11','swsh11tg','swsh12','swsh12tg','swsh12pt5','swsh12pt5gg','swshp','svp','SNAPFLORIO','SNAPFOUNJA','sv1','sv2','sv3','sv3pt5','sv4','sv4pt5','sv5','sv6','sv6pt5','sv7','sv8','sv8pt5','sv9','sv10','zsv10pt5','rsv10pt5','me1','me2','me2pt5','me3','me4','me5','me6','me55','me55c','mep','tot2022','tot2023','tot2024','pop1','pop2','mcd11','mcd12','mcd14','mcd15','mcd16','mcd17','mcd18','mcd19','mcd21','mcd22','mcd23','mcd24','SNAP99'];
  // Temporary release-quality gate: 1044 was the last fully green automatic
  // Expert pool. These 23 prints stay battle-enabled, usable in manual and
  // player-generated decks and deliberately restricted CPU decks.
@@ -23,10 +23,10 @@
  const expertSVPReviewSet=new Set([...EXPERT_SVP_REVIEW_IDS,...EXPERT_SWSHP_REVIEW_IDS]);
  function useStableExpertPool(options,policy){
    const scope=options.sets||SETS;
-   return policy.difficulty==='Expert'&&SETS.filter(id=>!['mep','tot2022','tot2023','tot2024','pop1'].includes(id)).every(id=>scope.includes(id))&&
+   return policy.difficulty==='Expert'&&SETS.filter(id=>!['mep','tot2022','tot2023','tot2024','pop1','pop2'].includes(id)).every(id=>scope.includes(id))&&
      !options.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any';
  }
- function expertPoolRows(rows,stable){return stable?rows.filter(row=>!expertSVPReviewSet.has(row.gameplayId)&&!String(row.gameplayId).startsWith('mep-')&&! /^(?:tot202[234]|pop1)-/.test(String(row.gameplayId))):rows;}
+ function expertPoolRows(rows,stable){return stable?rows.filter(row=>!expertSVPReviewSet.has(row.gameplayId)&&!String(row.gameplayId).startsWith('mep-')&&! /^(?:tot202[234]|pop[12])-/.test(String(row.gameplayId))):rows;}
  function pick(seed,size){let x=(Number(seed)||0x9e3779b9)>>>0;x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%size;}
  function pickType({seed=Date.now(),excludeTypes=[],includeColorless=false}={}){
    const availableTypes=includeColorless?TYPES:decks.ENERGY_TYPES.slice();
@@ -306,7 +306,7 @@
        // pressure. Use the remaining cohorts and at most three new seeds.
        // Do not impose a generic damage target on a chosen theme, rarity,
        // Basic-only deck or narrow/era-restricted pool.
-       const broad=SETS.filter(id=>!['mep','tot2022','tot2023','tot2024','pop1'].includes(id)).every(id=>result.sets.includes(id));
+       const broad=SETS.filter(id=>!['mep','tot2022','tot2023','tot2024','pop1','pop2'].includes(id)).every(id=>result.sets.includes(id));
        if(broad&&!result.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any'&&needsExpertPressureSearch(first,second)){
          const excluded=[result.archetypeKey,alternative.archetypeKey].filter(Boolean);
          const familyExcluded=expertPressureExclusions(result,alternative);
@@ -372,7 +372,7 @@
    if(allowed.length===1&&allowed[0]==='me6'&&!classic.SETS.find(s=>s.id==='me6')?.complete)return {ok:false,error:'Delta Reign is partially implemented. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me55c')return {ok:false,error:'30th Classic Collection requires other sets for evolution lines and deck variety. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='me55'&&!classic.SETS.find(s=>s.id==='me55')?.complete)return {ok:false,error:'30th Celebration is partially implemented. Select another set alongside it.'};
-   if(allowed.length===1&&['tot2022','tot2023','tot2024','pop1'].includes(allowed[0]))return {ok:false,error:'This special collection requires another set for Trainer support and evolution families.'};
+   if(allowed.length===1&&['tot2022','tot2023','tot2024','pop1','pop2'].includes(allowed[0]))return {ok:false,error:'This special collection requires another set for Trainer support and evolution families.'};
    if(allowed.length===1&&allowed[0]==='mep')return {ok:false,error:'Mega Evolution Black Star Promos uses mixed-set deck generation. Select another set alongside it.'};
    if(allowed.length===1&&allowed[0]==='svp')return {ok:false,error:'Scarlet & Violet Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Scarlet & Violet).'};
  if(allowed.length===1&&allowed[0]==='swshp')return {ok:false,error:'SWSH Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).'};
