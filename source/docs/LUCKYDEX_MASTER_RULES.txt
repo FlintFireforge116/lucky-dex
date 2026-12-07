@@ -7511,3 +7511,10 @@ Team Rocket recovery uses exact printed targets, mandatory Drag Off bench, chose
 
 === v0.69.1074 — Classic recovery stage 3 ===
 Preserve Dark Golbat optional evolution Power matchup, Dark Gyarados attack-KO Final Beam, and Dark Weezing bilateral named-field count and secondary damage.
+
+=== v0.69.1075 — Classic recovery stage 4 ===
+Dark Arbok Stare targets a single opposing Pokémon and suppresses original Pokémon Powers until the next opposing turn ends; Poison Vapor damages all opposing Bench. Dark Machamp Fling is not a knockout. Dark Electrode Energy Bomb distributes Energy cards individually; Dark Golduck Third Eye pays a chosen Energy card and draws up to three.
+
+=== v0.69.1076 — Classic recovery stage 5 ===
+Playing with Fire discards a Fire-providing Energy card on heads. Flame Pillar optionally pays one Fire Energy for 10 chosen opposing Bench damage. Vanish shuffles the Pokémon into deck and discards attachments. Gather Fire moves one Fire Energy from another friendly Pokémon. Magnetism counts exact printed species names on own Bench. Afternoon Nap searches actual Psychic Basic Energy, or coin-gated Zone supply.
+Broad automatic Expert candidate pool temporarily retains the 1075 roster scope; six recovered 1076 prints remain battle/deck eligible and available in restricted pools. Re-review at final catalogue calibration.

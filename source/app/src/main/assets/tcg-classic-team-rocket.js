@@ -69,6 +69,16 @@ const noop={type:'noop'};
 const status=kind=>({type:'status',target:'opponentActive',status:kind});
 const coin=(heads,tails)=>({type:'coinFlip',heads,tails});
 const fxByKey={
+ playingWithFire:{type:'sequence',effects:[{type:'attackRequirement',condition:{type:'selfEnergyAtLeast',energyType:'Fire',amount:1,countPhysical:true}},coin({type:'sequence',effects:[{type:'bonusDamage',amount:20},{type:'discardEnergyCard',target:'self',amount:1,energyType:'Fire',strictEnergyType:true,xypChooseEnergy:true}]})]},
+ flamePillar:{type:'neoRule',rule:'base5:flamePillar'},
+ vanish:{type:'shuffleIntoDeck',target:'self',includeAttached:false},
+ magnetism:{type:'benchCountDamage',side:'self',amount:10,filter:{name:['Magnemite','Magneton','Dark Magneton']}},
+ basicEnergySearch:{type:'neoRule',rule:'base5:afternoonNap'},
+ stare:{type:'sequence',effects:[{type:'selectedDamage',target:'opponentPokemon',amount:10,ignoreWeakness:true,ignoreResistance:true},{type:'neoRule',rule:'base5:stare'}]},
+ poisonVapor:{type:'sequence',effects:[status('poison'),{type:'benchDamage',side:'opponent',all:true,amount:10,ignoreWeaknessResistance:true}]},
+ fling:{type:'sequence',effects:[{type:'attackRequirement',condition:{type:'benchAtLeast',side:'opponent',amount:1}},{type:'shuffleIntoDeck',target:'opponentActive',includeAttached:true}]},
+ energyBomb:{type:'neoRule',rule:'base5:energyBomb'},
+ thirdEye:{type:'neoRule',rule:'base5:thirdEye'},
  flitter:{type:'selectedDamage',target:'opponentPokemon',amount:20,ignoreWeakness:true,ignoreResistance:true},
  massExplosion:{type:'neoRule',rule:'base5:massExplosion'},
  dragOff:{type:'sequence',effects:[{type:'attackRequirement',condition:{type:'benchAtLeast',side:'opponent',amount:1}},{type:'neoRule',rule:'skyridge:dragOff'}]},
@@ -153,7 +163,7 @@ const descriptions={
  mischief:'Shuffle the opponent’s deck.',coinHurl:'Choose an opposing Pokémon and flip a coin. Heads deals 20 damage, ignoring Weakness and Resistance.',
  fireDiscard:'Discard one attached Fire Energy to use this attack.',draw:'Draw a card.',
  waterGun:'Deal 10 extra damage per excess Water Energy, maximum 20 extra.',
- basicEnergySearch:'Search your deck for a Psychic Basic Energy and attach it to Slowpoke.',
+ basicEnergySearch:'Search your deck for a Psychic Basic Energy and attach it to Slowpoke. If using the separate Energy Zone, flip a coin; attach on heads.',
  surpriseThunder:'Flip a coin. On heads, flip again: deal 20 damage to each opposing Benched Pokémon on heads, or 10 on tails.'
 };
 const powerText={
@@ -173,6 +183,7 @@ const powerText={
  66:['Trickery','Once per turn, exchange a Prize with the top card of your deck.']
 };
 const powerEffect={
+ 50:{type:'neoRule',rule:'base5:gatherFire'},
  7:{type:'neoRule',rule:'base5:golbatSneakAttack'},
  8:{type:'neoRule',rule:'cel25c:finalBeam'},
  39:{type:'sequence',effects:[{type:'discardChosenHand',side:'self',amount:1,required:true},{type:'draw',amount:1}]},
@@ -186,7 +197,7 @@ const powerEffect={
 const power=[5,6,7,8,12,13,33,36,39,41,43,50,54,66];
 const UNIQUE=new Map();
 for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const n=Number(number);
- const attacks=(moves||'').split(';').filter(Boolean).map(raw=>{const [name,cost,rawDamage,key='']=raw.split('~');const effect=key?(fxByKey[key]||{type:'notImplemented',key}):noop;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|surpriseThunder|continuousFireball|petalWhirlwind|massExplosion|benchManipulation/.test(key)?'×':/bonus|hydrocannon|rage|waterGun|stickyHands|magnetism|knockDown/.test(key)?'+':null,effect,text:descriptions[key]||''};});
+ const attacks=(moves||'').split(';').filter(Boolean).map(raw=>{const [name,cost,rawDamage,key='']=raw.split('~');const effect=key?(fxByKey[key]||{type:'notImplemented',key}):noop;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|surpriseThunder|continuousFireball|petalWhirlwind|massExplosion|benchManipulation/.test(key)?'×':/bonus|hydrocannon|rage|waterGun|stickyHands|magnetism|knockDown|playingWithFire/.test(key)?'+':null,effect,text:descriptions[key]||''};});
  const abilities=powerText[n]?[{name:powerText[n][0],text:powerText[n][1],type:[5,7,8,12].includes(n)?'triggered':n===41?'passive':'activated',...([5,7,12].includes(n)?{event:'evolved',fromHandOnly:true}:n===8?{event:'knockedOutByAttack',opponentAttackOnly:true}:n===41?{activeOnly:true}:{oncePerTurn:true}),disabledByStatus:n!==7,...([7,8].includes(n)?{printedPowerType:'power'}:{}),effect:powerEffect[n]||null}]:[];
  const reasons=[...attacks.filter(a=>a.effect?.type==='notImplemented'||a.effect&&!fx?.supportsEffect?.(a.effect)).map(a=>`${a.name}: printed effect not implemented`)];
  if(power.includes(n)&&!powerEffect[n])reasons.push(`${powerText[n][0]}: Pokémon Power not implemented`);
