@@ -856,6 +856,8 @@
     if(!slot||!trainer||!['Item','Supporter'].includes(trainer.trainerType))return false;
     const board=other(ctx);if(!pokemonOn(board).includes(slot))return false;
     if(ninjaBodyProtects(ctx,slot,trainer))return true;
+    // Bright Veil covers the entire opposing board, but only while Togekiss is Active.
+    if(trainer.trainerType==='Item'&&!ctx.isAttack&&!ctx.isAbility&&!ctx.isStadium&&board.active?.cardId==='bw8-104'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,board.active,ctx.cardById))return true;
     if(trainer.trainerType==='Supporter'&&slot.cardId==='me3-69'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(trainer.trainerType==='Supporter'&&board.active?.cardId==='sv7-76'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,board.active,ctx.cardById))return true;
     if(['sv10-65','sv10-210','sv6pt5-45','sv6pt5-77'].includes(slot.cardId)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
@@ -13107,7 +13109,7 @@
       const found=[],keep=[];while(us.deck.length){const ref=us.deck.shift();if(c(ref)?.trainerType==='Supporter'){found.push(ref);break;}keep.push(ref);}
       us.deck.push(...keep);ctx.shuffle?.(ctx.state,us.deck);if(found.length&&limit(us))us.hand.push(found[0]);else us.deck.push(...found);out({supporterFound:found.length});return;
     }
-    if(key==='hypnotoxicLaser'){if(foe.active){foe.active.conditions=foe.active.conditions||{};foe.active.conditions.poison=true;if(flip())foe.active.conditions.sleep=true;out({poison:true,sleep:Boolean(foe.active.conditions.sleep)});}return;}
+    if(key==='hypnotoxicLaser'){if(foe.active){const blocked=protectedFromEffects(foe.active,ctx);if(!blocked){foe.active.conditions=foe.active.conditions||{};foe.active.conditions.poison=true;}const heads=flip();if(!blocked&&heads)foe.active.conditions.sleep=true;out({poison:!blocked,sleep:!blocked&&Boolean(foe.active.conditions.sleep)});}return;}
     if(key==='ether'){
       const ref=us.deck[0];if(!ref){out({revealed:'empty'});return;}out({revealed:ref.cardId});
       if(!isBasicEnergy(ref))return;

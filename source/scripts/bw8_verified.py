@@ -134,7 +134,7 @@ TRAINERS={
  '130':('Tool',R('victoryPiece')),
  '138':('Item',R('randomReceiver')),
 }
-GATE={'104':'Bright Veil requires selective prevention of opponents’ Item effects targeting a Pokémon; do not simulate as no-op.'}
+GATE={}
 
 def attack(row,a):
  n,name=str(row[0]),a[0];txt=(a[3] or '').strip()
