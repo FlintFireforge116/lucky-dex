@@ -7457,3 +7457,6 @@ MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, com
 
 === v0.69.1056 — Trick or Trade 2022 ===
 30 stamped original-number reprints; distinct source-ID-based identities; mixed-only and broad Expert pool unchanged. Remote artwork overlay.
+
+=== v0.69.1057 — Trick or Trade 2023 & 2024 ===
+60 stamped reprints with 10/20 holo/non-holo pools per year. Reprint-aware Spectral Breach, Midnight Fluttering, Elder Tree Barrier and Adrena-Pheromone. Mixed only.

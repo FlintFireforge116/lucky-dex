@@ -206,8 +206,8 @@
   function spectralBreachActive(state,cardById,slot){
     if(state?.format!=='classic'||!state.sides||spectralChecks.has(state))return false;
     if(['swsh10-155','swsh10-214'].includes(activeStadium(state,slot,cardById)?.cardId))return true;
-    if(!['player','opponent'].some(side=>pokemonOn(state.sides[side]).some(p=>['swsh4-71','swsh9tg-TG06'].includes(p.cardId))))return false;
-    const sources=['player','opponent'].flatMap(side=>pokemonOn(state.sides[side]).filter(p=>['swsh4-71','swsh9tg-TG06'].includes(p.cardId)).map(p=>[side,p]));
+    if(!['player','opponent'].some(side=>pokemonOn(state.sides[side]).some(p=>['swsh4-71','swsh9tg-TG06'].includes(cardById(p.cardId)?.reprintOf||p.cardId))))return false;
+    const sources=['player','opponent'].flatMap(side=>pokemonOn(state.sides[side]).filter(p=>['swsh4-71','swsh9tg-TG06'].includes(cardById(p.cardId)?.reprintOf||p.cardId)).map(p=>[side,p]));
     spectralChecks.add(state);
     try{return sources.some(([side,p])=>!abilitiesSuppressed(state,side,p,cardById));}
     finally{spectralChecks.delete(state);}
@@ -33144,9 +33144,9 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(zone==='play'&&sv6InitializationSuppresses(state,side,slot,cardById))return true;
     // Midnight Fluttering affects only the opposing Active's printed Abilities.
     // Its own Ability is exempt; guard the source lookup against mutual locks.
-    if(zone==='play'&&state?.format==='classic'&&slot===state.sides[side]?.active&&slot&&!['sv5-78','sv8pt5-43','svp-97'].includes(slot.cardId)&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability')&&!sv5MidnightChecking.has(slot)){
+    if(zone==='play'&&state?.format==='classic'&&slot===state.sides[side]?.active&&slot&&!['sv5-78','sv8pt5-43','svp-97'].includes(cardById(slot.cardId)?.reprintOf||slot.cardId)&&cardById(slot.cardId)?.abilities?.some(a=>a.printedPowerType==='ability')&&!sv5MidnightChecking.has(slot)){
       const foe=side==='player'?'opponent':'player',source=state.sides[foe]?.active;
-      if(['sv5-78','sv8pt5-43','svp-97'].includes(source?.cardId)){
+      if(['sv5-78','sv8pt5-43','svp-97'].includes(cardById(source?.cardId)?.reprintOf||source?.cardId)){
         sv5MidnightChecking.add(slot);
         try{if(!abilitiesSuppressed(state,foe,source,cardById))return true;}finally{sv5MidnightChecking.delete(slot);}
       }
@@ -34666,9 +34666,9 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   function isLocked(state,slot,action,attackName){if(action==='retreat'&&slot?.swsh1Octolock&&state.sides[slot.swsh1Octolock.sourceSide]?.active?.uid===slot.swsh1Octolock.sourceUid)return true;return (slot?.locks||[]).some(l=>l.action===action&&(l.expiresTurn==null||state.turnNumber<=l.expiresTurn)&&(!l.attackName||l.attackName===attackName));}
   // Evasion Jutsu is damage prevention, not attack-effect or counter prevention.
   function det1EvasionDamage(state,side,slot,amount,cardById,random){
-    if(state?.format!=='classic'||amount<=0)return amount;const afterimage=Number(slot?.sm10AfterimageUntil)===state.turnNumber; if(!afterimage&&(!['pgo-57','det1-9','swsh2-91','swsh45sv-SV062','sv4-151','sv6-96','sv6pt5-73','sv8pt5-45','sv8-150','sv8-213'].includes(slot?.cardId)||!findPassiveRule(state,side,slot,'coinDamageGuard',cardById)))return amount;
+    if(state?.format!=='classic'||amount<=0)return amount;const afterimage=Number(slot?.sm10AfterimageUntil)===state.turnNumber; if(!afterimage&&(!['pgo-57','det1-9','swsh2-91','swsh45sv-SV062','sv4-151','sv6-96','sv6pt5-73','sv8pt5-45','sv8-150','sv8-213'].includes(cardById(slot?.cardId)?.reprintOf||slot?.cardId)||!findPassiveRule(state,side,slot,'coinDamageGuard',cardById)))return amount;
     const heads=coin({state,side,cardById,random,isAbility:true});
-    state.log.push({type:'coin',side,reason:slot.cardId==='pgo-57'?'Primate Dexterity':afterimage?'Afterimage Strike':['sv8-150','sv8-213'].includes(slot.cardId)?'Expert Hider':['sv6-96','sv6pt5-73','sv8pt5-45'].includes(slot.cardId)?'Adrena-Pheromone':slot.cardId==='sv4-151'?'Tangled Feet':['swsh2-91','swsh45sv-SV062'].includes(slot.cardId)?'Infiltrator':'Evasion Jutsu',heads:Number(heads),results:[heads]});
+    state.log.push({type:'coin',side,reason:slot.cardId==='pgo-57'?'Primate Dexterity':afterimage?'Afterimage Strike':['sv8-150','sv8-213'].includes(slot.cardId)?'Expert Hider':['sv6-96','sv6pt5-73','sv8pt5-45'].includes(cardById(slot.cardId)?.reprintOf||slot.cardId)?'Adrena-Pheromone':slot.cardId==='sv4-151'?'Tangled Feet':['swsh2-91','swsh45sv-SV062'].includes(slot.cardId)?'Infiltrator':'Evasion Jutsu',heads:Number(heads),results:[heads]});
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}
