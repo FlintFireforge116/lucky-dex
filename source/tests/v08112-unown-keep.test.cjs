@@ -1,0 +1,31 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const data=require('../app/src/main/assets/tcg-classic-battle-data'),core=require('../app/src/main/assets/tcgp-battle-core'),fx=require('../app/src/main/assets/tcgp-battle-effects'),O=require('../app/src/main/assets/tcg-classic-opponents'),B=require('../app/src/main/assets/tcg-classic-deck-builder');
+const codes={Grass:'G',Fire:'R',Water:'W',Lightning:'L',Psychic:'P',Fighting:'F',Darkness:'D',Metal:'M',Colorless:'C',Dragon:'N'};
+const types=Object.keys(codes).filter(t=>!['Dragon','Colorless'].includes(t));
+const ref=(cardId,uid)=>({cardId,uid});
+const slot=(id,uid,benchSlot)=>({...core.makePokemonSlot(id,1,uid),...(benchSlot===undefined?{}:{benchSlot})});
+const deck=[...Array(4).fill('sv1-30'),...Array(4).fill('sv1-32'),...Array(4).fill('sv1-33'),...Array(4).fill('sv1-36'),...Array(4).fill('sv1-188'),...Array(4).fill('sv1-180'),...Array(4).fill('sv1-189'),...Array(2).fill('sv1-194')];
+function scene(side,id){
+ const foe=side==='player'?'opponent':'player',s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:32,firstSide:side,playerEnergyTypes:types,opponentEnergyTypes:types});
+ s.phase='battle';s.activeSide=side;s.turnNumber=8;
+ for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?id:'sv10-104',who+'a');b.active.energy={};b.bench=[slot('sv10-104',who+'b',0),slot('sv10-104',who+'c',1)];b.hand=[];b.discard=[];b.energySupply=[];b.energyDiscard={};b.deck=Array.from({length:10},(_,i)=>ref('sv1-30',who+'d'+i));}
+ return {s,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function finish(s,choose){for(let i=0;i<30&&s.phase==='effectChoice';i++){const who=s.choiceSide;const choices=core.legalActions(s,who);const a=choose?.(choices)||choices.find(x=>x.type==='effectChoice'&&!x.choiceSkip)||choices.find(x=>x.type==='effectChoice'&&x.choiceSkip);assert.ok(a,JSON.stringify(choices));core.applyAction(s,who,a);}assert.notEqual(s.phase,'effectChoice');}
+function attack(s,side,index,choose){act(s,side,a=>a.type==='attack'&&a.attackIndex===index);finish(s,choose);}
+// Partial cards are intentionally injected into controlled test fixtures only.
+function context(x,side,extra={}){return {state:x.s,side,foeSide:side==='player'?'opponent':'player',attacker:x.us.active,defender:x.them.active,cardById:data.cardById,random:()=>0.1,action:{},...extra};}
+const remove={type:'discardEnergyCard',target:'opponentActive',amount:1};
+function keepScene(side){const x=scene(side,'sv10-104');x.them.active=slot('neo3-39','unown-b');x.them.bench[0]=slot('neo3-58','keep',0);x.them.active.energy={Psychic:2};x.them.active.specialEnergy=[ref('base1-96','dce')];return x;}
+const set=require('../app/src/main/assets/tcg-classic-neo-revelation');
+test('Neo Revelation is fully enabled; Keep retains its power and Hidden Power deals 10',()=>{assert.equal(set.coverage().battleEnabled,66);assert.deepEqual(set.CARDS.filter(c=>!c.deckEligible),[]);const c=data.cardById('neo3-58');assert.equal(c.abilities[0].type,'passive');assert.equal(c.abilities[0].disabledByStatus,false);assert.equal(c.attacks[0].damage,10);assert.equal(c.attacks[0].cost,'P');});
+for(const side of ['player','opponent']){
+ test(side+' Hidden Power executes normally from an enabled Unown K',()=>{const x=scene(side,'neo3-58');x.us.active.energy={Psychic:1};attack(x.s,side,0);assert.equal(x.them.active.damage,10);});
+ test(side+' Continuous Crush keeps its coin flips and protects both Energy representations',()=>{const x=keepScene(side);let flips=0;const e={type:'neoRule',rule:'pl4:24:continuousCrush'};const apply=()=>{flips=0;fx.applyEffect(e,context(x,side,{isAttack:true,random:()=>++flips<=3?0.1:0.9}));};apply();assert.equal(flips,4);assert.equal(x.them.active.energy.Psychic,2);assert.equal(x.them.active.specialEnergy.length,1);assert.deepEqual(x.them.energyDiscard,{});x.them.bench.shift();apply();assert.equal(x.them.active.energy.Psychic,0);assert.equal(x.them.active.specialEnergy.length,0);assert.equal(x.them.energyDiscard.Psychic,2);assert.ok(x.them.discard.some(r=>r.uid==='dce'));});
+ test(side+' Deleting Glare and Crushing Hammer exclude protected targets and reject stale choices',()=>{for(const key of ['deletingGlare','crushingHammer']){const x=keepScene(side);let prompts=[];const e={type:'neoRule',rule:'bw2:'+key};const ctx=context(x,side,{isAttack:key==='deletingGlare',isTrainer:key==='crushingHammer',requestChoice:q=>prompts.push(q)});fx.applyEffect(e,ctx);assert.equal(prompts.length,0,key);fx.applyEffect({...e,stage:'energy',targetUid:x.them.active.uid},{...ctx,resolvingChoice:true,action:{choiceOption:0}});assert.equal(x.them.active.energy.Psychic,2);x.them.bench.shift();fx.applyEffect({...e,stage:'energy',targetUid:x.them.active.uid},{...ctx,resolvingChoice:true,action:{choiceOption:0}});assert.equal(x.them.active.energy.Psychic,1);}});
+ test(side+' Whiplash and Thorough Crunch keep their flips but do not offer protected Energy',()=>{for(const [rule,extra] of [['xy2:whiplash',{}],['xy3:thoroughCrunch',{step:'start'}]]){const x=keepScene(side),prompts=[];let flips=0;const e={type:'neoRule',rule,...extra};const ctx=context(x,side,{isAttack:true,random:()=>{flips++;return 0.1;},requestChoice:q=>prompts.push(q)});fx.applyEffect(e,ctx);assert.ok(flips>0,rule);assert.equal(prompts.length,0,rule);assert.equal(x.them.active.energy.Psychic,2);x.them.bench.shift();fx.applyEffect(e,ctx);assert.equal(prompts.length,1,rule);}});
+ test(side+' ability suppression disables Keep but Special Conditions do not',()=>{const x=keepScene(side),ctx=context(x,side,{isAttack:true,action:{effectEnergyType:'Psychic'}});x.them.bench[0].conditions={sleep:true};fx.applyEffect(remove,ctx);assert.equal(x.them.active.energy.Psychic,2);x.s.xy7HexManiacUntil=x.s.turnNumber;fx.applyEffect(remove,ctx);assert.equal(x.them.active.energy.Psychic,1);});
+ test(side+' two sources remain effective when one is removed',()=>{const x=keepScene(side);x.them.bench[1]=slot('neo3-58','keep2',1);x.them.bench.shift();fx.applyEffect(remove,context(x,side,{isAttack:true,action:{effectEnergyType:'Psychic'}}));assert.equal(x.them.active.energy.Psychic,2);});
+}
