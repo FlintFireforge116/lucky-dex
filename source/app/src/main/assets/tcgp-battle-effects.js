@@ -838,6 +838,8 @@
   function snap99CanEnterActive(state,board,p){if(state?.format!=='classic'||p?.cardId!=='SNAP99-149'||!newMoonLookup)return true;const side=state.sides.player===board?'player':'opponent';return abilitiesSuppressed(state,side,p,newMoonLookup)||activeStadium(state,p,newMoonLookup)?.cardId==='SNAP99-whirlpool';}
   function snap99SwitchBlocked(board,state){if(state?.format!=='classic'||board.active?.cardId!=='SNAP99-115'||!newMoonLookup)return false;const side=state.sides.player===board?'player':'opponent';return !abilitiesSuppressed(state,side,board.active,newMoonLookup);}
   function switchPokemon(side,benchIndex,state){if(snap99SwitchBlocked(side,state)){state.log.push({type:'snap99SwitchPrevented',side:state.sides.player===side?'player':'opponent',reason:'Parental Ignorance'});return false;}const index=side.bench.findIndex(s=>s&&Number(s.benchSlot)===Number(benchIndex));if(index<0||!side.active||!snap99CanEnterActive(state,side,side.bench[index]))return false;const incoming=side.bench[index],outgoing=side.active;outgoing.benchSlot=Number(incoming.benchSlot);incoming.benchSlot=null;incoming.movedToActiveTurn=state?.turnNumber;outgoing.xy8DragonDance=false;side.bench[index]=outgoing;side.active=incoming;clearTemporaryEffects(state,outgoing);spikemuthSwitch(state,side,outgoing);snap99WaterfallEntry(state,side);return true;}
+  function neoLegendaryBody(state,side,slot,cb){return state?.format==='classic'&&slot&&state.sides[side]?.active===slot&&['neo3-17','neo3-22','neo3-27'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cb);}
+  function neoLegendaryTrainer(ctx,slot){const trainer=ctx.trainerRef&&ctx.cardById(ctx.trainerRef.cardId);if(!trainer||trainer.kind!=='trainer'||trainer.trainerType==='Stadium'||ctx.isAttack||ctx.isAbility||ctx.isStadium)return false;return ['player','opponent'].some(w=>neoLegendaryBody(ctx.state,w,slot,ctx.cardById));}
   function ninjaBodyProtects(ctx,slot,trainer=ctx.cardById((ctx.trainerRef||ctx.action?.trainerRef)?.cardId)){
     return !!(ctx.state?.format==='classic'&&!ctx.isAttack&&!ctx.isAbility&&!ctx.isStadium&&trainer?.trainerType==='Item'&&slot&&pokemonOn(other(ctx)).includes(slot)&&ctx.cardById(slot.cardId)?.abilities?.some(a=>a.name==='Ninja Body'&&a.effect?.itemOnly)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById));
   }
@@ -864,6 +866,7 @@
   function snap99FallenLogs(state,side,slot,cb){return state?.format==='classic'&&state.sides[side]?.active===slot&&activeStadium(state,slot,cb)?.cardId==='SNAP99-fallen-logs';}
   function me5HideGuard(state,side,slot,cb){return state?.format==='classic'&&['me5-5','me5-6','me5-33','me5-34'].includes(slot?.cardId)&&!abilitiesSuppressed(state,side,slot,cb);}
   function protectedFromEffects(slot,ctx,damageOnly=false){
+    if(neoLegendaryTrainer(ctx,slot))return true;
     if(!damageOnly&&!ctx.snap99DamageOnly&&ctx.isAttack&&slot?.cardId==='pop4-4'&&pokemonOn(other(ctx)).includes(slot)&&!abilitiesSuppressed(ctx.state,ctx.foeSide,slot,ctx.cardById)&&activeSpecialEnergy(ctx.state,slot,ctx.cardById).some(r=>r.cardId==='ex12-82'))return true;
     if(ctx.isAttack&&other(ctx).wpProtectiveFlameUntil===ctx.state.turnNumber&&other(ctx).bench.includes(slot))return true;
     if(!damageOnly&&!ctx.snap99DamageOnly&&(ctx.isAttack||ctx.isAbility)&&pokemonOn(other(ctx)).includes(slot)&&me5HideGuard(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
@@ -16095,6 +16098,18 @@
   }
   function base5OriginalPower(card){return !!card?.abilities?.length&&/^(?:base[1-6]|gym[12]|neo[1-4]|cel25c|cl[vbc]|basep|wp)(?:-|$)/.test(card.reprintOf||card.id||'')&&card.abilities.some(ab=>ab.printedPowerType!=='body'&&ab.printedPowerType!=='ability');}
   function neoRule(e,ctx){
+    if(e.rule==='revelation:legendarybody')return; // continuous rule and Trainer guard
+    if(e.rule==='revelation:megaFlame'){
+      const a=ctx.attacker;let left=e.left;
+      if(left==null){const results=[coin(ctx),coin(ctx)];left=results.filter(h=>!h).length;ctx.state.log.push({type:'coin',side:ctx.side,reason:'Mega Flame',heads:2-left,results});}
+      if(ctx.resolvingChoice){const pick=swsh7EnergyRefs(ctx.state,a,ctx.cardById).find(p=>p.key===e.keys?.[Number(ctx.action?.choiceOption)]);if(!pick)return;applyEffect({type:'discardEnergyCard',target:'self',amount:1},{...ctx,action:{effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid}});left--;}
+      const picks=swsh7EnergyRefs(ctx.state,a,ctx.cardById);if(left>0&&picks.length)ctx.requestChoice?.({kind:'option',side:'self',options:picks.map(p=>p.label),effect:{...e,left,keys:picks.map(p=>p.key)},prompt:'Mega Flame — discard an Energy'});return;
+    }
+    if(e.rule==='revelation:lightningSpark'){
+      const b=other(ctx);if(ctx.resolvingChoice){const p=selected(ctx,b);if(b.bench.includes(p))applyEffect({type:'benchDamage',side:'opponent',amount:20},{...ctx,action:{effectTarget:'opponentBench',effectBenchIndex:p.benchSlot}});return;}
+      if(b.bench.length){const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Lightning Spark',heads,results:[heads]});if(heads)ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide:ctx.foeSide,includeActive:false,effect:e,prompt:'Lightning Spark — choose an opposing Benched Pokémon'});}return;
+    }
+
     if(e.rule==='revelation:psykiss'){
       const foe=other(ctx),pool=pokemonOn(foe).filter(p=>!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById)).flatMap(p=>(p.specialEnergy||[]).map(r=>({p,r})));
       if(ctx.resolvingChoice){const row=pool.find(o=>o.r.uid===e.uids?.[Number(ctx.action?.choiceOption)]);if(row){row.p.specialEnergy.splice(row.p.specialEnergy.indexOf(row.r),1);foe.deck.push(row.r);ctx.shuffle?.(ctx.state,foe.deck);}return;}
@@ -20424,6 +20439,13 @@
     const snapshot=wpTowerSnapshot(ctx.state);try{return me4TrackNitro(ctx,()=>applyEffectGuarded(effect,ctx));}finally{wpTowerRestore(ctx.state,snapshot,ctx.cardById);}
   }
   function applyEffectGuarded(effect,ctx){
+    // Legendary Body also blocks the owner's Trainer effects. Reuse the
+    // legacy mutation guard for custom handlers which bypass target helpers.
+    if(!ctx.neoLegendaryGuard&&ctx.state?.format==='classic'){
+      const guards=['player','opponent'].flatMap(w=>{const ss=ctx.state.sides[w],p=ss.active;return neoLegendaryTrainer(ctx,p)?[{ss,positions:{active:p,bench:ss.bench.slice()},energyDiscard:{...ss.energyDiscard},saved:[{slot:p,copy:JSON.parse(JSON.stringify(p))}]}]:[];});
+      if(guards.length){try{return applyEffect(effect,{...ctx,neoLegendaryGuard:true});}finally{for(const g of guards)restoreOmegaTrainerGuard(ctx,g);}}
+    }
+
     if(me4PureCounterMove(effect)&&me4CounterMoveBlocked(ctx)){ctx.state.log.push({type:'me4WatchfulEye',side:ctx.side});return;}
 
     // Hidden Orb guards damage only, not unrelated opposing card effects or Checkup.
@@ -28102,7 +28124,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       case 'searchRandomBasic':case 'search':{const ss=own(ctx),source=ss[effect.source||'deck'];for(let i=0;i<effect.amount&&ss.hand.length<10;i++){const candidates=source.map((r,index)=>({r,index})).filter(({r})=>matchesFilter(ctx.cardById(r.cardId),effect.type==='searchRandomBasic'?{kind:'pokemon',stage:'Basic'}:effect.filter));if(!candidates.length)break;const hit=candidates[Math.floor(ctx.random(ctx.state)*candidates.length)];const [found]=source.splice(hit.index,1);ss.hand.push(found);log({type:'search',cardId:found.cardId});}if((effect.source||'deck')==='deck'&&ctx.shuffle)ctx.shuffle(ctx.state,ss.deck);break;}
       case 'switch':{
         const a=ctx.action||{},side=effect.side==='opponent'?other(ctx):own(ctx);
-        if(effect.side==='opponent'&&ninjaBodyProtects(ctx,side.active))break;
+        if(neoLegendaryTrainer(ctx,side.active)||effect.side==='opponent'&&ninjaBodyProtects(ctx,side.active))break;
         if(snap99SwitchBlocked(side,ctx.state)||effect.requireActiveType&&(!side.active||!effectiveTypes(ctx.state,effect.side==='opponent'?ctx.foeSide:ctx.side,side.active,ctx.cardById).includes(effect.requireActiveType)))break;
         const index=effect.source?ctx.attacker?.benchSlot:(a.choiceBenchIndex??a.effectBenchIndex??a.benchIndex);
         // A switch nested inside a printed optional action (e.g. Spoink Bounce)
@@ -28135,7 +28157,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       case 'preventDamage':for(const s of affected())s.attackGuard={...effect,fromAttack:!!ctx.isAttack,expiresTurn:effect.duration==='opponentTurn'?ctx.state.turnNumber+1:effect.duration==='nextOwnTurn'?ctx.state.turnNumber+2:null};break;
       case 'selectedDamage':case 'selectedEnergyDamage':throw new Error(`${effect.type} must resolve as part of an attack.`);
       case 'removeStatus':for(const s of affected())clearConditions(s);break;
-      case 'modifier':{if(effect.condition?.type==='me5LastHandCard')effect={...effect,condition:undefined};const list=effect.scope==='both'||effect.scope==='team'||effect.scope==='active'||effect.scope==='opponentActive'?[ctx.attacker]:affected();ctx.state.modifiers=ctx.state.modifiers||[];for(const s of list)ctx.state.modifiers.push({...effect,ownerSide:effect.scope==='opponentActive'?ctx.foeSide:(own(ctx).active===s||own(ctx).bench.includes(s)?ctx.side:ctx.foeSide),sourceSide:ctx.side,sourceUid:ctx.attacker&&ctx.attacker.uid,fromAttack:!!ctx.isAttack,targetUid:effect.scope==='both'||effect.scope==='team'||effect.scope==='active'||effect.scope==='opponentActive'?null:s.uid,startsTurn:effect.duration==='nextOwnTurn'?ctx.state.turnNumber+2:null,expiresTurn:effect.duration==='turn'?ctx.state.turnNumber:effect.duration==='opponentTurn'?ctx.state.turnNumber+1:effect.duration==='nextOwnTurn'?ctx.state.turnNumber+2:null});break;}
+      case 'modifier':{if(effect.condition?.type==='me5LastHandCard')effect={...effect,condition:undefined};const list=effect.scope==='both'||effect.scope==='team'||effect.scope==='active'||effect.scope==='opponentActive'?[ctx.attacker]:affected();ctx.state.modifiers=ctx.state.modifiers||[];for(const s of list)ctx.state.modifiers.push({...effect,ownerSide:effect.scope==='opponentActive'?ctx.foeSide:(own(ctx).active===s||own(ctx).bench.includes(s)?ctx.side:ctx.foeSide),sourceSide:ctx.side,sourceUid:ctx.attacker&&ctx.attacker.uid,fromAttack:!!ctx.isAttack,...(ctx.trainerRef&&!ctx.isAttack&&!ctx.isAbility&&!ctx.isStadium?{neoTrainerModifier:ctx.trainerRef.cardId}:{}),targetUid:effect.scope==='both'||effect.scope==='team'||effect.scope==='active'||effect.scope==='opponentActive'?null:s.uid,startsTurn:effect.duration==='nextOwnTurn'?ctx.state.turnNumber+2:null,expiresTurn:effect.duration==='turn'?ctx.state.turnNumber:effect.duration==='opponentTurn'?ctx.state.turnNumber+1:effect.duration==='nextOwnTurn'?ctx.state.turnNumber+2:null});break;}
       case 'damageFromDamage':case 'bonusDamage':case 'coinDamage':case 'energyDamage':case 'benchCountDamage':case 'statusDamage':throw new Error(`${effect.type} must resolve as part of an attack.`);
     }
   }
@@ -31343,6 +31365,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
           case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
+          case 'revelation:crystalWave':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Crystal Wave',heads,results:[heads]});if(heads)damage+=10;else pending.push({type:'forceOpponentSwitch',chooseBy:'defender'});return;}
           case 'revelation:outrage':{const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,heads,results:[heads],reason:'Outrage'});if(heads)damage+=Number(a.damage||0);else{damage=0;attackDoesNothing=true;}return;}
           case 'revelation:devastate':{
             const picks=swsh7EnergyRefs(ctx.state,a,ctx.cardById,'Fire'),keys=(ctx.action?.effectSelection||'').split('|'),chosen=keys.map(k=>picks.find(p=>p.key===k));
@@ -33914,7 +33937,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(state?.format==='classic'&&stat==='damageReduction'&&cardById(slot.cardId)?.types?.includes('Metal'))
       values.push(10*activeSpecialEnergy(state,slot,cardById).filter(r=>['hgss3-80','col1-87'].includes(r.cardId)).length);
     if(state?.format==='classic'&&stat==='damageReduction'&&slot.cardId==='xyp-XY47'&&!abilitiesSuppressed(state,side,slot,cardById)&&effectiveTypes(state,side==='player'?'opponent':'player',attacker||state.sides[side==='player'?'opponent':'player'].active,cardById).includes('Water'))values.push(30);
-    for(const m of state.modifiers||[]){if(m.stat!==stat||(m.scope!=='both'&&m.ownerSide!==side)||(m.scope==='active'||m.scope==='opponentActive'?state.sides[side].active!==slot:m.scope==='both'||m.scope==='team'?false:m.targetUid!==slot.uid)||m.startsTurn!=null&&state.turnNumber<m.startsTurn||m.expiresTurn!=null&&state.turnNumber>m.expiresTurn)continue;const ss=state.sides[side];if(m.duration==='whileActive'&&ss.active?.uid!==m.sourceUid)continue;if(m.duration==='whileInPlay'&&!pokemonOn(ss).some(s=>s.uid===m.sourceUid))continue;const opposingActive=stat==='damageReduction'&&attacker?attacker:state.sides[side==='player'?'opponent':'player'].active;if(m.opponentFilter&&(!opposingActive||!matchesFilter(cardById(opposingActive.cardId),m.opponentFilter,opposingActive)))continue;if(matchesFilter(cardById(slot.cardId),m.filter,slot))values.push(m.amount);}
+    for(const m of state.modifiers||[]){if(m.neoTrainerModifier&&cardById(m.neoTrainerModifier)?.trainerType!=='Stadium'&&neoLegendaryBody(state,side,slot,cardById))continue;if(m.stat!==stat||(m.scope!=='both'&&m.ownerSide!==side)||(m.scope==='active'||m.scope==='opponentActive'?state.sides[side].active!==slot:m.scope==='both'||m.scope==='team'?false:m.targetUid!==slot.uid)||m.startsTurn!=null&&state.turnNumber<m.startsTurn||m.expiresTurn!=null&&state.turnNumber>m.expiresTurn)continue;const ss=state.sides[side];if(m.duration==='whileActive'&&ss.active?.uid!==m.sourceUid)continue;if(m.duration==='whileInPlay'&&!pokemonOn(ss).some(s=>s.uid===m.sourceUid))continue;const opposingActive=stat==='damageReduction'&&attacker?attacker:state.sides[side==='player'?'opponent':'player'].active;if(m.opponentFilter&&(!opposingActive||!matchesFilter(cardById(opposingActive.cardId),m.opponentFilter,opposingActive)))continue;if(matchesFilter(cardById(slot.cardId),m.filter,slot))values.push(m.amount);}
     return stat==='energyMultiplier'?(values.length?Math.max(...values):0):values.reduce((a,b)=>a+b,0);
   }
   function passiveProtection(effect,type,ctx,slot){
@@ -34324,6 +34347,12 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     }
   }
   function applyContinuousRules(state,cardById){
+    if(state?.format==='classic')for(const side of ['player','opponent']){const b=state.sides[side],p=b.active;if(!neoLegendaryBody(state,side,p,cardById))continue;
+      const refs=[...toolsOf(p),...temporaryTrainersOf(p)].filter(r=>cardById(r.cardId)?.kind==='trainer');if(!refs.length)continue;
+      const ids=new Set(refs.map(r=>r.uid)),keep=toolsOf(p).filter(r=>!ids.has(r.uid));p.tool=keep.shift()||null;p.extraTools=keep;p.temporaryTrainers=temporaryTrainersOf(p).filter(r=>!ids.has(r.uid));
+      for(const ref of refs){const owner=ref.ownerSide||side;state.sides[owner].discard.push(ref);state.log.push({type:'neoLegendaryBody',side,cardId:ref.cardId});}
+    }
+
     snap99ApplyThickSmog(state,cardById);
     if(['sv6-149','sv8pt5-108'].includes(state?.stadium?.cardId))for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side]))if(festivalGroundsProtects(state,slot,cardById))clearConditions(slot);
     if(state?.format==='classic')for(const side of ['player','opponent'])for(const slot of pokemonOn(state.sides[side]))if(cardById(slot.cardId)?.ancient&&activeToolsOf(state,slot,cardById).some(r=>['sv4-159','sv5-140'].includes(r.cardId)))clearConditions(slot);

@@ -584,6 +584,7 @@
   function sm11MarkLazyHowl(state,side,target){if(state.format==='classic'&&state.activeSide===side&&(target?.sm11LazyHowlUntil===state.turnNumber||target?.sv65DaydreamUntil===state.turnNumber))state.sm11LazyEnd={side,turn:state.turnNumber};}
   function toolTargetLegal(state,side,card,slot){
     if(!card||!slot)return false;
+    if(state.format==='classic'&&state.sides[side]?.active===slot&&['neo3-17','neo3-22','neo3-27'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))return false;
     if(card.id==='neo3-60'&&toolsOf(slot).length)return false;
     if(['xy4-97','xy4-98'].includes(card.id))return !!data.cardById(slot.cardId)?.pokemonEX;
     if(card.id==='pl1-116')return !!data.cardById(slot.cardId)?.isPokemonSP;
@@ -5811,6 +5812,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(state.format==='classic'&&action.type==='attack')state.snap99AttackSerial=Number(state.snap99AttackSerial||0)+1;
     const wpTowerBefore=effects.wpTowerSnapshot(state);
     const result=applyActionRaw(state,side,action);
+    if(['player','opponent'].some(w=>['neo3-17','neo3-22','neo3-27'].includes(state.sides[w].active?.cardId)))effects.applyContinuousRules(state,data.cardById);
     effects.wpTowerRestore(state,wpTowerBefore,data.cardById);
     if(state.snap99Duel&&state.phase==='battle'&&state.turnNumber===turnOfAction){snap99DuelRestore(state,true);endTurn(state);}
     else if(state.snap99Duel)snap99DuelRestore(state,state.phase==='finished');

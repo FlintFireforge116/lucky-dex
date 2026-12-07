@@ -162,6 +162,9 @@ set(57,0,noop);
 set(57,1,{type:'selfDamage',amount:10});
 set(59,0,noop);
 set(59,1,status('poison'));
+set(17,0,{type:'neoRule',rule:'revelation:megaFlame'});
+set(22,0,{type:'neoRule',rule:'revelation:lightningSpark'});
+set(27,0,{type:'neoRule',rule:'revelation:crystalWave'});
 set(54,0,coin({type:'neoRule',rule:'revelation:psykiss'}));
 set(65,0,{type:'neoRule',rule:'revelation:outrage'});
 set(65,1,{type:'neoRule',rule:'revelation:devastate'});
@@ -170,7 +173,7 @@ set(66,1,{type:'neoRule',rule:'revelation:dragonBond'});
 // More intricate rules require a dedicated engine implementation, not a no-op.
 const PLAIN=new Set('9:1 28:0 43:0 44:0 47:1 48:0 52:0 53:0 55:0 56:0 57:0 59:0'.split(' '));
 const POWER_NAMES={2:'Softboiled',3:'Time Travel',6:'Howl',10:'Electromagnetic Power',12:'Energy Converter',13:'Lightning Burst',14:'Crystal Body',15:'Prehistoric Memory',17:'Legendary Body',22:'Legendary Body',26:'Mimic',27:'Legendary Body',32:'Submerge',33:'Magma Pool',35:'Allergic Pollen',39:'[Bear]',40:'[Yield]',51:'Hard Shell',58:'[Keep]'};
-const POWER_IMPLEMENTED=new Set([2,13,14,15,26,32,39,40,51]);
+const POWER_IMPLEMENTED=new Set([2,13,14,15,17,22,26,27,32,39,40,51]);
 const POWER_MODE={2:'triggered',3:'passive',6:'triggered',10:'activated',12:'activated',13:'triggered',14:'passive',15:'passive',17:'passive',22:'passive',26:'passive',27:'passive',32:'activated',33:'passive',35:'passive',39:'activated',40:'activated',51:'passive',58:'passive'};
 const TRAINER_TEXT={
 60:'Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.',
@@ -204,12 +207,12 @@ const ATTACK_TEXT={
   14:[`Flip two coins: two heads Paralyze; exactly one heads puts the defender to Sleep.`],
   15:[`Heads: prevent all attacks and effects against Aerodactyl next turn. Tails: no damage or effect.`],
   16:[`Flip a coin for each Energy attached to the defender. Add 10 damage per heads; heal Celebi by the actual damage dealt.`],
-  17:[`Flip two coins. For every tails, discard one of Entei's attached Fire Energy.`],
+  17:[`Flip two coins. For each tails, discard an attached Energy card if possible.`],
   18:[`Add 10 damage for each different Basic Energy type attached to Ho-oh.`],
   19:[`Use an attack on Kingdra's underlying Basic or Evolution cards without paying its Energy cost.`,`Flip twice. Discard an Energy from the defender for each heads; two tails means no damage.`],
   20:[`You may flip a coin: heads doubles this attack's damage to 80; tails makes it miss.`],
   21:[`Flip a coin. Heads: Paralyze the defender.`,`You may discard all attached Lightning Energy. If you do, this attack deals 80 instead of 40 damage.`],
-  22:[`Heads: deal 20 extra damage to one opposing Benched Pokémon, ignoring Weakness and Resistance.`],
+  22:[`If the opponent has a Bench, flip a coin. On heads, deal 20 damage to one opposing Benched Pokémon, ignoring Weakness and Resistance.`],
   23:[`Flip two coins; deal 10 damage per heads.`,`Flip a coin. On heads, prevent all damage and other attack effects against Skarmory next turn.`],
   24:[`Heads: discard all Trainer cards attached to your opponent's Pokémon.`,`Flip a coin. On heads, deal 20 additional damage.`],
   25:[`Flip a coin. On heads, Confuse the defender.`,`Choose a non-Colorless Energy type. Deal 20 damage to every opposing Pokémon carrying that Energy type, ignoring Weakness and Resistance.`],
@@ -292,7 +295,7 @@ const CARDS=DATA.map(line=>{
   return {name:title,cost,damage,damageText:variable?printed:null,effect:effect||null,text:ATTACK_TEXT[n]?.[i]||'',unimplemented:!Object.prototype.hasOwnProperty.call(ATTACK,n+':'+i)||!effectSupported(effect)};
  });
  // Retain printed Power identity even if the bespoke effect is not yet executable.
- const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
+ const abilities=POWER_NAMES[n]?[{name:POWER_NAMES[n],type:POWER_MODE[n],effect:n===14?{type:'preventEffects',duration:'whileInPlay',scope:'self'}:{type:'neoRule',rule:'revelation:'+POWER_NAMES[n].toLowerCase().replace(/[^a-z]/g,'')},text:POWER_TEXT[n]||'Consult the printed Pokémon Power.',...(n===2?{event:'evolved',fromHandOnly:true,printedPowerType:'power',disabledByStatus:false}:n===32?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:true}:n===13?{event:'energyAttached',printedPowerType:'power',disabledByStatus:true}:[14,15,26].includes(n)?{printedPowerType:'power',disabledByStatus:true,...(n===26?{activeOnly:true}:{})}:[17,22,27].includes(n)?{printedPowerType:'power',disabledByStatus:false,activeOnly:true}:[39,40].includes(n)?{oncePerTurn:true,printedPowerType:'power',disabledByStatus:false}:{})}]:[];
  const reasons=[];
  if(kind==='pokemon'){
    for(const atk of attacks)if(atk.unimplemented)reasons.push('Printed '+atk.name+' effect needs engine support');
