@@ -7451,3 +7451,6 @@ Celebratory Fanfare heals 10 damage from each friendly Pokémon; end the turn on
 
 === v0.69.1054 — Mega Evolution promos stage 5 ===
 MEP 055–063: all nine First Partner series 3 starters. Exact English remote artwork and canonical IDs merged into stale collection index and installed packs. Chespin flips four coins for 10 each; Fuecoco discards one Energy. 92 playable/indexed; 093–117 remain. Mixed-only.
+
+=== v0.69.1055 — Mega Evolution promos stage 6 ===
+MEP 093–117: 25 alternate prints; all 117 numbered cards playable/indexed, complete for this snapshot only. Existing installed art packs expose the new remote entries. Mixed-only. Stamp variants and future releases not included.
