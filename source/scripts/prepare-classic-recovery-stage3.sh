@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+python3 -B scripts/release_version.py
+python3 -B scripts/check-gradle-source.py
+node --test tests/v08074-classic-recovery-stage3.test.cjs tests/v07523-celebrations-collection.test.cjs tests/v07525-celebrations-independent-audit.test.cjs tests/v08073-classic-recovery-stage2.test.cjs tests/v08072-classic-recovery-stage1.test.cjs tests/v07404-basic-energy-search-coins.test.cjs tests/v06976-classic-fossil.test.cjs tests/v06978-team-rocket-and-coin-side.test.cjs tests/v08069-tcg-classic-charizard.test.cjs tests/v07333-classic-deck-quality.test.cjs tests/v07815-expert-opening.test.cjs

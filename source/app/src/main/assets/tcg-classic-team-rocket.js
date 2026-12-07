@@ -69,6 +69,8 @@ const noop={type:'noop'};
 const status=kind=>({type:'status',target:'opponentActive',status:kind});
 const coin=(heads,tails)=>({type:'coinFlip',heads,tails});
 const fxByKey={
+ flitter:{type:'selectedDamage',target:'opponentPokemon',amount:20,ignoreWeakness:true,ignoreResistance:true},
+ massExplosion:{type:'neoRule',rule:'base5:massExplosion'},
  dragOff:{type:'sequence',effects:[{type:'attackRequirement',condition:{type:'benchAtLeast',side:'opponent',amount:1}},{type:'neoRule',rule:'skyridge:dragOff'}]},
  rapidEvolution:{type:'neoRule',rule:'base5:rapidEvolution'},
  teleport:{type:'neoRule',rule:'ex9:29:1'},
@@ -171,6 +173,8 @@ const powerText={
  66:['Trickery','Once per turn, exchange a Prize with the top card of your deck.']
 };
 const powerEffect={
+ 7:{type:'neoRule',rule:'base5:golbatSneakAttack'},
+ 8:{type:'neoRule',rule:'cel25c:finalBeam'},
  39:{type:'sequence',effects:[{type:'discardChosenHand',side:'self',amount:1,required:true},{type:'draw',amount:1}]},
  5:{type:'neoRule',rule:'legendary:summonMinions'},
  12:{type:'neoRule',rule:'legendary:reelIn'},
@@ -183,7 +187,7 @@ const power=[5,6,7,8,12,13,33,36,39,41,43,50,54,66];
 const UNIQUE=new Map();
 for(const line of TABLE){const [number,name,type,stage,hp,ret,weak,res,evolvesFrom,moves]=line.split('|');const n=Number(number);
  const attacks=(moves||'').split(';').filter(Boolean).map(raw=>{const [name,cost,rawDamage,key='']=raw.split('~');const effect=key?(fxByKey[key]||{type:'notImplemented',key}):noop;return {name,cost,damage:Number(rawDamage)||0,damageText:/coin|surpriseThunder|continuousFireball|petalWhirlwind|massExplosion|benchManipulation/.test(key)?'×':/bonus|hydrocannon|rage|waterGun|stickyHands|magnetism|knockDown/.test(key)?'+':null,effect,text:descriptions[key]||''};});
- const abilities=powerText[n]?[{name:powerText[n][0],text:powerText[n][1],type:[5,12].includes(n)?'triggered':n===41?'passive':'activated',...([5,12].includes(n)?{event:'evolved',fromHandOnly:true}:n===41?{activeOnly:true}:{oncePerTurn:true}),disabledByStatus:true,effect:powerEffect[n]||null}]:[];
+ const abilities=powerText[n]?[{name:powerText[n][0],text:powerText[n][1],type:[5,7,8,12].includes(n)?'triggered':n===41?'passive':'activated',...([5,7,12].includes(n)?{event:'evolved',fromHandOnly:true}:n===8?{event:'knockedOutByAttack',opponentAttackOnly:true}:n===41?{activeOnly:true}:{oncePerTurn:true}),disabledByStatus:n!==7,...([7,8].includes(n)?{printedPowerType:'power'}:{}),effect:powerEffect[n]||null}]:[];
  const reasons=[...attacks.filter(a=>a.effect?.type==='notImplemented'||a.effect&&!fx?.supportsEffect?.(a.effect)).map(a=>`${a.name}: printed effect not implemented`)];
  if(power.includes(n)&&!powerEffect[n])reasons.push(`${powerText[n][0]}: Pokémon Power not implemented`);
  if(powerEffect[n]&&!fx?.supportsEffect?.(powerEffect[n]))reasons.push('Pokémon Power unsupported');

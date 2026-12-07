@@ -7508,3 +7508,6 @@ Re-enable only tested effects; Energy Search uses existing hybrid search coin ga
 
 === v0.69.1073 — Classic recovery stage 2 ===
 Team Rocket recovery uses exact printed targets, mandatory Drag Off bench, chosen named evolution, alternating Digger flips and discard-only recovery.
+
+=== v0.69.1074 — Classic recovery stage 3 ===
+Preserve Dark Golbat optional evolution Power matchup, Dark Gyarados attack-KO Final Beam, and Dark Weezing bilateral named-field count and secondary damage.

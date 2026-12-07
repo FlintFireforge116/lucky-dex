@@ -16081,7 +16081,36 @@
     const all=pokemonOn(own(ctx));return all.flatMap(source=>[...toolsOf(source),...temporaryTrainersOf(source)].filter(r=>ctx.cardById(r.cardId)?.technicalMachine).flatMap(ref=>all.filter(dest=>dest!==source&&(!toolsOf(source).includes(ref)||toolsOf(dest).length<toolCapacity(ctx.state,ctx.side,dest,ctx.cardById))&&(ref.cardId!=='pl2-95'||ctx.cardById(dest.cardId)?.isPokemonSP)).map(dest=>({source,ref,dest}))));
   }
   function dppHasBody(p,ctx){return !!p&&upgradeAbilities(p,ctx.cardById).some(a=>a.printedPowerType==='body');}
+  function legacyPowerMatchup(ctx,a,target,n){
+      const top=ctx.cardById(target.cardId),c=top?.breakEvolution?(previousUpgradeCard(target,ctx.cardById)||top):top,types=effectiveTypes(ctx.state,ctx.side,a,ctx.cardById);
+      const weak=target.weaknessOverride??c?.weakness,res=target.resistanceOverride??c?.resistance;
+      // This is Power damage, not an attack. Respect actual no-Weakness effects
+      // without importing attack-only modifiers or damage reduction.
+      const noWeakness=smpShiningMane(ctx.state,ctx.foeSide,ctx.cardById)||activeSpecialEnergy(ctx.state,target,ctx.cardById).some(r=>['sm11-213','sm11-258'].includes(r.cardId))||activeToolsOf(ctx.state,target,ctx.cardById).some(r=>['xy5-142','xy5-164','sm3-126','ex10-90','dp6-129'].includes(r.cardId))||swsh4TypedEnergy(ctx.state,ctx.foeSide,target,ctx.cardById,'swsh4-163','Metal')||!!findPassiveRule(ctx.state,ctx.foeSide,target,'weaknessGuard',ctx.cardById);
+      if(types.includes(weak)&&!noWeakness&&!dampeningShieldActive(ctx.state,ctx.cardById)){
+        const v=String(c.weaknessValue||'×2'),add=v.match(/^\+\s*(\d+)/),mul=v.match(/[×x]\s*(\d+)/);n=add?n+Number(add[1]):n*Number(mul?.[1]||2);
+      }
+      if(types.includes(res)&&!dampeningShieldActive(ctx.state,ctx.cardById))n=Math.max(0,n-Number(String(c.resistanceValue||'-30').match(/-\s*(\d+)/)?.[1]||30));
+    return n;
+  }
   function neoRule(e,ctx){
+    if(e.rule==='base5:golbatSneakAttack'){
+      const foe=other(ctx),a=ctx.attacker;if(!a)return;
+      if(!ctx.resolvingChoice){if(pokemonOn(foe).length)ctx.requestChoice?.({kind:'pokemon',side:'opponent',includeActive:true,optional:true,effect:e});return;}
+      if(ctx.action?.choiceSkip)return;const target=selected(ctx,foe);if(!target||!pokemonOn(foe).includes(target))return;
+      if(protectedFromEffects(target,{...ctx,isAbility:true,snap99DamageOnly:true})||findPassiveRule(ctx.state,ctx.foeSide,target,'preventAbilityDamage',ctx.cardById)||foe.bench.includes(target)&&pokemonOn(foe).some(p=>p.cardId==='sm2-64'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,p,ctx.cardById)))return;
+      const n=legacyPowerMatchup(ctx,a,target,10);target.damage=Number(target.damage||0)+n;if(n>0)target.lastDamageSource={side:ctx.side,uid:a.uid,cardId:a.cardId,attack:false,turn:ctx.state.turnNumber,damage:n};ctx.state.log.push({type:'base5GolbatSneakAttack',side:ctx.side,targetUid:target.uid,amount:n});return;
+    }
+    if(e.rule==='base5:massExplosion'){
+      const filter={name:['Koffing','Weezing','Dark Weezing']},foe=other(ctx);
+      if(matchesFilter(ctx.cardById(ctx.attacker?.cardId),filter,ctx.attacker))applyEffect({type:'selfDamage',amount:20},ctx);
+      for(const side of ['self','opponent'])applyEffect({type:'benchDamage',side,all:true,amount:20,filter,ignoreWeaknessResistance:true},ctx);
+      if(foe.active&&matchesFilter(ctx.cardById(foe.active.cardId),filter,foe.active)&&!attackIsPrevented(ctx.state,ctx.foeSide,foe.active,ctx.attacker,ctx.cardById)){
+        const target=foe.active,before=Number(target.damage||0);applyEffect({type:'damage',target:'opponentActive',amount:20,filter},ctx);const dealt=Number(target.damage||0)-before;
+        if(dealt>0&&before<(ctx.maxHp?.(ctx.foeSide,target)??ctx.cardById(target.cardId)?.hp))target.lastDamageSource={side:ctx.side,uid:ctx.attacker.uid,cardId:ctx.attacker.cardId,attack:true,turn:ctx.state.turnNumber,damage:dealt,damageKo:Number(target.damage)>=(ctx.maxHp?.(ctx.foeSide,target)??ctx.cardById(target.cardId)?.hp)};
+      }return;
+    }
+
     if(e.rule==='base5:sneakAttack'){
       const foe=other(ctx),filter={kind:'trainer'};
       if(!ctx.resolvingChoice){applyEffect({type:'revealHand',side:'opponent'},ctx);if(foe.hand.some(r=>matchesFilter(ctx.cardById(r.cardId),filter)))ctx.requestChoice?.({kind:'opponentHandCard',side:'self',filter,effect:e});return;}
@@ -16288,15 +16317,7 @@
       const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Final Beam',heads,results:[heads]});if(!heads)return;
       const water=Number(a.energy?.Water||0)+(a.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Water',a,ctx.cardById,ctx.state)).length;
       let n=20*water;if(!n)return;
-      const top=ctx.cardById(target.cardId),c=top?.breakEvolution?(previousUpgradeCard(target,ctx.cardById)||top):top,types=effectiveTypes(ctx.state,ctx.side,a,ctx.cardById);
-      const weak=target.weaknessOverride??c?.weakness,res=target.resistanceOverride??c?.resistance;
-      // This is Power damage, not an attack. Respect actual no-Weakness effects
-      // without importing attack-only modifiers or damage reduction.
-      const noWeakness=smpShiningMane(ctx.state,ctx.foeSide,ctx.cardById)||activeSpecialEnergy(ctx.state,target,ctx.cardById).some(r=>['sm11-213','sm11-258'].includes(r.cardId))||activeToolsOf(ctx.state,target,ctx.cardById).some(r=>['xy5-142','xy5-164','sm3-126','ex10-90','dp6-129'].includes(r.cardId))||swsh4TypedEnergy(ctx.state,ctx.foeSide,target,ctx.cardById,'swsh4-163','Metal')||!!findPassiveRule(ctx.state,ctx.foeSide,target,'weaknessGuard',ctx.cardById);
-      if(types.includes(weak)&&!noWeakness&&!dampeningShieldActive(ctx.state,ctx.cardById)){
-        const v=String(c.weaknessValue||'×2'),add=v.match(/^\+\s*(\d+)/),mul=v.match(/[×x]\s*(\d+)/);n=add?n+Number(add[1]):n*Number(mul?.[1]||2);
-      }
-      if(types.includes(res)&&!dampeningShieldActive(ctx.state,ctx.cardById))n=Math.max(0,n-Number(String(c.resistanceValue||'-30').match(/-\s*(\d+)/)?.[1]||30));
+      n=legacyPowerMatchup(ctx,a,target,n);
       target.damage=Number(target.damage||0)+n;if(n>0)target.lastDamageSource={side:ctx.side,uid:a.uid,cardId:a.cardId,attack:false,turn:ctx.state.turnNumber,damage:n};ctx.state.log.push({type:'cel25cFinalBeam',side:ctx.side,amount:n,targetUid:target.uid});return;
     }
 
@@ -31156,6 +31177,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         const ss=own(ctx),a=ctx.attacker,foe=other(ctx),r=e.rule;
         const rolls=(n)=>{let heads=0,results=[];for(let i=0;i<Math.min(100,Math.max(0,n));i++){const hit=coin(ctx);results.push(hit);if(hit)heads++;}if(results.length)ctx.state.log.push({type:'coin',side:ctx.side,reason:'Neo Genesis '+r,heads,results});return heads;};
         switch(r){
+          case 'base5:massExplosion':damage=20*[...pokemonOn(ss),...pokemonOn(foe)].filter(p=>['Koffing','Weezing','Dark Weezing'].includes(ctx.cardById(p.cardId)?.name)).length;pending.push(e);return;
           case 'revelation:psychicLeaf':{
             const amount=totalEnergy(ctx.defender?.energy||{})+(ctx.defender?.specialEnergy||[]).length;
             damage=10+10*rolls(amount);
