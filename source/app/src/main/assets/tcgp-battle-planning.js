@@ -728,19 +728,19 @@
     if(horizon!==4&&horizon!==5)fail('Expert horizon must be four or five turns');
     return planAlternatingTurns(o,worlds,options,horizon);
   }
-  function planAlternatingTurns(o,worlds,config,horizon){
+  function planAlternatingTurns(o,worlds,config,horizon,retain=null){
     if(!issued.has(o))fail('requires an issued observation');
     keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs'],'alternating search config');
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
-    const deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
+    let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
     const expert=horizon>3,width=bounded(config.beamWidth??(expert?4:5),1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??(expert?4096:1536),6,8192,'node budget'),lineLimit=bounded(config.maxLines??(expert?2:4),1,12,'line limit');
     list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and sufficient horizon sample budget');
     const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
     const key=a=>JSON.stringify(canonical(a)),enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
     const roots=worlds.map(w=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate().score,done:false,boundary:false};});
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
-    const initialScore=aggregate(roots).mean,stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
+    const initialScore=aggregate(roots).mean;let stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     if(config.maxMs!==undefined)stats.timeCut=false;
     function expired(){if(deadline===Infinity||now()<deadline)return false;stats.timeCut=true;return true;}
     const order=stage=>(a,b)=>(stage%2===0?1:-1)*(b.mean-a.mean||b.min-a.min)||((a.path?.length||0)-(b.path?.length||0));
@@ -788,18 +788,18 @@
       }
       return {complete:complete.sort(sort),used};
     }
-    function diverse(complete){
+    function diverse(complete,count=true){
       const lines=[],seen=new Set();for(const c of complete){const k=key(c.path[0]);if(!seen.has(k)&&lines.length<lineLimit){seen.add(k);lines.push(c);}}
       for(const c of complete)if(lines.length<lineLimit&&!lines.includes(c))lines.push(c);
-      stats.pruned+=complete.length-lines.length;return lines;
+      if(count)stats.pruned+=complete.length-lines.length;return lines;
     }
     function leaf(c){
       const terminalWorlds=c.ws.filter(w=>w.sim.summary().phase==='finished').length,boundaryWorlds=c.ws.filter(w=>w.boundary).length;
       stats.boundaryLeaves+=boundaryWorlds?1:0;
       return {mean:c.mean,min:c.min,max:c.max,wins:c.wins,losses:c.losses,achievedTurns:Math.min(...c.ws.map(w=>w.sim.summary().completedTurns)),terminalWorlds,boundaryWorlds,steps:[]};
     }
-    function descend(start,stage,allowance){
-      if(start.every(w=>w.sim.summary().phase==='finished'))return {...leaf({ws:start,...aggregate(start)}),steps:Array(horizon-stage).fill(0)};
+    function descend(start,stage,allowance,tree){
+      if(start.every(w=>w.sim.summary().phase==='finished')){if(tree)tree.terminal=start;return {...leaf({ws:start,...aggregate(start)}),steps:Array(horizon-stage).fill(0)};}
       const startCount=stats.expanded,remaining=horizon-stage,activeCount=start.filter(w=>!w.done).length;
       if(expired()||allowance<activeCount){stats.incompleteBranches++;return null;}
       // Reserve work for future stages; share the remaining allowance fairly
@@ -807,12 +807,13 @@
       const stageBudget=remaining===1?allowance:Math.min(allowance,Math.max(activeCount,Math.floor(allowance/remaining)));
       const {complete}=search(start,stage,stageBudget);stats.stageLines[stage]+=complete.length;
       if(!complete.length){stats.incompleteBranches++;return null;}
-      if(remaining===1){const c=complete[0];return {...leaf(c),steps:[c.path.length]};}
-      const lines=diverse(complete),results=[];
+      if(remaining===1){if(tree)tree.complete=diverse(complete,false);const c=complete[0];return {...leaf(c),steps:[c.path.length]};}
+      const lines=diverse(complete),results=[];if(tree)tree.children=[];
       for(const [i,c] of lines.entries()){
         const next=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished',boundary:false}));
         const nextBudget=Math.floor((allowance-(stats.expanded-startCount))/(lines.length-i));
-        const future=descend(next,stage+1,nextBudget);if(!future)continue;
+        const child=tree?{}:null;const future=descend(next,stage+1,nextBudget,child);if(!future)continue;
+        if(tree)tree.children.push({steps:c.path.length,child});
         results.push({...future,steps:[c.path.length,...future.steps]});
       }
       // A missing minimizing reply is not evidence of safety. Decline this
@@ -821,15 +822,57 @@
       return results.sort(order(stage))[0];
     }
     const own=search(roots,0,Math.floor(budget/horizon));stats.stageLines[0]=own.complete.length;
-    const lines=diverse(own.complete),evaluated=[];
+    const lines=diverse(own.complete),evaluated=[],retainedRoots=[];
     for(const [i,c] of lines.entries()){
       const start=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished',boundary:false}));
-      const future=descend(start,1,Math.floor((budget-stats.expanded)/(lines.length-i)));if(!future)continue;
-      evaluated.push({action:c.path[0],ownMean:c.mean,mean:future.mean,min:future.min,max:future.max,wins:future.wins,losses:future.losses,ownSteps:c.path.length,replySteps:future.steps[0],followupSteps:future.steps[1],...(expert?{turnSteps:[c.path.length,...future.steps]}:{}),samples:worlds.length,achievedTurns:future.achievedTurns,terminalWorlds:future.terminalWorlds,boundaryWorlds:future.boundaryWorlds});
+      const tree=retain?{}:null;const future=descend(start,1,Math.floor((budget-stats.expanded)/(lines.length-i)),tree);if(!future)continue;
+      if(retain)retainedRoots.push({action:c.path[0],ownMean:c.mean,steps:c.path.length,tree});
+      evaluated.push(reportLine(c.path[0],c.mean,c.path.length,future));
     }
+    function reportLine(action,ownMean,ownSteps,future){return {action,ownMean,mean:future.mean,min:future.min,max:future.max,wins:future.wins,losses:future.losses,ownSteps,replySteps:future.steps[0],followupSteps:future.steps[1],...(expert?{turnSteps:[ownSteps,...future.steps]}:{}),samples:worlds.length,achievedTurns:future.achievedTurns,terminalWorlds:future.terminalWorlds,boundaryWorlds:future.boundaryWorlds};}
+    function report(evaluated,requested){
     const reports=new Map();for(const c of evaluated){const k=key(c.action),old=reports.get(k);if(!old||c.mean>old.mean||c.mean===old.mean&&c.min>old.min)reports.set(k,c);}
     const candidates=[...reports.values()].sort(order(0)),best=candidates[0]||null;
-    return freeze({status:best?(best.boundaryWorlds?'promotion-boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon,initialScore,best,candidates,stats,approximate:true,offlineOnly:true});
+    return freeze({status:best?(best.boundaryWorlds?'promotion-boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon:requested,initialScore,best,candidates,stats,approximate:true,offlineOnly:true});
+    }
+    const base=report(evaluated,horizon);
+    // A private one-use continuation over the same sampled worlds. Never
+    // retain this tree across a real action or a different observation.
+    if(retain&&horizon===4&&base.best){retain.extend=(extra,ms)=>{
+      retain.extend=null;
+      deadline=now()+ms;
+      stats={expanded:0,stageExpanded:Array(5).fill(0),stageLines:Array(5).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:extra,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit,timeCut:false,priorExpanded:base.stats.expanded};
+      function extend(tree,stage,allowance){
+        if(tree.terminal)return {...leaf({ws:tree.terminal,...aggregate(tree.terminal)}),steps:Array(5-stage).fill(0)};
+        const initial=stats.expanded,results=[];
+        if(expired()){stats.incompleteBranches++;return null;}
+        const lines=stage===3?tree.complete:tree.children;
+        for(const [i,c] of lines.entries()){
+          const left=Math.floor((allowance-(stats.expanded-initial))/(lines.length-i));
+          let future,steps;
+          if(stage===3){
+            const next=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished',boundary:false}));
+            steps=c.path.length;
+            if(next.every(w=>w.done))future={...leaf({ws:next,...aggregate(next)}),steps:[0]};
+            else if(left>=next.filter(w=>!w.done).length&&!expired()){
+              const {complete}=search(next,4,left);stats.stageLines[4]+=complete.length;
+              if(complete.length)future={...leaf(complete[0]),steps:[complete[0].path.length]};
+            }
+          }else{steps=c.steps;future=extend(c.child,stage+1,left);}
+          if(future)results.push({...future,steps:[steps,...future.steps]});
+        }
+        // Missing adversarial replies invalidate a retained branch.
+        if(!results.length||stage%2===1&&results.length<lines.length){stats.incompleteBranches++;return null;}
+        return results.sort(order(stage))[0];
+      }
+      const upgraded=[];
+      for(const [i,c] of retainedRoots.entries()){
+        const future=extend(c.tree,1,Math.floor((extra-stats.expanded)/(retainedRoots.length-i)));
+        if(future)upgraded.push(reportLine(c.action,c.ownMean,c.steps,future));
+      }
+      return report(upgraded,5);
+    };}
+    return base;
   }
   // Offline adaptive Expert: one aggregate budget; a forced root is not a
   // completed horizon. A four-turn fallback is explicitly labelled, never
@@ -850,10 +893,14 @@
     const board=o.sides.player.bench.length+o.sides.opponent.bench.length;
     const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
-    const attempts=[];let expanded=0,chosen=null;
-    function run(horizon,n,limit=Infinity){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
-      const r=planExpert(o,worlds,{...options,horizon,maxNodes:n,maxMs:left});expanded+=r.stats.expanded;
-      attempts.push({horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0});if(r.best&&(!chosen||r.best.achievedTurns>=chosen.best.achievedTurns))chosen=r;}
+    const attempts=[];let expanded=0,chosen=null;const retained={};
+    function record(r,n,incremental=false){expanded+=r.stats.expanded;
+      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{})});
+      if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns))chosen=r;
+    }
+    function run(horizon,n,limit=Infinity,retain=null){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
+      const r=planAlternatingTurns(o,worlds,{...options,maxNodes:n,maxMs:left},horizon,retain);record(r,n);}
+    function upgrade(){const left=remaining(),n=budget-expanded;if(left<1||n<worlds.length||!retained.extend)return;record(retained.extend(n,left),n,true);}
     if(!forced&&remaining()>0){
       // Under the tight live deadline, seek a four-turn result first. Keep
       // it if a subsequent five-turn search cannot improve actual depth.
@@ -863,8 +910,9 @@
       if(ms<=2500&&budget>=minFour){
         const reserve=Math.max(minFive,Math.floor(budget*0.25));
         const split=budget>=minFour+minFive;
-        run(4,split?Math.max(minFour,budget-reserve):budget,left);
-        if(!chosen||chosen.best.achievedTurns>=4)run(5,budget-expanded);
+        run(4,split?Math.max(minFour,budget-reserve):budget,left,retained);
+        if(!chosen)run(5,budget-expanded);
+        else if(chosen.best.achievedTurns>=4)upgrade();
       }else{
         const reserve=Math.max(minFour,Math.floor(budget*0.35)),split=budget>=minFour+minFive;
         run(5,split?Math.max(minFive,budget-reserve):budget,split?Math.max(1,Math.floor(left*0.65)):left);
@@ -957,7 +1005,7 @@
     const {horizon,...config}=LIVE_TIERS[difficulty];
     const expert=difficulty==='Expert',turnNodeCap=1536,turnMsCap=5000,attemptCap=expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0};
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -980,9 +1028,10 @@
         else {
         const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
         const expanded=r.stats?.expanded??r.diagnostics.expanded;stats.expanded+=expanded;turnNodes+=expanded;
+        if(expert){const upgrades=r.diagnostics.attempts.filter(a=>a.incremental);stats.extensionAttempts+=upgrades.length;stats.extensionExpanded+=upgrades.reduce((n,a)=>n+a.expanded,0);}
         const chosen=mapLiveRoot(difficulty==='Expert'?r.action:r.best?.action,legal);
         reason=r.status;
-        if(chosen){stats.selected++;const depth=r.best?.achievedTurns??r.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;return chosen;}
+        if(chosen){stats.selected++;const depth=r.best?.achievedTurns??r.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;if(expert&&r.plan?.stats.priorExpanded!==undefined)stats.extensionSelections++;return chosen;}
         if(r.best||r.action)reason='unmapped';
         }
       }catch(_){/* No raw errors or hypothetical card identities leave planner. */}
