@@ -1395,6 +1395,17 @@
     while(remaining>0&&special.length){const ref=special.shift(),value=Object.values(specialEnergyProvides(ref,slot,state)).reduce((a,b)=>a+Number(b||0),0)||1;discardSpecial.push(ref);remaining-=value;}
     return remaining<=0?{energy:generated,specialEnergy:special,discardSpecial}:null;
   }
+  // The existing automatic retreat policy remains authoritative. UI previews
+  // the exact planned physical cards without spending or changing anything.
+  function retreatPaymentPreview(state,side){
+    // Existing cost modifiers cache temporary adjustments on the slot.
+    // Run that calculation on a detached snapshot for a pure UI preview.
+    state=cloneState(state);
+    const slot=state.sides[side]?.active;if(!slot)return null;
+    const balloon=state.format==='classic'?activeToolsOf(state,slot).find(ref=>['neo3-60','ex3-82','ex8-84'].includes(ref.cardId)):null;
+    const cost=balloon?0:retreatCost(state,side),paid=spendRetreatEnergy(state,side,slot,cost);if(!paid)return null;
+    return {cost,basic:Object.entries(slot.energy||{}).map(([type,n])=>({type,count:Number(n||0)-Number(paid.energy[type]||0)})).filter(r=>r.count>0),special:paid.discardSpecial.map(r=>({cardId:r.cardId,uid:r.uid})),balloon:balloon?.cardId||null};
+  }
   function abilitiesFor(card,slot,state){
     const who=['player','opponent'].find(w=>state?.sides?.[w]?.active?.uid===slot?.uid);
     const fossilCopy=effects.fossilDittoCopy(state,who,slot,data.cardById);
@@ -6210,5 +6221,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });

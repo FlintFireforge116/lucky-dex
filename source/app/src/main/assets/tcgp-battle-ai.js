@@ -1060,7 +1060,7 @@
     if(e.stage==='destination')return legal.find(a=>a.choiceTarget==='active')||legal[0];
     return null;
   }
-  function chooseAction(state,side,difficulty,actionCount){
+  function chooseActionRaw(state,side,difficulty,actionCount){
     if(state.phase==='setup'&&['choose','result'].includes(state.openingToss?.stage)){const legal=core.legalActions(state,side);return legal.find(a=>a.type==='setupTicket')||legal[0]||null;}
     const level=DIFFICULTIES.indexOf(tacticalDifficulty(state,side,difficulty));
     const legal=core.legalActions(state,side).filter(action=>{
@@ -1421,7 +1421,7 @@
     }
     if(state.phase==='effectChoice'&&['swsh5DeepSeaKing','sv151ElectricalGrounding','sv5HeavyBaton'].includes(state.pendingChoice?.special))return legal.find(a=>!a.choiceSkip)||legal[0];
     if(state.phase==='effectChoice'&&state.pendingChoice?.effect?.rule==='swsh35Adornment')return legal.find(a=>!a.choiceSkip)||legal[0];
-    if(Number(actionCount||0)>=30)return legal.find(a=>a.type==='attachSpecial')||legal.find(a=>a.type==='attach')||legal.find(a=>a.type==='attack')||legal.find(a=>a.type==='endTurn')||legal.find(a=>a.choiceLabel==='Done')||legal[0];
+    if(Number(actionCount||0)>=30&&(state.format!=='classic'||state.phase==='battle'))return legal.find(a=>a.type==='attachSpecial')||legal.find(a=>a.type==='attach')||legal.find(a=>a.type==='attack')||legal.find(a=>a.type==='endTurn')||legal.find(a=>a.choiceLabel==='Done')||legal[0];
     // Effect choices may expose private deck/hand cards. Advanced search works
     // on a redacted public projection, where those card UIDs/positions are not
     // available; simulating a choice there is both invalid and information
@@ -1866,9 +1866,57 @@
     }
     return pocketSequenceSelection(state,side,legal,selected,position,level);
   }
+  // Live decisions only: no simulation RNG, hidden opposing cards, or mutation
+  // of gameplay state. A repeated public position is a safety signal, not a
+  // strategic evaluator. Keep a bounded per-battle/per-acting-side history.
+  const cpuSafetyHistory=new WeakMap();
+  const positiveEnergy=e=>Object.entries(e||{}).filter(([,n])=>Number(n)>0).sort(([a],[b])=>a.localeCompare(b));
+  const publicRefs=rs=>(rs||[]).map(r=>[r.cardId,r.uid]).sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+  function cpuPositionKey(state,side){
+    const slot=p=>p&&[p.uid,p.cardId,p.benchSlot,p.damage||0,positiveEnergy(p.energy),publicRefs(p.specialEnergy),publicRefs(p.extraTools),p.tool?.cardId||p.toolCardId||null,p.conditions||{},p.stack||[]];
+    const board=(b,own)=>[slot(b.active),(b.bench||[]).map(slot),b.hand.length,b.deck.length,b.prizes.length,own?publicRefs(b.hand):null,publicRefs(b.discard),positiveEnergy(b.energyDiscard),b.energyType,b.energyUsed,b.handEnergyUsed,b.retreated,b.supporterUsed,b.gxAttackUsed,b.vstarPowerUsed,own?b.abilityUsed:null,b.neoEnergyConversions||[]];
+    const p=state.pendingChoice,e=p?.effect;
+    return JSON.stringify([state.phase,state.activeSide,state.choiceSide,state.promotionSide,state.stadium?.cardId,state.stadium?.ownerSide,state.stadium?.orientation,state.stadium?.facing,board(state.sides[side],true),board(state.sides[foeOf(side)],false),p&&[p.kind,p.special,p.rule,p.side,p.originSide,p.selectionSide,p.sourceUid,p.count,p.remaining,p.optional,p.excludeUids,p.allowedUids?.length,p.options?.length,e?.type,e?.rule,e?.stage,e?.phase,e?.count,e?.remaining,e?.placed,e?.maxMoves?e?.moves:null,e?.sourceUid,e?.fromUid,e?.energyType,e?.energyUid]]);
+  }
+  function safetyRecord(state,side){
+    let all=cpuSafetyHistory.get(state);if(!all){all={};cpuSafetyHistory.set(state,all);}
+    const turn=state.turnNumber+':'+state.sides[side].turnCount;
+    if(all[side]?.turn!==turn)all[side]={turn,positions:new Map(),steps:0,blocked:false,last:null};
+    return all[side];
+  }
+  function cpuSafetyBlocked(state,side){return !!cpuSafetyHistory.get(state)?.[side]?.blocked;}
+  function resetCpuSafety(state,side){const all=cpuSafetyHistory.get(state);if(all)delete all[side];}
+  function chooseAction(state,side,difficulty,actionCount){
+    if(state.format!=='classic'||!['battle','effectChoice','promote'].includes(state.phase))return chooseActionRaw(state,side,difficulty,actionCount);
+    const h=safetyRecord(state,side),key=cpuPositionKey(state,side),stamp=String(actionCount??'')+':'+(state.log?.length||0);
+    // Repeated inspection of an unchanged state is not an executed action.
+    const sameInspection=h.last?.key===key&&h.last.stamp===stamp;
+    let row=h.positions.get(key);if(!row){row={visits:0,actions:[],recoveries:[]};h.positions.set(key,row);}
+    if(!sameInspection){row.visits++;h.steps++;}
+    h.blocked=false;let selected;
+    const guarded=row.visits>=3||h.steps>=96;
+    if(guarded){
+      const legal=core.legalActions(state,side);
+      // A render/inspection may ask for the same recovery decision twice.
+      // Only mark that recovery attempted once the caller advances its step.
+      if(sameInspection&&h.last.guarded&&h.last.action&&legal.some(a=>sameAction(a,h.last.action)))return h.last.action;
+      if(state.phase==='battle'){selected=legal.find(a=>a.type==='attack'&&!row.actions.some(old=>sameAction(old,a)))||legal.find(a=>a.type==='endTurn')||null;if(!selected)h.blocked=true;}
+      else if(state.phase==='effectChoice'){
+        // Only use a decline that the actual engine offered. Never abandon
+        // mandatory costs, force endTurn during a choice, or invent a pass.
+        const decline=a=>a.choiceSkip===true||/^(?:done|finish|stop|decline|skip)$/i.test(String(a.choiceLabel||'').trim());
+        selected=legal.find(a=>decline(a)&&!row.recoveries.some(old=>sameAction(old,a)));
+        if(!selected&&h.steps<96&&!legal.some(decline))selected=legal.find(a=>!row.actions.some(old=>sameAction(old,a)));
+        if(selected&&decline(selected)&&!sameInspection)row.recoveries.push(selected);
+        if(!selected)h.blocked=true;
+      }else {selected=legal.find(a=>!row.actions.some(old=>sameAction(old,a)));if(!selected||h.steps>=96){selected=null;h.blocked=true;}}
+    }else selected=chooseActionRaw(state,side,difficulty,actionCount);
+    if(selected&&!row.actions.some(old=>sameAction(old,selected)))row.actions.push(selected);
+    h.last={key,stamp,difficulty,guarded,action:selected||null};return selected||null;
+  }
   function runTurn(state,side,difficulty){
     let count=0;
-    while(count<48){
+    while(count<(state.format==='classic'?128:48)){
       const acting=state.phase==='effectChoice'?state.choiceSide:state.phase==='promote'?state.promotionSide:state.phase==='setup'?state.setupSide:state.activeSide;
       if(state.phase==='finished'||state.phase==='battle'&&acting!==side)break;
       const action=chooseAction(state,acting,difficulty,count);if(!action)break;core.applyAction(state,acting,action);count++;
@@ -1876,5 +1924,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,_test:{snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
