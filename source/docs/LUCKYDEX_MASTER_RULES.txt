@@ -1,8 +1,8 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.82
+Document version: 2.83
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1122 (recovery 177/177; all nine Phase 1 issues have initial source implementations; v1119 hotfix CI green; Phase 2 planning foundation and initial live knowledge event bridge, tactical CPU unchanged). v1120/v1121 CI in progress when checked; v1122 APK/device verification pending. Historical APK statuses below are not current.
+Current source baseline: v0.69.1127 (recovery 177/177; all nine Phase 1 initial implementations delivered; Phase 2 opt-in Test Lab shadow diagnostics; live tactical policy unchanged). v1125 CI green; v1126 CI in progress when checked; v1127 APK/device verification pending.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7586,3 +7586,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 [CURRENT] v0.69.1125 — Offline bounded current-turn search forks detached simulation sessions, ranks completed legal sequences and stops before any opposing decision. Clean opposing promotion boundary may be valued without selecting a replacement; other unresolved opposing choices remain unscored. Explicit scenario and independent RNG only; single-world search is not uncertainty-safe for live decisions. Do not activate until robust multi-sample scoring, safe action remapping/fallback, observation coverage and performance are validated. See docs/CLASSIC_CPU_CURRENT_TURN_SEARCH_v0.69.1125.md and active roadmap.
 
 [CURRENT] v0.69.1126 — Offline uncertainty-aware current-turn search uses 2–16 explicitly hypothetical worlds and independent simulation seeds; aggregate complete shared legal action sequences over all worlds, including losses, never cherry-pick favourable samples or branch on unseen future events. No opponent decisions; do not export hidden sample data or execute synthetic indices live. Open-loop common-action restriction is conservative; actual observation-conditioned replanning, safe live action remapping/fallback and performance/coverage validation remain pending. See docs/CLASSIC_CPU_UNCERTAIN_SEARCH_v0.69.1126.md.
+
+[CURRENT] v0.69.1127 — Shadow planning is opt-in, Test Lab only, once per ordinary CPU turn, two hypothetical worlds and 64 action-node budget. Legacy action remains authoritative. Compare only classified root-action descriptors; report aggregate agreement, coverage and timing without card identities, speculative logs or private errors. Do not use this diagnostic as a live action adapter or proof of tactical superiority. Synchronous timing and supported-position coverage need device profiling. See docs/CLASSIC_CPU_SHADOW_MODE_v0.69.1127.md.

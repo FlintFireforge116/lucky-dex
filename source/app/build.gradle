@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8126
-        versionName '0.69.1126'
+        versionCode 8127
+        versionName '0.69.1127'
     }
 
     signingConfigs {
@@ -2469,7 +2469,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Phase 2 planning and live observation bridge (tactical policy unchanged).
 tasks.register('auditCPUPlanningFoundationForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v08120-cpu-planning-foundation.test.cjs', 'tests/v08121-cpu-reveal-knowledge.test.cjs', 'tests/v08122-cpu-live-knowledge.test.cjs', 'tests/v08123-cpu-hypothetical-sampling.test.cjs', 'tests/v08124-cpu-public-priors-evaluation.test.cjs', 'tests/v08125-cpu-current-turn-search.test.cjs', 'tests/v08126-cpu-uncertain-search.test.cjs'
+    commandLine 'node', '--test', 'tests/v08120-cpu-planning-foundation.test.cjs', 'tests/v08121-cpu-reveal-knowledge.test.cjs', 'tests/v08122-cpu-live-knowledge.test.cjs', 'tests/v08123-cpu-hypothetical-sampling.test.cjs', 'tests/v08124-cpu-public-priors-evaluation.test.cjs', 'tests/v08125-cpu-current-turn-search.test.cjs', 'tests/v08126-cpu-uncertain-search.test.cjs', 'tests/v08127-cpu-shadow-mode.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditCPUPlanningFoundationForApk')

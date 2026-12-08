@@ -1,4 +1,4 @@
-/* Phase 2, stage 1: offline Classic planning sandbox. Not loaded by the live UI.
+/* Phase 2, stage 1: Classic planning sandbox with opt-in shadow diagnostics.
  * Never pass a live battle to a planner. observe() is the tactical boundary;
  * trackBattle() owns the visibility-filtered engine event subscription.
  * Deliberately supports only ordinary battle-phase positions with known metadata;
@@ -26,19 +26,21 @@
   function conditions(obj){keys(obj,['sleep','confusion','paralysis','poison','burn'],'conditions');return Object.fromEntries(Object.keys(obj).sort().map(k=>{const v=obj[k];if(typeof v==='boolean')return [k,v];keys(v,['amount','appliedTurn','selfDamage'],'condition');return [k,Object.fromEntries(Object.keys(v).sort().map(p=>[p,num(v[p])]))];}));}
   // Do not retain live UIDs (they can encode original deck-list positions).
   function publicRef(r,uid){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated'],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);return o;}
-  function publicSlot(p,uid){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn'],'Pokémon');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool'):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);return o;}
+  function publicSlot(p,uid){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment'],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool'):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);return o;}
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed'];
-  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed',...counters,...flags];
+  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','dp7EmperorAuraUntil','bw10DiscardAbilityUsed',...counters,...flags];
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
-    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims'],'battle');
+    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss'],'battle');
+    // UI opponent descriptor is ignored entirely; a completed opening toss has no pending choice.
+    if(state.openingToss&&state.openingToss.stage!=='done')fail('opening toss not completed');
     if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.stadium||state.modifiers?.length||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
     keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
     const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),sides:{}};
-    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Object.keys(b.abilityUsed||{}).length)fail('unsupported side bookkeeping');
+    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Object.keys(b.abilityUsed||{}).length||Number(b.dp7EmperorAuraUntil||0)!==0||Object.keys(b.bw10DiscardAbilityUsed||{}).length)fail('unsupported side bookkeeping');
       // Birthday mechanics are private/unclassified for this first stage.
       if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
       const own=who===viewer,uid='obs-'+who;
@@ -438,5 +440,41 @@
     const report=x=>({action:x.path[0],mean:x.mean,min:x.min,max:x.max,wins:x.wins,losses:x.losses,steps:x.path.length,samples:worlds.length});
     return freeze({status:best?'complete':'no-complete-plan',viewer:o.viewer,horizon:1,initialScore,best:best?{...report(best),improvement:best.mean-initialScore}:null,candidates:[...rootReports.values()].sort(order).map(report),stats:{expanded,invalid,blocked,duplicates,pruned,finished,budgetCut,nodeBudget:budget,beamWidth:width,maxActions:depth},approximate:true,offlineOnly:true});
   }
-  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn});
+  // Shadow diagnostics are deliberately unable to return a playable action.
+  // The adapter only compares stable, explicitly classified root-action fields.
+  // UIDs, targets requiring private identities, and unresolved choice menus
+  // are not mapped. No live legalActions or applyAction calls occur here.
+  function shadowActionKey(a){
+    if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn'].includes(a.type))return null;
+    const allowed=['type','target','benchIndex','handIndex','cardId','attackIndex','attackCardId'];
+    const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined)continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
+    return JSON.stringify(pairs);
+  }
+  function createShadowSession(ownDeck,seed){
+    const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid shadow own deck');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    let lastTurn=null;const reports=[];let bound=null;
+    const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
+    function compare(state,legacy){
+      // One attempt per CPU turn, bounded storage and no work in mandatory choices.
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!=='opponent'||!legacy||reports.length>=40)return;
+      if(bound&&bound!==state)return;if(!bound)bound=state;
+      if(lastTurn===state.turnNumber)return;lastTurn=state.turnNumber;
+      const t=now();let report={status:'unsupported-observation',expanded:0,agreement:null,scoreGap:null};
+      try{
+        const o=trackedObservation(state,'opponent');report.status='unsupported-hypothesis';
+        const next=((seed^Math.imul(o.turnNumber,0x9e3779b1))>>>0)||1;
+        const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
+        report.status='search-error';
+        const r=planUncertainCurrentTurn(o,worlds,{maxNodes:64,beamWidth:3,maxActions:5});
+        report.expanded=r.stats.expanded;report.status=r.best?'unmapped':'no-complete-plan';
+        const a=shadowActionKey(legacy),b=shadowActionKey(r.best?.action);
+        if(a&&b){report.status='compared';report.agreement=a===b;const c=r.candidates.find(x=>shadowActionKey(x.action)===a);if(c)report.scoreGap=r.best.mean-c.mean;}
+      }catch(_){/* Deliberately no private error text or speculative state in diagnostics. */}
+      reports.push(freeze({...report,ms:Math.max(0,Math.round(now()-t))}));
+    }
+    function summary(){const compared=reports.filter(r=>r.status==='compared');return freeze({attempts:reports.length,compared:compared.length,agree:compared.filter(r=>r.agreement).length,disagree:compared.filter(r=>!r.agreement).length,unavailable:reports.length-compared.length,meanMs:reports.length?Math.round(reports.reduce((n,r)=>n+r.ms,0)/reports.length):0,maxMs:Math.max(0,...reports.map(r=>r.ms)),expanded:reports.reduce((n,r)=>n+r.expanded,0),reasons:Object.fromEntries([...new Set(reports.map(r=>r.status))].map(k=>[k,reports.filter(r=>r.status===k).length])),scoredComparisons:compared.filter(r=>r.scoreGap!==null).length});}
+    return Object.freeze({compare,summary});
+  }
+  return Object.freeze({createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn});
 });
