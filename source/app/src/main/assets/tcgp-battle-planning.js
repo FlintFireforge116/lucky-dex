@@ -364,5 +364,79 @@
     function priority(a){return a.type==='endTurn'?0:a.type==='attack'?1:2;}
     return freeze({status:best?(best.boundary?'boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon:1,initialScore,best:best?{...best,improvement:best.score-initialScore}:null,stats:{expanded,duplicates,blocked,invalid,pruned,finished,boundaries,nodeBudget:budget,beamWidth:width,maxActions:depth},approximate:true,offlineOnly:true});
   }
-  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn});
+  // Construct independent scenario and resolution seeds from a caller-owned
+  // stream. No access to the actual battle or live random state.
+  function samplePlanningWorlds(o,prior,seed,count=4){
+    if(!issued.has(o))fail('requires an issued observation');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    if(!Number.isInteger(count)||count<2||count>16)fail('world count must be 2–16');
+    let x=seed>>>0;
+    const next=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0;};
+    return freeze(Array.from({length:count},()=>({scenario:sampleScenario(o,prior,next()),seed:next()})));
+  }
+  // Offline sample-average search. A single open-loop sequence must be legal
+  // across every unfinished sample. Never choose a different continuation just
+  // because we know a sampled future draw or coin result. Completed worlds are
+  // retained in the denominator, including losses; unsupported worlds are not
+  // silently dropped. Actual observation-dependent branching is future work.
+  function planUncertainCurrentTurn(o,worlds,config={}){
+    if(!issued.has(o))fail('requires an issued observation');
+    keys(config,['beamWidth','maxActions','maxNodes'],'uncertain search config');
+    const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
+    const width=bounded(config.beamWidth??6,1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??384,2,2048,'node budget');
+    list(worlds);if(worlds.length<2||worlds.length>16||budget<worlds.length)fail('requires 2–16 worlds and a complete sample budget');
+    const seeds=new Set();const roots=worlds.map(w=>{keys(w,['scenario','seed'],'uncertain world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate().score,done:false};});
+    // Canonical action object equality, not independent action-list indices.
+    // Index remapping is local to the synthetic session only.
+    const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
+    const actionKey=a=>JSON.stringify(canonical(a));
+    const aggregate=ws=>{const scores=ws.map(w=>w.score),mean=scores.reduce((a,b)=>a+b,0)/scores.length;return {mean,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.done&&w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.done&&w.sim.summary().winner&&w.sim.summary().winner!==o.viewer).length};};
+    const initialScore=aggregate(roots).mean;
+    const keyOf=ws=>JSON.stringify(ws.map(w=>{const s=w.sim.scenarioSnapshot();delete s.log;return [w.done,s];}));
+    const seen=new Set([keyOf(roots)]),rootReports=new Map();
+    let frontier=[{ws:roots,path:[],...aggregate(roots)}],best=null,expanded=0,invalid=0,blocked=0,duplicates=0,pruned=0,finished=0,budgetCut=false;
+    const better=(a,b)=>a.mean>b.mean||a.mean===b.mean&&(a.min>b.min||a.min===b.min&&a.path.length<b.path.length);
+    const order=(a,b)=>b.mean-a.mean||b.min-a.min||a.path.length-b.path.length;
+    const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
+    outer:for(let level=0;level<depth&&frontier.length;level++){
+      const next=[];
+      for(const node of frontier){
+        const active=node.ws.filter(w=>!w.done);if(!active.length)continue;
+        let menus;try{menus=active.map(w=>new Map(w.sim.options().map((a,i)=>[actionKey(a),{a,i}])));}catch(e){invalid++;continue;}
+        const common=[...menus[0].entries()].filter(([k])=>menus.every(m=>m.has(k))).sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
+        if(!common.length){blocked++;continue;}
+        for(const [k,{a}] of common){
+          if(expanded+active.length>budget){budgetCut=true;break;}
+          let idx=0,failed=false,ws=[];
+          for(const w of node.ws){
+            if(w.done){ws.push(w);continue;}
+            const pick=menus[idx++].get(k);expanded++;
+            try{
+              const sim=w.sim.fork(),after=sim.step(pick.i);
+              if(after.phase==='finished'||after.completedTurns>=1&&after.phase==='battle'){ws.push({sim,score:sim.evaluate().score,done:true});continue;}
+              if(after.actor!==o.viewer||after.completedTurns!==0){const boundary=sim.promotionBoundary();if(!boundary){blocked++;failed=true;break;}ws.push({sim,score:boundary.score,done:true});continue;}
+              ws.push({sim,score:after.phase==='battle'?sim.evaluate().score:w.score,done:false});
+            }catch(e){invalid++;failed=true;break;}
+          }
+          if(failed)continue; // never average over a selectively successful subset
+          const candidate={ws,path:[...node.path,a],...aggregate(ws)};
+          if(ws.every(w=>w.done)){
+            finished++;const rootKey=actionKey(candidate.path[0]),prev=rootReports.get(rootKey);
+            if(!prev||better(candidate,prev))rootReports.set(rootKey,candidate);
+            if(!best||better(candidate,best))best=candidate;
+            continue;
+          }
+          const key=keyOf(ws);if(seen.has(key)){duplicates++;continue;}seen.add(key);next.push(candidate);
+        }
+        if(budgetCut)break;
+      }
+      next.sort(order);pruned+=Math.max(0,next.length-width);frontier=next.slice(0,width);
+      if(budgetCut)break outer;
+    }
+    // Do not export sampled card identities, future action indices, RNG, or
+    // speculative logs. Only the common first action is a recommendation.
+    const report=x=>({action:x.path[0],mean:x.mean,min:x.min,max:x.max,wins:x.wins,losses:x.losses,steps:x.path.length,samples:worlds.length});
+    return freeze({status:best?'complete':'no-complete-plan',viewer:o.viewer,horizon:1,initialScore,best:best?{...report(best),improvement:best.mean-initialScore}:null,candidates:[...rootReports.values()].sort(order).map(report),stats:{expanded,invalid,blocked,duplicates,pruned,finished,budgetCut,nodeBudget:budget,beamWidth:width,maxActions:depth},approximate:true,offlineOnly:true});
+  }
+  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn});
 });
