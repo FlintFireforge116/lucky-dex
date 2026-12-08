@@ -930,5 +930,41 @@
     }
     return Object.freeze({choose,summary:()=>freeze({...stats})});
   }
-  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  // Explicitly opted-in higher-tier sessions: separate horizons and bounded
+  // attempts. A missing complete plan is not evidence for a shallower move.
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:1024,beamWidth:3,maxLines:2,maxActions:6,maxMs:5000}});
+  function createTacticalSession(ownDeck,seed,difficulty){
+    if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed);
+    if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
+    const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    const {horizon,...config}=LIVE_TIERS[difficulty];
+    let bound=null,turn=null,attempts=0,lastStamp=null;
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{}};
+    const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
+    function choose(state,legal,actionCount){
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!=='opponent'||!Array.isArray(legal))return null;
+      if(bound&&bound!==state)return null;if(!bound)bound=state;
+      if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;}
+      const stamp=String(actionCount);if(attempts>=(difficulty==='Expert'?1:2)||lastStamp===stamp)return null;
+      lastStamp=stamp;attempts++;stats.attempted++;const start=now();let reason='unsupported-observation';
+      try{
+        const o=trackedObservation(state,'opponent');reason='unsupported-hypothesis';
+        const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
+        const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
+        reason='search-error';
+        const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,config);
+        stats.expanded+=r.stats?.expanded??r.diagnostics.expanded;
+        const chosen=mapLiveRoot(difficulty==='Expert'?r.action:r.best?.action,legal);
+        reason=r.status;
+        if(chosen){stats.selected++;stats.achievedTurns=Math.max(stats.achievedTurns,r.best?.achievedTurns??r.achievedTurns??0);if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;return chosen;}
+        if(r.best||r.action)reason='unmapped';
+      }catch(_){/* No raw errors or hypothetical card identities leave planner. */}
+      finally{stats.maxMs=Math.max(stats.maxMs,Math.round(now()-start));}
+      stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
+    }
+    Object.defineProperty(choose,'tacticalDifficulty',{value:difficulty});
+    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons}})});
+  }
+  return Object.freeze({createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
