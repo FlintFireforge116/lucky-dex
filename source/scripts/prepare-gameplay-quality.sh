@@ -20,3 +20,6 @@ node --test --test-concurrency=2 tests/v08118-v-union-builder.test.cjs tests/v08
 
 # Phase 1 shared Energy choice and CPU safety, conversion/retreat and Pocket action budget regression.
 node --test --test-concurrency=2 tests/v08119-energy-ui-and-cpu-safety.test.cjs tests/v08095-energy-converter-retreat.test.cjs tests/v06933-tcgp-integration.test.cjs tests/v07403-wild-edge-cpu-turn.test.cjs
+
+# CI #1429: queued multi-target choices must progress without a visible board change.
+node --test tests/v07594-crown-zenith.test.cjs

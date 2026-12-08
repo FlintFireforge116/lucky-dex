@@ -1872,11 +1872,19 @@
   const cpuSafetyHistory=new WeakMap();
   const positiveEnergy=e=>Object.entries(e||{}).filter(([,n])=>Number(n)>0).sort(([a],[b])=>a.localeCompare(b));
   const publicRefs=rs=>(rs||[]).map(r=>[r.cardId,r.uid]).sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+  // Some finite effects queue selections before committing any board changes.
+  // Count their progress without retaining selected hidden card identities,
+  // RNG, log length or a monotonically increasing generic action counter.
+  function pendingProgress(p){
+    const keys=['left','amount','remainingCount','remainingPicks','selectedCount','pickedCount','placedCount','countLeft','step','index','pickIndex','picks','picked','selected','selections','chosen','targets','order','ordered','remainingUids','remainingCards','remainingTargets'];
+    const summary=o=>keys.map(k=>{const v=o?.[k];return Array.isArray(v)?v.length:(typeof v==='number'&&Number.isFinite(v)?v:null);});
+    return [summary(p),summary(p?.effect)];
+  }
   function cpuPositionKey(state,side){
     const slot=p=>p&&[p.uid,p.cardId,p.benchSlot,p.damage||0,positiveEnergy(p.energy),publicRefs(p.specialEnergy),publicRefs(p.extraTools),p.tool?.cardId||p.toolCardId||null,p.conditions||{},p.stack||[]];
     const board=(b,own)=>[slot(b.active),(b.bench||[]).map(slot),b.hand.length,b.deck.length,b.prizes.length,own?publicRefs(b.hand):null,publicRefs(b.discard),positiveEnergy(b.energyDiscard),b.energyType,b.energyUsed,b.handEnergyUsed,b.retreated,b.supporterUsed,b.gxAttackUsed,b.vstarPowerUsed,own?b.abilityUsed:null,b.neoEnergyConversions||[]];
     const p=state.pendingChoice,e=p?.effect;
-    return JSON.stringify([state.phase,state.activeSide,state.choiceSide,state.promotionSide,state.stadium?.cardId,state.stadium?.ownerSide,state.stadium?.orientation,state.stadium?.facing,board(state.sides[side],true),board(state.sides[foeOf(side)],false),p&&[p.kind,p.special,p.rule,p.side,p.originSide,p.selectionSide,p.sourceUid,p.count,p.remaining,p.optional,p.excludeUids,p.allowedUids?.length,p.options?.length,e?.type,e?.rule,e?.stage,e?.phase,e?.count,e?.remaining,e?.placed,e?.maxMoves?e?.moves:null,e?.sourceUid,e?.fromUid,e?.energyType,e?.energyUid]]);
+    return JSON.stringify([state.phase,state.activeSide,state.choiceSide,state.promotionSide,state.stadium?.cardId,state.stadium?.ownerSide,state.stadium?.orientation,state.stadium?.facing,board(state.sides[side],true),board(state.sides[foeOf(side)],false),p&&[p.kind,p.special,p.rule,p.side,p.originSide,p.selectionSide,p.sourceUid,p.count,p.remaining,p.optional,p.excludeUids,p.allowedUids?.length,p.options?.length,e?.type,e?.rule,e?.stage,e?.phase,e?.count,e?.remaining,e?.placed,e?.maxMoves?e?.moves:null,e?.sourceUid,e?.fromUid,e?.energyType,e?.energyUid,pendingProgress(p)]]);
   }
   function safetyRecord(state,side){
     let all=cpuSafetyHistory.get(state);if(!all){all={};cpuSafetyHistory.set(state,all);}
