@@ -813,6 +813,55 @@
    specialEnergySearches:new Set(profile.flatMap(p=>p.specialEnergySearches||[])),optionalPartnerNames:new Set(profile.flatMap(p=>(p.optionalPartners||[]).map(x=>normalize(x.name)))),
    theme:THEMES.some(t=>t.id===theme)||['spread','energy-denial','mill','hand-disruption','attack-copy'].includes(theme)?theme:'any'};
  }
+ // Static recipient restrictions audited against ordinary, unsuppressed
+ // physicalHandEnergyTargetLegal. This is a planning check, not battle legality:
+ // suppression, temporary board effects and attachment costs remain engine rules.
+ const restrictedEnergyRecipients=new Map();
+ for(const [ids,match] of [
+  [['swsh5-140','swsh5-182','swsh6-159'],p=>!!p.rapidStrike],
+  [['swsh5-141','swsh5-183','swsh6-157'],p=>!!p.singleStrike],
+  [['swsh8-244'],p=>!!p.fusionStrike],
+  [['sv10-182','me2pt5-217'],p=>String(p.name||'').startsWith("Team Rocket's ")],
+  [['ex4-86','dc1-33'],p=>String(p.name||'').startsWith("Team Aqua's")],
+  [['ex4-87','dc1-34'],p=>String(p.name||'').startsWith("Team Magma's")],
+  [['ex7-95'],p=>/^(?:Dark |Rocket's )/.test(p.name||'')],
+  [['neo4-16'],p=>/^(?:Light |Shining )/.test(p.name||'')],
+  [['ex4-88','ex9-87','ex14-88','pop5-4','ex8-95','ex15-89','pop4-10'],p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx],
+  [['ex8-93','ex15-87','pop5-8','ex10-98','ecard3-144'],p=>['Stage 1','Stage 2'].includes(p.stage)],
+  [['sm10-190','sm10-234'],p=>['Stage 1','Stage 2','BREAK'].includes(p.stage)],
+  [['ecard2-145'],p=>!['Basic','Baby'].includes(p.stage)],
+  [['xy3-103'],p=>p.types?.includes('Grass')],
+  [['xy3-104','xy10-115'],p=>p.types?.includes('Fighting')],
+  [['xy4-112'],p=>p.types?.includes('Psychic')],
+  [['xy5-143'],p=>p.types?.includes('Metal')],
+  [['xy5-144'],p=>p.types?.includes('Fairy')],
+  [['xy6-97'],p=>p.types?.includes('Dragon')],
+  [['xy7-82'],p=>p.types?.includes('Darkness')],
+  [['xy7-83'],p=>p.types?.includes('Lightning')],
+  [['xy8-151'],p=>p.types?.includes('Fire')],
+  [['xy9-113'],p=>p.types?.includes('Water')]
+ ])for(const id of ids)restrictedEnergyRecipients.set(id,match);
+ function specialEnergyRecipientRequirement(card){return card?.specialEnergy&&restrictedEnergyRecipients.has(card.id);}
+ function specialEnergyRecipientMet(card,pokemon){
+  if(!specialEnergyRecipientRequirement(card))return true;
+  return (pokemon||[]).some(p=>p?.kind==='pokemon'&&restrictedEnergyRecipients.get(card.id)(p));
+ }
+ // These printed type bonuses are not recipient restrictions. Off-type
+ // attachment can still pay an attack, and temporary effective types can
+ // activate the bonus in battle. Only use the printed types for planning.
+ const typedEnergyBonuses=new Map();
+ for(const [ids,type,filler] of [
+  [['swsh2-172'],'Psychic',true], [['swsh2-173','me5-84'],'Lightning',true],
+  [['swsh3-174'],'Fire',true], [['swsh3-175','me5-83'],'Darkness',true],
+  [['swsh3-176'],'Colorless',true], [['swsh4-162','me3-86','me6-133'],'Grass',true],
+  [['swsh4-163','me4-85'],'Metal',true], [['swsh4-164','me3-87'],'Fighting',true],
+  [['swsh4-165','me4-84','me6-132'],'Water',true],
+  [['me3-88'],'Psychic',false], [['me4-86','me6-134'],'Fire',false]
+ ])for(const id of ids)typedEnergyBonuses.set(id,Object.freeze({type,filler}));
+ function specialEnergyTypeBonus(card){return card?.specialEnergy?typedEnergyBonuses.get(card.id)||null:null;}
+ function specialEnergyTypeBonusMet(card,pokemon){
+  const bonus=specialEnergyTypeBonus(card);return !bonus||(pokemon||[]).some(p=>p?.kind==='pokemon'&&p.types?.includes(bonus.type));
+ }
  // Score Special Energy separately from Trainers. Basic Energy triggers only
  // count if the shared Basic Energy Zone supplies that type; this prevents a
  // Metal-only deck from pretending it has Grass to activate Holon Energy GL.
@@ -871,6 +920,9 @@
   const recipients=namedTrainerRecipients[card.effect?.rule];
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;
   if(!card||card.kind!=='trainer')return -Infinity;
+  // Physical named Energy cannot be manufactured by the Basic Energy Zone.
+  if(card.effect?.rule==='swsh5Urn'&&(!ctx.selectedEnergy.some(e=>e.name==='Single Strike Energy')||!ctx.pokemon.some(m=>m.singleStrike)))return -Infinity;
+  if(card.effect?.rule==='bw8:colressMachine'&&(!ctx.selectedEnergy.some(e=>e.name==='Plasma Energy')||!ctx.pokemon.some(m=>m.teamPlasma)))return -Infinity;
   const p=metadata(card);
   if(!boardRequirementMet(card,ctx))return -Infinity;
   if(p.trainerTargetRequirement&&!targetRequirementMet(p.trainerTargetRequirement,ctx,card))return -Infinity;
@@ -1337,8 +1389,12 @@
   const uniq=a=>[...new Set(a)];
   const enablers=uniq(selected.filter(c=>metadata(c).inflicts.includes(theme)||(ctx.toolPayoffs.has('technicalMachine')&&selected.some(x=>x.technicalMachine)&&metadata(c).conditionalInflicts?.includes(theme))).map(c=>c.name)),payoffs=uniq(selected.filter(c=>metadata(c).payoffs.includes(theme)).map(c=>c.name));
   const support=uniq(trainers.filter(c=>metadata(c).roles.some(r=>['draw','search','energy','healing','retreat'].includes(r))).map(c=>c.name)).slice(0,6);
-  const dead=uniq(trainers.filter(c=>trainerScore(c,ctx)===-Infinity).map(c=>c.name));
+  const dead=uniq([...trainers.filter(c=>trainerScore(c,ctx)===-Infinity),...selected.filter(c=>specialEnergyRecipientRequirement(c)&&!specialEnergyRecipientMet(c,pokemon))].map(c=>c.name));
   const warnings=[];if(dead.length)warnings.push('Unsupported support: '+dead.join(', '));
+  for(const name of uniq(selected.filter(c=>specialEnergyTypeBonus(c)&&!specialEnergyTypeBonusMet(c,pokemon)).map(c=>c.name))) {
+   const bonus=specialEnergyTypeBonus(selected.find(c=>c.name===name&&specialEnergyTypeBonus(c)));
+   warnings.push(name+' has no printed '+bonus.type+' Pokémon to receive its type-specific bonus; its Energy supply may still be useful.');
+  }
   // Support for Sharpedo δ, Rayquaza δ and other Holon payoffs may come from
   // the prior EX Delta Species set. Don't hide an inactive payoff if the
   // player owns none of those Special Energy cards.
@@ -1360,5 +1416,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':(theme==='attack-copy'?'Attack copying':theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,generalSpecialEnergyScore,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });

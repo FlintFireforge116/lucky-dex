@@ -1590,6 +1590,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    return true;
  }
  function add(card,n=1,fromEvolutionLine=false){
+   if(card?.specialEnergy&&!existing.includes(card.id)&&!synergy.specialEnergyRecipientMet(card,selectedPokemon()))return 0;
    if(strictCopy&&copyDonorIds.has(card?.id)&&synergy.copyRoutes(copyAnchor).some(r=>r.source==='discard')&&(counts.get(card.id)||0)>=1)return 0;
    if(card?.kind==='pokemon'&&!dependencyTransaction&&!mainLine.some(p=>p.id===card.id)&&!existing.includes(card.id)&& (missingNamed(card).length||(specialRequired(card)&&!hasSpecialFor(card))))return 0;
 
@@ -2451,9 +2452,9 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(!card?.specialEnergy)return false;
    const name=String(card.name||'');
    const pokemon=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
-   if(name==='Single Strike Energy')return pokemon.some(p=>p.singleStrike);
-   if(name==='Rapid Strike Energy')return pokemon.some(p=>p.rapidStrike);
-   if(name==='Fusion Strike Energy')return pokemon.some(p=>p.fusionStrike);
+   const typeBonus=synergy.specialEnergyTypeBonus(card);
+   if(typeBonus)return typeBonus.filler&&synergy.specialEnergyTypeBonusMet(card,pokemon);
+   if(['Single Strike Energy','Rapid Strike Energy','Fusion Strike Energy','Impact Energy','Spiral Energy',"Team Rocket's Energy"].includes(name))return synergy.specialEnergyRecipientRequirement(card)&&synergy.specialEnergyRecipientMet(card,pokemon);
    if(name==='Darkness Energy')return pokemon.some(p=>(p.types||[]).includes('Darkness')||/^Dark\s/i.test(p.name||''));
    if(name==='Metal Energy')return pokemon.some(p=>(p.types||[]).includes('Metal'));
    if(name==='Shield Energy')return pokemon.some(p=>(p.types||[]).includes('Metal'));
