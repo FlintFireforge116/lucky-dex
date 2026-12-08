@@ -174,14 +174,6 @@
     function random(){rng=(rng+0x6D2B79F5)>>>0;let t=Math.imul(rng^(rng>>>15),rng|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}
     function shuffle(xs){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
     function legalList(xs){const deck=list(xs).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid Classic candidate deck');return deck;}
-    function visible(who){
-      const b=o.sides[who],cards=[];
-      function ref(r){if(!r)return;if(r.zoneGenerated||r.ownerSide&&r.ownerSide!==who)fail('unsupported physical card provenance');cards.push(r.cardId);}
-      for(const p of [b.active,...b.bench])if(p){if(!p.stack.length||p.stack[p.stack.length-1]!==p.cardId)fail('unsupported Pokémon stack');cards.push(...p.stack);for(const r of [...p.specialEnergy,p.tool,...p.extraTools,...p.temporaryTrainers])ref(r);}
-      for(const r of [...b.discard,...b.lostZone,...b.prizes])ref(r);
-      if(who===o.viewer)for(const r of b.hand)ref(r);
-      return cards;
-    }
     function reserve(who,deck,publicCards){
       const b=o.sides[who],own=who===o.viewer,k=o.knowledge?.sides[who],knownHand=own?[]:Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),topDeck=[...(k?.topDeck||[])],hiddenPrizes=b.prizes.filter(r=>r===null).length;
       const rest=[...deck];for(const id of [...publicCards,...knownHand,...topDeck]){const i=rest.indexOf(id);if(i<0)return null;rest.splice(i,1);}
@@ -189,7 +181,7 @@
       if(handUnknown<0||deckUnknown<0||rest.length!==handUnknown+deckUnknown+hiddenPrizes)return null;
       return {rest,knownHand,topDeck,handUnknown,deckUnknown,hiddenPrizes};
     }
-    const own=o.viewer,enemy=own==='player'?'opponent':'player',ownVisible=visible(own),enemyVisible=visible(enemy);
+    const own=o.viewer,enemy=own==='player'?'opponent':'player',ownVisible=physicalEvidence(o,own),enemyVisible=physicalEvidence(o,enemy);
     const ours=reserve(own,legalList(prior.ownDeck),ownVisible);
     if(!ours)fail('own deck hypothesis contradicts observed cards or zone counts');
     let total=0;const compatible=[];
@@ -214,6 +206,81 @@
     materialize(o,q,seed);
     return freeze(q);
   }
+  // Build public-only priors. No ownership, player deck, live state or RNG input.
+  // This is a diverse heuristic prior, not a claim about the player's actual deck.
+  function physicalEvidence(o,who){
+    const b=o.sides[who],out=[];
+    function ref(r){if(!r)return;if(r.zoneGenerated||r.ownerSide&&r.ownerSide!==who)fail('unsupported physical card provenance');out.push(r.cardId);}
+    for(const p of [b.active,...b.bench])if(p){if(!p.stack.length||p.stack[p.stack.length-1]!==p.cardId)fail('unsupported Pokémon stack');out.push(...p.stack);for(const r of [...p.specialEnergy,p.tool,...p.extraTools,...p.temporaryTrainers])ref(r);}
+    for(const r of [...b.discard,...b.lostZone,...b.prizes])ref(r);
+    if(who===o.viewer)for(const r of b.hand)ref(r);
+    return out;
+  }
+  function publicHypotheses(o,seed,count=6){
+    if(!issued.has(o))fail('requires an issued observation');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    if(!Number.isInteger(count)||count<1||count>16)fail('hypothesis count must be 1–16');
+    const who=o.viewer==='player'?'opponent':'player',b=o.sides[who],k=o.knowledge?.sides[who];
+    const hand=Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),top=k?.topDeck||[],evidence=[...physicalEvidence(o,who),...hand,...top];
+    if(evidence.length+b.handCount-hand.length+b.deckCount-top.length+b.prizes.filter(x=>x===null).length!==30)fail('unsupported physical counts');
+    const classic=data.CLASSIC,known=evidence.map(id=>classic.cardById(id));
+    if(known.some(c=>!c||!c.battleEnabled||c.deckEligible===false||c.basicEnergy))fail('ineligible evidence');
+    const code=Object.fromEntries(Object.entries(classic.ENERGY_CODE).map(([t,c])=>[c,t]));
+    const inferred=new Set();for(const p of [b.active,...b.bench].filter(Boolean))for(const [t,n] of Object.entries(p.energy))if(n>0&&t!=='Colorless')inferred.add(t);
+    for(const c of known)if(c.kind==='pokemon')for(const a of c.attacks||[])for(const x of a.cost||'')if(code[x]&&x!=='C')inferred.add(code[x]);
+    const types=[...inferred].sort(),names=new Set(known.filter(c=>c.kind==='pokemon').map(c=>c.name)),sets=new Set(known.map(c=>c.setId));
+    const pool=classic.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy);
+    const basics=pool.filter(c=>c.kind==='pokemon'&&c.stage==='Basic'&&!c.pokemonVUnion&&c.id!=='swsh4-66'&&(c.attacks||[]).length);
+    const matching=basics.filter(c=>c.types?.some(t=>types.includes(t))||c.types?.includes('Colorless'));
+    const family=pool.filter(c=>c.kind==='pokemon'&&!c.pokemonVUnion&&(names.has(c.name)||names.has(c.evolvesFrom)||known.some(k=>k.evolvesFrom===c.name)));
+    const trainers=pool.filter(c=>c.kind==='trainer'&&!c.aceSpec&&!c.prismStar&&['draw','search','drawCards','searchDeck','switch','heal','drawUntil'].includes(c.effect?.type));
+    const energyPool=pool.filter(c=>c.kind==='energy'&&c.specialEnergy&&c.effect?.provides?.Colorless&&!c.prismStar);
+    let rng=seed>>>0;function random(){rng=(rng+0x6D2B79F5)>>>0;let t=Math.imul(rng^(rng>>>15),rng|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}
+    const pick=xs=>xs[Math.floor(random()*xs.length)],result=[],seen=new Set();
+    // Candidate fill is bounded, with final canonical validation. Name limits
+    // here are a conservative prefilter, not a replacement for the validator.
+    const name=c=>String(c.name).replace(/^Imposter Professor Oak$/,'Impostor Professor Oak').replace(/[’]/g,"'").replace(/^Boss's Orders \([^)]*\)$/,"Boss's Orders").replace(/\s+(?=[♀♂])/g,'').replace(/\s*δ\s*$/u,'').trim();
+    for(let attempt=0;attempt<count*12&&result.length<count;attempt++){
+      const deck=[...evidence],copies=new Map();for(const c of known)copies.set(name(c),(copies.get(name(c))||0)+1);
+      function add(c){if(!c||deck.length>=30||(copies.get(name(c))||0)>=Math.min(4,c.maxDeckCopies||4)||c.pokemonVUnion||c.radiant||c.pokemonStar||c.prismStar||c.aceSpec||name(c).startsWith('Shining '))return false;deck.push(c.id);copies.set(name(c),(copies.get(name(c))||0)+1);return true;}
+      const local=matching.filter(c=>sets.has(c.setId)),basicPool=matching.length?matching:basics,trainerLocal=trainers.filter(c=>sets.has(c.setId));
+      const targets=[10,14,18][attempt%3];let tries=0;
+      while(deck.length<30&&tries++<240){const n=deck.filter(id=>classic.cardById(id)?.kind==='pokemon').length,needBasic=!deck.some(id=>classic.cardById(id)?.stage==='Basic');let options;
+        if(needBasic||n<targets&&random()<0.8){const present=new Set(deck.map(id=>classic.cardById(id).name)),usableFamily=family.filter(c=>c.stage==='Basic'||c.evolvesFrom&&present.has(c.evolvesFrom));options=!needBasic&&usableFamily.length&&random()<0.3?usableFamily:local.length&&random()<0.45?local:basicPool;}
+        else if(energyPool.length&&random()<0.14)options=energyPool;else options=trainerLocal.length&&random()<0.4?trainerLocal:trainers;
+        if(!options.length||!add(pick(options)))add(pick(basicPool));
+      }
+      if(!classic.validateDeck(deck).ok)continue;
+      const signature=[...deck].sort().join('|');if(seen.has(signature))continue;seen.add(signature);
+      // Zone types are a hypothesis based on observed attachments and printed
+      // costs. Select at most eight distinct types; do not read private Zone.
+      const costs=new Map();for(const id of deck){const c=classic.cardById(id);if(c.kind==='pokemon')for(const a of c.attacks||[])for(const x of a.cost||'')if(code[x]&&x!=='C')costs.set(code[x],(costs.get(code[x])||0)+1);}
+      const ranked=[...costs].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([t])=>t);
+      const energyTypes=[...new Set([...types,...ranked.slice(0,Math.max(2,types.length))])].slice(0,8);if(!energyTypes.length)energyTypes.push(pick(['Fire','Water','Fighting','Psychic','Lightning','Grass']));
+      result.push({deck,energyTypes,weight:1});
+    }
+    if(!result.length)fail('no public hypothesis could be constructed');return freeze(result);
+  }
+  // First shared static evaluator. Public board only; printed-cost readiness
+  // is an estimate, not legalActions. No simulated opponent replies here.
+  function evaluatePosition(o){
+    if(!issued.has(o))fail('requires an issued observation');return scorePublicPosition(o);
+  }
+  function scorePublicPosition(o){
+    const code=Object.fromEntries(Object.entries(data.CLASSIC.ENERGY_CODE).map(([t,c])=>[c,t]));
+    function slotValue(p,enemy){
+      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available={...p.energy};
+      // Only unconditional numeric Colorless providers are recognized here.
+      for(const r of p.specialEnergy){const e=data.cardById(r.cardId)?.effect;if(e?.type==='specialEnergy'&&Object.keys(e.provides||{}).length===1&&Number.isFinite(e.provides.Colorless)&&r.cardId==='base1-96')available.Colorless=(available.Colorless||0)+e.provides.Colorless;}
+      const total=Object.values(available).reduce((a,n)=>a+n,0),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
+      let readiness=0,damage=0;for(const a of c.attacks||[]){const cost=Array.from(a.cost||'');if(cost.some(x=>!code[x]))continue;const counts={};for(const x of cost)if(x!=='C')counts[code[x]]=(counts[code[x]]||0)+1;const missing=Math.max(cost.length-total,Object.entries(counts).reduce((n,[t,v])=>n+Math.max(0,v-(available[t]||0)),0),0);
+        if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,Number(a.damage)||0);}}
+      if(p.conditions.confusion)damage*=0.5;
+      return {hp,energy:total,readiness,damage,setup:p.stack.length-1};
+    }
+    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy),bench=b.bench.map(p=>slotValue(p,enemy));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3};}
+    const own=side(o.viewer),enemy=side(o.viewer==='player'?'opponent':'player'),total=x=>Object.values(x).reduce((a,n)=>a+n,0);return freeze({score:total(own)-total(enemy),own,enemy,approximate:true});
+  }
   // A session owns its state; actions are selected by index from its own legal list.
   // No callbacks to live UI, reward system or existing CPU. Diagnostics remain
   // synthetic and developer-only. Opponent policies must not inspect the full
@@ -224,8 +291,18 @@
     function options(){const side=actor();return side?clone(core.legalActions(clone(state),side)):[];}
     function step(index){if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');const next=clone(state),actions=core.legalActions(next,side);if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');core.applyAction(next,side,actions[index]);state=next;steps++;return summary();}
     function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
+    function evaluate(viewer=observation.viewer){
+      sideOf(viewer);if(state.phase==='finished')return freeze({score:state.winner===viewer?1000000:state.winner? -1000000:0,terminal:true,approximate:false});
+      if(state.phase!=='battle')fail('resolve pending choices before evaluation');
+      // Synthetic state can acquire ordinary effect bookkeeping after a step.
+      // Project only the fields needed for the static score; this is not a
+      // relaxation of observe() or materialization's strict live boundary.
+      function slot(p){return p?{cardId:p.cardId,damage:p.damage,energy:p.energy,specialEnergy:p.specialEnergy,stack:p.stack,conditions:p.conditions}:null;}
+      const sides={};for(const who of SIDES){const b=state.sides[who];sides[who]={active:slot(b.active),bench:b.bench.map(slot),handCount:b.hand.length,deckCount:b.deck.length,prizes:Array(b.prizes.length).fill(null),prizesTaken:b.prizesTaken};}
+      return scorePublicPosition({viewer,sides});
+    }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,scenarioSnapshot:()=>clone(state)});
+    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state)});
   }
-  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario});
+  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition});
 });
