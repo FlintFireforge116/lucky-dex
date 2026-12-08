@@ -536,6 +536,16 @@
   // Energy Zone or a second copy of the search card itself.
   if(action.type==='searchChosen'&&(!action.source||action.source==='deck')&&f.kind==null&&(f.name||f.nameContains)&&keys.every(k=>staticSearchKeys.has(k)))
    return {selectionFilter:f,roles:['search'],source:action.type};
+  // Audited physical-only restricted deck searches. A TAG TEAM or Prism
+  // Star target can be a Trainer or Energy, not just a Pokémon. Use the
+  // actual engine filter, excluding the searching card's own printed name.
+  // Do not generalise to Basic Energy searches (the Zone can supply those).
+  if(action.type==='searchChosen'&&(!action.source||action.source==='deck')&&
+     ((keys.length===1&&(f.tag==='tag-team'||f.prismStar===true))||
+      (f.kind==='pokemon'&&f.megaEvolutionEx===true&&keys.every(k=>['kind','megaEvolutionEx'].includes(k)))||
+      ((f.kind==='trainer'||f.kind==null)&&keys.every(k=>['kind','trainerType','nameContains'].includes(k))&&
+       (f.trainerType==='Tool'||typeof f.nameContains==='string'))))
+   return {selectionFilter:f,roles:['search'],source:action.type};
   if(!pokemonOnly||!keys.every(k=>staticSearchKeys.has(k)))return null;
   return {filter:f,roles:[action.source==='discard'?'recovery':'search'],source:action.type};
  }
@@ -857,10 +867,6 @@
  });
  function trainerScore(card,ctx){
   if(!card||card.kind!=='trainer')return -Infinity;
-  // Mega Signal's executable search filter accepts modern Mega Evolution
-  // Pokémon ex, never XY M-EX or ordinary ex. This is a deck usefulness
-  // assessment, not a manual deck legality restriction.
-  if(card.effect?.type==='searchChosen'&&card.effect.filter?.kind==='pokemon'&&card.effect.filter.megaEvolutionEx===true&&!ctx.pokemon.some(p=>p.megaEvolutionEx===true))return -Infinity;
   const owner=ownerRequirement(card);if(owner&&!ownerRequirementMet(owner,ctx))return -Infinity;
   const recipients=namedTrainerRecipients[card.effect?.rule];
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;

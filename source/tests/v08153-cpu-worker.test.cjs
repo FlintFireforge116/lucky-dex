@@ -14,7 +14,10 @@ function browserWorker(){
  c.importScripts('tcgp-battle-planning-worker.js');`,{eval:true,workerData:dir});
  const adapter={postMessage:m=>w.postMessage(m),terminate:()=>w.terminate()};w.on('message',data=>adapter.onmessage?.({data}));w.on('error',error=>{adapter.error=error;adapter.onerror?.(error);});return adapter;
 }
-test('real dedicated worker imports all browser assets and reproduces Intermediate decision without leaking live state',async()=>{
+test('real dedicated worker imports all browser assets and reproduces Intermediate decision without leaking live state',{timeout:90000},async t=>{
+ // Correctness is independent of host scheduling. Keep actual worker messages,
+ // search limits and heartbeat; drive transport watchdog time separately below.
+ t.mock.timers.enable({apis:['setTimeout']});
  const s=fresh(),m=menu(s),expected=p.createTacticalSession(deck,42,'Intermediate').choose(s,m,0),session=p.createTacticalSession(deck,42,'Intermediate');
  let transport,posted,heartbeats=0;const w=p.createWorkerSearch(()=>{transport=browserWorker();const send=transport.postMessage;transport.postMessage=m=>{posted=m;send(m);};return transport;});
  const tick=setInterval(()=>heartbeats++,5);
@@ -33,3 +36,15 @@ test('stale observation and duplicate pending searches cannot select a root',asy
 test('worker bootstrap tracks exact Classic script registration order and main UI guards stale results',()=>{const html=fs.readFileSync(path.join(dir,'index.html'),'utf8'),boot=fs.readFileSync(path.join(dir,'tcgp-battle-planning-worker.js'),'utf8'),ui=fs.readFileSync(path.join(dir,'tcgp-battle-ui.js'),'utf8');const main=[...html.matchAll(/<script src="(tcg-classic-[^"]+)"/g)].map(m=>m[1]),worker=[...boot.matchAll(/'(tcg-classic-[^']+)'/g)].map(m=>m[1]);assert.deepEqual(worker,main.slice(0,main.indexOf('tcg-classic-battle-data.js')+1));assert.match(ui,/currentBattle!==battle\|\|plannerSession!==session\|\|plannerWorker!==worker/);assert.match(ui,/mapLiveRoot\(proposal,legal\)/);assert.match(ui,/if\(next!=='battle'\)stopPlannerWorker\(\)/);});
 
 test('worker boundary rejects live states, forged observations and extra payload fields before posting',async()=>{let fake;const w=p.createWorkerSearch(()=>fake={postMessage(){throw Error('private payload posted');},terminate(){}});fake.onmessage({data:{kind:'lucky-tactical-ready'}});const s=fresh(),observation=p.trackedObservation(s,viewer),base={deck,next:42,difficulty:'Expert',config:{maxMs:500}};try{for(const task of [{...base,observation:s},{...base,observation:structuredClone(observation)},{...base,observation,liveState:s},{...base,observation,config:{maxMs:s}}])assert.equal((await w.search(task)).reason,'worker-invalid-task');}finally{w.close();}});
+
+// Exercise the unmodified production watchdog with virtual time, independently
+// of real worker startup, catalogue load, CPU scheduling or CI contention.
+test('worker startup watchdog expires at 20 seconds and cancels pending work',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});let fake;const w=p.createWorkerSearch(()=>fake={postMessage(){assert.fail('unready worker received task');},terminate(){this.ended=true;}});
+ try{const pending=w.search({observation:p.trackedObservation(fresh(),viewer),deck,next:42,difficulty:'Intermediate',config:{maxNodes:256}});t.mock.timers.tick(19999);assert.equal(fake.ended,undefined);t.mock.timers.tick(1);assert.equal((await pending).reason,'worker-timeout');assert.ok(fake.ended);assert.equal((await w.search({config:{}})).reason,'worker-unavailable');}finally{w.close();}
+});
+test('ready worker watchdog preserves tier deadline and accepts timely replies',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});let fake;const w=p.createWorkerSearch(()=>fake={postMessage(m){this.sent=m;},terminate(){this.ended=true;}});
+ const task={observation:p.trackedObservation(fresh(),viewer),deck,next:42,difficulty:'Expert',config:{maxMs:2500}};
+ try{const first=w.search(task);t.mock.timers.tick(19000);fake.onmessage({data:{kind:'lucky-tactical-ready'}});assert.ok(fake.sent);t.mock.timers.tick(3999);assert.equal(fake.ended,undefined);const result={reason:'complete',expanded:1};fake.onmessage({data:{kind:'lucky-tactical-result',id:fake.sent.id,result}});assert.deepEqual(await first,result);t.mock.timers.tick(10000);assert.equal(fake.ended,undefined);const second=w.search(task);t.mock.timers.tick(3999);assert.equal(fake.ended,undefined);t.mock.timers.tick(1);assert.equal((await second).reason,'worker-timeout');assert.ok(fake.ended);}finally{w.close();}
+});
