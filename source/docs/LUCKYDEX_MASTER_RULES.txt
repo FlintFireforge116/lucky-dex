@@ -2,7 +2,7 @@ LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
 Document version: 2.81
 Active roadmap updated: 7 December 2026
-Current source baseline: v0.69.1115 (recovery 177/177; Phase 1 gameplay repairs underway); APK/device verification not established. Historical APK statuses below are not current.
+Current source baseline: v0.69.1116 (recovery 177/177; Phase 1 gameplay repairs underway); APK/device verification not established. Historical APK statuses below are not current.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7568,4 +7568,6 @@ v0.69.1112 NEO REVELATION COMPLETE: Unown [K] enabled, 66/66 Neo Revelation. Kee
 
 v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). Transform is a continuous opposing-Active effective-card view, never a replacement of physical Ditto or its attachments/counters. Copy stats, attacks and shared Powers, flexible attached Energy while active, typed payment identity preserved; recheck HP after switching/promotion. Bench, status, suppression and mirror/Toxic Gas handling prevent invalid transformation. Mysterious Fossil form is 10 HP, cannot retreat and gives no Prize on KO. Recovery 177/177 records enabled or reconciled; bespoke cross-era interactions and exhaustive QA remain outstanding. See docs/FOSSIL_RECOVERY_COMPLETE_v0.69.1113.md.
 
-[CURRENT] v0.69.1115 — Phase 1: Tower-Go-Round-GX may select zero movements; Ryuno Glide selects each physical Energy separately, after the attack, with no automatic second discard. Energy choice tiles prioritize actual Energy art/type and source over Pokémon art. Other generic Energy payments remain subject to P1-03 audit. Older Mewtwo test corrected to a legal non-opening turn; actual first-turn attack prohibition unchanged. See active roadmap and release notes.
+[HISTORY] v0.69.1115 — Phase 1: Tower-Go-Round-GX may select zero movements; Ryuno Glide selects each physical Energy separately, after the attack, with no automatic second discard. Energy choice tiles prioritize actual Energy art/type and source over Pokémon art. Other generic Energy payments remain subject to P1-03 audit. Older Mewtwo test corrected to a legal non-opening turn; actual first-turn attack prohibition unchanged. See active roadmap and release notes.
+
+[CURRENT] v0.69.1116 — Phase 1: Wigglytuff Collect uses ordinary three-card capped draw; Pester and Fluffy Fur outcome regressions on both sides. Fairy Transfer uses one shared option enumeration, with a CPU-only conservative Bench-to-Active payment improvement policy and Done when no useful move remains. No human movement restrictions beyond no eligible source; general redistribution strategy, global cycle detection and multi-turn difficulty remain pending. See docs/CLASSIC_GAMEPLAY_QUALITY_v0.69.1116.md and active roadmap.

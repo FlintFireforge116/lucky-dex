@@ -1017,6 +1017,49 @@
     if(!DIFFICULTIES.includes(requested))throw new Error('Unknown AI difficulty: '+difficulty);
     return state?.format==='pocket'&&side==='opponent'&&state.opponentTacticalDifficulty==='Expert'?'Expert':requested;
   }
+  // Phase 1 safety policy: move only from Bench to Active, and only when
+  // improving a printed attack's payment. A chain cannot oscillate because
+  // each successful transfer strictly increases the Active's attachment count.
+  // Full strategic redistribution (including retreat/setup) belongs to Phase 2.
+  function fairyTransferPlan(state,side){
+    const board=state.sides[side],active=board.active;
+    if(!active||active.conditions?.sleep||active.conditions?.paralysis||!effects.passiveAttackAllowed(state,side,active,data.cardById))return [];
+    const card=effects.fossilDittoEffectiveCard(state,side,active,data.cardById),
+      attacks=(card?.attacks||[]).filter(a=>core.openingAttackAllowed(state,side,active,a)&&!effects.isLocked(state,active,'attack',a.name)).map(a=>({...a,cost:core.attackCost(state,side,a,active)})),
+      before=core.effectiveEnergy(state,side,active),
+      ready=attacks.filter(a=>effects.canPayCost(before,a.cost)),
+      power=Math.max(0,...ready.map(a=>Number(a.damage)||0));
+    // Do not move Energy just to unlock a redundant, weaker attack.
+    const goals=attacks.filter(a=>!ready.length||Number(a.damage||0)>power);
+    return effects.xy1FairyTransferSources(state,side,data.cardById).flatMap((row,index)=>{
+      if(row.p===active)return [];
+      const next={...active,energy:{...(active.energy||{})},specialEnergy:[...(active.specialEnergy||[])]};
+      if(row.kind==='basic')next.energy[row.type]=Number(next.energy[row.type]||0)+1;
+      else {
+        const ref=row.p.specialEnergy.find(r=>r.uid===row.uid);
+        // Be conservative about restricted Special Energy; no human rule
+        // change here and no speculative move onto an invalid recipient.
+        if(!ref||!core.effectContext(state,side,{}).canAttachRecoveredSpecial(ref,active))return [];
+        next.specialEnergy.push(ref);
+      }
+      const after=core.effectiveEnergy(state,side,next);
+      if(ready.some(a=>!effects.canPayCost(after,a.cost)))return [];
+      const gain=classicAttachmentProgress(goals,before,after);
+      return gain>0?[{index,row,gain}]:[];
+    }).sort((a,b)=>b.gain-a.gain||a.index-b.index);
+  }
+  function fairyTransferChoice(state,side,legal){
+    const e=state.pendingChoice?.effect;
+    if(state.format!=='classic'||state.phase!=='effectChoice'||e?.rule!=='xy1:fairyTransfer'||state.pendingChoice.originSide!==side)return null;
+    if(e.stage==='source'){
+      const plan=fairyTransferPlan(state,side),done=legal.find(a=>a.choiceLabel==='Done'||a.choiceSkip);
+      return plan.length?legal.find(a=>a.choiceOption===plan[0].index)||done:done;
+    }
+    // Destination is mandatory after selection; a resumed/manual choice may
+    // have picked a different source, so finish legally and then re-evaluate.
+    if(e.stage==='destination')return legal.find(a=>a.choiceTarget==='active')||legal[0];
+    return null;
+  }
   function chooseAction(state,side,difficulty,actionCount){
     if(state.phase==='setup'&&['choose','result'].includes(state.openingToss?.stage)){const legal=core.legalActions(state,side);return legal.find(a=>a.type==='setupTicket')||legal[0]||null;}
     const level=DIFFICULTIES.indexOf(tacticalDifficulty(state,side,difficulty));
@@ -1029,6 +1072,7 @@
       const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(source?.cardId),index=Number(action.abilityIndex||0),power=(card?.abilities||[])[index];
       // Powers remain freely repeatable for the human. The CPU may use them
       // once per turn so it cannot oscillate Energy/Damage forever.
+      if(power?.effect?.rule==='xy1:fairyTransfer')return fairyTransferPlan(state,side).length>0;
       if(power?.effect?.rule==='revelation:energyconverter')return effects.neoConverterChoices({state,side,cardById:data.cardById}).some(row=>converterGain(state,side,source.uid,row)>0);
       if(power?.name==='Solar Transfer'){
         const b=state.sides[side],active=b.active;
@@ -1060,6 +1104,7 @@
       return true;
     });
     if(!legal.length)return null;
+    const fairyChoice=fairyTransferChoice(state,side,legal);if(fairyChoice)return fairyChoice;
     const assemble=legal.find(a=>a.type==='vUnionBench');if(assemble)return assemble;
     // Fury Strikes is a defender-owned allocation, not an attacking snipe.
     if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.effect?.type==='bpFuryStrikes'){
@@ -1773,6 +1818,13 @@
         options.sort((a,b)=>attachScore(b,state,side)-attachScore(a,state,side));
         return options[0];
       }
+    }
+    // Fairy Transfer's first action only opens a menu, so the generic
+    // one-action evaluator can miss its value. Finish a proven useful chain
+    // before committing to an attack or pass (but after normal setup).
+    if(state.format==='classic'&&state.phase==='battle'&&['attack','endTurn'].includes(selected.type)){
+      const transfer=legal.find(a=>a.type==='ability'&&abilityEffect(data.cardById(a.cardId),a.abilityIndex)?.rule==='xy1:fairyTransfer');
+      if(transfer)return transfer; // already filtered for positive payment progress
     }
     // The projected result of a multi-step ability may stop at its menu.
     // Give a simple, useful acceleration a chance before ending the turn;

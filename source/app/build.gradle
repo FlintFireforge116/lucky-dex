@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8115
-        versionName '0.69.1115'
+        versionCode 8116
+        versionName '0.69.1116'
     }
 
     signingConfigs {
@@ -575,7 +575,7 @@ tasks.register('generateXY1ForApk', Exec) {
 tasks.register('auditXY1ForApk', Exec) {
     dependsOn tasks.named('generateXY1ForApk')
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', '--test-concurrency=2', 'tests/v07321-xy-base.test.cjs', 'tests/v07322-xy-audit.test.cjs', 'tests/v07323-xy-build-repair.test.cjs', 'tests/v07332-xy-energy-zone-contract.test.cjs'
+    commandLine 'node', '--test', '--test-concurrency=2', 'tests/v07321-xy-base.test.cjs', 'tests/v07322-xy-audit.test.cjs', 'tests/v07323-xy-build-repair.test.cjs', 'tests/v07332-xy-energy-zone-contract.test.cjs', 'tests/v08116-wigglytuff-fairy-transfer.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditXY1ForApk')

@@ -7,3 +7,6 @@ node --test --test-concurrency=2 tests/v07419-crimson-invasion-integration.test.
 
 # Source-only XY8/XY9 placeholders are replaced and checked in Gradle CI.
 node --test --test-concurrency=2 tests/v08115-stadium-and-crunch.test.cjs tests/v07380-breakpoint-stage3.test.cjs tests/v07376-breakthrough-complete.test.cjs tests/v07377-breakthrough-audit.test.cjs tests/v07388-fates-collide-complete.test.cjs tests/v0741*-burning-shadows*.test.cjs
+
+# XY1 generated in Android CI; source-only local runs use an Aromatisse fixture.
+node --test --test-concurrency=2 tests/v08116-wigglytuff-fairy-transfer.test.cjs tests/v07322-xy-audit.test.cjs tests/v07332-xy-energy-zone-contract.test.cjs
