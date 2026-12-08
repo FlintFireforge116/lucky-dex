@@ -576,8 +576,9 @@
   function classicSavedDeck(){const state=classicState();return state.decks.find(item=>item?.id===state.activeDeckId)||state.decks[0]||null;}
   // Test Lab only, session-local, off by default. Never executes recommendations.
   let shadowEnabled=false,shadowSession=null;
-  let plannerTier=null,plannerSession=null;
-  function shadowPanel(){if(!sandboxMode)return '';const q=shadowSession?.summary(),b=plannerSession?.summary();const tiers=['Off',...AI_LEVELS].map(t=>`<button class="tcgp-battle-action secondary" data-tcgp-action="classic-planner-tier" data-id="${t}" aria-pressed="${(plannerTier||'Off')===t}">${t}</button>`).join('');return `<section class="tcgp-battle-panel"><h3>CPU tactical planning (experimental)</h3><button class="tcgp-battle-action secondary" data-tcgp-action="classic-shadow-toggle" aria-pressed="${shadowEnabled}">SHADOW MODE: ${shadowEnabled?'ON':'OFF'}</button><p>Optional next-match diagnostic. May add processing time.</p><div>${tiers}</div><p>Test Lab only. Select tactical difficulty for the next Classic match (1 / 2 / 3 / 4–5 alternating turns). Off uses normal tactics. Unsupported positions use the selected legacy tier. Deck difficulty is unchanged. Expert allows up to three planning attempts per turn with a shared time and simulation budget. Searches may still take several seconds.</p>${b?`<p>Last match: ${b.difficulty||'Beginner'} · ${b.selected}/${b.attempted} planner choices · ${b.fallback} fallbacks · ${b.maxMs} ms maximum search · ${b.expanded} simulated actions${b.requestedHorizon?` · deepest completed ${b.achievedTurns}/${b.requestedHorizon} · ${b.forced} forced roots · ${b.fourTurnFallback} four-turn fallbacks · ${b.replans} replans · ${b.budgetSkips} budget skips · ${b.capSkips} cap skips${b.difficulty==='Expert'?` · ${b.extensionSelections}/${b.extensionAttempts} incremental upgrades`: ''}`:''}.</p>`:''}${q?`<p>Last match: ${q.compared}/${q.attempts} comparable turns · ${q.agree} agree · ${q.disagree} differ · ${q.unavailable} unavailable · ${q.meanMs} ms mean / ${q.maxMs} ms max · ${q.expanded} simulated actions.</p>`:''}</section>`;}
+  let plannerTier=null,plannerSession=null,plannerWorker=null;
+  function stopPlannerWorker(){plannerWorker?.close();plannerWorker=null;}
+  function shadowPanel(){if(!sandboxMode)return '';const q=shadowSession?.summary(),b=plannerSession?.summary();const tiers=['Off',...AI_LEVELS].map(t=>`<button class="tcgp-battle-action secondary" data-tcgp-action="classic-planner-tier" data-id="${t}" aria-pressed="${(plannerTier||'Off')===t}">${t}</button>`).join('');return `<section class="tcgp-battle-panel"><h3>CPU tactical planning (experimental)</h3><button class="tcgp-battle-action secondary" data-tcgp-action="classic-shadow-toggle" aria-pressed="${shadowEnabled}">SHADOW MODE: ${shadowEnabled?'ON':'OFF'}</button><p>Optional next-match diagnostic. May add processing time.</p><div>${tiers}</div><p>Test Lab only. Select tactical difficulty for the next Classic match (1 / 2 / 3 / 4–5 alternating turns). Off uses normal tactics. Unsupported positions use the selected legacy tier. Deck difficulty is unchanged. Expert allows up to three planning attempts per turn with a shared time and simulation budget. Higher-tier tactical searches run in a dedicated worker when supported; unavailable workers use the selected legacy tier. Searches may still take several seconds.</p>${b?`<p>Last match: ${b.difficulty||'Beginner'} · ${b.selected}/${b.attempted} planner choices · ${b.fallback} fallbacks · ${b.maxMs} ms maximum search · ${b.expanded} simulated actions${b.requestedHorizon?` · deepest completed ${b.achievedTurns}/${b.requestedHorizon} · ${b.forced} forced roots · ${b.fourTurnFallback} four-turn fallbacks · ${b.replans} replans · ${b.budgetSkips} budget skips · ${b.capSkips} cap skips${b.difficulty==='Expert'?` · ${b.extensionSelections}/${b.extensionAttempts} incremental upgrades`: ''}${Object.entries(b.reasons||{}).filter(([k])=>k.startsWith('worker-')).map(([k,n])=>` · ${esc(k)} ${n}`).join('')}`:''}.</p>`:''}${q?`<p>Last match: ${q.compared}/${q.attempts} comparable turns · ${q.agree} agree · ${q.disagree} differ · ${q.unavailable} unavailable · ${q.meanMs} ms mean / ${q.maxMs} ms max · ${q.expanded} simulated actions.</p>`:''}</section>`;}
 
   function renderClassicHome(){
     const state=classicState(),stats=state.stats,rows=classicOwnedRows().filter(row=>row.card?.deckEligible!==false),saved=classicSavedDeck(),ready=saved?classicDecks.readiness(saved,classicOwnedRows()):null,deck=ready?.ok?saved:null,totalCopies=rows.reduce((n,row)=>n+Math.min(4,Number(row.quantity||0)),0);
@@ -596,7 +597,7 @@
     if(!deck)return null;
     return deps.workspace.readiness(deck,ownedRows()).ok?deck:null;
   }
-  function setScreen(next){screen=next;updateBackLabel();updateBattleHeader();}
+  function setScreen(next){if(next!=='battle')stopPlannerWorker();screen=next;updateBackLabel();updateBattleHeader();}
   function updateBackLabel(){const back=el('tcgpBattleBack');if(back)back.textContent=screen==='home'?'‹ CARD SHOP':'‹ BATTLE HOME';}
   function setContent(html){const content=el('tcgpBattleContent');if(content)content.innerHTML=html;}
   function setBattleLive(on){if(!root?.document?.body)return;root.LuckyDexTCGPDeckEditor?.close();root.LuckyDexClassicTCGDeckEditor?.close();root.document.body.classList.remove('tcgp-deck-editing');if(on)root.document.body.classList.add('tcgp-battle-live');else root.document.body.classList.remove('tcgp-battle-live');}
@@ -1497,6 +1498,7 @@
 
   let currentTestSetup=null;
   function startBattle(cards,practice,energyTypes,testSetup){
+    stopPlannerWorker();
     clearBattleEvent();finishBattlePresentation(false);
     cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
     battleHandReveal=null;currentChallenge=solo.challengeById(sandboxMode?'random-'+selectedDifficulty.toLowerCase():selectedChallengeId)||solo.challengeById(CHALLENGE_ID);currentPractice=!!practice||sandboxMode;currentClassic=false;currentPlayerDeck=cards.slice();resultInfo=null;cpuPending=false;battleInspect=null;battleOverlay=null;battleEvent='';setBattleLive(true);
@@ -1518,6 +1520,7 @@
     return classicOpponents.DECK_LEVELS.includes(opponent?.deckDifficulty)?`${opponent.deckDifficulty} · ${name}`:name;
   }
   function startClassicBattle(cards,practice,configuredEnergyTypes){
+    stopPlannerWorker();
     if(!practice&&!classicOpponentConfig().sets.length){toast('Choose at least one opponent expansion first.');return;}
     clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
     battleHandReveal=null;const playerCards=Array.isArray(cards)?cards.slice():[];
@@ -1537,7 +1540,7 @@
     shadowSession=null;plannerSession=null;
     if(sandboxMode&&plannerTier)try{plannerSession=root?.LuckyDexTCGPBattlePlanning?.createTacticalSession(opponentCards,0x51ed270b,plannerTier)||null;}catch(_){/* No experimental session. */}
     if(sandboxMode&&shadowEnabled)try{shadowSession=root?.LuckyDexTCGPBattlePlanning?.createShadowSession(opponentCards,0x6d2b79f5)||null;}catch(_){/* Optional diagnostics only. */}
-    if(plannerSession)shadowSession=null;
+    if(plannerSession){shadowSession=null;if(plannerSession.chooseAsync)plannerWorker=root.LuckyDexTCGPBattlePlanning.createWorkerSearch();}
     classicBirthday={player:false,opponent:false};
     currentBattle.classicOpponent={name:currentClassicOpponent.name,type:currentClassicOpponent.type,sets:opponent?.sets||['base1'],archetypeKey:opponent?.archetypeKey||null,deckDifficulty:practice?null:opponent.deckDifficulty,tacticalDifficulty:sandboxMode&&plannerTier?plannerTier:classicOpponents.TACTICAL_LEVEL};
     if(!practice){recentClassicOpponentTypes.push(opponent.type);if(recentClassicOpponentTypes.length>=classicOpponents.TYPES.length)recentClassicOpponentTypes.length=0;}
@@ -1582,13 +1585,25 @@
     }
     return legal[0];
   }
-  function cpuStep(){
+  async function cpuStep(){
     if(battleOverlay==='evaluation'){cpuPending=false;return;}
     if(!currentBattle||!cpuOwnsNextAction()){cpuPending=false;renderBattle();return;}
     let chosen=null,anchors=null,before=currentBattle.log.length;const started=Date.now();
     const experimental=sandboxMode&&currentClassic&&plannerTier&&plannerSession;
     const tacticalTier=sandboxMode&&currentClassic&&plannerTier?plannerTier:currentBattle.format==='classic'?classicOpponents.TACTICAL_LEVEL:(currentChallenge?.difficulty||'Beginner');
-    try{chosen=ai.chooseAction(currentBattle,'opponent',tacticalTier,cpuActions,experimental?plannerSession.choose:undefined);}
+    let policy=experimental?plannerSession.choose:undefined;
+    if(experimental&&plannerSession.chooseAsync&&currentBattle.phase==='battle'){
+      const battle=currentBattle,session=plannerSession,worker=plannerWorker,turn=battle.turnNumber,count=cpuActions,phase=battle.phase;
+      let proposal=null;
+      // No synchronous tactical search on a failed worker. The normal policy
+      // retains its own loop guard and legal menu validation on the UI thread.
+      try{if(worker)proposal=await session.chooseAsync(battle,core.legalActions(battle,'opponent'),count,worker.search);}catch(_){/* Use selected legacy tier. */}
+      if(currentBattle!==battle||plannerSession!==session||plannerWorker!==worker||screen!=='battle')return;
+      if(battle.turnNumber!==turn||battle.phase!==phase||battle.log.length!==before||cpuActions!==count||!cpuOwnsNextAction()||battleOverlay==='evaluation'){cpuPending=false;renderBattle();if(battleOverlay!=='evaluation')maybeCpu();return;}
+      policy=(_state,legal)=>root.LuckyDexTCGPBattlePlanning.mapLiveRoot(proposal,legal);
+      Object.defineProperties(policy,{tacticalDifficulty:{value:tacticalTier},tacticalViewer:{value:'opponent'}});
+    }
+    try{chosen=ai.chooseAction(currentBattle,'opponent',tacticalTier,cpuActions,policy);}
     catch(error){
       console.warn('[TCGP Battle] CPU search failed; using legal fallback',error);
       // Shared Random Battle tactics must not silently downgrade to Beginner.
@@ -1634,13 +1649,13 @@
   function openSubstituteLab(){
     const lab=root?.LuckyDexSubstituteLab;
     if(!lab)return toast('Substitute Test Lab is not installed.');
-    clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;
+    stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;
     finishBattlePresentation(false);setBattleLive(true);setScreen('substitute-lab');
     try{lab.open({container:el('tcgpBattleContent'),art:cardArtUrl,onBack:()=>renderHome(true)});}
     catch(error){console.error('[LuckyDex Test Lab] failed',error);toast(error.message||'Could not open lab');renderHome(true);}
   }
   function requestLeave(callback){if(screen==='builder'&&root?.LuckyDexTCGPDeckEditor?.requestLeave)return root.LuckyDexTCGPDeckEditor.requestLeave(callback);if(screen==='classic-builder'&&root?.LuckyDexClassicTCGDeckEditor?.requestLeave)return root.LuckyDexClassicTCGDeckEditor.requestLeave(callback);callback();return true;}
-  function close(force){root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;setScreen('home');}
+  function close(force){root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;setScreen('home');}
   function showHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=false;}
   function hideHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=true;}
   function back(){

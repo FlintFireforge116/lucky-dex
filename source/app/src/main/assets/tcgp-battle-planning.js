@@ -1210,6 +1210,61 @@
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
   const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true}});
+  // The worker receives only an issued, visibility-filtered observation and the
+  // CPU's own original deck. All hypothetical worlds remain in the search realm.
+  function tacticalWork({observation:o,deck,next,difficulty,config}){
+    const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now();
+    let reason='unsupported-hypothesis';
+    try{
+      const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
+      reason='search-error';
+      const expert=difficulty==='Expert',liveConfig=expert?{...config,maxMs:Math.floor(config.maxMs-(now()-start))}:config;
+      if(expert&&liveConfig.maxMs<1)return {reason:'time-limit',expanded:0};
+      const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
+      const raw=expert?r.action:r.best?.action, key=shadowActionKey(raw),unmapped={unmappedTypes:{}};
+      if(raw&&!key)countUnmapped(unmapped,raw);
+      const upgrades=expert?r.diagnostics.attempts.filter(a=>a.incremental):[];
+      // Serialize only whitelisted root selectors (including no synthetic UIDs).
+      return {reason:r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined};
+    }catch(error){const diag={hypothesisFailures:{}};countHypothesisFailure(diag,reason,error);return {reason,expanded:0,hypothesisFailures:diag.hypothesisFailures};}
+  }
+  // Dedicated worker transport. The main-page API cannot reissue arbitrary
+  // cloned observations. Only this isolated worker endpoint can do so.
+  if(typeof WorkerGlobalScope!=='undefined'&&globalThis instanceof WorkerGlobalScope){
+    globalThis.addEventListener('message',event=>{
+      const m=event.data;if(m?.kind!=='lucky-tactical-search'||!Number.isSafeInteger(m.id))return;
+      let result={reason:'worker-error',expanded:0};
+      try{const o=freeze(m.task.observation);issued.add(o);result=tacticalWork({...m.task,observation:o});}catch(_){/* Fail closed. */}
+      globalThis.postMessage({kind:'lucky-tactical-result',id:m.id,result});
+    });
+    globalThis.postMessage({kind:'lucky-tactical-ready'});
+  }
+  function createWorkerSearch(makeWorker=()=>new Worker('tcgp-battle-planning-worker.js')){
+    let worker=null,closed=false,ready=false,pending=null,serial=0;
+    const failure=reason=>({reason,expanded:0});
+    function finish(result){if(!pending)return;const p=pending;pending=null;clearTimeout(p.timer);p.resolve(result);}
+    function close(reason='worker-cancelled'){closed=true;ready=false;const w=worker;worker=null;try{w?.terminate();}catch(_){}finish(failure(reason));}
+    function send(){if(!ready||!pending)return;clearTimeout(pending.timer);pending.timer=setTimeout(()=>close('worker-timeout'),Math.max(1000,(pending.task.config.maxMs||5000)+1500));try{worker.postMessage({kind:'lucky-tactical-search',id:pending.id,task:pending.task});}catch(_){close('worker-unavailable');}}
+    try{
+      worker=makeWorker();
+      worker.onmessage=event=>{const m=event.data;if(closed)return;if(m?.kind==='lucky-tactical-ready'){if(!ready){ready=true;send();}return;}if(m?.kind==='lucky-tactical-result'&&pending&&m.id===pending.id)finish(m.result||failure('worker-error'));};
+      worker.onerror=()=>close('worker-unavailable');worker.onmessageerror=()=>close('worker-error');
+    }catch(_){close('worker-unavailable');}
+    function search(task){if(closed)return Promise.resolve(failure('worker-unavailable'));if(pending)return Promise.resolve(failure('worker-busy'));
+      // Enforce the observation boundary *before* structured cloning. Even an
+      // accidental caller passing a live state or a forged clone cannot send it.
+      let payload;
+      try{keys(task,['observation','deck','next','difficulty','config'],'worker task');if(!issued.has(task.observation))fail('requires an issued observation');
+        const deck=list(task.deck).map(card);if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,task.difficulty))fail('invalid worker tier');
+        if(!Number.isInteger(task.next)||task.next<1||task.next>0xffffffff)fail('invalid worker seed');
+        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware'],'worker config');
+        const config={};for(const [k,v] of Object.entries(task.config)){if(typeof v!=='boolean'&&(!Number.isSafeInteger(v)||v<1))fail('invalid worker config value');config[k]=v;}
+        payload={observation:task.observation,deck,next:task.next,difficulty:task.difficulty,config};
+      }catch(_){return Promise.resolve(failure('worker-invalid-task'));}
+      return new Promise(resolve=>{const timeout=ready?Math.max(1000,(payload.config.maxMs||5000)+1500):20000;
+        pending={id:++serial,task:payload,resolve,timer:setTimeout(()=>close('worker-timeout'),timeout)};send();});}
+    return Object.freeze({search,close});
+  }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
@@ -1220,7 +1275,7 @@
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
     const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
-    function choose(state,legal,actionCount){
+    function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
       if(bound&&bound!==state)return null;if(!bound)bound=state;
       if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;turnNodes=0;turnMs=0;}
@@ -1234,25 +1289,34 @@
         if(expert&&legal.length===1&&shadowActionKey(legal[0])){stats.selected++;stats.forced++;stats.depthCounts[0]=(stats.depthCounts[0]||0)+1;return legal[0];}
         reason='unsupported-hypothesis';
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
-        const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
-        reason='search-error';
         const liveConfig=expert?{...config,maxNodes:Math.min(config.maxNodes,turnNodeCap-turnNodes),maxMs:Math.floor(Math.min(config.maxMs,turnMsCap-turnMs)-(now()-start))}:config;
         if(expert&&liveConfig.maxMs<1){reason='time-limit';}
         else {
-        const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
-        const expanded=r.stats?.expanded??r.diagnostics.expanded;stats.expanded+=expanded;turnNodes+=expanded;
-        if(expert){const upgrades=r.diagnostics.attempts.filter(a=>a.incremental);stats.extensionAttempts+=upgrades.length;stats.extensionExpanded+=upgrades.reduce((n,a)=>n+a.expanded,0);}
-        const chosen=mapLiveRoot(difficulty==='Expert'?r.action:r.best?.action,legal);
-        reason=r.status;
-        if(chosen){stats.selected++;const depth=r.best?.achievedTurns??r.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;if(expert&&r.plan?.stats.priorExpanded!==undefined)stats.extensionSelections++;return chosen;}
-        if(r.best||r.action){reason='unmapped';countUnmapped(stats,r.action??r.best?.action);}
+          const r=yield {observation:o,deck,next,difficulty,config:liveConfig};
+          reason=r.reason;const expanded=r.expanded||0;stats.expanded+=expanded;turnNodes+=expanded;
+          for(const [k,n] of Object.entries(r.hypothesisFailures||{}))stats.hypothesisFailures[k]=(stats.hypothesisFailures[k]||0)+n;
+          if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionExpanded+=r.extensionExpanded||0;}
+          const chosen=mapLiveRoot(r.action,legal);
+          if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;return chosen;}
+          if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
         }
       }catch(error){countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}
       finally{const ms=Math.max(0,Math.ceil(now()-start));turnMs+=ms;stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;stats.maxTurnMs=Math.max(stats.maxTurnMs,turnMs);stats.maxTurnNodes=Math.max(stats.maxTurnNodes,turnNodes);}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
+    function choose(state,legal,actionCount){if(inFlight)return null;const g=decision(state,legal,actionCount),first=g.next();return first.done?first.value:g.next(tacticalWork(first.value)).value;}
+    let inFlight=false;
+    async function chooseAsync(state,legal,actionCount,search){
+      if(inFlight)return null;inFlight=true;
+      const turnAtStart=state?.turnNumber,phaseAtStart=state?.phase,logAtStart=state?.log?.length;
+      const g=decision(state,legal,actionCount);try{const first=g.next();if(first.done)return first.value;
+        let result;try{result=await search(first.value);}catch(_){result={reason:'worker-error',expanded:0};}
+        if(state.turnNumber!==turnAtStart||state.phase!==phaseAtStart||state.log?.length!==logAtStart||state.activeSide!==viewer)result={reason:'stale-observation',expanded:result?.expanded||0};
+        return g.next(result).value;
+      }finally{inFlight=false;}
+    }
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
-    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
+    return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
