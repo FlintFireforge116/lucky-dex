@@ -410,6 +410,9 @@
   if(card.trainerType==='Stadium'){
    // Area Zero's executable bench rule is keyed by print in battle-core.
    if(['sv7-131','sv7-174','sv8pt5-94'].includes(card.id)&&e.type==='noop')return {filter:{tera:true}};
+   // Battle-core heals the Active on either side only when its printed
+   // name contains Illumina. Do not auto-build a Stadium solely for the foe.
+   if(card.id==='SNAPFOUNJA-081'&&e.type==='noop')return {filter:{kind:'pokemon',nameContains:'Illumina'}};
    // Only single, unconditional, typed Stadium actions: no cost, choice,
    // timing or stateful filter inference. Match the actual roster, not Zone.
    const action=e.type==='stadiumAction'?e.effect:null;
@@ -761,6 +764,7 @@
  // from a Trainer's name fragment or the mere presence of an Energy Zone.
  const trainerResourceContracts=Object.freeze({
   "Professor Sada's Vitality":{source:'discard',trait:'ancient'},
+  'Reboot Pod':{source:'discard',trait:'future'},
   'Melony':{source:'discard',type:'Water',trait:'pokemonV'},
   'Dark Patch':{source:'discard',type:'Darkness',recipientType:'Darkness'},
   'Aqua Patch':{source:'discard',type:'Water',recipientType:'Water'},
