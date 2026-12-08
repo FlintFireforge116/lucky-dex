@@ -30,7 +30,7 @@
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed'];
   const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed',...counters,...flags];
-  function observe(state,viewer='opponent'){
+  function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
     keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims'],'battle');
@@ -48,7 +48,75 @@
       // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
       observation.sides[who]=o;
     }
+    if(memory!==null)attachKnowledge(observation,memory);
     freeze(observation);issued.add(observation);return observation;
+  }
+  // Only a trusted visibility-aware engine adapter may feed this ledger. Never
+  // forward raw battle logs, hidden-zone arrays or hypothetical search events.
+  const memories=new WeakMap();
+  const knownTotal=b=>Object.values(b.knownHand).reduce((a,n)=>a+n,0);
+  function addKnown(b,id){b.knownHand[id]=(b.knownHand[id]||0)+1;}
+  function subtractKnown(b,id,n=1){const left=Math.max(0,(b.knownHand[id]||0)-n);if(left)b.knownHand[id]=left;else delete b.knownHand[id];}
+  function knownIds(value){return list(value).map(card);}
+  function checkMemory(b){if(knownTotal(b)>b.handCount||b.topDeck.length>b.deckCount)fail('knowledge exceeds zone count');}
+  function createKnowledge(observation){
+    if(!issued.has(observation))fail('requires an issued observation');
+    const viewer=observation.viewer;
+    let ledger={viewer,sides:{},recent:clone(observation.knowledge?.recent||[]),sequence:observation.knowledge?.sequence||0};
+    for(const who of SIDES){const b=observation.sides[who];ledger.sides[who]=observation.knowledge?clone(observation.knowledge.sides[who]):{handCount:b.handCount,deckCount:b.deckCount,knownHand:{},topDeck:[]};}
+    function accept(event){
+      // Check audience BEFORE reading any private payload or even its event kind.
+      if(!event||typeof event!=='object')fail('invalid knowledge event');
+      const audience=event.audience;
+      if(audience!=='public'&&!SIDES.includes(audience))fail('invalid event audience');
+      if(audience!=='public'&&audience!==viewer)return false;
+      const who=sideOf(event.side),kind=event.kind,next=clone(ledger),b=next.sides[who];
+      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[]};
+      if(!Object.hasOwn(allowed,kind))fail('unsupported knowledge event');
+      keys(event,['audience','side','kind',...allowed[kind]],'knowledge event');
+      const seen=event.cards===undefined?null:knownIds(event.cards);
+      const count=event.count===undefined?null:num(event.count);
+      if(['handAdd','handRemove','draw'].includes(kind)&&(count===null||(seen&&seen.length!==count)))fail('event count mismatch');
+      switch(kind){
+        case 'revealHand':
+          if(!seen||seen.length!==b.handCount)fail('hand reveal count mismatch');
+          b.knownHand={};for(const id of seen)addKnown(b,id);break;
+        case 'revealTop':
+          if(!seen||seen.length>b.deckCount)fail('deck reveal count mismatch');
+          for(let i=0;i<Math.min(seen.length,b.topDeck.length);i++)if(seen[i]!==b.topDeck[i])fail('revealed top contradicts remembered order');
+          if(seen.length>b.topDeck.length)b.topDeck=seen;break;
+        case 'handAdd':
+          b.handCount+=count;if(seen)for(const id of seen)addKnown(b,id);break;
+        case 'handRemove': {
+          if(count>b.handCount)fail('hand removal exceeds count');
+          if(seen){for(const id of seen){if(knownTotal(b)===b.handCount&&!b.knownHand[id])fail('departure contradicts known hand');subtractKnown(b,id);b.handCount--;}}
+          else {for(const id of Object.keys(b.knownHand))subtractKnown(b,id,count);b.handCount-=count;}
+          break;}
+        case 'draw': {
+          if(count>b.deckCount)fail('draw exceeds deck count');
+          const prefix=b.topDeck.slice(0,count);
+          if(seen&&prefix.some((id,i)=>seen[i]!==id))fail('draw contradicts remembered order');
+          for(const id of seen||prefix)addKnown(b,id);
+          b.topDeck=b.topDeck.slice(count);b.deckCount-=count;b.handCount+=count;break;}
+        case 'shuffle':case 'forgetDeckOrder':b.topDeck=[];break;
+        // Arbitrary deck insertions/removals/reorders must invalidate order unless
+        // the adapter can express them using an exact draw. Count is the new size.
+        case 'deckChange':if(count===null)fail('missing deck count');b.deckCount=count;b.topDeck=[];break;
+        case 'handReset':if(count===null)fail('missing hand count');b.handCount=count;b.knownHand={};break;
+      }
+      checkMemory(b);next.sequence++;next.recent.push({sequence:next.sequence,side:who,kind,audience});next.recent=next.recent.slice(-32);ledger=next;return true;
+    }
+    const api=Object.freeze({accept,snapshot:()=>freeze(clone(ledger))});memories.set(api,()=>ledger);return api;
+  }
+  function attachKnowledge(observation,memory){
+    const get=memories.get(memory);if(!get)fail('requires an issued knowledge tracker');const k=get();if(k.viewer!==observation.viewer)fail('knowledge viewer mismatch');
+    for(const who of SIDES){const b=k.sides[who],o=observation.sides[who];if(b.handCount!==o.handCount||b.deckCount!==o.deckCount)fail('knowledge zone counts stale');}
+    observation.knowledge=clone(k);
+  }
+  function constrainScenario(o,who,hand,deck){
+    if(!o.knowledge)return;const b=o.knowledge.sides[who],counts={};for(const r of hand)counts[r.cardId]=(counts[r.cardId]||0)+1;
+    if(Object.entries(b.knownHand).some(([id,n])=>(counts[id]||0)<n))fail('scenario contradicts known hand');
+    if(b.topDeck.some((id,i)=>deck[i]!==id))fail('scenario contradicts known deck order');
   }
   function ids(value,count,label){if(!Array.isArray(value)||value.length!==count)fail('scenario '+label+' count mismatch');return value.map(card);}
   function materialize(observation,scenario,seed){
@@ -57,11 +125,12 @@
     keys(scenario,SIDES,'scenario');const state={schema:1,format:'classic',rules:{...RULES},rngState:seed,phase:'battle',winner:null,reason:null,setupSide:null,firstSide:observation.firstSide,activeSide:observation.activeSide,turnNumber:observation.turnNumber,log:[],sides:{}};
     for(const who of SIDES){const o=observation.sides[who],q=scenario[who],own=who===observation.viewer;keys(q,own?['deck','prizes','energyTail']:['deck','hand','prizes','energyTypes','energyType','energySupply'],'scenario side');const prefix='hyp-'+who,refs=(xs,z)=>xs.map((id,i)=>({uid:prefix+'-'+z+'-'+i,cardId:id}));
       const hand=own?clone(o.hand):refs(ids(q.hand,o.handCount,'hand'),'hand');
+      const deck=ids(q.deck,o.deckCount,'deck');constrainScenario(observation,who,hand,deck);
       const hiddenPrizes=ids(q.prizes,o.prizes.filter(x=>x===null).length,'hidden Prize');let j=0;
       const prizes=o.prizes.map((r,i)=>r?clone(r):{uid:prefix+'-prize-'+i,cardId:hiddenPrizes[j++]});
       const types=own?[...o.energyTypes]:list(q.energyTypes).map(energy);if(!types.length||types.length>8||new Set(types).size!==types.length)fail('invalid scenario Energy types');
       const supply=own?[...o.energyPreview,...list(q.energyTail).map(energy)]:list(q.energySupply).map(energy);if(own&&supply.length!==o.energySupplyCount)fail('scenario Energy supply count mismatch');if(supply.some(t=>!types.includes(t)))fail('scenario Energy not in Zone types');
-      const b={id:who,deck:refs(ids(q.deck,o.deckCount,'deck'),'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:false,abilityUsed:{}};
+      const b={id:who,deck:refs(deck,'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:false,abilityUsed:{}};
       if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];state.sides[who]=b;
     }
     return state;
@@ -79,5 +148,5 @@
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
     return Object.freeze({options,step,summary,scenarioSnapshot:()=>clone(state)});
   }
-  return Object.freeze({observe,simulate});
+  return Object.freeze({observe,simulate,createKnowledge});
 });

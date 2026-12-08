@@ -25,4 +25,4 @@ node --test --test-concurrency=2 tests/v08119-energy-ui-and-cpu-safety.test.cjs 
 node --test tests/v07594-crown-zenith.test.cjs
 
 # Phase 2 offline planning sandbox.
-node --test tests/v08120-cpu-planning-foundation.test.cjs
+node --test tests/v08120-cpu-planning-foundation.test.cjs tests/v08121-cpu-reveal-knowledge.test.cjs
