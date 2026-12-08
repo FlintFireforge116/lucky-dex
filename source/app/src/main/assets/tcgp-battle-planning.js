@@ -505,10 +505,10 @@
   }
   // First shared static evaluator. Public board only; printed-cost readiness
   // is an estimate, not legalActions. No simulated opponent replies here.
-  function evaluatePosition(o){
-    if(!issued.has(o))fail('requires an issued observation');return scorePublicPosition(o);
+  function evaluatePosition(o,strategic=false){
+    if(!issued.has(o))fail('requires an issued observation');return scorePublicPosition(o,bool(strategic));
   }
-  function scorePublicPosition(o){
+  function scorePublicPosition(o,strategic=false){
     const code=Object.fromEntries(Object.entries(data.CLASSIC.ENERGY_CODE).map(([t,c])=>[c,t]));
     function slotValue(p,enemy,own){
       if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available={...p.energy};
@@ -520,8 +520,25 @@
       if(p.conditions.confusion)damage*=0.5;
       return {hp,energy:total,readiness,damage,setup:p.stack.length-1};
     }
-    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy,b),bench=b.bench.map(p=>slotValue(p,enemy,b));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3};}
-    const own=side(o.viewer),enemy=side(o.viewer==='player'?'opponent':'player'),total=x=>Object.values(x).reduce((a,n)=>a+n,0);return freeze({score:total(own)-total(enemy),own,enemy,approximate:true});
+    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy,b),bench=b.bench.map(p=>slotValue(p,enemy,b));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {active,bench,base:{prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3}};}
+    const enemySide=o.viewer==='player'?'opponent':'player',a=side(o.viewer),b=side(enemySide);
+    if(strategic){
+      // Bounded, symmetric heuristics: a prepared replacement is useful,
+      // but only the strongest reserve gets the bonus. Printed threats are
+      // estimates, never substitute for resolved engine damage or legality.
+      function add(who,info,foe,opposing){
+        const board=o.sides[who],enemy=o.sides[foe],active=board.active;
+        info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
+        info.base.boardSecurity=active&&!board.bench.length?-12:0;
+        const threatened=active&&info.active.hp>0&&opposing.active.damage>0&&directPrintedDamage(enemy.active,active)>=info.active.hp;
+        // Printed prize value is only an estimate; modifiers and prevention
+        // are resolved by the engine in simulated actions. Cap by prizes left.
+        const prizeRisk=threatened?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
+        info.base.knockoutExposure=threatened?-(12*prizeRisk+Math.min(6,info.active.energy)*3+(board.bench.length?0:12)):0;
+      }
+      add(o.viewer,a,enemySide,b);add(enemySide,b,o.viewer,a);
+    }
+    const own=a.base,enemy=b.base,total=x=>Object.values(x).reduce((a,n)=>a+n,0);return freeze({score:total(own)-total(enemy),own,enemy,approximate:true});
   }
   // A session owns its state; actions are selected by index from its own legal list.
   // No callbacks to live UI, reward system or existing CPU. Diagnostics remain
@@ -631,18 +648,18 @@
     }
     function positionKey(){if(memo.position===undefined){const snapshot={...state};delete snapshot.log;memo.position=JSON.stringify(snapshot);}return memo.position;}
     function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
-    function evaluate(viewer=observer){
+    function evaluate(viewer=observer,strategic=false){
       sideOf(viewer);if(state.phase==='finished')return freeze({score:state.winner===viewer?1000000:state.winner? -1000000:0,terminal:true,approximate:false});
       if(state.phase!=='battle')fail('resolve pending choices before evaluation');
-      return projectedScore(viewer);
+      return projectedScore(viewer,strategic);
     }
-    function projectedScore(viewer){
+    function projectedScore(viewer,strategic=false){
       // Synthetic state can acquire ordinary effect bookkeeping after a step.
       // Project only the fields needed for the static score; this is not a
       // relaxation of observe() or materialization's strict live boundary.
       function slot(p){return p?{cardId:p.cardId,damage:p.damage,energy:p.energy,specialEnergy:p.specialEnergy,stack:p.stack,conditions:p.conditions}:null;}
       const sides={};for(const who of SIDES){const b=state.sides[who];sides[who]={active:slot(b.active),bench:b.bench.map(slot),handCount:b.hand.length,deckCount:b.deck.length,prizes:Array(b.prizes.length).fill(null),prizesTaken:b.prizesTaken,gxAttackUsed:b.gxAttackUsed,vstarPowerUsed:b.vstarPowerUsed,sm11GxLocked:b.sm11GxLocked};}
-      return scorePublicPosition({viewer,sides});
+      return scorePublicPosition({viewer,sides},strategic);
     }
     // A KO may finish our attack but await the opponent's mandatory promotion
     // before the engine advances the turn. Value the immediate KO without
@@ -656,9 +673,9 @@
     }
     // Generalized boundary for alternating search: a clean KO ending the
     // current turn, with the other side's mandatory promotion still pending.
-    function turnPromotionBoundary(current,turn){
+    function turnPromotionBoundary(current,turn,strategic=false){
       if(state.phase!=='promote'||actor()===current||state.activeSide!==current||state.turnNumber!==start+turn||state.pendingAfterPromotion!=='endTurn'||state.promotionQueue?.length||state.pendingPrizeClaims?.length)return null;
-      return projectedScore(observer);
+      return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
     return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
@@ -885,9 +902,10 @@
   }
   function planAlternatingTurns(o,worlds,config,horizon,retain=null){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation'],'alternating search config');
     const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
+    const strategic=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
@@ -895,7 +913,7 @@
     list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and sufficient horizon sample budget');
     const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
     const key=a=>JSON.stringify(canonical(a)),enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
-    const roots=worlds.map(w=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate().score,done:false,boundary:false};});
+    const roots=worlds.map(w=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate(o.viewer,strategic).score,done:false,boundary:false};});
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
     const initialScore=aggregate(roots).mean;let stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     if(config.maxMs!==undefined)stats.timeCut=false;
@@ -929,14 +947,14 @@
               const pick=menus[j++].get(k);used++;stats.expanded++;stats.stageExpanded[stage]++;
               try{
                 const sim=w.sim.fork(),after=sim.step(pick.i);
-                if(after.phase==='finished'||after.phase==='battle'&&after.completedTurns===stage+1){ws.push({sim,score:sim.evaluate().score,done:true,boundary:false});continue;}
+                if(after.phase==='finished'||after.phase==='battle'&&after.completedTurns===stage+1){ws.push({sim,score:sim.evaluate(o.viewer,strategic).score,done:true,boundary:false});continue;}
                 // Hand the next actor their mandatory promotion, not the
                 // current actor. At the horizon value the KO but don't take
                 // a beyond-horizon choice; explicitly report the short boundary.
-                const b=sim.turnPromotionBoundary(actor,stage);
+                const b=sim.turnPromotionBoundary(actor,stage,strategic);
                 if(b){ws.push({sim,score:b.score,done:true,boundary:true});continue;}
                 if(after.actor!==actor||after.completedTurns>stage){stats.blocked++;failed=true;break;}
-                ws.push({sim,score:after.phase==='battle'?sim.evaluate().score:w.score,done:false,boundary:false});
+                ws.push({sim,score:after.phase==='battle'?sim.evaluate(o.viewer,strategic).score:w.score,done:false,boundary:false});
               }catch(_){stats.invalid++;failed=true;break;}
             }
             if(failed)continue;
@@ -1041,14 +1059,15 @@
   // blended with five-turn evaluations. Time checks are cooperative only.
   function planAdaptiveExpert(o,worlds,config={}){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware'],'adaptive expert config');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation'],'adaptive expert config');
     const reserveExtension=config.reserveExtension===undefined?false:bool(config.reserveExtension);
     const prioritizeActions=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
+    const strategicEvaluation=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
-    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware};
+    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware,strategicEvaluation};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
     const seeds=new Set(),menus=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return simulate(o,w.scenario,w.seed).options();});
     const rootCount=Math.max(...menus.map(m=>m.length)),first=menus[0][0],rootKey=shadowActionKey(first);
@@ -1209,7 +1228,7 @@
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true}});
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true,strategicEvaluation:true}});
   // The worker receives only an issued, visibility-filtered observation and the
   // CPU's own original deck. All hypothetical worlds remain in the search realm.
   function tacticalWork({observation:o,deck,next,difficulty,config}){
@@ -1257,7 +1276,7 @@
       try{keys(task,['observation','deck','next','difficulty','config'],'worker task');if(!issued.has(task.observation))fail('requires an issued observation');
         const deck=list(task.deck).map(card);if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,task.difficulty))fail('invalid worker tier');
         if(!Number.isInteger(task.next)||task.next<1||task.next>0xffffffff)fail('invalid worker seed');
-        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware'],'worker config');
+        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation'],'worker config');
         const config={};for(const [k,v] of Object.entries(task.config)){if(typeof v!=='boolean'&&(!Number.isSafeInteger(v)||v<1))fail('invalid worker config value');config[k]=v;}
         payload={observation:task.observation,deck,next:task.next,difficulty:task.difficulty,config};
       }catch(_){return Promise.resolve(failure('worker-invalid-task'));}

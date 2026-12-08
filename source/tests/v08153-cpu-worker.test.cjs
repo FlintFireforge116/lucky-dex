@@ -22,7 +22,7 @@ test('real dedicated worker imports all browser assets and reproduces Intermedia
  // Reuse the loaded worker for the actual live Expert configuration. A
  // deadline-limited search may legitimately return no complete plan.
  const e=fresh(),em=menu(e),expert=p.createTacticalSession(deck,42,'Expert'),b=heartbeats,answer=await expert.chooseAsync(e,em,0,w.search),r=expert.summary();
- assert.ok(heartbeats>b);assert.equal(r.attempted,1);assert.ok(r.expanded<=512);assert.ok(r.achievedTurns<=5);
+ assert.ok(heartbeats>b);assert.equal(r.attempted,1);assert.ok(r.expanded<=512);assert.equal(posted.task.config.strategicEvaluation,true);assert.ok(r.achievedTurns<=5);
  if(answer){assert.ok(em.includes(answer));assert.equal(r.selected,1);}else {assert.equal(r.selected,0);assert.ok(Object.keys(r.reasons).every(k=>['time-limit','no-complete-plan','unmapped'].includes(k)),JSON.stringify(r));}
  }
  finally{clearInterval(tick);w.close();}
