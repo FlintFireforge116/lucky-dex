@@ -286,14 +286,21 @@
   // synthetic and developer-only. Opponent policies must not inspect the full
   // scenario when tactical search is later introduced.
   function simulate(observation,scenario,seed){
-    let state=materialize(observation,scenario,seed),steps=0;const start=state.turnNumber;
+    const state=materialize(observation,scenario,seed);
+    return simulationSession(state,observation.viewer,state.turnNumber,0);
+  }
+  function simulationSession(initial,observer,start,initialSteps){
+    let state=initial,steps=initialSteps;
     function actor(){if(state.phase==='finished')return null;return state.phase==='effectChoice'?state.choiceSide:state.phase==='promote'?(state.promotionSide||state.activeSide):state.activeSide;}
     function options(){const side=actor();return side?clone(core.legalActions(clone(state),side)):[];}
     function step(index){if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');const next=clone(state),actions=core.legalActions(next,side);if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');core.applyAction(next,side,actions[index]);state=next;steps++;return summary();}
     function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
-    function evaluate(viewer=observation.viewer){
+    function evaluate(viewer=observer){
       sideOf(viewer);if(state.phase==='finished')return freeze({score:state.winner===viewer?1000000:state.winner? -1000000:0,terminal:true,approximate:false});
       if(state.phase!=='battle')fail('resolve pending choices before evaluation');
+      return projectedScore(viewer);
+    }
+    function projectedScore(viewer){
       // Synthetic state can acquire ordinary effect bookkeeping after a step.
       // Project only the fields needed for the static score; this is not a
       // relaxation of observe() or materialization's strict live boundary.
@@ -301,8 +308,61 @@
       const sides={};for(const who of SIDES){const b=state.sides[who];sides[who]={active:slot(b.active),bench:b.bench.map(slot),handCount:b.hand.length,deckCount:b.deck.length,prizes:Array(b.prizes.length).fill(null),prizesTaken:b.prizesTaken};}
       return scorePublicPosition({viewer,sides});
     }
+    // A KO may finish our attack but await the opponent's mandatory promotion
+    // before the engine advances the turn. Value the immediate KO without
+    // choosing their replacement. Other opponent choices remain unscored.
+    function promotionBoundary(){
+      if(state.phase!=='promote'||actor()===observer||state.activeSide!==observer||state.turnNumber!==start||state.pendingAfterPromotion!=='endTurn'||state.promotionQueue?.length||state.pendingPrizeClaims?.length)return null;
+      return projectedScore(observer);
+    }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state)});
+    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state),promotionBoundary,fork:()=>simulationSession(clone(state),observer,start,steps)});
   }
-  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition});
+  // Offline one-turn beam search on an explicitly sampled world. No opponent
+  // decision is executed (even a mandatory promotion); stop at that boundary.
+  // This is not yet a live policy: a deterministic hypothetical world can
+  // produce optimistic continuations after unknown draws/coin outcomes.
+  function planCurrentTurn(o,scenario,seed,config={}){
+    keys(config,['beamWidth','maxActions','maxNodes'],'current-turn search config');
+    const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
+    const width=bounded(config.beamWidth??6,1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??96,1,512,'node budget');
+    const root=simulate(o,scenario,seed),initialScore=root.evaluate().score;
+    const positionKey=sim=>{const state=sim.scenarioSnapshot();delete state.log;return JSON.stringify(state);};
+    // Including the synthetic RNG and choice progress prevents merging different
+    // chance branches or incomplete multi-pick effects. No live UIDs are used.
+    const seen=new Set([positionKey(root)]);let frontier=[{sim:root,path:[],score:initialScore}],best=null,expanded=0,duplicates=0,blocked=0,invalid=0,pruned=0,finished=0,boundaries=0;
+    const better=(a,b)=>a.score>b.score||(a.score===b.score&&a.path.length<b.path.length);
+    for(let level=0;level<depth&&frontier.length&&expanded<budget;level++){
+      const next=[];
+      for(const node of frontier){
+        if(expanded>=budget)break;
+        const here=node.sim.summary();if(here.actor!==o.viewer||here.completedTurns!==0)continue;
+        let actions;try{actions=node.sim.options();}catch(e){invalid++;continue;}
+        // Try terminating actions before optional setup so the search has a
+        // complete baseline even when the branch budget is small.
+        const order=actions.map((a,i)=>({a,i})).sort((x,y)=>priority(x.a)-priority(y.a)||x.i-y.i);
+        for(const {a,i} of order){
+          if(expanded>=budget)break;expanded++;
+          try{
+            const sim=node.sim.fork(),after=sim.step(i),path=[...node.path,{actor:here.actor,turn:here.turnNumber,action:a,index:i}];
+            if(after.phase==='finished'||after.completedTurns>=1&&after.phase==='battle'){
+              const candidate={path,score:sim.evaluate().score,summary:after};finished++;if(!best||better(candidate,best))best=candidate;continue;
+            }
+            if(after.actor!==o.viewer||after.completedTurns!==0){
+              blocked++;const boundary=sim.promotionBoundary();if(boundary){const candidate={path,score:boundary.score,summary:after,boundary:'opponent-promotion'};boundaries++;if(!best||better(candidate,best))best=candidate;}continue;
+            }
+            const key=positionKey(sim);if(seen.has(key)){duplicates++;continue;}seen.add(key);
+            // Pending choices are not positions we can evaluate yet. Keep
+            // their last evaluated score until our mandatory picks resolve.
+            const score=after.phase==='battle'?sim.evaluate().score:node.score;
+            next.push({sim,path,score});
+          }catch(e){invalid++;}
+        }
+      }
+      next.sort((a,b)=>b.score-a.score||a.path.length-b.path.length);pruned+=Math.max(0,next.length-width);frontier=next.slice(0,width);
+    }
+    function priority(a){return a.type==='endTurn'?0:a.type==='attack'?1:2;}
+    return freeze({status:best?(best.boundary?'boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon:1,initialScore,best:best?{...best,improvement:best.score-initialScore}:null,stats:{expanded,duplicates,blocked,invalid,pruned,finished,boundaries,nodeBudget:budget,beamWidth:width,maxActions:depth},approximate:true,offlineOnly:true});
+  }
+  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn});
 });
