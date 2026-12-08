@@ -159,6 +159,61 @@
     }
     return state;
   }
+  // Offline determinization. Inputs are candidate DECK LISTS, never a hidden
+  // zone/order from a live match. Own list may be the CPU's original deck list;
+  // enemy lists must come from public priors, not the actual player deck.
+  // Strict multiset conservation intentionally rejects generated/transferred
+  // physical cards and other unclassified provenance rather than guessing.
+  function sampleScenario(o,prior,seed){
+    if(!issued.has(o))fail('requires an issued observation');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    keys(prior,['ownDeck','opponentHypotheses'],'scenario prior');
+    const hypotheses=list(prior.opponentHypotheses);
+    if(!hypotheses.length||hypotheses.length>256)fail('requires 1–256 opponent hypotheses');
+    let rng=seed>>>0;
+    function random(){rng=(rng+0x6D2B79F5)>>>0;let t=Math.imul(rng^(rng>>>15),rng|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}
+    function shuffle(xs){const out=[...xs];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+    function legalList(xs){const deck=list(xs).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid Classic candidate deck');return deck;}
+    function visible(who){
+      const b=o.sides[who],cards=[];
+      function ref(r){if(!r)return;if(r.zoneGenerated||r.ownerSide&&r.ownerSide!==who)fail('unsupported physical card provenance');cards.push(r.cardId);}
+      for(const p of [b.active,...b.bench])if(p){if(!p.stack.length||p.stack[p.stack.length-1]!==p.cardId)fail('unsupported Pokémon stack');cards.push(...p.stack);for(const r of [...p.specialEnergy,p.tool,...p.extraTools,...p.temporaryTrainers])ref(r);}
+      for(const r of [...b.discard,...b.lostZone,...b.prizes])ref(r);
+      if(who===o.viewer)for(const r of b.hand)ref(r);
+      return cards;
+    }
+    function reserve(who,deck,publicCards){
+      const b=o.sides[who],own=who===o.viewer,k=o.knowledge?.sides[who],knownHand=own?[]:Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),topDeck=[...(k?.topDeck||[])],hiddenPrizes=b.prizes.filter(r=>r===null).length;
+      const rest=[...deck];for(const id of [...publicCards,...knownHand,...topDeck]){const i=rest.indexOf(id);if(i<0)return null;rest.splice(i,1);}
+      const handUnknown=own?0:b.handCount-knownHand.length,deckUnknown=b.deckCount-topDeck.length;
+      if(handUnknown<0||deckUnknown<0||rest.length!==handUnknown+deckUnknown+hiddenPrizes)return null;
+      return {rest,knownHand,topDeck,handUnknown,deckUnknown,hiddenPrizes};
+    }
+    const own=o.viewer,enemy=own==='player'?'opponent':'player',ownVisible=visible(own),enemyVisible=visible(enemy);
+    const ours=reserve(own,legalList(prior.ownDeck),ownVisible);
+    if(!ours)fail('own deck hypothesis contradicts observed cards or zone counts');
+    let total=0;const compatible=[];
+    for(const h of hypotheses){keys(h,['deck','energyTypes','weight'],'opponent hypothesis');const deck=legalList(h.deck),types=list(h.energyTypes).map(energy),weight=h.weight===undefined?1:h.weight;
+      if(!types.length||types.length>8||new Set(types).size!==types.length)fail('invalid hypothesis Energy types');
+      if(!Number.isSafeInteger(weight)||weight<1||weight>1000000)fail('invalid hypothesis weight');
+      const r=reserve(enemy,deck,enemyVisible);if(r){total+=weight;compatible.push({r,types,weight});}
+    }
+    if(!compatible.length)fail('no opponent hypothesis matches observation');
+    let roll=random()*total,selected=compatible[compatible.length-1];for(const h of compatible){roll-=h.weight;if(roll<0){selected=h;break;}}
+    function zones(r,ownSide){const pool=shuffle(r.rest),hand=ownSide?null:shuffle([...r.knownHand,...pool.splice(0,r.handUnknown)]),deck=[...r.topDeck,...pool.splice(0,r.deckUnknown)],prizes=pool;
+      return ownSide?{deck,prizes}:{hand,deck,prizes};}
+    function energyTail(types,n){return Array.from({length:n},()=>types[Math.floor(random()*types.length)]);}
+    const b=o.sides[own],e=o.sides[enemy],q={};q[own]={...zones(ours,true),energyTail:energyTail(b.energyTypes,b.energySupplyCount-b.energyPreview.length)};
+    // Opponent Zone choices are explicit prior assumptions, not observations.
+    // Estimate remaining supply using turns taken; extra draws/returns are not
+    // inferred. The unknown tail uses independent type samples (not an exact
+    // reconstruction of the original balanced 240-card queue).
+    q[enemy]={...zones(selected.r,false),energyTypes:[...selected.types],energyType:selected.types[Math.floor(random()*selected.types.length)],energySupply:energyTail(selected.types,Math.max(0,240-e.turnCount))};
+    // Reuse the strict materializer as a final compatibility check. This also
+    // detects any inconsistent remembered own hand, before returning a scenario.
+    materialize(o,q,seed);
+    return freeze(q);
+  }
   // A session owns its state; actions are selected by index from its own legal list.
   // No callbacks to live UI, reward system or existing CPU. Diagnostics remain
   // synthetic and developer-only. Opponent policies must not inspect the full
@@ -172,5 +227,5 @@
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
     return Object.freeze({options,step,summary,scenarioSnapshot:()=>clone(state)});
   }
-  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation});
+  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario});
 });

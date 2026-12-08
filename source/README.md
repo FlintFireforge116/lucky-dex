@@ -1,6 +1,6 @@
 # LuckyDex source - current development entry point
 
-**Active plan (7 December 2026):** [Post-integration development roadmap](docs/LUCKYDEX_ACTIVE_ROADMAP.md). Read it first, then [Master rules](docs/LUCKYDEX_MASTER_RULES.txt). Current source baseline v0.69.1122; historical release notes below are not the current plan. The roadmap is the single active development schedule; update its progress ledger each release until complete.
+**Active plan (7 December 2026):** [Post-integration development roadmap](docs/LUCKYDEX_ACTIVE_ROADMAP.md). Read it first, then [Master rules](docs/LUCKYDEX_MASTER_RULES.txt). Current source baseline v0.69.1123; historical release notes below are not the current plan. The roadmap is the single active development schedule; update its progress ledger each release until complete.
 
 ---
 
