@@ -1,0 +1,626 @@
+[
+  {
+    "type": "Fairy",
+    "seed": 123,
+    "candidates": [
+      {
+        "cards": [
+          "xy10-83",
+          "xy10-69",
+          "xy10-83",
+          "xy10-69",
+          "xy10-83",
+          "xy10-69",
+          "base1-96",
+          "base1-96",
+          "xy10-83",
+          "xyp-XY103",
+          "xyp-XY104",
+          "xyp-XY103",
+          "xyp-XY104",
+          "sm10-130",
+          "sm10-130",
+          "xy10-91",
+          "xy10-91",
+          "xyp-XY105",
+          "xyp-XY105",
+          "sv5-161",
+          "sv5-161",
+          "hgss1-97",
+          "sm7-148",
+          "sv4-173",
+          "xyp-XY33",
+          "me1-121",
+          "xy10-111",
+          "sv6-156",
+          "neo4-105",
+          "swsh1-163"
+        ],
+        "energyTypes": [
+          "Fairy"
+        ],
+        "focusCardId": "xy10-69",
+        "archetypeKey": "m-altaria-ex-xy10-69",
+        "old": 138,
+        "new": 191,
+        "strategic": {
+          "score": 53,
+          "components": {
+            "opening": 11,
+            "earlyAttack": 10,
+            "reserve": 8,
+            "pressure": 7,
+            "prizeDurability": 5,
+            "setup": 12
+          },
+          "earlyAttackSlots": 2,
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.95,
+            "basic": 2,
+            "evolved": 2,
+            "earlySlots": 6,
+            "reliableEarlySlots": 6
+          },
+          "approximate": true
+        }
+      },
+      {
+        "cards": [
+          "sm115-41",
+          "sm115-42",
+          "sm115-41",
+          "sm115-42",
+          "sm115-41",
+          "sm115-42",
+          "sm115-41",
+          "xyp-XY103",
+          "xyp-XY104",
+          "xyp-XY103",
+          "xyp-XY104",
+          "sm10-130",
+          "sm10-130",
+          "xyp-XY105",
+          "xyp-XY105",
+          "hgss1-97",
+          "sm7-148",
+          "base1-91",
+          "swsh1-163",
+          "sv4-173",
+          "sv9-146",
+          "me1-121",
+          "col1-83",
+          "ex6-101",
+          "sm3-128",
+          "swsh10-154",
+          "sv8-186",
+          "sm11-209",
+          "sv6-156",
+          "xyp-XY203"
+        ],
+        "energyTypes": [
+          "Fairy"
+        ],
+        "focusCardId": "sm115-42",
+        "archetypeKey": "wigglytuff-gx-sm115-42",
+        "old": 138,
+        "new": 197,
+        "strategic": {
+          "score": 59,
+          "components": {
+            "opening": 11,
+            "earlyAttack": 15,
+            "reserve": 8,
+            "pressure": 7,
+            "prizeDurability": 5,
+            "setup": 13
+          },
+          "earlyAttackSlots": 6,
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 3.3,
+            "basic": 2,
+            "evolved": 2,
+            "earlySlots": 6,
+            "reliableEarlySlots": 6
+          },
+          "approximate": true
+        }
+      },
+      {
+        "cards": [
+          "sm10-130",
+          "sm10-130",
+          "sm10-130",
+          "sm10-130",
+          "xyp-XY103",
+          "xyp-XY104",
+          "xyp-XY103",
+          "xyp-XY104",
+          "sm6-90",
+          "sm6-90",
+          "xyp-XY105",
+          "xyp-XY105",
+          "sv3-194",
+          "sv9-146",
+          "sm7-148",
+          "base1-91",
+          "sm1-123",
+          "swsh1-163",
+          "me1-121",
+          "swsh3-159",
+          "sv3-186",
+          "sv8-186",
+          "ex7-84",
+          "ex6-101",
+          "sm11-209",
+          "sm3-128",
+          "xyp-XY176",
+          "ex8-86",
+          "me2pt5-195",
+          "base1-88"
+        ],
+        "energyTypes": [
+          "Fairy"
+        ],
+        "focusCardId": "sm10-130",
+        "archetypeKey": "gardevoir-sylveon-gx-sm10-130",
+        "old": 150,
+        "new": 210,
+        "strategic": {
+          "score": 60,
+          "components": {
+            "opening": 11,
+            "earlyAttack": 10,
+            "reserve": 8,
+            "pressure": 13,
+            "prizeDurability": 5,
+            "setup": 13
+          },
+          "earlyAttackSlots": 2,
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 3.35,
+            "basic": 2,
+            "evolved": 2,
+            "earlySlots": 7,
+            "reliableEarlySlots": 5
+          },
+          "approximate": true
+        }
+      }
+    ],
+    "oldChoice": "sm10-130",
+    "newChoice": "sm10-130",
+    "oldScore": 150,
+    "newScore": 210,
+    "oldStrategic": 60,
+    "newStrategic": 60,
+    "changed": false
+  },
+  {
+    "type": "Psychic",
+    "seed": 136,
+    "candidates": [
+      {
+        "cards": [
+          "sv3-83",
+          "sv3-84",
+          "me2pt5-82",
+          "sv3-83",
+          "sv3-84",
+          "me2pt5-82",
+          "sv3-83",
+          "me2pt5-82",
+          "sv3-83",
+          "swsh6-65",
+          "me6-47",
+          "swsh6-65",
+          "me6-47",
+          "ex11-106",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "swsh6-65",
+          "swsh6-140",
+          "sv3-194",
+          "ex16-79",
+          "swsh6-140",
+          "swsh35-66",
+          "me3-110",
+          "me2-94",
+          "me2pt5-193",
+          "swsh35-66",
+          "sm7-148",
+          "ex16-79"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "focusCardId": "me2pt5-82",
+        "archetypeKey": "togekiss-me2pt5-82",
+        "old": 150,
+        "new": 207,
+        "strategic": {
+          "score": 57,
+          "components": {
+            "opening": 10,
+            "earlyAttack": 15,
+            "reserve": 8,
+            "pressure": 10,
+            "prizeDurability": 6,
+            "setup": 8
+          },
+          "earlyAttackSlots": 7,
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 1.65,
+            "basic": 2,
+            "evolved": 1,
+            "earlySlots": 4,
+            "reliableEarlySlots": 4
+          },
+          "approximate": true
+        }
+      },
+      {
+        "cards": [
+          "swsh35-16",
+          "swsh35-76",
+          "swsh35-16",
+          "swsh35-76",
+          "swsh35-16",
+          "swsh35-76",
+          "swsh35-16",
+          "swsh6-65",
+          "me6-47",
+          "swsh6-65",
+          "me6-47",
+          "sm11-71",
+          "sm11-71",
+          "ex11-106",
+          "swsh6-140",
+          "ex16-79",
+          "swsh6-140",
+          "me2-94",
+          "sv3-194",
+          "swsh35-66",
+          "me3-110",
+          "me2-94",
+          "sm7-148",
+          "swsh35-66",
+          "ex16-79",
+          "base1-91",
+          "me1-121",
+          "swsh6-130",
+          "rsv10pt5-164",
+          "ecard3-130"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "focusCardId": "swsh35-76",
+        "archetypeKey": "gardevoir-vmax-swsh35-76",
+        "old": 150,
+        "new": 212,
+        "strategic": {
+          "score": 62,
+          "components": {
+            "opening": 11,
+            "earlyAttack": 15,
+            "reserve": 8,
+            "pressure": 10,
+            "prizeDurability": 7,
+            "setup": 11
+          },
+          "earlyAttackSlots": 6,
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.65,
+            "basic": 2,
+            "evolved": 2,
+            "earlySlots": 5,
+            "reliableEarlySlots": 5
+          },
+          "approximate": true
+        }
+      },
+      {
+        "cards": [
+          "me55-157",
+          "me55-157",
+          "me55-157",
+          "me55-157",
+          "swsh6-65",
+          "me6-47",
+          "swsh6-65",
+          "me6-47",
+          "sm11-71",
+          "sm11-71",
+          "swsh6-140",
+          "ex16-79",
+          "swsh6-140",
+          "sv3-194",
+          "me2-94",
+          "swsh35-66",
+          "ex16-79",
+          "me3-110",
+          "me2-94",
+          "sv4-173",
+          "me1-121",
+          "sm11-186",
+          "swsh35-66",
+          "sm11-191",
+          "swsh3-159",
+          "sm11-209",
+          "ecard3-130",
+          "me1-128",
+          "sm3-128",
+          "ecard2-132"
+        ],
+        "energyTypes": [
+          "Psychic"
+        ],
+        "focusCardId": "me55-157",
+        "archetypeKey": "mewtwo-ex-me55-157",
+        "old": 150,
+        "new": 202,
+        "strategic": {
+          "score": 52,
+          "components": {
+            "opening": 11,
+            "earlyAttack": 10,
+            "reserve": 8,
+            "pressure": 5,
+            "prizeDurability": 6,
+            "setup": 12
+          },
+          "earlyAttackSlots": 2,
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.35,
+            "basic": 3,
+            "evolved": 1,
+            "earlySlots": 6,
+            "reliableEarlySlots": 5
+          },
+          "approximate": true
+        }
+      }
+    ],
+    "oldChoice": "swsh35-76",
+    "newChoice": "me2pt5-82",
+    "oldScore": 150,
+    "newScore": 207,
+    "oldStrategic": 62,
+    "newStrategic": 57,
+    "changed": true
+  },
+  {
+    "type": "Fighting",
+    "seed": 138,
+    "candidates": [
+      {
+        "cards": [
+          "swsh4-98",
+          "swsh4-99",
+          "swsh4-98",
+          "swsh4-99",
+          "swsh4-98",
+          "swsh4-99",
+          "me1-82",
+          "sv2-122",
+          "sv4-104",
+          "sm6-109",
+          "sm6-109",
+          "base1-71",
+          "base1-71",
+          "swsh4-98",
+          "sm11-116",
+          "mep-12",
+          "sm11-116",
+          "mep-12",
+          "ex11-104",
+          "xy10-115",
+          "xy10-115",
+          "base1-76",
+          "base1-76",
+          "me1-116",
+          "sm7-148",
+          "me1-116",
+          "sm10-179",
+          "swsh10-144",
+          "sv2-180",
+          "sm10-179"
+        ],
+        "energyTypes": [
+          "Fighting"
+        ],
+        "focusCardId": "swsh4-99",
+        "archetypeKey": "coalossal-vmax-swsh4-99",
+        "old": 138,
+        "new": 197,
+        "strategic": {
+          "score": 59,
+          "components": {
+            "opening": 10,
+            "earlyAttack": 10,
+            "reserve": 8,
+            "pressure": 15,
+            "prizeDurability": 5,
+            "setup": 11
+          },
+          "earlyAttackSlots": 2,
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 1.65,
+            "basic": 3.3,
+            "evolved": 1.3,
+            "earlySlots": 6,
+            "reliableEarlySlots": 6
+          },
+          "approximate": true
+        }
+      },
+      {
+        "cards": [
+          "me5-46",
+          "bw5-57",
+          "me5-46",
+          "bw5-57",
+          "me5-46",
+          "bw5-57",
+          "me1-82",
+          "sv2-122",
+          "sv4-104",
+          "sm6-109",
+          "sm6-109",
+          "base1-71",
+          "base1-71",
+          "me5-46",
+          "sm11-116",
+          "mep-12",
+          "sm11-116",
+          "mep-12",
+          "ex11-104",
+          "xy10-115",
+          "xy10-115",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "me1-116",
+          "sm7-148",
+          "me1-116",
+          "sm10-179",
+          "swsh10-144"
+        ],
+        "energyTypes": [
+          "Fighting"
+        ],
+        "focusCardId": "bw5-57",
+        "archetypeKey": "excadrill-bw5-57",
+        "old": 138,
+        "new": 190,
+        "strategic": {
+          "score": 52,
+          "components": {
+            "opening": 10,
+            "earlyAttack": 10,
+            "reserve": 8,
+            "pressure": 10,
+            "prizeDurability": 5,
+            "setup": 9
+          },
+          "earlyAttackSlots": 2,
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 0.65,
+            "basic": 3.3,
+            "evolved": 1.3,
+            "earlySlots": 5,
+            "reliableEarlySlots": 5
+          },
+          "approximate": true
+        }
+      },
+      {
+        "cards": [
+          "base3-62",
+          "base3-50",
+          "ecard3-14",
+          "base3-62",
+          "base3-50",
+          "ecard3-14",
+          "base3-62",
+          "base3-62",
+          "ex13-86",
+          "sm11-116",
+          "mep-12",
+          "sm11-116",
+          "mep-12",
+          "sm10-82",
+          "sm10-82",
+          "ex11-104",
+          "xy10-115",
+          "xy10-115",
+          "sm10-82",
+          "sm10-82",
+          "sm11-116",
+          "me1-116",
+          "sm10-179",
+          "sm7-148",
+          "swsh10-144",
+          "me1-116",
+          "sm10-179",
+          "sv4-173",
+          "me1-121",
+          "base5-76"
+        ],
+        "energyTypes": [
+          "Fighting"
+        ],
+        "focusCardId": "ecard3-14",
+        "archetypeKey": "kabutops-ecard3-14",
+        "old": -22,
+        "new": 42,
+        "strategic": {
+          "score": 64,
+          "components": {
+            "opening": 10,
+            "earlyAttack": 15,
+            "reserve": 8,
+            "pressure": 18,
+            "prizeDurability": 5,
+            "setup": 8
+          },
+          "earlyAttackSlots": 7,
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 1.65,
+            "basic": 2,
+            "evolved": 1,
+            "earlySlots": 4,
+            "reliableEarlySlots": 4
+          },
+          "approximate": true
+        }
+      }
+    ],
+    "oldChoice": "swsh4-99",
+    "newChoice": "swsh4-99",
+    "oldScore": 138,
+    "newScore": 197,
+    "oldStrategic": 59,
+    "newStrategic": 59,
+    "changed": false
+  }
+]

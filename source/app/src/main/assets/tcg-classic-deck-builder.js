@@ -324,6 +324,42 @@ function openingBoardProfile(cards){
  const oneBasic=total?basics*choose(n-basics,draw-1)/total:0;
  return {basicSlots:basics,naturalTwoBasicChance:total?Math.max(0,1-noBasic-oneBasic):0};
 }
+// Candidate-level strategic evidence. Reuses the actual builder's opening,
+// evolution and target-aware Trainer setup helpers; no imagined live board.
+// Bounded positive estimates: unsupported complex strategies get no bonus,
+// never a new legality failure. Same-family duplicate attackers can be reserves.
+function competitivePlanProfile(cards,types){
+ const pokemon=cards.filter(c=>c.kind==='pokemon'),pool=cards.filter(c=>c.kind==='pokemon'||isEvolutionFossil(c)),energy=new Set(types);
+ const opening=openingBoardProfile(cards),setup=deckSetupProfile(cards);
+ const ordinary=c=>!c.pokemonVUnion&&!c.legendCall&&!c.evolvesFrom?.includes('LEGEND')&&!(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement');
+ const ordinaryAttack=a=>!a.gxAttack&&!a.vstarPower&&!/\bGX\b/i.test(a.name||'')&&a.implemented!==false;
+ const payable=a=>[...String(a.cost||'')].every(k=>k==='C'||(!!CODE_TO_TYPE[k]&&energy.has(CODE_TO_TYPE[k])));
+ const direct=a=>ordinaryAttack(a)&&(!a.effect||a.effect.type==='noop')&&payable(a)&&Number(a.damage)>=20;
+ const supported=c=>{const m=synergy.metadata(c);return !m.requiredPartnerNames.length&&!m.requiredTrainerNames.length&&!m.requiredTeams.length&&!m.requiresTools.length;};
+ const early=pokemon.filter(c=>ordinary(c)&&c.stage==='Basic'&&supported(c)&&(earlyBackupAttack(c,types)||c.attacks?.some(a=>direct(a)&&String(a.cost||'').length<=2)));
+ const unique=[...new Map(pokemon.map(c=>[c.id,c])).values()];
+ let pressure=0,prizeDurability=0;
+ for(const c of unique){
+  if(!ordinary(c)||!['Basic','Stage 1','Stage 2'].includes(c.stage))continue;
+  if(!supported(c))continue;
+  const line=familyLine(c,pool);
+  if(!line.length||!openingBasic(line[0])||line.some(x=>x.kind!=='pokemon'||!ordinary(x)))continue;
+  for(const a of c.attacks||[]){
+   if(!direct(a))continue;
+   const cost=String(a.cost||'');
+   const damage=Math.min(180,Math.max(0,Number(a.damage)||0));
+   if(damage<20)continue;
+   // Energy/turns are only a printed setup estimate; acceleration, Special
+   // Energy, evolution shortcuts and conditional damage are not presumed.
+   pressure=Math.max(pressure,damage/(Math.max(1,cost.length)+0.75*(line.length-1)));
+   if(line.length===1&&cost.length<=2)prizeDurability=Math.max(prizeDurability,Math.min(120,Number(c.hp||0)/classic.prizeValue(c)));
+  }
+ }
+ const components={opening:Math.round(18*opening.naturalTwoBasicChance),earlyAttack:Math.min(3,early.length)*5,
+  reserve:early.length>=2?8:0,pressure:Math.min(20,Math.round(pressure/3)),
+  prizeDurability:Math.round(prizeDurability/15),setup:Math.min(16,Math.round(setup.draw*2+setup.basic*2+setup.evolved))};
+ return {score:Object.values(components).reduce((a,b)=>a+b,0),components,earlyAttackSlots:early.length,opening,setup,approximate:true};
+}
 function standaloneScore(card){
  if(card?.kind!=='pokemon'||card.stage!=='Basic')return -Infinity;
  const attacks=card.attacks||[];
@@ -2847,5 +2883,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,archetypeKey,selectionReport,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,archetypeKey,selectionReport,competitivePlanProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

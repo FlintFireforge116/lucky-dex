@@ -7,17 +7,18 @@
   typeof module==='object'&&module.exports?require('./tcgp-battle-core.js'):root.LuckyDexTCGPBattleCore,
   typeof module==='object'&&module.exports?require('./tcgp-battle-ai.js'):root.LuckyDexTCGPBattleAI,
   typeof module==='object'&&module.exports?require('./tcgp-battle-data.js'):root.LuckyDexTCGPBattleData,
-  typeof module==='object'&&module.exports?require('./tcg-classic-battle-data.js'):root.LuckyDexClassicTCGBattleData);
+  typeof module==='object'&&module.exports?require('./tcg-classic-battle-data.js'):root.LuckyDexClassicTCGBattleData,
+  typeof module==='object'&&module.exports?require('./tcg-classic-deck-builder.js'):root.LuckyDexClassicTCGDeckBuilder);
  if(typeof module==='object'&&module.exports)module.exports=api;
  else root.LuckyDexDeckOptimizer=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(synergy,core,ai,data,classicData){
+})(typeof globalThis!=='undefined'?globalThis:this,function(synergy,core,ai,data,classicData,classicBuilder){
 'use strict';
 const sleep=()=>new Promise(resolve=>setTimeout(resolve,0));
 const testedProfiles=new Map(); // in-memory only; never sent to or stored in the user profile
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const toCard=(ids,format)=>(ids||[]).map(id=>(format==='classic'?classicData:data).cardById(id)).filter(Boolean);
 const number=(v,fallback=0)=>Number.isFinite(Number(v))?Number(v):fallback;
-function evaluate(candidate,theme='any',format='pocket'){
+function evaluate(candidate,theme='any',format='pocket',style){
  const cards=toCard(candidate?.cards,format),mons=cards.filter(c=>c.kind==='pokemon'),trainers=cards.filter(c=>c.kind==='trainer');
  const plan=synergy.report(cards,candidate?.energyTypes||[],theme);
  const ctx=synergy.context(mons,candidate?.energyTypes||[],theme);
@@ -42,7 +43,10 @@ function evaluate(candidate,theme='any',format='pocket'){
  // justify it through attack effectiveness, but arbitrary splashes cannot.
  const energyDilution=Math.max(0,(candidate?.energyTypes||[]).length-1)*24;
  const score=consistency+themeScore+tempo-Math.max(0,orphan)*80-dead*55-(basics<2?40:0)-(trainers.length<3?15:0)-energyDilution;
- return {score:Math.round(score),themeScore,consistency,tempo,dead,orphan,plan};
+ // Competitive comparison only. Random and Pocket retain their previous
+ // selection behaviour, and ordinary single-deck builds are untouched.
+ const strategic=format==='classic'&&style==='competitive'&&classicBuilder?.competitivePlanProfile?classicBuilder.competitivePlanProfile(cards,candidate?.energyTypes||[]):null;
+ return {score:Math.round(score)+(strategic?.score||0),themeScore,consistency,tempo,dead,orphan,plan,...(strategic?{strategic}: {})};
 }
 function winnerScore(state){
  if(state.winner==='player')return 1;if(state.winner==='opponent')return 0;if(state.winner==='draw')return .5;
@@ -106,7 +110,7 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
   if(isCancelled())return null;
   if(i>0&&Date.now()>=deadline)break;
   const variant=await build(rows,{...options,randomSeed:(seed+Math.imul(i+1,7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
-  if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format)});}}
+  if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style)});}}
   onProgress({stage:'candidates',completed:i+1,total:count,valid:variants.length});
   await sleep();
  }
