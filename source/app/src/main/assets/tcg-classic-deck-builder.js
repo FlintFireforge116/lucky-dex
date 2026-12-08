@@ -372,6 +372,7 @@ function pokemonScore(card,pool){const line=familyLine(card,pool);return Number(
 function typeCompatible(card,types){if(!types?.length)return true;const needs=attackTypes(card);return !needs.length||needs.every(type=>types.includes(type));}
 // Mix the seed before the first draw. A small sequential seed must not
 // always pick the first candidate (the old xorshift did exactly that).
+function distinctRandomBand(ranked,key,limit){const seen=new Set(),out=[];for(const item of ranked){const k=key(item);if(seen.has(k))continue;seen.add(k);out.push(item);if(out.length>=limit)break;}return out;}
 function rng(seed){let x=(Number(seed)||0x6d2b79f5)>>>0;return()=>{x=(x+0x6d2b79f5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};}
 function archetypeKey(card){return norm(`${card?.name||'pokemon'}-${card?.id||''}`);}
 function completeLineFor(featured,candidates,pool,eligibleEndpoint=()=>true){
@@ -1119,6 +1120,9 @@ function buildDeckInternal(rows,options={},attempt={}){
  // varied consistency package. Keep focused, saved, random and narrow decks
  // on their established composition paths. A compact retry is internal and
  // uses the same seed/core; it never removes an existing or essential card.
+ // Broad unrestricted Random builds explore families and useful Trainer names,
+ // rather than giving each artwork/reprint a separate lottery ticket.
+ const variedRandomSupport=adaptiveSupport&&scope.length>=20&&style==='random'&&!focus&&!existing.length&&theme==='any'&&rarityFocus==='any';
  const variedTrainerPlan=adaptiveSupport&&style==='competitive'&&!focus&&!existing.length&&requestedEnergy.length===1;
  const compactTrainerCore=variedTrainerPlan&&options._compactTrainerCore===true;
  const distinctTrainerGoal=6;
@@ -1821,10 +1825,12 @@ function buildDeckInternal(rows,options={},attempt={}){
    const line=familyLine(c,evolutionPool),family=line.length?line:[c];if(!themeLineAllowed(family))return false;const needed=[...new Set([...neededTypes(),...familyEssentialTypes(family)])],special=specialCosts([...cards.map(classic.cardById).filter(Boolean),...family]);
    return (options._allowSecondType===true&&!requestedEnergy.length?needed.length<=2:needed.every(t=>plannedEnergy.includes(t)))&&family.every(member=>conditionalAttackUseful(member,plannedEnergy))&&Object.entries(special).every(([sym,n])=>!n||allowedInSetPool(classic.cardById(SPECIAL_COST_CARDS[sym]),scope)&&Number(owned.get(SPECIAL_COST_CARDS[sym])||0)>=n);
  };
- const chooseCandidate=candidates=>{
+ const chooseCandidate=(candidates,named=false)=>{
    if(!candidates.length)return null;
    if(style==='random'){
-     const band=candidates.slice(0,Math.min(6,candidates.length));
+     // Only the generic support lottery widens. Explicit named partners,
+     // themed/focused builds and narrow inventories keep their old path.
+     const band=variedRandomSupport&&!named?distinctRandomBand(candidates,c=>classicCardName(familyRoot(c,evolutionPool)),24):candidates.slice(0,Math.min(6,candidates.length));
      return band[Math.floor(random()*band.length)]||band[0];
    }
    return candidates[0];
@@ -1987,7 +1993,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    const namedEffects=[...(main.attacks||[]),...(main.abilities||[])].map(x=>String(x.text||'')).join(' ').toLowerCase();
    const namedPartners=endpoints.filter(c=>c.id!==main.id&&c.stage!=='Basic'&&
       namedEffects.includes(c.name.toLowerCase())&&familyLine(c,evolutionPool).length>=2&&canFitEnergy(c));
-   const partner=chooseCandidate(namedPartners.length?namedPartners:partnerCandidates);
+   const partner=chooseCandidate(namedPartners.length?namedPartners:partnerCandidates,!!namedPartners.length);
    if(partner)addLine(familyLine(partner,evolutionPool),(namedPartners.length||compactTrainerCore)?1:2);
  }
  // Printed in-play partner effects are optional support plans. A Water
@@ -2546,6 +2552,15 @@ function buildDeckInternal(rows,options={},attempt={}){
        .filter(x=>Number.isFinite(x.score)).sort((a,b)=>b.score-a.score||a.card.id.localeCompare(b.card.id));
      if(!ranked.length)break;
      let choice=ranked[0].card;
+     if(variedRandomSupport){
+       // Preserve marginal role/setup rewards and only explore a bounded
+       // score neighbourhood. A reprint of a Trainer cannot buy more odds.
+       const eligible=ranked.filter(x=>x.score>=ranked[0].score-24);
+       const early=eligible.filter(({card})=>card.kind==='trainer'&&Math.max(setupFor(card).draw,setupFor(card).basic)>=.65);
+       const choices=marginalSetup.reliableEarlySlots<2&&early.length?early:eligible;
+       const band=distinctRandomBand(choices,x=>classicCardName(x.card.name),16);
+       if(band.length)choice=band[Math.floor(random()*band.length)].card;
+     }
      if(variedTrainerPlan){
        const names=distinctUsefulTrainers(cards),deficit=distinctTrainerGoal-names.size;
        if(deficit>0&&(compactTrainerCore||30-cards.length<=deficit+1)){
@@ -2883,5 +2898,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,archetypeKey,selectionReport,competitivePlanProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,archetypeKey,selectionReport,distinctRandomBand,competitivePlanProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

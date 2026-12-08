@@ -853,6 +853,10 @@
  });
  function trainerScore(card,ctx){
   if(!card||card.kind!=='trainer')return -Infinity;
+  // Mega Signal's executable search filter accepts modern Mega Evolution
+  // Pokémon ex, never XY M-EX or ordinary ex. This is a deck usefulness
+  // assessment, not a manual deck legality restriction.
+  if(card.effect?.type==='searchChosen'&&card.effect.filter?.kind==='pokemon'&&card.effect.filter.megaEvolutionEx===true&&!ctx.pokemon.some(p=>p.megaEvolutionEx===true))return -Infinity;
   const owner=ownerRequirement(card);if(owner&&!ownerRequirementMet(owner,ctx))return -Infinity;
   const recipients=namedTrainerRecipients[card.effect?.rule];
   if(recipients&&!ctx.pokemon.some(p=>recipients.includes(p.name)))return -Infinity;
