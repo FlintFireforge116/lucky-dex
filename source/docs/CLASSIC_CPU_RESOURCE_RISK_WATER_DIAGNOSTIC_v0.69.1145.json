@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "scope": "Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Timing and deadline-sensitive outcomes may vary by machine. Turn limits are unresolved, not wins.",
+  "settings": {
+    "seed": 120,
+    "lower": "Beginner",
+    "higher": "Expert",
+    "mode": "experimental",
+    "name": "0",
+    "cards": [
+      "ex8-57",
+      "ex8-57",
+      "ex8-57",
+      "ex8-57",
+      "bw7-142",
+      "bw7-142",
+      "ex11-106",
+      "swsh10-147",
+      "sv3-194",
+      "sm75-62",
+      "SNAPFOUNJA-078",
+      "sm12-196",
+      "hgss1-97",
+      "swsh3-159",
+      "ex7-91",
+      "sv8-185",
+      "base1-88",
+      "ex8-86",
+      "sm75-62",
+      "sm3-117",
+      "SNAPFOUNJA-075",
+      "sm2-119",
+      "dp4-101",
+      "sm2-119",
+      "base1-91",
+      "sm3-128",
+      "sm11-209",
+      "ex6-101",
+      "swsh2-156",
+      "SNAPFOUNJA-078"
+    ],
+    "energy": [
+      "Water"
+    ]
+  },
+  "summary": {
+    "attempted": 1,
+    "statuses": {
+      "finished": 1
+    },
+    "wins": {
+      "higher": 1,
+      "lower": 0,
+      "draw": 0
+    },
+    "unresolved": 0,
+    "turnLimit": 0,
+    "planner": {
+      "higher": {
+        "enabledGames": 1,
+        "battleDecisions": 27,
+        "attempted": 15,
+        "selected": 2,
+        "fallback": 13,
+        "expanded": 728,
+        "maxMs": 2514,
+        "totalMs": 5014,
+        "achievedTurns": 5,
+        "depthCounts": {
+          "4": 1,
+          "5": 1
+        },
+        "reasons": {
+          "unsupported-observation": 13
+        },
+        "forced": 0,
+        "fourTurnFallback": 1,
+        "replans": 9,
+        "budgetSkips": 9,
+        "capSkips": 3,
+        "maxTurnNodes": 728,
+        "maxTurnMs": 5001,
+        "extensionAttempts": 2,
+        "extensionSelections": 1,
+        "extensionExpanded": 128
+      },
+      "lower": {
+        "enabledGames": 1,
+        "battleDecisions": 34,
+        "attempted": 20,
+        "selected": 0,
+        "fallback": 20,
+        "expanded": 0,
+        "maxMs": 0,
+        "totalMs": 0,
+        "achievedTurns": 0,
+        "depthCounts": {},
+        "reasons": {
+          "unsupported-observation": 20
+        },
+        "forced": 0,
+        "fourTurnFallback": 0,
+        "replans": 0,
+        "budgetSkips": 0,
+        "capSkips": 0,
+        "maxTurnNodes": 0,
+        "maxTurnMs": 0,
+        "extensionAttempts": 0,
+        "extensionSelections": 0,
+        "extensionExpanded": 0
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "0/experimental/Beginner-Expert/120/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 120,
+      "pairId": "0/experimental/Beginner-Expert",
+      "theme": "0",
+      "difficulty": null,
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 85,
+      "turnNumber": 11,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "base1-88",
+            "sm3-128",
+            "sm2-119",
+            "SNAPFOUNJA-078",
+            "sm75-62",
+            "swsh2-156",
+            "sm12-196"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-147",
+            "sv3-194",
+            "hgss1-97",
+            "swsh3-159",
+            "ex7-91",
+            "sv8-185",
+            "ex8-86",
+            "sm3-117",
+            "SNAPFOUNJA-075",
+            "dp4-101",
+            "base1-91",
+            "sm11-209",
+            "ex6-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "ex7-91",
+            "sm75-62",
+            "base1-88",
+            "swsh3-159",
+            "sm2-119",
+            "SNAPFOUNJA-078",
+            "sm3-128",
+            "ex6-101",
+            "swsh2-156",
+            "sm3-117",
+            "ex8-86",
+            "sm12-196",
+            "sm11-209",
+            "swsh10-147",
+            "SNAPFOUNJA-075",
+            "sv3-194",
+            "sv8-185",
+            "base1-91"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex7-91",
+            "swsh3-159",
+            "ex6-101",
+            "sm3-117",
+            "ex8-86",
+            "sm11-209",
+            "swsh10-147",
+            "SNAPFOUNJA-075",
+            "sv3-194",
+            "sv8-185",
+            "base1-91"
+          ],
+          "turns": 6,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 4,
+          "firstAttackOwnTurn": 5,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 11,
+          "trainerPrintsPlayed": [
+            "SNAPFOUNJA-075",
+            "base1-91",
+            "ex7-91",
+            "base1-88",
+            "sm75-62",
+            "swsh3-159",
+            "sm2-119",
+            "sm3-117",
+            "swsh2-156",
+            "ex8-86"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh10-147",
+            "sv3-194",
+            "SNAPFOUNJA-078",
+            "sm12-196",
+            "hgss1-97",
+            "sv8-185",
+            "dp4-101",
+            "sm3-128",
+            "sm11-209",
+            "ex6-101"
+          ],
+          "trainerPrintsSeenInHand": [
+            "SNAPFOUNJA-075",
+            "base1-91",
+            "ex7-91",
+            "base1-88",
+            "ex6-101",
+            "sv3-194",
+            "sv8-185",
+            "sm3-117",
+            "sm75-62",
+            "swsh3-159",
+            "sm11-209",
+            "SNAPFOUNJA-078",
+            "sm2-119",
+            "swsh2-156",
+            "ex8-86"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "ex6-101",
+            "sv3-194",
+            "sv8-185",
+            "sm11-209",
+            "SNAPFOUNJA-078"
+          ],
+          "turns": 5,
+          "prizesRemaining": 5
+        }
+      },
+      "mode": "experimental",
+      "lower": "Beginner",
+      "higher": "Expert",
+      "tacticalTiers": {
+        "higher": "Expert",
+        "lower": "Beginner"
+      },
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 15,
+          "selected": 2,
+          "fallback": 13,
+          "expanded": 728,
+          "maxMs": 2514,
+          "forced": 0,
+          "fourTurnFallback": 1,
+          "achievedTurns": 5,
+          "reasons": {
+            "unsupported-observation": 13
+          },
+          "depthCounts": {
+            "4": 1,
+            "5": 1
+          },
+          "totalMs": 5014,
+          "replans": 9,
+          "budgetSkips": 9,
+          "capSkips": 3,
+          "maxTurnNodes": 728,
+          "maxTurnMs": 5001,
+          "extensionAttempts": 2,
+          "extensionSelections": 1,
+          "extensionExpanded": 128,
+          "enabled": true,
+          "battleDecisions": 27
+        },
+        "lower": {
+          "attempted": 20,
+          "selected": 0,
+          "fallback": 20,
+          "expanded": 0,
+          "maxMs": 0,
+          "achievedTurns": 0,
+          "depthCounts": {},
+          "reasons": {
+            "unsupported-observation": 20
+          },
+          "totalMs": 0,
+          "enabled": true,
+          "battleDecisions": 34
+        }
+      },
+      "winnerTier": "Expert",
+      "observationFailures": {
+        "higher": {
+          "unsupported side field: snap99OakPlayedTurn": 5,
+          "unsupported Stadium effect": 20
+        },
+        "lower": {
+          "unsupported Stadium effect": 34
+        }
+      }
+    }
+  ]
+}

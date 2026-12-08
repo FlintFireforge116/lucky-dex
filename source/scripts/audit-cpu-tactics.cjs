@@ -11,19 +11,24 @@ function tasks({cards=C.CLASSIC30_LOANER_DECK,energy=['Fire','Fighting'],seed=12
 function play(task,opts={}){
  const {pair,fixture,lower,higher,mode}=task,sideTier=side=>side===fixture.competitiveSide?higher:lower;
  const deck=pair.competitive.selected.flatMap(c=>Array(c.quantity).fill(c.id)).sort(),sessions={},trackers=[];let initialized=false;
- const opportunities={player:0,opponent:0};
+ const opportunities={player:0,opponent:0},observationFailures={player:{},opponent:{}};
  const policy={sameAction:AI.sameAction,chooseAction(state,side,_difficulty,n){
    if(!initialized){initialized=true;for(const w of sides){const tier=sideTier(w);if(mode==='legacy'||mode==='same-tier'&&w!==fixture.competitiveSide)continue;
      trackers.push(P.trackBattle(state,w));
      const seed=((fixture.seed^0x51ed270b^(w==='player'?0x12345678:0x76543210))>>>0)||1;
      sessions[w]=P.createTacticalSession(deck,seed,tier,w);
    }}
-   if(state.phase==='battle')opportunities[side]++;
+   if(state.phase==='battle'){
+     opportunities[side]++;
+     // Offline diagnostic only: count the observer's rejection category, not
+     // private cards, raw state, or individual sampled-world details.
+     if(opts.diagnoseObservations&&sessions[side])try{P.trackedObservation(state,side);}catch(e){const m=String(e.message||'');const reason=/^Planning sandbox: [A-Za-z0-9 _:-]{1,100}$/.test(m)?m.slice(18):'other observation error';const counts=observationFailures[side];counts[reason]=(counts[reason]||0)+1;}
+   }
    return AI.chooseAction(state,side,sideTier(side),n,sessions[side]?.choose);
  }};
  let game;try{game=A.simulate(pair,fixture,{...opts,policy});}finally{for(const t of trackers)t.stop();}
  const label=w=>w===fixture.competitiveSide?'higher':'lower';
- return {...game,difficulty:null,mode,lower,higher,tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner};
+ return {...game,difficulty:null,mode,lower,higher,tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner,...(opts.diagnoseObservations?{observationFailures:Object.fromEntries(sides.map(w=>[label(w),observationFailures[w]]))}:{})};
 }
 function summarize(games){const r={attempted:games.length,statuses:{},wins:{higher:0,lower:0,draw:0},unresolved:0,turnLimit:0,planner:{}};
  for(const label of ['higher','lower'])r.planner[label]={enabledGames:0,battleDecisions:0,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,totalMs:0,achievedTurns:0,depthCounts:{},reasons:{},forced:0,fourTurnFallback:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0};
@@ -35,7 +40,7 @@ if(require.main===module){const args=process.argv.slice(2),get=(k,d)=>args.find(
  const seed=Number(get('seed',120)),lower=get('lower','Beginner'),higher=get('higher','Expert'),mode=get('mode','experimental'),name=get('deck','loaner');let cards=C.CLASSIC30_LOANER_DECK,energy=['Fire','Fighting'];
  if(name!=='loaner'){const snapshot=require('../docs/CLASSIC_OPPONENT_DIFFICULTY_AUDIT.json');const i=Number(name);if(!Number.isInteger(i)||!snapshot.results[i])throw Error('Unknown deck index');({cards,energyTypes:energy}=snapshot.results[i]);}
  const settings={seed,lower,higher,mode,name,cards,energy},all=tasks(settings),index=get('fixture',null),selected=index===null?all:[all[Number(index)]];if(selected.some(x=>!x))throw Error('Invalid fixture');const games=[];
- for(const task of selected){const g=play(task);games.push(g);console.error(g.id,g.status,g.winnerStyle,g.turnNumber,JSON.stringify(g.planner));}
+ for(const task of selected){const g=play(task,{diagnoseObservations:args.includes('--diagnose-observations')});games.push(g);console.error(g.id,g.status,g.winnerStyle,g.turnNumber,JSON.stringify(g.planner));}
  console.log(JSON.stringify({schema:1,scope:'Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Timing and deadline-sensitive outcomes may vary by machine. Turn limits are unresolved, not wins.',settings,summary:summarize(games),games},null,2));if(games.some(g=>g.status!=='finished'))process.exitCode=1;
 }
 module.exports={tasks,play,summarize};

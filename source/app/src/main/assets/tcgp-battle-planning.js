@@ -469,7 +469,31 @@
     }
     return best;
   }
-  function tacticalOrderScore(state,actor,a){
+  // A conservative ordering hint, not a prediction of the next legal attack.
+  // Only already-powered ordinary printed attacks without effects are used.
+  // Never read hand, deck, Zone tail, RNG or any actual hidden opponent data.
+  function directPrintedDamage(slot,defender,additional={}){
+    if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion)return 0;
+    const c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);if(!c||!d)return 0;
+    const available={...slot.energy};
+    for(const r of slot.specialEnergy||[])if(r.cardId==='base1-96')available.Colorless=(available.Colorless||0)+2;
+    for(const [t,n] of Object.entries(additional))available[t]=(available[t]||0)+n;
+    const total=Object.values(available).reduce((n,v)=>n+v,0);let best=0;
+    for(const a of c.attacks||[]){
+      if(a.effect||a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
+      const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||cost.length>total)continue;
+      const counts={};for(const x of cost)if(x!=='C')counts[energyCode[x]]=(counts[energyCode[x]]||0)+1;
+      if(Object.entries(counts).some(([t,n])=>n>(available[t]||0)))continue;
+      let damage=Math.max(0,Number(a.damage)||0);if(!damage)continue;
+      const types=c.types||[c.subtype];
+      if(types.includes(d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))damage*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))damage+=Number(v.slice(1));}
+      if(types.includes(d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))damage-=Math.abs(Number(d.resistanceValue));
+      best=Math.max(best,damage);
+    }
+    return best;
+  }
+  function remainingPrintedHp(slot){return slot?Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0)):0;}
+  function tacticalOrderScore(state,actor,a,riskAware=false){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
     if(a.type==='endTurn')return 2000; // Preserve a cheap completed baseline.
@@ -483,8 +507,17 @@
       const added=t&&TYPES.includes(t)?{[t]:1}:c?.id==='base1-96'?{Colorless:2}:null;
       if(!slot||!added)return 15; // Unknown conditional Energy: do not guess.
       const gain=printedAttackPotential(slot,added)-printedAttackPotential(slot);
-      const hp=Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0));
-      return 10+Math.max(0,gain)*(slot===b.active?2:1.25)+Math.min(5,hp/40);
+      const hp=remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
+      const foe=state.sides[actor==='player'?'opponent':'player']?.active;
+      // Preserve immediate counter-KOs and last-Pokémon survival priorities.
+      // A vulnerable Active with a backup receives a modest ordering discount,
+      // not a ban; effects, modifiers, future attachments and switches may
+      // change the actual result, which remains evaluated by the engine.
+      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&directPrintedDamage(foe,slot)>=hp){
+        const counter=directPrintedDamage(slot,foe,added),enemyHp=remainingPrintedHp(foe);
+        if(!enemyHp||counter<enemyHp)weight=0.5;
+      }
+      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40);
     }
     if(a.type==='evolve')return a.target==='active'?65:48;
     if(a.type==='bench')return b.bench.length===0?70:20;
@@ -548,7 +581,7 @@
       return projectedScore(observer);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:a=>tacticalOrderScore(state,actor(),a),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -772,8 +805,9 @@
   }
   function planAlternatingTurns(o,worlds,config,horizon,retain=null){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware'],'alternating search config');
     const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
+    const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
@@ -801,7 +835,7 @@
           let menus;try{menus=active.map(w=>{const m=new Map();for(const [i,a] of w.sim.options().entries()){const k=key(a);m.set(k,m.has(k)?null:{a,i});}return m;});}catch(_){stats.invalid++;continue;}
           const common=[...menus[0]].filter(([k,v])=>v&&menus.every(m=>m.get(k)));
           if(prioritize){
-            const ranked=common.map(entry=>({entry,score:active.reduce((n,w)=>n+w.sim.orderScore(entry[1].a),0)}));
+            const ranked=common.map(entry=>({entry,score:active.reduce((n,w)=>n+w.sim.orderScore(entry[1].a,riskAware),0)}));
             ranked.sort((a,b)=>b.score-a.score||a.entry[0].localeCompare(b.entry[0]));
             common.splice(0,common.length,...ranked.map(x=>x.entry));
           }else common.sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
@@ -927,13 +961,14 @@
   // blended with five-turn evaluations. Time checks are cooperative only.
   function planAdaptiveExpert(o,worlds,config={}){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions'],'adaptive expert config');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware'],'adaptive expert config');
     const reserveExtension=config.reserveExtension===undefined?false:bool(config.reserveExtension);
     const prioritizeActions=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
+    const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
-    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions};
+    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
     const seeds=new Set(),menus=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return simulate(o,w.scenario,w.seed).options();});
     const rootCount=Math.max(...menus.map(m=>m.length)),first=menus[0][0],rootKey=shadowActionKey(first);
@@ -1049,7 +1084,7 @@
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true}});
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true}});
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
