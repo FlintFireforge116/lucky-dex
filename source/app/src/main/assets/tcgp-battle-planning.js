@@ -539,16 +539,27 @@
   // selecting the worst reply. This is not a greedy three-turn rollout.
   // Common action sequences across sampled worlds remain conservative.
   function planThreeTurns(o,worlds,config={}){
+    return planAlternatingTurns(o,worlds,config,3);
+  }
+  // Expert remains offline. Explicit 4/5-turn horizon, shared budget, no
+  // substitution of a shallower result when deeper search cannot finish.
+  function planExpert(o,worlds,config={}){
+    keys(config,['horizon','beamWidth','maxActions','maxNodes','maxLines'],'expert search config');
+    const {horizon=5,...options}=config;
+    if(horizon!==4&&horizon!==5)fail('Expert horizon must be four or five turns');
+    return planAlternatingTurns(o,worlds,options,horizon);
+  }
+  function planAlternatingTurns(o,worlds,config,horizon){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines'],'three-turn search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines'],'alternating search config');
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
-    const horizon=3,width=bounded(config.beamWidth??5,1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??1536,6,8192,'node budget'),lineLimit=bounded(config.maxLines??4,1,12,'line limit');
-    list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and a three-turn sample budget');
+    const expert=horizon>3,width=bounded(config.beamWidth??(expert?4:5),1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??(expert?4096:1536),6,8192,'node budget'),lineLimit=bounded(config.maxLines??(expert?2:4),1,12,'line limit');
+    list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and sufficient horizon sample budget');
     const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
     const key=a=>JSON.stringify(canonical(a)),enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
     const roots=worlds.map(w=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate().score,done:false,boundary:false};});
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
-    const initialScore=aggregate(roots).mean,stats={expanded:0,stageExpanded:[0,0,0],stageLines:[0,0,0],invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
+    const initialScore=aggregate(roots).mean,stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     const order=stage=>(a,b)=>(stage%2===0?1:-1)*(b.mean-a.mean||b.min-a.min)||((a.path?.length||0)-(b.path?.length||0));
     const position=ws=>JSON.stringify(ws.map(w=>{const s=w.sim.scenarioSnapshot();delete s.log;return [w.done,s];}));
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
@@ -575,7 +586,7 @@
                 if(after.phase==='finished'||after.phase==='battle'&&after.completedTurns===stage+1){ws.push({sim,score:sim.evaluate().score,done:true,boundary:false});continue;}
                 // Hand the next actor their mandatory promotion, not the
                 // current actor. At the horizon value the KO but don't take
-                // a fourth-turn choice; explicitly report the short boundary.
+                // a beyond-horizon choice; explicitly report the short boundary.
                 const b=sim.turnPromotionBoundary(actor,stage);
                 if(b){ws.push({sim,score:b.score,done:true,boundary:true});continue;}
                 if(after.actor!==actor||after.completedTurns>stage){stats.blocked++;failed=true;break;}
@@ -630,7 +641,7 @@
     for(const [i,c] of lines.entries()){
       const start=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished',boundary:false}));
       const future=descend(start,1,Math.floor((budget-stats.expanded)/(lines.length-i)));if(!future)continue;
-      evaluated.push({action:c.path[0],ownMean:c.mean,mean:future.mean,min:future.min,max:future.max,wins:future.wins,losses:future.losses,ownSteps:c.path.length,replySteps:future.steps[0],followupSteps:future.steps[1],samples:worlds.length,achievedTurns:future.achievedTurns,terminalWorlds:future.terminalWorlds,boundaryWorlds:future.boundaryWorlds});
+      evaluated.push({action:c.path[0],ownMean:c.mean,mean:future.mean,min:future.min,max:future.max,wins:future.wins,losses:future.losses,ownSteps:c.path.length,replySteps:future.steps[0],followupSteps:future.steps[1],...(expert?{turnSteps:[c.path.length,...future.steps]}:{}),samples:worlds.length,achievedTurns:future.achievedTurns,terminalWorlds:future.terminalWorlds,boundaryWorlds:future.boundaryWorlds});
     }
     const reports=new Map();for(const c of evaluated){const k=key(c.action),old=reports.get(k);if(!old||c.mean>old.mean||c.mean===old.mean&&c.min>old.min)reports.set(k,c);}
     const candidates=[...reports.values()].sort(order(0)),best=candidates[0]||null;
@@ -705,5 +716,5 @@
     }
     return Object.freeze({choose,summary:()=>freeze({...stats})});
   }
-  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns});
+  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert});
 });
