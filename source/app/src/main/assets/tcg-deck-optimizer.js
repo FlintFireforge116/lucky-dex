@@ -106,31 +106,61 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  // belong to different archetypes. The alternative is generated legally too.
  let against=null;
  const matchSeed=(seed>>>0)||1;
+ const secondSeed=((matchSeed^0x9e3779b9)>>>0)||2;
+ // Both physical seats for each seed: the candidate starts once and replies
+ // once, with the same fixed engine starting side within each pair.
+ const schedule=[matchSeed,secondSeed].flatMap(seed=>['player','opponent'].map(candidateSide=>({seed,candidateSide})));
+ const totalMatches=variants.length*schedule.length;
+ let attemptedMatches=0,completedMatches=0;
  if(simulate&&variants.length&&Date.now()<deadline){
-  onProgress({stage:'matches',completed:0,total:variants.length});
+  onProgress({stage:'matches',completed:0,total:totalMatches});
   let benchmark=null;
   try{benchmark=await build(rows,{...options,style:'random',randomSeed:(seed^0xa31f9d73)>>>0,excludeArchetypes:variants.map(v=>v.archetypeKey).filter(Boolean)});}catch(_){/* Plan-only fallback; no valid independent benchmark. */}
   if(isCancelled())return null;
   // A failed benchmark build is not permission to substitute a candidate's own deck.
   if(benchmark?.ok)against=benchmark;
-  if(against)for(let i=0;i<variants.length;i++){
-   if(isCancelled())return null;
-   if(Date.now()>=deadline)break;
-   try{const result=await playtest(format,variants[i],against,matchSeed,{isCancelled,deadline,maxActions:80});if(result){variants[i].playtest=result;}}
-   catch(err){variants[i].playtest={error:String(err.message||err)};}
-   if(isCancelled())return null;
-   onProgress({stage:'matches',completed:i+1,total:variants.length});
+  if(against){
+   for(const v of variants)v.matches=[];
+   // Round-major scheduling gives every candidate the same fixture before
+   // advancing. Any incomplete cohort still receives no battle adjustment.
+   rounds:for(const fixture of schedule)for(const v of variants){
+    if(isCancelled())return null;
+    if(Date.now()>=deadline)break rounds;
+    const player=fixture.candidateSide==='player';let result;
+    try{result=await playtest(format,player?v:against,player?against:v,fixture.seed,{isCancelled,deadline,maxActions:80});}
+    catch(err){result={error:String(err.message||err)};}
+    if(isCancelled())return null;
+    if(result){
+     const score=completedOutcome(result)?(player?result.winRate:1-result.winRate):null;
+     v.matches.push({...fixture,result,score});if(score!==null)completedMatches++;
+    }
+    attemptedMatches++;
+    onProgress({stage:'matches',completed:attemptedMatches,total:totalMatches});
+   }
+   for(const v of variants){
+    const matches=v.matches,finished=matches.length===schedule.length&&matches.every(m=>m.score!==null);
+    const eligible=matches.filter(m=>m.score!==null);
+    v.playtest={finished,completed:eligible.length,total:schedule.length,winRate:finished?eligible.reduce((sum,m)=>sum+m.score,0)/schedule.length:null,
+     wins:eligible.filter(m=>m.score===1).length,draws:eligible.filter(m=>m.score===.5).length,losses:eligible.filter(m=>m.score===0).length,
+     actions:matches.reduce((sum,m)=>sum+number(m.result.actions),0),matches};
+    delete v.matches;
+   }
   }
  }
  if(isCancelled())return null;
  // Fair cohort or no battle evidence: a partially tested candidate must not
  // gain or lose ranking points simply because it was visited first.
- const completed=variants.filter(v=>completedOutcome(v.playtest)).length;
+ const completed=variants.filter(v=>v.playtest?.finished===true).length;
  const comparable=!!against&&completed===variants.length;
  const deckKey=v=>JSON.stringify([v.cards||[],v.energyTypes||[]]);
  const profileKey=v=>JSON.stringify([format,options.theme||'any',deckKey(v),deckKey(against)]);
- const histories=comparable?variants.map(v=>testedProfiles.get(profileKey(v))):[];
- const comparableHistory=comparable&&histories.every(h=>h&&h.count>=2);
+ const currentSeeds=[matchSeed,secondSeed];
+ // Do not count the current fixture as both current evidence and history.
+ const histories=comparable?variants.map(v=>{
+  const samples=(testedProfiles.get(profileKey(v))?.samples||[]).filter(sample=>!sample.seeds.some(s=>currentSeeds.includes(s)));
+  return {samples,average:samples.length?samples.reduce((sum,s)=>sum+s.score,0)/samples.length:.5};
+ }):[];
+ const comparableHistory=comparable&&histories.every(h=>h&&h.samples.length>=2);
  const ranked=variants.map((v,i)=>{
   const history=histories[i];
   const memoryBoost=comparableHistory?clamp(Math.round((history.average-.5)*30),-15,15):0;
@@ -140,16 +170,20 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  // Session-only history, keyed by exact ordered decks and Energy plans.
  // Never learn from a partial cohort, turn-limit adjudication or engine error.
  if(comparable)for(const v of variants){
-  const key=profileKey(v),prior=testedProfiles.get(key)||{count:0,average:.5};
-  const weight=Math.min(49,prior.count);
-  testedProfiles.set(key,{count:weight+1,average:(prior.average*weight+v.playtest.winRate)/(weight+1)});
+  const key=profileKey(v),prior=testedProfiles.get(key)||{samples:[]};
+  // Replaying the same seed pair is not independent evidence. Exclude
+  // overlapping seed pairs as well, since both seats have already run.
+  const seeds=currentSeeds;
+  if(prior.samples.some(sample=>sample.seeds.some(s=>seeds.includes(s))))continue;
+  const samples=[...prior.samples,{seeds,score:v.playtest.winRate}].slice(-50);
+  testedProfiles.set(key,{samples,average:samples.reduce((sum,s)=>sum+s.score,0)/samples.length});
  }
  if(testedProfiles.size>300)testedProfiles.delete(testedProfiles.keys().next().value);
  const best=ranked[0].ranking,near=ranked.filter(v=>v.ranking>=best-24);
  const selected=near[(seed>>>0)%near.length];
  const budgetReached=Date.now()>=deadline;
- const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched playtest ${selected.playtest.winner==='draw'?'draw':selected.playtest.winner==='player'?'win':'loss'} over ${selected.playtest.actions} actions`:` · ${completed}/${variants.length} completed playtests; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
- return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
+ const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched series ${selected.playtest.wins}W/${selected.playtest.draws}D/${selected.playtest.losses}L`:` · ${completedMatches}/${totalMatches} completed matches; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
+ return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
 }
 return {evaluate,playtest,optimise};
 });
