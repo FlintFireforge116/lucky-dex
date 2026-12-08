@@ -101,17 +101,19 @@ test('All-Night Party is available only for a Sleeping Active and removes Sleep 
  assert.equal(s.p.active.conditions.sleep,undefined);
  assert.deepEqual(fx.choicesForEffect(rule('allNightParty'),s.ctx),[]);
 });
-test('Reverse Valley orientation applies +10 Darkness attacks or -10 Metal received to the chosen player only',()=>{
+test('Reverse Valley gives Darkness boost and Metal protection to opposite players',()=>{
  const s=scene();s.cards.darkmon={id:'darkmon',name:'Dark Mon',types:['Darkness'],kind:'pokemon',stage:'Basic',hp:100};
  s.cards.metalmon={id:'metalmon',name:'Metal Mon',types:['Metal'],kind:'pokemon',stage:'Basic',hp:100};
  s.state.stadium={uid:'realStadium',cardId:'xy9-110',xy9DownSide:'player',ownerSide:'opponent'};
- s.p.active.cardId='darkmon';
+ s.p.active.cardId='darkmon';s.o.active.cardId='metalmon';
  assert.equal(fx.modifierAmount(s.state,'player',s.p.active,'attackDamage',s.ctx.cardById),10);
- s.p.active.cardId='metalmon';
- assert.equal(fx.modifierAmount(s.state,'player',s.p.active,'damageReduction',s.ctx.cardById),10);
- assert.equal(fx.modifierAmount(s.state,'opponent',s.o.active,'damageReduction',s.ctx.cardById),0);
+ assert.equal(fx.modifierAmount(s.state,'opponent',s.o.active,'damageReduction',s.ctx.cardById),10);
  s.state.stadium.xy9DownSide='opponent';
- assert.equal(fx.modifierAmount(s.state,'player',s.p.active,'damageReduction',s.ctx.cardById),0);
+ assert.equal(fx.modifierAmount(s.state,'player',s.p.active,'attackDamage',s.ctx.cardById),0);
+ assert.equal(fx.modifierAmount(s.state,'opponent',s.o.active,'damageReduction',s.ctx.cardById),0);
+ s.p.active.cardId='metalmon';s.o.active.cardId='darkmon';
+ assert.equal(fx.modifierAmount(s.state,'player',s.p.active,'damageReduction',s.ctx.cardById),10);
+ assert.equal(fx.modifierAmount(s.state,'opponent',s.o.active,'attackDamage',s.ctx.cardById),10);
 });
 test('Zebstrika Crashing Bolt sees Fighting Resistance; Zap Zone bypasses attack effects for Lightning allies',()=>{
  const s=scene();s.cards.b.resistance='Fighting';

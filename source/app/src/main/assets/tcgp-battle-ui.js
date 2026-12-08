@@ -80,6 +80,7 @@
       if(action==='classic-opponent-basic')button.setAttribute('aria-pressed',String(cfg.basicOnly));
     });
   }
+  let stadiumFacingSelection=-1;
   let currentBattle=null,currentChallenge=null,currentPractice=false,currentClassic=false,currentPlayerDeck=null,resultInfo=null,cpuPending=false,cpuTimer=null,cpuActions=0,battleActionCache=[],battleInspect=null,battleOverlay=null,battleContextActionIndices=[],battlePokemonActionSpec=null,battleHandIndex=-1,battleDiscardSide='player',handDragSuppressUntil=0,battleEvent='',battleEventSide=null,battleEventCardId=null,battleEventKind=null,battleChoiceSelectionIndex=-1,battleChoiceBoardFilter=null,battlePresentationBusy=false,battlePresentationTimers=[],battlePresentationDone=null,battlePresentationSerial=0,battlePrizePresentationHeld=false,battleHandReveal=null;
 
   const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -236,7 +237,7 @@
     if(action.type==='vUnionBench')return `ASSEMBLE ${cardName(action.cardId)} · BENCH ${Number(action.benchIndex)+1}`;
     if(action.type==='legendBench')return`BENCH BOTH HALVES · ${cardName(action.cardId)} (2 Prize LEGEND)`;
     if(action.type==='evolve')return`EVOLVE ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.cardId)}`;
-    if(action.type==='trainer'){if(action.cardId==='A3-144')return `PLAY RARE CANDY · ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.evolutionCardId)}`;return (action.cardId==='BASIC-POKE-BALL'?'PLAY POKE BALL':`PLAY ${cardName(action.cardId)}`)+targetLabel(action,state,side)+(action.effectEnergyType?' · '+action.effectEnergyType+' Energy':'');}
+    if(action.type==='trainer'){const facing=reversibleStadiumActionModel(action,side);if(facing)return `PLAY ${cardName(action.cardId)} · Your side: ${facing.your} · Opponent: ${facing.opposing}`;if(action.cardId==='A3-144')return `PLAY RARE CANDY · ${slotName(state,side,action.target,action.benchIndex)} → ${cardName(action.evolutionCardId)}`;return (action.cardId==='BASIC-POKE-BALL'?'PLAY POKE BALL':`PLAY ${cardName(action.cardId)}`)+targetLabel(action,state,side)+(action.effectEnergyType?' · '+action.effectEnergyType+' Energy':'');}
     if(action.type==='ability'){
       const s=state?.sides?.[side],slot=action.target==='bench'?(core.benchSlotAt?core.benchSlotAt(s,action.benchIndex):s?.bench?.[action.benchIndex]):s?.active,card=data.cardById(slot?.cardId);
       const ability=cardAbilities(card)[Number(action.abilityIndex||0)];
@@ -1041,6 +1042,30 @@
     }):Array.from({length:visible},(_,i)=>`<i style="--i:${i};${sleeve?`background-image:url('${esc(sleeve)}');`:''}"></i>`)).join('');
     return `<div data-hand-side="opponent" class="tcgp-live-hand-backs ${reveal?'is-revealed':''}" style="--back-count:${visible}" aria-label="Opponent hand ${side.hand.length} cards${reveal?', revealed by Clairvoyance':''}">${backs}<b>${side.hand.length}</b></div>`;
   }
+  // Facing labels are always relative to the viewing player, not the card owner.
+  function reversibleStadiumModel(cardId,primarySide,viewer='player'){
+    if(!['player','opponent'].includes(primarySide))return null;
+    const primary={ 'xy9-110':'Darkness attacks +10 vs opposing Active (before Weakness/Resistance)', 'xy8-145':'Bench limited to 3 Pokémon', 'xy10-94':'Protected from Confusion and Poison'}[cardId];
+    const secondary={ 'xy9-110':'Metal Pokémon take 10 less attack damage (after Weakness/Resistance)', 'xy8-145':'Grass, Fire and Water attacks −20', 'xy10-94':'Protected from Sleep and Paralysis'}[cardId];
+    return primary?{your:primarySide===viewer?primary:secondary,opposing:primarySide===viewer?secondary:primary,primarySide}:null;
+  }
+  function reversibleStadiumActionModel(action,side='player',viewer=side){
+    const choices={'xy9-110':['selfDown','opponentDown'],'xy8-145':['selfBench','opponentBench'],'xy10-94':['selfCP','selfSP']}[action?.cardId];
+    if(action?.type!=='trainer'||!choices?.includes(action.effectSelection))return null;
+    return reversibleStadiumModel(action.cardId,action.effectSelection===choices[0]?side:side==='player'?'opponent':'player',viewer);
+  }
+  function reversibleStadiumInPlayModel(ref,viewer='player'){
+    if(!ref)return null;
+    const primary=ref.cardId==='xy9-110'?(ref.xy9DownSide||ref.ownerSide):ref.cardId==='xy8-145'?ref.xy8BenchSide:ref.cardId==='xy10-94'?(ref.xy10ChaosMode==='cp'?ref.xy10ChaosSide:ref.xy10ChaosSide==='player'?'opponent':ref.xy10ChaosSide==='opponent'?'player':null):null;
+    return reversibleStadiumModel(ref.cardId,primary,viewer);
+  }
+  function stadiumFacingHtml(model){return model?`<div class="tcgp-stadium-facing"><div><small>OPPONENT'S SIDE</small><p>${esc(model.opposing)}</p></div><div><small>YOUR SIDE</small><p>${esc(model.your)}</p></div></div>`:'';}
+  function reversibleStadiumChoicesHtml(actions,indices,selected=-1){
+    const rows=indices.map(i=>({i,model:reversibleStadiumActionModel(actions[i])})).filter(r=>r.model);
+    if(rows.length!==2)return '';
+    const picked=rows.find(r=>r.i===selected);
+    return `<div class="tcgp-stadium-orientation"><b>Choose Stadium orientation</b><p class="tcgp-live-play-hint">Select a facing, then confirm. Both sides are affected.</p>${rows.map(r=>`<button type="button" class="tcgp-battle-action ${r.i===selected?'':'secondary'}" aria-pressed="${r.i===selected}" data-tcgp-action="stadium-facing" data-action-index="${r.i}">${esc('Your side: '+r.model.your)}<span class="tcgp-stadium-opposing">${esc('Opponent: '+r.model.opposing)}</span></button>`).join('')}${picked?stadiumFacingHtml(picked.model):''}<button type="button" class="tcgp-battle-action" data-tcgp-action="battle-action" data-action-index="${picked?.i??-1}" ${picked?'':'disabled'}>CONFIRM STADIUM</button><button type="button" class="tcgp-battle-action secondary" data-tcgp-action="close-overlay">CANCEL</button></div>`;
+  }
   function centerHandActionIndices(actions,handIndex){
     const allowed=new Set(['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp']);
     const index=Number(handIndex);
@@ -1055,6 +1080,7 @@
       return -1;
     }
     if(battle.phase==='battle'&&battle.activeSide==='player'){
+      if(zone==='active'&&list.some(action=>Number(action.handIndex)===idx&&reversibleStadiumActionModel(action)))return -1; // never silently pick a facing
       const special=find(action=>action.type==='attachSpecial'&&action.target===zone&&(!String(zone).toLowerCase().includes('bench')||Number(action.benchIndex)===benchIndex));
       if(special>=0)return special;
       const trainer=find(action=>action.type==='trainer'&&action.target===zone&&(!String(zone).toLowerCase().includes('bench')||Number(action.benchIndex)===benchIndex));
@@ -1155,7 +1181,7 @@
     const info=resolveInspect(currentBattle,battleInspect);if(!info?.card)return'';
     const card=info.card,art=cardArtUrl(info.ref?.cardId||card.id,info.sideName),health=info.slot?hpInfo(info.slot,battleInspect.side):null;
     const links=attachedToolLinksHtml(info,battleInspect.index);
-    return `<div class="tcgp-live-overlay"><button class="tcgp-live-overlay-scrim" type="button" data-tcgp-action="close-overlay" aria-label="Close card detail"></button><section class="tcgp-live-sheet tcgp-live-card-sheet"><button class="tcgp-live-sheet-close" type="button" data-tcgp-action="close-overlay">×</button><div class="tcgp-live-sheet-card">${zoomArtworkButtonHtml(art,card.name)}<div><div class="eyebrow">${esc(info.subtitle)}</div><h3>${esc(card.name)}</h3><div class="tcgp-live-tags"><span>${esc(typeLabel(card))}</span>${card.kind==='pokemon'||info.slot?`<span>HP ${health?.left??card.hp}/${health?.hp??card.hp}</span><span>⚡ ${health?.energy||0}</span><span>Retreat ${info.zone==='active'&&info.slot?core.retreatCost(currentBattle,info.sideName):Number(card.retreat||0)}</span><span>Weak ${esc(card.weakness||'—')}</span>`:''}</div></div></div><div class="tcgp-live-sheet-attacks">${cardRulesHtml(card,info.zone==='active'?(card.attacks||[]).map((_,i)=>core.attackAvailability(currentBattle,info.sideName,i)):null)}</div>${links?`<div class="tcgp-battle-actions-row">${links}</div>`:''}</section>${cardZoomOverlayHtml(art,card.name)}</div>`;
+    return `<div class="tcgp-live-overlay"><button class="tcgp-live-overlay-scrim" type="button" data-tcgp-action="close-overlay" aria-label="Close card detail"></button><section class="tcgp-live-sheet tcgp-live-card-sheet"><button class="tcgp-live-sheet-close" type="button" data-tcgp-action="close-overlay">×</button><div class="tcgp-live-sheet-card">${zoomArtworkButtonHtml(art,card.name)}<div><div class="eyebrow">${esc(info.subtitle)}</div><h3>${esc(card.name)}</h3><div class="tcgp-live-tags"><span>${esc(typeLabel(card))}</span>${card.kind==='pokemon'||info.slot?`<span>HP ${health?.left??card.hp}/${health?.hp??card.hp}</span><span>⚡ ${health?.energy||0}</span><span>Retreat ${info.zone==='active'&&info.slot?core.retreatCost(currentBattle,info.sideName):Number(card.retreat||0)}</span><span>Weak ${esc(card.weakness||'—')}</span>`:''}</div></div></div><div class="tcgp-live-sheet-attacks">${info.zone==='stadium'?stadiumFacingHtml(reversibleStadiumInPlayModel(info.ref)):''}${cardRulesHtml(card,info.zone==='active'?(card.attacks||[]).map((_,i)=>core.attackAvailability(currentBattle,info.sideName,i)):null)}</div>${links?`<div class="tcgp-battle-actions-row">${links}</div>`:''}</section>${cardZoomOverlayHtml(art,card.name)}</div>`;
   }
   function choiceVisibleActions(){
     if(currentBattle?.phase!=='effectChoice'||currentBattle.choiceSide!=='player')return [];
@@ -1257,7 +1283,7 @@
   function handActionIndices(handIndex){return battleActionCache.map((action,index)=>({action,index})).filter(({action})=>Number(action.handIndex)===Number(handIndex)&&['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type)).map(({index})=>index);}
   function openHandActions(handIndex){
     if(!currentBattle?.sides?.player?.hand?.[handIndex]||battlePresentationBusy)return;
-    battleHandIndex=Number(handIndex);battleInspect=null;battleOverlay='hand-actions';renderBattle();
+    battleHandIndex=Number(handIndex);stadiumFacingSelection=-1;battleInspect=null;battleOverlay='hand-actions';renderBattle();
   }
   function openHandPicker(){
     if(!currentBattle||battlePresentationBusy)return;
@@ -1279,9 +1305,9 @@
     }
     if(battleOverlay!=='hand-actions')return '';
     const ref=currentBattle?.sides?.player?.hand?.[battleHandIndex],card=data.cardById(ref?.cardId);if(!card)return '';
-    const options=handActionIndices(battleHandIndex),art=cardArtUrl(card.id,'player');
+    const options=handActionIndices(battleHandIndex),art=cardArtUrl(card.id,'player'),facing=reversibleStadiumChoicesHtml(battleActionCache,options,stadiumFacingSelection);
     const restriction=card.kind==='trainer'&&card.trainerType!=='Supporter'?classicTrainerRestriction(currentBattle):'';
-    return `<div class="tcgp-live-overlay"><button type="button" class="tcgp-live-overlay-scrim" data-tcgp-action="close-overlay"></button><section class="tcgp-live-sheet tcgp-live-action-sheet tcgp-live-hand-action-sheet"><div class="tcgp-live-sheet-head"><div><small>YOUR HAND</small><h3>${esc(card.name)}</h3></div><button type="button" class="tcgp-live-sheet-close" data-tcgp-action="close-overlay">×</button></div><div class="tcgp-live-sheet-card">${zoomArtworkButtonHtml(art,card.name)}<div><b>${esc(typeLabel(card))}</b><p class="tcgp-live-play-hint">Tap a legal action below to play this card. You can also drag it onto the board.</p></div></div><div class="tcgp-live-actions">${options.map(i=>`<button type="button" class="tcgp-battle-action" data-tcgp-action="battle-action" data-action-index="${i}">${esc(actionLabel(battleActionCache[i],currentBattle,'player'))}</button>`).join('')||`<p class="tcgp-live-play-hint">${esc(restriction||'No legal play for this card right now.')}</p>`}<button type="button" class="tcgp-battle-action secondary" data-tcgp-action="inspect-hand-card" data-index="${battleHandIndex}">READ CARD / ATTACK DETAILS</button></div></section>${cardZoomOverlayHtml(art,card.name)}</div>`;
+    return `<div class="tcgp-live-overlay"><button type="button" class="tcgp-live-overlay-scrim" data-tcgp-action="close-overlay"></button><section class="tcgp-live-sheet tcgp-live-action-sheet tcgp-live-hand-action-sheet"><div class="tcgp-live-sheet-head"><div><small>YOUR HAND</small><h3>${esc(card.name)}</h3></div><button type="button" class="tcgp-live-sheet-close" data-tcgp-action="close-overlay">×</button></div><div class="tcgp-live-sheet-card">${zoomArtworkButtonHtml(art,card.name)}<div><b>${esc(typeLabel(card))}</b><p class="tcgp-live-play-hint">Tap a legal action below to play this card. You can also drag it onto the board.</p></div></div><div class="tcgp-live-actions">${facing||options.map(i=>`<button type="button" class="tcgp-battle-action" data-tcgp-action="battle-action" data-action-index="${i}">${esc(actionLabel(battleActionCache[i],currentBattle,'player'))}</button>`).join('')||`<p class="tcgp-live-play-hint">${esc(restriction||'No legal play for this card right now.')}</p>`}<button type="button" class="tcgp-battle-action secondary" data-tcgp-action="inspect-hand-card" data-index="${battleHandIndex}">READ CARD / ATTACK DETAILS</button></div></section>${cardZoomOverlayHtml(art,card.name)}</div>`;
   }
   function livePokemonActionsOverlayHtml(){
     if(battleOverlay!=='pokemon-actions'||!battlePokemonActionSpec)return'';
@@ -1725,7 +1751,8 @@
     }
     if(action==='open-actions'){battleOverlay='context-actions';battleContextActionIndices=battleActionCache.map((_,index)=>index);battleInspect=null;return renderBattle();}
     if(action==='close-hand-reveal'){battleHandReveal=null;battleOverlay=null;renderBattle();if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();return;}
-    if(action==='close-overlay'){battleOverlay=null;battleInspect=null;battleContextActionIndices=[];battlePokemonActionSpec=null;return renderBattle();}
+    if(action==='stadium-facing'){const i=Number(btn.dataset.actionIndex);if(battleOverlay==='hand-actions'&&handActionIndices(battleHandIndex).includes(i)&&reversibleStadiumActionModel(battleActionCache[i])){stadiumFacingSelection=i;return renderBattle();}return;}
+    if(action==='close-overlay'){stadiumFacingSelection=-1;battleOverlay=null;battleInspect=null;battleContextActionIndices=[];battlePokemonActionSpec=null;return renderBattle();}
     if(action==='battle-action'){
       if(!currentBattle)return;
       const canAct=currentBattle.phase==='setup'?currentBattle.setupSide==='player':currentBattle.phase==='promote'?currentBattle.promotionSide==='player':currentBattle.phase==='effectChoice'?currentBattle.choiceSide==='player':currentBattle.activeSide==='player';
@@ -1761,6 +1788,7 @@
     if(!currentBattle||cpuPending)return false;
     let indices=centerHandActionIndices(battleActionCache,handIndex);
     if(!indices.length)return false;
+    if(indices.some(i=>reversibleStadiumActionModel(battleActionCache[i]))){openHandActions(handIndex);return true;}
     if(currentBattle.phase==='setup'){
       const activeEmpty=!currentBattle.sides?.player?.active;
       const preferred=indices.find(index=>battleActionCache[index]?.type===(activeEmpty?'setupActive':'setupBench'));
@@ -1772,6 +1800,7 @@
 
   function applyHandDrop(handIndex,zone,index){
     if(!currentBattle||cpuPending)return false;
+    if(zone==='active'&&centerHandActionIndices(battleActionCache,handIndex).some(i=>reversibleStadiumActionModel(battleActionCache[i]))){openHandActions(handIndex);return true;}
     const actionIndex=directHandDropActionIndex(battleActionCache,currentBattle,handIndex,zone,index),action=battleActionCache[actionIndex];
     return action?applyActionIndex(actionIndex):false;
   }
@@ -1784,7 +1813,7 @@
     const blocked=cpuPending;
     content.querySelectorAll('[data-card-play-zone="1"]').forEach(node=>{const canPlay=!blocked&&centerHandActionIndices(battleActionCache,handIndex).length>0;node.setAttribute('data-tcgp-drop-state',canPlay?'valid':'invalid');});
     content.querySelectorAll('[data-card-drop-zone="1"]').forEach(node=>{
-      const valid=!blocked&&directHandDropActionIndex(battleActionCache,currentBattle,handIndex,node.dataset.cardZone,Number(node.dataset.cardIndex||0))>=0;
+      const valid=!blocked&&(directHandDropActionIndex(battleActionCache,currentBattle,handIndex,node.dataset.cardZone,Number(node.dataset.cardIndex||0))>=0||node.dataset.cardZone==='active'&&centerHandActionIndices(battleActionCache,handIndex).some(i=>reversibleStadiumActionModel(battleActionCache[i])));
       node.setAttribute('data-tcgp-drop-state',valid?'valid':'invalid');
     });
   }
@@ -1884,5 +1913,5 @@
   }
   if(root&&root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
 
-  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{attachedEnergyChoiceModel,hpInfo,birthdaySettingsHtml,birthdayMatchOptions,birthdayCelebration,evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,dragPreviewTransform},back};
+  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{reversibleStadiumActionModel,reversibleStadiumInPlayModel,reversibleStadiumChoicesHtml,stadiumFacingHtml,applyHandCenterDrop,liveHandAndEnergyOverlayHtml,attachedEnergyChoiceModel,hpInfo,birthdaySettingsHtml,birthdayMatchOptions,birthdayCelebration,evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,dragPreviewTransform},back};
 });
