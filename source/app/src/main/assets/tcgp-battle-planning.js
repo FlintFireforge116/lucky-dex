@@ -563,15 +563,17 @@
   // Expert remains offline. Explicit 4/5-turn horizon, shared budget, no
   // substitution of a shallower result when deeper search cannot finish.
   function planExpert(o,worlds,config={}){
-    keys(config,['horizon','beamWidth','maxActions','maxNodes','maxLines'],'expert search config');
+    keys(config,['horizon','beamWidth','maxActions','maxNodes','maxLines','maxMs'],'expert search config');
     const {horizon=5,...options}=config;
     if(horizon!==4&&horizon!==5)fail('Expert horizon must be four or five turns');
     return planAlternatingTurns(o,worlds,options,horizon);
   }
   function planAlternatingTurns(o,worlds,config,horizon){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs'],'alternating search config');
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
+    const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
+    const deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
     const expert=horizon>3,width=bounded(config.beamWidth??(expert?4:5),1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??(expert?4096:1536),6,8192,'node budget'),lineLimit=bounded(config.maxLines??(expert?2:4),1,12,'line limit');
     list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and sufficient horizon sample budget');
     const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
@@ -579,6 +581,8 @@
     const roots=worlds.map(w=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate().score,done:false,boundary:false};});
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
     const initialScore=aggregate(roots).mean,stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
+    if(config.maxMs!==undefined)stats.timeCut=false;
+    function expired(){if(deadline===Infinity||now()<deadline)return false;stats.timeCut=true;return true;}
     const order=stage=>(a,b)=>(stage%2===0?1:-1)*(b.mean-a.mean||b.min-a.min)||((a.path?.length||0)-(b.path?.length||0));
     const position=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
@@ -595,6 +599,7 @@
           const common=[...menus[0]].filter(([k,v])=>v&&menus.every(m=>m.get(k))).sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
           if(!common.length){stats.blocked++;continue;}
           for(const [k,{a}] of common){
+            if(expired())break outer;
             if(used+active.length>allowance){stats.budgetCut=true;break outer;}
             let j=0,failed=false;const ws=[];
             for(const w of node.ws){
@@ -636,7 +641,7 @@
     function descend(start,stage,allowance){
       if(start.every(w=>w.sim.summary().phase==='finished'))return {...leaf({ws:start,...aggregate(start)}),steps:Array(horizon-stage).fill(0)};
       const startCount=stats.expanded,remaining=horizon-stage,activeCount=start.filter(w=>!w.done).length;
-      if(allowance<activeCount){stats.incompleteBranches++;return null;}
+      if(expired()||allowance<activeCount){stats.incompleteBranches++;return null;}
       // Reserve work for future stages; share the remaining allowance fairly
       // among retained lines. No branch may exceed its parent's budget.
       const stageBudget=remaining===1?allowance:Math.min(allowance,Math.max(activeCount,Math.floor(allowance/remaining)));
@@ -665,6 +670,39 @@
     const reports=new Map();for(const c of evaluated){const k=key(c.action),old=reports.get(k);if(!old||c.mean>old.mean||c.mean===old.mean&&c.min>old.min)reports.set(k,c);}
     const candidates=[...reports.values()].sort(order(0)),best=candidates[0]||null;
     return freeze({status:best?(best.boundaryWorlds?'promotion-boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon,initialScore,best,candidates,stats,approximate:true,offlineOnly:true});
+  }
+  // Offline adaptive Expert: one aggregate budget; a forced root is not a
+  // completed horizon. A four-turn fallback is explicitly labelled, never
+  // blended with five-turn evaluations. Time checks are cooperative only.
+  function planAdaptiveExpert(o,worlds,config={}){
+    if(!issued.has(o))fail('requires an issued observation');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines'],'adaptive expert config');
+    const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
+    list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
+    const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
+    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit')};
+    const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
+    const seeds=new Set(),menus=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return simulate(o,w.scenario,w.seed).options();});
+    const rootCount=Math.max(...menus.map(m=>m.length)),first=menus[0][0],rootKey=shadowActionKey(first);
+    const forced=!!rootKey&&menus.every(m=>m.length===1&&shadowActionKey(m[0])===rootKey);
+    // Visible branching and public board size are proxies for work, not
+    // estimates of win probability. Never inspect live hidden identities.
+    const board=o.sides.player.bench.length+o.sides.opponent.bench.length;
+    const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
+    const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
+    const attempts=[];let expanded=0,chosen=null;
+    function run(horizon,n){const left=remaining();if(left<1||n<horizon*worlds.length)return;
+      const r=planExpert(o,worlds,{...options,horizon,maxNodes:n,maxMs:left});expanded+=r.stats.expanded;
+      attempts.push({horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0});if(r.best)chosen=r;}
+    if(!forced&&remaining()>0){
+      // Reserve a bounded fraction for an honest four-turn retry. Unused
+      // nodes from the first attempt may also be reused.
+      const reserve=Math.max(4*worlds.length,Math.floor(budget*0.35));
+      run(5,Math.max(5*worlds.length,budget-reserve));
+      if(!chosen)run(4,budget-expanded);
+    }
+    const status=forced?'forced-root':chosen?(chosen.horizon===4?'four-turn-fallback':chosen.status):remaining()<1?'time-limit':'no-complete-plan';
+    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),attempts},offlineOnly:true});
   }
   // Shadow diagnostics are deliberately unable to return a playable action.
   // The adapter only compares stable, explicitly classified root-action fields.
@@ -735,5 +773,5 @@
     }
     return Object.freeze({choose,summary:()=>freeze({...stats})});
   }
-  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert});
+  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
