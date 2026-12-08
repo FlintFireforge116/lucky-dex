@@ -89,8 +89,8 @@
     });
   }
   // Public post-attack history: preserve engine semantics, not original UIDs.
-  const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount'];
-  const slotHistoryKeys=[...slotHistoryCounters,'dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys'];
+  const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount','lastHandEnergyAttachedTurn','lastRetreatedTurn'];
+  const slotHistoryKeys=[...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
   const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack'];
@@ -155,6 +155,8 @@
   }
   function projectSlotHistory(raw,out,refs,turn){
     for(const k of slotHistoryCounters)if(raw[k]!==undefined){out[k]=num(raw[k]);if(k.endsWith('Turn')&&out[k]>turn)fail('future slot attack history');}
+    if(raw.lastHandEnergyType!==undefined){if(raw.lastHandEnergyAttachedTurn===undefined)fail('missing hand Energy attachment turn');out.lastHandEnergyType=energy(raw.lastHandEnergyType);}
+    if(raw.lastHandEnergyAttachedTurn!==undefined&&raw.lastHandEnergyType===undefined)fail('missing hand Energy attachment type');
     if(raw.dp7DiscardedBasicAttack!==undefined)out.dp7DiscardedBasicAttack=energyCounts(raw.dp7DiscardedBasicAttack);
     if(raw.lastDamageSource!==undefined)out.lastDamageSource=publicDamageSource(raw.lastDamageSource,refs,turn);
     if(raw.lastAttackResult!==undefined)out.lastAttackResult=publicAttackResult(raw.lastAttackResult,turn);
@@ -271,7 +273,8 @@
   const liveTrackers=new WeakMap();
   function trackBattle(state,viewer='opponent'){
     sideOf(viewer);if(state?.format!=='classic')fail('Classic tracking only');
-    if(liveTrackers.has(state))fail('battle already tracked');
+    let trackers=liveTrackers.get(state);if(!trackers){trackers=new Map();liveTrackers.set(state,trackers);}
+    if(trackers.has(viewer))fail('battle already tracked');
     const countOnly=()=>({viewer,sides:Object.fromEntries(SIDES.map(w=>[w,{handCount:num(state.sides[w].hand.length),deckCount:num(state.sides[w].deck.length)}]))});
     let tracker=makeKnowledge(countOnly()),stopped=false;
     function resetSide(w,b){tracker.accept({audience:'public',side:w,kind:'handReset',count:b.handCount});tracker.accept({audience:'public',side:w,kind:'deckChange',count:b.deckCount});}
@@ -284,10 +287,10 @@
       }catch(_){tracker=makeKnowledge({viewer,sides:packet.counts});}
     });
     function current(){if(stopped)fail('tracking stopped');if(!unsubscribe.isActive())fail('tracking detached');const k=tracker.snapshot(),counts=countOnly().sides;for(const w of SIDES)if(k.sides[w].handCount!==counts[w].handCount||k.sides[w].deckCount!==counts[w].deckCount)resetSide(w,counts[w]);return tracker;}
-    const handle=Object.freeze({snapshot:()=>current().snapshot(),observe:()=>observe(state,viewer,current()),stop(){if(!stopped){stopped=true;unsubscribe();liveTrackers.delete(state);}}});
-    liveTrackers.set(state,handle);return handle;
+    const handle=Object.freeze({snapshot:()=>current().snapshot(),observe:()=>observe(state,viewer,current()),stop(){if(!stopped){stopped=true;unsubscribe();trackers.delete(viewer);if(!trackers.size&&liveTrackers.get(state)===trackers)liveTrackers.delete(state);}}});
+    trackers.set(viewer,handle);return handle;
   }
-  function trackedObservation(state,viewer='opponent'){const handle=liveTrackers.get(state);if(!handle||handle.snapshot().viewer!==viewer)fail('no matching live tracker');return handle.observe();}
+  function trackedObservation(state,viewer='opponent'){const handle=liveTrackers.get(state)?.get(viewer);if(!handle||handle.snapshot().viewer!==viewer)fail('no matching live tracker');return handle.observe();}
   function attachKnowledge(observation,memory){
     const get=memories.get(memory);if(!get)fail('requires an issued knowledge tracker');const k=get();if(k.viewer!==observation.viewer)fail('knowledge viewer mismatch');
     for(const who of SIDES){const b=k.sides[who],o=observation.sides[who];if(b.handCount!==o.handCount||b.deckCount!==o.deckCount)fail('knowledge zone counts stale');}
@@ -622,7 +625,7 @@
     }
     // Do not export sampled card identities, future action indices, RNG, or
     // speculative logs. Only the common first action is a recommendation.
-    const report=x=>({action:x.path[0],mean:x.mean,min:x.min,max:x.max,wins:x.wins,losses:x.losses,steps:x.path.length,samples:worlds.length});
+    const report=x=>({action:x.path[0],mean:x.mean,min:x.min,max:x.max,wins:x.wins,losses:x.losses,steps:x.path.length,samples:worlds.length,achievedTurns:Math.min(1,...x.ws.map(w=>w.sim.summary().completedTurns))});
     return freeze({status:best?'complete':'no-complete-plan',viewer:o.viewer,horizon:1,initialScore,best:best?{...report(best),improvement:best.mean-initialScore}:null,candidates:[...rootReports.values()].sort(order).map(report),stats:{expanded,invalid,blocked,duplicates,pruned,finished,budgetCut,nodeBudget:budget,beamWidth:width,maxActions:depth},approximate:true,offlineOnly:true});
   }
   // Offline two-turn adversarial beam search. First retain diverse complete
@@ -904,52 +907,55 @@
     const matches=legal.filter(a=>shadowActionKey(a)===key);
     return matches.length===1?matches[0]:null;
   }
-  function createBeginnerSession(ownDeck,seed){
+  function createBeginnerSession(ownDeck,seed,viewer='opponent'){
+    sideOf(viewer);
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
-    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0};
+    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,achievedTurns:0,depthCounts:{},reasons:{},totalMs:0};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
-      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!=='opponent'||!Array.isArray(legal))return null;
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
       if(bound&&bound!==state)return null;if(!bound)bound=state;
       if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;}
       // Never repeat planning work on the same inspected step; re-observe after
       // each real action. A per-turn cap also bounds repeated optional actions.
       const stamp=String(actionCount);if(attempts>=4||lastStamp===stamp)return null;
-      lastStamp=stamp;attempts++;stats.attempted++;const start=now();
+      lastStamp=stamp;attempts++;stats.attempted++;const start=now();let reason='unsupported-observation';
       try{
-        const o=trackedObservation(state,'opponent');
+        const o=trackedObservation(state,viewer);reason='unsupported-hypothesis';
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
         const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
-        const r=planUncertainCurrentTurn(o,worlds,{maxNodes:64,beamWidth:3,maxActions:5});stats.expanded+=r.stats.expanded;
+        reason='search-error';const r=planUncertainCurrentTurn(o,worlds,{maxNodes:64,beamWidth:3,maxActions:5});stats.expanded+=r.stats.expanded;
         const chosen=mapLiveRoot(r.best?.action,legal);
-        if(chosen){stats.selected++;return chosen;}
+        if(chosen){stats.selected++;const depth=r.best?.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;return chosen;}
+        reason=r.best?'unmapped':r.status;
       }catch(_){/* Fail closed; no speculative identities or raw errors. */}
-      finally{stats.maxMs=Math.max(stats.maxMs,Math.round(now()-start));}
-      stats.fallback++;return null;
+      finally{const ms=Math.max(0,Math.round(now()-start));stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;}
+      stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
-    return Object.freeze({choose,summary:()=>freeze({...stats})});
+    Object.defineProperties(choose,{tacticalDifficulty:{value:'Beginner'},tacticalViewer:{value:viewer}});
+    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts}})});
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
   const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:1024,beamWidth:3,maxLines:2,maxActions:6,maxMs:5000}});
-  function createTacticalSession(ownDeck,seed,difficulty){
-    if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed);
+  function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
+    sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     const {horizon,...config}=LIVE_TIERS[difficulty];
     let bound=null,turn=null,attempts=0,lastStamp=null;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{}};
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
-      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!=='opponent'||!Array.isArray(legal))return null;
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
       if(bound&&bound!==state)return null;if(!bound)bound=state;
       if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;}
       const stamp=String(actionCount);if(attempts>=(difficulty==='Expert'?1:2)||lastStamp===stamp)return null;
       lastStamp=stamp;attempts++;stats.attempted++;const start=now();let reason='unsupported-observation';
       try{
-        const o=trackedObservation(state,'opponent');reason='unsupported-hypothesis';
+        const o=trackedObservation(state,viewer);reason='unsupported-hypothesis';
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
         const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
         reason='search-error';
@@ -957,14 +963,14 @@
         stats.expanded+=r.stats?.expanded??r.diagnostics.expanded;
         const chosen=mapLiveRoot(difficulty==='Expert'?r.action:r.best?.action,legal);
         reason=r.status;
-        if(chosen){stats.selected++;stats.achievedTurns=Math.max(stats.achievedTurns,r.best?.achievedTurns??r.achievedTurns??0);if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;return chosen;}
+        if(chosen){stats.selected++;const depth=r.best?.achievedTurns??r.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;return chosen;}
         if(r.best||r.action)reason='unmapped';
       }catch(_){/* No raw errors or hypothetical card identities leave planner. */}
-      finally{stats.maxMs=Math.max(stats.maxMs,Math.round(now()-start));}
+      finally{const ms=Math.max(0,Math.round(now()-start));stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
-    Object.defineProperty(choose,'tacticalDifficulty',{value:difficulty});
-    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons}})});
+    Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
+    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts}})});
   }
   return Object.freeze({createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });

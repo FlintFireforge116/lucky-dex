@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+'use strict';
+// Identical 30-card lists and Zone plans, shared real engine and legal checks.
+const A=require('./audit-deck-battles.cjs'),C=require('../app/src/main/assets/tcg-classic-battle-data'),P=require('../app/src/main/assets/tcgp-battle-planning'),AI=require('../app/src/main/assets/tcgp-battle-ai');
+const levels=AI.DIFFICULTIES,sides=['player','opponent'];
+function tasks({cards=C.CLASSIC30_LOANER_DECK,energy=['Fire','Fighting'],seed=120,lower='Beginner',higher='Expert',mode='experimental',name='loaner'}={}){
+ if(!C.validateDeck(cards).ok||!levels.includes(lower)||!levels.includes(higher)||!['experimental','legacy','same-tier'].includes(mode)||!Number.isInteger(seed)||seed<1||seed>0xffffffff||mode==='same-tier'&&lower!==higher)throw Error('Invalid benchmark settings');
+ const r={selected:[...new Set(cards)].map(id=>({id,quantity:cards.filter(c=>c===id).length})),energy:[...energy],anchorId:null},pair={id:`${name}/${mode}/${lower}-${higher}`,conditions:{theme:name},competitive:r,random:r};
+ return A.fixtures(pair,seed).map(fixture=>({pair,fixture,lower,higher,mode}));
+}
+function play(task,opts={}){
+ const {pair,fixture,lower,higher,mode}=task,sideTier=side=>side===fixture.competitiveSide?higher:lower;
+ const deck=pair.competitive.selected.flatMap(c=>Array(c.quantity).fill(c.id)).sort(),sessions={},trackers=[];let initialized=false;
+ const opportunities={player:0,opponent:0};
+ const policy={sameAction:AI.sameAction,chooseAction(state,side,_difficulty,n){
+   if(!initialized){initialized=true;for(const w of sides){const tier=sideTier(w);if(mode==='legacy'||mode==='same-tier'&&w!==fixture.competitiveSide)continue;
+     trackers.push(P.trackBattle(state,w));
+     const seed=((fixture.seed^0x51ed270b^(w==='player'?0x12345678:0x76543210))>>>0)||1;
+     sessions[w]=P.createTacticalSession(deck,seed,tier,w);
+   }}
+   if(state.phase==='battle')opportunities[side]++;
+   return AI.chooseAction(state,side,sideTier(side),n,sessions[side]?.choose);
+ }};
+ let game;try{game=A.simulate(pair,fixture,{...opts,policy});}finally{for(const t of trackers)t.stop();}
+ const label=w=>w===fixture.competitiveSide?'higher':'lower';
+ return {...game,difficulty:null,mode,lower,higher,tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner};
+}
+function summarize(games){const r={attempted:games.length,statuses:{},wins:{higher:0,lower:0,draw:0},unresolved:0,turnLimit:0,planner:{}};
+ for(const label of ['higher','lower'])r.planner[label]={enabledGames:0,battleDecisions:0,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,totalMs:0,achievedTurns:0,depthCounts:{},reasons:{},forced:0,fourTurnFallback:0};
+ for(const g of games){r.statuses[g.status]=(r.statuses[g.status]||0)+1;if(g.status==='finished'&&g.reason!=='turn-limit'&&['competitive','random','draw'].includes(g.winnerStyle))r.wins[g.winnerStyle==='competitive'?'higher':g.winnerStyle==='random'?'lower':'draw']++;else{r.unresolved++;if(g.reason==='turn-limit')r.turnLimit++;}
+ for(const label of ['higher','lower']){const a=r.planner[label],b=g.planner[label];a.enabledGames+=Number(b.enabled);for(const k of ['battleDecisions','attempted','selected','fallback','expanded','totalMs','forced','fourTurnFallback'])a[k]+=b[k]||0;for(const k of ['maxMs','achievedTurns'])a[k]=Math.max(a[k],b[k]||0);for(const k of ['depthCounts','reasons'])for(const [key,v] of Object.entries(b[k]||{}))a[k][key]=(a[k][key]||0)+v;}}
+ return r;
+}
+if(require.main===module){const args=process.argv.slice(2),get=(k,d)=>args.find(a=>a.startsWith(`--${k}=`))?.slice(k.length+3)??d;
+ const seed=Number(get('seed',120)),lower=get('lower','Beginner'),higher=get('higher','Expert'),mode=get('mode','experimental'),name=get('deck','loaner');let cards=C.CLASSIC30_LOANER_DECK,energy=['Fire','Fighting'];
+ if(name!=='loaner'){const snapshot=require('../docs/CLASSIC_OPPONENT_DIFFICULTY_AUDIT.json');const i=Number(name);if(!Number.isInteger(i)||!snapshot.results[i])throw Error('Unknown deck index');({cards,energyTypes:energy}=snapshot.results[i]);}
+ const settings={seed,lower,higher,mode,name,cards,energy},all=tasks(settings),index=get('fixture',null),selected=index===null?all:[all[Number(index)]];if(selected.some(x=>!x))throw Error('Invalid fixture');const games=[];
+ for(const task of selected){const g=play(task);games.push(g);console.error(g.id,g.status,g.winnerStyle,g.turnNumber,JSON.stringify(g.planner));}
+ console.log(JSON.stringify({schema:1,scope:'Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Timing and deadline-sensitive outcomes may vary by machine. Turn limits are unresolved, not wins.',settings,summary:summarize(games),games},null,2));if(games.some(g=>g.status!=='finished'))process.exitCode=1;
+}
+module.exports={tasks,play,summarize};

@@ -1920,9 +1920,9 @@
       }else {selected=legal.find(a=>!row.actions.some(old=>sameAction(old,a)));if(!selected||h.steps>=96){selected=null;h.blocked=true;}}
     }else {
       // Experimental policies are subordinate to the shared loop guard.
-      // Classic opponent only; higher tiers require explicit matching opt-in.
+      // Classic opponent by default; a headless player policy requires explicit matching viewer and tier.
       // Validate the actual menu; failure retains the selected legacy tier.
-      if(side==='opponent'&&state.phase==='battle'&&typeof experimentalPolicy==='function'&&(difficulty==='Beginner'||(['Intermediate','Advanced','Expert'].includes(difficulty)&&experimentalPolicy.tacticalDifficulty===difficulty)))try{
+      if(state.phase==='battle'&&typeof experimentalPolicy==='function'&&(side==='opponent'?(experimentalPolicy.tacticalViewer===undefined||experimentalPolicy.tacticalViewer===side)&&(difficulty==='Beginner'||(['Intermediate','Advanced','Expert'].includes(difficulty)&&experimentalPolicy.tacticalDifficulty===difficulty)):experimentalPolicy.tacticalViewer===side&&experimentalPolicy.tacticalDifficulty===difficulty&&DIFFICULTIES.includes(difficulty)))try{
         const legal=core.legalActions(state,side),proposal=experimentalPolicy(state,legal,actionCount);
         if(proposal&&legal.includes(proposal))selected=proposal;
       }catch(_){/* Safe fallback below. */}

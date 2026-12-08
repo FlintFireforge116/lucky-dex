@@ -24,15 +24,16 @@
   const KNOWLEDGE_SIDES=['player','opponent'];
   function watchKnowledge(state,viewer,receive){
     if(state?.format!=='classic'||!KNOWLEDGE_SIDES.includes(viewer)||typeof receive!=='function')throw new Error('Invalid Classic knowledge observer');
-    if(knowledgeObservers.has(state))throw new Error('Knowledge observer already attached');
-    const observer={viewer,receive};knowledgeObservers.set(state,observer);
-    const stop=()=>{if(knowledgeObservers.get(state)===observer)knowledgeObservers.delete(state);};
-    stop.isActive=()=>knowledgeObservers.get(state)===observer;return stop;
+    let observers=knowledgeObservers.get(state);if(!observers){observers=new Map();knowledgeObservers.set(state,observers);}
+    if(observers.has(viewer))throw new Error('Knowledge observer already attached');
+    const observer={viewer,receive};observers.set(viewer,observer);
+    const stop=()=>{if(observers.get(viewer)===observer){observers.delete(viewer);if(!observers.size&&knowledgeObservers.get(state)===observers)knowledgeObservers.delete(state);}};
+    observer.stop=stop;stop.isActive=()=>knowledgeObservers.get(state)===observers&&observers.get(viewer)===observer;return stop;
   }
   const knowledgeCounts=state=>Object.fromEntries(KNOWLEDGE_SIDES.map(w=>[w,{handCount:state.sides[w].hand.length,deckCount:state.sides[w].deck.length}]));
   const sameRefs=(a,b)=>a.length===b.length&&a.every((r,i)=>r===b[i]);
-  function beginKnowledgeAction(state,observer,action){
-    const j={observer,events:[],audited:state.phase==='battle'&&['attach','bench','evolve','endTurn','attachSpecial'].includes(action?.type),sides:{}};
+  function beginKnowledgeAction(state,observers,action){
+    const j={observers:[...observers.values()],events:[],audited:state.phase==='battle'&&['attach','bench','evolve','endTurn','attachSpecial'].includes(action?.type),sides:{}};
     // The initial Hypnotic hand selection is an audited public discard; arbitrary
     // copied attacks are NOT yet audited. No knowledge from rollback choices.
     if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sm10HypnoticHand')j.audited=true;
@@ -40,11 +41,11 @@
     knowledgeActions.set(state,j);return j;
   }
   function knowledgeEvent(j,v,kind,fields={},audience='public'){
-    if(audience==='public'||audience===j.observer.viewer)j.events.push({audience,side:v.who,kind,...fields});
+    if(audience==='public'||j.observers.some(o=>o.viewer===audience))j.events.push({audience,side:v.who,kind,...fields});
   }
   function knowledgeDraw(board,ref){const k=knowledgeBoards.get(board);if(!k)return;const {j,v}=k;if(v.deck.shift()!==ref)v.valid=false;v.hand.push(ref);knowledgeEvent(j,v,'draw',{count:1});}
   function knowledgePublicHandRemoval(state,side,index,ref){const j=knowledgeActions.get(state);if(!j)return;const v=j.sides[side];if(v.hand.splice(index,1)[0]!==ref)v.valid=false;knowledgeEvent(j,v,'handRemove',{count:1,cards:[ref.cardId]});}
-  function knowledgeReveal(state,viewer,side,kind,refs){const j=knowledgeActions.get(state);if(!j)return;j.audited=true;const v=j.sides[side];if(viewer!==j.observer.viewer)return;knowledgeEvent(j,v,kind,{cards:refs.map(r=>r.cardId)},viewer);}
+  function knowledgeReveal(state,viewer,side,kind,refs){const j=knowledgeActions.get(state);if(!j)return;j.audited=true;const v=j.sides[side];if(!j.observers.some(o=>o.viewer===viewer))return;knowledgeEvent(j,v,kind,{cards:refs.map(r=>r.cardId)},viewer);}
   function knowledgeShuffleBefore(state,items){const j=knowledgeActions.get(state);if(!j)return null;const v=KNOWLEDGE_SIDES.map(w=>j.sides[w]).find(x=>x.board.deck===items);if(!v)return null;if(!sameRefs(v.deck,items))v.valid=false;return {j,v};}
   function knowledgeShuffleAfter(k,items){if(!k)return;k.v.deck=items.slice();knowledgeEvent(k.j,k.v,'shuffle');}
   function finishKnowledgeAction(state,j,ok){
@@ -53,7 +54,13 @@
     for(const who of KNOWLEDGE_SIDES){const v=j.sides[who],b=state.sides[who];if(!ok||!j.audited||state.pendingChoice?.special==='coinReroll'||!v.valid||!sameRefs(v.hand,b.hand)||!sameRefs(v.deck,b.deck))invalid.push(who);}
     // Unsupported effects, rollbacks and missed same-count changes clear the
     // relevant certainty. Never forward a speculative or uncommitted event.
-    j.observer.receive({counts,invalid,events:j.events.filter(e=>!invalid.includes(e.side))});
+    for(const observer of j.observers){
+      if(knowledgeObservers.get(state)?.get(observer.viewer)!==observer)continue;
+      // Each receiver gets a separate packet; private reveal provenance and
+      // identities are excluded for the other viewer before delivery.
+      const packet={counts:Object.fromEntries(KNOWLEDGE_SIDES.map(w=>[w,{...counts[w]}])),invalid:[...invalid],events:j.events.filter(e=>!invalid.includes(e.side)&&(e.audience==='public'||e.audience===observer.viewer)).map(e=>({...e,...(e.cards?{cards:[...e.cards]}:{})}))};
+      try{observer.receive(packet);}catch(_){observer.stop();}
+    }
   }
 
 
