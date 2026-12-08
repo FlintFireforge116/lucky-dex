@@ -1284,12 +1284,16 @@
         pending={id:++serial,task:payload,resolve,timer:setTimeout(()=>close('worker-timeout'),timeout)};send();});}
     return Object.freeze({search,close});
   }
-  function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
+  function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
+    keys(options,['strategicEvaluation'],'tactical session options');
+    if(options.strategicEvaluation!==undefined&&(difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid strategic evaluation override');
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     const {horizon,...config}=LIVE_TIERS[difficulty];
+    // Explicit offline evaluation ablation; existing callers keep their default.
+    if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
     const expert=difficulty==='Expert',turnNodeCap=1536,turnMsCap=5000,attemptCap=expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
     const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,hypothesisFailures:{},unmappedTypes:{}};
