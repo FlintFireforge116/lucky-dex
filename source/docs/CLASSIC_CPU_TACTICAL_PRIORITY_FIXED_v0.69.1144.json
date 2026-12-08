@@ -1,0 +1,171 @@
+{
+  "scope": "Fixed clock and node budget; isolated synthetic fixtures, not live strength measurements",
+  "config": {
+    "maxMs": 2500,
+    "maxNodes": 128,
+    "maxActions": 4,
+    "maxLines": 2,
+    "beamWidth": 2,
+    "reserveExtension": true
+  },
+  "results": [
+    {
+      "name": "powered-active",
+      "menu": [
+        {
+          "action": {
+            "type": "attach",
+            "target": "active"
+          },
+          "priority": 11.25
+        },
+        {
+          "action": {
+            "type": "attach",
+            "target": "bench",
+            "benchIndex": 0
+          },
+          "priority": 44.5625
+        },
+        {
+          "action": {
+            "type": "retreat",
+            "benchIndex": 0
+          },
+          "priority": 20
+        },
+        {
+          "action": {
+            "type": "attack",
+            "attackIndex": 0,
+            "attackCardId": "base1-52",
+            "cardId": "base1-52"
+          },
+          "priority": 1020
+        },
+        {
+          "action": {
+            "type": "endTurn"
+          },
+          "priority": 2000
+        }
+      ],
+      "baseline": {
+        "status": "four-turn-fallback",
+        "action": {
+          "type": "attach",
+          "target": "bench",
+          "benchIndex": 0
+        },
+        "achievedTurns": 2,
+        "expanded": 96,
+        "score": 1000000
+      },
+      "prioritized": {
+        "status": "four-turn-fallback",
+        "action": {
+          "type": "attach",
+          "target": "bench",
+          "benchIndex": 0
+        },
+        "achievedTurns": 2,
+        "expanded": 96,
+        "score": 1000000
+      }
+    },
+    {
+      "name": "wrong-color-active",
+      "menu": [
+        {
+          "action": {
+            "type": "attach",
+            "target": "active"
+          },
+          "priority": 18.5
+        },
+        {
+          "action": {
+            "type": "attach",
+            "target": "bench",
+            "benchIndex": 0
+          },
+          "priority": 44.0625
+        },
+        {
+          "action": {
+            "type": "endTurn"
+          },
+          "priority": 2000
+        }
+      ],
+      "baseline": {
+        "status": "complete",
+        "action": {
+          "type": "attach",
+          "target": "bench",
+          "benchIndex": 0
+        },
+        "achievedTurns": 5,
+        "expanded": 128,
+        "score": 5.120000000000001
+      },
+      "prioritized": {
+        "status": "complete",
+        "action": {
+          "type": "attach",
+          "target": "bench",
+          "benchIndex": 0
+        },
+        "achievedTurns": 5,
+        "expanded": 128,
+        "score": 5.120000000000001
+      }
+    },
+    {
+      "name": "immediate-active",
+      "menu": [
+        {
+          "action": {
+            "type": "attach",
+            "target": "active"
+          },
+          "priority": 64.25
+        },
+        {
+          "action": {
+            "type": "attach",
+            "target": "bench",
+            "benchIndex": 0
+          },
+          "priority": 44.5625
+        },
+        {
+          "action": {
+            "type": "endTurn"
+          },
+          "priority": 2000
+        }
+      ],
+      "baseline": {
+        "status": "four-turn-fallback",
+        "action": {
+          "type": "attach",
+          "target": "active"
+        },
+        "achievedTurns": 2,
+        "expanded": 96,
+        "score": 1000000
+      },
+      "prioritized": {
+        "status": "four-turn-fallback",
+        "action": {
+          "type": "attach",
+          "target": "active"
+        },
+        "achievedTurns": 2,
+        "expanded": 96,
+        "score": 1000000
+      }
+    }
+  ]
+}

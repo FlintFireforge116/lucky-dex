@@ -451,6 +451,48 @@
     const state=materialize(observation,scenario,seed);
     return simulationSession(state,observation.viewer,state.turnNumber,0);
   }
+  // Ordering-only printed readiness estimate. Conditional providers, modifiers
+  // and effects are deliberately not guessed; the engine still scores outcomes.
+  const energyCode=Object.fromEntries(Object.entries(data.CLASSIC?.ENERGY_CODE||{}).map(([t,c])=>[c,t]));
+  function printedAttackPotential(slot,additional={}){
+    if(!slot)return 0;
+    const available={...slot.energy};
+    for(const r of slot.specialEnergy||[])if(r.cardId==='base1-96')available.Colorless=(available.Colorless||0)+2;
+    for(const [t,n] of Object.entries(additional))available[t]=(available[t]||0)+n;
+    const total=Object.values(available).reduce((n,v)=>n+v,0);let best=0;
+    for(const a of data.cardById(slot.cardId)?.attacks||[]){
+      const cost=Array.from(a.cost||'');if(cost.some(c=>!energyCode[c]))continue;
+      if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
+      const counts={};for(const c of cost)if(c!=='C')counts[energyCode[c]]=(counts[energyCode[c]]||0)+1;
+      const missing=Math.max(0,cost.length-total,Object.entries(counts).reduce((n,[t,v])=>n+Math.max(0,v-(available[t]||0)),0));
+      best=Math.max(best,(15+Math.min(180,Math.max(0,Number(a.damage)||0)))/(1+missing)**2);
+    }
+    return best;
+  }
+  function tacticalOrderScore(state,actor,a){
+    const b=state.sides[actor];if(!b)return 0;
+    const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
+    if(a.type==='endTurn')return 2000; // Preserve a cheap completed baseline.
+    if(a.type==='attack'){
+      const attack=data.cardById(a.attackCardId||a.cardId)?.attacks?.[a.attackIndex];
+      return 1000+Math.min(500,Math.max(0,Number(attack?.damage)||0));
+    }
+    if(a.type==='attach'||a.type==='attachSpecial'){
+      const c=a.type==='attachSpecial'?data.cardById(a.cardId):null;
+      const t=a.type==='attach'?b.energyType:c?.basicEnergy?(c.energyType||c.subtype):null;
+      const added=t&&TYPES.includes(t)?{[t]:1}:c?.id==='base1-96'?{Colorless:2}:null;
+      if(!slot||!added)return 15; // Unknown conditional Energy: do not guess.
+      const gain=printedAttackPotential(slot,added)-printedAttackPotential(slot);
+      const hp=Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0));
+      return 10+Math.max(0,gain)*(slot===b.active?2:1.25)+Math.min(5,hp/40);
+    }
+    if(a.type==='evolve')return a.target==='active'?65:48;
+    if(a.type==='bench')return b.bench.length===0?70:20;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return 40;
+    if(a.type==='retreat'&&bench)return 20+Math.max(0,printedAttackPotential(bench)-printedAttackPotential(b.active));
+    if(a.type==='promote'&&bench)return 30+printedAttackPotential(bench);
+    return 25;
+  }
   function simulationSession(initial,observer,start,initialSteps,initialMemo){
     // State belongs exclusively to the sandbox. Forks share a read-only
     // snapshot until stepping; all engine calls receive detached copies.
@@ -506,7 +548,7 @@
       return projectedScore(observer);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:a=>tacticalOrderScore(state,actor(),a),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -730,7 +772,8 @@
   }
   function planAlternatingTurns(o,worlds,config,horizon,retain=null){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions'],'alternating search config');
+    const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
@@ -756,7 +799,12 @@
           const active=node.ws.filter(w=>!w.done);if(!active.length)continue;
           if(active.some(w=>w.sim.summary().actor!==actor)){stats.blocked++;continue;}
           let menus;try{menus=active.map(w=>{const m=new Map();for(const [i,a] of w.sim.options().entries()){const k=key(a);m.set(k,m.has(k)?null:{a,i});}return m;});}catch(_){stats.invalid++;continue;}
-          const common=[...menus[0]].filter(([k,v])=>v&&menus.every(m=>m.get(k))).sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
+          const common=[...menus[0]].filter(([k,v])=>v&&menus.every(m=>m.get(k)));
+          if(prioritize){
+            const ranked=common.map(entry=>({entry,score:active.reduce((n,w)=>n+w.sim.orderScore(entry[1].a),0)}));
+            ranked.sort((a,b)=>b.score-a.score||a.entry[0].localeCompare(b.entry[0]));
+            common.splice(0,common.length,...ranked.map(x=>x.entry));
+          }else common.sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
           if(!common.length){stats.blocked++;continue;}
           for(const [k,{a}] of common){
             if(expired())break outer;
@@ -879,12 +927,13 @@
   // blended with five-turn evaluations. Time checks are cooperative only.
   function planAdaptiveExpert(o,worlds,config={}){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension'],'adaptive expert config');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions'],'adaptive expert config');
     const reserveExtension=config.reserveExtension===undefined?false:bool(config.reserveExtension);
+    const prioritizeActions=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
-    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit')};
+    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
     const seeds=new Set(),menus=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return simulate(o,w.scenario,w.seed).options();});
     const rootCount=Math.max(...menus.map(m=>m.length)),first=menus[0][0],rootKey=shadowActionKey(first);
@@ -1000,7 +1049,7 @@
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true}});
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true}});
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
