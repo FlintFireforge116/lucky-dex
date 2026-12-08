@@ -851,15 +851,25 @@
     const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
     const attempts=[];let expanded=0,chosen=null;
-    function run(horizon,n){const left=remaining();if(left<1||n<horizon*worlds.length)return;
+    function run(horizon,n,limit=Infinity){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
       const r=planExpert(o,worlds,{...options,horizon,maxNodes:n,maxMs:left});expanded+=r.stats.expanded;
-      attempts.push({horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0});if(r.best)chosen=r;}
+      attempts.push({horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0});if(r.best&&(!chosen||r.best.achievedTurns>=chosen.best.achievedTurns))chosen=r;}
     if(!forced&&remaining()>0){
-      // Reserve a bounded fraction for an honest four-turn retry. Unused
-      // nodes from the first attempt may also be reused.
-      const reserve=Math.max(4*worlds.length,Math.floor(budget*0.35));
-      run(5,Math.max(5*worlds.length,budget-reserve));
-      if(!chosen)run(4,budget-expanded);
+      // Under the tight live deadline, seek a four-turn result first. Keep
+      // it if a subsequent five-turn search cannot improve actual depth.
+      // On more generous offline budgets, reserve both nodes and time for
+      // the four-turn retry rather than letting the first attempt consume all.
+      const left=remaining(),minFour=4*worlds.length,minFive=5*worlds.length;
+      if(ms<=2500&&budget>=minFour){
+        const reserve=Math.max(minFive,Math.floor(budget*0.25));
+        const split=budget>=minFour+minFive;
+        run(4,split?Math.max(minFour,budget-reserve):budget,left);
+        if(!chosen||chosen.best.achievedTurns>=4)run(5,budget-expanded);
+      }else{
+        const reserve=Math.max(minFour,Math.floor(budget*0.35)),split=budget>=minFour+minFive;
+        run(5,split?Math.max(minFive,budget-reserve):budget,split?Math.max(1,Math.floor(left*0.65)):left);
+        if(!chosen)run(4,budget-expanded);
+      }
     }
     const status=forced?'forced-root':chosen?(chosen.horizon===4?'four-turn-fallback':chosen.status):remaining()<1?'time-limit':'no-complete-plan';
     return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),attempts},offlineOnly:true});

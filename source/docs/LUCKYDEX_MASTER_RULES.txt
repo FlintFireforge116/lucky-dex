@@ -1,8 +1,8 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.87
+Document version: 2.88
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1140 (recovery 177/177; Phase 1 initial implementations; Phase 2 opt-in Test Lab tactical tiers, matched benchmark, public history and bounded Expert replanning). Production tactics unchanged; latest CI/device status must be checked.
+Current source baseline: v0.69.1141 (recovery 177/177; Phase 1 initial implementations; Phase 2 opt-in Test Lab tactical tiers, matched benchmark, public history, bounded Expert replanning and deadline-aware search efficiency). Production tactics unchanged; latest CI/device status must be checked.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7614,3 +7614,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 [PHASE 2 v1139] Matched-deck benchmark uses the same exact card list and Energy plan on both seats, all four seat/start permutations per seed, shared actual legality and independent per-viewer knowledge journals and sampled RNG. Experimental policies are explicit per viewer and tier; production policy remains unchanged. Filter private reveal identities and provenance before each independent callback; a failing observer must not detach or mutate the other. Preserve audited public lastHandEnergyType/lastHandEnergyAttachedTurn and lastRetreatedTurn (valid type and nonfuture turn); unknown fields remain fail-closed. Count actual completed depths, including zero for terminal/promotion boundaries before turn advancement, fallbacks, selection coverage and wall-clock measurements separately. Do not count engine turn limits as wins. Initial sample is not calibrated strength evidence. See docs/CLASSIC_CPU_MATCHED_BENCHMARK_v0.69.1139.md.
 
 [PHASE 2 v1140] Supersedes the Expert live attempt/time budget in v1138 only: up to three distinct inspected steps per turn, 1024 simulated actions per attempt, 1536 cumulative per turn, cooperative 2500 ms attempt and 5000 ms turn targets including observation/sampling. Count actual elapsed time and expansions, budget/cap skips, repeated attempts and actual completed depths. A sole classified actual legal action after validated observation needs no speculative simulation and records zero completed turns. Retain strict observation, shared legality and loop guard, same-tier fallback, Test Lab opt-in and independent RNG. Never promise hard latency or equal strategic strength at different budgets. See docs/CLASSIC_CPU_EXPERT_REPLANNING_v0.69.1140.md.
+
+[PHASE 2 v1141] Printed card metadata may be reused within a single read-only effect predicate; never cache dynamic suppression/modifier outcomes across actions. Tight adaptive Expert deadlines prioritize a four-turn result and attempt five only with remaining budget; generous deadlines preserve five-first with a separate four-turn time reserve. Actual completed turns, terminal and promotion boundaries, and same-tier fallback must remain explicit. This is a provisional performance/coverage trade-off, not proof of tactical strength; normal tactical policy unchanged. See docs/CLASSIC_CPU_SEARCH_EFFICIENCY_v0.69.1141.md.

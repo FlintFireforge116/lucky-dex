@@ -101,7 +101,7 @@
   function typesOf(card){return Array.isArray(card?.types)&&card.types.length?card.types:[card?.subtype].filter(Boolean);}
   function hasType(card,type){return typesOf(card).includes(type);}
   function normName(value){ return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' '); }
-  function cardById(id){ if(typeof id==='string'){const exact=CARD_BY_ID[id];if(exact)return exact;const exactPrint=PRINT_BY_ID[id];if(exactPrint)return CARD_BY_ID[exactPrint.gameplayId]||CARD_BY_ID[normId(exactPrint.gameplayId)]||null;}const key=normId(id),print=PRINT_BY_ID[key],pocket=CARD_BY_ID[print?normId(print.gameplayId):key]; return pocket || classic?.cardById?.(id) || null; }
+  function cardById(id){ if(id==null||id==='')return null;if(typeof id==='string'){const exact=CARD_BY_ID[id];if(exact)return exact;const exactPrint=PRINT_BY_ID[id];if(exactPrint)return CARD_BY_ID[exactPrint.gameplayId]||CARD_BY_ID[normId(exactPrint.gameplayId)]||null;}const key=normId(id),print=PRINT_BY_ID[key],pocket=CARD_BY_ID[print?normId(print.gameplayId):key]; return pocket || classic?.cardById?.(id) || null; }
   function gameplayIdForOwned(owned){
     if (!owned || String(owned.source || '').toLowerCase() !== 'tcgp') return null;
     const exact=cardById(owned.id);

@@ -1,0 +1,249 @@
+{
+  "scope": "Sequential unprofiled Node runs on the same host with identical 1024-expansion fixture and no deadline; not Android measurements, one pair only.",
+  "baseline": {
+    "ms": 7179.857376000001,
+    "report": {
+      "status": "complete",
+      "viewer": "opponent",
+      "horizon": 5,
+      "initialScore": 0,
+      "best": {
+        "action": {
+          "type": "attach",
+          "target": "active"
+        },
+        "ownMean": 12.520000000000007,
+        "mean": -0.4799999999999969,
+        "min": -0.4799999999999969,
+        "max": -0.4799999999999969,
+        "wins": 0,
+        "losses": 0,
+        "ownSteps": 2,
+        "replySteps": 3,
+        "followupSteps": 3,
+        "turnSteps": [
+          2,
+          3,
+          3,
+          3,
+          2
+        ],
+        "samples": 2,
+        "achievedTurns": 5,
+        "terminalWorlds": 0,
+        "boundaryWorlds": 0
+      },
+      "candidates": [
+        {
+          "action": {
+            "type": "attach",
+            "target": "active"
+          },
+          "ownMean": 12.520000000000007,
+          "mean": -0.4799999999999969,
+          "min": -0.4799999999999969,
+          "max": -0.4799999999999969,
+          "wins": 0,
+          "losses": 0,
+          "ownSteps": 2,
+          "replySteps": 3,
+          "followupSteps": 3,
+          "turnSteps": [
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "samples": 2,
+          "achievedTurns": 5,
+          "terminalWorlds": 0,
+          "boundaryWorlds": 0
+        },
+        {
+          "action": {
+            "type": "attach",
+            "target": "bench",
+            "benchIndex": 0
+          },
+          "ownMean": 1.120000000000001,
+          "mean": -2.8799999999999955,
+          "min": -2.8799999999999955,
+          "max": -2.8799999999999955,
+          "wins": 0,
+          "losses": 0,
+          "ownSteps": 2,
+          "replySteps": 3,
+          "followupSteps": 3,
+          "turnSteps": [
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "samples": 2,
+          "achievedTurns": 5,
+          "terminalWorlds": 0,
+          "boundaryWorlds": 0
+        }
+      ],
+      "stats": {
+        "expanded": 1024,
+        "stageExpanded": [
+          12,
+          84,
+          192,
+          332,
+          404
+        ],
+        "stageLines": [
+          4,
+          20,
+          48,
+          86,
+          84
+        ],
+        "invalid": 0,
+        "blocked": 0,
+        "duplicates": 30,
+        "pruned": 182,
+        "budgetCut": true,
+        "incompleteBranches": 0,
+        "boundaryLeaves": 0,
+        "nodeBudget": 1024,
+        "beamWidth": 3,
+        "maxActionsPerTurn": 5,
+        "maxLines": 2
+      },
+      "approximate": true,
+      "offlineOnly": true
+    }
+  },
+  "updated": {
+    "ms": 5661.202504,
+    "report": {
+      "status": "complete",
+      "viewer": "opponent",
+      "horizon": 5,
+      "initialScore": 0,
+      "best": {
+        "action": {
+          "type": "attach",
+          "target": "active"
+        },
+        "ownMean": 12.520000000000007,
+        "mean": -0.4799999999999969,
+        "min": -0.4799999999999969,
+        "max": -0.4799999999999969,
+        "wins": 0,
+        "losses": 0,
+        "ownSteps": 2,
+        "replySteps": 3,
+        "followupSteps": 3,
+        "turnSteps": [
+          2,
+          3,
+          3,
+          3,
+          2
+        ],
+        "samples": 2,
+        "achievedTurns": 5,
+        "terminalWorlds": 0,
+        "boundaryWorlds": 0
+      },
+      "candidates": [
+        {
+          "action": {
+            "type": "attach",
+            "target": "active"
+          },
+          "ownMean": 12.520000000000007,
+          "mean": -0.4799999999999969,
+          "min": -0.4799999999999969,
+          "max": -0.4799999999999969,
+          "wins": 0,
+          "losses": 0,
+          "ownSteps": 2,
+          "replySteps": 3,
+          "followupSteps": 3,
+          "turnSteps": [
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "samples": 2,
+          "achievedTurns": 5,
+          "terminalWorlds": 0,
+          "boundaryWorlds": 0
+        },
+        {
+          "action": {
+            "type": "attach",
+            "target": "bench",
+            "benchIndex": 0
+          },
+          "ownMean": 1.120000000000001,
+          "mean": -2.8799999999999955,
+          "min": -2.8799999999999955,
+          "max": -2.8799999999999955,
+          "wins": 0,
+          "losses": 0,
+          "ownSteps": 2,
+          "replySteps": 3,
+          "followupSteps": 3,
+          "turnSteps": [
+            2,
+            3,
+            3,
+            3,
+            2
+          ],
+          "samples": 2,
+          "achievedTurns": 5,
+          "terminalWorlds": 0,
+          "boundaryWorlds": 0
+        }
+      ],
+      "stats": {
+        "expanded": 1024,
+        "stageExpanded": [
+          12,
+          84,
+          192,
+          332,
+          404
+        ],
+        "stageLines": [
+          4,
+          20,
+          48,
+          86,
+          84
+        ],
+        "invalid": 0,
+        "blocked": 0,
+        "duplicates": 30,
+        "pruned": 182,
+        "budgetCut": true,
+        "incompleteBranches": 0,
+        "boundaryLeaves": 0,
+        "nodeBudget": 1024,
+        "beamWidth": 3,
+        "maxActionsPerTurn": 5,
+        "maxLines": 2
+      },
+      "approximate": true,
+      "offlineOnly": true
+    }
+  },
+  "identicalReport": true,
+  "differential": {
+    "sampledBoards": 100,
+    "comparisons": 2400,
+    "mismatches": 0
+  }
+}
