@@ -67,11 +67,21 @@ async function playtest(format,player,opponent,seed=1,options={}){
   if(deadline&&Date.now()>=deadline){stopReason='deadline';break;}
   const side=b.phase==='promote'?b.promotionSide:b.phase==='effectChoice'?b.choiceSide:b.activeSide;
   if(!side||!b.sides?.[side]){stopReason='invalid-side';break;}
-  let available;try{available=core.legalActions(b,side);}catch(_){errors++;stopReason='engine-error';break;}
+  let available,next=null;
+  try{
+   if(typeof ai.choosePlaytestAction==='function'){
+    const decision=ai.choosePlaytestAction(b,side,count[side]);
+    available=decision.legal;next=decision.action;errors+=decision.errors;
+    if(available.length)count[side]++;
+   }else{
+    // Compatibility for older/mock AI adapters.
+    available=core.legalActions(b,side);
+    if(available?.length)try{next=ai.chooseAction(b,side,'Beginner',count[side]++);}catch(_){errors++;}
+   }
+  }catch(_){errors++;stopReason='engine-error';break;}
   if(!available?.length){stopReason='no-legal-action';break;}
-  let next=null;
-  try{next=ai.chooseAction(b,side,'Beginner',count[side]++);}catch(_){errors++;}
-  const matches=a=>available.some(x=>JSON.stringify(x)===JSON.stringify(a));
+  const key=next&&JSON.stringify(next);
+  const matches=a=>available.includes(a)||available.some(x=>JSON.stringify(x)===key);
   if(!next||!matches(next))next=available.find(x=>x.type==='endTurn')||available[0];
   try{core.applyAction(b,side,next);}catch(_){errors++;try{const safe=available.find(x=>x.type==='endTurn'&&x!==next)||available.find(x=>x.type==='effectChoice')||available.find(x=>x!==next);if(!safe)break;core.applyAction(b,side,safe);}catch(__){break;}}
   if(actions%4===3)await sleep();
@@ -111,7 +121,7 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  // once, with the same fixed engine starting side within each pair.
  const schedule=[matchSeed,secondSeed].flatMap(seed=>['player','opponent'].map(candidateSide=>({seed,candidateSide})));
  const totalMatches=variants.length*schedule.length;
- let attemptedMatches=0,completedMatches=0;
+ let attemptedMatches=0,completedMatches=0,seriesStopReason=null;
  if(simulate&&variants.length&&Date.now()<deadline){
   onProgress({stage:'matches',completed:0,total:totalMatches});
   let benchmark=null;
@@ -125,17 +135,21 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
    // advancing. Any incomplete cohort still receives no battle adjustment.
    rounds:for(const fixture of schedule)for(const v of variants){
     if(isCancelled())return null;
-    if(Date.now()>=deadline)break rounds;
+    if(Date.now()>=deadline){seriesStopReason='deadline';break rounds;}
     const player=fixture.candidateSide==='player';let result;
     try{result=await playtest(format,player?v:against,player?against:v,fixture.seed,{isCancelled,deadline,maxActions:80});}
     catch(err){result={error:String(err.message||err)};}
     if(isCancelled())return null;
-    if(result){
-     const score=completedOutcome(result)?(player?result.winRate:1-result.winRate):null;
-     v.matches.push({...fixture,result,score});if(score!==null)completedMatches++;
-    }
+    const score=completedOutcome(result)?(player?result.winRate:1-result.winRate):null;
+    if(result)v.matches.push({...fixture,result,score});
+    if(score!==null)completedMatches++;
     attemptedMatches++;
     onProgress({stage:'matches',completed:attemptedMatches,total:totalMatches});
+    // The entire four-game cohort must finish cleanly to affect ranking.
+    // Once any fixture is unscoreable, later matches cannot change that
+    // decision. Preserve its diagnostics and return the plan-only ranking
+    // promptly instead of spending the remaining budget on unusable evidence.
+    if(score===null){seriesStopReason=result?.error?'engine-error':result?.reason||'incomplete-match';break rounds;}
    }
    for(const v of variants){
     const matches=v.matches,finished=matches.length===schedule.length&&matches.every(m=>m.score!==null);
@@ -183,7 +197,7 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  const selected=near[(seed>>>0)%near.length];
  const budgetReached=Date.now()>=deadline;
  const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched series ${selected.playtest.wins}W/${selected.playtest.draws}D/${selected.playtest.losses}L`:` · ${completedMatches}/${totalMatches} completed matches; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
- return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
+ return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,seriesStopReason,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
 }
 return {evaluate,playtest,optimise};
 });

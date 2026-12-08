@@ -1,0 +1,55 @@
+{
+  "baseline": "0.69.1159",
+  "candidate": "0.69.1160",
+  "method": "Sequential in-process old/new full result deep equality, alternating order; metadata cache shared, not controlled latency",
+  "cases": [
+    {
+      "options": {
+        "style": "competitive",
+        "types": [
+          "Psychic"
+        ],
+        "theme": "sleep",
+        "randomSeed": 8055
+      },
+      "times": {
+        "before": 3995.966842,
+        "after": 1431.809284
+      },
+      "identical": true,
+      "ok": true
+    },
+    {
+      "options": {
+        "style": "competitive",
+        "types": [
+          "Fairy"
+        ],
+        "theme": "any",
+        "randomSeed": 123
+      },
+      "times": {
+        "after": 2105.2063119999993,
+        "before": 2572.5796119999995
+      },
+      "identical": true,
+      "ok": true
+    },
+    {
+      "options": {
+        "style": "random",
+        "types": [
+          "Water"
+        ],
+        "theme": "any",
+        "randomSeed": 124
+      },
+      "times": {
+        "before": 2625.1714009999996,
+        "after": 1800.9240499999996
+      },
+      "identical": true,
+      "ok": true
+    }
+  ]
+}

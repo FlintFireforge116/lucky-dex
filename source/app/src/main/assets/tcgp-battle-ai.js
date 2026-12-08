@@ -1060,10 +1060,10 @@
     if(e.stage==='destination')return legal.find(a=>a.choiceTarget==='active')||legal[0];
     return null;
   }
-  function chooseActionRaw(state,side,difficulty,actionCount){
-    if(state.phase==='setup'&&['choose','result'].includes(state.openingToss?.stage)){const legal=core.legalActions(state,side);return legal.find(a=>a.type==='setupTicket')||legal[0]||null;}
+  function chooseActionRaw(state,side,difficulty,actionCount,menu){
+    if(state.phase==='setup'&&['choose','result'].includes(state.openingToss?.stage)){const legal=menu??core.legalActions(state,side);return legal.find(a=>a.type==='setupTicket')||legal[0]||null;}
     const level=DIFFICULTIES.indexOf(tacticalDifficulty(state,side,difficulty));
-    const legal=core.legalActions(state,side).filter(action=>{
+    const legal=(menu??core.legalActions(state,side)).filter(action=>{
       if(action.type==='swsh10GrantRecover'){const b=state.sides[side];return !b.supporterUsed&&b.swsh10GrantTurn!==state.turnNumber&&!b.hand.some(x=>data.cardById(x.cardId)?.name==='Grant')&&b.hand.length>=3&&effects.effectiveTypes(state,side,b.active,data.cardById).includes('Fighting');}
       if(state.format==='classic'&&uselessDoubleColorless(state,side,action))return false;
       if(state.format==='classic'&&action.type==='trainer'&&!usefulClassicTrainer(state,side,action))return false;
@@ -1894,8 +1894,8 @@
   }
   function cpuSafetyBlocked(state,side){return !!cpuSafetyHistory.get(state)?.[side]?.blocked;}
   function resetCpuSafety(state,side){const all=cpuSafetyHistory.get(state);if(all)delete all[side];}
-  function chooseAction(state,side,difficulty,actionCount,experimentalPolicy){
-    if(state.format!=='classic'||!['battle','effectChoice','promote'].includes(state.phase))return chooseActionRaw(state,side,difficulty,actionCount);
+  function chooseActionInternal(state,side,difficulty,actionCount,experimentalPolicy,menu){
+    if(state.format!=='classic'||!['battle','effectChoice','promote'].includes(state.phase))return chooseActionRaw(state,side,difficulty,actionCount,menu);
     const h=safetyRecord(state,side),key=cpuPositionKey(state,side),stamp=String(actionCount??'')+':'+(state.log?.length||0);
     // Repeated inspection of an unchanged state is not an executed action.
     const sameInspection=h.last?.key===key&&h.last.stamp===stamp;
@@ -1904,7 +1904,7 @@
     h.blocked=false;let selected;
     const guarded=row.visits>=3||h.steps>=96;
     if(guarded){
-      const legal=core.legalActions(state,side);
+      const legal=menu??core.legalActions(state,side);
       // A render/inspection may ask for the same recovery decision twice.
       // Only mark that recovery attempted once the caller advances its step.
       if(sameInspection&&h.last.guarded&&h.last.action&&legal.some(a=>sameAction(a,h.last.action)))return h.last.action;
@@ -1926,10 +1926,22 @@
         const legal=core.legalActions(state,side),proposal=experimentalPolicy(state,legal,actionCount);
         if(proposal&&legal.includes(proposal))selected=proposal;
       }catch(_){/* Safe fallback below. */}
-      if(!selected)selected=chooseActionRaw(state,side,difficulty,actionCount);
+      if(!selected)selected=chooseActionRaw(state,side,difficulty,actionCount,menu);
     }
     if(selected&&!row.actions.some(old=>sameAction(old,selected)))row.actions.push(selected);
     h.last={key,stamp,difficulty,guarded,action:selected||null};return selected||null;
+  }
+  function chooseAction(state,side,difficulty,actionCount,experimentalPolicy){
+    return chooseActionInternal(state,side,difficulty,actionCount,experimentalPolicy);
+  }
+  // Optional headless playtesting already needs the exact menu for its fallback.
+  // Share one synchronous query with the legacy policy, without caching across
+  // actions or bypassing the engine's independent applyAction validation.
+  function choosePlaytestAction(state,side,actionCount){
+    const legal=core.legalActions(state,side);
+    if(!legal.length)return {legal,action:null,errors:0};
+    try{return {legal,action:chooseActionInternal(state,side,'Beginner',actionCount,undefined,legal),errors:0};}
+    catch(_){return {legal,action:null,errors:1};}
   }
   function runTurn(state,side,difficulty){
     let count=0;
@@ -1941,5 +1953,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });

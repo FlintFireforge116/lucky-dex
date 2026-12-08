@@ -220,15 +220,18 @@ function computeFamilyLine(card,pool,index){
      sameType=(c.types||[]).some(t=>(card.types||[]).includes(t));
    return (playable?10:0)+(sameType?3:0)-off*15;
   };
-  parents.sort((a,b)=>fit(b)-fit(a));
+  // Compute each parent fit once; sorting repeatedly evaluated identical printed attacks.
+  const fits=new Map(parents.map(p=>[p,fit(p)]));
+  parents.sort((a,b)=>fits.get(b)-fits.get(a));
   const original=parents[0];
   // Only re-rank equally Energy-compatible ordinary Basic prints. Keep
   // specialized abilities, name variants, Fossils and non-Basic stages on
   // their existing path until they have an explicit compatibility audit.
   const alternatives=index?.rankOpeningParents&&openingBasic(original)&&!original.evolvesFrom&&openingParentSafe(original)?parents.filter(p=>
-    openingBasic(p)&&!p.evolvesFrom&&p.name===original.name&&fit(p)===fit(original)&&
+    openingBasic(p)&&!p.evolvesFrom&&p.name===original.name&&fits.get(p)===fits.get(original)&&
     [...(p.types||[])].sort().join() === [...(original.types||[])].sort().join()&&openingParentSafe(p)):[];
-  const prior=alternatives.length?alternatives.sort((a,b)=>openingParentScore(b,finalTypes)-openingParentScore(a,finalTypes))[0]:original;
+  const openingScores=new Map(alternatives.map(p=>[p,openingParentScore(p,finalTypes)]));
+  const prior=alternatives.length?alternatives.sort((a,b)=>openingScores.get(b)-openingScores.get(a))[0]:original;
   if(seen.has(prior.id))return [];
   line.unshift(prior);seen.add(prior.id);cur=prior;
  }
@@ -831,6 +834,16 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(scope.length===1&&scope[0]==='mep')return fail('Mega Evolution Black Star Promos uses mixed-set deck generation. Select another set alongside it.');
  if(scope.length===1&&scope[0]==='svp')return fail('Scarlet & Violet Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Scarlet & Violet).');
  if(scope.length===1&&scope[0]==='swshp')return fail('SWSH Black Star Promos uses mixed-set deck generation. Select another set alongside it (e.g. Crown Zenith Galarian Gallery).');
+ // Build-local indexes preserve original pool order and are discarded after
+ // each attempt. Never reuse eligibility across ownership or filter changes.
+ const trainerNames=new Set(),basicsByName=new Map(),basicsByCanonicalName=new Map();
+ for(const c of pool){
+   if(c.kind==='trainer')trainerNames.add(c.name);
+   if(c.kind==='pokemon'&&c.stage==='Basic')for(const [index,key] of [[basicsByName,c.name],[basicsByCanonicalName,classicCardName(c.name)]]){
+     if(!index.has(key))index.set(key,[]);index.get(key).push(c);
+   }
+ }
+ const endpoints=endpointCards(pokemonPool);
  indexEvolutionPool(evolutionPool,style==='competitive'&&theme==='any'&&scope.length>=20&&!options.focusCardId&&!options.cards?.length&&!basicOnly&&rarityFocus==='any');
  const strictCopy=theme==='attack-copy'&&!options.cards?.length;
  let copyAnchor=null;const copyDonorIds=new Set();
@@ -838,7 +851,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  const strictDenial=theme==='energy-denial'&&!options.cards?.length;
  const strictSpread=theme==='spread'&&!options.cards?.length;
  const strictStatus=['sleep','poison','burn','paralysis'].includes(theme);
- const directTheme=c=>strictCopy&&copyAnchor?(c?.id===copyAnchor.id||copyDonorIds.has(c?.id)):synergy.pokemonThemeScore(c,theme)>0&&(!strictDenial||synergy.metadata(c).denialRoutes.some(r=>!r.specialOnly&&!r.restricted))&&synergy.metadata(c).requiredTrainerNames.every(name=>pool.some(t=>t.kind==='trainer'&&t.name===name));
+ const directTheme=c=>strictCopy&&copyAnchor?(c?.id===copyAnchor.id||copyDonorIds.has(c?.id)):synergy.pokemonThemeScore(c,theme)>0&&(!strictDenial||synergy.metadata(c).denialRoutes.some(r=>!r.specialOnly&&!r.restricted))&&synergy.metadata(c).requiredTrainerNames.every(name=>trainerNames.has(name));
  let complementaryEndpoint=null,defenseAnchor=null;
  const defensiveTheme=c=>!!defenseAnchor&&(synergy.defensiveAnchor(c,selectedTypes)||synergy.defensiveSupport(c,defenseAnchor,selectedTypes).length>0);
  const complementaryTheme=c=>c?.id===complementaryEndpoint&&synergy.complementaryStatusScore(c,theme)>0&&synergy.statusPressureSource(cards.map(classic.cardById),theme);
@@ -884,7 +897,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  const playableBabyTargets=(baby,energy=[])=>{
    const names=babyEvolutionTargets(baby);
    if(!names.length)return [];
-   return pokemonPool.filter(c=>c.stage==='Basic'&&names.includes(classicCardName(c.name))&&
+   return names.flatMap(name=>basicsByCanonicalName.get(name)||[]).filter(c=>
      (!energy.length||!(c.attacks||[]).length||(c.attacks||[]).some(a=>[...String(a.cost||'')].every(symbol=>symbol==='C'||!CODE_TO_TYPE[symbol]||energy.includes(CODE_TO_TYPE[symbol])))))
      .sort((a,b)=>Number(b.setId===baby.setId)-Number(a.setId===baby.setId)||
        Number((b.types||[]).some(t=>(baby.types||[]).includes(t)))-Number((a.types||[]).some(t=>(baby.types||[]).includes(t)))||a.id.localeCompare(b.id));
@@ -920,7 +933,7 @@ function buildDeckInternal(rows,options={},attempt={}){
   const line=familyLine(c,evolutionPool),required=familyEssentialTypes(line),special=specialCosts(line);
   if((strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)&&!directTheme(c))return false;
   if(!focus&&line.some(p=>synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&!pool.some(e=>Number.isFinite(synergy.generalSpecialEnergyScore(e,p)))))return false;
-  if(!focus&&line.some(p=>{const m=synergy.metadata(p);return m.requiredPartnerNames.some(name=>!pokemonPool.some(mon=>mon.name===name&&mon.stage==='Basic'&&(!strictStatus||directTheme(mon))))||m.requiredTrainerNames.some(name=>!pool.some(t=>t.kind==='trainer'&&t.name===name));}))return false;
+  if(!focus&&line.some(p=>{const m=synergy.metadata(p);return m.requiredPartnerNames.some(name=>!(basicsByName.get(name)||[]).some(mon=>!strictStatus||directTheme(mon)))||m.requiredTrainerNames.some(name=>!trainerNames.has(name));}))return false;
   if(isStage2OnlySupport(c)&&!hasEligibleBeneficiary(c))return false;
   if(babyEvolutionTargets(c).length&&!playableBabyTargets(c,requestedEnergy.length?requestedEnergy:required).length)return false;
   const dual=decks.dualArmorProfile(c),all=[...new Set([...requestedEnergy,...required])];
@@ -944,7 +957,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // An explicitly focused Basic or Stage 1 remains a legal archetype even
  // when a later evolution exists in a different set (Jungle Scyther/Scizor).
  const focal=focus?.kind==='pokemon'&&pokemonPool.some(c=>c.id===focus.id)?[focus]:[];
- let candidates=[...new Map([...(basicOnly?pokemonPool.filter(c=>c.stage==='Basic'):endpointCards(pokemonPool).filter(c=>canFinishInPool(c))),...focal.filter(c=>basicOnly||c.stage==='Basic'||canFinishInPool(c))].map(c=>[c.id,c])).values()].filter(isEligible);
+ let candidates=[...new Map([...(basicOnly?pokemonPool.filter(c=>c.stage==='Basic'):endpoints.filter(c=>canFinishInPool(c))),...focal.filter(c=>basicOnly||c.stage==='Basic'||canFinishInPool(c))].map(c=>[c.id,c])).values()].filter(isEligible);
  // The selected tier determines the featured Pokémon, not its prerequisites.
  // An Ultra Rare VMAX can still have the lower-rarity V it evolves from.
  if(rarityFocus!=='any'||basicOnly)candidates=candidates.filter(c=>matchesRarity(c,rarityFocus,basicOnly));
@@ -1784,7 +1797,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // genuine status source is present. Preserve primary anchor and evolution
  // prerequisites; do not dilute the Energy plan for an optional support.
  if(strictStatus&&['poison','burn'].includes(theme)&&synergy.statusPressureSource(cards.map(classic.cardById),theme)&&pokemonCount()<=9){
-   const helpers=endpointCards(pokemonPool).filter(c=>!directTheme(c)&&synergy.complementaryStatusScore(c,theme)>0&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
+   const helpers=endpoints.filter(c=>!directTheme(c)&&synergy.complementaryStatusScore(c,theme)>0&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
      .map(c=>({c,line:familyLine(c,evolutionPool)})).filter(({line})=>line.length&&line.length<=2&&line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(line).every(t=>plannedEnergy.includes(t)))
      .sort((a,b)=>(synergy.complementaryStatusScore(b.c,theme)-b.line.length*15)-(synergy.complementaryStatusScore(a.c,theme)-a.line.length*15)||a.c.id.localeCompare(b.c.id));
    const distinct=helpers.filter((h,i)=>helpers.findIndex(x=>x.c.name===h.c.name)===i);
@@ -1798,7 +1811,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      if(pokemonCount()>11)break;
      const before=current();
      if(before.some(r=>r.role===role))continue;
-     const candidates=endpointCards(pokemonPool).filter(c=>!cards.includes(c.id)&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
+     const candidates=endpoints.filter(c=>!cards.includes(c.id)&&familyRoot(c,evolutionPool)!==mainRoot&&matchesRarity(c,rarityFocus,basicOnly)&&(!basicOnly||c.stage==='Basic'))
       .map(c=>({c,line:familyLine(c,evolutionPool),routes:synergy.spreadEdges([c],plannedEnergy).filter(r=>r.role===role)}))
       .filter(h=>h.routes.length&&h.line.length&&h.line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(h.line).every(t=>plannedEnergy.includes(t))&&canFitEnergy(h.c))
       .filter(h=>role==='seed'?(!before.some(r=>r.role!=='seed')||h.routes.some(s=>before.some(p=>synergy.spreadCompatible(s,p)))):h.routes.some(p=>before.some(s=>synergy.spreadCompatible(s,p))))
@@ -1831,7 +1844,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(defenseAnchor&&!basicOnly){
    for(const role of ['healing','mitigation']){
      if(pokemonCount()>11)break;
-     const candidates=endpointCards(pokemonPool).filter(c=>familyRoot(c,evolutionPool)!==mainRoot&&!cards.includes(c.id)&&matchesRarity(c,rarityFocus,basicOnly))
+     const candidates=endpoints.filter(c=>familyRoot(c,evolutionPool)!==mainRoot&&!cards.includes(c.id)&&matchesRarity(c,rarityFocus,basicOnly))
       .map(c=>({c,line:familyLine(c,evolutionPool),routes:synergy.defensiveSupport(c,defenseAnchor,plannedEnergy).filter(r=>r.role===role)}))
       .filter(h=>h.routes.length&&h.line.length&&h.line.every(c=>c.kind==='pokemon'&&room(c)>0)&&familyEssentialTypes(h.line).every(t=>plannedEnergy.includes(t))&&canFitEnergy(h.c))
       .sort((a,b)=>(Math.max(...b.routes.map(r=>r.amount))-12*(b.line.length-1))-(Math.max(...a.routes.map(r=>r.amount))-12*(a.line.length-1))||a.c.id.localeCompare(b.c.id));
@@ -1918,7 +1931,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  }
  // Prefer an entire compatible evolution partner; never add an isolated Basic
  // whose strength depends upon an unavailable evolution (e.g. Base Set Koffing).
- const partnerCandidates=endpointCards(pokemonPool).filter(c=>
+ const partnerCandidates=endpoints.filter(c=>
    c.id!=='dp6-143'&& // handled as a complete three-LV.X combo, not isolated filler
    !basicOnly&&matchesRarity(c,rarityFocus,false)&&
    familyRoot(c,evolutionPool)!==mainRoot&&familyRoot(c,evolutionPool)!=='Koffing'&&familyLine(c,evolutionPool).length===2&&canFitEnergy(c)
@@ -1936,7 +1949,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    // A named synergy in a printed attack is stronger evidence of a partner
    // than general HP/type scoring (Jungle Nidoqueen's Boyfriends / Nidoking).
    const namedEffects=[...(main.attacks||[]),...(main.abilities||[])].map(x=>String(x.text||'')).join(' ').toLowerCase();
-   const namedPartners=endpointCards(pokemonPool).filter(c=>c.id!==main.id&&c.stage!=='Basic'&&
+   const namedPartners=endpoints.filter(c=>c.id!==main.id&&c.stage!=='Basic'&&
       namedEffects.includes(c.name.toLowerCase())&&familyLine(c,evolutionPool).length>=2&&canFitEnergy(c));
    const partner=chooseCandidate(namedPartners.length?namedPartners:partnerCandidates);
    if(partner)addLine(familyLine(partner,evolutionPool),(namedPartners.length||compactTrainerCore)?1:2);
@@ -1946,7 +1959,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // having to dilute its Energy Zone with Fighting. This is an option, never
  // a mandatory inclusion, and follows selected-set and ownership constraints.
  const optionalPartners=mainLine.flatMap(c=>synergy.metadata(c).optionalPartners||[]);
- const optionalInPlay=endpointCards(pokemonPool).filter(c=>
+ const optionalInPlay=endpoints.filter(c=>
   optionalPartners.some(partner=>classicCardName(partner.name).toLowerCase()===classicCardName(c.name).toLowerCase()&&
    // 'Preferred partner' is a metadata suggestion, NOT a licence to add
    // unplayable Fighting Meganium to a Lightning Feraligatr deck. Only a
@@ -1975,16 +1988,16 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Supplement only when there is room and a genuinely useful independent role.
  // No arbitrary 14-Pokémon quota: extra Trainers are often more valuable.
  const evolvingNames=new Set(classic.CARDS.filter(c=>c.kind==='pokemon'&&c.evolvesFrom).map(c=>classicCardName(c.evolvesFrom)));
+ const supportRequiredTypes=neededTypes(),mainEffectiveTypes=effectiveTypes(main);
  const usefulBasics=pokemonPool.filter(c=>matchesRarity(c,rarityFocus,true)&&c.stage==='Basic'&&
    !evolvingNames.has(classicCardName(c.name))&&familyRoot(c,evolutionPool)!==mainRoot&&canFitEnergy(c)&&standaloneScore(c)>=70
  ).sort((a,b)=>{
    // Do not splash an unrelated Fire attacker into every Water/Psychic/Fighting
    // deck simply because it has high HP or efficient opening damage.
-   const required=neededTypes();
-   const extraA=attackTypes(a).filter(t=>!required.includes(t)).length;
-   const extraB=attackTypes(b).filter(t=>!required.includes(t)).length;
-   const sameTypeA=effectiveTypes(a).some(t=>effectiveTypes(main).includes(t))?1:0;
-   const sameTypeB=effectiveTypes(b).some(t=>effectiveTypes(main).includes(t))?1:0;
+   const extraA=attackTypes(a).filter(t=>!supportRequiredTypes.includes(t)).length;
+   const extraB=attackTypes(b).filter(t=>!supportRequiredTypes.includes(t)).length;
+   const sameTypeA=effectiveTypes(a).some(t=>mainEffectiveTypes.includes(t))?1:0;
+   const sameTypeB=effectiveTypes(b).some(t=>mainEffectiveTypes.includes(t))?1:0;
    return extraA-extraB||(theme==='any'?sameTypeB-sameTypeA:0)||synergy.pokemonThemeScore(b,theme)-synergy.pokemonThemeScore(a,theme)||standaloneScore(b)-standaloneScore(a)||Number(a.number)-Number(b.number);
  });
  if(pokemonCount()<12){
@@ -2549,7 +2562,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Small verified Trainer pools (Gallery or initial expansion packet): before
  // forcing a fourth copy of unrelated Trainers, fill with complete compatible families.
  if(cards.length<30&&scope.length===1&&['swsh9tg','swsh10'].includes(scope[0])){
-   const families=endpointCards(pokemonPool).filter(c=>canFitEnergy(c)&&familyLine(c,evolutionPool).length===2)
+   const families=endpoints.filter(c=>canFitEnergy(c)&&familyLine(c,evolutionPool).length===2)
      .sort((a,b)=>Number(familyRoot(b,evolutionPool)===mainRoot)-Number(familyRoot(a,evolutionPool)===mainRoot)||pokemonScore(b,evolutionPool)-pokemonScore(a,evolutionPool));
    for(const endpoint of families){const line=familyLine(endpoint,evolutionPool);const repeats=Math.min(Math.floor((30-cards.length)/line.length),Math.floor((18-pokemonCount())/line.length),...line.map(member=>room(member)));if(repeats>0)addLine(line,repeats);if(cards.length>=30||pokemonCount()>=18)break;}
    for(const basic of pokemonPool.filter(c=>c.stage==='Basic'&&canFitEnergy(c)&&cohesiveBasic(c)&&!hasKnownEvolutionInEra(c)).sort((a,b)=>standaloneScore(b)-standaloneScore(a))){while(cards.length<30&&pokemonCount()<18&&room(basic)>0)if(!add(basic,1))break;}
@@ -2570,7 +2583,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    // Add complete affordable Stage-1 families before loose Basics. This
    // rescues Team Rocket without stuffing isolated Dratini or Diglett into
    // a deck that has no path to its printed final evolution.
-   const spareFamilies=endpointCards(pokemonPool).filter(c=>
+   const spareFamilies=endpoints.filter(c=>
      familyRoot(c,evolutionPool)!==mainRoot&&familyLine(c,evolutionPool).length===2&&canFitEnergy(c))
      .sort((a,b)=>Number(effectiveTypes(b).some(t=>effectiveTypes(main).includes(t)))-
        Number(effectiveTypes(a).some(t=>effectiveTypes(main).includes(t)))||

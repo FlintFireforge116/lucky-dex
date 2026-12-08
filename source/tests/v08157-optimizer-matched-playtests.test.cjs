@@ -23,7 +23,7 @@ test('action cap, deadline, engine error and engine turn-limit do not return a w
  for(const reason of ['unfinished','deadline','error','turn-limit']){const f=fixture();f.outcomes.set('a',reason);const r=await f.O.playtest('classic',f.deck('a'),f.deck('benchmark'),9,{maxActions:15,deadline:100});assert.equal(r.winRate,null,reason);if(reason==='unfinished'){assert.equal(r.reason,'action-limit');assert.equal(r.progressScore,.7);assert.equal(r.finished,false);}if(reason==='deadline')assert.equal(r.reason,'deadline');if(reason==='error')assert.ok(r.errors>0);if(reason==='turn-limit')assert.equal(r.reason,'turn-limit');}
 });
 test('a mixed completed/unfinished cohort ranks by plan only in either candidate order',async()=>{
- for(const order of [['a','b'],['b','a']]){const f=fixture();f.outcomes.set('a','player');f.outcomes.set('b','unfinished');const r=await f.run({order});assert.equal(r.optimisation.completedPlaytests,1);assert.equal(r.optimisation.comparablePlaytests,false);assert.equal(r.ranking,r.assessment.score);assert.match(r.optimisation.summary,/plan-only ranking/);}
+ for(const order of [['a','b'],['b','a']]){const f=fixture();f.outcomes.set('a','player');f.outcomes.set('b','unfinished');const r=await f.run({order});assert.equal(r.optimisation.completedPlaytests,0);assert.equal(r.optimisation.attemptedMatches,order[0]==='a'?2:1);assert.equal(r.optimisation.seriesStopReason,'action-limit');assert.equal(r.optimisation.comparablePlaytests,false);assert.equal(r.ranking,r.assessment.score);assert.match(r.optimisation.summary,/plan-only ranking/);}
 });
 test('deadline before later candidate cannot favour the early result',async()=>{
  const f=fixture();f.outcomes.set('a','deadline');const r=await f.run();assert.equal(f.records.length,1);assert.equal(r.optimisation.completedPlaytests,0);assert.equal(r.ranking,r.assessment.score);assert.equal(r.optimisation.comparablePlaytests,false);
@@ -42,7 +42,7 @@ test('seat inversion scores outcomes relative to the candidate and balances firs
  const f=fixture();f.outcomes.set('a',(opts,side)=>opts.firstSide===side?'player':'opponent');f.outcomes.set('b','opponent');const r=await f.run();assert.equal(r.cards[0],'a');assert.equal(r.playtest.wins,2);assert.equal(r.playtest.losses,2);assert.equal(r.playtest.winRate,.5);assert.equal(r.ranking,r.assessment.score);assert.match(r.optimisation.summary,/2W\/0D\/2L/);
 });
 test('one unfinished reversed-seat match invalidates all cohort ranking even after seven completions',async()=>{
- const f=fixture();f.outcomes.set('b',(opts,side)=>side==='opponent'&&opts.seed!==2?'unfinished':'player');const r=await f.run();assert.equal(r.optimisation.completedMatches,7);assert.equal(r.optimisation.completedPlaytests,1);assert.equal(r.optimisation.comparablePlaytests,false);assert.equal(r.ranking,r.assessment.score);
+ const f=fixture();f.outcomes.set('b',(opts,side)=>side==='opponent'&&opts.seed!==2?'unfinished':'player');const r=await f.run();assert.equal(r.optimisation.completedMatches,7);assert.equal(r.optimisation.attemptedMatches,8);assert.equal(r.optimisation.seriesStopReason,'action-limit');assert.equal(r.optimisation.completedPlaytests,1);assert.equal(r.optimisation.comparablePlaytests,false);assert.equal(r.ranking,r.assessment.score);
 });
 test('replaying the same or overlapping seed pair cannot accumulate independent history',async()=>{
  const f=fixture();f.outcomes.set('b','opponent');for(const seed of [2,2,(2^0x9e3779b9)>>>0,2]){const r=await f.run({seed});assert.equal(r.memoryBoost,0);}const next=await f.run({seed:3});assert.equal(next.memoryBoost,0);const third=await f.run({seed:4});assert.equal(third.memoryBoost,15);
@@ -53,4 +53,8 @@ test('zero and xor-collision seeds remain distinct nonzero mirrored pairs',async
 
 test('current seed pair cannot also contribute to a history adjustment',async()=>{
  const f=fixture();f.outcomes.set('b','opponent');await f.run({seed:2});await f.run({seed:3});const repeat=await f.run({seed:2});assert.equal(repeat.memoryBoost,0);const fresh=await f.run({seed:4});assert.equal(fresh.memoryBoost,15);
+});
+
+test('unscoreable first fixture stops remaining matches without ranking or learning evidence',async()=>{
+ const f=fixture();f.outcomes.set('a','turn-limit');const r=await f.run();assert.equal(f.records.length,1);assert.equal(r.optimisation.totalMatches,8);assert.equal(r.optimisation.attemptedMatches,1);assert.equal(r.optimisation.completedMatches,0);assert.equal(r.optimisation.seriesStopReason,'turn-limit');assert.equal(r.ranking,r.assessment.score);assert.equal(r.memoryBoost,0);assert.equal(r.optimisation.comparablePlaytests,false);
 });

@@ -1,0 +1,150 @@
+[
+  {
+    "format": "classic",
+    "seed": 111,
+    "legacy": {
+      "calls": 102,
+      "elapsedMs": 725,
+      "result": {
+        "winRate": 1,
+        "winner": "player",
+        "actions": 51,
+        "turns": 17,
+        "errors": 0,
+        "finished": true,
+        "reason": "prizes",
+        "seed": 111,
+        "firstSide": "player",
+        "progressScore": 1
+      }
+    },
+    "shared": {
+      "calls": 51,
+      "elapsedMs": 357,
+      "result": {
+        "winRate": 1,
+        "winner": "player",
+        "actions": 51,
+        "turns": 17,
+        "errors": 0,
+        "finished": true,
+        "reason": "prizes",
+        "seed": 111,
+        "firstSide": "player",
+        "progressScore": 1
+      }
+    },
+    "equal": true
+  },
+  {
+    "format": "classic",
+    "seed": 112,
+    "shared": {
+      "calls": 72,
+      "elapsedMs": 570,
+      "result": {
+        "winRate": 0,
+        "winner": "opponent",
+        "actions": 72,
+        "turns": 27,
+        "errors": 0,
+        "finished": true,
+        "reason": "prizes",
+        "seed": 112,
+        "firstSide": "opponent",
+        "progressScore": 0
+      }
+    },
+    "legacy": {
+      "calls": 144,
+      "elapsedMs": 754,
+      "result": {
+        "winRate": 0,
+        "winner": "opponent",
+        "actions": 72,
+        "turns": 27,
+        "errors": 0,
+        "finished": true,
+        "reason": "prizes",
+        "seed": 112,
+        "firstSide": "opponent",
+        "progressScore": 0
+      }
+    },
+    "equal": true
+  },
+  {
+    "format": "pocket",
+    "seed": 111,
+    "legacy": {
+      "calls": 90,
+      "elapsedMs": 127,
+      "result": {
+        "winRate": 0,
+        "winner": "opponent",
+        "actions": 45,
+        "turns": 18,
+        "errors": 0,
+        "finished": true,
+        "reason": "points",
+        "seed": 111,
+        "firstSide": "player",
+        "progressScore": 0
+      }
+    },
+    "shared": {
+      "calls": 45,
+      "elapsedMs": 83,
+      "result": {
+        "winRate": 0,
+        "winner": "opponent",
+        "actions": 45,
+        "turns": 18,
+        "errors": 0,
+        "finished": true,
+        "reason": "points",
+        "seed": 111,
+        "firstSide": "player",
+        "progressScore": 0
+      }
+    },
+    "equal": true
+  },
+  {
+    "format": "pocket",
+    "seed": 112,
+    "shared": {
+      "calls": 47,
+      "elapsedMs": 62,
+      "result": {
+        "winRate": 0,
+        "winner": "opponent",
+        "actions": 47,
+        "turns": 17,
+        "errors": 0,
+        "finished": true,
+        "reason": "points",
+        "seed": 112,
+        "firstSide": "opponent",
+        "progressScore": 0
+      }
+    },
+    "legacy": {
+      "calls": 94,
+      "elapsedMs": 74,
+      "result": {
+        "winRate": 0,
+        "winner": "opponent",
+        "actions": 47,
+        "turns": 17,
+        "errors": 0,
+        "finished": true,
+        "reason": "points",
+        "seed": 112,
+        "firstSide": "opponent",
+        "progressScore": 0
+      }
+    },
+    "equal": true
+  }
+]

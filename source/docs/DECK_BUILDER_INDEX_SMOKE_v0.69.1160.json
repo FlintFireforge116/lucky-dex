@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "elapsed": 8854,
+  "candidates": 2,
+  "simulated": true,
+  "completedPlaytests": 0,
+  "comparablePlaytests": false,
+  "matchSeed": 136,
+  "matchSchedule": [
+    {
+      "seed": 136,
+      "candidateSide": "player"
+    },
+    {
+      "seed": 136,
+      "candidateSide": "opponent"
+    },
+    {
+      "seed": 2654435633,
+      "candidateSide": "player"
+    },
+    {
+      "seed": 2654435633,
+      "candidateSide": "opponent"
+    }
+  ],
+  "completedMatches": 0,
+  "attemptedMatches": 1,
+  "totalMatches": 8,
+  "seriesStopReason": "action-limit",
+  "summary": "2 legal candidates compared · plan 358 · 0/8 completed matches; plan-only ranking",
+  "score": 358,
+  "playtest": {
+    "finished": false,
+    "wins": 0,
+    "draws": 0,
+    "losses": 0,
+    "completed": 0,
+    "results": [
+      {
+        "seed": 136,
+        "side": "player",
+        "reason": "action-limit",
+        "score": null,
+        "actions": 80
+      }
+    ]
+  }
+}
