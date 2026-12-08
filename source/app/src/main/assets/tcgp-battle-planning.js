@@ -1110,10 +1110,20 @@
       if(a.evolutionCardId!==undefined){const trainer=data.cardById(a.cardId),evo=data.cardById(a.evolutionCardId);
         if(trainer?.effect?.type!=='rareCandy'||evo?.kind!=='pokemon'||!(evo.stage==='Stage 2'||trainer.effect.allowStage1&&evo.stage==='Stage 1')||!['active','bench'].includes(a.target)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0||a.target==='bench'&&(!Number.isSafeInteger(a.benchIndex)||a.benchIndex<0)||a.target==='active'&&a.benchIndex!==undefined)return null;
         allowed.push('evolutionCardId');}
-      // Only audited orientation modes, not arbitrary effect/choice payloads.
-      if(a.effectSelection!==undefined){const modes={'xy8-145':['selfBench','opponentBench'],'xy9-110':['selfDown','opponentDown'],'xy10-94':['selfCP','selfSP']};if(!modes[a.cardId]?.includes(a.effectSelection)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0)return null;allowed.push('effectSelection');}
+      // Only audited fixed modes, not arbitrary effect/choice payloads or UIDs.
+      if(a.effectSelection!==undefined){
+        const modes={'xy8-145':['selfBench','opponentBench'],'xy9-110':['selfDown','opponentDown'],'xy10-94':['selfCP','selfSP'],'swsh12-163':['one','four'],'sm5-129':['one','four'],'sm5-168':['one','four'],'SNAP99-album':['deck','discard']};
+        if(!modes[a.cardId]?.includes(a.effectSelection)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0)return null;
+        // These two handlers emit purely presentational choiceLabel strings;
+        // the engine resolves the effect using the fixed mode, never the label.
+        if(a.choiceLabel!==undefined){
+          const labels={'swsh12-163':{one:'Heal 10 damage from Active Pokémon',four:'Play four Quad Stone — heal all Pokémon'},'SNAP99-album':{deck:'Search your deck',discard:'Recover from your discard pile'}};
+          if(labels[a.cardId]?.[a.effectSelection]!==a.choiceLabel)return null;
+        }
+        allowed.push('effectSelection');
+      }
     }
-    const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined)continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
+    const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined||k==='choiceLabel'&&a.type==='trainer'&&a.effectSelection!==undefined)continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
     return JSON.stringify(pairs);
   }
   function createShadowSession(ownDeck,seed){
