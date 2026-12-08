@@ -291,11 +291,30 @@
     const state=materialize(observation,scenario,seed);
     return simulationSession(state,observation.viewer,state.turnNumber,0);
   }
-  function simulationSession(initial,observer,start,initialSteps){
-    let state=initial,steps=initialSteps;
+  function simulationSession(initial,observer,start,initialSteps,initialMemo){
+    // State belongs exclusively to the sandbox. Forks share a read-only
+    // snapshot until stepping; all engine calls receive detached copies.
+    let state=initial,steps=initialSteps,memo=initialMemo||{};
     function actor(){if(state.phase==='finished')return null;return state.phase==='effectChoice'?state.choiceSide:state.phase==='promote'?(state.promotionSide||state.activeSide):state.activeSide;}
-    function options(){const side=actor();return side?clone(core.legalActions(clone(state),side)):[];}
-    function step(index){if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');const next=clone(state),actions=core.legalActions(next,side);if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');core.applyAction(next,side,actions[index]);state=next;steps++;return summary();}
+    function menu(side){
+      if(!memo.menu){const normalized=clone(state);memo.menu={state:normalized,actions:core.legalActions(normalized,side)};}
+      return memo.menu;
+    }
+    function options(){const side=actor();return side?clone(menu(side).actions):[];}
+    function step(index){
+      if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');
+      // legalActions performs continuous-rule reconciliation. Cache its
+      // normalized snapshot AND its menu together, then copy both before use.
+      // structuredClone retains undefined fields and internal reference links
+      // created by reconciliation. On older WebViews recompute as before.
+      let next,actions;
+      if(typeof structuredClone==='function'){
+        try{const detached=structuredClone(menu(side));next=detached.state;actions=detached.actions;}catch(_){next=clone(state);actions=core.legalActions(next,side);}
+      }else{next=clone(state);actions=core.legalActions(next,side);}
+      if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');
+      core.applyAction(next,side,actions[index]);state=next;memo={};steps++;return summary();
+    }
+    function positionKey(){if(memo.position===undefined){const snapshot={...state};delete snapshot.log;memo.position=JSON.stringify(snapshot);}return memo.position;}
     function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
     function evaluate(viewer=observer){
       sideOf(viewer);if(state.phase==='finished')return freeze({score:state.winner===viewer?1000000:state.winner? -1000000:0,terminal:true,approximate:false});
@@ -327,7 +346,7 @@
       return projectedScore(observer);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,fork:()=>simulationSession(clone(state),observer,start,steps)});
+    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -338,7 +357,7 @@
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const width=bounded(config.beamWidth??6,1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??96,1,512,'node budget');
     const root=simulate(o,scenario,seed),initialScore=root.evaluate().score;
-    const positionKey=sim=>{const state=sim.scenarioSnapshot();delete state.log;return JSON.stringify(state);};
+    const positionKey=sim=>sim.positionKey();
     // Including the synthetic RNG and choice progress prevents merging different
     // chance branches or incomplete multi-pick effects. No live UIDs are used.
     const seen=new Set([positionKey(root)]);let frontier=[{sim:root,path:[],score:initialScore}],best=null,expanded=0,duplicates=0,blocked=0,invalid=0,pruned=0,finished=0,boundaries=0;
@@ -403,7 +422,7 @@
     const actionKey=a=>JSON.stringify(canonical(a));
     const aggregate=ws=>{const scores=ws.map(w=>w.score),mean=scores.reduce((a,b)=>a+b,0)/scores.length;return {mean,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.done&&w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.done&&w.sim.summary().winner&&w.sim.summary().winner!==o.viewer).length};};
     const initialScore=aggregate(roots).mean;
-    const keyOf=ws=>JSON.stringify(ws.map(w=>{const s=w.sim.scenarioSnapshot();delete s.log;return [w.done,s];}));
+    const keyOf=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
     const seen=new Set([keyOf(roots)]),rootReports=new Map();
     let frontier=[{ws:roots,path:[],...aggregate(roots)}],best=null,expanded=0,invalid=0,blocked=0,duplicates=0,pruned=0,finished=0,budgetCut=false;
     const better=(a,b)=>a.mean>b.mean||a.mean===b.mean&&(a.min>b.min||a.min===b.min&&a.path.length<b.path.length);
@@ -467,7 +486,7 @@
     const initialScore=aggregate(roots).mean,stats={expanded:0,ownExpanded:0,replyExpanded:0,invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,ownLines:0,replyLines:0,incompleteReplies:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     const rank=(a,b)=>b.mean-a.mean||b.min-a.min||a.path.length-b.path.length;
     const reverse=(a,b)=>a.mean-b.mean||a.min-b.min||a.path.length-b.path.length;
-    const position=ws=>JSON.stringify(ws.map(w=>{const s=w.sim.scenarioSnapshot();delete s.log;return [w.done,s];}));
+    const position=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
     // No synthetic action is exported except the first own legal action.
     function search(start,reply,allowance){
@@ -561,7 +580,7 @@
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
     const initialScore=aggregate(roots).mean,stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     const order=stage=>(a,b)=>(stage%2===0?1:-1)*(b.mean-a.mean||b.min-a.min)||((a.path?.length||0)-(b.path?.length||0));
-    const position=ws=>JSON.stringify(ws.map(w=>{const s=w.sim.scenarioSnapshot();delete s.log;return [w.done,s];}));
+    const position=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
     function search(start,stage,allowance){
       const actor=stage%2?enemy:o.viewer,sort=order(stage),complete=[],seen=new Set([position(start)]);
