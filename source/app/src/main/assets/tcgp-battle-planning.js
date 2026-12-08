@@ -1,0 +1,83 @@
+/* Phase 2, stage 1: offline Classic planning sandbox. Not loaded by the live UI.
+ * Never pass a live battle to a planner. observe() is the sole live-state boundary.
+ * Deliberately supports only ordinary battle-phase positions with known metadata;
+ * unresolved choices and unclassified historical mechanics fail closed for now.
+ */
+(function(root,factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./tcgp-battle-core'),require('./tcgp-battle-data'));
+  else root.LuckyDexTCGPBattlePlanning=factory(root.LuckyDexTCGPBattleCore,root.LuckyDexTCGPBattleData);
+})(typeof globalThis!=='undefined'?globalThis:this,function(core,data){
+  'use strict';
+  const SIDES=['player','opponent'],TYPES=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy','Colorless'];
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const issued=new WeakSet();
+  const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
+  const fail=msg=>{throw new Error('Planning sandbox: '+msg);};
+  const sideOf=x=>{if(!SIDES.includes(x))fail('invalid side');return x;};
+  const num=x=>{if(!Number.isSafeInteger(x)||x<0)fail('invalid counter');return x;};
+  const bool=x=>{if(typeof x!=='boolean')fail('invalid flag');return x;};
+  const energy=x=>{if(!TYPES.includes(x))fail('invalid Energy type');return x;};
+  const card=x=>{if(typeof x!=='string'||!data.cardById(x))fail('unknown scenario/public card');return x;};
+  const list=x=>{if(!Array.isArray(x))fail('invalid list');return x;};
+  // Reject unclassified metadata by key only, not by inspecting its private value.
+  function keys(obj,allowed,label){if(!obj||typeof obj!=='object'||Array.isArray(obj))fail('invalid '+label);for(const k of Object.keys(obj))if(!allowed.includes(k))fail('unsupported '+label+' field: '+k);}
+  function energyCounts(obj){keys(obj,TYPES,'Energy counts');return Object.fromEntries(Object.keys(obj).sort().map(k=>[k,num(obj[k])]));}
+  function conditions(obj){keys(obj,['sleep','confusion','paralysis','poison','burn'],'conditions');return Object.fromEntries(Object.keys(obj).sort().map(k=>{const v=obj[k];if(typeof v==='boolean')return [k,v];keys(v,['amount','appliedTurn','selfDamage'],'condition');return [k,Object.fromEntries(Object.keys(v).sort().map(p=>[p,num(v[p])]))];}));}
+  // Do not retain live UIDs (they can encode original deck-list positions).
+  function publicRef(r,uid){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated'],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);return o;}
+  function publicSlot(p,uid){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn'],'Pokémon');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool'):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);return o;}
+  const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
+  const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed'];
+  const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed'];
+  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed',...counters,...flags];
+  function observe(state,viewer='opponent'){
+    sideOf(viewer);
+    if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
+    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims'],'battle');
+    if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.stadium||state.modifiers?.length||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
+    keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
+    const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),sides:{}};
+    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Object.keys(b.abilityUsed||{}).length)fail('unsupported side bookkeeping');
+      // Birthday mechanics are private/unclassified for this first stage.
+      if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
+      const own=who===viewer,uid='obs-'+who;
+      const o={active:publicSlot(b.active,uid+'-active'),bench:list(b.bench).map((p,i)=>publicSlot(p,uid+'-bench-'+i)),discard:list(b.discard).map((r,i)=>publicRef(r,uid+'-discard-'+i)),lostZone:list(b.lostZone).map((r,i)=>publicRef(r,uid+'-lost-'+i)),energyDiscard:energyCounts(b.energyDiscard),deckCount:list(b.deck).length,handCount:list(b.hand).length,prizes:list(b.prizes).map((r,i)=>r.faceUp===true?publicRef(r,uid+'-prize-'+i):null),lastKnockedOutCardIds:list(b.lastKnockedOutCardIds).map(card)};
+      if(!o.active)fail('missing Active');for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
+      // Only the observer sees its own Energy queue preview (current plus next two).
+      if(own){o.hand=b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i));o.energyTypes=list(b.energyTypes).map(energy);o.energyType=b.energyType===null?null:energy(b.energyType);o.energySupplyCount=list(b.energySupply).length;o.energyPreview=b.energySupply.slice(0,2).map(energy);}
+      // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
+      observation.sides[who]=o;
+    }
+    freeze(observation);issued.add(observation);return observation;
+  }
+  function ids(value,count,label){if(!Array.isArray(value)||value.length!==count)fail('scenario '+label+' count mismatch');return value.map(card);}
+  function materialize(observation,scenario,seed){
+    if(!issued.has(observation))fail('requires an issued observation');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    keys(scenario,SIDES,'scenario');const state={schema:1,format:'classic',rules:{...RULES},rngState:seed,phase:'battle',winner:null,reason:null,setupSide:null,firstSide:observation.firstSide,activeSide:observation.activeSide,turnNumber:observation.turnNumber,log:[],sides:{}};
+    for(const who of SIDES){const o=observation.sides[who],q=scenario[who],own=who===observation.viewer;keys(q,own?['deck','prizes','energyTail']:['deck','hand','prizes','energyTypes','energyType','energySupply'],'scenario side');const prefix='hyp-'+who,refs=(xs,z)=>xs.map((id,i)=>({uid:prefix+'-'+z+'-'+i,cardId:id}));
+      const hand=own?clone(o.hand):refs(ids(q.hand,o.handCount,'hand'),'hand');
+      const hiddenPrizes=ids(q.prizes,o.prizes.filter(x=>x===null).length,'hidden Prize');let j=0;
+      const prizes=o.prizes.map((r,i)=>r?clone(r):{uid:prefix+'-prize-'+i,cardId:hiddenPrizes[j++]});
+      const types=own?[...o.energyTypes]:list(q.energyTypes).map(energy);if(!types.length||types.length>8||new Set(types).size!==types.length)fail('invalid scenario Energy types');
+      const supply=own?[...o.energyPreview,...list(q.energyTail).map(energy)]:list(q.energySupply).map(energy);if(own&&supply.length!==o.energySupplyCount)fail('scenario Energy supply count mismatch');if(supply.some(t=>!types.includes(t)))fail('scenario Energy not in Zone types');
+      const b={id:who,deck:refs(ids(q.deck,o.deckCount,'deck'),'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:false,abilityUsed:{}};
+      if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];state.sides[who]=b;
+    }
+    return state;
+  }
+  // A session owns its state; actions are selected by index from its own legal list.
+  // No callbacks to live UI, reward system or existing CPU. Diagnostics remain
+  // synthetic and developer-only. Opponent policies must not inspect the full
+  // scenario when tactical search is later introduced.
+  function simulate(observation,scenario,seed){
+    let state=materialize(observation,scenario,seed),steps=0;const start=state.turnNumber;
+    function actor(){if(state.phase==='finished')return null;return state.phase==='effectChoice'?state.choiceSide:state.phase==='promote'?(state.promotionSide||state.activeSide):state.activeSide;}
+    function options(){const side=actor();return side?clone(core.legalActions(clone(state),side)):[];}
+    function step(index){if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');const next=clone(state),actions=core.legalActions(next,side);if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');core.applyAction(next,side,actions[index]);state=next;steps++;return summary();}
+    function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
+    // Explicit diagnostic snapshot: only the synthetic battle, never live data.
+    return Object.freeze({options,step,summary,scenarioSnapshot:()=>clone(state)});
+  }
+  return Object.freeze({observe,simulate});
+});

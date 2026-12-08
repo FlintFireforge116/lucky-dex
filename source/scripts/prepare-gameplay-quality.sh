@@ -23,3 +23,6 @@ node --test --test-concurrency=2 tests/v08119-energy-ui-and-cpu-safety.test.cjs 
 
 # CI #1429: queued multi-target choices must progress without a visible board change.
 node --test tests/v07594-crown-zenith.test.cjs
+
+# Phase 2 offline planning sandbox.
+node --test tests/v08120-cpu-planning-foundation.test.cjs
