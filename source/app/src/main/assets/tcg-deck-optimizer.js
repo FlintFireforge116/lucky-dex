@@ -45,26 +45,30 @@ function evaluate(candidate,theme='any',format='pocket'){
  return {score:Math.round(score),themeScore,consistency,tempo,dead,orphan,plan};
 }
 function winnerScore(state){
- if(state.winner==='player')return 1;if(state.winner==='opponent')return 0;
+ if(state.winner==='player')return 1;if(state.winner==='opponent')return 0;if(state.winner==='draw')return .5;
  const p=state.sides?.player||{},o=state.sides?.opponent||{},pPrizes=number(p.prizesTaken),oPrizes=number(o.prizesTaken);
  const score=pPrizes-oPrizes;return clamp(0.5+score/10,0,1);
 }
 // Runs the production core and legal-action AI rather than inventing simulated
 // damage. An action budget keeps weak / healing decks from locking the UI.
+function completedOutcome(result){
+ return !!result&&result.finished===true&&result.errors===0&&!result.error&&result.reason!=='turn-limit'&&
+  ['player','opponent','draw'].includes(result.winner)&&result.winRate===(result.winner==='player'?1:result.winner==='opponent'?0:.5);
+}
 async function playtest(format,player,opponent,seed=1,options={}){
  const playerCards=player?.cards||[],opponentCards=opponent?.cards||[];
  const energyOf=d=>Array.isArray(d?.energyTypes)&&d.energyTypes.length?d.energyTypes:['Fighting'];
  const b=core.createBattle({format,playerDeck:playerCards,opponentDeck:opponentCards,playerEnergyTypes:energyOf(player),opponentEnergyTypes:energyOf(opponent),seed,firstSide:seed%2?'player':'opponent',manualPlayerSetup:false});
- const count={player:0,opponent:0};let actions=0,errors=0;
+ const count={player:0,opponent:0};let actions=0,errors=0,stopReason='action-limit';
  const maxActions=clamp(number(options.maxActions,80),15,160);
  const deadline=number(options.deadline,0);
  for(;actions<maxActions&&b.phase!=='finished';actions++){
   if(options.isCancelled?.())return null;
-  if(deadline&&Date.now()>=deadline)break;
+  if(deadline&&Date.now()>=deadline){stopReason='deadline';break;}
   const side=b.phase==='promote'?b.promotionSide:b.phase==='effectChoice'?b.choiceSide:b.activeSide;
-  if(!side||!b.sides?.[side])break;
-  let available;try{available=core.legalActions(b,side);}catch(_){errors++;break;}
-  if(!available?.length)break;
+  if(!side||!b.sides?.[side]){stopReason='invalid-side';break;}
+  let available;try{available=core.legalActions(b,side);}catch(_){errors++;stopReason='engine-error';break;}
+  if(!available?.length){stopReason='no-legal-action';break;}
   let next=null;
   try{next=ai.chooseAction(b,side,'Beginner',count[side]++);}catch(_){errors++;}
   const matches=a=>available.some(x=>JSON.stringify(x)===JSON.stringify(a));
@@ -72,7 +76,11 @@ async function playtest(format,player,opponent,seed=1,options={}){
   try{core.applyAction(b,side,next);}catch(_){errors++;try{const safe=available.find(x=>x.type==='endTurn'&&x!==next)||available.find(x=>x.type==='effectChoice')||available.find(x=>x!==next);if(!safe)break;core.applyAction(b,side,safe);}catch(__){break;}}
   if(actions%4===3)await sleep();
  }
- return {winRate:winnerScore(b),winner:b.winner||null,actions,turns:number(b.turnNumber),errors,finished:b.phase==='finished'};
+ if(options.isCancelled?.())return null;
+ const finished=b.phase==='finished',reason=finished?b.reason||'finished':stopReason;
+ const result={winRate:finished?winnerScore(b):null,winner:b.winner||null,actions,turns:number(b.turnNumber),errors,finished,reason,seed,firstSide:seed%2?'player':'opponent',progressScore:winnerScore(b)};
+ if(!completedOutcome(result))result.winRate=null;
+ return result;
 }
 // The existing builder generates complete, legal decks; we only compare those.
 // To preserve variety, rotate among candidates near the best tested score.
@@ -92,40 +100,56 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
   onProgress({stage:'candidates',completed:i+1,total:count,valid:variants.length});
   await sleep();
  }
+ if(isCancelled())return null;
  if(!variants.length)return {ok:false,errors:['No legal candidate decks matched those filters.']};
  // All candidates use the same independent benchmark, including when they
  // belong to different archetypes. The alternative is generated legally too.
+ let against=null;
+ const matchSeed=(seed>>>0)||1;
  if(simulate&&variants.length&&Date.now()<deadline){
   onProgress({stage:'matches',completed:0,total:variants.length});
-  const benchmark=await build(rows,{...options,style:'random',randomSeed:(seed^0xa31f9d73)>>>0,excludeArchetypes:variants.map(v=>v.archetypeKey).filter(Boolean)})||variants[0];
-  const against=benchmark.ok?benchmark:variants[0];
-  for(let i=0;i<variants.length;i++){
+  let benchmark=null;
+  try{benchmark=await build(rows,{...options,style:'random',randomSeed:(seed^0xa31f9d73)>>>0,excludeArchetypes:variants.map(v=>v.archetypeKey).filter(Boolean)});}catch(_){/* Plan-only fallback; no valid independent benchmark. */}
+  if(isCancelled())return null;
+  // A failed benchmark build is not permission to substitute a candidate's own deck.
+  if(benchmark?.ok)against=benchmark;
+  if(against)for(let i=0;i<variants.length;i++){
    if(isCancelled())return null;
    if(Date.now()>=deadline)break;
-   try{const result=await playtest(format,variants[i],against,((seed+i*31)>>>0)||1,{isCancelled,deadline,maxActions:80});if(result){variants[i].playtest=result;}}
+   try{const result=await playtest(format,variants[i],against,matchSeed,{isCancelled,deadline,maxActions:80});if(result){variants[i].playtest=result;}}
    catch(err){variants[i].playtest={error:String(err.message||err)};}
+   if(isCancelled())return null;
    onProgress({stage:'matches',completed:i+1,total:variants.length});
   }
  }
- const profileKey=v=>[format,options.theme||'any',(v.energyTypes||[]).join('/'),v.archetypeKey||v.focusCardId||''].join('|');
- const ranked=variants.map(v=>{
-  const history=testedProfiles.get(profileKey(v));
-  const memoryBoost=history&&history.count>=2?clamp(Math.round((history.average-.5)*30),-15,15):0;
-  const ranking=v.assessment.score+(v.playtest&&!v.playtest.error?Math.round((v.playtest.winRate-.5)*100):0)+memoryBoost;
+ if(isCancelled())return null;
+ // Fair cohort or no battle evidence: a partially tested candidate must not
+ // gain or lose ranking points simply because it was visited first.
+ const completed=variants.filter(v=>completedOutcome(v.playtest)).length;
+ const comparable=!!against&&completed===variants.length;
+ const deckKey=v=>JSON.stringify([v.cards||[],v.energyTypes||[]]);
+ const profileKey=v=>JSON.stringify([format,options.theme||'any',deckKey(v),deckKey(against)]);
+ const histories=comparable?variants.map(v=>testedProfiles.get(profileKey(v))):[];
+ const comparableHistory=comparable&&histories.every(h=>h&&h.count>=2);
+ const ranked=variants.map((v,i)=>{
+  const history=histories[i];
+  const memoryBoost=comparableHistory?clamp(Math.round((history.average-.5)*30),-15,15):0;
+  const ranking=v.assessment.score+(comparable?Math.round((v.playtest.winRate-.5)*100):0)+memoryBoost;
   return {...v,ranking,memoryBoost};
  }).sort((a,b)=>b.ranking-a.ranking);
- // Only finished/valid simulation results affect future optimisations during
- // this app session. Avoid persisting noisy early-match impressions.
- if(simulate)for(const v of variants){if(!v.playtest||v.playtest.error)continue;
+ // Session-only history, keyed by exact ordered decks and Energy plans.
+ // Never learn from a partial cohort, turn-limit adjudication or engine error.
+ if(comparable)for(const v of variants){
   const key=profileKey(v),prior=testedProfiles.get(key)||{count:0,average:.5};
-  testedProfiles.set(key,{count:Math.min(50,prior.count+1),average:(prior.average*prior.count+v.playtest.winRate)/(prior.count+1)});
+  const weight=Math.min(49,prior.count);
+  testedProfiles.set(key,{count:weight+1,average:(prior.average*weight+v.playtest.winRate)/(weight+1)});
  }
  if(testedProfiles.size>300)testedProfiles.delete(testedProfiles.keys().next().value);
  const best=ranked[0].ranking,near=ranked.filter(v=>v.ranking>=best-24);
  const selected=near[(seed>>>0)%near.length];
  const budgetReached=Date.now()>=deadline;
- const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(selected.playtest&&!selected.playtest.error?` · playtest ${Math.round(selected.playtest.winRate*100)}% score over ${selected.playtest.actions} actions`:'')+(budgetReached?' · time budget reached':'');
- return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
+ const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched playtest ${selected.playtest.winner==='draw'?'draw':selected.playtest.winner==='player'?'win':'loss'} over ${selected.playtest.actions} actions`:` · ${completed}/${variants.length} completed playtests; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
+ return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
 }
 return {evaluate,playtest,optimise};
 });

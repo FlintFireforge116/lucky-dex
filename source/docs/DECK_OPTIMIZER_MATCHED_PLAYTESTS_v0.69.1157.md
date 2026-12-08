@@ -1,0 +1,12 @@
+# Optional deck optimizer matched playtests — v0.69.1157
+
+User requested fixes for differing candidate battle seeds and incomplete results influencing ranking. Prior source used `seed + i*31`, alternating start side, and treated a partial Prize lead as `winRate`, including it in both immediate ranking and session-only archetype memory. A failed benchmark could substitute the first candidate.
+
+- One common nonzero match seed, shared benchmark deck, Energy plan, starting side and action allowance across the cohort. The candidate builder still has separate seeds to produce diverse candidates. A common seed is not a guarantee of identical draws or coin flips when decks/actions differ.
+- Genuine finished player/opponent wins score 1/0, genuine draws 0.5; action caps, deadlines, errors and engine `turn-limit` adjudication have no `winRate`. Separate diagnostic progress is not a rank input. Cancellation returns null.
+- If any candidate fails to complete cleanly, no match-based adjustment or learning for the entire cohort. No previous history boost on plan-only runs. Missing or throwing benchmark builder yields plan-only ranking, not first-candidate fallback. Summary explicitly reports completed count and plan-only decision.
+- Session-only memory keyed by ordered card lists, Energy plans, format/theme and benchmark. Every candidate needs at least two previous eligible results before history adjusts a comparable current cohort. Rolling weight capped at 50. No saved-profile persistence. No change to normal builder eligibility, scoring primitives, default CPU strategy or search budgets.
+
+Tests: eight isolated orchestration fixtures execute actual optimizer code against deterministic engine-boundary stubs; existing real Classic/Pocket optimizer and cancellation regressions also exercised separately. Same-seed single-seat Beginner matches are not proof of strength. With an 80-action cap and shared time budget, some or all comparisons may fall back to plan-only. Repeated identical seeds are not independent evidence. Multi-seed paired seats and practical stronger playtester, Random support diversity, functional dependency checks and Competitive feature reuse remain outstanding. Android acceptance pending; CI #1465/#1466 in progress on check.
+
+Release validation: 652/652 focused (includes eight new fixtures), 195/195 historical, and 9/9 existing optimizer integration/cancellation tests = 856/856 test executions. Version, Gradle source, and all 30 expansion parity contracts passed.
