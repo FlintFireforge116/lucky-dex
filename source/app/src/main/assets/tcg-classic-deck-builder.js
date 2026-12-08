@@ -373,6 +373,26 @@ function typeCompatible(card,types){if(!types?.length)return true;const needs=at
 // Mix the seed before the first draw. A small sequential seed must not
 // always pick the first candidate (the old xorshift did exactly that).
 function distinctRandomBand(ranked,key,limit){const seen=new Set(),out=[];for(const item of ranked){const k=key(item);if(seen.has(k))continue;seen.add(k);out.push(item);if(out.length>=limit)break;}return out;}
+// Balance broad Random featured choices by normalized printed name, then by
+// exact non-cosmetic record signature. Keep every eligible physical print in
+// its bucket; selection never substitutes an unowned or out-of-scope ID.
+// Conservative signatures intentionally leave ambiguous effect variants apart.
+const FEATURE_PRINT_FIELDS=new Set(['id','setId','number','image','imageLarge','rarity','originalPrintId']);
+function stableFeatureValue(value){
+ if(Array.isArray(value))return value.map(stableFeatureValue);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,stableFeatureValue(value[k])]));
+ return value;
+}
+function featuredVariantKey(card){return JSON.stringify(stableFeatureValue(Object.fromEntries(Object.entries(card).filter(([k])=>!FEATURE_PRINT_FIELDS.has(k)))));}
+function randomFeaturedChoice(roster,random){
+ const names=new Map();
+ for(const c of roster){const k=classicCardName(c.name);if(!names.has(k))names.set(k,[]);names.get(k).push(c);}
+ const groups=[...names.values()];if(!groups.length)return null;
+ const group=groups[Math.floor(random()*groups.length)],variants=new Map();
+ for(const c of group){const k=featuredVariantKey(c);if(!variants.has(k))variants.set(k,[]);variants.get(k).push(c);}
+ const choices=[...variants.values()],prints=choices[Math.floor(random()*choices.length)];
+ return prints[Math.floor(random()*prints.length)];
+}
 function rng(seed){let x=(Number(seed)||0x6d2b79f5)>>>0;return()=>{x=(x+0x6d2b79f5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};}
 function archetypeKey(card){return norm(`${card?.name||'pokemon'}-${card?.id||''}`);}
 function completeLineFor(featured,candidates,pool,eligibleEndpoint=()=>true){
@@ -1036,7 +1056,9 @@ function buildDeckInternal(rows,options={},attempt={}){
    const fresh=roster.filter(c=>!excluded.has(archetypeKey(c)));
    if(fresh.length)roster=fresh;
    if(!roster.length)return fail('No owned, playable Pokémon matches the selected Classic Energy types.');
-   featured=roster[Math.floor(random()*roster.length)];
+   // Preserve established focused/narrow/themed/retained-draft selection.
+   const balanced=scope.length>=20&&!existing.length&&theme==='any'&&rarityFocus==='any';
+   featured=balanced?randomFeaturedChoice(roster,random):roster[Math.floor(random()*roster.length)];
    mainLine=completeLineFor(featured,candidates,evolutionPool,c=>freshCore(c)&&(!(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)||directTheme(c)));
    main=mainLine[mainLine.length-1]||featured;
  }else{
@@ -2898,5 +2920,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,archetypeKey,selectionReport,distinctRandomBand,competitivePlanProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,archetypeKey,selectionReport,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
