@@ -1,8 +1,8 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.97
+Document version: 2.98
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1155 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment, expanded public observation, bounded public supplemental Energy hypotheses, fixed Trainer modes, broader seeded benchmark tooling, audited finite Trainer modifiers, GX marker lifetime, Mawile Basic Energy attack roots and dedicated-worker higher-tier Test Lab planning and bounded Expert strategic evaluation; offline Expert evaluation ablation). Production tactics unchanged; latest CI/device status must be checked.
+Current source baseline: v0.69.1156 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment, expanded public observation, bounded public supplemental Energy hypotheses, fixed Trainer modes, broader seeded benchmark tooling, audited finite Trainer modifiers, GX marker lifetime, Mawile Basic Energy attack roots and dedicated-worker higher-tier Test Lab planning and bounded Expert strategic evaluation; offline Expert evaluation ablation and reduced-work benchmark profile). Production tactics unchanged; latest CI/device status must be checked.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7638,3 +7638,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 [PHASE 2 v1154] Experimental Expert uses optional symmetric strategic position scoring for ready reserves, empty-Bench exposure and threatened Prize/Energy investment. These bounded weights are provisional heuristics, not rules or exact attack predictions. Preserve shared legality, public observation, worker privacy, existing budgets and consistent evaluation across retained fifth-turn extension. Normal battles and deck builder unchanged. Validate strength across held-out mirrored decks before promoting policy; reuse proven primitives for Competitive only, with Random retaining functional diversity. See docs/CLASSIC_CPU_STRATEGIC_EVALUATION_v0.69.1154.md.
 
 [PHASE 2 v1155] Compare strategic Expert against baseline Expert with equal horizons, node and attempt caps, mirrored seat/start fixtures and matched decks. Optional node-only clock is offline diagnostic only; restore host clock after each decision, retain legality and hidden-information restrictions, and do not infer mobile latency from simulated clock statistics. Existing normal and Test Lab policy defaults remain unchanged. See docs/CLASSIC_CPU_EVALUATION_ABLATION_v0.69.1155.md.
+
+[PHASE 2 v1156] Reduced-work quick profile is an explicit offline node-only Expert ablation (128 nodes per turn, one attempt, same constraints for both variants). Never conflate this with full Expert, infer a win from an action cap, or change live defaults. Report actual achieved depth, caps and unresolved games. See docs/CLASSIC_CPU_QUICK_ABLATION_v0.69.1156.md.

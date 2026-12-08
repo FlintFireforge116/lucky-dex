@@ -1285,7 +1285,8 @@
     return Object.freeze({search,close});
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark'],'tactical session options');
+    if(options.offlineBenchmark!==undefined&&(options.offlineBenchmark!=='quick'||difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid offline benchmark profile');
     if(options.strategicEvaluation!==undefined&&(difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid strategic evaluation override');
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
@@ -1294,7 +1295,9 @@
     const {horizon,...config}=LIVE_TIERS[difficulty];
     // Explicit offline evaluation ablation; existing callers keep their default.
     if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
-    const expert=difficulty==='Expert',turnNodeCap=1536,turnMsCap=5000,attemptCap=expert?3:2;
+    // Reduced-work ablation only: not representative of the default live Expert.
+    const quick=options.offlineBenchmark==='quick';if(quick)config.maxNodes=128;
+    const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
     const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();

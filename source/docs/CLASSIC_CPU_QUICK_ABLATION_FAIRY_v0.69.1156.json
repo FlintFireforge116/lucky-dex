@@ -1,0 +1,1082 @@
+{
+  "schema": 3,
+  "scope": "Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Evaluation-ablation compares strategic Expert with baseline Expert, both using the same search and fallback. Node-only mode disables wall deadlines for offline evaluation; planner timings are zero, actual elapsedMs is diagnostic only. Wall-time outcomes may vary by machine. Quick profile is an offline reduced-work experiment (128 nodes, one search per turn on both sides); it is not full Expert. Turn limits and action caps are unresolved, not wins.",
+  "settings": {
+    "seed": 120,
+    "lower": "Expert",
+    "higher": "Expert",
+    "mode": "evaluation-ablation",
+    "name": "generated-Fairy-1234",
+    "cards": [
+      "sm115-41",
+      "sm115-42",
+      "sm115-41",
+      "sm115-42",
+      "sm115-41",
+      "sm115-42",
+      "sm115-41",
+      "xyp-XY103",
+      "xyp-XY104",
+      "xyp-XY103",
+      "xyp-XY104",
+      "sm10-130",
+      "sm10-130",
+      "xyp-XY105",
+      "xyp-XY105",
+      "sm7-148",
+      "hgss1-97",
+      "sv4-173",
+      "swsh1-163",
+      "me1-121",
+      "base1-91",
+      "sv9-146",
+      "me1-119",
+      "sm3-128",
+      "sv5-157",
+      "swsh7-163",
+      "bwp-BW29",
+      "sm11-209",
+      "xyp-XY203",
+      "bw1-96"
+    ],
+    "energy": [
+      "Fairy"
+    ],
+    "nodeOnly": true,
+    "profile": "quick",
+    "maxActions": 12,
+    "generatedType": "Fairy",
+    "deckSeed": 1234
+  },
+  "summary": {
+    "attempted": 4,
+    "statuses": {
+      "action-cap": 4
+    },
+    "wins": {
+      "higher": 0,
+      "lower": 0,
+      "draw": 0
+    },
+    "unresolved": 4,
+    "turnLimit": 0,
+    "planner": {
+      "higher": {
+        "enabledGames": 4,
+        "battleDecisions": 18,
+        "attempted": 4,
+        "selected": 4,
+        "fallback": 0,
+        "expanded": 512,
+        "maxMs": 0,
+        "totalMs": 0,
+        "achievedTurns": 5,
+        "depthCounts": {
+          "5": 4
+        },
+        "reasons": {},
+        "forced": 0,
+        "fourTurnFallback": 0,
+        "replans": 0,
+        "budgetSkips": 0,
+        "capSkips": 14,
+        "maxTurnNodes": 128,
+        "maxTurnMs": 0,
+        "extensionAttempts": 4,
+        "extensionSelections": 4,
+        "extensionExpanded": 128,
+        "hypothesisFailures": {},
+        "unmappedTypes": {},
+        "observationFailures": {}
+      },
+      "lower": {
+        "enabledGames": 4,
+        "battleDecisions": 18,
+        "attempted": 4,
+        "selected": 4,
+        "fallback": 0,
+        "expanded": 512,
+        "maxMs": 0,
+        "totalMs": 0,
+        "achievedTurns": 5,
+        "depthCounts": {
+          "5": 4
+        },
+        "reasons": {},
+        "forced": 0,
+        "fourTurnFallback": 0,
+        "replans": 0,
+        "budgetSkips": 0,
+        "capSkips": 14,
+        "maxTurnNodes": 128,
+        "maxTurnMs": 0,
+        "extensionAttempts": 4,
+        "extensionSelections": 4,
+        "extensionExpanded": 128,
+        "hypothesisFailures": {},
+        "unmappedTypes": {},
+        "observationFailures": {}
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "generated-Fairy-1234/evaluation-ablation/Expert-Expert/120/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 120,
+      "pairId": "generated-Fairy-1234/evaluation-ablation/Expert-Expert",
+      "theme": "generated-Fairy-1234",
+      "difficulty": null,
+      "status": "action-cap",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 12,
+      "turnNumber": 2,
+      "winner": null,
+      "winnerStyle": null,
+      "reason": null,
+      "phase": "battle",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203"
+          ],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "sv4-173",
+            "swsh1-163",
+            "base1-91",
+            "sv9-146",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203",
+            "sv9-146"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv9-146"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        },
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "hgss1-97",
+            "sv4-173",
+            "swsh1-163",
+            "me1-121",
+            "sv9-146",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "xyp-XY203",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "me1-119",
+            "me1-121",
+            "hgss1-97",
+            "sv5-157"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "me1-119",
+            "me1-121",
+            "hgss1-97",
+            "sv5-157"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        }
+      },
+      "lastLogs": [
+        {
+          "side": "player",
+          "type": "coin",
+          "heads": 0,
+          "coins": "untilTails",
+          "results": [
+            false
+          ]
+        },
+        {
+          "type": "energySupplyDraw",
+          "side": "opponent",
+          "energyType": "Fairy",
+          "remaining": 239
+        },
+        {
+          "type": "draw",
+          "side": "opponent",
+          "amount": 1,
+          "cardId": "xyp-XY104",
+          "reason": "turn"
+        },
+        {
+          "type": "turn",
+          "side": "opponent",
+          "turnNumber": 2
+        },
+        {
+          "type": "attach",
+          "side": "opponent",
+          "target": "active",
+          "cardId": "sm115-41",
+          "energyType": "Fairy"
+        },
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "base1-91"
+        },
+        {
+          "side": "opponent",
+          "type": "draw",
+          "amount": 2,
+          "fromBottom": false
+        },
+        {
+          "type": "bench",
+          "side": "opponent",
+          "cardId": "xyp-XY103",
+          "benchIndex": 2
+        }
+      ],
+      "mode": "evaluation-ablation",
+      "lower": "Expert",
+      "higher": "Expert",
+      "clock": "node-only",
+      "profile": "quick",
+      "maxActions": 12,
+      "elapsedMs": 4906.630868,
+      "evaluation": {
+        "higher": "strategic",
+        "lower": "baseline"
+      },
+      "tacticalTiers": {
+        "higher": "Expert",
+        "lower": "Expert"
+      },
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 5,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 6
+        },
+        "lower": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 2,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 3
+        }
+      },
+      "winnerTier": null,
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "generated-Fairy-1234/evaluation-ablation/Expert-Expert/120/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 120,
+      "pairId": "generated-Fairy-1234/evaluation-ablation/Expert-Expert",
+      "theme": "generated-Fairy-1234",
+      "difficulty": null,
+      "status": "action-cap",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 12,
+      "turnNumber": 2,
+      "winner": null,
+      "winnerStyle": null,
+      "reason": null,
+      "phase": "battle",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "hgss1-97",
+            "sv4-173",
+            "swsh1-163",
+            "me1-121",
+            "base1-91",
+            "sv9-146",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "xyp-XY203",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203",
+            "sv9-146"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203",
+            "sv9-146"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        },
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh1-163"
+          ],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "hgss1-97",
+            "sv4-173",
+            "me1-121",
+            "sv9-146",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "xyp-XY203",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "me1-119",
+            "me1-121",
+            "hgss1-97",
+            "sv5-157",
+            "swsh1-163",
+            "sm3-128",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "me1-121",
+            "hgss1-97",
+            "sm7-148"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        }
+      },
+      "lastLogs": [
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "sm3-128",
+          "target": "active"
+        },
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "sv5-157"
+        },
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "swsh1-163"
+        },
+        {
+          "side": "opponent",
+          "type": "search",
+          "cardId": "sm115-42"
+        },
+        {
+          "type": "energySupplyDraw",
+          "side": "player",
+          "energyType": "Fairy",
+          "remaining": 239
+        },
+        {
+          "type": "draw",
+          "side": "player",
+          "amount": 1,
+          "cardId": "sv9-146",
+          "reason": "turn"
+        },
+        {
+          "type": "turn",
+          "side": "player",
+          "turnNumber": 2
+        },
+        {
+          "type": "attach",
+          "side": "player",
+          "target": "active",
+          "cardId": "sm115-41",
+          "energyType": "Fairy"
+        }
+      ],
+      "mode": "evaluation-ablation",
+      "lower": "Expert",
+      "higher": "Expert",
+      "clock": "node-only",
+      "profile": "quick",
+      "maxActions": 12,
+      "elapsedMs": 3208.961893,
+      "evaluation": {
+        "higher": "strategic",
+        "lower": "baseline"
+      },
+      "tacticalTiers": {
+        "higher": "Expert",
+        "lower": "Expert"
+      },
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 0,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 1
+        },
+        "lower": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 7,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 8
+        }
+      },
+      "winnerTier": null,
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "generated-Fairy-1234/evaluation-ablation/Expert-Expert/120/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 120,
+      "pairId": "generated-Fairy-1234/evaluation-ablation/Expert-Expert",
+      "theme": "generated-Fairy-1234",
+      "difficulty": null,
+      "status": "action-cap",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 12,
+      "turnNumber": 2,
+      "winner": null,
+      "winnerStyle": null,
+      "reason": null,
+      "phase": "battle",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203"
+          ],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "sv4-173",
+            "swsh1-163",
+            "base1-91",
+            "sv9-146",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203",
+            "sv9-146"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv9-146"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        },
+        "competitive": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "hgss1-97",
+            "sv4-173",
+            "swsh1-163",
+            "me1-121",
+            "sv9-146",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "xyp-XY203",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "me1-119",
+            "me1-121",
+            "hgss1-97",
+            "sv5-157"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "me1-119",
+            "me1-121",
+            "hgss1-97",
+            "sv5-157"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        }
+      },
+      "lastLogs": [
+        {
+          "side": "player",
+          "type": "coin",
+          "heads": 0,
+          "coins": "untilTails",
+          "results": [
+            false
+          ]
+        },
+        {
+          "type": "energySupplyDraw",
+          "side": "opponent",
+          "energyType": "Fairy",
+          "remaining": 239
+        },
+        {
+          "type": "draw",
+          "side": "opponent",
+          "amount": 1,
+          "cardId": "xyp-XY104",
+          "reason": "turn"
+        },
+        {
+          "type": "turn",
+          "side": "opponent",
+          "turnNumber": 2
+        },
+        {
+          "type": "attach",
+          "side": "opponent",
+          "target": "active",
+          "cardId": "sm115-41",
+          "energyType": "Fairy"
+        },
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "base1-91"
+        },
+        {
+          "side": "opponent",
+          "type": "draw",
+          "amount": 2,
+          "fromBottom": false
+        },
+        {
+          "type": "bench",
+          "side": "opponent",
+          "cardId": "xyp-XY103",
+          "benchIndex": 2
+        }
+      ],
+      "mode": "evaluation-ablation",
+      "lower": "Expert",
+      "higher": "Expert",
+      "clock": "node-only",
+      "profile": "quick",
+      "maxActions": 12,
+      "elapsedMs": 3756.610092,
+      "evaluation": {
+        "higher": "strategic",
+        "lower": "baseline"
+      },
+      "tacticalTiers": {
+        "lower": "Expert",
+        "higher": "Expert"
+      },
+      "planner": {
+        "lower": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 5,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 6
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 2,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 3
+        }
+      },
+      "winnerTier": null,
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "generated-Fairy-1234/evaluation-ablation/Expert-Expert/120/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 120,
+      "pairId": "generated-Fairy-1234/evaluation-ablation/Expert-Expert",
+      "theme": "generated-Fairy-1234",
+      "difficulty": null,
+      "status": "action-cap",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 12,
+      "turnNumber": 2,
+      "winner": null,
+      "winnerStyle": null,
+      "reason": null,
+      "phase": "battle",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "hgss1-97",
+            "sv4-173",
+            "swsh1-163",
+            "me1-121",
+            "base1-91",
+            "sv9-146",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "xyp-XY203",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203",
+            "sv9-146"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "hgss1-97",
+            "me1-121",
+            "xyp-XY203",
+            "sv9-146"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        },
+        "competitive": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": null,
+          "firstAttackOwnTurn": null,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 0,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "me1-119",
+            "sm3-128",
+            "sv5-157",
+            "swsh1-163"
+          ],
+          "trainerPrintsNotPlayed": [
+            "xyp-XY105",
+            "sm7-148",
+            "hgss1-97",
+            "sv4-173",
+            "me1-121",
+            "sv9-146",
+            "swsh7-163",
+            "bwp-BW29",
+            "sm11-209",
+            "xyp-XY203",
+            "bw1-96"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "me1-119",
+            "me1-121",
+            "hgss1-97",
+            "sv5-157",
+            "swsh1-163",
+            "sm3-128",
+            "sm7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "me1-121",
+            "hgss1-97",
+            "sm7-148"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        }
+      },
+      "lastLogs": [
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "sm3-128",
+          "target": "active"
+        },
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "sv5-157"
+        },
+        {
+          "type": "trainer",
+          "side": "opponent",
+          "cardId": "swsh1-163"
+        },
+        {
+          "side": "opponent",
+          "type": "search",
+          "cardId": "sm115-42"
+        },
+        {
+          "type": "energySupplyDraw",
+          "side": "player",
+          "energyType": "Fairy",
+          "remaining": 239
+        },
+        {
+          "type": "draw",
+          "side": "player",
+          "amount": 1,
+          "cardId": "sv9-146",
+          "reason": "turn"
+        },
+        {
+          "type": "turn",
+          "side": "player",
+          "turnNumber": 2
+        },
+        {
+          "type": "attach",
+          "side": "player",
+          "target": "active",
+          "cardId": "sm115-41",
+          "energyType": "Fairy"
+        }
+      ],
+      "mode": "evaluation-ablation",
+      "lower": "Expert",
+      "higher": "Expert",
+      "clock": "node-only",
+      "profile": "quick",
+      "maxActions": 12,
+      "elapsedMs": 2872.106122,
+      "evaluation": {
+        "higher": "strategic",
+        "lower": "baseline"
+      },
+      "tacticalTiers": {
+        "lower": "Expert",
+        "higher": "Expert"
+      },
+      "planner": {
+        "lower": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 0,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 1
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 1,
+          "selected": 1,
+          "fallback": 0,
+          "expanded": 128,
+          "maxMs": 0,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "5": 1
+          },
+          "totalMs": 0,
+          "replans": 0,
+          "budgetSkips": 0,
+          "capSkips": 7,
+          "maxTurnNodes": 128,
+          "maxTurnMs": 0,
+          "extensionAttempts": 1,
+          "extensionSelections": 1,
+          "extensionExpanded": 32,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 8
+        }
+      },
+      "winnerTier": null,
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    }
+  ]
+}
