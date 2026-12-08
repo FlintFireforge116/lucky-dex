@@ -476,5 +476,38 @@
     function summary(){const compared=reports.filter(r=>r.status==='compared');return freeze({attempts:reports.length,compared:compared.length,agree:compared.filter(r=>r.agreement).length,disagree:compared.filter(r=>!r.agreement).length,unavailable:reports.length-compared.length,meanMs:reports.length?Math.round(reports.reduce((n,r)=>n+r.ms,0)/reports.length):0,maxMs:Math.max(0,...reports.map(r=>r.ms)),expanded:reports.reduce((n,r)=>n+r.expanded,0),reasons:Object.fromEntries([...new Set(reports.map(r=>r.status))].map(k=>[k,reports.filter(r=>r.status===k).length])),scoredComparisons:compared.filter(r=>r.scoreGap!==null).length});}
     return Object.freeze({compare,summary});
   }
-  return Object.freeze({createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn});
+  // Only a unique, fully classified root action may cross the live boundary.
+  // Return the engine's actual menu entry, never a synthetic action or UID.
+  function mapLiveRoot(action,legal){
+    const key=shadowActionKey(action);if(!key||!Array.isArray(legal))return null;
+    const matches=legal.filter(a=>shadowActionKey(a)===key);
+    return matches.length===1?matches[0]:null;
+  }
+  function createBeginnerSession(ownDeck,seed){
+    const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
+    if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
+    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0};
+    const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
+    function choose(state,legal,actionCount){
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!=='opponent'||!Array.isArray(legal))return null;
+      if(bound&&bound!==state)return null;if(!bound)bound=state;
+      if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;}
+      // Never repeat planning work on the same inspected step; re-observe after
+      // each real action. A per-turn cap also bounds repeated optional actions.
+      const stamp=String(actionCount);if(attempts>=4||lastStamp===stamp)return null;
+      lastStamp=stamp;attempts++;stats.attempted++;const start=now();
+      try{
+        const o=trackedObservation(state,'opponent');
+        const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
+        const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
+        const r=planUncertainCurrentTurn(o,worlds,{maxNodes:64,beamWidth:3,maxActions:5});stats.expanded+=r.stats.expanded;
+        const chosen=mapLiveRoot(r.best?.action,legal);
+        if(chosen){stats.selected++;return chosen;}
+      }catch(_){/* Fail closed; no speculative identities or raw errors. */}
+      finally{stats.maxMs=Math.max(stats.maxMs,Math.round(now()-start));}
+      stats.fallback++;return null;
+    }
+    return Object.freeze({choose,summary:()=>freeze({...stats})});
+  }
+  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn});
 });

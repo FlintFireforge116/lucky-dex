@@ -1894,7 +1894,7 @@
   }
   function cpuSafetyBlocked(state,side){return !!cpuSafetyHistory.get(state)?.[side]?.blocked;}
   function resetCpuSafety(state,side){const all=cpuSafetyHistory.get(state);if(all)delete all[side];}
-  function chooseAction(state,side,difficulty,actionCount){
+  function chooseAction(state,side,difficulty,actionCount,experimentalPolicy){
     if(state.format!=='classic'||!['battle','effectChoice','promote'].includes(state.phase))return chooseActionRaw(state,side,difficulty,actionCount);
     const h=safetyRecord(state,side),key=cpuPositionKey(state,side),stamp=String(actionCount??'')+':'+(state.log?.length||0);
     // Repeated inspection of an unchanged state is not an executed action.
@@ -1918,7 +1918,16 @@
         if(selected&&decline(selected)&&!sameInspection)row.recoveries.push(selected);
         if(!selected)h.blocked=true;
       }else {selected=legal.find(a=>!row.actions.some(old=>sameAction(old,a)));if(!selected||h.steps>=96){selected=null;h.blocked=true;}}
-    }else selected=chooseActionRaw(state,side,difficulty,actionCount);
+    }else {
+      // Experimental policies are subordinate to the shared loop guard.
+      // Only the Beginner Classic opponent may opt in. Validate against the
+      // actual menu again; any error/ambiguity falls back to legacy Beginner.
+      if(difficulty==='Beginner'&&side==='opponent'&&state.phase==='battle'&&typeof experimentalPolicy==='function')try{
+        const legal=core.legalActions(state,side),proposal=experimentalPolicy(state,legal,actionCount);
+        if(proposal&&legal.includes(proposal))selected=proposal;
+      }catch(_){/* Safe fallback below. */}
+      if(!selected)selected=chooseActionRaw(state,side,difficulty,actionCount);
+    }
     if(selected&&!row.actions.some(old=>sameAction(old,selected)))row.actions.push(selected);
     h.last={key,stamp,difficulty,guarded,action:selected||null};return selected||null;
   }
