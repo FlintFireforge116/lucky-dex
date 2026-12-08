@@ -2559,6 +2559,18 @@ function buildDeckInternal(rows,options={},attempt={}){
      }
    }
  }
+ // Narrow automatic Beginner pools can otherwise produce four copies of
+ // a single Basic and 26 Trainers. Reserve at most two independent playable
+ // Basics before generic Trainer filler; no hard minimum for sparse pools.
+ // Keep explicit rarity/theme/focus and existing-card restrictions intact.
+ if(options.opponentDeckDifficulty==='Beginner'&&scope.length<20&&basicOnly&&theme==='any'&&rarityFocus==='any'&&!focus&&!existing.length){
+   const basics=()=>cards.map(classic.cardById).filter(openingBasic);
+   if(basics().length<6){
+     const backup=pokemonPool.filter(c=>openingBasic(c)&&c.name!==main.name&&room(c)>0&&canFitEnergy(c)&&!babyEvolutionTargets(c).length&&
+       effectiveTypes(c).some(t=>mainEffectiveTypes.includes(t))&&earlyBackupAttack(c,plannedEnergy)).sort((a,b)=>standaloneScore(b)-standaloneScore(a)||a.id.localeCompare(b.id));
+     let reserved=0;for(const c of backup){if(reserved>=2||basics().length>=6||cards.length>=30)break;reserved+=add(c,Math.min(2-reserved,6-basics().length,room(c)));}
+   }
+ }
  // Count playable Trainer names, not print variants or Fossil prerequisites.
  // A full catalogue can still produce a tight core after its real physical
  // Energy packages. Prefer distinct useful support over filler Energy or

@@ -240,6 +240,23 @@
    if(y.oneUnitChance<x.oneUnitChance-.08||y.oneUnitChance*1.5+y.twoUnitChance<x.oneUnitChance*1.5+x.twoUnitChance-.08||y.score<x.score-2)return false;
    return y.score>=x.score+5||(level==='Intermediate'&&preferTierRoster(level,a,b));
  }
+ // Narrow-pool Expert selection uses the same legal builder as other tiers,
+ // but compares a bounded number of alternatives. No simulated win claim.
+ function restrictedRosterEvidence(deck){
+   const strength=rosterStrength(deck.cards,deck.energyTypes,deck.selectionReport);
+   const readiness=openingReadiness(deck.cards,deck.energyTypes);
+   const plan=builder.competitivePlanProfile(deck.cards.map(classic.cardById).filter(Boolean),deck.energyTypes);
+   return {strength,readiness,plan,score:+(strength.score+readiness.score*.35+plan.score*.75).toFixed(3)};
+ }
+ function preferRestrictedExpert(first,next){
+   if(!next)return false;
+   const a=first.strength,b=next.strength;
+   // Never sacrifice natural board redundancy or a reliable early setup
+   // for a higher printed peak alone; retain seed choice for near ties.
+   return b.basicSlots>=Math.min(a.basicSlots,6)&&b.naturalTwoBasicChance>=a.naturalTwoBasicChance-.10&&
+     b.reliableEarlySlots>=Math.max(0,a.reliableEarlySlots-1)&&
+     next.readiness.score>=first.readiness.score-5&&next.score>=first.score+3;
+ }
  function generate(options={}){
    const policy=deckPolicy(options.difficulty);
    options={...options,seed:options.seed??Date.now(),_stableExpertPool:useStableExpertPool(options,policy)};
@@ -334,6 +351,21 @@
      const initialAnchor=result.selectionReport?.anchorId??null;
      if(accepted)result=alternative;
      result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted,...(readiness?{readiness}:{})}};
+   }
+   // Previously every restricted Expert pool skipped roster comparison.
+   // Only automatic Balanced requests: preserve explicit Basic/rarity/theme
+   // paths and the existing broad-catalogue pressure calibration.
+   if(policy.difficulty==='Expert'&&result.sets.length<20&&!options.basicOnly&&!result.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any'){
+     const initialAnchor=result.selectionReport?.anchorId??null,first=restrictedRosterEvidence(result);
+     let best=first;const candidates=[];
+     for(const offset of [104729,209459]){
+       const next=generateWithPolicy({...options,type:result.type,policy,basicOnly:false,comparison:true,seed:((Number(options.seed)||0)+offset)>>>0});
+       if(!next.ok)continue;
+       const evidence=restrictedRosterEvidence(next),accepted=preferRestrictedExpert(best,evidence)&&preferRestrictedExpert(first,evidence);
+       candidates.push({anchor:next.selectionReport?.anchorId??null,evidence,accepted});
+       if(accepted){result=next;best=evidence;}
+     }
+     result={...result,restrictedRosterComparison:{initialAnchor,first,selected:best,candidates}};
    }
    if(!deckMatchesDifficulty(result.cards,policy.difficulty))return {ok:false,error:`No legal ${policy.difficulty} opponent matches the selected filters.`};
    return {...result,basicOnly:options.basicOnly===true,deckDifficulty:policy.difficulty,constructionStyle:policy.style,
@@ -454,5 +486,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,EXPERT_SWSHP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster};
+ return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,EXPERT_SWSHP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster,restrictedRosterEvidence,preferRestrictedExpert};
 });
