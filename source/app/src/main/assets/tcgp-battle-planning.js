@@ -879,7 +879,8 @@
   // blended with five-turn evaluations. Time checks are cooperative only.
   function planAdaptiveExpert(o,worlds,config={}){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines'],'adaptive expert config');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension'],'adaptive expert config');
+    const reserveExtension=config.reserveExtension===undefined?false:bool(config.reserveExtension);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
@@ -894,13 +895,13 @@
     const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
     const attempts=[];let expanded=0,chosen=null;const retained={};
-    function record(r,n,incremental=false){expanded+=r.stats.expanded;
-      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{})});
+    function record(r,n,incremental=false,allocatedMs=null){expanded+=r.stats.expanded;
+      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{})});
       if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns))chosen=r;
     }
     function run(horizon,n,limit=Infinity,retain=null){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
-      const r=planAlternatingTurns(o,worlds,{...options,maxNodes:n,maxMs:left},horizon,retain);record(r,n);}
-    function upgrade(){const left=remaining(),n=budget-expanded;if(left<1||n<worlds.length||!retained.extend)return;record(retained.extend(n,left),n,true);}
+      const r=planAlternatingTurns(o,worlds,{...options,maxNodes:n,maxMs:left},horizon,retain);record(r,n,false,left);}
+    function upgrade(){const left=remaining(),n=budget-expanded;if(left<1||n<worlds.length||!retained.extend)return;record(retained.extend(n,left),n,true,left);}
     if(!forced&&remaining()>0){
       // Under the tight live deadline, seek a four-turn result first. Keep
       // it if a subsequent five-turn search cannot improve actual depth.
@@ -910,7 +911,10 @@
       if(ms<=2500&&budget>=minFour){
         const reserve=Math.max(minFive,Math.floor(budget*0.25));
         const split=budget>=minFour+minFive;
-        run(4,split?Math.max(minFour,budget-reserve):budget,left,retained);
+        // Live searches reserve a real wall-clock window as well as nodes.
+        // Offline callers retain the wider original search unless opting in.
+        const baseMs=reserveExtension&&split?Math.max(1,Math.floor(left*0.8)):left;
+        run(4,split?Math.max(minFour,budget-reserve):budget,baseMs,retained);
         if(!chosen)run(5,budget-expanded);
         else if(chosen.best.achievedTurns>=4)upgrade();
       }else{
@@ -996,7 +1000,7 @@
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:1024,beamWidth:3,maxLines:2,maxActions:6,maxMs:2500}});
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true}});
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
