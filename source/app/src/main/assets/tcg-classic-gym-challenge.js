@@ -255,7 +255,7 @@ Object.assign(E,{
  bonus20:coin({type:'bonusDamage',amount:20}),
  gate:{type:'coinAttackGate',heads:E.noop},
  coinPoison:coin(S('poison')),coinParalyze:coin(S('paralysis')),coinConfuse:coin(S('confusion')),
- sleep:S('sleep'),lockRetreat:{type:'lock',action:'retreat',duration:'opponentTurn'},
+ sleep:S('sleep'),lockRetreat:{type:'lock',target:'opponentActive',action:'retreat',duration:'opponentTurn'},
  smokescreen:{type:'attackCoinGate',target:'opponentActive',duration:'opponentTurn'},
  aerial:coin(seq({type:'bonusDamage',amount:30},{type:'preventDamage',target:'self',duration:'opponentTurn',effects:true})),
  trainerLockCoin:coin({type:'actionLock',cardType:'Trainer',side:'opponent',duration:'opponentTurn'}),
@@ -315,7 +315,7 @@ Object.assign(E,{
  damageShift:rule('damageShift'),megaThrash:seq({type:'selfDamage',amount:20},{type:'discardStadium'}),stretchVine:{type:'selectedDamage',target:'opponentBench',amount:10},lunarPower:rule('lunarPower'),coin2x40:damageCount(2,40),
  riskyAttack:rule('riskyAttack'),headlock:flip(seq(add(20),S('paralysis'))),falseCharity:rule('falseCharity'),coin2x20:damageCount(2,20),toxicSecretion:rule('toxicSecretion'),
  messenger:rule('messenger'),spontaneousExplosion:flip(seq(add(30),{type:'selfDamage',amount:30})),toxicCloud:rule('toxicCloud'),powerBall:rule('powerBall'),
- focusDoubleEdge:rule('focusDoubleEdge'),doubleEdge:rule('doubleEdge'),invigorate:rule('invigorate'),pendulumCurse:rule('pendulumCurse'),helpingHand:rule('helpingHand'),coinLockRetreat:flip({type:'lock',action:'retreat',duration:'opponentTurn'}),
+ focusDoubleEdge:rule('focusDoubleEdge'),doubleEdge:rule('doubleEdge'),invigorate:rule('invigorate'),pendulumCurse:rule('pendulumCurse'),helpingHand:rule('helpingHand'),coinLockRetreat:flip({type:'lock',target:'opponentActive',action:'retreat',duration:'opponentTurn'}),
  magicDarts:rule('magicDarts'),pranks:rule('pranks'),coin3x10:damageCount(3,10),callFire:rule('callFire'),groupTherapy:seq({type:'heal',target:'selfAll',amount:10},{type:'heal',target:'opponentAll',amount:10}),
  pulledPunch:rule('pulledPunch'),furyPunch:rule('furyPunch'),ancestralMemory:rule('ancestralMemory'),sludgeGrip:flip(seq({type:'forceOpponentSwitch'},S('poison'))),groupAttack:rule('groupAttack'),inkSpurt:flip({type:'attackCoinGate',target:'opponentActive',duration:'opponentTurn'}),
  bubbles:rule('bubbles'),amnesia:rule('amnesia'),mistyESP:rule('mistyESP'),energySupport:rule('energySupport'),randomESP:rule('randomESP')

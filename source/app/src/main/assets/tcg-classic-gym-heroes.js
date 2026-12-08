@@ -253,7 +253,7 @@ const coinGate={type:'coinAttackGate',heads:nop};
 const effects={
  coin5x10:coinDamage(5,10),coin3x20:coinDamage(3,20),coin2x30:coinDamage(2,30),
  coin1x20:coinDamage(1,20),coin2x20:coinDamage(2,20),coin2x10:coinDamage(2,10),
- lockRetreat:{type:'lock',action:'retreat',duration:'opponentTurn'},
+ lockRetreat:{type:'lock',target:'opponentActive',action:'retreat',duration:'opponentTurn'},
  forceSwitch:{type:'forceOpponentSwitch'},self10:{type:'selfDamage',amount:10},
  coinParalyzePoison:flip({type:'sequence',effects:[status('paralysis'),status('poison')]}),
  smokescreen:{type:'attackCoinGate',target:'opponentActive',duration:'opponentTurn'},
@@ -319,7 +319,7 @@ const effects={
   sleightHand:{type:'gymRule',rule:'sleightHand'},
 
  coinClamp:{type:'coinAttackGate',heads:status('paralysis')},
- coinAttackLock:flip({type:'lock',action:'attack',duration:'opponentTurn'}),
+ coinAttackLock:flip({type:'lock',target:'opponentActive',action:'attack',duration:'opponentTurn'}),
  selfSleep:status('sleep','self'),poison:status('poison'),
  twoHeadsPlus60:{type:'allHeadsBonus',coins:2,amount:60},
  waterGun:{type:'energyDamage',source:'self',energyType:'Water',extraAbove:1,maxCount:2,amount:10},

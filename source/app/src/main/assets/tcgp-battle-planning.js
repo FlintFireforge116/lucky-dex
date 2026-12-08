@@ -91,13 +91,40 @@
   // Public post-attack history: preserve engine semantics, not original UIDs.
   const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount'];
   const slotHistoryKeys=[...slotHistoryCounters,'dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys'];
-  const sideHistoryKeys=['lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack'];
+  const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
+  const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
+  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack'];
   let knownAttackNames=null;
   function publicAttackName(name){
     if(!knownAttackNames)knownAttackNames=new Set([...(data.CARDS||[]),...(data.CLASSIC?.CARDS||[])].flatMap(c=>(c.attacks||[]).map(a=>a.name)));
     if(typeof name!=='string'||!knownAttackNames.has(name))fail('unsupported public attack name');return name;
   }
-  function publicUid(refs,who,uid){const found=refs[who].find(r=>r.live===uid);if(!found)fail('unsupported attack history reference');return found.public;}
+  function publicUid(refs,who,uid){
+    if(typeof uid!=='string'||!uid.length)fail('unsupported attack history reference');
+    const found=refs[who].find(r=>r.live===uid);if(found)return found.public;
+    // A past attacker/witness can have left play. Only preserve equality of
+    // these audited history references; never inspect a hidden zone to find it.
+    // Separate namespace prevents a departed identity matching a live slot.
+    const departed={live:uid,public:'obs-'+who+'-departed-'+refs[who].filter(r=>r.departed).length,departed:true};
+    refs[who].push(departed);return departed.public;
+  }
+  function publicDelayed(raw,refs,turn){return list(raw).map(r=>{
+    keys(r,['event','dueTurn','endingSide','originSide','sourceUid','targetUid','spot','fromAttack','effect'],'delayed effect');
+    if(r.event!=='endOpponentNextTurn'||r.spot!=null)fail('unsupported delayed target');
+    const ending=sideOf(r.endingSide),origin=sideOf(r.originSide),due=num(r.dueTurn);
+    if(ending===origin||due<turn||due>turn+1)fail('unsupported delayed timing');
+    const effect=r.effect;keys(effect,['type','target','amount','status'],'delayed payload');
+    if(effect.target!==undefined&&effect.target!=='eventPokemon')fail('unsupported delayed payload target');
+    const e={type:effect.type};if(effect.target!==undefined)e.target=effect.target;
+    if(['damage','placeDamageCounters'].includes(e.type)){if(effect.status!==undefined||!Number.isSafeInteger(effect.amount)||effect.amount<=0||effect.amount>10000||effect.amount%10)fail('unsupported delayed damage');e.amount=effect.amount;}
+    else if(e.type==='status'){if(effect.amount!==undefined||!['sleep','confusion','paralysis','poison','burn'].includes(effect.status))fail('unsupported delayed status');e.status=effect.status;}
+    else if(e.type==='knockOut'||e.type==='discardPokemon'){if(effect.amount!==undefined||effect.status!==undefined)fail('unsupported delayed payload');}
+    else fail('unsupported delayed payload');
+    const target=refs[ending].find(x=>!x.departed&&x.live===r.targetUid);if(!target)fail('unsupported delayed target reference');
+    const source=r.sourceUid===null?null:publicUid(refs,origin,r.sourceUid);
+    const out={event:r.event,dueTurn:due,endingSide:ending,originSide:origin,sourceUid:source,targetUid:target.public,effect:e};
+    if(r.spot===null)out.spot=null;if(r.fromAttack!==undefined)out.fromAttack=bool(r.fromAttack);return out;
+  });}
   function publicLocks(raw){return list(raw).map(l=>{
     keys(l,['type','action','attackName','duration','target','fromAttack','expiresTurn','amount'],'attack lock');
     if(!['attack','retreat','ability','attackReduction'].includes(l.action))fail('unsupported lock action');
@@ -135,6 +162,8 @@
     if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate'].includes(k))fail('unsupported tracked attack effect');return k;});
   }
   function projectSideHistory(raw,out,refs,who,turn){
+    for(const k of koHistoryTurns)if(raw[k]!==undefined){out[k]=num(raw[k]);if(out[k]>turn)fail('future knockout history');}
+    for(const k of koHistoryCards)if(raw[k]!==undefined)out[k]=list(raw[k]).map(card);
     const last=['lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid'];
     if(last.some(k=>raw[k]!==undefined)){
       const id=card(raw.lastAttackCardId),name=publicAttackName(raw.lastAttackName);
@@ -154,8 +183,8 @@
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
-    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects'],'battle');
-    if(state.delayedEffects!==undefined&&list(state.delayedEffects).length)fail('unsupported active delayed effects');
+    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide'],'battle');
+    if(state.pendingAfterPromotion!=null||state.promotionSide!=null||state.promotionQueue!==undefined&&list(state.promotionQueue).length)fail('unsupported active promotion');
     // UI opponent descriptor is ignored entirely; a completed opening toss has no pending choice.
     if(state.openingToss&&state.openingToss.stage!=='done')fail('opening toss not completed');
     if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.lentalDamOverflow||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
@@ -174,7 +203,8 @@
     }
     if(state.snap99AttackSerial!==undefined)observation.snap99AttackSerial=num(state.snap99AttackSerial);
     for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);raw.bench.forEach((slot,i)=>projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber));}
-    observation.modifiers=publicModifiers(state.modifiers||[],refs);
+    observation.modifiers=publicModifiers(state.modifiers||[],Object.fromEntries(SIDES.map(w=>[w,refs[w].filter(r=>!r.departed)])));
+    if(state.delayedEffects!==undefined)observation.delayedEffects=publicDelayed(state.delayedEffects,refs,observation.turnNumber);
     if(memory!==null)attachKnowledge(observation,memory);
     freeze(observation);issued.add(observation);return observation;
   }
@@ -274,6 +304,7 @@
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     keys(scenario,SIDES,'scenario');const state={schema:1,format:'classic',rules:{...RULES},rngState:seed,phase:'battle',winner:null,reason:null,setupSide:null,firstSide:observation.firstSide,activeSide:observation.activeSide,turnNumber:observation.turnNumber,log:[],stadium:clone(observation.stadium),modifiers:clone(observation.modifiers),sides:{}};
     if(observation.snap99AttackSerial!==undefined)state.snap99AttackSerial=observation.snap99AttackSerial;
+    if(observation.delayedEffects!==undefined)state.delayedEffects=clone(observation.delayedEffects);
     for(const who of SIDES){const o=observation.sides[who],q=scenario[who],own=who===observation.viewer;keys(q,own?['deck','prizes','energyTail']:['deck','hand','prizes','energyTypes','energyType','energySupply'],'scenario side');const prefix='hyp-'+who,refs=(xs,z)=>xs.map((id,i)=>({uid:prefix+'-'+z+'-'+i,cardId:id}));
       const hand=own?clone(o.hand):refs(ids(q.hand,o.handCount,'hand'),'hand');
       const deck=ids(q.deck,o.deckCount,'deck');constrainScenario(observation,who,hand,deck);
