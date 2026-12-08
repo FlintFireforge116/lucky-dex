@@ -938,35 +938,45 @@
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:1024,beamWidth:3,maxLines:2,maxActions:6,maxMs:5000}});
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:1024,beamWidth:3,maxLines:2,maxActions:6,maxMs:2500}});
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
     if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,difficulty))fail('unknown live tactical difficulty');
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     const {horizon,...config}=LIVE_TIERS[difficulty];
-    let bound=null,turn=null,attempts=0,lastStamp=null;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0};
+    const expert=difficulty==='Expert',turnNodeCap=1536,turnMsCap=5000,attemptCap=expert?3:2;
+    let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
       if(bound&&bound!==state)return null;if(!bound)bound=state;
-      if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;}
-      const stamp=String(actionCount);if(attempts>=(difficulty==='Expert'?1:2)||lastStamp===stamp)return null;
-      lastStamp=stamp;attempts++;stats.attempted++;const start=now();let reason='unsupported-observation';
+      if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;turnNodes=0;turnMs=0;}
+      const stamp=String(actionCount);if(lastStamp===stamp)return null;lastStamp=stamp;
+      if(attempts>=attemptCap){stats.capSkips++;return null;}
+      if(expert&&(turnNodeCap-turnNodes<10||turnMsCap-turnMs<1)){stats.budgetSkips++;return null;}
+      if(attempts>0)stats.replans++;attempts++;stats.attempted++;const start=now();let reason='unsupported-observation';
       try{
-        const o=trackedObservation(state,viewer);reason='unsupported-hypothesis';
+        const o=trackedObservation(state,viewer);
+        // A single classified live legal action needs no speculative search.
+        if(expert&&legal.length===1&&shadowActionKey(legal[0])){stats.selected++;stats.forced++;stats.depthCounts[0]=(stats.depthCounts[0]||0)+1;return legal[0];}
+        reason='unsupported-hypothesis';
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
         const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
         reason='search-error';
-        const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,config);
-        stats.expanded+=r.stats?.expanded??r.diagnostics.expanded;
+        const liveConfig=expert?{...config,maxNodes:Math.min(config.maxNodes,turnNodeCap-turnNodes),maxMs:Math.floor(Math.min(config.maxMs,turnMsCap-turnMs)-(now()-start))}:config;
+        if(expert&&liveConfig.maxMs<1){reason='time-limit';}
+        else {
+        const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
+        const expanded=r.stats?.expanded??r.diagnostics.expanded;stats.expanded+=expanded;turnNodes+=expanded;
         const chosen=mapLiveRoot(difficulty==='Expert'?r.action:r.best?.action,legal);
         reason=r.status;
         if(chosen){stats.selected++;const depth=r.best?.achievedTurns??r.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;return chosen;}
         if(r.best||r.action)reason='unmapped';
+        }
       }catch(_){/* No raw errors or hypothetical card identities leave planner. */}
-      finally{const ms=Math.max(0,Math.round(now()-start));stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;}
+      finally{const ms=Math.max(0,Math.ceil(now()-start));turnMs+=ms;stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;stats.maxTurnMs=Math.max(stats.maxTurnMs,turnMs);stats.maxTurnNodes=Math.max(stats.maxTurnNodes,turnNodes);}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});

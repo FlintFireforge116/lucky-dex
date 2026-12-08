@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "scope": "Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Timing and deadline-sensitive outcomes may vary by machine. Turn limits are unresolved, not wins.",
+  "settings": {
+    "seed": 120,
+    "lower": "Beginner",
+    "higher": "Expert",
+    "mode": "experimental",
+    "name": "loaner",
+    "cards": [
+      "base1-7",
+      "base1-7",
+      "base1-7",
+      "base1-7",
+      "base1-52",
+      "base1-52",
+      "base1-52",
+      "base1-52",
+      "base1-26",
+      "base1-26",
+      "base1-26",
+      "base1-26",
+      "base1-61",
+      "base1-61",
+      "base1-61",
+      "base1-61",
+      "base1-67",
+      "base1-67",
+      "base1-67",
+      "base1-67",
+      "base1-60",
+      "base1-60",
+      "base1-60",
+      "base1-60",
+      "base1-28",
+      "base1-28",
+      "base1-28",
+      "base1-28",
+      "base1-96",
+      "base1-96"
+    ],
+    "energy": [
+      "Fire",
+      "Fighting"
+    ]
+  },
+  "summary": {
+    "attempted": 1,
+    "statuses": {
+      "finished": 1
+    },
+    "wins": {
+      "higher": 1,
+      "lower": 0,
+      "draw": 0
+    },
+    "unresolved": 0,
+    "turnLimit": 0,
+    "planner": {
+      "higher": {
+        "enabledGames": 1,
+        "battleDecisions": 34,
+        "attempted": 28,
+        "selected": 10,
+        "fallback": 18,
+        "expanded": 7062,
+        "maxMs": 2546,
+        "totalMs": 63459,
+        "achievedTurns": 5,
+        "depthCounts": {
+          "0": 3,
+          "5": 7
+        },
+        "reasons": {
+          "time-limit": 18
+        },
+        "forced": 1,
+        "fourTurnFallback": 0,
+        "replans": 14,
+        "budgetSkips": 6,
+        "capSkips": 0,
+        "maxTurnNodes": 844,
+        "maxTurnMs": 5014
+      },
+      "lower": {
+        "enabledGames": 1,
+        "battleDecisions": 32,
+        "attempted": 32,
+        "selected": 32,
+        "fallback": 0,
+        "expanded": 1060,
+        "maxMs": 610,
+        "totalMs": 9333,
+        "achievedTurns": 1,
+        "depthCounts": {
+          "0": 9,
+          "1": 23
+        },
+        "reasons": {},
+        "forced": 0,
+        "fourTurnFallback": 0,
+        "replans": 0,
+        "budgetSkips": 0,
+        "capSkips": 0,
+        "maxTurnNodes": 0,
+        "maxTurnMs": 0
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "loaner/experimental/Beginner-Expert/120/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 120,
+      "pairId": "loaner/experimental/Beginner-Expert",
+      "theme": "loaner",
+      "difficulty": null,
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 78,
+      "turnNumber": 27,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 3,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 12,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [],
+          "trainerPrintsSeenInHand": [],
+          "trainerPrintsSeenButNotPlayed": [],
+          "turns": 14,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 13,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [],
+          "trainerPrintsSeenInHand": [],
+          "trainerPrintsSeenButNotPlayed": [],
+          "turns": 13,
+          "prizesRemaining": 2
+        }
+      },
+      "mode": "experimental",
+      "lower": "Beginner",
+      "higher": "Expert",
+      "tacticalTiers": {
+        "higher": "Expert",
+        "lower": "Beginner"
+      },
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 28,
+          "selected": 10,
+          "fallback": 18,
+          "expanded": 7062,
+          "maxMs": 2546,
+          "forced": 1,
+          "fourTurnFallback": 0,
+          "achievedTurns": 5,
+          "reasons": {
+            "time-limit": 18
+          },
+          "depthCounts": {
+            "0": 3,
+            "5": 7
+          },
+          "totalMs": 63459,
+          "replans": 14,
+          "budgetSkips": 6,
+          "capSkips": 0,
+          "maxTurnNodes": 844,
+          "maxTurnMs": 5014,
+          "enabled": true,
+          "battleDecisions": 34
+        },
+        "lower": {
+          "attempted": 32,
+          "selected": 32,
+          "fallback": 0,
+          "expanded": 1060,
+          "maxMs": 610,
+          "achievedTurns": 1,
+          "depthCounts": {
+            "0": 9,
+            "1": 23
+          },
+          "reasons": {},
+          "totalMs": 9333,
+          "enabled": true,
+          "battleDecisions": 32
+        }
+      },
+      "winnerTier": "Expert"
+    }
+  ]
+}
