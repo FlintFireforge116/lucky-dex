@@ -1586,14 +1586,23 @@
     return slimePureRecovery(effect)||POLLEN_RECOVERY_ONLY.has(effect?.rule)||['xy10DiamondGift','attachEnergyFromDiscard','attachRandomEnergyFromDiscard','distributeDiscardEnergy','distributeDiscardEnergyDistinct','benchFromDiscard','stealRandomFromDiscard','ex16DigDeep'].includes(effect?.type);
   }
   function neoDiscardAvailable(ctx,ss,type){
-    return Math.max(0,Number(ss?.energyDiscard?.[type]||0))+(ss?.discard||[]).filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&c.subtype===type;}).length;
+    return Math.max(0,Number(ss?.energyDiscard?.[type]||0))+(ss?.discard||[]).filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&(c.energyType||c.subtype)===type;}).length;
+  }
+  // Single, mandatory, fixed-type Bench acceleration Items need no separate
+  // source/target dialog: their public legal root names the actual recipient.
+  // Deliberately exclude compound/conditional effects and variable sources.
+  function typedDiscardItemInfo(card,state,side,cardById){
+    const e=card?.effect,board=state?.sides?.[side];
+    if(state?.format!=='classic'||!board||card?.trainerType!=='Item'||e?.type!=='sm7Rule'||e.rule!=='sm12DiscardAttach'||e.left!==1||!e.energyType||!e.benchOnly||!e.targetType||Object.keys(e).some(k=>!['type','rule','left','energyType','basicOnly','benchOnly','targetType'].includes(k)))return null;
+    const ctx={state,side,foeSide:side==='player'?'opponent':'player',cardById,trainerRef:{cardId:card.id}};
+    return {energyType:e.energyType,targetType:e.targetType,available:neoDiscardAvailable(ctx,board,e.energyType),blocked:neoAllergicPollenBlocks(ctx),targets:board.bench.filter(p=>p&&effectiveTypes(state,side,p,cardById).includes(e.targetType))};
   }
   function neoTakeDiscard(ctx,ss,type,count=1){
     if(!ss||!type||neoAllergicPollenBlocks(ctx))return 0;
     let taken=0;
     for(let i=0;i<count;i++){
       if(effectTakeDiscardEnergy(ctx,ss,type)){taken++;continue;}
-      const idx=(ss.discard||[]).findIndex(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&c.subtype===type;});
+      const idx=(ss.discard||[]).findIndex(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&(c.energyType||c.subtype)===type;});
       if(idx<0)break;
       if(!effectTakeDiscardCard(ctx,ss,idx))break;taken++;
     }
@@ -23205,6 +23214,14 @@
             const availableDiscardTypes=()=>discardTypes().filter(t=>!effect.energyType||t===effect.energyType);
             const pool=()=>ss.hand.filter(x=>card(x)?.kind==='energy'&&(!effect.energyCardName||card(x)?.name===effect.energyCardName)&&(!effect.basicOnly||card(x)?.basicEnergy)&&(!effect.energyType||basicType(x)===effect.energyType)&&(!effect.energyTypes||effect.energyTypes.includes(basicType(x))));
             if(res&&skip)break;
+            // Direct legal Trainer roots carry a physical Bench position. For
+            // transferred/copied effects without a target retain the chooser.
+            if(!hand&&!res&&!effect.stage&&act.target==='bench'){
+              const item=card(ctx.trainerRef||act.trainerRef),info=typedDiscardItemInfo(item,ctx.state,ctx.side,ctx.cardById);
+              if(info&&item.effect.rule===effect.rule&&info.energyType===effect.energyType){
+                const p=selected(ctx,ss);if(info.targets.includes(p)&&targets().includes(p)&&neoTakeDiscard(ctx,ss,effect.energyType,1))attach(p,effect.energyType);break;
+              }
+            }
             if(effect.stage==='target'&&res){const p=selected(ctx,ss);if(!targets().includes(p))break;let ok=false;if(hand){const ref=pool().find(x=>x.uid===effect.uid);if(ref&&(ctx.handEnergyTargets?.(ref)||[]).includes(p)){if(!authorizeAuroraHand(ctx,ss,ref,effect))break;ok=!!ctx.attachPhysicalEnergy?.(ref,p,true);}}else{const t=effect.energyTypeChosen;if(neoTakeDiscard(ctx,ss,t,1)){attach(p,t);ok=true;}}
               if(ok&&effect.drawAfter)draw(effect.drawAfter);
               if(ok&&effect.drawToAfter)applyEffect({type:'drawToHandSize',size:effect.drawToAfter},fresh);
@@ -33324,8 +33341,12 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(!ctx.isAttack&&r==='sm115Determination')return ss.deck.length&&ss.hand.length>(ctx.trainerRef?0:1)?[{}]:[];
       if(!ctx.isAttack&&r==='sm115CenterLady')return pokemonOn(ss).some(p=>(p.damage>0&&!healingIsBlocked(ctx.state,p,ctx.cardById))||Object.keys(p.conditions||{}).length)?[{}]:[];
       if(!ctx.isAttack&&r==='sm115WaterCommand'){const names=['Psyduck','Horsea','Staryu','Starmie-GX','Magikarp','Gyarados','Lapras'];return pokemonOn(ss).some(p=>pokemonOn(ss).some(q=>q!==p&&names.includes(ctx.cardById(q.cardId)?.name))&&(p.energy?.Water>0||(p.specialEnergy||[]).some(x=>attachedSpecialProvidesType(x,'Water',p,ctx.cardById,ctx.state))))?[{}]:[];}
+      if(!ctx.isAttack&&r==='sm12DiscardAttach'&&(ctx.trainerRef||ctx.action?.trainerRef)){
+        const item=ctx.cardById((ctx.trainerRef||ctx.action.trainerRef).cardId),info=typedDiscardItemInfo(item,ctx.state,ctx.side,ctx.cardById);
+        if(info)return info.available>0&&!info.blocked?info.targets.map(p=>({target:'bench',benchIndex:Number(p.benchSlot)})):[];
+      }
       if(!ctx.isAttack&&r==='sm12DiscardAttach'&&effect.requireFirst)return (Object.values(ss.energyDiscard||{}).some(n=>Number(n)>0)||ss.discard.some(x=>ctx.cardById(x.cardId)?.basicEnergy))&&pokemonOn(ss).some(p=>(!effect.benchOnly||ss.bench.includes(p))&&(!effect.targetType||effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes(effect.targetType))&&matchesFilter(ctx.cardById(p.cardId),effect.targetFilter,p))?[{}]:[];
-      if(!ctx.isAttack&&r==='sm12DiscardAttach'&&effect.energyType)return (Number(ss.energyDiscard?.[effect.energyType]||0)>0||ss.discard.some(x=>ctx.cardById(x.cardId)?.basicEnergy&&ctx.cardById(x.cardId)?.subtype===effect.energyType))&&pokemonOn(ss).some(p=>(!effect.benchOnly||ss.bench.includes(p))&&(!effect.targetType||effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes(effect.targetType))&&matchesFilter(ctx.cardById(p.cardId),effect.targetFilter,p))?[{}]:[];
+      if(!ctx.isAttack&&r==='sm12DiscardAttach'&&effect.energyType)return neoDiscardAvailable(ctx,ss,effect.energyType)>0&&pokemonOn(ss).some(p=>(!effect.benchOnly||ss.bench.includes(p))&&(!effect.targetType||effectiveTypes(ctx.state,ctx.side,p,ctx.cardById).includes(effect.targetType))&&matchesFilter(ctx.cardById(p.cardId),effect.targetFilter,p))?[{}]:[];
       if(!ctx.isAttack&&r==='sm12FlamingShot')return ss.hand.some(x=>ctx.cardById(x.cardId)?.basicEnergy&&ctx.cardById(x.cardId)?.subtype==='Fire')?[{}]:[];
       if(!ctx.isAttack&&r==='sm12CallSignal')return ss.deck.some(x=>ctx.cardById(x.cardId)?.trainerType==='Supporter')?[{}]:[];
       if(ctx.isAttack&&r==='sm12DirtyThrow')return ss.hand.map((x,i)=>({effectSelection:x.uid,choiceLabel:'Discard '+ctx.cardById(x.cardId)?.name})).concat(ss.hand.length?[]:[{}]);
@@ -35460,5 +35481,5 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}
-  return {isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
+  return {typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
 });
