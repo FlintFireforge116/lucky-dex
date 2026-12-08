@@ -25,7 +25,10 @@ function evaluate(candidate,theme='any',format='pocket'){
  const basics=mons.filter(c=>c.stage==='Basic').length;
  const lines=new Set(mons.filter(c=>c.stage!=='Basic').map(c=>c.evolvesFrom));
  const orphan=mons.filter(c=>c.stage!=='Basic'&&!mons.some(x=>x.name===c.evolvesFrom)).length;
- const paidAttacks=mons.flatMap(c=>c.attacks||[]).filter(a=>[...String(a.cost||'')].every(symbol=>symbol==='C'||({G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal'}[symbol]&&ctx.energy.has({G:'Grass',R:'Fire',W:'Water',L:'Lightning',P:'Psychic',F:'Fighting',D:'Darkness',M:'Metal'}[symbol]))));
+ // Use the Classic catalogue's canonical type-to-symbol map for the shared
+ // printed costs. Pocket still uses its own configured Energy Zone.
+ const energySymbols=new Set([...ctx.energy].map(type=>classicData.ENERGY_CODE[type]).filter(symbol=>symbol&&symbol!=='C'&&(format==='classic'||symbol!=='Y')));
+ const paidAttacks=mons.flatMap(c=>c.attacks||[]).filter(a=>[...String(a.cost||'')].every(symbol=>symbol==='C'||energySymbols.has(symbol)));
  const costs=paidAttacks.map(a=>String(a.cost||'').length);
  const affordable=costs.filter(x=>x<=2).length;
  const support=roles.has('draw')&&roles.has('search')?32:roles.has('draw')||roles.has('search')?19:0;

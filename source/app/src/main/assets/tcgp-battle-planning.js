@@ -72,7 +72,7 @@
       const names=found.slot.stack.flatMap(id=>{const c=data.cardById(id);return (c?.abilities?.length?c.abilities:Array.isArray(c?.ability)?c.ability:[c?.ability]).filter(Boolean).map(a=>a.name);});
       // Tool-provided and copied powers require further explicit auditing.
       if(!/^(0|[1-9][0-9]?)$/.test(suffix)&&!(suffix.startsWith('name:')&&names.includes(suffix.slice(5))))fail('unsupported Ability usage key');
-      const used=num(raw[key]);if(used>turnCount)fail('future Ability usage');out[found.public+':'+suffix]=used;
+      if(!entry||!Object.hasOwn(entry,'value'))fail('unsupported Ability usage reference');const used=num(entry.value);if(used>turnCount)fail('future Ability usage');out[found.public+':'+suffix]=used;
     }return out;
   }
   function publicModifiers(raw,refs){
@@ -231,7 +231,14 @@
       if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
       const own=who===viewer,uid='obs-'+who;
       const o={active:publicSlot(b.active,uid+'-active',observation.turnNumber),bench:list(b.bench).map((p,i)=>publicSlot(p,uid+'-bench-'+i,observation.turnNumber)),discard:list(b.discard).map((r,i)=>publicRef(r,uid+'-discard-'+i,observation.turnNumber)),lostZone:list(b.lostZone).map((r,i)=>publicRef(r,uid+'-lost-'+i,observation.turnNumber)),energyDiscard:energyCounts(b.energyDiscard),deckCount:list(b.deck).length,handCount:list(b.hand).length,prizes:list(b.prizes).map((r,i)=>r.faceUp===true?publicRef(r,uid+'-prize-'+i):null),lastKnockedOutCardIds:list(b.lastKnockedOutCardIds).map(card)};
-      if(!o.active)fail('missing Active');refs[who]=[b.active,...b.bench].map((slot,i)=>({live:slot.uid,public:i===0?o.active.uid:o.bench[i-1].uid,slot:i===0?o.active:o.bench[i-1]}));if(refs[who].some(x=>typeof x.live!=='string')||new Set(refs[who].map(x=>x.live)).size!==refs[who].length)fail('invalid public Pokémon references');o.abilityUsed=publicAbilityUses(b.abilityUsed||{},refs[who],num(b.turnCount??0));for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
+      if(!o.active)fail('missing Active');refs[who]=[b.active,...b.bench].map((slot,i)=>({live:slot.uid,public:i===0?o.active.uid:o.bench[i-1].uid,slot:i===0?o.active:o.bench[i-1]}));if(refs[who].some(x=>typeof x.live!=='string')||new Set(refs[who].map(x=>x.live)).size!==refs[who].length)fail('invalid public Pokémon references');// Preserve only same-turn departed identities already visible to this observer.
+      // The synthetic UID must equal the zone ref if it re-enters play.
+      const visibleAbilityRefs=[...refs[who]];
+      if(Object.keys(b.abilityUsed||{}).some(k=>Object.getOwnPropertyDescriptor(b.abilityUsed,k)?.value===b.turnCount))for(const zone of ['discard','lostZone',...(own?['hand']:[])]){
+        const projected=zone==='hand'?b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i,observation.turnNumber)):o[zone];
+        b[zone].forEach((r,i)=>{const pr=projected[i];if(data.cardById(pr.cardId)?.kind==='pokemon'&&typeof r.uid==='string'&&!visibleAbilityRefs.some(x=>x.live===r.uid))visibleAbilityRefs.push({live:r.uid,public:pr.uid,slot:{stack:[pr.cardId]}});});
+      }
+      o.abilityUsed=publicAbilityUses(b.abilityUsed||{},visibleAbilityRefs,num(b.turnCount??0));for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
       // Only the observer sees its own Energy queue preview (current plus next two).
       if(own){o.hand=b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i,observation.turnNumber));o.energyTypes=list(b.energyTypes).map(energy);o.energyType=b.energyType===null?null:energy(b.energyType);o.energySupplyCount=list(b.energySupply).length;o.energyPreview=b.energySupply.slice(0,2).map(energy);}
       // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
@@ -371,7 +378,7 @@
     function legalList(xs){const deck=list(xs).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid Classic candidate deck');return deck;}
     function reserve(who,deck,publicCards){
       const b=o.sides[who],own=who===o.viewer,k=o.knowledge?.sides[who],knownHand=own?[]:Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),topDeck=[...(k?.topDeck||[])],hiddenPrizes=b.prizes.filter(r=>r===null).length;
-      const rest=[...deck];for(const id of [...publicCards,...knownHand,...topDeck]){const i=rest.indexOf(id);if(i<0)return null;rest.splice(i,1);}
+      const rest=[...deck];for(const id of [...publicCards,...knownHand.filter(nonBasic),...topDeck.filter(nonBasic)]){const i=rest.indexOf(id);if(i<0)return null;rest.splice(i,1);}
       const handUnknown=own?0:b.handCount-knownHand.length,deckUnknown=b.deckCount-topDeck.length;
       if(handUnknown<0||deckUnknown<0||rest.length!==handUnknown+deckUnknown+hiddenPrizes)return null;
       return {rest,knownHand,topDeck,handUnknown,deckUnknown,hiddenPrizes};
@@ -403,6 +410,7 @@
   }
   // Build public-only priors. No ownership, player deck, live state or RNG input.
   // This is a diverse heuristic prior, not a claim about the player's actual deck.
+  const nonBasic=id=>!data.cardById(id)?.basicEnergy;
   function physicalEvidence(o,who){
     const b=o.sides[who],out=[];
     function ref(r){if(!r)return;if(r.ownerSide&&r.ownerSide!==who)fail('unsupported physical card provenance');
@@ -423,7 +431,7 @@
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     if(!Number.isInteger(count)||count<1||count>16)fail('hypothesis count must be 1–16');
     const who=o.viewer==='player'?'opponent':'player',b=o.sides[who],k=o.knowledge?.sides[who];
-    const hand=Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),top=k?.topDeck||[],evidence=[...physicalEvidence(o,who),...hand,...top];
+    const hand=Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),top=k?.topDeck||[],evidence=[...physicalEvidence(o,who),...hand.filter(nonBasic),...top.filter(nonBasic)];
     if(evidence.length+b.handCount-hand.length+b.deckCount-top.length+b.prizes.filter(x=>x===null).length!==30)fail('unsupported physical counts');
     const classic=data.CLASSIC,known=evidence.map(id=>classic.cardById(id));
     if(known.some(c=>!c||!c.battleEnabled||c.deckEligible===false||c.basicEnergy))fail('ineligible evidence');
@@ -1055,10 +1063,21 @@
   // UIDs, targets requiring private identities, and unresolved choice menus
   // are not mapped. No live legalActions or applyAction calls occur here.
   function shadowActionKey(a){
-    if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction'].includes(a.type))return null;
+    if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability'].includes(a.type))return null;
     // Only the already-audited Stadium action, with its exact public descriptor.
     if(a.type==='stadiumAction'&&(a.cardId!=='sv4pt5-81'||Object.keys(a).some(k=>!['type','cardId'].includes(k))))return null;
     const allowed=['type','target','benchIndex','handIndex','cardId','attackIndex','attackCardId'];
+    if(a.type==='ability'){
+      const c=data.cardById(a.cardId),abilities=(c?.abilities?.length?c.abilities:Array.isArray(c?.ability)?c.ability:[c?.ability]).filter(Boolean);
+      const index=n=>Number.isSafeInteger(n)&&n>=0;
+      const target=(t,i)=>['active','opponentActive'].includes(t)?i===undefined:['bench','opponentBench'].includes(t)&&index(i);
+      if(!index(a.abilityIndex)||abilities[a.abilityIndex]?.type!=='activated'||!['active','bench'].includes(a.target)||!target(a.target,a.benchIndex))return null;
+      if(a.effectTarget===undefined?a.effectBenchIndex!==undefined:!target(a.effectTarget,a.effectBenchIndex))return null;
+      if(a.effectEnergyType!==undefined&&!TYPES.includes(a.effectEnergyType))return null;
+      // Ordinary core-generated roots use only these scalar public selectors.
+      if(Object.keys(a).some(k=>!['type','cardId','abilityIndex','target','benchIndex','effectTarget','effectBenchIndex','effectEnergyType'].includes(k)))return null;
+      allowed.push('abilityIndex','effectTarget','effectBenchIndex','effectEnergyType');
+    }
     if(a.type==='trainer'){
       // Rare Candy/Breeder identifies the actual evolution by printed card ID,
       // not a hidden deck position. The observer's own hand is exact.

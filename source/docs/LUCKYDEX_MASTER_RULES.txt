@@ -1,8 +1,8 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.90
+Document version: 2.91
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1148 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment and expanded public observation, visible Energy provenance and expired Ability ledger coverage). Production tactics unchanged; latest CI/device status must be checked.
+Current source baseline: v0.69.1149 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment and expanded public observation, visible Energy provenance and expired Ability ledger coverage). Production tactics unchanged; latest CI/device status must be checked.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7630,3 +7630,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 [PHASE 2 v1147] Experimental observation retains validated public Water/slot healing turns and exact Ability-condition provenance for shared Hood cleanup; Moonlit Hill root can map uniquely, additional aggregate hypothesis and unmapped-action diagnostics expose only fixed labels. No relaxed physical-card conservation or hidden-state access. Continue provenance, departed Ability references and Trainer root audits. See docs/CLASSIC_CPU_HEALING_COVERAGE_v0.69.1147.md.
 
 [PHASE 2 v1148] Classic original-deck conservation excludes visible Basic Energy refs while preserving their actual public flags and positions in simulation. Expired Ability ledger entries can be ignored only because audited consumers use current side-turn equality; do not relax current-turn departed UID handling. Map unique exact Breeder/Rare Candy and audited oriented Stadium roots. Unknown hidden surplus and other unsupported roots remain fail-closed. See docs/CLASSIC_CPU_PROVENANCE_v0.69.1148.md.
+
+[PHASE 2/3 v1149] Remembered Basic Energy IDs from legitimate hand reveals and ordered deck prefixes are supplemental rather than original 30-card list members; preserve the known identities and counts without reading private live cards. Hidden per-reference flags are not revealed by the existing knowledge events; synthetic references remain hypothetical, not exact. Unexplained hidden surplus remains rejected. Preserve same-turn Ability-use identity only when the departed card is still visible (public discard/lost zone, or observer-owned hand), using the same synthetic reference UID if it re-enters play; unknown departed references fail closed. Ordinary printed activated Ability roots match only exact public scalar selectors and unique live legal actions. No production tactical activation. Classic optimizer tempo uses the shared catalogue Energy map, including Fairy Y; Pocket behavior preserved. Keep Random diversity and Competitive strategic evaluation separate; repeated support picks remain a distinct pending issue. See docs/CLASSIC_CPU_HIDDEN_PROVENANCE_v0.69.1149.md.
