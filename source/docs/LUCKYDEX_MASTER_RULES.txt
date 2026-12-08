@@ -2,7 +2,7 @@ LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
 Document version: 2.82
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1121 (recovery 177/177; all nine Phase 1 issues have initial source implementations; v1119 hotfix CI green; Phase 2 offline observation/simulation and explicit revealed-information ledger, live CPU unchanged). v1120 CI in progress when checked; v1121 APK/device verification pending. Historical APK statuses below are not current.
+Current source baseline: v0.69.1122 (recovery 177/177; all nine Phase 1 issues have initial source implementations; v1119 hotfix CI green; Phase 2 planning foundation and initial live knowledge event bridge, tactical CPU unchanged). v1120/v1121 CI in progress when checked; v1122 APK/device verification pending. Historical APK statuses below are not current.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7575,3 +7575,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 [CURRENT] v0.69.1117 — Phase 1: positive selfHasSpecialEnergy attack conditions (bonusDamage/heal) share the any-special-energy dependency with passive modifiers. Reserve audited compatible owned physical Special Energy for featured lines before optional support; prefer DCE for payable two-Colorless attacks. Warn explicitly if none is available, do not silently relax ownership or set constraints. Late opposing-Prize attack requirements need at least one independently payable early Basic attacker (prefer two copies), checked again in final auto-build and rescue paths. No manual deck legality changes, no unsupported speculative Ability-suppression credit. See docs/CLASSIC_GAMEPLAY_QUALITY_v0.69.1117.md and active roadmap.
 
 [CURRENT] v0.69.1118 — V-UNION fresh focused decks reserve all four matching physical pieces, >=6 independently payable Basic attackers and audited discard outlets; no substitute alternate quartet, ownership or set relaxation. Initial fresh Random opportunity only, not ordinary core ranking. CPU own-deck search selects missing unused V-UNION pieces before generic choices; this is not the Phase 2 strategic overhaul. Existing draft completion and automatic Competitive selection remain deferred. Preserve v1116 Heartfelt Song hotfix.
+
+[CURRENT] v0.69.1122 — Classic live knowledge is battle-scoped and receives explicit visibility-filtered committed action events only. Audited Hypnotic Reign/Haughty Order, ordinary draws, public bench/evolve/normal hand Energy departures and deck shuffle; unsupported actions or unexpected changes invalidate knowledge. No hidden card arrays/UIDs, raw logs or speculative events supplied to planner. No live tactical policy change. See docs/CLASSIC_CPU_LIVE_KNOWLEDGE_v0.69.1122.md and active roadmap.

@@ -16,6 +16,46 @@
   'use strict';
   // Evaluation-only states are tracked out of band: ordinary action payloads cannot grant affordability bypass.
   const snap99EvaluationStates=new WeakSet();
+  // Optional, out-of-band observation bridge. Never serialize observers or pass
+  // a hidden-zone array/UID to the planner. Only explicit rule-site events are
+  // knowledge evidence. Opaque physical references are used *inside the core*
+  // to verify that an audited transition did not also mutate an unhandled zone.
+  const knowledgeObservers=new WeakMap(),knowledgeActions=new WeakMap(),knowledgeBoards=new WeakMap();
+  const KNOWLEDGE_SIDES=['player','opponent'];
+  function watchKnowledge(state,viewer,receive){
+    if(state?.format!=='classic'||!KNOWLEDGE_SIDES.includes(viewer)||typeof receive!=='function')throw new Error('Invalid Classic knowledge observer');
+    if(knowledgeObservers.has(state))throw new Error('Knowledge observer already attached');
+    const observer={viewer,receive};knowledgeObservers.set(state,observer);
+    const stop=()=>{if(knowledgeObservers.get(state)===observer)knowledgeObservers.delete(state);};
+    stop.isActive=()=>knowledgeObservers.get(state)===observer;return stop;
+  }
+  const knowledgeCounts=state=>Object.fromEntries(KNOWLEDGE_SIDES.map(w=>[w,{handCount:state.sides[w].hand.length,deckCount:state.sides[w].deck.length}]));
+  const sameRefs=(a,b)=>a.length===b.length&&a.every((r,i)=>r===b[i]);
+  function beginKnowledgeAction(state,observer,action){
+    const j={observer,events:[],audited:state.phase==='battle'&&['attach','bench','evolve','endTurn','attachSpecial'].includes(action?.type),sides:{}};
+    // The initial Hypnotic hand selection is an audited public discard; arbitrary
+    // copied attacks are NOT yet audited. No knowledge from rollback choices.
+    if(state.phase==='effectChoice'&&state.pendingChoice?.special==='sm10HypnoticHand')j.audited=true;
+    for(const who of KNOWLEDGE_SIDES){const board=state.sides[who],v={who,board,hand:board.hand.slice(),deck:board.deck.slice(),valid:true};j.sides[who]=v;knowledgeBoards.set(board,{j,v});}
+    knowledgeActions.set(state,j);return j;
+  }
+  function knowledgeEvent(j,v,kind,fields={},audience='public'){
+    if(audience==='public'||audience===j.observer.viewer)j.events.push({audience,side:v.who,kind,...fields});
+  }
+  function knowledgeDraw(board,ref){const k=knowledgeBoards.get(board);if(!k)return;const {j,v}=k;if(v.deck.shift()!==ref)v.valid=false;v.hand.push(ref);knowledgeEvent(j,v,'draw',{count:1});}
+  function knowledgePublicHandRemoval(state,side,index,ref){const j=knowledgeActions.get(state);if(!j)return;const v=j.sides[side];if(v.hand.splice(index,1)[0]!==ref)v.valid=false;knowledgeEvent(j,v,'handRemove',{count:1,cards:[ref.cardId]});}
+  function knowledgeReveal(state,viewer,side,kind,refs){const j=knowledgeActions.get(state);if(!j)return;j.audited=true;const v=j.sides[side];if(viewer!==j.observer.viewer)return;knowledgeEvent(j,v,kind,{cards:refs.map(r=>r.cardId)},viewer);}
+  function knowledgeShuffleBefore(state,items){const j=knowledgeActions.get(state);if(!j)return null;const v=KNOWLEDGE_SIDES.map(w=>j.sides[w]).find(x=>x.board.deck===items);if(!v)return null;if(!sameRefs(v.deck,items))v.valid=false;return {j,v};}
+  function knowledgeShuffleAfter(k,items){if(!k)return;k.v.deck=items.slice();knowledgeEvent(k.j,k.v,'shuffle');}
+  function finishKnowledgeAction(state,j,ok){
+    knowledgeActions.delete(state);for(const who of KNOWLEDGE_SIDES)knowledgeBoards.delete(j.sides[who].board);
+    const counts=knowledgeCounts(state),invalid=[];
+    for(const who of KNOWLEDGE_SIDES){const v=j.sides[who],b=state.sides[who];if(!ok||!j.audited||state.pendingChoice?.special==='coinReroll'||!v.valid||!sameRefs(v.hand,b.hand)||!sameRefs(v.deck,b.deck))invalid.push(who);}
+    // Unsupported effects, rollbacks and missed same-count changes clear the
+    // relevant certainty. Never forward a speculative or uncommitted event.
+    j.observer.receive({counts,invalid,events:j.events.filter(e=>!invalid.includes(e.side))});
+  }
+
 
   // Reprints can use variant apostrophes or symbol spacing, but are still the
   // same evolution/copy identity in the Classic format.
@@ -38,10 +78,12 @@
   function flipTurnCoin(state,side){const roll=random(state);return !effects.overthinkForcesTails(state,side,data.cardById)&&roll<0.5;}
 
   function shuffle(state, list){
+    const journal=knowledgeShuffleBefore(state,list);
     for (let i=list.length-1;i>0;i--){
       const j = Math.floor(random(state) * (i+1));
       [list[i],list[j]] = [list[j],list[i]];
     }
+    knowledgeShuffleAfter(journal,list);
     return list;
   }
 
@@ -170,6 +212,7 @@
     if (!sideState.deck.length || (hasLimit&&Number.isFinite(limit)&&limit>=0&&sideState.hand.length>=limit)) return null;
     const card = sideState.deck.shift();
     sideState.hand.push(card);
+    knowledgeDraw(sideState,card);
     return card;
   }
 
@@ -4097,6 +4140,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       s.hand.splice(matched.handIndex,0,ref);
       if(!effects.slimyRoomAllows(effectContext(state,side,matched),s,ref))return state;
       s.hand.splice(matched.handIndex,1);
+      knowledgePublicHandRemoval(state,side,matched.handIndex,ref);
       sm11MarkLazyHowl(state,side,target);
       const energyTextActive=effects.specialEnergyTextActive(state,ref,data.cardById,target);
       let provides={};if(card.basicEnergy){const t=card.energyType||card.subtype;target.energy[t]=Number(target.energy[t]||0)+1;provides={[t]:1};}else{
@@ -4476,7 +4520,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           const ref=enemy.hand[matched.choiceHandIndex],card=data.cardById(ref?.cardId);if(!ref||!pending.allowedUids.includes(ref.uid))return finishDeclaredAttack(state,side,pending.attackAction);
           const opts=[];for(const [i,atk] of (card.attacks||[]).entries()){if(atk.gxAttack||/\bGX\b/i.test(atk.name)||atk.effect?.type==='copyAttack'||atk.effect?.rule==='sm10HypnoticReign')continue;const nested=effects.choicesForEffect(atk.effect,{...effectContext(state,side),isAttack:true,attack:atk});for(const sub of nested.length?nested:[{}])opts.push({i,sub,label:atk.name+(sub.choiceLabel?' — '+sub.choiceLabel:'')});}
           if(!opts.length)return finishDeclaredAttack(state,side,pending.attackAction);
-          enemy.discard.push(...enemy.hand.splice(matched.choiceHandIndex,1));beginEffectChoice(state,side,ss.active,{kind:'option',side:'self',options:opts.map(x=>x.label),opts,copyCardId:card.id,special:'sm10HypnoticAttack',attackAction:pending.attackAction});return state;
+          enemy.discard.push(...enemy.hand.splice(matched.choiceHandIndex,1));knowledgePublicHandRemoval(state,side==='player'?'opponent':'player',matched.choiceHandIndex,ref);beginEffectChoice(state,side,ss.active,{kind:'option',side:'self',options:opts.map(x=>x.label),opts,copyCardId:card.id,special:'sm10HypnoticAttack',attackAction:pending.attackAction});return state;
         }
         if(matched.choiceSkip)return finishDeclaredAttack(state,side,pending.attackAction);
         const opt=pending.opts[matched.choiceOption],copyCardId=opt.cardId||pending.copyCardId,action={...pending.attackAction,choiceCardId:copyCardId,choiceAttackIndex:opt.i,copiedEffectSelection:JSON.stringify(opt.sub)},rule=data.cardById(copyCardId)?.attacks?.[opt.i]?.effect?.rule;
@@ -4766,6 +4810,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if (matched.type === 'bench'){
       const [ref] = s.hand.splice(matched.handIndex,1);
+      knowledgePublicHandRemoval(state,side,matched.handIndex,ref);
       const placed=placeOnBench(s,makePokemonSlot(ref.cardId,s.turnCount,ref.uid),matched.benchIndex);
       state.log.push({type:'bench',side,cardId:ref.cardId,benchIndex:matched.benchIndex});
       if(state.format==='classic'&&["sv2-71","sv4pt5-137"].includes(ref.cardId))state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Swelling Flash',fromHand:true});
@@ -4811,6 +4856,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     }
     if (matched.type === 'evolve'){
       const [ref] = s.hand.splice(matched.handIndex,1);
+      knowledgePublicHandRemoval(state,side,matched.handIndex,ref);
       const target = slotForTarget(s,matched.target,matched.benchIndex);
       const xy4SpiritLink=state.format==='classic'&&!effects.toolEffectsSuppressed(state,data.cardById,target)&&(
         toolsOf(target).some(t=>effects.usefulToolRecipient(data.cardById(t.cardId),data.cardById(target.cardId))&&effects.spiritLinkEvolution(data.cardById(t.cardId),data.cardById(ref.cardId)))||
@@ -5247,12 +5293,14 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(attack.effect?.det1Copy)matched.det1CopiedCostPaid=!!copiedAttack&&effectContext(state,side).canPayCopiedCost(copiedAttack);
       if(state.format==='classic'){const gx=attack.gxAttack||/\bGX\b/i.test(attack.name)||copiedAttack&&(copiedAttack.gxAttack||/\bGX\b/i.test(copiedAttack.name));if(gx)state.sm10GXAttack={side,uid:attacker.uid,turn:state.turnNumber};else delete state.sm10GXAttack;}
       if(attack.effect?.rule==='sm10HypnoticReign'){
+        knowledgeReveal(state,side,foeSide,'revealHand',foe.hand);
         state.log.push({type:'revealHand',side,revealedSide:foeSide,cards:foe.hand.map(x=>x.cardId)});
         const pool=foe.hand.filter(x=>data.cardById(x.cardId)?.kind==='pokemon'&&data.cardById(x.cardId)?.battleEnabled&&(data.cardById(x.cardId)?.attacks||[]).some(a=>!a.gxAttack&&!/\bGX\b/i.test(a.name)));
         if(pool.length){beginEffectChoice(state,side,attacker,{kind:'handCard',side:'self',selectionSide:foeSide,allowedUids:pool.map(x=>x.uid),optional:true,special:'sm10HypnoticHand',attackAction:matched});return state;}
       }
       if(attack.effect?.rule==='sm10Sv10HaughtyOrder'){
         const revealed=foe.deck.slice(0,10),opts=[];
+        knowledgeReveal(state,side,foeSide,'revealTop',revealed);
         state.log.push({type:'revealDeck',side,revealedSide:foeSide,cards:revealed.map(x=>x.cardId),reason:'Haughty Order'});
         for(const ref of revealed){const card=data.cardById(ref.cardId);if(card?.kind!=='pokemon'||!card.battleEnabled)continue;
           for(const [i,atk] of (card.attacks||[]).entries()){
@@ -6075,8 +6123,16 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     return result;
   }
   function applyAction(state,side,action){
-    if(state.snap99Duel&&!state.snap99DuelProjected)snap99DuelProject(state);
-    try{return applyActionInner(state,side,action);}finally{if(state.snap99DuelProjected)snap99DuelRestore(state,state.phase==='finished');}
+    const observer=knowledgeObservers.get(state);let journal=null,ok=false;
+    if(observer&&!knowledgeActions.has(state))try{journal=beginKnowledgeAction(state,observer,action);}catch(_){knowledgeObservers.delete(state);}
+    try{
+      if(state.snap99Duel&&!state.snap99DuelProjected)snap99DuelProject(state);
+      try{const result=applyActionInner(state,side,action);ok=true;return result;}finally{if(state.snap99DuelProjected)snap99DuelRestore(state,state.phase==='finished');}
+    }finally{
+      // A diagnostic observer must never interrupt a real action. On adapter
+      // failure detach it rather than allowing questionable memory to persist.
+      if(journal)try{finishKnowledgeAction(state,journal,ok);}catch(_){knowledgeObservers.delete(state);}
+    }
   }
   function applyActionInner(state,side,action){
     if(action?.type==='trainer'&&action.cardId==='SNAP99-evaluation'){const next=cloneState(state);neoMonitoredAction(next,side,action);for(const key of Object.keys(state))if(!(key in next))delete state[key];Object.assign(state,next);return state;}
@@ -6221,5 +6277,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });

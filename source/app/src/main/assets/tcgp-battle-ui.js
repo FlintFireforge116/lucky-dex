@@ -1528,6 +1528,7 @@
     currentPlayerEnergyTypes=practice||!configuredEnergyTypes?classicDecks.analyzeDeck(playerCards).recommendedEnergyTypes:configuredEnergyTypes.slice();
     const opponentEnergyTypes=practice?classicDecks.analyzeDeck(opponentCards).recommendedEnergyTypes:opponent.energyTypes.slice();
     currentBattle=core.createBattle({format:'classic',playerDeck:playerCards,opponentDeck:opponentCards,seed:Date.now()>>>0,openingCoinToss:true,playerEnergyTypes:currentPlayerEnergyTypes,opponentEnergyTypes,manualPlayerSetup:true,...birthdayMatchOptions(),...(sandboxMode&&classicBirthday.player?{playerBirthday:true,playerBirthdayVirtual:false}:{}),...(sandboxMode&&classicBirthday.opponent?{opponentBirthday:true,opponentBirthdayVirtual:false}:{})});
+    try{root?.LuckyDexTCGPBattlePlanning?.trackBattle(currentBattle,'opponent');}catch(_){/* Knowledge is optional until tactical search is enabled. */}
     classicBirthday={player:false,opponent:false};
     currentBattle.classicOpponent={name:currentClassicOpponent.name,type:currentClassicOpponent.type,sets:opponent?.sets||['base1'],archetypeKey:opponent?.archetypeKey||null,deckDifficulty:practice?null:opponent.deckDifficulty,tacticalDifficulty:classicOpponents.TACTICAL_LEVEL};
     if(!practice){recentClassicOpponentTypes.push(opponent.type);if(recentClassicOpponentTypes.length>=classicOpponents.TYPES.length)recentClassicOpponentTypes.length=0;}

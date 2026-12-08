@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8121
-        versionName '0.69.1121'
+        versionCode 8122
+        versionName '0.69.1122'
     }
 
     signingConfigs {
@@ -2466,10 +2466,10 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
     dependsOn tasks.named('auditSWSHPromosStage1ForApk')
 }
 
-// Phase 2 offline planning sandbox (no live CPU behaviour change).
+// Phase 2 planning and live observation bridge (tactical policy unchanged).
 tasks.register('auditCPUPlanningFoundationForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v08120-cpu-planning-foundation.test.cjs', 'tests/v08121-cpu-reveal-knowledge.test.cjs'
+    commandLine 'node', '--test', 'tests/v08120-cpu-planning-foundation.test.cjs', 'tests/v08121-cpu-reveal-knowledge.test.cjs', 'tests/v08122-cpu-live-knowledge.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditCPUPlanningFoundationForApk')

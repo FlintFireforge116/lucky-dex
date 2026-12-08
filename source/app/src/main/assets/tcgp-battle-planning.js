@@ -1,5 +1,6 @@
 /* Phase 2, stage 1: offline Classic planning sandbox. Not loaded by the live UI.
- * Never pass a live battle to a planner. observe() is the sole live-state boundary.
+ * Never pass a live battle to a planner. observe() is the tactical boundary;
+ * trackBattle() owns the visibility-filtered engine event subscription.
  * Deliberately supports only ordinary battle-phase positions with known metadata;
  * unresolved choices and unclassified historical mechanics fail closed for now.
  */
@@ -61,6 +62,9 @@
   function checkMemory(b){if(knownTotal(b)>b.handCount||b.topDeck.length>b.deckCount)fail('knowledge exceeds zone count');}
   function createKnowledge(observation){
     if(!issued.has(observation))fail('requires an issued observation');
+    return makeKnowledge(observation);
+  }
+  function makeKnowledge(observation){
     const viewer=observation.viewer;
     let ledger={viewer,sides:{},recent:clone(observation.knowledge?.recent||[]),sequence:observation.knowledge?.sequence||0};
     for(const who of SIDES){const b=observation.sides[who];ledger.sides[who]=observation.knowledge?clone(observation.knowledge.sides[who]):{handCount:b.handCount,deckCount:b.deckCount,knownHand:{},topDeck:[]};}
@@ -108,6 +112,26 @@
     }
     const api=Object.freeze({accept,snapshot:()=>freeze(clone(ledger))});memories.set(api,()=>ledger);return api;
   }
+  const liveTrackers=new WeakMap();
+  function trackBattle(state,viewer='opponent'){
+    sideOf(viewer);if(state?.format!=='classic')fail('Classic tracking only');
+    if(liveTrackers.has(state))fail('battle already tracked');
+    const countOnly=()=>({viewer,sides:Object.fromEntries(SIDES.map(w=>[w,{handCount:num(state.sides[w].hand.length),deckCount:num(state.sides[w].deck.length)}]))});
+    let tracker=makeKnowledge(countOnly()),stopped=false;
+    function resetSide(w,b){tracker.accept({audience:'public',side:w,kind:'handReset',count:b.handCount});tracker.accept({audience:'public',side:w,kind:'deckChange',count:b.deckCount});}
+    const unsubscribe=core.watchKnowledge(state,viewer,packet=>{
+      if(stopped)return;
+      try{
+        for(const w of packet.invalid)resetSide(w,packet.counts[w]);
+        for(const event of packet.events)tracker.accept(event);
+        const k=tracker.snapshot();for(const w of SIDES)if(k.sides[w].handCount!==packet.counts[w].handCount||k.sides[w].deckCount!==packet.counts[w].deckCount)resetSide(w,packet.counts[w]);
+      }catch(_){tracker=makeKnowledge({viewer,sides:packet.counts});}
+    });
+    function current(){if(stopped)fail('tracking stopped');if(!unsubscribe.isActive())fail('tracking detached');const k=tracker.snapshot(),counts=countOnly().sides;for(const w of SIDES)if(k.sides[w].handCount!==counts[w].handCount||k.sides[w].deckCount!==counts[w].deckCount)resetSide(w,counts[w]);return tracker;}
+    const handle=Object.freeze({snapshot:()=>current().snapshot(),observe:()=>observe(state,viewer,current()),stop(){if(!stopped){stopped=true;unsubscribe();liveTrackers.delete(state);}}});
+    liveTrackers.set(state,handle);return handle;
+  }
+  function trackedObservation(state,viewer='opponent'){const handle=liveTrackers.get(state);if(!handle||handle.snapshot().viewer!==viewer)fail('no matching live tracker');return handle.observe();}
   function attachKnowledge(observation,memory){
     const get=memories.get(memory);if(!get)fail('requires an issued knowledge tracker');const k=get();if(k.viewer!==observation.viewer)fail('knowledge viewer mismatch');
     for(const who of SIDES){const b=k.sides[who],o=observation.sides[who];if(b.handCount!==o.handCount||b.deckCount!==o.deckCount)fail('knowledge zone counts stale');}
@@ -148,5 +172,5 @@
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
     return Object.freeze({options,step,summary,scenarioSnapshot:()=>clone(state)});
   }
-  return Object.freeze({observe,simulate,createKnowledge});
+  return Object.freeze({observe,simulate,createKnowledge,trackBattle,trackedObservation});
 });
