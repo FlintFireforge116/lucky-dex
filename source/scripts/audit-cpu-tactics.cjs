@@ -22,7 +22,7 @@ function play(task,opts={}){
      opportunities[side]++;
      // Offline diagnostic only: count the observer's rejection category, not
      // private cards, raw state, or individual sampled-world details.
-     if(opts.diagnoseObservations&&sessions[side])try{P.trackedObservation(state,side);}catch(e){const m=String(e.message||'');const reason=/^Planning sandbox: [A-Za-z0-9 _:-]{1,100}$/.test(m)?m.slice(18):'other observation error';const counts=observationFailures[side];counts[reason]=(counts[reason]||0)+1;}
+     if(opts.diagnoseObservations&&sessions[side])try{P.trackedObservation(state,side);}catch(e){const m=String(e.message||'');const reason=/^Planning sandbox: [\p{L}0-9 _:-]{1,100}$/u.test(m)?m.slice(18):'other observation error';const counts=observationFailures[side];counts[reason]=(counts[reason]||0)+1;}
    }
    return AI.chooseAction(state,side,sideTier(side),n,sessions[side]?.choose);
  }};

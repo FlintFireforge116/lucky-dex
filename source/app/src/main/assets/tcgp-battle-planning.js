@@ -25,10 +25,10 @@
   function energyCounts(obj){keys(obj,TYPES,'Energy counts');return Object.fromEntries(Object.keys(obj).sort().map(k=>[k,num(obj[k])]));}
   function conditions(obj){keys(obj,['sleep','confusion','paralysis','poison','burn'],'conditions');return Object.fromEntries(Object.keys(obj).sort().map(k=>{const v=obj[k];if(typeof v==='boolean')return [k,v];keys(v,['amount','appliedTurn','selfDamage'],'condition');return [k,Object.fromEntries(Object.keys(v).sort().map(p=>[p,num(v[p])]))];}));}
   // Do not retain live UIDs (they can encode original deck-list positions).
-  function publicRef(r,uid){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated'],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);return o;}
+  function publicRef(r,uid,turn){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated',...(turn===undefined?[]:['pl2PlayedThisTurn','attachedTurn','sm10FromHand'])],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);if(r.pl2PlayedThisTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).trainerType!=='Supporter')fail('invalid public Supporter reference');o.pl2PlayedThisTurn=num(r.pl2PlayedThisTurn);if(o.pl2PlayedThisTurn>turn)fail('future Supporter reference');}if(r.attachedTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).kind!=='trainer')fail('invalid attachment history');o.attachedTurn=num(r.attachedTurn);if(o.attachedTurn>turn)fail('future attachment history');}if(r.sm10FromHand!==undefined){if(turn===undefined||!['Tool','Pokémon Tool'].includes(data.cardById(o.cardId).trainerType)||o.attachedTurn===undefined)fail('invalid Tool history');o.sm10FromHand=bool(r.sm10FromHand);}return o;}
   // Audited public Stadiums with no external state requirements. All other
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
-  const plainStadiums=new Set(['neo1-97','neo4-100']);
+  const plainStadiums=new Set(['neo1-97','neo4-100','SNAPFOUNJA-078','sv4pt5-81']);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
@@ -89,11 +89,11 @@
     });
   }
   // Public post-attack history: preserve engine semantics, not original UIDs.
-  const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount','lastHandEnergyAttachedTurn','lastRetreatedTurn'];
-  const slotHistoryKeys=[...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys'];
+  const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount','lastHandEnergyAttachedTurn','lastRetreatedTurn','sm10ToolFromHandTurn','xy8HealedTurn'];
+  const slotHistoryKeys=[...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
-  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack'];
+  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn'];
   let knownAttackNames=null;
   function publicAttackName(name){
     if(!knownAttackNames)knownAttackNames=new Set([...(data.CARDS||[]),...(data.CLASSIC?.CARDS||[])].flatMap(c=>(c.attacks||[]).map(a=>a.name)));
@@ -153,7 +153,22 @@
     if(out.turn>turn)fail('future attack result');
     for(const k of ['weaknessOverride','resistanceOverride'])out[k]=r[k]===null?null:energy(r[k]);return out;
   }
+  // Stealthy Hood distinguishes Ability-inflicted conditions from attack status
+  // by exact JSON equality. Preserve that relationship when normalizing a slot.
+  function publicAbilityConditions(raw,original,projected){
+    keys(raw,['sleep','confusion','paralysis','poison','burn'],'Ability condition history');
+    const out={};for(const k of Object.keys(raw)){
+      const marker=raw[k];if(typeof marker!=='string'||marker.length>128)fail('invalid Ability condition marker');
+      let v;try{v=JSON.parse(marker);}catch(_){fail('invalid Ability condition marker');}
+      conditions({[k]:v});if(JSON.stringify(v)!==marker)fail('invalid Ability condition serialization');
+      if(JSON.stringify(original[k])===marker)out[k]=JSON.stringify(projected[k]);
+      else {if(JSON.stringify(projected[k])===marker)fail('ambiguous stale Ability condition marker');out[k]=marker;}
+    }return out;
+  }
   function projectSlotHistory(raw,out,refs,turn){
+    if(raw.sm10AbilityConditions!==undefined)out.sm10AbilityConditions=publicAbilityConditions(raw.sm10AbilityConditions,raw.conditions,out.conditions);
+    if(raw.xy8DragonDance!==undefined)out.xy8DragonDance=bool(raw.xy8DragonDance);
+    if(raw.cpuDenialTurns!==undefined){const ts=list(raw.cpuDenialTurns).map(num);if(ts.length>3||ts.some((t,i)=>t>turn||i>0&&t<=ts[i-1]))fail('invalid public denial history');out.cpuDenialTurns=ts;}
     for(const k of slotHistoryCounters)if(raw[k]!==undefined){out[k]=num(raw[k]);if(k.endsWith('Turn')&&out[k]>turn)fail('future slot attack history');}
     if(raw.lastHandEnergyType!==undefined){if(raw.lastHandEnergyAttachedTurn===undefined)fail('missing hand Energy attachment turn');out.lastHandEnergyType=energy(raw.lastHandEnergyType);}
     if(raw.lastHandEnergyAttachedTurn!==undefined&&raw.lastHandEnergyType===undefined)fail('missing hand Energy attachment type');
@@ -163,7 +178,18 @@
     if(raw.locks!==undefined)out.locks=publicLocks(raw.locks);
     if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate'].includes(k))fail('unsupported tracked attack effect');return k;});
   }
-  function projectSideHistory(raw,out,refs,who,turn){
+  let knownSupporterNames=null;
+  function publicSupporterTurns(raw,turn,allowed){
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))fail('invalid Supporter history');
+    return Object.fromEntries(Object.keys(raw).map(k=>{if(!allowed.has(k))fail('unknown public Supporter history key');const t=num(raw[k]);if(t>turn)fail('future Supporter history');return [k,t];}));
+  }
+  function projectSideHistory(raw,out,refs,who,turn,stadium){
+    if(raw.smpWaterHealedTurn!==undefined){out.smpWaterHealedTurn=num(raw.smpWaterHealedTurn);if(out.smpWaterHealedTurn>turn)fail('future Water healing history');}
+    if(raw.stadiumActionUsedTurn!==undefined||raw.stadiumActionUsedUid!==undefined){const t=num(raw.stadiumActionUsedTurn);if(t>turn||typeof raw.stadiumActionUsedUid!=='string')fail('invalid Stadium action history');out.stadiumActionUsedTurn=t;out.stadiumActionUsedUid=stadium&&raw.stadiumActionUsedUid===stadium.uid?'obs-stadium':'obs-departed-stadium';}
+    for(const k of ['sm12FullForceTurn','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn'])if(raw[k]!==undefined){out[k]=num(raw[k]);if(out[k]>turn)fail('future Supporter history');}
+    if(raw.sm10SupporterTurns!==undefined){if(!knownSupporterNames)knownSupporterNames=new Set([...(data.CARDS||[]),...(data.CLASSIC?.CARDS||[])].filter(c=>c.trainerType==='Supporter').map(c=>c.name));out.sm10SupporterTurns=publicSupporterTurns(raw.sm10SupporterTurns,turn,knownSupporterNames);}
+    if(raw.swsh6StrikeSupporterTurns!==undefined)out.swsh6StrikeSupporterTurns=publicSupporterTurns(raw.swsh6StrikeSupporterTurns,turn,new Set(['single','rapid']));
+    if(raw.snap99OakPlayedTurn!==undefined){out.snap99OakPlayedTurn=num(raw.snap99OakPlayedTurn);if(out.snap99OakPlayedTurn>turn)fail('future Oak history');}
     for(const k of koHistoryTurns)if(raw[k]!==undefined){out[k]=num(raw[k]);if(out[k]>turn)fail('future knockout history');}
     for(const k of koHistoryCards)if(raw[k]!==undefined)out[k]=list(raw[k]).map(card);
     const last=['lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid'];
@@ -177,7 +203,7 @@
     if(raw.attackCounts!==undefined){const counts=raw.attackCounts;if(!counts||typeof counts!=='object'||Array.isArray(counts))fail('invalid attack counts');out.attackCounts=Object.fromEntries(Object.keys(counts).map(k=>[publicAttackName(k),num(counts[k])]));}
     if(raw.neoObservedAttack!==undefined){const r=raw.neoObservedAttack;keys(r,['turn','cardId','attackIndex','witnesses'],'observed attack');const id=card(r.cardId),index=num(r.attackIndex),t=num(r.turn);if(t>turn||!data.cardById(id).attacks?.[index])fail('invalid observed attack');out.neoObservedAttack={turn:t,cardId:id,attackIndex:index,witnesses:list(r.witnesses).map(uid=>publicUid(refs,who,uid))};}
   }
-  function publicSlot(p,uid){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate',...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool'):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);return o;}
+  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate',...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);return o;}
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed','sm11LastGxTurn','snap99HandPlayTurn','snap99HandPlayCount'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed','gxAttackUsed','vstarPowerUsed','sm11GxLocked'];
@@ -185,7 +211,10 @@
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
-    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide'],'battle');
+    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide','wpChainQueue'],'battle');
+    // Evolution initializes this queue even if no eligible Eevee exists.
+    // Nonempty queues represent pending effects and remain unsupported.
+    if(state.wpChainQueue!==undefined&&list(state.wpChainQueue).length)fail('unsupported pending Chain Reaction');
     if(state.pendingAfterPromotion!=null||state.promotionSide!=null||state.promotionQueue!==undefined&&list(state.promotionQueue).length)fail('unsupported active promotion');
     // UI opponent descriptor is ignored entirely; a completed opening toss has no pending choice.
     if(state.openingToss&&state.openingToss.stage!=='done')fail('opening toss not completed');
@@ -196,15 +225,15 @@
       // Birthday mechanics are private/unclassified for this first stage.
       if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
       const own=who===viewer,uid='obs-'+who;
-      const o={active:publicSlot(b.active,uid+'-active'),bench:list(b.bench).map((p,i)=>publicSlot(p,uid+'-bench-'+i)),discard:list(b.discard).map((r,i)=>publicRef(r,uid+'-discard-'+i)),lostZone:list(b.lostZone).map((r,i)=>publicRef(r,uid+'-lost-'+i)),energyDiscard:energyCounts(b.energyDiscard),deckCount:list(b.deck).length,handCount:list(b.hand).length,prizes:list(b.prizes).map((r,i)=>r.faceUp===true?publicRef(r,uid+'-prize-'+i):null),lastKnockedOutCardIds:list(b.lastKnockedOutCardIds).map(card)};
+      const o={active:publicSlot(b.active,uid+'-active',observation.turnNumber),bench:list(b.bench).map((p,i)=>publicSlot(p,uid+'-bench-'+i,observation.turnNumber)),discard:list(b.discard).map((r,i)=>publicRef(r,uid+'-discard-'+i,observation.turnNumber)),lostZone:list(b.lostZone).map((r,i)=>publicRef(r,uid+'-lost-'+i,observation.turnNumber)),energyDiscard:energyCounts(b.energyDiscard),deckCount:list(b.deck).length,handCount:list(b.hand).length,prizes:list(b.prizes).map((r,i)=>r.faceUp===true?publicRef(r,uid+'-prize-'+i):null),lastKnockedOutCardIds:list(b.lastKnockedOutCardIds).map(card)};
       if(!o.active)fail('missing Active');refs[who]=[b.active,...b.bench].map((slot,i)=>({live:slot.uid,public:i===0?o.active.uid:o.bench[i-1].uid,slot:i===0?o.active:o.bench[i-1]}));if(refs[who].some(x=>typeof x.live!=='string')||new Set(refs[who].map(x=>x.live)).size!==refs[who].length)fail('invalid public Pokémon references');o.abilityUsed=publicAbilityUses(b.abilityUsed||{},refs[who],num(b.turnCount??0));for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
       // Only the observer sees its own Energy queue preview (current plus next two).
-      if(own){o.hand=b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i));o.energyTypes=list(b.energyTypes).map(energy);o.energyType=b.energyType===null?null:energy(b.energyType);o.energySupplyCount=list(b.energySupply).length;o.energyPreview=b.energySupply.slice(0,2).map(energy);}
+      if(own){o.hand=b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i,observation.turnNumber));o.energyTypes=list(b.energyTypes).map(energy);o.energyType=b.energyType===null?null:energy(b.energyType);o.energySupplyCount=list(b.energySupply).length;o.energyPreview=b.energySupply.slice(0,2).map(energy);}
       // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
       observation.sides[who]=o;
     }
     if(state.snap99AttackSerial!==undefined)observation.snap99AttackSerial=num(state.snap99AttackSerial);
-    for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);raw.bench.forEach((slot,i)=>projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber));}
+    for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);raw.bench.forEach((slot,i)=>projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber));}
     observation.modifiers=publicModifiers(state.modifiers||[],Object.fromEntries(SIDES.map(w=>[w,refs[w].filter(r=>!r.departed)])));
     if(state.delayedEffects!==undefined)observation.delayedEffects=publicDelayed(state.delayedEffects,refs,observation.turnNumber);
     if(memory!==null)attachKnowledge(observation,memory);
@@ -1015,7 +1044,9 @@
   // UIDs, targets requiring private identities, and unresolved choice menus
   // are not mapped. No live legalActions or applyAction calls occur here.
   function shadowActionKey(a){
-    if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn'].includes(a.type))return null;
+    if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction'].includes(a.type))return null;
+    // Only the already-audited Stadium action, with its exact public descriptor.
+    if(a.type==='stadiumAction'&&(a.cardId!=='sv4pt5-81'||Object.keys(a).some(k=>!['type','cardId'].includes(k))))return null;
     const allowed=['type','target','benchIndex','handIndex','cardId','attackIndex','attackCardId'];
     const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined)continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
     return JSON.stringify(pairs);
@@ -1053,11 +1084,18 @@
     const matches=legal.filter(a=>shadowActionKey(a)===key);
     return matches.length===1?matches[0]:null;
   }
+  // Fixed diagnostic categories only: never expose raw errors, UIDs, cards,
+  // sampled worlds or private zone contents to the caller.
+  const hypothesisFailureCategories=new Map([
+    ['unsupported physical card provenance','physical-provenance'],['unsupported Pokémon stack','pokemon-stack'],['unsupported physical counts','physical-counts'],['ineligible evidence','ineligible-evidence'],['no public hypothesis could be constructed','no-legal-public-prior'],['own deck hypothesis contradicts observed cards or zone counts','own-list-contradiction'],['no opponent hypothesis matches observation','opponent-list-contradiction'],['invalid Classic candidate deck','invalid-candidate'],['invalid hypothesis Energy types','energy-types']
+  ].map(([message,label])=>['Planning sandbox: '+message,label]));
+  function countHypothesisFailure(stats,reason,error){if(reason!=='unsupported-hypothesis')return;const label=hypothesisFailureCategories.get(error?.message)||'other';stats.hypothesisFailures[label]=(stats.hypothesisFailures[label]||0)+1;}
+  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard'].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
   function createBeginnerSession(ownDeck,seed,viewer='opponent'){
     sideOf(viewer);
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
-    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,achievedTurns:0,depthCounts:{},reasons:{},totalMs:0};
+    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,achievedTurns:0,depthCounts:{},reasons:{},totalMs:0,hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -1074,13 +1112,13 @@
         reason='search-error';const r=planUncertainCurrentTurn(o,worlds,{maxNodes:64,beamWidth:3,maxActions:5});stats.expanded+=r.stats.expanded;
         const chosen=mapLiveRoot(r.best?.action,legal);
         if(chosen){stats.selected++;const depth=r.best?.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;return chosen;}
-        reason=r.best?'unmapped':r.status;
-      }catch(_){/* Fail closed; no speculative identities or raw errors. */}
+        reason=r.best?'unmapped':r.status;if(r.best)countUnmapped(stats,r.best.action);
+      }catch(error){countHypothesisFailure(stats,reason,error);/* Fail closed; no speculative identities or raw errors. */}
       finally{const ms=Math.max(0,Math.round(now()-start));stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
     Object.defineProperties(choose,{tacticalDifficulty:{value:'Beginner'},tacticalViewer:{value:viewer}});
-    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts}})});
+    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
@@ -1093,7 +1131,7 @@
     const {horizon,...config}=LIVE_TIERS[difficulty];
     const expert=difficulty==='Expert',turnNodeCap=1536,turnMsCap=5000,attemptCap=expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0};
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -1120,14 +1158,14 @@
         const chosen=mapLiveRoot(difficulty==='Expert'?r.action:r.best?.action,legal);
         reason=r.status;
         if(chosen){stats.selected++;const depth=r.best?.achievedTurns??r.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.status==='forced-root')stats.forced++;if(r.status==='four-turn-fallback')stats.fourTurnFallback++;if(expert&&r.plan?.stats.priorExpanded!==undefined)stats.extensionSelections++;return chosen;}
-        if(r.best||r.action)reason='unmapped';
+        if(r.best||r.action){reason='unmapped';countUnmapped(stats,r.action??r.best?.action);}
         }
-      }catch(_){/* No raw errors or hypothetical card identities leave planner. */}
+      }catch(error){countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}
       finally{const ms=Math.max(0,Math.ceil(now()-start));turnMs+=ms;stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;stats.maxTurnMs=Math.max(stats.maxTurnMs,turnMs);stats.maxTurnNodes=Math.max(stats.maxTurnNodes,turnNodes);}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
-    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts}})});
+    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
   return Object.freeze({createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
