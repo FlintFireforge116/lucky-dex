@@ -10,3 +10,9 @@ node --test --test-concurrency=2 tests/v08115-stadium-and-crunch.test.cjs tests/
 
 # XY1 generated in Android CI; source-only local runs use an Aromatisse fixture.
 node --test --test-concurrency=2 tests/v08116-wigglytuff-fairy-transfer.test.cjs tests/v07322-xy-audit.test.cjs tests/v07332-xy-energy-zone-contract.test.cjs
+
+# Featured dependency regression and directly related existing deck audits.
+node --test --test-concurrency=3 tests/v08117-featured-dependencies.test.cjs tests/v07792-special-energy-builder.test.cjs tests/v07383-fates-collide-effects.test.cjs tests/v07473-cosmic-eclipse-outcomes.test.cjs tests/v07333-classic-deck-quality.test.cjs tests/v07772-anchor-deck-builder.test.cjs tests/v07791-generated-deck-audit.test.cjs tests/v07201-conditional-energy-deck-synergy.test.cjs
+
+# V-UNION assembly and the CI-discovered Heartfelt Song compatibility regression.
+node --test --test-concurrency=2 tests/v08118-v-union-builder.test.cjs tests/v08040-swsh-promos-stage10.test.cjs tests/v08041-swsh-promos-stage11.test.cjs tests/v08042-swsh-promos-stage12.test.cjs tests/v07938-mcdonalds-early.test.cjs

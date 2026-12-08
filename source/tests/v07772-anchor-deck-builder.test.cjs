@@ -12,8 +12,8 @@ test('shared card metadata includes attack cost vectors and exact role prerequis
  assert.ok(S.metadata(C.cardById('swsh11-123')).payoffs.includes('poison'));
  for(const {gameplayId} of rows){const c=C.cardById(gameplayId),m=S.metadata(c);assert.ok(Array.isArray(m.roles)&&Array.isArray(m.attackCosts)&&Array.isArray(m.requiredRecipientTraits)&&Array.isArray(m.traits),c.id);}
 });
-test('Water Lily needs a Water Zone AND real Water demand; Sada all three artworks need Ancient recipients and a resource engine',()=>{
- const lily=C.cardById('SNAPFOUNJA-075'),sadas=C.CARDS.filter(c=>c.effect?.rule==='sv4Sada');assert.equal(sadas.length,3);
+test('Water Lily needs a Water Zone AND real Water demand; Sada all four artworks need Ancient recipients and a resource engine',()=>{
+ const lily=C.cardById('SNAPFOUNJA-075'),sadas=C.CARDS.filter(c=>c.effect?.rule==='sv4Sada');assert.deepEqual(sadas.map(c=>c.id).sort(),['sv4-170','sv4-239','sv4-256','sv8pt5-120'].sort());
  const fire=S.context([C.cardById('base1-4')],['Fire']);const fakeWater=S.context([C.cardById('base1-4')],['Water']);const water=S.context([C.cardById('base1-2')],['Water']);
  assert.equal(S.trainerScore(lily,fire),-Infinity);assert.equal(S.trainerScore(lily,fakeWater),-Infinity);assert.ok(Number.isFinite(S.trainerScore(lily,water)));
  for(const sada of sadas){assert.equal(S.trainerScore(sada,fire),-Infinity);assert.equal(S.trainerScore(sada,S.context([C.cardById('sv4-123')],['Darkness'])),-Infinity);assert.ok(Number.isFinite(S.trainerScore(sada,S.context(['sv4-123','sm6-109','base1-71'].map(C.cardById),['Darkness']))));}

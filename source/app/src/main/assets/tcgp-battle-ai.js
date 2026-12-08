@@ -1106,6 +1106,14 @@
     if(!legal.length)return null;
     const fairyChoice=fairyTransferChoice(state,side,legal);if(fairyChoice)return fairyChoice;
     const assemble=legal.find(a=>a.type==='vUnionBench');if(assemble)return assemble;
+    // The deck-to-discard search is legitimately visible while resolving it.
+    // Choose distinct pieces that have not already been assembled/discarded.
+    if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===side&&state.pendingChoice.effect?.rule==='xy4:battleCompressor'){
+      const b=state.sides[side],discard=new Set(b.discard.map(r=>r.cardId)),used=new Set(b.vUnionUsed||[]);
+      const pick=legal.find(a=>{const c=data.cardById(b.deck[a.choiceOption]?.cardId);return a.type==='effectChoice'&&c?.pokemonVUnion&&!used.has(c.vUnionGroup)&&!discard.has(c.id);});
+      if(pick)return pick;
+    }
+
     // Fury Strikes is a defender-owned allocation, not an attacking snipe.
     if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.effect?.type==='bpFuryStrikes'){
       const board=state.sides[side],pending=state.pendingChoice,source=state.sides[pending.originSide].active;

@@ -126,6 +126,16 @@ const isDiscoveryEnergySupply=(card,sets)=>(sets.includes('neo2')||sets.includes
 const isHolonPhantomsEnergySupply=(card,sets)=>sets.includes('ex13')&&card?.setId==='ex11'&&
  /^Holon Energy (?:FF|GL|WP)$/.test(card.name||'');
 const allowedInSetPool=(card,sets)=>!!card&&(sets.includes(card.setId)||isDiscoveryEnergySupply(card,sets)||isHolonPhantomsEnergySupply(card,sets));
+// Late-game-only attack gates need a second, early-game attacker. This
+// initial dependency covers the executable opponent-Prize gate, not every
+// possible ability restriction or a speculative suppression combo.
+function latePrizeGate(card){return (card?.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost');}
+function earlyBackupAttack(card,types){
+ if(!openingBasic(card)||card.stage!=='Basic'||card.pokemonVUnion||latePrizeGate(card)||(card.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return false;
+ const m=synergy.metadata(card);
+ if(m.requiredPartnerNames.length||m.requiredTrainerNames.length||m.requiredTeams.length)return false;
+ return (card.attacks||[]).some(a=>!a.gxAttack&&!a.vstarPower&&a.implemented!==false&&Number(a.damage)>=20&&String(a.cost||'').length<=2&&[...String(a.cost||'')].every(k=>k==='C'||types.includes(CODE_TO_TYPE[k]))&&['noop','status','lock','discardEnergyCard','damageFromDamage','bonusDamage','heal','coinFlip'].includes(a.effect?.type)&&!a.effect?.required&&!(a.effect?.type==='discardEnergyCard'&&a.effect.target==='self'));
+}
 function specialCosts(_cards){return {D:0,M:0};} // Basic Darkness/Metal satisfies typed attack costs; Special Energy is optional.
 
 function classicCardName(name){return String(name||'').replace(/^Imposter Professor Oak$/,'Impostor Professor Oak').replace(/[’]/g,"'").replace(/^Boss's Orders \([^)]*\)$/,"Boss's Orders").replace(/\s+(?=[♀♂])/g,'').replace(/\s*δ\s*$/u,'').trim();}
@@ -634,6 +644,8 @@ function selectionReport(result,options={}){
    for(const p of plan[key]?.routes||[])reason(p.cardId,key+'-'+p.role,label+' route: '+p.role+(p.attack?' · '+p.attack:'')+'.');
    for(const p of plan[key]?.links||[]){const target=p.payoffId||p.lockId;reason(p.sourceId,key+'-enabler','Supports '+name(target)+' via '+p.role+'.',[target]);reason(target,key+'-payoff','Benefits from '+name(p.sourceId)+'.',[p.sourceId]);}
  }
+ if(plan.vUnion){const u=plan.vUnion;for(const id of u.parts)reason(id,'v-union-piece','One of four matching physical assembly pieces.',u.parts);for(const id of u.outletIds)reason(id,'v-union-discard','Discard outlet for assembling the featured V-UNION.',u.parts);for(const id of u.backupIds)reason(id,'v-union-backup','Independently payable opening attacker while assembling.',u.parts);}
+ for(const p of plan.earlyAttackSupport||[])reason(p.cardId,'early-attacker','Can attack before the late-Prize restriction is satisfied.',p.forIds);
  for(const p of plan.attackCopy?.routes||[])reason(p.cardId,'attack-donor','Copyable attack: '+p.attack+' ('+p.damage+' damage, '+p.route.source+' donor).',[plan.attackCopy.anchor]);
  for(const id of plan.attackCopy?.outlets||[])if(plan.attackCopy.routes.some(r=>r.route.source==='discard'))reason(id,'copy-outlet','Discard outlet for attack donors.',plan.attackCopy.routes.filter(r=>r.route.source==='discard').map(r=>r.cardId));
  for(const c of selected){
@@ -674,7 +686,76 @@ function selectedTypePool(pool,types){
  for(let i=0;i<queue.length;i++)for(const parent of parents.get(classicCardName(queue[i].evolvesFrom))||[]){if(!eligible.has(parent.id)){eligible.add(parent.id);queue.push(parent);}}
  return pool.filter(c=>c.kind!=='pokemon'||eligible.has(c.id));
 }
+// V-UNION is a four-card package, not an evolution or four attackers.
+// Reserve its physical pieces, a playable opening board and audited discard
+// routes before filling other slots. Do not feed pieces to the ordinary core
+// ranker, which assumes every featured Pokémon has an ordinary opening line.
+function unionDiscardCapacity(c){
+ const e=c.effect;
+ if(c.kind!=='trainer'||!e)return 0;
+ if(e.rule==='xy4:battleCompressor')return Number(e.remaining||3);
+ if(e.rule==='sm10Pay'&&!Object.keys(e.filter||{}).length&&e.after?.type==='searchChosen')return Number(e.amount||0);
+ if(['bw5:ultraBall','bw9:ultraBall','bw7:computerSearch'].includes(e.rule))return 2;
+ if(synergy.copyDiscardOutlet(c))return 2;
+ return 0;
+}
+function buildUnionDeck(rows,options,focus){
+ if(options.basicOnly)return fail(`${focus.name} is not a Basic Pokémon.`);
+ if(options.opponentDeckDifficulty&&['Beginner','Intermediate'].includes(options.opponentDeckDifficulty))return fail('V-UNION is not eligible at this CPU deck difficulty.');
+ if(options.theme&&options.theme!=='any')return fail('V-UNION generation currently requires Any strategy; no themed assembly route has been verified.');
+ if(options.cards?.length)return fail('V-UNION generation currently builds a fresh deck; existing draft cards will not be silently replaced.');
+ const owned=ownedMap(rows),sets=(options.sets||SET_IDS).filter(x=>SET_IDS.includes(x)),scope=sets.length?sets:SET_IDS;
+ const pool=classic.CARDS.filter(c=>allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy&&(owned.get(c.id)||0)>0);
+ const ids=focus.vUnionParts||[],parts=ids.map(classic.cardById);
+ if(ids.length!==4||new Set(ids).size!==4||parts.some(c=>!c||!pool.includes(c)||c.vUnionGroup!==focus.vUnionGroup))return fail(`Cannot build ${focus.name}: all four matching physical pieces must be owned and enabled in the selected sets.`);
+ const requested=options.requireSelectedTypes===true?[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))]:[];
+ if(requested.length&&!focus.types.some(t=>requested.includes(t)))return fail(`${focus.name} is outside the selected Pokémon types.`);
+ const energy=[...new Set([...attackTypes(focus),...requested.filter(t=>decks.ENERGY_TYPES.includes(t))])];
+ if(!energy.length)energy.push(focus.types.find(t=>decks.ENERGY_TYPES.includes(t))||'Fighting');
+ const rand=rng(options.randomSeed),style=options.style==='random'?'random':'competitive',cards=ids.slice(),counts=new Map(),names=new Map();
+ for(const c of parts){counts.set(c.id,1);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+1);}
+ function room(c){return Math.max(0,Math.min(30-cards.length,(owned.get(c.id)||0)-(counts.get(c.id)||0),(c.prismStar?1:4)-(names.get(classicCardName(c.name))||0),c.aceSpec&&cards.some(id=>classic.cardById(id)?.aceSpec)?0:30,c.radiant&&cards.some(id=>classic.cardById(id)?.radiant)?0:30,c.pokemonStar&&cards.some(id=>classic.cardById(id)?.pokemonStar)?0:30));}
+ function add(c,n){n=Math.min(n,room(c));for(let i=0;i<n;i++)cards.push(c.id);counts.set(c.id,(counts.get(c.id)||0)+n);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+n);return n;}
+ const backupPool=pool.filter(c=>earlyBackupAttack(c,energy)&&!c.radiant&&!c.pokemonStar&&!c.prismStar&&!c.tagTeam&&!specialRequiredForUnion(c)&&[...attackTypes(c)].every(t=>energy.includes(t))&&(!requested.length||c.types.some(t=>requested.includes(t))));
+ function specialRequiredForUnion(c){return synergy.metadata(c).specialEnergyPayoffs.length>0;}
+ const rank=(list,score)=>list.map(c=>({c,s:score(c)+(style==='random'?rand()*25:0)})).sort((a,b)=>b.s-a.s||a.c.id.localeCompare(b.c.id)).map(x=>x.c);
+ const backups=rank(backupPool,c=>Number(c.hp||0)*.18+Math.max(...c.attacks.map(a=>Number(a.damage||0)/Math.max(1,String(a.cost||'').length)))+Number(c.types.some(t=>focus.types.includes(t)))*25-Number(classic.prizeValue(c)>1)*18);
+ const backupIds=[];let basics=0;
+ // Include every selected type, even when it is not the union's own type.
+ for(const type of requested.filter(t=>!focus.types.includes(t))){const c=backups.find(p=>p.types.includes(type)&&room(p)>0);if(!c)return fail(`No independently playable ${type} starting attacker for this V-UNION deck.`);const n=add(c,2);if(n){basics+=n;backupIds.push(c.id);}}
+ for(const c of backups){if(basics>=8)break;if(backupIds.some(id=>classic.cardById(id).name===c.name))continue;const n=add(c,Math.min(4,8-basics));if(n){basics+=n;backupIds.push(c.id);}}
+ if(basics<6)return fail(`Cannot build ${focus.name}: need at least six owned independently payable Basic attackers to start and take Prizes while assembling.`);
+ const trainers=pool.filter(c=>c.kind==='trainer'&&!isEvolutionFossil(c));
+ const outlets=rank(trainers.filter(c=>unionDiscardCapacity(c)>0),c=>c.effect.rule==='xy4:battleCompressor'?200:synergy.copyDiscardOutlet(c)?120:100);
+ let outletSlots=0,capacity=0;const outletIds=[];
+ // Prioritize a deck-to-discard search when available, then hand outlets.
+ for(const c of outlets){if(outletSlots>=10)break;const n=add(c,Math.min(4,10-outletSlots));if(n){outletSlots+=n;capacity+=n*unionDiscardCapacity(c);outletIds.push(c.id);}}
+ if(outletSlots<4||capacity<8)return fail(`Cannot build ${focus.name}: insufficient owned discard outlets (Professor Burnet, Battle Compressor, discard-and-draw or discard-and-search Trainers).`);
+ // Only independent, executable setup/mobility effects here; do not fill
+ // with arbitrary Trainers that have no recipient in the finished deck.
+ const fillers=rank(trainers.filter(c=>{const e=c.effect||{};return !e.condition&&((e.type==='draw'&&e.side!=='opponent')||e.type==='forceOpponentSwitch'||e.type==='switch'||['Bill','Poké Ball','Poke Ball','Switch','Marnie','Great Ball','Pokémon Trader','Pokemon Trader'].includes(c.name))}),c=>trainerSetupProfile(c,[...parts,...backups.filter(p=>backupIds.includes(p.id))]).draw*60+trainerSetupProfile(c,backups.filter(p=>backupIds.includes(p.id))).basic*30+10);
+ // Compatible two-unit Colorless Energy is useful, but never required.
+ for(const c of pool.filter(c=>c.specialEnergy&&synergy.doubleColorlessRoutes(c,focus,energy).length&&Number.isFinite(synergy.generalSpecialEnergyScore(c,focus)))){if(cards.length>=28)break;const n=add(c,Math.min(2,28-cards.length));if(n)break;}
+ for(const c of fillers){if(cards.length>=30)break;add(c,Math.min(3,30-cards.length));}
+ for(const c of backups){if(cards.length>=30)break;if(basics>=12)break;const n=add(c,Math.min(4,12-basics,30-cards.length));if(n){basics+=n;if(!backupIds.includes(c.id))backupIds.push(c.id);}}
+ const legal=decks.validateDraft(cards,rows,{requireFull:true}),analysis=decks.analyzeDeck(cards,energy);
+ if(!legal.ok||!analysis.energyValid||analysis.missingEnergyTypes.length)return fail(`Cannot complete ${focus.name} within the owned/selected pool: ${legal.errors.join(' ')} ${analysis.missingEnergyTypes.length?'missing Energy '+analysis.missingEnergyTypes.join(' / '):''}`);
+ const plan={theme:'any',anchorId:ids[0],vUnion:{parts:ids.slice(),backupIds,outletIds,discardCapacity:capacity},warnings:[]};
+ const result={ok:true,cards,energyTypes:energy,errors:[],warnings:[],plan,style,archetypeKey:archetypeKey(parts[0]),focusCardId:focus.id,strategy:`${style==='random'?'Random':'Competitive'} · ${focus.name} assembly · ${4+basics} Pokémon / ${26-basics} Trainers & Special Energy`};
+ result.selectionReport=selectionReport(result,options);return result;
+}
 function buildDeck(rows,options={}){
+ const unionFocus=classic.cardById(options.focusCardId);
+ if(unionFocus?.pokemonVUnion)return buildUnionDeck(rows,options,unionFocus);
+ if(options.cards?.some(id=>classic.cardById(id)?.pokemonVUnion))return fail('To build a V-UNION deck, select Build around this card on one matching piece; existing draft completion is not yet supported.');
+ // Fresh Random only: a bounded opportunity for a complete union package.
+ // Ordinary/Competitive paths remain unchanged; a failed package falls back
+ // to normal generation without relaxing the requested filters.
+ if(options.style==='random'&&!options._coreRecoveryChild&&!options.focusCardId&&!options.cards?.length&&!options.basicOnly&&(!options.theme||options.theme==='any')&&(!options.rarityFocus||options.rarityFocus==='any')&&!['Beginner','Intermediate'].includes(options.opponentDeckDifficulty)&&rng(options.randomSeed)()<0.08){
+   const owned=ownedMap(rows),types=options.types||[],sets=options.sets||SET_IDS;
+   const groups=classic.CARDS.filter(c=>c.pokemonVUnion&&c.vUnionParts?.[0]===c.id&&c.vUnionParts.every(id=>owned.get(id)>0)&&sets.includes(c.setId)&&(!types.length||c.types.some(t=>types.includes(t)))&&!(options.excludeArchetypes||[]).includes(archetypeKey(c)));
+   if(groups.length){const c=groups[Math.floor(rng((Number(options.randomSeed)||0)+17)()*groups.length)],r=buildUnionDeck(rows,options,c);if(r.ok)return r;}
+ }
  const explicit=options.requireSelectedTypes===true?[...new Set((options.types||[]).filter(t=>ARCHETYPE_TYPES.includes(t)))]:[];
  if(explicit.filter(t=>decks.ENERGY_TYPES.includes(t)).length>8)return fail('The Classic Energy Zone supports at most eight Basic Energy types.');
  const automatic=!options.focusCardId&&!options.cards?.length&&!options._coreRecoveryChild;
@@ -687,6 +768,12 @@ function buildDeck(rows,options={}){
    const opts={...options,_coreRecoveryChild:true,_failedCoreKeys:[...(options._failedCoreKeys||[]),...failedKeys]};
    if(i&&options.randomSeed!=null)opts.randomSeed=(Number(options.randomSeed)+9973*i)>>>0;
    result=buildDeckInternal(rows,opts,attempt);
+   // Also guard legacy rescue/limited-inventory return paths.
+   if(result?.ok){
+     const mons=result.cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
+     const gated=mons.filter(latePrizeGate);
+     if(gated.length&&!mons.some(c=>earlyBackupAttack(c,result.energyTypes||[])))result=fail(`Missing compatible early attacker for ${[...new Set(gated.map(c=>c.name))].join(', ')}; its attack is gated by opposing Prizes.`);
+   }
    if(result?.ok&&explicit.length){
      const mons=result.cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
      const missing=explicit.filter(t=>!mons.some(c=>(c.types||[]).includes(t)));
@@ -1519,6 +1606,27 @@ function buildDeckInternal(rows,options={},attempt={}){
  for(const name of new Set(mainLine.flatMap(c=>synergy.metadata(c).requiredTrainerNames||[]))){
    const trainer=pool.find(c=>c.kind==='trainer'&&c.name===name&&room(c)>0);
    if(!cards.some(id=>classic.cardById(id)?.name===name)&&(!trainer||!add(trainer,Math.min(2,room(trainer)))))return fail(`Cannot build around ${main.name}: missing ${name}.`);
+ }
+
+ // Reserve a compatible physical payoff before generic support takes slots.
+ // Prefer a double-unit card for a two-Colorless attack, when owned and legal.
+ for(const mon of mainLine.filter(specialRequired)){
+   if(hasSpecialFor(mon))continue;
+   const rank=e=>{const score=synergy.generalSpecialEnergyScore(e,mon);return Number.isFinite(score)?score+(synergy.doubleColorlessRoutes(e,mon,selectedTypes).length?100:0):score;};
+   const ranked=pool.filter(e=>room(e)>0&&Number.isFinite(rank(e))).sort((a,b)=>rank(b)-rank(a)||a.id.localeCompare(b.id));
+   let need=2;
+   for(const e of ranked){if(!need)break;need-=add(e,Math.min(need,room(e)));}
+ }
+ // Keep at least one real early attacker, preferably two copies, alongside
+ // Ultra Burst. A narrow owned/type/theme pool may legitimately be impossible.
+ if(mainLine.some(latePrizeGate)){
+   const countBackups=()=>cards.map(classic.cardById).filter(c=>earlyBackupAttack(c,selectedTypes)).length;
+   if(countBackups()<2){
+     const candidates=pokemonPool.filter(c=>earlyBackupAttack(c,selectedTypes)&&themeLineAllowed([c])&&room(c)>0&&missingNamed(c).length===0&&(!specialRequired(c)||hasSpecialFor(c)))
+       .sort((a,b)=>standaloneScore(b)-standaloneScore(a)||a.id.localeCompare(b.id));
+     for(const c of candidates){const need=2-countBackups();if(need<=0)break;add(c,Math.min(need,room(c)),true);}
+   }
+   if(!countBackups())return fail(`Cannot build around ${main.name}: Ultra Burst requires a compatible early attacker before the opponent has two Prizes left. Change the selected types, sets or available cards.`);
  }
 
  // The compact Expert retry reserves real draw/Basic-search access before
@@ -2694,6 +2802,16 @@ function buildDeckInternal(rows,options={},attempt={}){
  const finalNames=new Set(cards.map(id=>classic.cardById(id)?.name));
  const unresolvedAuto=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'&&!existing.includes(c.id)&&missingNamed(c).length);
  if(unresolvedAuto.length)return fail(`Incomplete automatic engine: ${[...new Set(unresolvedAuto.map(c=>c.name+': '+missingNamed(c).join(', ')))].join('; ')}.`);
+ const finalMons=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
+ const gatedMons=finalMons.filter(latePrizeGate);
+ const earlyBackups=finalMons.filter(c=>earlyBackupAttack(c,finalEnergy));
+ if(gatedMons.length&&!earlyBackups.length)return fail(`Missing compatible early attacker for ${[...new Set(gatedMons.map(c=>c.name))].join(', ')}; its attack is gated by opposing Prizes.`);
+ for(const mon of mainLine.filter(specialRequired)){
+   if(hasSpecialFor(mon))continue;
+   if(pool.some(e=>Number.isFinite(synergy.generalSpecialEnergyScore(e,mon))))return fail(`Missing compatible physical Special Energy for ${mon.name}: unable to reserve the available payoff within the deck constraints.`);
+   plan.warnings.push(`${mon.name}: no compatible owned physical Special Energy in the selected sets; the printed bonus cannot activate.`);
+ }
+ plan.earlyAttackSupport=[...new Set(earlyBackups.map(c=>c.id))].map(cardId=>({cardId,forIds:[...new Set(gatedMons.map(c=>c.id))]})).filter(p=>p.forIds.length);
  const orphanSpecial=cards.map(classic.cardById).filter(c=>c?.kind==='pokemon'&&!mainLine.some(p=>p.id===c.id)&&!existing.includes(c.id)&&specialRequired(c)&&!hasSpecialFor(c));
  if(orphanSpecial.length)return fail(`Missing compatible physical Special Energy for ${[...new Set(orphanSpecial.map(c=>c.name))].join(', ')}.`);
  plan.namedDependencies=Array.from(new Set(cards)).map(classic.cardById).filter(c=>c?.kind==='pokemon').flatMap(c=>{const m=synergy.metadata(c);return [...m.requiredPartnerNames,...m.requiredTrainerNames].map(name=>({cardId:c.id,name,ids:[...new Set(cards.filter(id=>classic.cardById(id)?.name===name))]}));});
@@ -2701,7 +2819,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  for(const id of new Set(cards)){const c=classic.cardById(id);if(c?.kind!=='pokemon')continue;const m=synergy.metadata(c);const missing=[...m.requiredPartnerNames,...m.requiredTrainerNames].filter(n=>!finalNames.has(n));if(missing.length)plan.warnings.push(`${c.name}: missing engine dependency ${missing.join(', ')}.`);}
 
  const notes=plan.warnings.map(message=>({message}));
- if(specialPayoffMons.length&&!cards.map(classic.cardById).some(payoffEnergy))notes.push({message:'This deck contains a Special Energy-dependent Ability but no compatible Special Energy was added. Select additional owned sets containing usable Special Energy to activate it.'});
+ if(specialPayoffMons.length&&!cards.map(classic.cardById).some(payoffEnergy))notes.push({message:'This deck contains a Special Energy-dependent effect but no compatible Special Energy was added. Select additional owned sets containing usable Special Energy to activate it.'});
  for(const [,type] of xy5HandEnergyNeeds){
    const sourceAvailable=cards.some(id=>{const c=classic.cardById(id);return c?.kind==='trainer'&&
      (['bw1:energySearch','bw4:cilan','ex1:basicSearch1','ex1:basicSearch2','expedition:energySearch','ex9:trainer:79','ex15:77:trainer'].includes(c.effect?.rule)||c.name==='Energy Search');});

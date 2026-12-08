@@ -593,6 +593,9 @@
    if(f.energyType&&TYPES.includes(f.energyType))energyTypes.add(f.energyType);
    if(f.stage)stages.add(f.stage);
    if(card.kind==='pokemon'&&f.hasSpecialEnergy===true&&e.type==='modifier')specialEnergyPayoffs.add('any-special-energy');
+   // A conditional attack bonus is just as much a physical-card payoff as
+   // a continuous modifier (e.g. Mist Purge). Never infer from card names.
+   if(card.kind==='pokemon'&&e.condition?.type==='selfHasSpecialEnergy'&&['bonusDamage','heal'].includes(e.type))specialEnergyPayoffs.add('any-special-energy');
    if(e.energyType&&TYPES.includes(e.energyType)&&card.kind==='trainer')energyTypes.add(e.energyType);
    if(f.hasEnergyType&&TYPES.includes(f.hasEnergyType))energyTypes.add(f.hasEnergyType);
    if(f.energyTypeAtLeast?.type&&TYPES.includes(f.energyTypeAtLeast.type))energyTypes.add(f.energyTypeAtLeast.type);

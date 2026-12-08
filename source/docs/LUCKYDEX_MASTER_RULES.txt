@@ -2,7 +2,7 @@ LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
 Document version: 2.81
 Active roadmap updated: 7 December 2026
-Current source baseline: v0.69.1116 (recovery 177/177; Phase 1 gameplay repairs underway); APK/device verification not established. Historical APK statuses below are not current.
+Current source baseline: v0.69.1118 (recovery 177/177; Phase 1 gameplay repairs underway); APK/device verification not established. Historical APK statuses below are not current.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7570,4 +7570,8 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 
 [HISTORY] v0.69.1115 — Phase 1: Tower-Go-Round-GX may select zero movements; Ryuno Glide selects each physical Energy separately, after the attack, with no automatic second discard. Energy choice tiles prioritize actual Energy art/type and source over Pokémon art. Other generic Energy payments remain subject to P1-03 audit. Older Mewtwo test corrected to a legal non-opening turn; actual first-turn attack prohibition unchanged. See active roadmap and release notes.
 
-[CURRENT] v0.69.1116 — Phase 1: Wigglytuff Collect uses ordinary three-card capped draw; Pester and Fluffy Fur outcome regressions on both sides. Fairy Transfer uses one shared option enumeration, with a CPU-only conservative Bench-to-Active payment improvement policy and Done when no useful move remains. No human movement restrictions beyond no eligible source; general redistribution strategy, global cycle detection and multi-turn difficulty remain pending. See docs/CLASSIC_GAMEPLAY_QUALITY_v0.69.1116.md and active roadmap.
+[HISTORY] v0.69.1116 — Phase 1: Wigglytuff Collect uses ordinary three-card capped draw; Pester and Fluffy Fur outcome regressions on both sides. Fairy Transfer uses one shared option enumeration, with a CPU-only conservative Bench-to-Active payment improvement policy and Done when no useful move remains. No human movement restrictions beyond no eligible source; general redistribution strategy, global cycle detection and multi-turn difficulty remain pending. See docs/CLASSIC_GAMEPLAY_QUALITY_v0.69.1116.md and active roadmap.
+
+[CURRENT] v0.69.1117 — Phase 1: positive selfHasSpecialEnergy attack conditions (bonusDamage/heal) share the any-special-energy dependency with passive modifiers. Reserve audited compatible owned physical Special Energy for featured lines before optional support; prefer DCE for payable two-Colorless attacks. Warn explicitly if none is available, do not silently relax ownership or set constraints. Late opposing-Prize attack requirements need at least one independently payable early Basic attacker (prefer two copies), checked again in final auto-build and rescue paths. No manual deck legality changes, no unsupported speculative Ability-suppression credit. See docs/CLASSIC_GAMEPLAY_QUALITY_v0.69.1117.md and active roadmap.
+
+[CURRENT] v0.69.1118 — V-UNION fresh focused decks reserve all four matching physical pieces, >=6 independently payable Basic attackers and audited discard outlets; no substitute alternate quartet, ownership or set relaxation. Initial fresh Random opportunity only, not ordinary core ranking. CPU own-deck search selects missing unused V-UNION pieces before generic choices; this is not the Phase 2 strategic overhaul. Existing draft completion and automatic Competitive selection remain deferred. Preserve v1116 Heartfelt Song hotfix.
