@@ -62,6 +62,11 @@
   function publicAbilityUses(raw,slots,turnCount){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))fail('invalid Ability usage ledger');
     const out={};for(const key of Object.keys(raw)){
+      // Both core and legacy AI only consult equality with the current side
+      // turn. Expired entries cannot become active again as turns increase.
+      // Inspect plain numeric data only; never invoke an unknown accessor.
+      const entry=Object.getOwnPropertyDescriptor(raw,key);
+      if(entry&&Number.isSafeInteger(entry.value)&&entry.value>=0&&entry.value<turnCount)continue;
       const found=slots.filter(x=>key.startsWith(x.live+':')).sort((a,b)=>b.live.length-a.live.length)[0];if(!found)fail('unsupported Ability usage reference');
       const suffix=key.slice(found.live.length+1);
       const names=found.slot.stack.flatMap(id=>{const c=data.cardById(id);return (c?.abilities?.length?c.abilities:Array.isArray(c?.ability)?c.ability:[c?.ability]).filter(Boolean).map(a=>a.name);});
@@ -400,7 +405,13 @@
   // This is a diverse heuristic prior, not a claim about the player's actual deck.
   function physicalEvidence(o,who){
     const b=o.sides[who],out=[];
-    function ref(r){if(!r)return;if(r.zoneGenerated||r.ownerSide&&r.ownerSide!==who)fail('unsupported physical card provenance');out.push(r.cardId);}
+    function ref(r){if(!r)return;if(r.ownerSide&&r.ownerSide!==who)fail('unsupported physical card provenance');
+      // Classic deck validation excludes every Basic Energy print. Any visible
+      // Basic Energy ref is additional to the original thirty, even when a
+      // recovery effect sets zoneGenerated=false. Keep the actual ref in the
+      // observation/materializer (that flag can affect subsequent effects).
+      if(data.cardById(r.cardId)?.basicEnergy)return;
+      if(r.zoneGenerated)fail('unsupported physical card provenance');out.push(r.cardId);}
     for(const p of [b.active,...b.bench])if(p){if(!p.stack.length||p.stack[p.stack.length-1]!==p.cardId)fail('unsupported Pokémon stack');out.push(...p.stack);for(const r of [...p.specialEnergy,p.tool,...p.extraTools,...p.temporaryTrainers])ref(r);}
     for(const r of [...b.discard,...b.lostZone,...b.prizes])ref(r);
     if(o.stadium?.ownerSide===who)ref(o.stadium);
@@ -1048,6 +1059,15 @@
     // Only the already-audited Stadium action, with its exact public descriptor.
     if(a.type==='stadiumAction'&&(a.cardId!=='sv4pt5-81'||Object.keys(a).some(k=>!['type','cardId'].includes(k))))return null;
     const allowed=['type','target','benchIndex','handIndex','cardId','attackIndex','attackCardId'];
+    if(a.type==='trainer'){
+      // Rare Candy/Breeder identifies the actual evolution by printed card ID,
+      // not a hidden deck position. The observer's own hand is exact.
+      if(a.evolutionCardId!==undefined){const trainer=data.cardById(a.cardId),evo=data.cardById(a.evolutionCardId);
+        if(trainer?.effect?.type!=='rareCandy'||evo?.kind!=='pokemon'||!(evo.stage==='Stage 2'||trainer.effect.allowStage1&&evo.stage==='Stage 1')||!['active','bench'].includes(a.target)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0||a.target==='bench'&&(!Number.isSafeInteger(a.benchIndex)||a.benchIndex<0)||a.target==='active'&&a.benchIndex!==undefined)return null;
+        allowed.push('evolutionCardId');}
+      // Only audited orientation modes, not arbitrary effect/choice payloads.
+      if(a.effectSelection!==undefined){const modes={'xy8-145':['selfBench','opponentBench'],'xy9-110':['selfDown','opponentDown'],'xy10-94':['selfCP','selfSP']};if(!modes[a.cardId]?.includes(a.effectSelection)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0)return null;allowed.push('effectSelection');}
+    }
     const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined)continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
     return JSON.stringify(pairs);
   }

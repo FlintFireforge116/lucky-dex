@@ -2,7 +2,7 @@ LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
 Document version: 2.90
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1146 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering and risk-aware Energy investment, expanded audited public Stadium/Supporter/attachment/history coverage). Production tactics unchanged; latest CI/device status must be checked.
+Current source baseline: v0.69.1148 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment and expanded public observation, visible Energy provenance and expired Ability ledger coverage). Production tactics unchanged; latest CI/device status must be checked.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
@@ -7628,3 +7628,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 [PHASE 2 v1146] Preserve audited public observation history for Founja Waterfall, Moonlit Hill, Stadium action identity/turn, named Supporter history, public Supporter/Tool references, Oak, Dragon Dance, Full Force and bounded public Energy denial. Empty Chain Reaction queues are inert; pending queues and unknown metadata still fail closed. Do not treat wider compatibility as exhaustive. User clarification: Competitive may reuse strategic evaluation and candidate battle simulation; Random prioritizes weird and wonderful combinations subject to strict eligibility, legality and functional dependencies, not win-rate ranking. See active roadmap and docs/CLASSIC_CPU_OBSERVATION_COVERAGE_v0.69.1146.md.
 
 [PHASE 2 v1147] Experimental observation retains validated public Water/slot healing turns and exact Ability-condition provenance for shared Hood cleanup; Moonlit Hill root can map uniquely, additional aggregate hypothesis and unmapped-action diagnostics expose only fixed labels. No relaxed physical-card conservation or hidden-state access. Continue provenance, departed Ability references and Trainer root audits. See docs/CLASSIC_CPU_HEALING_COVERAGE_v0.69.1147.md.
+
+[PHASE 2 v1148] Classic original-deck conservation excludes visible Basic Energy refs while preserving their actual public flags and positions in simulation. Expired Ability ledger entries can be ignored only because audited consumers use current side-turn equality; do not relax current-turn departed UID handling. Map unique exact Breeder/Rare Candy and audited oriented Stadium roots. Unknown hidden surplus and other unsupported roots remain fail-closed. See docs/CLASSIC_CPU_PROVENANCE_v0.69.1148.md.

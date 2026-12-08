@@ -8,8 +8,8 @@ android {
         applicationId 'com.example.luckydex'
         minSdk 26
         targetSdk 35
-        versionCode 8147
-        versionName '0.69.1147'
+        versionCode 8148
+        versionName '0.69.1148'
     }
 
     signingConfigs {
@@ -2469,7 +2469,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Phase 2 planning and live observation bridge (tactical policy unchanged).
 tasks.register('auditCPUPlanningFoundationForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v08120-cpu-planning-foundation.test.cjs', 'tests/v08121-cpu-reveal-knowledge.test.cjs', 'tests/v08122-cpu-live-knowledge.test.cjs', 'tests/v08123-cpu-hypothetical-sampling.test.cjs', 'tests/v08124-cpu-public-priors-evaluation.test.cjs', 'tests/v08125-cpu-current-turn-search.test.cjs', 'tests/v08126-cpu-uncertain-search.test.cjs', 'tests/v08127-cpu-shadow-mode.test.cjs', 'tests/v08128-cpu-live-beginner.test.cjs', 'tests/v08129-cpu-two-turn-search.test.cjs', 'tests/v08130-cpu-three-turn-search.test.cjs', 'tests/v08131-cpu-expert-search.test.cjs', 'tests/v08132-cpu-search-performance.test.cjs', 'tests/v08133-cpu-adaptive-search.test.cjs', 'tests/v08134-cpu-stadium-coverage.test.cjs', 'tests/v08135-cpu-timed-effects.test.cjs', 'tests/v08136-cpu-attack-history.test.cjs', 'tests/v08137-cpu-departed-and-delayed.test.cjs', 'tests/v08138-cpu-live-tiers.test.cjs', 'tests/v08139-cpu-matched-benchmark.test.cjs', 'tests/v08140-cpu-expert-replanning.test.cjs', 'tests/v08141-cpu-search-efficiency.test.cjs', 'tests/v08142-cpu-incremental-search.test.cjs', 'tests/v08143-cpu-reserved-search.test.cjs', 'tests/v08144-cpu-tactical-priority.test.cjs', 'tests/v08145-cpu-resource-risk.test.cjs', 'tests/v08146-cpu-observation-coverage.test.cjs', 'tests/v08147-cpu-healing-coverage.test.cjs'
+    commandLine 'node', '--test', 'tests/v08120-cpu-planning-foundation.test.cjs', 'tests/v08121-cpu-reveal-knowledge.test.cjs', 'tests/v08122-cpu-live-knowledge.test.cjs', 'tests/v08123-cpu-hypothetical-sampling.test.cjs', 'tests/v08124-cpu-public-priors-evaluation.test.cjs', 'tests/v08125-cpu-current-turn-search.test.cjs', 'tests/v08126-cpu-uncertain-search.test.cjs', 'tests/v08127-cpu-shadow-mode.test.cjs', 'tests/v08128-cpu-live-beginner.test.cjs', 'tests/v08129-cpu-two-turn-search.test.cjs', 'tests/v08130-cpu-three-turn-search.test.cjs', 'tests/v08131-cpu-expert-search.test.cjs', 'tests/v08132-cpu-search-performance.test.cjs', 'tests/v08133-cpu-adaptive-search.test.cjs', 'tests/v08134-cpu-stadium-coverage.test.cjs', 'tests/v08135-cpu-timed-effects.test.cjs', 'tests/v08136-cpu-attack-history.test.cjs', 'tests/v08137-cpu-departed-and-delayed.test.cjs', 'tests/v08138-cpu-live-tiers.test.cjs', 'tests/v08139-cpu-matched-benchmark.test.cjs', 'tests/v08140-cpu-expert-replanning.test.cjs', 'tests/v08141-cpu-search-efficiency.test.cjs', 'tests/v08142-cpu-incremental-search.test.cjs', 'tests/v08143-cpu-reserved-search.test.cjs', 'tests/v08144-cpu-tactical-priority.test.cjs', 'tests/v08145-cpu-resource-risk.test.cjs', 'tests/v08146-cpu-observation-coverage.test.cjs', 'tests/v08147-cpu-healing-coverage.test.cjs', 'tests/v08148-cpu-provenance.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditCPUPlanningFoundationForApk')
