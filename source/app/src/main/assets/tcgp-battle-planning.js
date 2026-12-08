@@ -274,13 +274,19 @@
       if(audience!=='public'&&!SIDES.includes(audience))fail('invalid event audience');
       if(audience!=='public'&&audience!==viewer)return false;
       const who=sideOf(event.side),kind=event.kind,next=clone(ledger),b=next.sides[who];
-      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[]};
+      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[],supplementalEnergy:['cardId','zoneGenerated','count']};
       if(!Object.hasOwn(allowed,kind))fail('unsupported knowledge event');
       keys(event,['audience','side','kind',...allowed[kind]],'knowledge event');
       const seen=event.cards===undefined?null:knownIds(event.cards);
       const count=event.count===undefined?null:num(event.count);
       if(['handAdd','handRemove','draw'].includes(kind)&&(count===null||(seen&&seen.length!==count)))fail('event count mismatch');
       switch(kind){
+        case 'supplementalEnergy':{
+          const id=card(event.cardId),generated=bool(event.zoneGenerated);
+          if(audience!=='public'||!data.cardById(id)?.basicEnergy||!count||count>240)fail('invalid public supplemental Energy');
+          const pool=b.supplementalEnergy||(b.supplementalEnergy={}),key=id+'|'+(generated?'1':'0');
+          pool[key]=Math.min(240,(pool[key]||0)+count);break;
+        }
         case 'revealHand':
           if(!seen||seen.length!==b.handCount)fail('hand reveal count mismatch');
           b.knownHand={};for(const id of seen)addKnown(b,id);break;
@@ -349,7 +355,8 @@
     keys(scenario,SIDES,'scenario');const state={schema:1,format:'classic',rules:{...RULES},rngState:seed,phase:'battle',winner:null,reason:null,setupSide:null,firstSide:observation.firstSide,activeSide:observation.activeSide,turnNumber:observation.turnNumber,log:[],stadium:clone(observation.stadium),modifiers:clone(observation.modifiers),sides:{}};
     if(observation.snap99AttackSerial!==undefined)state.snap99AttackSerial=observation.snap99AttackSerial;
     if(observation.delayedEffects!==undefined)state.delayedEffects=clone(observation.delayedEffects);
-    for(const who of SIDES){const o=observation.sides[who],q=scenario[who],own=who===observation.viewer;keys(q,own?['deck','prizes','energyTail']:['deck','hand','prizes','energyTypes','energyType','energySupply'],'scenario side');const prefix='hyp-'+who,refs=(xs,z)=>xs.map((id,i)=>({uid:prefix+'-'+z+'-'+i,cardId:id}));
+    for(const who of SIDES){const o=observation.sides[who],q=scenario[who],own=who===observation.viewer;keys(q,own?['deck','prizes','energyTail','supplementalFlags']:['deck','hand','prizes','energyTypes','energyType','energySupply','supplementalFlags'],'scenario side');const prefix='hyp-'+who,flagsByZone=q.supplementalFlags||{};keys(flagsByZone,own?['deck']:['hand','deck'],'supplemental flags');
+      const refs=(xs,z)=>{const flags=flagsByZone[z]||{};for(const [i,v] of Object.entries(flags)){if(!/^(0|[1-9]\d*)$/.test(i)||Number(i)>=xs.length||!data.cardById(xs[Number(i)])?.basicEnergy||typeof v!=='boolean')fail('invalid supplemental flag');}return xs.map((id,i)=>({uid:prefix+'-'+z+'-'+i,cardId:id,...(Object.hasOwn(flags,i)?{zoneGenerated:flags[i]}:{})}));};
       const hand=own?clone(o.hand):refs(ids(q.hand,o.handCount,'hand'),'hand');
       const deck=ids(q.deck,o.deckCount,'deck');constrainScenario(observation,who,hand,deck);
       const hiddenPrizes=ids(q.prizes,o.prizes.filter(x=>x===null).length,'hidden Prize');let j=0;
@@ -366,6 +373,17 @@
   // enemy lists must come from public priors, not the actual player deck.
   // Strict multiset conservation intentionally rejects generated/transferred
   // physical cards and other unclassified provenance rather than guessing.
+  // Historical public materializations bound (not identify) unknown Basic Energy.
+  // Any unexplained surplus outside that bound still rejects. Since cards can
+  // be consumed/recovered, this is an explicitly approximate prior, not an
+  // inventory of actual hidden locations or flags. Never assign to prizes.
+  function supplementalPool(o,who,surplus,known){
+    if(!Number.isInteger(surplus)||surplus<0)return null;if(!surplus)return [];
+    const history=o.knowledge?.sides[who]?.supplementalEnergy||{},pool=[];
+    for(const [key,count] of Object.entries(history)){const [id,flag]=key.split('|');for(let i=0;i<count;i++)pool.push({id,generated:flag==='1'});}
+    for(const id of known.filter(x=>!nonBasic(x))){const i=pool.findIndex(x=>x.id===id);if(i>=0)pool.splice(i,1);}
+    return pool.length>=surplus?pool:null;
+  }
   function sampleScenario(o,prior,seed){
     if(!issued.has(o))fail('requires an issued observation');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
@@ -380,8 +398,10 @@
       const b=o.sides[who],own=who===o.viewer,k=o.knowledge?.sides[who],knownHand=own?[]:Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),topDeck=[...(k?.topDeck||[])],hiddenPrizes=b.prizes.filter(r=>r===null).length;
       const rest=[...deck];for(const id of [...publicCards,...knownHand.filter(nonBasic),...topDeck.filter(nonBasic)]){const i=rest.indexOf(id);if(i<0)return null;rest.splice(i,1);}
       const handUnknown=own?0:b.handCount-knownHand.length,deckUnknown=b.deckCount-topDeck.length;
-      if(handUnknown<0||deckUnknown<0||rest.length!==handUnknown+deckUnknown+hiddenPrizes)return null;
-      return {rest,knownHand,topDeck,handUnknown,deckUnknown,hiddenPrizes};
+      const surplus=handUnknown+deckUnknown+hiddenPrizes-rest.length;
+      if(handUnknown<0||deckUnknown<0||surplus>handUnknown+deckUnknown||rest.length<hiddenPrizes)return null;
+      const supplemental=supplementalPool(o,who,surplus,[...knownHand,...topDeck,...(own?b.hand.map(r=>r.cardId):[])]);if(!supplemental)return null;
+      return {rest,knownHand,topDeck,handUnknown,deckUnknown,hiddenPrizes,surplus,supplemental};
     }
     const own=o.viewer,enemy=own==='player'?'opponent':'player',ownVisible=physicalEvidence(o,own),enemyVisible=physicalEvidence(o,enemy);
     const ours=reserve(own,legalList(prior.ownDeck),ownVisible);
@@ -394,8 +414,13 @@
     }
     if(!compatible.length)fail('no opponent hypothesis matches observation');
     let roll=random()*total,selected=compatible[compatible.length-1];for(const h of compatible){roll-=h.weight;if(roll<0){selected=h;break;}}
-    function zones(r,ownSide){const pool=shuffle(r.rest),hand=ownSide?null:shuffle([...r.knownHand,...pool.splice(0,r.handUnknown)]),deck=[...r.topDeck,...pool.splice(0,r.deckUnknown)],prizes=pool;
-      return ownSide?{deck,prizes}:{hand,deck,prizes};}
+    function zones(r,ownSide){const pool=shuffle(r.rest);
+      if(!r.surplus){const hand=ownSide?null:shuffle([...r.knownHand,...pool.splice(0,r.handUnknown)]),deck=[...r.topDeck,...pool.splice(0,r.deckUnknown)],prizes=pool;return ownSide?{deck,prizes}:{hand,deck,prizes};}
+      const prizes=pool.splice(pool.length-r.hiddenPrizes),unknown=shuffle([...pool.map(id=>({id})),...shuffle(r.supplemental).slice(0,r.surplus)]);
+      const hand=ownSide?[]:shuffle([...r.knownHand.map(id=>({id})),...unknown.splice(0,r.handUnknown)]),deck=[...r.topDeck.map(id=>({id})),...unknown];
+      const flags=xs=>Object.fromEntries(xs.flatMap((x,i)=>x.generated===undefined?[]:[[i,x.generated]]));
+      const supplementalFlags=ownSide?{deck:flags(deck)}:{hand:flags(hand),deck:flags(deck)};
+      return {...(ownSide?{}:{hand:hand.map(x=>x.id)}),deck:deck.map(x=>x.id),prizes,supplementalFlags};}
     function energyTail(types,n){return Array.from({length:n},()=>types[Math.floor(random()*types.length)]);}
     const b=o.sides[own],e=o.sides[enemy],q={};q[own]={...zones(ours,true),energyTail:energyTail(b.energyTypes,b.energySupplyCount-b.energyPreview.length)};
     // Opponent Zone choices are explicit prior assumptions, not observations.
@@ -432,7 +457,8 @@
     if(!Number.isInteger(count)||count<1||count>16)fail('hypothesis count must be 1–16');
     const who=o.viewer==='player'?'opponent':'player',b=o.sides[who],k=o.knowledge?.sides[who];
     const hand=Object.entries(k?.knownHand||{}).flatMap(([id,n])=>Array(n).fill(id)),top=k?.topDeck||[],evidence=[...physicalEvidence(o,who),...hand.filter(nonBasic),...top.filter(nonBasic)];
-    if(evidence.length+b.handCount-hand.length+b.deckCount-top.length+b.prizes.filter(x=>x===null).length!==30)fail('unsupported physical counts');
+    const surplus=evidence.length+b.handCount-hand.length+b.deckCount-top.length+b.prizes.filter(x=>x===null).length-30;
+    if(surplus>b.handCount-hand.length+b.deckCount-top.length||!supplementalPool(o,who,surplus,[...hand,...top]))fail('unsupported physical counts');
     const classic=data.CLASSIC,known=evidence.map(id=>classic.cardById(id));
     if(known.some(c=>!c||!c.battleEnabled||c.deckEligible===false||c.basicEnergy))fail('ineligible evidence');
     const code=Object.fromEntries(Object.entries(classic.ENERGY_CODE).map(([t,c])=>[c,t]));

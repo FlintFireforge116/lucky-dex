@@ -1,0 +1,29 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',core=require(A+'tcgp-battle-core'),data=require(A+'tcgp-battle-data'),p=require(A+'tcgp-battle-planning');
+const base=[...data.CLASSIC.CLASSIC30_LOANER_DECK],fresh=(who='opponent')=>core.createBattle({format:'classic',playerDeck:base,opponentDeck:base,seed:120,firstSide:who});
+const prior={ownDeck:base,opponentHypotheses:[{deck:base,energyTypes:['Fire','Fighting']}]};
+const basic=id=>data.cardById(id)?.basicEnergy;
+const event=(side,id='neo1-111',generated=true,count=1)=>({audience:'public',side,kind:'supplementalEnergy',cardId:id,zoneGenerated:generated,count});
+function physical(b){return [...b.hand,...b.deck,...b.prizes,...b.discard,...b.lostZone].map(r=>r.cardId).concat(...[b.active,...b.bench].filter(Boolean).map(s=>[...s.stack,...[...s.specialEnergy,s.tool,...s.extraTools,...s.temporaryTrainers].filter(Boolean).map(r=>r.cardId)])).filter(id=>!basic(id)).sort();}
+function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok(a,JSON.stringify(core.legalActions(s,side)));core.applyAction(s,side,a);}
+function setupTrainer(id,seed=2){const s=fresh('player'),b=s.sides.player;s.rngState=seed;b.turnCount=4;s.turnNumber=8;b.hand=[{uid:'public-trainer',cardId:id}];b.deck=[];b.energySupply=['Water','Water','Water'];b.energyDiscard={Water:2};return {s,b};}
+for(const [id,kind,count] of [['swsh2-156',true,2],['SNAPFOUNJA-075',true,3],['ex8-86',false,2]])test('committed public '+id+' materialization reaches both observers without UIDs or hidden order',()=>{
+ const {s,b}=setupTrainer(id);const player=p.trackBattle(s,'player'),opponent=p.trackBattle(s,'opponent');
+ // Legal previews do not emit any evidence; the seed produces three heads.
+ core.legalActions(s,'player');assert.equal(player.snapshot().sides.player.supplementalEnergy,undefined);
+ act(s,'player',a=>a.type==='trainer'&&a.cardId===id);
+ for(let i=0;i<8&&s.phase==='effectChoice';i++)act(s,s.choiceSide,a=>a.type==='effectChoice'&&!a.choiceSkip);
+ assert.equal(s.phase,'battle');const actual=[...b.hand,...b.deck].filter(r=>basic(r.cardId));assert.equal(actual.length,count);assert.ok(actual.every(r=>r.zoneGenerated===kind));
+ const want={['neo1-111|'+(kind?'1':'0')]:count};for(const h of [player,opponent]){const k=h.snapshot();assert.deepEqual(k.sides.player.supplementalEnergy,want);assert.equal(k.sides.opponent.supplementalEnergy,undefined);assert.ok(!JSON.stringify(k).includes('public-trainer'));}
+});
+test('tails and skipped searches do not mint public evidence',()=>{for(const skip of [false,true]){const {s}=setupTrainer('swsh2-156',10000),h=p.trackBattle(s,'opponent');act(s,'player',a=>a.type==='trainer');for(let i=0;i<8&&s.phase==='effectChoice';i++){if(skip)act(s,s.choiceSide,a=>a.type==='effectChoice'&&a.choiceSkip);else act(s,s.choiceSide,a=>a.type==='effectChoice'&&!a.choiceSkip);}const k=h.snapshot().sides.player;const n=s.sides.player.hand.filter(r=>basic(r.cardId)).length;assert.equal(k.supplementalEnergy?.['neo1-111|1']||0,n);if(skip)assert.equal(n,0);}});
+for(const who of ['player','opponent'])test('public bounds sample unknown '+who+' Energy without private reads, preserve original 30 and distinguish flags',()=>{
+ const s=fresh(),b=s.sides[who];b.deck.push({uid:'secret-a',cardId:'neo1-111',zoneGenerated:true},{uid:'secret-b',cardId:'neo1-107',zoneGenerated:false});const k=p.createKnowledge(p.observe(s));k.accept(event(who));k.accept(event(who,'neo1-107',false));const o=p.observe(s,'opponent',k);
+ const trap=r=>new Proxy(r,{get(){throw Error('hidden read')}});b.deck=b.deck.reverse().map(trap);if(who==='player')b.hand=b.hand.reverse().map(trap);assert.deepEqual(o,p.observe(s,'opponent',k));
+ assert.ok(p.publicHypotheses(o,42).length);const q=p.sampleScenario(o,prior,42),x=p.simulate(o,q,43).scenarioSnapshot(),r=x.sides[who],extra=[...r.hand,...r.deck].filter(y=>basic(y.cardId));
+ assert.deepEqual(physical(r),[...base].sort());assert.equal(extra.length,2);assert.equal(extra.find(y=>y.cardId==='neo1-111').zoneGenerated,true);assert.equal(extra.find(y=>y.cardId==='neo1-107').zoneGenerated,false);assert.ok(r.prizes.every(y=>!basic(y.cardId)));assert.ok(!JSON.stringify(q).includes('secret-'));assert.deepEqual(q,p.sampleScenario(o,prior,42));
+});
+test('unobserved surplus above the public bound or a physical deficit still rejects',()=>{const s=fresh(),b=s.sides.player;b.deck.push({cardId:'neo1-111'},{cardId:'neo1-111'});const k=p.createKnowledge(p.observe(s));k.accept(event('player'));const o=p.observe(s,'opponent',k);assert.throws(()=>p.publicHypotheses(o,42),/physical counts/);assert.throws(()=>p.sampleScenario(o,prior,42),/no opponent hypothesis/);b.deck.splice(-3);assert.throws(()=>p.sampleScenario(p.observe(s),prior,42),/no opponent hypothesis/);});
+test('public event validation rejects nonbasic, private audience, missing flag, and oversized counts',()=>{const k=p.createKnowledge(p.observe(fresh()));for(const e of [event('player','base1-60'),{...event('player'),audience:'opponent'}, {...event('player'),zoneGenerated:undefined},event('player','neo1-111',true,241)])assert.throws(()=>k.accept(e));assert.equal(k.snapshot().sides.player.supplementalEnergy,undefined);});
+test('known hidden copies consume the public bound instead of being counted twice',()=>{const s=fresh(),b=s.sides.player;b.deck.unshift({uid:'one',cardId:'neo1-111'},{uid:'two',cardId:'neo1-111'});const k=p.createKnowledge(p.observe(s));k.accept(event('player'));k.accept({audience:'opponent',side:'player',kind:'revealTop',cards:['neo1-111']});assert.throws(()=>p.sampleScenario(p.observe(s,'opponent',k),prior,42),/no opponent hypothesis/);k.accept(event('player'));const q=p.sampleScenario(p.observe(s,'opponent',k),prior,42);assert.equal(q.player.deck[0],'neo1-111');assert.equal([...q.player.deck,...q.player.hand].filter(basic).length,2);});

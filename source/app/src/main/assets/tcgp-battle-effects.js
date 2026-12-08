@@ -3799,6 +3799,7 @@
         // zoneGenerated cards otherwise bypass the one-per-turn restriction.
         const returned=isBasic?(ref?{...ref,zoneGenerated:false}:{uid:`ex8-energy-recovery-${turn}-${ctx.state.rngState}-${us.deck.length}`,cardId:neoBasicIds[type],zoneGenerated:false}):ref;
         us.deck.push(returned);
+        if(isBasic&&!ref)ctx.publicSupplement?.(us,returned.cardId,false,1);
         shuffle(us);
       }
       ctx.state.log.push({type:'ex8EnergyRecovery',side:ctx.side,source:entry.source,energyType:type,destination:mode,cardId:ref?.cardId||null});
@@ -27675,7 +27676,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
             const type=ctx.action?.effectEnergyType;
             if(typeof type==='string'&&eligibleLedger().some(x=>x.type===type)){
               if(!effectTakeDiscardEnergy(ctx,ss,type))break;
-              neoRecoveredEnergyToHand(ctx,ss,type,1);
+              neoRecoveredEnergyToHand(ctx,ss,type,1);ctx.publicSupplement?.(ss,neoBasicIds[type],true,1);
               log({type:'recoverDiscardEnergy',energyType:type,source:'ledger'});
               recovered=true;
             }else{
@@ -27692,14 +27693,14 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         }
         if((effect.source||'deck')==='deck'&&effect.zoneTypes){
           if(ctx.resolvingChoice){const type=effect.zoneTypes[Number(ctx.action?.choiceOption)];if(type&&ss.hand.length<Number(ss.handLimit||10)){
-            neoEnergyToHand(ctx,ss,type,1);
+            const gained=neoEnergyToHand(ctx,ss,type,1);if(gained)ctx.publicSupplement?.(ss,neoBasicIds[type],true,gained);
             const left=Number(effect.remaining||effect.amount||1)-1;
             if(left>0)applyEffect({...effect,zoneTypes:null,remaining:left},{...ctx,resolvingChoice:false});else if(effect.optional)ctx.shuffle?.(ctx.state,ss.deck);}}
           return;
         }
         if((effect.source||'deck')==='deck'&&effect.chooseEnergySource){
           if(ctx.resolvingChoice){if(Number(ctx.action?.choiceOption)===0)applyEffect({...effect,chooseEnergySource:false,forcePhysical:true},{...ctx,resolvingChoice:false});
-            else {const type=effect.chooseEnergySource[Number(ctx.action?.choiceOption)-1];if(type){neoEnergyToHand(ctx,ss,type,1);
+            else {const type=effect.chooseEnergySource[Number(ctx.action?.choiceOption)-1];if(type){const gained=neoEnergyToHand(ctx,ss,type,1);if(gained)ctx.publicSupplement?.(ss,neoBasicIds[type],true,gained);
               const left=Number(effect.remaining||effect.amount||1)-1;
               if(left>0)applyEffect({...effect,chooseEnergySource:false,remaining:left},{...ctx,resolvingChoice:false});else if(effect.optional)ctx.shuffle?.(ctx.state,ss.deck);}}}
           return;
