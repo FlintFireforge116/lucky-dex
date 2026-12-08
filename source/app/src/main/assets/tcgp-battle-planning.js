@@ -77,7 +77,7 @@
   }
   function publicModifiers(raw,refs){
     return list(raw).map(m=>{
-      keys(m,['type','stat','amount','scope','duration','ownerSide','sourceSide','sourceUid','targetUid','fromAttack','filter','startsTurn','expiresTurn'],'modifier');
+      keys(m,['type','stat','amount','scope','duration','ownerSide','sourceSide','sourceUid','targetUid','fromAttack','filter','startsTurn','expiresTurn','neoTrainerModifier'],'modifier');
       if(m.type!=='modifier'||!['damageReduction','attackDamage'].includes(m.stat)||!Number.isSafeInteger(m.amount)||Math.abs(m.amount)>10000)fail('unsupported modifier stat');
       if(!Number.isSafeInteger(m.expiresTurn)||m.expiresTurn<0||m.duration!==undefined&&!['turn','opponentTurn','nextOwnTurn'].includes(m.duration))fail('unsupported modifier duration');
       if(m.scope!==undefined&&!['self','team','both','active','opponentActive'].includes(m.scope))fail('unsupported modifier scope');
@@ -85,6 +85,8 @@
       const out={type:m.type,stat:m.stat,amount:m.amount,ownerSide:sideOf(m.ownerSide),sourceSide:sideOf(m.sourceSide),expiresTurn:m.expiresTurn};
       for(const k of ['scope','duration'])if(m[k]!==undefined)out[k]=m[k];
       if(m.fromAttack!==undefined)out.fromAttack=bool(m.fromAttack);
+      // A public, resolved Trainer source is needed for Legendary Body immunity.
+      if(m.neoTrainerModifier!==undefined){const id=card(m.neoTrainerModifier),c=data.cardById(id),e=c.effect;if(m.fromAttack!==false||c.kind!=='trainer'||c.trainerType==='Stadium'||e?.type!=='modifier'||['stat','amount','scope','duration'].some(k=>e[k]!==m[k]))fail('unsupported Trainer modifier source');out.neoTrainerModifier=id;}
       if(m.filter!==undefined)out.filter={};
       if(m.startsTurn!==undefined)out.startsTurn=m.startsTurn===null?null:num(m.startsTurn);
       for(const [key,who] of [['sourceUid',out.sourceSide],['targetUid',out.ownerSide]]){
@@ -216,7 +218,7 @@
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
-    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide','wpChainQueue'],'battle');
+    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide','wpChainQueue','sm10GXAttack'],'battle');
     // Evolution initializes this queue even if no eligible Eevee exists.
     // Nonempty queues represent pending effects and remain unsupported.
     if(state.wpChainQueue!==undefined&&list(state.wpChainQueue).length)fail('unsupported pending Chain Reaction');
@@ -245,6 +247,9 @@
       observation.sides[who]=o;
     }
     if(state.snap99AttackSerial!==undefined)observation.snap99AttackSerial=num(state.snap99AttackSerial);
+    // Force Guard only consults a GX declaration during that exact turn.
+    // Expired markers have no effect and cannot become current again.
+    if(state.sm10GXAttack!==undefined){const r=state.sm10GXAttack;keys(r,['side','uid','turn'],'GX attack marker');const t=num(r.turn),who=sideOf(r.side);if(t>observation.turnNumber)fail('future GX attack marker');if(t===observation.turnNumber){const found=refs[who].find(x=>x.live===r.uid);if(!found||who!==viewer)fail('unsupported current GX attack reference');observation.sm10GXAttack={side:who,uid:found.public,turn:t};}}
     for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);raw.bench.forEach((slot,i)=>projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber));}
     observation.modifiers=publicModifiers(state.modifiers||[],Object.fromEntries(SIDES.map(w=>[w,refs[w].filter(r=>!r.departed)])));
     if(state.delayedEffects!==undefined)observation.delayedEffects=publicDelayed(state.delayedEffects,refs,observation.turnNumber);
@@ -354,6 +359,7 @@
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     keys(scenario,SIDES,'scenario');const state={schema:1,format:'classic',rules:{...RULES},rngState:seed,phase:'battle',winner:null,reason:null,setupSide:null,firstSide:observation.firstSide,activeSide:observation.activeSide,turnNumber:observation.turnNumber,log:[],stadium:clone(observation.stadium),modifiers:clone(observation.modifiers),sides:{}};
     if(observation.snap99AttackSerial!==undefined)state.snap99AttackSerial=observation.snap99AttackSerial;
+    if(observation.sm10GXAttack!==undefined)state.sm10GXAttack=clone(observation.sm10GXAttack);
     if(observation.delayedEffects!==undefined)state.delayedEffects=clone(observation.delayedEffects);
     for(const who of SIDES){const o=observation.sides[who],q=scenario[who],own=who===observation.viewer;keys(q,own?['deck','prizes','energyTail','supplementalFlags']:['deck','hand','prizes','energyTypes','energyType','energySupply','supplementalFlags'],'scenario side');const prefix='hyp-'+who,flagsByZone=q.supplementalFlags||{};keys(flagsByZone,own?['deck']:['hand','deck'],'supplemental flags');
       const refs=(xs,z)=>{const flags=flagsByZone[z]||{};for(const [i,v] of Object.entries(flags)){if(!/^(0|[1-9]\d*)$/.test(i)||Number(i)>=xs.length||!data.cardById(xs[Number(i)])?.basicEnergy||typeof v!=='boolean')fail('invalid supplemental flag');}return xs.map((id,i)=>({uid:prefix+'-'+z+'-'+i,cardId:id,...(Object.hasOwn(flags,i)?{zoneGenerated:flags[i]}:{})}));};
@@ -1093,6 +1099,12 @@
     // Only the already-audited Stadium action, with its exact public descriptor.
     if(a.type==='stadiumAction'&&(a.cardId!=='sv4pt5-81'||Object.keys(a).some(k=>!['type','cardId'].includes(k))))return null;
     const allowed=['type','target','benchIndex','handIndex','cardId','attackIndex','attackCardId'];
+    // Mawile Wonder Bomb and Twin Grapple choose a public Basic Energy type.
+    // Special Energy UID selections must not cross the live boundary.
+    if(a.type==='attack'&&a.effectEnergyType!==undefined){
+      const id=a.attackCardId||a.cardId;if(a.cardId!==id||!((id==='xyp-XY103'&&a.attackIndex===1)||(id==='xyp-XY104'&&a.attackIndex===0))||!TYPES.includes(a.effectEnergyType))return null;
+      allowed.push('effectEnergyType');
+    }
     if(a.type==='ability'){
       const c=data.cardById(a.cardId),abilities=(c?.abilities?.length?c.abilities:Array.isArray(c?.ability)?c.ability:[c?.ability]).filter(Boolean);
       const index=n=>Number.isSafeInteger(n)&&n>=0;

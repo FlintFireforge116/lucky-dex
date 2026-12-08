@@ -1,8 +1,8 @@
 LUCKYDEX — MASTER PROJECT RULES AND DEVELOPMENT CONTRACT
 =========================================================
-Document version: 2.93
+Document version: 2.94
 Active roadmap updated: 8 December 2026
-Current source baseline: v0.69.1151 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment, expanded public observation, bounded public supplemental Energy hypotheses, fixed Trainer modes and broader seeded benchmark tooling). Production tactics unchanged; latest CI/device status must be checked.
+Current source baseline: v0.69.1152 (Phase 2 opt-in Test Lab tactical planning; incremental search, tactical ordering, risk-aware Energy investment, expanded public observation, bounded public supplemental Energy hypotheses, fixed Trainer modes, broader seeded benchmark tooling, audited finite Trainer modifiers, GX marker lifetime and Mawile Basic Energy attack roots). Production tactics unchanged; latest CI/device status must be checked.
 Recommended repository location: ~/lucky-dex/source/docs/LUCKYDEX_MASTER_RULES.txt
 Project: LuckyDex — Android application/PWA, managed with Termux and GitHub
 
