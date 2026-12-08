@@ -317,8 +317,11 @@
       if(state.phase!=='promote'||actor()===observer||state.activeSide!==observer||state.turnNumber!==start||state.pendingAfterPromotion!=='endTurn'||state.promotionQueue?.length||state.pendingPrizeClaims?.length)return null;
       return projectedScore(observer);
     }
+    function replyPromotionPending(){
+      return state.phase==='promote'&&actor()===observer&&state.activeSide!==observer&&state.turnNumber===start+1&&state.pendingAfterPromotion==='endTurn'&&!state.promotionQueue?.length&&!state.pendingPrizeClaims?.length;
+    }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state),promotionBoundary,fork:()=>simulationSession(clone(state),observer,start,steps)});
+    return Object.freeze({options,step,summary,evaluate,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,fork:()=>simulationSession(clone(state),observer,start,steps)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -440,6 +443,91 @@
     const report=x=>({action:x.path[0],mean:x.mean,min:x.min,max:x.max,wins:x.wins,losses:x.losses,steps:x.path.length,samples:worlds.length});
     return freeze({status:best?'complete':'no-complete-plan',viewer:o.viewer,horizon:1,initialScore,best:best?{...report(best),improvement:best.mean-initialScore}:null,candidates:[...rootReports.values()].sort(order).map(report),stats:{expanded,invalid,blocked,duplicates,pruned,finished,budgetCut,nodeBudget:budget,beamWidth:width,maxActions:depth},approximate:true,offlineOnly:true});
   }
+  // Offline two-turn adversarial beam search. First retain diverse complete
+  // own-turn lines, then independently search the opponent's minimizing reply
+  // to each. Actions are shared across unfinished worlds, not chosen using
+  // hypothetical private knowledge. This is a conservative open-loop model,
+  // not a full information-set game tree or a calibrated opponent policy.
+  function planTwoTurns(o,worlds,config={}){
+    if(!issued.has(o))fail('requires an issued observation');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines'],'two-turn search config');
+    const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
+    const width=bounded(config.beamWidth??5,1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??512,4,4096,'node budget'),lineLimit=bounded(config.maxLines??8,1,16,'own line limit');
+    list(worlds);if(worlds.length<2||worlds.length>16||budget<2*worlds.length)fail('requires 2–16 worlds and a two-turn sample budget');
+    const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
+    const key=a=>JSON.stringify(canonical(a)),enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
+    const roots=worlds.map(w=>{keys(w,['scenario','seed'],'two-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate().score,done:false};});
+    const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
+    const initialScore=aggregate(roots).mean,stats={expanded:0,ownExpanded:0,replyExpanded:0,invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,ownLines:0,replyLines:0,incompleteReplies:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
+    const rank=(a,b)=>b.mean-a.mean||b.min-a.min||a.path.length-b.path.length;
+    const reverse=(a,b)=>a.mean-b.mean||a.min-b.min||a.path.length-b.path.length;
+    const position=ws=>JSON.stringify(ws.map(w=>{const s=w.sim.scenarioSnapshot();delete s.log;return [w.done,s];}));
+    const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
+    // No synthetic action is exported except the first own legal action.
+    function search(start,reply,allowance){
+      const actor=reply?enemy:o.viewer,sort=reply?reverse:rank,complete=[],seen=new Set([position(start)]);
+      let used=0,frontier=[{ws:start,path:[],...aggregate(start)}];
+      if(start.every(w=>w.done))return {complete:frontier,used};
+      outer:for(let level=0;level<depth&&frontier.length;level++){
+        const next=[];
+        for(const node of frontier){
+          const active=node.ws.filter(w=>!w.done);if(!active.length)continue;
+          // At the end of their reply, our own mandatory replacement is our
+          // decision, not theirs. Use a public, conservative HP-based policy.
+          const ownPromotion=reply&&active.every(w=>w.sim.replyPromotionPending());
+          if(!ownPromotion&&active.some(w=>w.sim.summary().actor!==actor)){stats.blocked++;continue;}
+          let menus;try{menus=active.map(w=>{const m=new Map();for(const [i,a] of w.sim.options().entries()){const k=key(a);m.set(k,m.has(k)?null:{a,i});}return m;});}catch(_){stats.invalid++;continue;}
+          let common=[...menus[0]].filter(([k,v])=>v&&menus.every(m=>m.get(k))).sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
+          if(ownPromotion){
+            const hp=a=>active.reduce((n,w)=>{const p=w.sim.scenarioSnapshot().sides[o.viewer].bench.find(p=>p.benchSlot===a.benchIndex);return n+(p?Math.max(0,(data.cardById(p.cardId)?.hp||0)-p.damage):0);},0);
+            common=common.filter(([,v])=>v.a.type==='promote').sort((a,b)=>hp(b[1].a)-hp(a[1].a)||a[0].localeCompare(b[0])).slice(0,1);
+          }
+          if(!common.length){stats.blocked++;continue;}
+          for(const [k,{a}] of common){
+            if(used+active.length>allowance){stats.budgetCut=true;break outer;}
+            let j=0,failed=false;const ws=[];
+            for(const w of node.ws){
+              if(w.done){ws.push(w);continue;}
+              const pick=menus[j++].get(k);used++;stats.expanded++;stats[reply?'replyExpanded':'ownExpanded']++;
+              try{
+                const sim=w.sim.fork(),after=sim.step(pick.i);
+                if(after.phase==='finished'){ws.push({sim,score:sim.evaluate().score,done:true});continue;}
+                if(after.phase==='battle'&&after.completedTurns>=(reply?2:1)){ws.push({sim,score:sim.evaluate().score,done:true});continue;}
+                // Opponent's promotion after our KO belongs to their reply.
+                // Do not choose it on their behalf during our maximizing stage.
+                if(!reply&&after.phase==='promote'&&after.actor===enemy&&after.completedTurns===0){const b=sim.promotionBoundary();if(b){ws.push({sim,score:b.score,done:true});continue;}}
+                if((after.actor!==actor&&!(reply&&sim.replyPromotionPending()))||after.completedTurns>(reply?1:0)){stats.blocked++;failed=true;break;}
+                ws.push({sim,score:after.phase==='battle'?sim.evaluate().score:w.score,done:false});
+              }catch(_){stats.invalid++;failed=true;break;}
+            }
+            if(failed)continue;
+            const candidate={ws,path:[...node.path,a],...aggregate(ws)};
+            const signature=position(ws);if(seen.has(signature)){stats.duplicates++;continue;}seen.add(signature);
+            if(ws.every(w=>w.done)){complete.push(candidate);continue;}
+            next.push(candidate);
+          }
+        }
+        next.sort(sort);stats.pruned+=Math.max(0,next.length-width);frontier=next.slice(0,width);
+      }
+      return {complete:complete.sort(sort),used};
+    }
+    const own=search(roots,false,Math.max(worlds.length,Math.floor(budget*0.4)));
+    // Keep one line per distinct first action before filling remaining slots.
+    const lines=[],seenRoots=new Set();for(const c of own.complete){const k=key(c.path[0]);if(!seenRoots.has(k)&&lines.length<lineLimit){seenRoots.add(k);lines.push(c);}}
+    for(const c of own.complete)if(lines.length<lineLimit&&!lines.includes(c))lines.push(c);
+    stats.ownLines=lines.length;const evaluated=[];
+    for(const [i,c] of lines.entries()){
+      const start=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished'}));
+      const allowance=Math.floor((budget-stats.expanded)/(lines.length-i));
+      const reply=search(start,true,allowance),worst=reply.complete[0];
+      if(!worst){stats.incompleteReplies++;continue;}
+      stats.replyLines+=reply.complete.length;
+      evaluated.push({action:c.path[0],ownMean:c.mean,mean:worst.mean,min:worst.min,max:worst.max,wins:worst.wins,losses:worst.losses,ownSteps:c.path.length,replySteps:worst.path.length,samples:worlds.length,achievedTurns:Math.min(...worst.ws.map(w=>w.sim.summary().completedTurns)),terminalWorlds:worst.ws.filter(w=>w.sim.summary().phase==='finished').length});
+    }
+    const reports=new Map();for(const c of evaluated){const k=key(c.action),old=reports.get(k);if(!old||c.mean>old.mean||c.mean===old.mean&&c.min>old.min)reports.set(k,c);}
+    const candidates=[...reports.values()].sort((a,b)=>b.mean-a.mean||b.min-a.min||a.ownSteps-b.ownSteps);
+    return freeze({status:candidates.length?'complete':'no-complete-plan',viewer:o.viewer,horizon:2,initialScore,best:candidates[0]||null,candidates,stats,approximate:true,offlineOnly:true});
+  }
   // Shadow diagnostics are deliberately unable to return a playable action.
   // The adapter only compares stable, explicitly classified root-action fields.
   // UIDs, targets requiring private identities, and unresolved choice menus
@@ -509,5 +597,5 @@
     }
     return Object.freeze({choose,summary:()=>freeze({...stats})});
   }
-  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn});
+  return Object.freeze({createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns});
 });
