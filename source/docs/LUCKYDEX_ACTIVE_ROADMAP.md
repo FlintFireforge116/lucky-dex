@@ -506,3 +506,6 @@ Route Supreme Victors Flame Ball, Moving Fire, Call for Power, Plunge, Baton Pas
 
 ### v0.69.1214 follow-up L — Modern and remaining XY Energy movement
 Route Eerie Tentacles, Rushing Water, Zinnia’s Trust, Croconaw Plunge, Arcanine Burning Road and Precious Ribbon through shared Energy movement helpers. Preserve temporary Basic conversions, enforce moved Special recipient restrictions and maintain healing and switch sequencing. 34/34 focused new tests (10/34 before); next: remaining older direct movement paths, then attachment triggers and manual retreat selection. Full APK and release manifest not validated.
+
+### v0.69.1214 follow-up M — Legacy Energy movement
+Route Xatu Energy Cycle and Energy Warp, Florges V Energy Transfer, Scramble Switch and Porygon-Z Plasma Transfer through shared movement helpers. Preserve conversion identity and remove false attachment triggers. Prankish retains deck-top return and clears consumed Basic conversion. 28/28 focused tests (10/28 before). Remaining direct movement paths and generic distributeEnergy require further audit. Full APK and release manifest not validated.
