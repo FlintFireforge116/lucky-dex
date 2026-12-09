@@ -7374,7 +7374,8 @@
       if(ctx.resolvingChoice){if(choice.choiceSkip)return;const ent=list[Number(choice.choiceOption)];if(recover(ent,mode,target)&&remaining>1)ex10Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});return;}
       if(list.length)pick('option',{options:list.map(x=>'Recover '+x.label),effect:{...e,remaining}});
     };
-    function removeEnergyMove(from,to,type){if(!from||!to||from===to)return false;const unit=neoBasicUnits(ctx.state,from,ctx.cardById).find(u=>u.type===type);if(!neoConsumeBasicUnit(ctx.state,from,unit,to))return false;ctx.onEnergyAttached?.(to,type,1);return true;}
+    function moveTypes(slot){return [...new Set(neoBasicUnits(ctx.state,slot,ctx.cardById).map(u=>u.type))];}
+    function removeEnergyMove(from,to,type){if(!from||!to||from===to)return false;const unit=neoBasicUnits(ctx.state,from,ctx.cardById).find(u=>u.type===type);return neoConsumeBasicUnit(ctx.state,from,unit,to);}
     function ex10Power(n){
       const id=Number(n),self=a;
       const step=(stage,extra={})=>({...e,step:stage,...extra});
@@ -7383,7 +7384,7 @@
       if(id===1){ // Ampharos: unlimited moves of real Basic Energy from a Bench Pokémon to active.
         if(!us.active)return;
         const srcs=us.bench.filter(p=>Object.values(p.energy||{}).some(n=>Number(n)>0));
-        if(e.step==='type'){const src=ownBoard.find(p=>p.uid===e.sourceUid),types=Object.keys(src?.energy||{}).filter(t=>Number(src.energy[t])>0);
+        if(e.step==='type'){const src=ownBoard.find(p=>p.uid===e.sourceUid),types=moveTypes(src);
           if(ctx.resolvingChoice){const type=types[Number(choice.choiceOption)];if(type&&src&&us.active&&src!==us.active&&removeEnergyMove(src,us.active,type))ctx.state.log.push({type:'energyMove',side:ctx.side,source:src.cardId,target:us.active.cardId,energyType:type});return;}
           if(types.length)pick('option',{effect:e,options:types.map(t=>'Move '+t+' Energy to Active'),optional:false});return;
         }
@@ -7493,7 +7494,7 @@
       if(id===104){ // Ho-Oh ex Golden Wing: before KO move up to 2 attached Energy to own Pokémon.
         const src=ctx.eventData?.source;if(!e.step&&(!src?.attack||src.side!==ctx.foeSide))return;
         const remaining=Math.min(2,Number(e.remaining??2));if(!remaining)return;
-        const energy=[...Object.entries(a.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({type,kind:'basic',label:type+' Energy'})),
+        const energy=[...moveTypes(a).map(type=>({type,kind:'basic',label:type+' Energy'})),
           ...(a.specialEnergy||[]).map(ref=>({ref,kind:'special',label:card(ref)?.name||ref.cardId}))];
         const valid=ownBoard.filter(p=>p!==a);if(!valid.length||!energy.length)return;
         if(e.step==='target'){if(ctx.resolvingChoice){const p=selected(us);if(p&&valid.includes(p))ex10Rule(step('energy',{targetUid:p.uid,remaining}),{...ctx,resolvingChoice:false});return;}
@@ -7501,7 +7502,7 @@
         if(e.step==='energy'){
           const p=ownBoard.find(p=>p.uid===e.targetUid);if(ctx.resolvingChoice){const item=energy[Number(choice.choiceOption)];if(!item||!p)return;
             if(item.kind==='basic')removeEnergyMove(a,p,item.type);
-            else {const idx=a.specialEnergy.findIndex(r=>r.uid===item.ref.uid);if(idx>=0)p.specialEnergy.push(...a.specialEnergy.splice(idx,1));}
+            else movePhysicalSpecial(ctx.state,ctx.cardById,a,p,item.ref.uid);
             if(remaining>1)ex10Rule({...e,step:'target',remaining:remaining-1},{...ctx,resolvingChoice:false});return;}
           pick('option',{options:energy.map(item=>'Move '+item.label+' to '+card(p)?.name),effect:e,optional:true});return;
         }
@@ -7575,7 +7576,7 @@
           if(sources.length)pokemon(us,{excludeUids:ownBoard.filter(p=>!sources.includes(p)).map(p=>p.uid),effect:{...e,step:'source'},optional:false});return;}
         if(e.step==='source'&&ctx.resolvingChoice){const src=selected(us);if(src&&Object.values(src.energy||{}).some(n=>Number(n)>0))ex10Rule({...e,step:'type',sourceUid:src.uid},{...ctx,resolvingChoice:false});return;}
         if(e.step==='type'){
-          const src=ownBoard.find(p=>p.uid===e.sourceUid),types=Object.keys(src?.energy||{}).filter(t=>Number(src.energy[t])>0);
+          const src=ownBoard.find(p=>p.uid===e.sourceUid),types=moveTypes(src);
           if(ctx.resolvingChoice){const type=types[Number(choice.choiceOption)];if(type)ex10Rule({...e,step:'destination',energyType:type},{...ctx,resolvingChoice:false});return;}
           if(types.length)pick('option',{options:types.map(t=>'Move '+t+' Energy'),effect:e,optional:false});return;
         }
@@ -7644,14 +7645,14 @@
           originSide:ctx.side,sourceUid:a.uid,targetUid:d.uid,effect:{type:'neoRule',rule:'ex10:delayed:6'}});return;
       }
       case '6:1': { // Pop: put seven counters on Forretress then distribute its Energy to Bench.
-        if(!us.bench.length)return;const energy=[...Object.entries(a.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({kind:'basic',type,label:type+' Energy'})),
+        if(!us.bench.length)return;const energy=[...moveTypes(a).map(type=>({kind:'basic',type,label:type+' Energy'})),
           ...(a.specialEnergy||[]).map(ref=>({kind:'special',ref,label:card(ref)?.name||ref.cardId}))];
         if(!e.step){a.damage=Number(a.damage||0)+70;ex10Rule({...e,step:'target'},{...ctx,resolvingChoice:false});return;}
         if(e.step==='target'){if(ctx.resolvingChoice){const dest=selected(us);if(dest&&us.bench.includes(dest))ex10Rule({...e,step:'energy',destinationUid:dest.uid},{...ctx,resolvingChoice:false});return;}
           if(energy.length)pokemon(us,{includeActive:false,effect:e,optional:false});return;}
         if(e.step==='energy'){const dest=us.bench.find(p=>p.uid===e.destinationUid);if(!dest)return;
           if(ctx.resolvingChoice){const x=energy[Number(choice.choiceOption)];if(!x)return;
-            if(x.kind==='basic')removeEnergyMove(a,dest,x.type);else{const idx=a.specialEnergy.findIndex(r=>r.uid===x.ref.uid);if(idx>=0)dest.specialEnergy.push(...a.specialEnergy.splice(idx,1));}
+            if(x.kind==='basic')removeEnergyMove(a,dest,x.type);else movePhysicalSpecial(ctx.state,ctx.cardById,a,dest,x.ref.uid);
             ex10Rule({...e,step:'target'},{...ctx,resolvingChoice:false});return;}
           if(energy.length)pick('option',{options:energy.map(x=>'Move '+x.label+' to '+card(dest)?.name),effect:e,optional:false});return;
         }
@@ -7773,7 +7774,7 @@
         if(!e.step){const valid=foeBoard.filter(p=>Object.values(p.energy||{}).some(n=>Number(n)>0)&&p!==d);
           if(ctx.resolvingChoice){const src=selected(foe);if(src&&valid.includes(src))ex10Rule({...e,step:'energy',sourceUid:src.uid},{...ctx,resolvingChoice:false});return;}
           if(valid.length)pokemon(foe,{excludeUids:foeBoard.filter(p=>!valid.includes(p)).map(p=>p.uid),effect:e});return;}
-        const src=foeBoard.find(p=>p.uid===e.sourceUid),types=Object.keys(src?.energy||{}).filter(t=>Number(src.energy[t])>0);
+        const src=foeBoard.find(p=>p.uid===e.sourceUid),types=moveTypes(src);
         if(ctx.resolvingChoice){const type=types[Number(choice.choiceOption)];if(type&&removeEnergyMove(src,d,type)&&remaining>1)ex10Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});return;}
         if(types.length)pick('option',{options:types.map(t=>'Move '+t+' Energy to Defending Pokémon'),effect:e,optional:true});return;}
       case '?:0':{ // Unown ?: choose private hand card then opponent guesses category.
@@ -28587,18 +28588,25 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         });};
         if(ctx.resolvingChoice&&(ctx.action?.choiceTarget==='active'||ctx.action?.choiceTarget==='bench')){
           const selectedSlot=targets(effect.target,ctx).find(s=>eligibleTargets(exclusions()).some(x=>x.uid===s?.uid));if(!selectedSlot)break;
-          const unit=queue.shift(),type=typeof unit==='string'?unit:null;
-          if(unit&&typeof unit==='object'&&unit.specialUid){
-            if(!movePhysicalSpecial(ctx.state,ctx.cardById,sourceSlot,selectedSlot,unit.specialUid))break;
-          }else{
-            if(effect.source==='self'){const basic=neoBasicUnits(ctx.state,sourceSlot,ctx.cardById).find(u=>u.type===type);
-              if(!neoConsumeBasicUnit(ctx.state,sourceSlot,basic,selectedSlot))break;
-            }else if(neoSupplyTake(ctx,own(ctx),type,1)){
-              // A tails is still one requested Basic Energy search. Advance
-              // to the next requested Energy rather than aborting the effect.
-              selectedSlot.energy[type]=Number(selectedSlot.energy[type]||0)+1;ctx.onEnergyAttached?.(selectedSlot,type,1);
+          // Random self-distribution (Pocket Regice Reflect Energy) chooses ONE recipient.
+          // All selected random units move to that Pokémon in this resolution.
+          const oneRecipient=effect.source==='self'&&effect.random&&!effect.distinctTargets;
+          let failed=false;
+          do{
+            const unit=queue.shift(),type=typeof unit==='string'?unit:null;
+            if(unit&&typeof unit==='object'&&unit.specialUid){
+              if(!movePhysicalSpecial(ctx.state,ctx.cardById,sourceSlot,selectedSlot,unit.specialUid)){failed=true;break;}
+            }else{
+              if(effect.source==='self'){const basic=neoBasicUnits(ctx.state,sourceSlot,ctx.cardById).find(u=>u.type===type);
+                if(!neoConsumeBasicUnit(ctx.state,sourceSlot,basic,selectedSlot)){failed=true;break;}
+              }else if(neoSupplyTake(ctx,own(ctx),type,1)){
+                // A tails is still one requested Basic Energy search. Advance
+                // to the next requested Energy rather than aborting the effect.
+                selectedSlot.energy[type]=Number(selectedSlot.energy[type]||0)+1;ctx.onEnergyAttached?.(selectedSlot,type,1);
+              }
             }
-          }
+          }while(oneRecipient&&queue.length&&eligibleTargets(exclusions()).some(x=>x.uid===selectedSlot.uid));
+          if(oneRecipient||failed)break;
           const used=[...(effect.usedUids||[])];if(effect.distinctTargets&&!used.includes(selectedSlot.uid))used.push(selectedSlot.uid);
           const excluded=[...new Set([...exclusions(),...(effect.distinctTargets?used:[])])];
           if(queue.length&&eligibleTargets(excluded).length&&typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'pokemon',side:'self',includeActive:effect.target==='selfPokemon',filter:effect.filter,excludeUids:excluded,allowedUids:eligibleTargets(excluded).map(s=>s.uid),optional:!!effect.optional,effect:{...effect,remainingTypes:queue,usedUids:used}});
