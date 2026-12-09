@@ -1311,14 +1311,7 @@
         return;
       }
       if(ref.cardId==='sm5-136'&&!miracleWind){
-        const attachedStage2=data.cardById(slot?.cardId)?.stage==='Stage 2';
-        const stage2InPlay=pokemonOn(state.sides[side]).filter(p=>data.cardById(p.cardId)?.stage==='Stage 2').length;
-        const boosted=attachedStage2&&stage2InPlay>=3;
-        // Crystal Beach reduces a multi-unit Special Energy to one Colorless.
-        if(boosted&&activeStadium(state,slot)?.cardId==='ex14-75')
-          next.Colorless=Number(next.Colorless||0)+1;
-        else if(attachedStage2)next.Miracle=Number(next.Miracle||0)+(boosted?4:1);
-        else next.Colorless=Number(next.Colorless||0)+1;
+        for(const [type,n] of Object.entries(effects.conditionalLegacyEnergyProvider(state,ref,slot,data.cardById,side)))next[type]=Number(next[type]||0)+n;
         return;
       }
       if(ref.cardId==='xy6-97' &&!data.cardById(slot?.cardId)?.types?.includes('Dragon'))return;
@@ -1342,10 +1335,10 @@
          const units=Object.values(specialEnergyProvides(ref,slot,state)).reduce((sum,n)=>sum+Number(n||0),0);
          next.Grass=Number(next.Grass||0)+units;return;
       }
-      // BW Next Destinies Prism: all types only while on a Basic Pokemon;
-      // single Colorless elsewhere.  This is one physical Special Energy.
-      if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId)&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
-        const type=basic?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
+      if(!miracleWind){
+        const conditional=effects.conditionalLegacyEnergyProvider(state,ref,slot,data.cardById,side);
+        if(conditional){for(const [type,n] of Object.entries(conditional))next[type]=Number(next[type]||0)+n;return;}
+      }
       // Dragons Exalted Blend Energy: one unrestricted Colorless unit or
       // one unit of one of the four printed types, never four at once.
       if(['bw6-117','bw6-118'].includes(ref.cardId)&&!miracleWind){
@@ -1354,33 +1347,15 @@
         next.__crystalAllowed={...next.__crystalAllowed,...Object.fromEntries(allowed.map(t=>[t,true]))};
         return;
       }
-      // Rising Rivals SP Energy is one rainbow unit ONLY on a Pokemon SP.
-      // Upper Energy supplies two Colorless only while behind on Prizes and
-      // never to a Level-Up Pokemon. Each remains a single physical card.
-      if(ref.cardId==='pl2-101'&&!miracleWind){const sp=!!data.cardById(slot.cardId)?.isPokemonSP;const type=sp?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
-      if(['sm4-100','sm4-122'].includes(ref.cardId)&&!miracleWind){
-        const c=data.cardById(slot?.cardId),behind=(state.sides[side].prizes||[]).length>(state.sides[side==='player'?'opponent':'player'].prizes||[]).length;
-        const eligible=!c?.pokemonGX&&!c?.pokemonEX&&!c?.pokemonEx&&!c?.isEx&&!c?.isPokemonGX;
-        const key=behind&&eligible?'Miracle':'Colorless',units=behind&&eligible?2:1;next[key]=Number(next[key]||0)+units;return;
-      }
-      if(ref.cardId==='pl2-102'&&!miracleWind){const behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length,levelX=data.cardById(slot.cardId)?.stage==='Level-Up';next.Colorless=Number(next.Colorless||0)+(behind&&!levelX?2:1);return;}
-      if(['ex14-88','pop5-4'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;return;}
       if(ref.cardId==='ex12-82'&&!miracleWind&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
           pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))){
         next.Miracle=Number(next.Miracle||0)+2;return;
-      }
-      if(ref.cardId==='ex9-87'&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;return;}
-      if(['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)&&!miracleWind){
-        const mon=data.cardById(slot.cardId),behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length;
-        const t=behind&&['Stage 1','Stage 2'].includes(mon?.stage)&&!mon?.pokemonEx?'Miracle':'Colorless';
-        next[t]=Number(next[t]||0)+(t==='Miracle'?3:1);return;
       }
       if(ref.cardId==='ex7-94'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};return;}
       // EX Holon Phantoms: Dark Metal provides ONE unit usable as D or M, not two.
       if(ref.cardId==='ex13-97'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};return;}
       // Delta Rainbow works only as rainbow while attached to a delta-species Pokemon.
       if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;return;}
-      if(['ex2-93','ex6-103','ex9-89','ex13-96','ex16-89','dp2-118'].includes(ref.cardId)&&!miracleWind){const another=(slot.specialEnergy||[]).some(x=>x!==ref&&x.uid!==ref.uid);const t=another?'Colorless':'Miracle';next[t]=Number(next[t]||0)+1;return;}
       if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;return;}
       if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(basic).filter(([,n])=>Number(n)>0).map(([type])=>type);
         if(!basicTypes.length)next.Colorless=Number(next.Colorless||0)+1;
