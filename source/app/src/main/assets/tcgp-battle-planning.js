@@ -1124,6 +1124,10 @@
       const id=a.attackCardId||a.cardId;if(a.cardId!==id||!((id==='xyp-XY103'&&a.attackIndex===1)||(id==='xyp-XY104'&&a.attackIndex===0))||!TYPES.includes(a.effectEnergyType))return null;
       allowed.push('effectEnergyType');
     }
+    // Neo Genesis Lugia's all-Basic payment has a stable public signature.
+    // UID-bearing Special Energy plans and copied attacks remain fail-closed.
+    const neoLugiaBasicPayment=a.type==='attack'&&a.cardId==='neo1-9'&&a.attackCardId==='neo1-9'&&a.attackIndex===0&&a.effectSelection===JSON.stringify(['Fire','Water','Lightning'].map(t=>[t,'basic:'+t+':0']));
+    if(neoLugiaBasicPayment)allowed.push('effectSelection');
     if(a.type==='ability'){
       const c=data.cardById(a.cardId),abilities=(c?.abilities?.length?c.abilities:Array.isArray(c?.ability)?c.ability:[c?.ability]).filter(Boolean);
       const index=n=>Number.isSafeInteger(n)&&n>=0;
@@ -1154,7 +1158,7 @@
         allowed.push('effectSelection');
       }
     }
-    const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined||k==='choiceLabel'&&a.type==='trainer'&&a.effectSelection!==undefined)continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
+    const pairs=[];for(const k of Object.keys(a).sort()){const v=a[k];if(v===undefined||k==='choiceLabel'&&(neoLugiaBasicPayment||a.type==='trainer'&&a.effectSelection!==undefined))continue;if(!allowed.includes(k)||!['string','number','boolean'].includes(typeof v))return null;pairs.push([k,v]);}
     return JSON.stringify(pairs);
   }
   function createShadowSession(ownDeck,seed){

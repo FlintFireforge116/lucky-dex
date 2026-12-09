@@ -391,15 +391,11 @@
     return [...Object.entries(projectedBasicEnergy(state,state?.activeSide,p,cardById)).flatMap(([t,n])=>!type||t===type?Array.from({length:Math.max(0,Number(n)||0)},(_,i)=>({key:'basic:'+t+':'+i,type:t,label:t+' Energy'})):[]),
       ...(p.specialEnergy||[]).filter(r=>!type||attachedSpecialProvidesType(r,type,p,cardById,state)).map(r=>({key:'special:'+r.uid,uid:r.uid,label:cardById(r.cardId)?.name||'Special Energy'}))];
   }
-  // Audited post-hit typed discard: reserve distinct physical providers for
-  // the remaining types. Recompute live eligibility after each actual removal.
-  function classicMixedDiscard(e,ctx,slot,types){
-    const owner=energyOwner(ctx,slot);if(!owner||neoKeepBlocks(ctx,slot))return;
-    const candidates=(t,state=ctx.state,p=slot)=>{const all=swsh7EnergyRefs(state,p,ctx.cardById,t);return all.filter((r,i)=>r.uid||all.findIndex(q=>q.type===r.type)===i);};
-    // Preview removal without touching the real board or its conversion ledger.
-    // Unlike a static matching table this also sees Luminous Energy activate
-    // when the other Special Energy leaves play. Only three distinct types
-    // are audited here; the search ends as soon as every remaining type fits.
+  // Shared mixed-type physical payment search. Preview only attachment and
+  // conversion changes; never mutate live cards, logs, RNG or discard piles.
+  function classicMixedPayment(ctx,slot,anyType=false){
+    const owner=energyOwner(ctx,slot);
+    const candidates=(t,state=ctx.state,p=slot)=>{if(!p)return [];const all=swsh7EnergyRefs(state,p,ctx.cardById,anyType?null:t),units=neoBasicUnits(state,p,ctx.cardById);return all.filter((r,i)=>r.uid||all.findIndex(q=>q.type===r.type)===i).map(r=>{if(r.uid)return r;const originalType=units.find(u=>u.type===r.type)?.originalType||r.type;return {...r,originalType,label:r.label+(originalType!==r.type?' (original '+originalType+')':'')};});};
     const preview=(state,p,pick)=>{
       const nextSlot={...p,energy:{...p.energy},specialEnergy:[...(p.specialEnergy||[])]};
       const next={...state,sides:Object.fromEntries(Object.entries(state.sides).map(([side,b])=>[side,{...b,active:b.active===p?nextSlot:b.active,bench:b.bench.map(q=>q===p?nextSlot:q),neoEnergyConversions:(b.neoEnergyConversions||[]).map(r=>({...r}))}]))};
@@ -408,16 +404,31 @@
       return {state:next,slot:nextSlot};
     };
     const score=(needs,state,p,pick)=>{const next=preview(state,p,pick);return next?1+maximum(needs,next.state,next.slot):0;};
-    const maximum=(needs,state,p)=>{if(!needs.length)return 0;let best=0;for(const type of needs){const rest=needs.filter(t=>t!==type);for(const pick of candidates(type,state,p)){best=Math.max(best,score(rest,state,p,pick));if(best===needs.length)return best;}}return best;};
+    const maximum=(needs,state,p)=>{if(!needs.length)return 0;let best=0;for(const [i,type] of needs.entries()){const rest=needs.filter((_,j)=>j!==i);for(const pick of candidates(type,state,p)){best=Math.max(best,score(rest,state,p,pick));if(best===needs.length)return best;}}return best;};
+    const pay=(pick,type)=>{if(!owner||!pick||!candidates(type).some(p=>p.key===pick.key))return false;if(pick.uid)return legacyDiscardSpecial(ctx,owner,slot,slot.specialEnergy.findIndex(r=>r.uid===pick.uid));return effectDiscardBasic(ctx,owner,slot,pick.type,1)>0;};
+    return {owner,candidates,preview,score,maximum,pay};
+  }
+  // For an explicit use cost, enumerate complete, physically distinct payment
+  // plans before declaration. Deduplicate equivalent selection orderings.
+  function classicMixedCostPlans(e,ctx){
+    const slot=ctx.attacker;if(!slot||neoKeepBlocks(ctx,slot))return [];
+    const types=e.energyTypes,anyType=!!fossilDittoCopy(ctx.state,ctx.side,slot,ctx.cardById),{owner,candidates,preview,maximum}=classicMixedPayment(ctx,slot,anyType);
+    if(!owner||maximum(types,ctx.state,slot)!==types.length)return [];
+    const plans=new Map();
+    function visit(needs,state,p,path){
+      if(!needs.length){const key=JSON.stringify(path.map(x=>x.pick.key).sort());if(!plans.has(key))plans.set(key,path);return;}
+      for(const [i,type] of needs.entries()){const rest=needs.filter((_,j)=>j!==i);for(const pick of candidates(type,state,p)){const next=preview(state,p,pick);if(next&&maximum(rest,next.state,next.slot)===rest.length)visit(rest,next.state,next.slot,[...path,{type,pick}]);}}
+    }
+    visit(types,ctx.state,slot,[]);return [...plans.values()].map(path=>({path,key:JSON.stringify(path.map(({type,pick})=>[type,pick.key])),label:'Discard '+path.map(({type,pick})=>pick.label+(pick.uid?' ['+(slot.specialEnergy.findIndex(r=>r.uid===pick.uid)+1)+']':'')+(anyType?'':' as '+type)).join(' + ')}));
+  }
+  function classicMixedDiscard(e,ctx,slot,types){
+    const {owner,candidates,score,maximum,pay}=classicMixedPayment(ctx,slot,!!fossilDittoCopy(ctx.state,ctx.side,slot,ctx.cardById));if(!owner||neoKeepBlocks(ctx,slot))return;
     const run=needs=>{if(!needs.length)return;const best=maximum(needs,ctx.state,slot);if(!best)return;
-      // If a type has no qualifying card or would reduce the total payment,
-      // process a different remaining type first rather than wasting a provider.
-      for(const type of needs){const rest=needs.filter(t=>t!==type);const unique=candidates(type).filter(p=>score(rest,ctx.state,slot,p)===best);if(!unique.length)continue;
-        if(ctx.requestChoice){ctx.requestChoice({kind:'option',side:'self',optional:false,options:unique.map((p,i)=>`Discard ${p.label}${p.uid?' ('+(i+1)+')':''} as ${type}`),effect:{...e,mixedDiscard:{type,rest,options:unique}},prompt:`Discard ${type} Energy`});return;}
+      for(const [i,type] of needs.entries()){const rest=needs.filter((_,j)=>j!==i);const unique=candidates(type).filter(p=>score(rest,ctx.state,slot,p)===best);if(!unique.length)continue;
+        if(ctx.requestChoice){ctx.requestChoice({kind:'option',side:'self',optional:false,options:unique.map((p,i)=>`Discard ${p.label}${p.uid?' ('+(i+1)+')':''} as ${type}`),optionCardIds:unique.map(p=>p.uid?slot.specialEnergy.find(r=>r.uid===p.uid)?.cardId:neoBasicIds[p.originalType||p.type]||null),effect:{...e,mixedDiscard:{type,rest,options:unique}},prompt:`Discard ${type} Energy`});return;}
         if(pay(unique[0],type))run(rest);return;
       }
     };
-    const pay=(pick,type)=>{if(!pick||!candidates(type).some(p=>p.key===pick.key))return false;if(pick.uid)return legacyDiscardSpecial(ctx,owner,slot,slot.specialEnergy.findIndex(r=>r.uid===pick.uid));return effectDiscardBasic(ctx,owner,slot,type,1)>0;};
     if(ctx.resolvingChoice&&e.mixedDiscard){const {type,rest,options}=e.mixedDiscard;const pick=options[Number(ctx.action?.choiceOption)];if(pay(pick,type))run(rest);else run([type,...rest]);return;}
     run(types);
   }
@@ -16417,6 +16428,7 @@
       .flatMap(from=>NEO_CONVERTER_TYPES.filter(to=>to!==from).map(to=>({targetUid:p.uid,from,to,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId)?.name+' — '+from+' → '+to}))));
   }
   function neoRule(e,ctx){
+    if(e.rule==='classicMixedDiscard')return classicMixedDiscard(e,ctx,ctx.attacker,e.energyTypes);
     if(e.rule==='revelation:energyconverter'){
       const board=own(ctx),source=ctx.attacker;
       if(!pokemonOn(board).includes(source)||!neoConverterSourceActive(ctx.state,ctx.side,source,ctx.cardById))return;
@@ -28647,6 +28659,14 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
     function visit(e){
+      if(e?.type==='neoRule'&&e.rule==='classicMixedDiscard'&&e.useCost){
+        if(ctx.ignoreUseCosts)return;
+        const plans=classicMixedCostPlans(e,ctx),plan=ctx.action?.effectSelection==null?plans[0]:plans.find(p=>p.key===ctx.action.effectSelection);
+        if(!plan){damage=0;attackDoesNothing=true;pending.length=0;return;}
+        const {pay}=classicMixedPayment(ctx,ctx.attacker,!!fossilDittoCopy(ctx.state,ctx.side,ctx.attacker,ctx.cardById));
+        for(const {type,pick} of plan.path)if(!pay(pick,type)){damage=0;attackDoesNothing=true;pending.length=0;return;}
+        return;
+      }
       if(e?.type==='neoRule'&&e.rule==='rumble:heatBoiler'){if(ctx.defender&&effectiveTypes(ctx.state,ctx.foeSide,ctx.defender,ctx.cardById).includes('Water'))damage+=40;return;}
       if(e?.type==='neoRule'&&e.rule?.startsWith('pop9:')){
         const rule=e.rule.slice(5),self=ctx.attacker,def=ctx.defender;
@@ -32460,6 +32480,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   }
   function choicesForEffect(effect,ctx){
     effect=fossilDittoDiscardEffect(effect,ctx);
+    if(effect?.type==='neoRule'&&effect.rule==='classicMixedDiscard'&&effect.useCost)return classicMixedCostPlans(effect,ctx).map(p=>({effectSelection:p.key,choiceLabel:p.label}));
     if(effect&&['discardEnergy','discardEnergyCard'].includes(effect.type)){
       const selector=effect.target||'self',actions=targetChoices(selector,ctx);
       if(actions.length&&actions.every(action=>{const slots=targets(selector,{...ctx,action});return slots.length&&slots.every(p=>neoKeepBlocks(ctx,p));}))return ctx.isAttack?[{}]:[];

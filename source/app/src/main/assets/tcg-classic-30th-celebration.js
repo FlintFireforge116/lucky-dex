@@ -52,7 +52,7 @@ const OVERRIDES={
 86:{'Collision Course':{type:'discardEnergyCard',target:'self',amount:2,energyType:'Fighting',strictEnergyType:true}},
 87:{'Growl':{type:'modifier',stat:'attackDamage',target:'opponentActive',scope:'self',amount:-30,duration:'opponentTurn'}},
 99:{'Three-Headed Bite':{type:'coinRepeatEffect',coins:3,effect:{type:'discardEnergyCard',target:'opponentActive',amount:1}}},
-121:{'Elemental Blast':{type:'sequence',effects:['Fire','Water','Lightning'].map(energyType=>({type:'discardEnergyCard',target:'self',energyType,amount:1,strictEnergyType:true}))}},
+121:{'Elemental Blast':{type:'neoRule',rule:'classicMixedDiscard',energyTypes:['Fire','Water','Lightning']}},
 124:{'Shoot Meteors':{type:'sequence',effects:[{type:'discardEnergyCard',target:'self',amount:'all'},{type:'selectedDamage',target:'opponentPokemon',amount:120,activeWeaknessResistance:true}]}},
 
 53:{'Pika-Pika Parade':{type:'benchFromDeck',amount:99,filter:{kind:'pokemon',stage:'Basic'},choose:true,optional:true}},

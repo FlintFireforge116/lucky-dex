@@ -142,7 +142,7 @@ set(7,0,par('sleep'),'Put the defender Asleep.');
 set(7,1,{type:'drain',amount:10},'If this attack damages the defender, heal 10 from Jumpluff.');
 set(8,0,flipGuard(),'Heads: prevent all opposing attack effects next turn.');
 // Kingdra's Dragon Tornado checks for survival and chooses the switch target.
-set(9,0,seq({type:'discardEnergyCard',target:'self',energyType:'Fire',amount:1},{type:'discardEnergyCard',target:'self',energyType:'Water',amount:1},{type:'discardEnergyCard',target:'self',energyType:'Lightning',amount:1}),'Discard a Fire, Water and Lightning Energy to attack.');
+set(9,0,{type:'neoRule',rule:'classicMixedDiscard',energyTypes:['Fire','Water','Lightning'],useCost:true},'Discard a Fire, Water and Lightning Energy to attack.');
 set(10,0,coin(par('paralysis')),'Heads: Paralyze the defender.');
 set(11,0,par('sleep'),'Put the defender Asleep.');
 set(13,0,gate(),'Tails: the attack fails.');
