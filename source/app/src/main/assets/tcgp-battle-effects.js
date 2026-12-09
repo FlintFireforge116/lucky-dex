@@ -5175,6 +5175,17 @@
     }
   }
 
+  // EX4 printed Basic card returns are physical-card operations, not discards.
+  function ex4ReturnBasics(ctx,slots,limit,originalType=null){
+    const owner=own(ctx);let returned=0;
+    for(const slot of slots)for(const unit of neoBasicUnits(ctx.state,slot,ctx.cardById)){
+      if(returned>=limit)return returned;
+      if(originalType&&unit.originalType!==originalType)continue;
+      const cardId=unit.originalType==='Fairy'?'xy12-99':neoBasicIds[unit.originalType];
+      if(!cardId||!ctx.cardById(cardId)?.basicEnergy||!neoConsumeBasicUnit(ctx.state,slot,unit))continue;
+      owner.hand.push({uid:`ex4-return-${ctx.state.turnNumber}-${slot.uid}-${owner.hand.length}`,cardId,zoneGenerated:true});returned++;
+    }return returned;
+  }
   // EX Team Magma vs Team Aqua: original 2004 Team and Energy interactions.
   function ex4Rule(e,ctx){
     const key=String(e.rule||'').slice(4),us=own(ctx),foe=other(ctx),a=ctx.attacker||us.active,d=ctx.defender||foe.active;
@@ -5218,6 +5229,12 @@
     // Passive Poké-Bodies are continuously enforced by the Classic core.
     if(['power:3','power:9','power:25','power:46','power:90','trainer:74','trainer:76','trainer:78','trainer:81','trainer:83','trainer:79','trainer:84'].includes(key))return;
     switch(key){
+      // Paid or resolved before damage in resolveAttack.
+      case '1:0':case '2:1':case '3:0':case '6:1':case '7:1':case '26:1':case '94:1':return;
+      case '2:0':{const incoming=foe.bench.find(p=>p.uid===ctx.action?.effectSelection&&isTeam(p,'Magma'));
+        if(incoming&&d&&!protectedFromEffects(d,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,d,a,ctx.cardById))switchPokemon(foe,Number(incoming.benchSlot),ctx.state);return;}
+      case '4:0':for(const side of ['self','opponent'])applyEffect({type:'benchDamage',side,all:true,amount:10,filter:{hasAnyEnergy:true}},ctx);return;
+      case '5:1':a.locks=[...(a.locks||[]),{action:'attack',expiresTurn:turn+2}];return;
       case '10:1':return; // Magma Spurt consumes the Zone in resolveAttack, exactly once.
       case '11:1':if(isTeam(d,'Aqua'))status('confusion');return;
       case '12:0':{mill(ctx,foe,0,1);if(!flip())disc(us,a,'Fire');return;}
@@ -31703,17 +31720,37 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           if(selected)damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true};
           if(['11:0','59:0','61:0','96:1'].includes(key))damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true,ignoreEffects:key==='96:1'};
         }
+        if(key==='1:0'){
+          const pick=classicBilateralPool(ctx,a,'Darkness').find(p=>p.key===ctx.action?.effectSelection);
+          if(!ctx.ignoreUseCosts&&pick&&classicMixedPayment(ctx,a,false).pay(pick,'Darkness'))pending.push({type:'status',target:'opponentActive',status:'paralysis'});
+          return;
+        }
+        if(key==='2:0')return; // The core handles the pre-damage switch.
+        if(key==='2:1'){if(Number(d?.damage||0)>0)pending.push({type:'status',target:'opponentActive',status:'confusion'});return;}
+        if(key==='3:0'){pending.push({type:'status',target:'opponentActive',status:roll(1)?'confusion':'sleep'});return;}
+        if(key==='26:1'){
+          const type=ctx.action?.effectSelection||legacyBasicTypes(ctx,a)[0];
+          if(!ctx.ignoreUseCosts&&(!type||!legacyDiscardBasic(ctx,us,a,type,1))){damage=0;attackDoesNothing=true;return;}
+          pending.push({type:'status',target:'opponentActive',status:'poison'});return;
+        }
         if(key==='3:1')damage=50+(hasStatus()?20:0);
         if(key==='11:0')damageRules={...damageRules,ignoreResistance:true};
         if(key==='61:0')damage=0;
         if(key==='5:0')damage=10+Number(a?.damage||0);
         if(key==='6:0')damage=10+10*count(a);
         if(key==='7:0')damage=30*roll(count(a));
-        if(key==='7:1')damage=50+20*Math.max(0,Math.min(totalEnergy(a?.energy||{}),Number(ctx.action?.effectSelection||0)));
+        if(key==='7:1'){
+          const limit=Math.max(0,Math.min(totalEnergy(a?.energy||{}),Number(ctx.action?.effectSelection||0)));let paid=0;
+          if(!ctx.ignoreUseCosts)for(const type of legacyBasicTypes(ctx,a)){if(paid>=limit)break;paid+=legacyDiscardBasic(ctx,us,a,type,limit-paid);}
+          damage=50+20*paid;return;
+        }
         if(key==='8:1'&&!pokemonOn(foe).some(p=>ctx.cardById(p.cardId)?.pokemonEx))damage=0;
         if(key==='9:1'&&!pokemonOn(foe).some(p=>ctx.cardById(p.cardId)?.stage==='Stage 2'))damage=0;
         if(key==='110:0')damageRules={...damageRules,ignoreResistance:true,ignoreEffects:true};
-        if(key==='6:1')damage=50+10*Math.max(0,Math.min(pokemonOn(us).reduce((n,s)=>n+Number(s.energy?.Water||0),0),Number(ctx.action?.effectSelection||0)));
+        if(key==='6:1'){
+          const limit=Math.max(0,Math.min(pokemonOn(us).reduce((n,s)=>n+Number(s.energy?.Water||0),0),Number(ctx.action?.effectSelection||0)));
+          damage=50+10*(ctx.ignoreUseCosts?0:ex4ReturnBasics(ctx,pokemonOn(us),limit,'Water'));return;
+        }
         if(key==='8:0')damage=40+(us.hand.length>foe.hand.length?20:0);
         if(key==='9:1')damage=50+(Number(d?.damage||0)>=20?20:0);
         if(key==='10:0')damage=30+(d?.conditions?.burn?20:0);
@@ -31743,7 +31780,9 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           const remaining=Math.max(0,allBasic-Math.max(0,cost.length-otherSpecial));
           damage=20+20*Math.min(4,remaining);
         }
-        if(key==='94:1')damage=50+(ctx.action?.effectSelection==='all'?10*totalEnergy(a?.energy||{}):0);
+        if(key==='94:1'){
+          damage=50+(!ctx.ignoreUseCosts&&ctx.action?.effectSelection==='all'?10*ex4ReturnBasics(ctx,[a],Infinity):0);return;
+        }
         if(key==='96:0')damage=10+(roll(1)?10:0);
         if(key==='97:1')damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true,ignoreEffects:true};
         if(key==='97:0')damage=10;
@@ -33405,6 +33444,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     if(effect?.type==='neoRule'&&String(effect.rule||'').startsWith('ex4:')){
       const key=effect.rule.slice(4),us=own(ctx),foe=other(ctx),a=ctx.attacker;
+      if(key==='1:0')return [{effectSelection:'',choiceLabel:'Keep Energy · 10 damage'},...classicBilateralPool(ctx,a,'Darkness').map(p=>({effectSelection:p.key,choiceLabel:'Discard '+p.label+' · Paralyze'}))];
+      if(key==='26:1'){const types=legacyBasicTypes(ctx,a);return types.length?types.map(t=>({effectSelection:t,choiceLabel:'Discard '+t+' Basic Energy'})):[{}];}
       if(key==='2:0')return [{effectSelection:'',choiceLabel:'Attack current defender'},
         ...foe.bench.filter(p=>ctx.cardById(p.cardId)?.name.startsWith("Team Magma's")).map(p=>({effectSelection:p.uid,choiceLabel:'Switch in '+ctx.cardById(p.cardId)?.name+' before damage'}))];
       if(key==='33:0'){

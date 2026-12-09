@@ -42,6 +42,8 @@ test('Classic battle actually awards two Prize cards for a Knocked Out original 
  const attack=core.legalActions(s,'player').find(a=>a.type==='attack'&&a.attackIndex===1);
  assert.ok(attack,'Wailord Surf must be legal with five Water Energy');
  core.applyAction(s,'player',attack);
+ assert.equal(s.pendingChoice?.special,'chooseClassicPrize');assert.equal(s.pendingPrizeClaims[0].remaining,2);
+ for(let i=0;i<2;i++){const pick=core.legalActions(s,'player').find(a=>a.choicePrizeIndex===0);assert.ok(pick);core.applyAction(s,'player',pick);}
  assert.equal(p.prizesTaken,2,'defeating Electabuzz ex awards two Prize cards');
  assert.equal(p.prizes.length,3);
  assert.ok(s.log.some(e=>e.type==='ko'&&e.cardId==='ex1-97'&&e.awarded===2));

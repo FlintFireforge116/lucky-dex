@@ -42,7 +42,8 @@ test('Team Aqua Ball and Conspirator searches are taken rather than skipped',()=
  for(const id of ['ex4-75','ex4-77','ex4-82'])for(const level of levels){
   const s=battle();s.sides.opponent.deck.unshift({uid:'aquaBasic',cardId:'ex4-47'},{uid:'magmaBasic',cardId:'ex4-58'});
   playTrainer(s,id);assert.equal(s.phase,'effectChoice',id+' '+level);
-  const a=ai.chooseAction(s,'opponent',level,1);assert.notEqual(a.choiceSkip,true,id+' '+level);
+  if(s.pendingChoice.kind==='option'){const source=ai.chooseAction(s,'opponent',level,1);assert.equal(source.choiceOption,0,id+' '+level+' physical Basic search');assert.notEqual(source.choiceSkip,true);core.applyAction(s,'opponent',source);}
+  const a=ai.chooseAction(s,'opponent',level,2);assert.notEqual(a.choiceSkip,true,id+' '+level);
   const c=data.cardById(a.choiceCardId);assert.equal(c?.stage,'Basic');
   assert.ok(c?.name.startsWith(['ex4-75','ex4-77'].includes(id)?"Team Aqua's":"Team Magma's"));
   core.applyAction(s,'opponent',a);assert.ok(s.sides.opponent.hand.some(r=>r.cardId===c.id),id+' '+level);

@@ -1827,6 +1827,15 @@
       // chose Skip, even when a useful Pokémon was actually available. These
       // are beneficial searches, not costs or mandatory exchanges. The CPU
       // must actually take the card (including on Beginner difficulty).
+      if(pending.kind==='option'&&['ex4:trainer:77','ex4:trainer:82'].includes(rule)&&pending.effect?.step==='source'){
+        const e=pending.effect,ss=state.sides[side],team=rule.endsWith(':77')?'Aqua':'Magma';
+        const hasBasic=ss.deck.some(ref=>{const c=data.cardById(ref.cardId);return c?.kind==='pokemon'&&c.stage==='Basic'&&c.name.startsWith('Team '+team+"'s");});
+        const picks=legal.filter(a=>a.type==='effectChoice'&&!a.choiceSkip);
+        const physical=e.hasPhysical&&picks.find(a=>a.choiceOption===0);
+        if(physical&&(hasBasic||!e.zoneTypes?.length))return physical;
+        const types=e.zoneTypes||[],preferred=ss.energySupply?.find(t=>types.includes(t));
+        return picks.find(a=>types[a.choiceOption-(e.hasPhysical?1:0)]===preferred)||physical||picks[0]||legal[0];
+      }
       if(pending.kind==='deckCard'&&rule.startsWith('ex4:')){
         const available=legal.filter(a=>a.type==='effectChoice'&&!a.choiceSkip);
         if(available.length){

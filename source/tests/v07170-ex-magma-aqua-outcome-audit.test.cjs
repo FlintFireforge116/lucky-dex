@@ -79,13 +79,13 @@ test('Suicune ex Energy Flip hits only Benched Pokemon and can move Energy to an
  assert.equal(s.sides.opponent.active.energy.Water,3);assert.equal(s.sides.opponent.bench[0].energy.Water,before-1);assert.equal(s.sides.opponent.bench[0].damage,10);
 });
 test('Suicune ex Reverse Stream returns ALL attached basic Energy or none, never a partial amount',()=>{
- const s=setup(94);s.sides.player.active.energy={Water:3};s.sides.player.energyDiscard={Water:0};const before=s.sides.player.hand.length;
+ const s=setup(94);s.sides.player.active.energy={Water:3};s.sides.player.energyDiscard={Water:0};s.sides.player.hand=[];const before=s.sides.player.hand.length;
  const acts=core.legalActions(s,'player').filter(a=>a.type==='attack'&&a.attackIndex===1);
  assert.deepEqual(acts.map(a=>a.effectSelection),['','all']);attack(s,1,'all');assert.equal(s.sides.player.active.energy.Water,0);assert.equal(s.sides.player.hand.length,before+3);assert.equal(s.sides.player.energyDiscard.Water,0);assert.equal(s.sides.opponent.active.damage,80);
  const t=setup(94);t.sides.player.active.energy={Water:3};attack(t,1,'');assert.equal(t.sides.player.active.energy.Water,3);assert.equal(t.sides.opponent.active.damage,50);
 });
 test('Walrein Hydro Reverse returns Water to hand without adding it to discarded Energy ledger',()=>{
- const s=setup(6);s.sides.player.active.energy={Water:3,Colorless:2};s.sides.player.energyDiscard={Water:0};const hand=s.sides.player.hand.length;
+ const s=setup(6);s.sides.player.active.energy={Water:3,Colorless:2};s.sides.player.energyDiscard={Water:0};s.sides.player.hand=[];const hand=s.sides.player.hand.length;
  attack(s,1,'2');assert.equal(s.sides.player.hand.length,hand+2);assert.equal(s.sides.player.energyDiscard.Water,0);assert.equal(s.sides.opponent.active.damage,70);
 });
 test('Archie and Maxie can bench a Team Stage 2 and apply the printed two counters',()=>{
