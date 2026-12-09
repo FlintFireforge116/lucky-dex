@@ -695,8 +695,11 @@
       return beginEffectChoice(state,side,attacker||state.sides[side].active,{...spec,trainerRef:action?.trainerRef||spec.trainerRef||null});
     },placeActiveDoll:ref=>{const ss=state.sides[side],i=ss.hand.indexOf(ref);if(ss.active||i<0||!data.cardById(ref.cardId)?.effect?.sm12Doll||!eternalZoneCanPlace(state,side,ref.cardId))return false;ss.hand.splice(i,1);ss.active=makePokemonSlot(ref.cardId,ss.turnCount,ref.uid);return true;},queuePrize:(which,amount=1)=>{const q=state.pendingPrizeClaims=state.pendingPrizeClaims||[];const owner=state.sides[which];if(owner?.prizes?.length)q.push({side:which,remaining:Math.min(Number(amount||1),owner.prizes.length)});},canCastOffShell:ref=>['swsh4-14','bw6-11','me1-17','me1-137'].includes(attacker?.cardId)&&pokemonOn(state.sides[side]).includes(attacker)&&!effects.abilitiesSuppressed(state,side,attacker,data.cardById)&&emptyBenchSlots(state.sides[side]).length>0&&state.sides[side].deck.includes(ref)&&data.cardById(ref?.cardId)?.name==='Shedinja'&&data.cardById(ref.cardId)?.battleEnabled&&eternalZoneCanPlace(state,side,ref.cardId,true),castOffShell:(ref)=>{const ss=state.sides[side],source=attacker,idx=emptyBenchSlots(ss)[0];if(!['swsh4-14','bw6-11','me1-17','me1-137'].includes(source?.cardId)||!pokemonOn(ss).includes(source)||effects.abilitiesSuppressed(state,side,source,data.cardById)||idx==null||!ss.deck.includes(ref)||data.cardById(ref?.cardId)?.name!=='Shedinja'||!data.cardById(ref.cardId)?.battleEnabled||!eternalZoneCanPlace(state,side,ref.cardId,true))return false;ss.deck.splice(ss.deck.indexOf(ref),1);const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),idx);triggerAbilities(state,'benched',side,placed,{fromDeck:true});shuffle(state,ss.deck);state.log.push({type:'swsh4CastOffShell',side,cardId:ref.cardId});return true;},canPutInPlay:(ss,ref)=>eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId),benchCard:(ss,ref)=>{const slot=emptyBenchSlots(ss)[0];if(slot==null||!eternalZoneCanPlace(state,ss===state.sides.player?'player':'opponent',ref?.cardId))return null;const placed=placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),slot),targetSide=ss===state.sides.player?'player':'opponent';triggerAbilities(state,'benched',targetSide,placed,{fromDeck:true});return slot;},onEnergyAttached:(target,energyType,amount,sourceMeta)=>{const targetSide=pokemonOn(state.sides.player).includes(target)?'player':'opponent';
       for(let i=0;i<Number(amount||1);i++){
-        const fromHand=!!sourceMeta?.fromHand;if(fromHand)sm11MarkLazyHowl(state,targetSide,target);
-        triggerAbilities(state,'energyAttached',targetSide,target,{energyType,energyCardId:sourceMeta?.energyCardId,fromZone:!fromHand,fromHand});
+        const fromHand=!!sourceMeta?.fromHand;if(fromHand){sm11MarkLazyHowl(state,targetSide,target);
+          const attached=sourceMeta?.energyCardId&&[...(target.specialEnergy||[])].reverse().find(r=>r.cardId===sourceMeta.energyCardId&&(!sourceMeta.energyUid||r.uid===sourceMeta.energyUid));
+          if(attached)for(const stage of ['early','healing','late'])immediateHandSpecialEnergy(state,targetSide,target,attached,stage);
+        }
+        triggerAbilities(state,'energyAttached',targetSide,target,{energyType,energyCardId:sourceMeta?.energyCardId,fromZone:!fromHand,fromHand,specialEnergy:!!data.cardById(sourceMeta?.energyCardId)?.specialEnergy});
         // Physical Basic Energy attached by a Power is still attached FROM
         // HAND. Opposing reactive Bodies (Electivire LV.X Shocking Tail) must
         // see that event, unlike an attachment from the Classic Energy Zone.
@@ -4134,6 +4137,33 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(['ecard2-37','ecard2-H25','basep-53','np-30'].includes(slot.cardId)&&card.basicEnergy&&energyType==='Water'&&Object.values(slot.energy||{}).every(n=>Number(n)===0)&&!(slot.specialEnergy||[]).length)return false;
        return true;
   }
+  // Printed, immediate from-hand effects also apply to extra hand attachments.
+  // Choice-based Special Energy effects are resolved separately by the manual path.
+  function immediateHandSpecialEnergy(state,side,target,ref,stage){
+    const card=data.cardById(ref?.cardId),s=state.sides[side];
+    if(!card?.specialEnergy||!target?.specialEnergy?.some(r=>r.uid===ref.uid)||!effects.specialEnergyTextActive(state,ref,data.cardById,target))return;
+    if(stage==='early'){
+      if(card.id==='sv8-191')for(let i=0;i<4&&s.deck.length;i++)drawCard(s);
+      if(['sv4-182','xy3-103'].includes(card.id)&&!effects.healingIsBlocked(state,target,data.cardById)){
+        const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,30));
+        if(card.id==='sv4-182'&&target.damage<before)target.xy8HealedTurn=Number(state.turnNumber);
+        state.log.push({type:card.id==='sv4-182'?'sv4MedicalEnergy':'xy3HerbalEnergy',side,targetUid:target.uid,healed:before-target.damage});
+      }
+      if(['base5-17','base5-80','ecard2-144','ex1-95','ex12-81','pl1-121','hgss1-104','xy1-131','xy8-152','sm1-137','sm7-151','sm7-183'].includes(card.id)){
+        target.damage=Number(target.damage||0)+10;
+        if(['xy1-131','sm1-137','sm7-151','sm7-183'].includes(card.id))state.log.push({type:'rainbowEnergyAttachmentDamage',side,targetUid:target.uid,amount:10});
+      }
+    }else if(stage==='healing'){
+      if(['ex8-94','pop4-8'].includes(card.id)&&!data.cardById(target.cardId)?.pokemonEx){target.conditions={};if(!effects.healingIsBlocked(state,target,data.cardById))target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,10));}
+      if(['base5-81','base6-100'].includes(card.id)){target.conditions={};state.log.push({type:'specialEnergyFullHeal',side,cardId:target.cardId});}
+      if(['base5-82','base6-101'].includes(card.id)&&!effects.healingIsBlocked(state,target,data.cardById)){const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,10));state.log.push({type:'specialEnergyPotion',side,cardId:target.cardId,healed:before-target.damage});}
+    }else if(stage==='late'&&state.format==='classic'){
+      if(card.id==='sv2-193')for(const status of ['sleep','confusion','paralysis'])delete (target.conditions||{})[status];
+      if(card.name==='Jet Energy'&&s.bench.includes(target))effects.switchPokemon(s,Number(target.benchSlot),state);
+      if(card.name==='Draw Energy')drawCard(s);
+      if(card.id==='swsh2-173'&&effects.effectiveTypes(state,side,target,data.cardById).includes('Lightning')){drawCard(s);drawCard(s);}
+    }
+  }
   function attachPhysicalHandEnergy(state,side,matched,extra=false){
     const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide];
       const target=slotForTarget(s,matched.target,matched.benchIndex),[ref]=s.hand.splice(matched.handIndex,1),card=data.cardById(ref?.cardId);
@@ -4162,9 +4192,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         s.xy5GrowthBonus={turn:state.turnNumber,targetUid:target.uid};
       if(s.handEnergyUsed)delete s.sm8Harmonics;else if(state.format==='classic'&&pokemonOn(s).some(p=>p.cardId==='sm8-67'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))s.sm8Harmonics={turn:state.turnNumber,uid:target.uid};
       s.handEnergyUsed=true;}
-      if(energyTextActive&&card.id==='sv8-191'){for(let i=0;i<4&&s.deck.length;i++)drawCard(s,state);}
-       if(energyTextActive&&card.id==='sv4-182'&&!effects.healingIsBlocked(state,target,data.cardById)){const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,(30)));if(target.damage<before)target.xy8HealedTurn=Number(state.turnNumber);state.log.push({type:'sv4MedicalEnergy',side,targetUid:target.uid,healed:before-target.damage});}
-      if(energyTextActive&&card.id==='xy3-103'&&!effects.healingIsBlocked(state,target,data.cardById)){target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(30)));state.log.push({type:'xy3HerbalEnergy',side,targetUid:target.uid,healed:30});}
+      immediateHandSpecialEnergy(state,side,target,ref,'early');
       if(effects.holonPokemonProvider(card)?.Miracle===2){
         const eligible=effects.holonReturnOptions(state,target,data.cardById,ref.uid);
         if(eligible.length)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:eligible.map(x=>x.label),optionCardIds:eligible.map(x=>x.cardId),optional:false,
@@ -4193,10 +4221,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           effect:{type:'neoRule',rule:'skyridge:cycloneEnergy'},resume:'trainer'});
       if(energyTextActive&&card.id==='ecard3-144'&&(target.stack||[]).length>1)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:['Keep this Evolution','Heal 20 and devolve'],
         effect:{type:'neoRule',rule:'skyridge:retroEnergy'},resume:'trainer'});
-      if(energyTextActive){if(['base5-17','base5-80','ecard2-144','ex1-95','ex12-81','pl1-121','hgss1-104','xy1-131','xy8-152','sm1-137','sm7-151','sm7-183'].includes(card.id)){
-        target.damage=Number(target.damage||0)+10;
-        if(['xy1-131','sm1-137','sm7-151','sm7-183'].includes(card.id))state.log.push({type:'rainbowEnergyAttachmentDamage',side,targetUid:target.uid,amount:10});
-      }}
+      // Immediate Rainbow Energy damage is handled by the shared early attachment stage.
       if(energyTextActive&&card.id==='ecard2-147'&&target===s.active&&s.bench.length){
         // Warp Energy is an attachment-triggered, mandatory Bench choice.
         // The regular switch effect expects a preselected index and silently
@@ -4226,19 +4251,13 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(card.id==='ex12-82'&&target.cardId==='ex12-44'&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
         target.damage=0;state.log.push({type:'ex12ReactiveHealing',side,target:target.uid});
       }
-      if(energyTextActive&&['ex8-94','pop4-8'].includes(card.id)&&!data.cardById(target.cardId)?.pokemonEx){target.conditions={};target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(10)));}
-
+      // Heal Energy is handled by the shared healing attachment stage.
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Water'&&target.cardId==='ex8-34')target.conditions={};
       if(state.format==='classic'&&card.basicEnergy&&card.subtype==='Darkness'&&target.cardId==='ex8-108'&&foe.bench.length&&!effects.abilitiesSuppressed(state,side,target,data.cardById)){
         beginEffectChoice(state,side,target,{kind:'pokemon',side:'self',selectionSide:foeSide,includeActive:false,optional:true,
           effect:{type:'neoRule',rule:'ex8:power:108'},resume:'trainer'});
       }
-      if(energyTextActive&&['base5-81','base6-100'].includes(card.id)){
-        target.conditions={};state.log.push({type:'specialEnergyFullHeal',side,cardId:target.cardId});
-      }else if(energyTextActive&&['base5-82','base6-101'].includes(card.id)){
-        const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,(10)));
-        state.log.push({type:'specialEnergyPotion',side,cardId:target.cardId,healed:before-target.damage});
-      }
+      immediateHandSpecialEnergy(state,side,target,ref,'healing');
       if(state.format==='classic'&&activeStadium(state,target)?.cardId==='ex5-89'&&data.cardById(target.cardId)?.types?.some(t=>['Water','Fighting','Metal'].includes(t))){target.conditions={};state.log.push({type:'ex5IslandCave',side,cardId:target.cardId});}
       if(state.format==='classic'&&pokemonOn(foe).some(p=>p.cardId==='ex3-89'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){target.damage=Number(target.damage||0)+10;state.log.push({type:'ex3Conductivity',side:foeSide,target:target.cardId,damage:10});}
       state.log.push({type:'attachSpecial',side,target:matched.target,benchIndex:matched.benchIndex,cardId:target.cardId,energyCardId:card.id,provides});
@@ -4252,10 +4271,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
 
       if(state.phase==='effectChoice')state.pendingChoice.resume=state.pendingChoice.resume||'trainer';
-      if(energyTextActive&&state.format==='classic'&&card.id==='sv2-193')for(const status of ['sleep','confusion','paralysis'])delete (target.conditions||{})[status];
-      if(energyTextActive&&state.format==='classic'&&card.name==='Jet Energy'&&s.bench.includes(target))effects.switchPokemon(s,Number(target.benchSlot),state);
-      if(energyTextActive&&state.format==='classic'&&card.name==='Draw Energy')drawCard(s);
-      if(energyTextActive&&state.format==='classic'&&card.id==='swsh2-173'&&effects.effectiveTypes(state,side,target,data.cardById).includes('Lightning')){drawCard(s);drawCard(s);}
+      immediateHandSpecialEnergy(state,side,target,ref,'late');
       if(energyTextActive&&state.format==='classic'&&['swsh2-171','swsh3-201'].includes(card.id)){
         const fx={type:'sm7Rule',rule:'swsh2CaptureEnergy'};
         if(state.phase==='effectChoice'&&state.pendingChoice)state.pendingChoice.afterEffects.push(fx);else effects.applyEffect(fx,effectContext(state,side,{},target));
