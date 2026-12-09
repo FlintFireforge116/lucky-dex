@@ -1,0 +1,22 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',data=require(A+'tcg-classic-battle-data'),core=require(A+'tcgp-battle-core');
+const modern=['bw1-71','bw4-102','bwp-BW09','sm8-106','rsv10pt5-62','rsv10pt5-143'];
+
+function scene(side,id,targetId,energy){const s=core.createBattle({format:'classic',playerDeck:data.CLASSIC30_LOANER_DECK,opponentDeck:data.CLASSIC30_LOANER_DECK,seed:31,firstSide:side,playerEnergyTypes:['Metal'],opponentEnergyTypes:['Metal']});s.phase='battle';s.activeSide=side;s.turnNumber=8;const other=side==='player'?'opponent':'player';for(const w of ['player','opponent']){const b=s.sides[w];b.turnCount=4;b.hand=[];b.discard=[];b.energyDiscard={};b.active=core.makePokemonSlot(w===side?id:targetId,1,w+'a');b.active.weaknessOverride='None';b.active.resistanceOverride='None';b.bench=[{...core.makePokemonSlot('LAB-SUBSTITUTE',1,w+'b'),benchSlot:0}];}const us=s.sides[side],them=s.sides[other];us.active.energy={...energy};const attacker=us.active,defender=them.active;defender.energy={Metal:1,Lightning:1};if(id==='sm8-106')them.prizes.length=2;return {s,side,id,us,them,attacker,defender};}
+function copies(h,name){const card=data.cardById(h.id),source=data.cardById(h.defender.cardId),i=card.attacks.findIndex(a=>a.effect?.type==='copyAttack'),j=source.attacks.findIndex(a=>a.name===name);assert.ok(i>=0&&j>=0);return core.legalActions(h.s,h.side).filter(a=>a.type==='attack'&&a.attackIndex===i&&a.choiceAttackIndex===j);}
+function choose(h,name,pattern){const actions=copies(h,name),a=pattern?actions.find(a=>pattern.test(a.choiceLabel||'')):actions[0];assert.ok(a,JSON.stringify(actions));core.applyAction(h.s,h.side,a);}
+function chooseFoe(h,pattern){const p=h.s.pendingChoice;assert.ok(p);const a=core.legalActions(h.s,h.side).find(a=>pattern.test(p.options[a.choiceOption]));assert.ok(a,JSON.stringify(p));core.applyAction(h.s,h.side,a);}
+
+function energy(id,extra={}){return {Psychic:1,Grass:2,...extra};}
+function finish(h){let n=0;while(h.s.phase==='effectChoice'&&n++<10){const a=core.legalActions(h.s,h.s.choiceSide)[0];assert.ok(a);core.applyAction(h.s,h.s.choiceSide,a);}assert.ok(n<10);}
+for(const side of ['player','opponent'])for(const id of modern){
+ test(`${side} ${id} pays copied Kindle with own selected Energy`,()=>{const h=scene(side,id,'gym1-61',energy(id,{Water:1}));assert.equal(copies(h,'Kindle').length,3);choose(h,'Kindle',/Water Energy/);assert.equal(h.us.energyDiscard.Water,1);assert.equal(h.attacker.energy.Grass,2);chooseFoe(h,/Lightning Energy/);assert.equal(h.defender.damage,10);assert.equal(h.them.energyDiscard.Lightning,1);assert.equal(h.defender.energy.Metal,1);});
+ test(`${side} ${id} fails explicit copied Neo Lugia requirement without types`,()=>{const h=scene(side,id,'neo1-9',energy(id));choose(h,'Elemental Blast');assert.equal(h.defender.damage,0);assert.deepEqual(h.us.energyDiscard,{});});
+ test(`${side} ${id} pays complete Neo Lugia requirement`,()=>{const h=scene(side,id,'neo1-9',energy(id,{Fire:1,Water:1,Lightning:1}));choose(h,'Elemental Blast');assert.equal(h.defender.damage,90);for(const t of ['Fire','Water','Lightning'])assert.equal(h.us.energyDiscard[t],1);assert.equal(h.attacker.energy.Grass,2);});
+ for(const count of [0,1,2])test(`${side} ${id} copied Blue Flare with ${count} Fire resolves damage and available discards`,()=>{const h=scene(side,id,'bw1-26',energy(id,{Fire:count}));choose(h,'Blue Flare');finish(h);assert.equal(h.defender.damage,120);assert.equal(h.us.energyDiscard.Fire||0,count);assert.equal(h.attacker.energy.Grass,2);assert.equal(h.defender.energy.Metal,1);});
+}
+for(const side of ['player','opponent']){
+ test(`${side} Nightcap exactly two opposing prizes`,()=>{const h=scene(side,'sm8-106','bw1-26',{Psychic:1});for(const n of [1,3]){h.them.prizes.length=n;assert.equal(copies(h,'Blue Flare').length,0);}h.them.prizes.length=2;assert.ok(copies(h,'Blue Flare').length);});
+ test(`${side} Nightcap copies a benched Blue Flare and damages the active`,()=>{const h=scene(side,'sm8-106','gym1-61',{Psychic:1,Fire:1});const b={...core.makePokemonSlot('bw1-26',1,'copyBench'),benchSlot:0};h.them.bench=[b];const a=core.legalActions(h.s,side).find(a=>a.type==='attack'&&a.attackIndex===0&&a.choiceCardId==='bw1-26'&&a.choiceAttackIndex===1);assert.ok(a);core.applyAction(h.s,side,a);finish(h);assert.equal(h.defender.damage,120);assert.equal(b.damage,0);assert.equal(h.us.energyDiscard.Fire,1);});
+}

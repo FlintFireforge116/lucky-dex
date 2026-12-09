@@ -1,0 +1,7 @@
+# Foul Play and Nightcap — v0.69.1191
+
+Remove `ignoreUseCosts` for BW1-71, BW4-102 (and inherited BWP-BW09), SM8-106. White Flare Zoroark (RSV10PT5-62/143) already uses the correct descriptor. Preserve ordinary copied symbol-cost waiver, explicit extra use costs, partial post-hit typed discard, and historical Metronome exceptions. The 2011 PUI FAQ (quoted in https://forum.tcgone.net/t/copy-attacks-vs-discard-energy-interactions/311) distinguishes explicit prerequisites from ordinary Blue Flare discards; Pokémon's Advanced Players' Rulebook 2.2 C-18 also describes Nightcap copying Firestorm despite missing Fire Energy (https://asia.pokemon-card.com/ph/wp-content/uploads/sites/6/2022/08/advanced-manual_EN.pdf). Direct Compendium link and PDF screenshot unavailable. Cross-era application follows the existing LuckyDex explicit-use-cost contract, not a blanket revision of historical copy rules.
+
+Identical focused suite: 52/76 baseline, 76/76 corrected. Includes Kindle own/opposing payment, explicit Neo Lugia failure/success, Blue Flare with 0/1/2 Fire, Nightcap opposing Prize count and Bench source. No CPU policy change. Full generated catalogue and APK/device validation pending.
+
+Final validation: 2,846 focused + 195 historical = 3,041/3,041, clean exit. Additional related historical 225/225. Empty-board diagnostic 20,022 records, 38 flags, zero exceptions. CI #1497 (1188) successful, #1498/1499 in progress at latest check.
