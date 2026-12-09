@@ -165,9 +165,13 @@
     const copied=copiedAttackOption(action,state,side);if(!copied)return null;
     const outcome=copied.damage==='0'||!copied.damage?'EFFECT ONLY':`${copied.damage} DMG`;
     const description=copied.text?` · ${copied.text}`:'';
-    const nested=action.copiedEffectSelection&&['Copy Anything','Apex Dragon','Secret Attack','Imittack'].includes(copied.originalName)?JSON.parse(action.copiedEffectSelection):null;
-    const suffix=nested?(action.choiceLabel||nested.choiceLabel||(nested.choiceTarget==='bench'?'Target Bench '+(Number(nested.choiceBenchIndex)+1):nested.choiceTarget==='active'?'Target Active':nested.effectSelection||nested.choiceCardId||'')):'';
-    return `${copied.originalName} → COPY ${copied.source.name}: ${copied.attack.name} (${outcome})${description}${suffix?' · '+suffix:''}`;
+    const nested=action.copiedEffectSelection?JSON.parse(action.copiedEffectSelection):null;
+    const target=nested&&(nested.choiceTarget||nested.effectTarget||nested.target),index=nested&&(nested.choiceBenchIndex??nested.effectBenchIndex??nested.benchIndex);
+    const aimed=target?`Target ${/bench/i.test(target)?'Bench '+(Number(index)+1):'Active'}${/opponent/i.test(target)?' (opponent)':''}`:'';
+    const detail=nested?(action.choiceLabel||nested.choiceLabel||nested.effectSelection||nested.choiceCardId||''):'';
+    const suffix=[aimed,detail].filter(Boolean).join(' · ');
+    const donor=action.choiceTarget==='bench'?` (Bench ${Number(action.choiceBenchIndex)+1})`:action.choiceTarget==='active'?' (Active)':'';
+    return `${copied.originalName} → COPY ${copied.source.name}${donor}: ${copied.attack.name} (${outcome})${description}${suffix?' · '+suffix:''}`;
   }
   function shouldHoldPrizePresentation(state,logs){
     return state?.pendingChoice?.special==='chooseClassicPrize'&&Array.isArray(logs)&&logs.some(entry=>['coin','attack','attackFailed','benchDamage','status','heal','ko','draw'].includes(entry?.type));
