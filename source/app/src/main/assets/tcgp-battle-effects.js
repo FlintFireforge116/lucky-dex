@@ -9959,8 +9959,8 @@
     };
     const moveAttached=(source,dest,pick)=>{
       if(!source||!dest||source===dest)return false;
-      if(pick?.type&&Number(source.energy?.[pick.type]||0)>0){source.energy[pick.type]--;dest.energy=dest.energy||{};dest.energy[pick.type]=Number(dest.energy[pick.type]||0)+1;ctx.onEnergyAttached?.(dest,pick.type,1);return true;}
-      if(pick?.uid){const i=(source.specialEnergy||[]).findIndex(ref=>ref.uid===pick.uid);if(i>=0){dest.specialEnergy=dest.specialEnergy||[];dest.specialEnergy.push(source.specialEnergy.splice(i,1)[0]);return true;}}return false;
+      if(pick?.type)return neoConsumeBasicUnit(ctx.state,source,neoBasicUnits(ctx.state,source,ctx.cardById).find(u=>pick.live?u.type===pick.type:u.originalType===pick.type),dest);
+      if(pick?.uid)return !!movePhysicalSpecial(ctx.state,ctx.cardById,source,dest,pick.uid);return false;
     };
     const deal=(target,amount,opponent=true,noMatchup=false)=>{
       if(!target||amount<=0)return 0;const side=opponent?ctx.foeSide:ctx.side,owner=ctx.state.sides[side];
@@ -10102,19 +10102,20 @@
     }
     if(key==='tailCode'||key==='galacticSwitch'||key==='psychicConnect'||key==='energyFlare'){
       const srcOwner=key==='tailCode'?foe:ss,restrict=key==='psychicConnect'?'Psychic':null;
-      if(e.stage==='dest'&&ctx.resolvingChoice){const dest=selected(ctx,srcOwner),source=board(srcOwner).find(p=>p.uid===e.sourceUid);if(source&&dest&&source!==dest){const pick=energyList(source).find(x=>x.type===e.energyType||x.uid===e.energyUid);if(moveAttached(source,dest,pick))record({from:source.uid,to:dest.uid,energy:pick.label});
-        if(key==='galacticSwitch')actor.damage=Number(actor.damage||0)+20;
+      const moveList=p=>!restrict?energyList(p):p?[...new Set(neoBasicUnits(ctx.state,p,ctx.cardById).filter(u=>u.type===restrict).map(u=>u.type))].map(type=>({type,live:true,label:type+' Energy'})).concat((p.specialEnergy||[]).filter(ref=>attachedSpecialProvidesType(ref,restrict,p,ctx.cardById,ctx.state)).map(ref=>({uid:ref.uid,label:card(ref)?.name||'Special Energy'}))):[];
+      if(e.stage==='dest'&&ctx.resolvingChoice){const dest=selected(ctx,srcOwner),source=board(srcOwner).find(p=>p.uid===e.sourceUid);if(source&&dest&&source!==dest){const pick=moveList(source).find(x=>e.energyUid?x.uid===e.energyUid:x.type===e.energyType);if(moveAttached(source,dest,pick)){record({from:source.uid,to:dest.uid,energy:pick.label});
+        if(key==='galacticSwitch')actor.damage=Number(actor.damage||0)+20;}
         if(key==='energyFlare')return platinumRule({...e,stage:'source'},{...ctx,resolvingChoice:false});}
         return;}
-      if(e.stage==='energy'&&ctx.resolvingChoice){const source=board(srcOwner).find(p=>p.uid===e.sourceUid),list=energyList(source).filter(x=>!restrict||x.type===restrict);
+      if(e.stage==='energy'&&ctx.resolvingChoice){const source=board(srcOwner).find(p=>p.uid===e.sourceUid),list=moveList(source);
         const pick=list[choiceIndex()];if(pick){
           if(key==='psychicConnect'&&ss.active&&source!==ss.active){
             if(moveAttached(source,ss.active,pick))record({from:source.uid,to:ss.active.uid,energy:pick.label});
           }else askPokemon('dest',key==='tailCode',true,key==='energyFlare',{energyType:pick.type,energyUid:pick.uid,sourceUid:e.sourceUid});
         }return;}
-      if(e.stage==='source'&&ctx.resolvingChoice){if(ctx.action?.choiceSkip)return;const p=selected(ctx,srcOwner);if(p&&(key!=='galacticSwitch'||card({cardId:p.cardId})?.isPokemonSP)){const list=energyList(p).filter(x=>!restrict||x.type===restrict);if(list.length)options('energy',list,true,{sourceUid:p.uid});}return;}
+      if(e.stage==='source'&&ctx.resolvingChoice){if(ctx.action?.choiceSkip)return;const p=selected(ctx,srcOwner);if(p&&(key!=='galacticSwitch'||card({cardId:p.cardId})?.isPokemonSP)){const list=moveList(p);if(list.length)options('energy',list,true,{sourceUid:p.uid});}return;}
       const available=board(srcOwner).filter(p=>(key!=='psychicConnect'||p!==ss.active)&&
-        (key!=='galacticSwitch'||card({cardId:p.cardId})?.isPokemonSP)&&energyList(p).some(x=>!restrict||x.type===restrict));
+        (key!=='galacticSwitch'||card({cardId:p.cardId})?.isPokemonSP)&&moveList(p).length);
       if(key==='tailCode'){if(foe.active&&energyList(foe.active).length)options('energy',energyList(foe.active),false,{sourceUid:foe.active.uid});return;}
       if(key==='psychicConnect'||key==='galacticSwitch'||key==='energyFlare'){if(available.length)askPokemon('source',false,true,key==='energyFlare');return;}
     }
@@ -10511,8 +10512,8 @@
       if(!shifted||!to||shifted===to)return;
       const energy=[...Object.entries(shifted.energy||{}).filter(([,n])=>n>0).map(([type])=>({type})),...(shifted.specialEnergy||[]).map(r=>({uid:r.uid,cardId:r.cardId}))];
       if(ctx.resolvingChoice){const choice=index();if(choice>=energy.length)return;const picked=energy[choice];
-        if(picked.type){shifted.energy[picked.type]--;to.energy[picked.type]=Number(to.energy[picked.type]||0)+1;}
-        else{const i=(shifted.specialEnergy||[]).findIndex(r=>r.uid===picked.uid);if(i>=0)(to.specialEnergy=to.specialEnergy||[]).push(...shifted.specialEnergy.splice(i,1));}
+        if(picked.type)neoConsumeBasicUnit(ctx.state,shifted,neoBasicUnits(ctx.state,shifted,ctx.cardById).find(u=>u.originalType===picked.type),to);
+        else movePhysicalSpecial(ctx.state,ctx.cardById,shifted,to,picked.uid);
       }
       const next=[...Object.entries(shifted.energy||{}).filter(([,n])=>n>0).map(([type])=>({type})),...(shifted.specialEnergy||[]).map(r=>({uid:r.uid,cardId:r.cardId}))];
       if(next.length)options('move', [...next.map(x=>'Move '+(x.type||card({cardId:x.cardId})?.name||'Energy')+' to the new Active'),'Finish moving Energy'],false,{sourceUid:shifted.uid});return;
@@ -11274,7 +11275,7 @@
       energyId={Grass:'base1-99',Fire:'base1-98',Water:'base1-102',Lightning:'base1-100',Psychic:'base1-101',Fighting:'base1-97',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal'},
       add=(p,type,ref)=>{if(!p)return;if(ref&&card(ref)?.specialEnergy)(p.specialEnergy=p.specialEnergy||[]).push(ref);else p.energy[type]=Number(p.energy[type]||0)+1;},
       energyCards=(p,types)=>[...Object.entries(p?.energy||{}).filter(([t,n])=>n>0&&(!types||types.includes(t))).map(([type,n])=>({type,label:type+' Basic Energy'})),...(p?.specialEnergy||[]).filter(ref=>!types||types.some(t=>{const provides=ref.provides||card(ref)?.effect?.provides||{};return Number(provides[t]||0)>0||Number(provides.Miracle||0)>0;})).map(ref=>({uid:ref.uid,cardId:ref.cardId,label:card(ref)?.name||'Special Energy'}))],
-      transfer=(src,dst,pick,kind='move')=>{if(!src||!pick||kind==='hand'&&returnBlocked(ctx,src))return false;if(pick.type){if(!Number(src.energy[pick.type]||0))return false;src.energy[pick.type]--;if(kind==='discard'){ss.energyDiscard=ss.energyDiscard||{};ss.energyDiscard[pick.type]=Number(ss.energyDiscard[pick.type]||0)+1;}else if(kind==='deck')ss.deck.push({uid:'hgss-return-'+ctx.state.turnNumber+'-'+ss.deck.length,cardId:energyId[pick.type],zoneGenerated:true});else if(kind==='hand')ss.hand.push({uid:'hgss-return-'+ctx.state.turnNumber+'-'+ss.hand.length,cardId:energyId[pick.type],zoneGenerated:true});else if(dst)add(dst,pick.type);return true;}
+      transfer=(src,dst,pick,kind='move')=>{if(!src||!pick||kind==='hand'&&returnBlocked(ctx,src))return false;if(kind==='move'){if(!dst||src===dst)return false;return pick.uid?!!movePhysicalSpecial(ctx.state,ctx.cardById,src,dst,pick.uid):neoConsumeBasicUnit(ctx.state,src,neoBasicUnits(ctx.state,src,ctx.cardById).find(u=>u.type===pick.type),dst);}if(pick.type){if(!Number(src.energy[pick.type]||0))return false;src.energy[pick.type]--;if(kind==='discard'){ss.energyDiscard=ss.energyDiscard||{};ss.energyDiscard[pick.type]=Number(ss.energyDiscard[pick.type]||0)+1;}else if(kind==='deck')ss.deck.push({uid:'hgss-return-'+ctx.state.turnNumber+'-'+ss.deck.length,cardId:energyId[pick.type],zoneGenerated:true});else if(kind==='hand')ss.hand.push({uid:'hgss-return-'+ctx.state.turnNumber+'-'+ss.hand.length,cardId:energyId[pick.type],zoneGenerated:true});else if(dst)add(dst,pick.type);return true;}
         const i=(src.specialEnergy||[]).findIndex(ref=>ref.uid===pick.uid);if(i<0)return false;const [ref]=src.specialEnergy.splice(i,1);if(kind==='discard')ss.discard.push(ref);else if(kind==='deck')ss.deck.push(ref);else if(kind==='hand')ss.hand.push(ref);else if(dst)add(dst,null,ref);return true;},
       optionsFor=(slot,types)=>energyCards(slot,types),
       coins=(n,label)=>{const results=Array.from({length:n},()=>coin(ctx)),heads=results.filter(Boolean).length;ctx.state.log.push({type:'coin',side:ctx.side,reason:'HGSS '+label,results,heads});return heads;},
@@ -11394,11 +11395,13 @@
     }
     if(key==='30:energyAntics'||key==='91:energySwitch'||key==='109:leafTrans'||key==='53:cosmicCyclone'){
       const opposite=key==='30:energyAntics',board=opposite?foe:ss,types=key==='53:cosmicCyclone'?['Water']:key==='109:leafTrans'?['Grass']:null;
-      const candidates=all(board).flatMap(p=>energyCards(p,types).map(x=>({...x,uid:p.uid})));
+      const moving=key!=='53:cosmicCyclone',basicOnly=key==='91:energySwitch';
+      const choices=p=>!moving?energyCards(p,types):p?[...new Set(neoBasicUnits(ctx.state,p,ctx.cardById).filter(u=>!types||types.includes(u.type)).map(u=>u.type))].map(type=>({type})).concat(basicOnly?[]:(p.specialEnergy||[]).filter(ref=>!types||types.some(t=>attachedSpecialProvidesType(ref,t,p,ctx.cardById,ctx.state))).map(ref=>({uid:ref.uid}))):[];
+      const candidates=all(board).flatMap(p=>choices(p).map(x=>({...x,sourceUid:p.uid})));
       if(ctx.resolvingChoice&&e.stage==='source'){
         const source=selection(board),t=ctx.action.effectEnergyType,refUid=ctx.action.effectSpecialEnergyUid;
         if(!source||(!t&&!refUid))return;
-        const pick=energyCards(source,types).find(x=>x.type===t||x.uid===refUid);if(!pick)return;
+        const pick=choices(source).find(x=>refUid?x.uid===refUid:x.type===t);if(!pick)return;
         if(key==='53:cosmicCyclone'){transfer(source,null,pick,'deck');return hgss1Rule({...e,stage:'loop',moved:Number(e.moved||0)+1},{...ctx,resolvingChoice:false});}
         if(!all(board).some(p=>p.uid!==source.uid))return;
         return ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide:opposite?ctx.foeSide:ctx.side,includeActive:true,excludeUids:[source.uid],effect:{...e,stage:'target',sourceUid:source.uid,pick}});
@@ -11416,7 +11419,7 @@
       }
       if(key==='53:cosmicCyclone'&&e.stage==='loopOffer'&&ctx.resolvingChoice){if(!Number(ctx.action.choiceOption)){ctx.shuffle?.(ctx.state,ss.deck);attackDamage(20*Number(e.moved||0));return;}return hgss1Rule({...e,stage:'source',moved:e.moved},{...ctx,resolvingChoice:false});}
       if(key==='53:cosmicCyclone'&&!candidates.length){attackDamage(20*Number(e.moved||0));return;}
-      if(candidates.length&&(!key.startsWith('30')||all(board).length>1))ctx.requestChoice?.({kind:'energySource',side:'self',selectionSide:opposite?ctx.foeSide:ctx.side,energyTypes:types,includeSpecial:key!=='91:energySwitch',effect:{...e,stage:'source'}});
+      if(candidates.length&&(!key.startsWith('30')||all(board).length>1))ctx.requestChoice?.({kind:'energySource',side:'self',selectionSide:opposite?ctx.foeSide:ctx.side,energyTypes:types,includeSpecial:!basicOnly,projectBasicEnergy:moving,effect:{...e,stage:'source'}});
       else if(opposite)applyEffect({type:'status',target:'self',status:'sleep'},ctx);return;
     }
     if(key==='39:snowyPresent'){
@@ -11506,7 +11509,7 @@
     const attach= (slot,ref,fromHand=false)=>{if(!slot||!ref)return false;const c=card(ref),type=c?.energyType||c?.subtype||'Colorless';
       if(c?.specialEnergy){(slot.specialEnergy=slot.specialEnergy||[]).push(ref);}else slot.energy[type]=Number(slot.energy?.[type]||0)+1;
       ctx.onEnergyAttached?.(slot,type,1,{fromHand,energyCardId:ref.cardId});return true;};
-    const transfer=(slot,pick,where,dest)=>{if(!slot||!pick)return false;if(where==='hand'&&ss.hand.length>=Number(ss.handLimit||8))return false;let ref;
+    const transfer=(slot,pick,where,dest)=>{if(!slot||!pick)return false;if(where==='target'){if(!dest||dest===slot)return false;return pick.uid?!!movePhysicalSpecial(ctx.state,ctx.cardById,slot,dest,pick.uid):neoConsumeBasicUnit(ctx.state,slot,neoBasicUnits(ctx.state,slot,ctx.cardById).find(u=>u.type===pick.type),dest);}if(where==='hand'&&ss.hand.length>=Number(ss.handLimit||8))return false;let ref;
       if(pick.type){if(Number(slot.energy?.[pick.type]||0)<=0)return false;slot.energy[pick.type]--;ref={uid:'hgss2-return-'+ctx.state.turnNumber+'-'+slot.uid+'-'+pick.type+'-'+ss.hand.length,cardId:basicIds[pick.type],zoneGenerated:true};}
       else{const i=(slot.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i<0)return false;ref=slot.specialEnergy.splice(i,1)[0];}
       if(where==='discard'){if(ref.zoneGenerated){const b=ss.energyDiscard=ss.energyDiscard||{},type=pick.type;b[type]=Number(b[type]||0)+1;}else ss.discard.push(ref);}
@@ -11542,16 +11545,18 @@
     }
     if(key==='5:psychicPulse'){for(const p of foe.bench||[])if(Number(p.damage||0)>0)hit(p,10);return;}
     if(key==='5:magicalTrans'||key==='8:celebrationWind'||key==='13:washOut'){
-      const isWash=key==='13:washOut',isWind=key==='8:celebrationWind',from=()=>all(ss).flatMap(p=>physical(p,isWash?'Water':key==='5:magicalTrans'?'Psychic':null).filter(x=>!(isWash&&!ss.bench.includes(p))).map(x=>({...x,fromUid:p.uid})));
-      if(ctx.resolvingChoice&&stage==='origin'){const p=chosen(ss),pick=physical(p,isWash?'Water':key==='5:magicalTrans'?'Psychic':null).find(x=>x.type===act.effectEnergyType||x.uid===act.effectSpecialEnergyUid);if(!p||!pick||(isWash&&!ss.bench.includes(p)))return;
+      const isWash=key==='13:washOut',isWind=key==='8:celebrationWind',type=isWash?'Water':key==='5:magicalTrans'?'Psychic':null;
+      const moveOptions=p=>p?[...new Set(neoBasicUnits(ctx.state,p,ctx.cardById).filter(u=>!type||u.type===type).map(u=>u.type))].map(type=>({type})).concat((p.specialEnergy||[]).filter(ref=>!type||attachedSpecialProvidesType(ref,type,p,ctx.cardById,ctx.state)).map(ref=>({uid:ref.uid}))):[];
+      const from=()=>all(ss).flatMap(p=>moveOptions(p).filter(x=>!(isWash&&!ss.bench.includes(p))).map(x=>({...x,fromUid:p.uid})));
+      if(ctx.resolvingChoice&&stage==='origin'){const p=chosen(ss),pick=moveOptions(p).find(x=>act.effectSpecialEnergyUid?x.uid===act.effectSpecialEnergyUid:x.type===act.effectEnergyType);if(!p||!pick||(isWash&&!ss.bench.includes(p)))return;
         const targets=all(ss).filter(t=>t!==p&&(!isWash||t===ss.active));if(targets.length)choosePokemon('destination','self',{excludeUids:[p.uid],filter:isWash?undefined:undefined,effect:{fromUid:p.uid,pick}});return;}
       if(ctx.resolvingChoice&&stage==='destination'){const p=all(ss).find(x=>x.uid===e.fromUid),dest=chosen(ss);
         if(p&&dest&&p!==dest&&(!isWash||dest===ss.active))transfer(p,e.pick,'target',dest);
         if(isWind&&from().length)options('another',['Finish transferring Energy','Transfer another Energy']);return;}
       if(ctx.resolvingChoice&&stage==='another'&&i===0)return;
       if(!from().length||all(ss).length<2)return;
-      if(isWash&&(!ss.active||ss.bench.every(p=>!p||!physical(p,'Water').length)))return;
-      request('energySource','origin',{selectionSide:ctx.side,energyTypes:isWash?['Water']:key==='5:magicalTrans'?['Psychic']:undefined,includeSpecial:true,onlyBench:isWash,optional:isWind});return;
+      if(isWash&&(!ss.active||ss.bench.every(p=>!p||!moveOptions(p).length)))return;
+      request('energySource','origin',{selectionSide:ctx.side,energyTypes:isWash?['Water']:key==='5:magicalTrans'?['Psychic']:undefined,includeSpecial:true,projectBasicEnergy:true,onlyBench:isWash,optional:isWind});return;
     }
     if(key==='6:switchCannon'){
       if(ctx.resolvingChoice&&stage==='target'){const p=chosen(foe);if(p){hit(p,30);if(ss.bench.length)request('switchBench','swap',{selectionSide:ctx.side});}return;}
