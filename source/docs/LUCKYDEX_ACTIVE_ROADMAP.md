@@ -524,3 +524,6 @@ Pocket Team Rocket’s Raticate ex Thieving Incisors now offers a real accept/de
 
 ### v0.69.1214 follow-up R — Typed KO and reactive Basic Energy
 Kingdra Deep Sea King and Raichu Electrical Grounding choose live Water/Lightning Basic units, distinguish their physical type, and preserve temporary conversion identity. Kingdra excludes damage-effect KOs where damageKo is false. Handheld Fan transfers converted Basic units via the shared helper; Rugged Helmet clears the conversion when the actual printed Basic card returns to hand. 16/16 new battle-action tests, both sides, versus 0/16 before. Full APK and release manifest not validated. Next: attachment source/trigger consistency, remaining direct Basic transfers, manual retreat payment.
+
+### v0.69.1214 follow-up S — Hand attachment source consistency
+Shared Saturation now responds to physical Water from hand (normal or extra), not deck, discard, or Zone; honors suppression and healing prevention. Deluge, Aqua Supply, Delta Supply, Self Charge, Aquapolis Flower Supplement/Growth, SM10 Energy Present/Geyser/HandAttach report hand source and card ID. 30/30 new focused regressions vs 2/30 before. Full APK/release manifest not validated; remaining attachment source/trigger and Special Energy printed on-attachment effects still require audit; manual retreat payment follows.
