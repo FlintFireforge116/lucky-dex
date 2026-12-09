@@ -28765,6 +28765,14 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   }
   function resolveAttack(attack,ctx){return me4TrackNitro(ctx,()=>resolveAttackInternal(attack,ctx));}
   function resolveAttackInternal(attack,ctx){
+    if(attack.effect?.rule==='ex16:97:skillHack'&&ctx.action?.skillHackResolved){
+      const a=ctx.action,ref=other(ctx).hand.find(r=>r.uid===a.skillHackUid&&r.cardId===a.choiceCardId),card=ref&&ctx.cardById(ref.cardId),chosen=card?.attacks?.[a.choiceAttackIndex];
+      const fail={damage:0,pendingEffects:[],damageRules:{}};
+      if(!chosen||!card.battleEnabled||chosen.effect?.type==='copyAttack'||chosen.effect?.rule==='ex16:97:skillHack')return fail;
+      if(chosen.gxAttack||/\bGX\b/i.test(chosen.name)){if(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked)return fail;own(ctx).gxAttackUsed=true;own(ctx).sm11LastGxTurn=ctx.state.turnNumber;}
+      ctx.state.log.push({type:'copyAttack',side:ctx.side,reason:'Skill Hack',fromCardId:card.id,attack:chosen.name});
+      return resolveAttack(chosen,{...ctx,action:{...JSON.parse(a.copiedEffectSelection||'{}'),sm7SelectedCount:a.sm7SelectedCount},attack:chosen,copyDepth:Number(ctx.copyDepth||0)+1,ignoreUseCosts:false});
+    }
     // Copying an attack-based VSTAR Power consumes the copying player's
     // game-wide VSTAR use, not the original card owner's. Previews use a snapshot.
     if(attack.vstarPower&&Number(ctx.copyDepth||0)>0){

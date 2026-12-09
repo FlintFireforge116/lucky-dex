@@ -4527,7 +4527,24 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         if(!opts.length)return finishDeclaredAttack(state,side,pending.attackAction);
         beginEffectChoice(state,side,ss.active,{kind:'option',side:'self',options:opts.map(x=>x.label),optionCardIds:opts.map(()=>card.id),opts,copyCardId:card.id,special:'ex14SkillCopyAttack',optional:false,attackAction:{...pending.attackAction,skillCopyUid:ref.uid},prompt:'Skill Copy — choose an attack from '+card.name});return state;
       }
-      if(pending.special==='sm10HypnoticHand'||pending.special==='sm10HypnoticAttack'||pending.special==='sv7SeekAttack'||pending.special==='sv10HaughtyOrderAttack'||pending.special==='ex14SkillCopyAttack'){
+      if(pending.special==='ex16SkillHackHand'){
+        const board=state.sides[side],enemy=state.sides[side==='player'?'opponent':'player'],ref=enemy.hand[matched.choiceHandIndex],card=data.cardById(ref?.cardId),source=findSlotByUid(state,side,pending.sourceUid);
+        state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
+        if(!source||!ref||!pending.allowedUids.includes(ref.uid)||!card?.battleEnabled)return finishDeclaredAttack(state,side,pending.attackAction);
+        const opts=[],ctx={...effectContext(state,side,{},source),isAttack:true,choiceDepth:1,ignoreUseCosts:false};
+        for(const [i,atk] of (card.attacks||[]).entries()){
+          if(!effects.supportsEffect(atk.effect)||atk.effect?.type==='copyAttack'||['ex16:97:skillHack','sm10HypnoticReign','sm10Sv7Seek','sm10Sv10HaughtyOrder'].includes(atk.effect?.rule)||(atk.gxAttack||/\bGX\b/i.test(atk.name))&&(board.gxAttackUsed||board.sm11GxLocked)||atk.vstarPower&&board.vstarPowerUsed)continue;
+          const nested=effects.choicesForEffect(atk.effect,{...ctx,attack:atk});
+          for(const sub of nested.length?nested:[{}]){
+            const target=sub.target||sub.choiceTarget||sub.effectTarget,idx=sub.benchIndex??sub.choiceBenchIndex??sub.effectBenchIndex;
+            const label=sub.choiceLabel||[target?target+(/bench/i.test(target)&&idx!=null?' '+(Number(idx)+1):''):null,sub.choiceCardId?data.cardById(sub.choiceCardId)?.name:null,sub.effectEnergyType,sub.choiceSkip?'Skip':null,sub.effectSelection].filter(Boolean).join(' · ');
+            opts.push({i,sub,label:atk.name+(label?' — '+label:'')});
+          }
+        }
+        if(!opts.length)return finishDeclaredAttack(state,side,pending.attackAction);
+        beginEffectChoice(state,side,source,{kind:'option',side:'self',special:'ex16SkillHackAttack',opts,options:opts.map(o=>o.label),optionCardIds:opts.map(()=>card.id),copyCardId:card.id,attackAction:{...pending.attackAction,skillHackUid:ref.uid},prompt:'Skill Hack — choose the copied attack and its payment'});return state;
+      }
+      if(pending.special==='sm10HypnoticHand'||pending.special==='sm10HypnoticAttack'||pending.special==='sv7SeekAttack'||pending.special==='sv10HaughtyOrderAttack'||pending.special==='ex14SkillCopyAttack'||pending.special==='ex16SkillHackAttack'){
         const ss=state.sides[side],enemy=state.sides[side==='player'?'opponent':'player'];state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         if(pending.special==='sm10HypnoticHand'){
           if(matched.choiceSkip)return finishDeclaredAttack(state,side,pending.attackAction);
@@ -4538,6 +4555,11 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         }
         if(matched.choiceSkip)return finishDeclaredAttack(state,side,pending.attackAction);
         const opt=pending.opts[matched.choiceOption],copyCardId=opt.cardId||pending.copyCardId,action={...pending.attackAction,choiceCardId:copyCardId,choiceAttackIndex:opt.i,copiedEffectSelection:JSON.stringify(opt.sub)},rule=data.cardById(copyCardId)?.attacks?.[opt.i]?.effect?.rule;
+        if(pending.special==='ex16SkillHackAttack'){
+          if(!enemy.hand.some(r=>r.uid===action.skillHackUid&&r.cardId===copyCardId))return finishDeclaredAttack(state,side,pending.attackAction);
+          const chosen=data.cardById(copyCardId)?.attacks?.[opt.i];
+          if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||''))state.sm10GXAttack={side,uid:ss.active.uid,turn:state.turnNumber};
+        }
         if(pending.special==='ex14SkillCopyAttack'){
           action.det1CopiedCostPaid=!!opt.payable;
           if(!opt.payable)return finishDeclaredAttack(state,side,action);
@@ -5308,6 +5330,15 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const copiedAttack=attack.effect?.source==='dragonDiscard'&&s.discard.some(r=>r.cardId===matched.choiceCardId)?data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]:attack.effect?.source==='previousEvolution'&&(attacker.stack||[]).slice(0,-1).includes(matched.choiceCardId)?data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]:attack.effect?.type==='sm2Rule'&&attack.effect.rule==='copycat'&&foe.lastAttackTurn===state.turnNumber-1?data.cardById(foe.lastAttackCardId)?.attacks?.find(a=>a.name===foe.lastAttackName&&!a.name.endsWith('-GX')):copiedSource&&data.cardById(copiedSource.cardId)?.attacks?.[matched.choiceAttackIndex];
       if(attack.effect?.det1Copy)matched.det1CopiedCostPaid=!!copiedAttack&&effectContext(state,side).canPayCopiedCost(copiedAttack);
       if(state.format==='classic'){const gx=attack.gxAttack||/\bGX\b/i.test(attack.name)||copiedAttack&&(copiedAttack.gxAttack||/\bGX\b/i.test(copiedAttack.name));if(gx)state.sm10GXAttack={side,uid:attacker.uid,turn:state.turnNumber};else delete state.sm10GXAttack;}
+      if(attack.effect?.rule==='ex16:97:skillHack'){
+        // The opponent's hand becomes known only after the attack is declared.
+        knowledgeReveal(state,side,foeSide,'revealHand',foe.hand);
+        state.log.push({type:'revealHand',side,revealedSide:foeSide,cards:foe.hand.map(r=>r.cardId),reason:'Skill Hack'});
+        const pool=foe.hand.filter(r=>data.cardById(r.cardId)?.kind==='pokemon'&&data.cardById(r.cardId)?.battleEnabled&&(data.cardById(r.cardId)?.attacks||[]).length);
+        const action={...matched,skillHackResolved:true};
+        if(pool.length){beginEffectChoice(state,side,attacker,{kind:'opponentHandCard',side:'self',special:'ex16SkillHackHand',allowedUids:pool.map(r=>r.uid),attackAction:action,prompt:'Skill Hack — choose a Pokémon from the revealed hand'});return state;}
+        return finishDeclaredAttack(state,side,action);
+      }
       if(attack.effect?.rule==='sm10HypnoticReign'){
         knowledgeReveal(state,side,foeSide,'revealHand',foe.hand);
         state.log.push({type:'revealHand',side,revealedSide:foeSide,cards:foe.hand.map(x=>x.cardId)});
@@ -5466,7 +5497,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide],attacker=attackSource(state,side,matched),attackerCard=data.cardById(attacker.cardId),attackSourceCard=data.cardById(matched.attackCardId||attacker.cardId),attack=attackSourceCard.attacks[matched.attackIndex];
       const sv7Goad=attack.effect?.sv7Goad||(attack.effect?.rule==='sm10Sv7Seek'&&matched.sv7SeekUid&&data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]?.effect?.sv7Goad);
       context=context||{...effectContext(state,side,matched,attacker),isAttack:true};
-      if(attack.effect?.det1Copy||attack.effect?.sm12Copy||attack.effect?.source==='dragonDiscard'||['sm10HypnoticReign','sm10Sv7Seek','sm10Sv10HaughtyOrder'].includes(attack.effect?.rule)){context.action={...JSON.parse(matched.copiedEffectSelection||'{}'),sm7SelectedCount:matched.sm7SelectedCount};context.attack=data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex];}
+      if(attack.effect?.det1Copy||attack.effect?.sm12Copy||attack.effect?.source==='dragonDiscard'||attack.effect?.rule==='ex16:97:skillHack'&&matched.skillHackResolved&&matched.choiceCardId||['sm10HypnoticReign','sm10Sv7Seek','sm10Sv10HaughtyOrder'].includes(attack.effect?.rule)){context.action={...JSON.parse(matched.copiedEffectSelection||'{}'),sm7SelectedCount:matched.sm7SelectedCount};context.attack=data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex];}
       // Some printed attacks explicitly resolve an effect BEFORE damage.
       // A Pokémon Tool removed by Peck Off must not reduce the incoming hit.
       // General timing metadata keeps those pre-damage effects out of the
