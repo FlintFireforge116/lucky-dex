@@ -4174,10 +4174,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     const card=data.cardById(ref.cardId),s=state.sides[side];
     let kind;
     if(card?.name==='Capture Energy')kind='capture';
+    else if(card?.id==='ecard3-142')kind='bounce';
+    else if(card?.id==='ecard3-144'&&(target.stack||[]).length>1)kind='retro';
     else if(target===s.active&&card?.name==='Warp Energy')kind='warp';
     else if(target===s.active&&card?.name==='Cyclone Energy')kind='cyclone';
     if(!kind)return;
-    (state.handSpecialEnergyChoices||(state.handSpecialEnergyChoices=[])).push({side,targetUid:target.uid,kind});
+    (state.handSpecialEnergyChoices||(state.handSpecialEnergyChoices=[])).push({side,targetUid:target.uid,kind,energyUid:ref.uid});
   }
   function offerHandSpecialEnergyChoice(state,koResume,koCause){
     if(state.phase!=='battle'||!state.handSpecialEnergyChoices?.length)return false;
@@ -4186,7 +4188,13 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const target=findSlotByUid(state,q.side,q.targetUid);
       if(q.kind==='capture'){
         effects.applyEffect({type:'sm7Rule',rule:'swsh2CaptureEnergy'},effectContext(state,q.side,{},target||s.active));
-      }else if(target&&target===s.active){
+      }else if(q.kind==='bounce'&&target){
+        const eligible=effects.holonReturnOptions(state,target,data.cardById,q.energyUid).filter(p=>!p.uid);
+        if(eligible.length)beginEffectChoice(state,q.side,target,{kind:'option',side:'self',options:eligible.map(p=>p.label),optionCardIds:eligible.map(p=>p.cardId),optional:false,effect:{type:'neoRule',rule:'skyridge:bounceEnergy',eligible,targetUid:target.uid}});
+        else {const i=(target.specialEnergy||[]).findIndex(r=>r.uid===q.energyUid);if(i>=0)s.hand.push(...target.specialEnergy.splice(i,1));}
+      }else if(q.kind==='retro'&&target){
+        if((target.stack||[]).length>1)beginEffectChoice(state,q.side,target,{kind:'option',side:'self',options:['Keep this Evolution','Heal 20 and devolve'],effect:{type:'neoRule',rule:'skyridge:retroEnergy',targetUid:target.uid}});
+      }else if(target&&target===s.active&&['warp','cyclone'].includes(q.kind)){
         const chooser=q.kind==='cyclone'?foeSide:q.side;
         if(state.sides[chooser].bench.length)beginEffectChoice(state,q.side,target,{kind:'switchBench',side:q.kind==='cyclone'?'opponent':'self',selectionSide:chooser,optional:false,effect:{type:'neoRule',rule:q.kind==='cyclone'?'dp7:94:cycloneEnergy':'dp7:95:warpEnergy'}});
       }
