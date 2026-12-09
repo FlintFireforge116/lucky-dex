@@ -54,7 +54,7 @@ A={
 ('67','Sucker Punch'):BONUS(30,{'type':'selfHasEnergyType','energyType':'Darkness'}),
 ('69','Spit Acid'):S(ST('burn'),Q(ST('paralysis'))),
 ('71','Nasty Plot'):SEARCH(1),
-('71','Foul Play'):{'type':'copyAttack','source':'opponentActive','ignoreUseCosts':True},
+('71','Foul Play'):{'type':'copyAttack','source':'opponentActive'},
 ('73','Blindside'):R('blindside'),
 ('73','Punishment'):BONUS(60,{'type':'opponentMatches','filter':{'stage':'Stage 2'}}),
 ('80','Pickup'):SEARCH(1,source='discard',kind='trainer',trainerType='Item'),

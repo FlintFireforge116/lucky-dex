@@ -72,7 +72,7 @@ A.update({
  ('96','Frozen Wings'):R('frozenWings'),('96','Hail Blizzard'):{'type':'lock','action':'attack','attackName':'Hail Blizzard','target':'self','duration':'nextOwnTurn'},
  ('100','Heat Crash'):N,
  ('101','Eerie Glow'):S(ST('burn'),ST('confusion')),
- ('102','Nasty Plot'):SEARCH(1),('102','Foul Play'):{'type':'copyAttack','source':'opponentActive','ignoreUseCosts':True},
+ ('102','Nasty Plot'):SEARCH(1),('102','Foul Play'):{'type':'copyAttack','source':'opponentActive'},
  ('103','Berserker Blade'):{'type':'multiTargetDamage','target':'opponentBench','count':2,'amount':40},
  ('5','Revenge Blast'):R('revengeBlast'),('94','Revenge Blast'):R('revengeBlast'),
  ('50','Outrage'):{'type':'damageFromDamage','source':'self','amount':1},

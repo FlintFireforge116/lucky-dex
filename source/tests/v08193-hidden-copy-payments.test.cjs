@@ -1,0 +1,22 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',data=require(A+'tcg-classic-battle-data'),core=require(A+'tcgp-battle-core');
+const ids=['sm10-119','sv7-58','sv10-150','sv10-219','svp-218'];
+const ref=(cardId,uid)=>({cardId,uid});
+function setup(side,id,donor,extra={}){const s=core.createBattle({format:'classic',playerDeck:data.CLASSIC30_LOANER_DECK,opponentDeck:data.CLASSIC30_LOANER_DECK,seed:31,firstSide:side,playerEnergyTypes:['Metal'],opponentEnergyTypes:['Metal']});s.phase='battle';s.activeSide=side;s.turnNumber=8;const other=side==='player'?'opponent':'player';for(const w of ['player','opponent']){const b=s.sides[w];b.turnCount=4;b.hand=[];b.discard=[];b.energyDiscard={};b.active=core.makePokemonSlot(w===side?id:'LAB-SUBSTITUTE',1,w+'a');b.active.weaknessOverride='None';b.active.resistanceOverride='None';b.bench=[0,1].map(i=>({...core.makePokemonSlot('LAB-SUBSTITUTE',1,w+'b'+i),benchSlot:i}));}const us=s.sides[side],them=s.sides[other];us.active.energy={...(id==='sm10-119'?{Darkness:1}:id==='sv7-58'?{Psychic:1,Metal:1}:{Metal:2}),...extra};them.active.energy={Metal:1,Lightning:1};if(id==='sm10-119')them.hand=[ref(donor,'donor')];else if(id==='sv7-58')us.deck.unshift(ref(donor,'donor'));else them.deck.unshift(ref(donor,'donor'));return {s,side,id,us,them,attacker:us.active,defender:them.active};}
+function act(h,pred){const side=h.s.choiceSide||h.side,opts=core.legalActions(h.s,side),a=opts.find(pred);assert.ok(a,JSON.stringify(opts));core.applyAction(h.s,side,a);return a;}
+function choose(h,regex){return act(h,a=>a.type==='effectChoice'&&regex.test(a.choiceLabel||h.s.pendingChoice?.options?.[a.choiceOption]||''));}
+function finish(h){let n=0;while(h.s.phase==='effectChoice'&&n++<20)act(h,a=>a.type==='effectChoice'&&!a.choiceSkip);assert.ok(n<20);}
+function start(h,donor){act(h,a=>a.type==='attack'&&a.attackIndex===0);if(h.id==='sm10-119')act(h,a=>a.type==='effectChoice'&&a.choiceCardId===donor);}
+for(const side of ['player','opponent'])for(const id of ids){
+ test(side+' '+id+' copied Kindle pays a chosen Water Energy',()=>{const h=setup(side,id,'gym1-61',{Water:1});start(h,'gym1-61');choose(h,/Kindle.*Water Energy/);finish(h);assert.equal(h.defender.damage,10);assert.equal(h.us.energyDiscard.Water,1);assert.equal(h.attacker.energy.Water||0,0);assert.equal(Object.values(h.them.energyDiscard).reduce((a,b)=>a+b,0),1);});
+ test(side+' '+id+' missing Neo Lugia mixed payment fails',()=>{const h=setup(side,id,'neo1-9');start(h,'neo1-9');choose(h,/Elemental Blast/);finish(h);assert.equal(h.defender.damage,0);assert.deepEqual(h.us.energyDiscard,{});});
+ test(side+' '+id+' complete Neo Lugia mixed payment succeeds',()=>{const h=setup(side,id,'neo1-9',{Fire:1,Water:1,Lightning:1});start(h,'neo1-9');choose(h,/Elemental Blast/);finish(h);assert.equal(h.defender.damage,90);for(const t of ['Fire','Water','Lightning'])assert.equal(h.us.energyDiscard[t],1);});
+ test(side+' '+id+' Blue Flare with no Fire remains a damaging attack',()=>{const h=setup(side,id,'bw1-26');start(h,'bw1-26');choose(h,/Blue Flare/);finish(h);assert.equal(h.defender.damage,120);assert.equal(h.us.energyDiscard.Fire||0,0);});
+ test(side+' '+id+' Blue Flare with one Fire discards it',()=>{const h=setup(side,id,'bw1-26',{Fire:1});start(h,'bw1-26');choose(h,/Blue Flare/);finish(h);assert.equal(h.defender.damage,120);assert.equal(h.us.energyDiscard.Fire,1);});
+}
+for(const side of ['player','opponent'])for(const id of ids){
+ test(side+' '+id+' copied Power Shot pays own hand Grass only',()=>{const h=setup(side,id,'sv6pt5-5');h.us.hand=[ref('base1-99','grass'),ref('base1-90','keep')];start(h,'sv6pt5-5');choose(h,/Power Shot.*Discard Grass Energy/);finish(h);assert.equal(h.defender.damage,170);assert.ok(h.us.discard.some(r=>r.uid==='grass'));assert.ok(h.us.hand.some(r=>r.uid==='keep'));});
+ test(side+' '+id+' copied Power Shot fails without hand Grass',()=>{const h=setup(side,id,'sv6pt5-5',{Grass:1});start(h,'sv6pt5-5');choose(h,/Power Shot/);finish(h);assert.equal(h.defender.damage,0);assert.equal(h.attacker.energy.Grass,1);});
+ test(side+' '+id+' copy source physical card conserved',()=>{const h=setup(side,id,'bw1-26');start(h,'bw1-26');choose(h,/Blue Flare/);finish(h);const zone=id==='sm10-119'?h.them.discard:id==='sv7-58'?h.us.discard:h.them.deck;assert.equal(zone.filter(r=>r.uid==='donor').length,1);});
+}
