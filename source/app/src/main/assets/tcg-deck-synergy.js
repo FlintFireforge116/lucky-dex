@@ -145,7 +145,7 @@
   if(card?.kind!=='trainer')return null;
   const e=card.effect,rule=e?.rule||e?.effect?.rule;
   if(card.id==='gym1-106')return {owner:"Brock's",roles:['search']};
-  if(card.id==='sv9-153'&&e?.rule==='sm12DiscardAttach'&&e.targetFilter?.nameContains==="N's ")return {owner:"N's ",roles:['energy-recovery','ramp']};
+  if(e?.type==='sm7Rule'&&e?.rule==='sm12DiscardAttach'&&e.targetFilter?.nameContains==="N's ")return {owner:"N's ",roles:['energy-recovery','ramp']};
   if(card.id==='sv9-151')return {owner:"Lillie's ",roles:['prize-protection']};
   if(card.id==='sv9-148'&&e?.type==='sequence'&&e.effects?.length===2&&e.effects.every(x=>x.type==='modifier'&&x.scope==='self'&&x.filter?.nameContains==="Hop's ")&&e.effects.some(x=>x.stat==='attackCost'&&x.amount===-1)&&e.effects.some(x=>x.stat==='attackDamageActiveOnly'&&x.amount===30))return {owner:"Hop's ",roles:['damage','attack-support']};
   return ownerContracts[rule]||null;
@@ -533,6 +533,11 @@
    const f=Object.fromEntries(Object.entries(e.filter).filter(([k,v])=>!(chosenHeal&&k==='damaged'&&v===true)));
    if(Object.keys(f).length===1&&([...TYPES,'Dragon','Fairy'].includes(f.subtype)||f.pokemonGX===true||f.megaEvolutionEx===true))
     return {filter:{kind:'pokemon',...f},roles:['healing'],source:e.type};
+  }
+  // Exact single discard-attachment contracts, including equivalent reprints.
+  if(e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===1&&e.basicOnly===true&&e.benchOnly===true&&!e.drawToAfter&&!e.condition){
+   if(e.targetType==='Psychic'&&e.energyType==='Psychic'&&!e.targetFilter)return {filter:{kind:'pokemon',subtype:'Psychic'},basicEnergySource:'Psychic',roles:['energy'],source:e.rule};
+   if(e.targetFilter?.nameContains==="N's "&&Object.keys(e.targetFilter).length===1&&!e.energyType)return {filter:{kind:'pokemon',nameContains:"N's "},basicEnergySource:'any',roles:['energy'],source:e.rule};
   }
   // Audited two-Energy same-recipient Supporters. Discard timing and Prize
   // conditions remain battle rules; require a potential Basic Energy source.
