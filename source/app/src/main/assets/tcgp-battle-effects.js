@@ -32515,7 +32515,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if((ctx.attack?.name==='Nightcap'||e.det1Copy||e.swsh2Copy||e.source==='dragonDiscard')&&(chosen.gxAttack||/\bGX\b/i.test(chosen.name))){if(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked){damage=0;return;}own(ctx).gxAttackUsed=true;if(e.source==='dragonDiscard')own(ctx).sm11LastGxTurn=ctx.state.turnNumber;}
         const nestedAction=(e.det1Copy||e.sm12Copy||e.source==='dragonDiscard')?{...JSON.parse(a.copiedEffectSelection||'{}'),sm7SelectedCount:a.sm7SelectedCount}:a;
         if((e.det1Copy||e.sm35Trickster)&&chosen.effect?.type==='copyAttack'){damage=0;return;}
-        if(e.source==='skillCopy'&&chosen.vstarPower){if(own(ctx).vstarPowerUsed){damage=0;return;}own(ctx).vstarPowerUsed=true;}
+        // Copied VSTAR powers are checked and consumed by resolveAttackInternal.
         if(e.det1Copy||e.source==='dragonDiscard')ctx.state.log.push({type:'copyAttack',side:ctx.side,fromCardId:sourceCard.id,attack:chosen.name});
         const copied=resolveAttack(chosen,{...ctx,action:nestedAction,attack:chosen,copyDepth:Number(ctx.copyDepth||0)+1,ignoreUseCosts:!!e.ignoreUseCosts});damage=copied.damage;damageTarget=copied.damageTarget;damageRules={...damageRules,...copied.damageRules};pending.push(...copied.pendingEffects);return;
       }

@@ -4561,9 +4561,10 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
           if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||''))state.sm10GXAttack={side,uid:ss.active.uid,turn:state.turnNumber};
         }
         if(pending.special==='ex14SkillCopyAttack'){
-          action.det1CopiedCostPaid=!!opt.payable;
-          if(!opt.payable)return finishDeclaredAttack(state,side,action);
-          const chosen=data.cardById(copyCardId)?.attacks?.[opt.i];if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||''))state.sm10GXAttack={side,uid:ss.active.uid,turn:state.turnNumber};
+          const chosen=data.cardById(copyCardId)?.attacks?.[opt.i];
+          action.det1CopiedCostPaid=!!(opt.payable&&chosen&&ss.discard.some(r=>r.uid===action.skillCopyUid&&r.cardId===copyCardId)&&effectContext(state,side,{},ss.active).canPayCopiedCost(chosen)&&!(chosen.vstarPower&&ss.vstarPowerUsed)&&!((chosen.gxAttack||/\bGX\b/i.test(chosen.name))&&(ss.gxAttackUsed||ss.sm11GxLocked)));
+          if(!action.det1CopiedCostPaid)return finishDeclaredAttack(state,side,action);
+          if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||''))state.sm10GXAttack={side,uid:ss.active.uid,turn:state.turnNumber};
         }
         if(['dc1RockStomp','dc1DualBlizzard','sv10LavaBurst' ,'sv10CrescendoWave','sv10ErasureBall','sv8pt5FlashingSpear','sv2Graffiti','sv6SpillTea','czPsyPurge','swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn','wpBurningFire','me2InfernoX','swsh9DynamicSpark','swsh7ExtremeFreeze','svpThunderstrikeTail','svpTwoBumpBolt','swsh7SpiralBurst','swsh7MaxBurst','swsh6Tentacles','sv5TricolorPump','sv5CrossBreaker','sv5BellowingThunder','sv4MagmaPurge','swsh6MaxLance','swsh6RepeatedStrike','swsh4FlyingFury','swsh35Whisk','swsh2MaxBeating','sm12FabledFlarebolts','sm10Fireball','sm10RocketSplash','crushBurn','bw10:crushAndBurn','sandyFear','sm75ExplosiveJet','sm8LavaFlow','sm8MindBlown','sm9ElectromagneticBomb'].includes(rule)&&sm7BeforeAttack(state,side,action,rule,0))return state;
         return finishDeclaredAttack(state,side,action);
@@ -5467,7 +5468,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
   function finishMimedGames(state,side,action){
     const chosen=data.cardById(action.choiceCardId)?.attacks?.[action.choiceAttackIndex],board=state.sides[side];
     if(chosen?.gxAttack||/\bGX\b/i.test(chosen?.name||'')){if(board.gxAttackUsed||board.sm11GxLocked)return finishDeclaredAttack(state,side,{...action,choiceAttackIndex:undefined});board.gxAttackUsed=true;board.sm11LastGxTurn=state.turnNumber;state.sm10GXAttack={side,uid:board.active.uid,turn:state.turnNumber};}
-    if(chosen?.vstarPower){if(board.vstarPowerUsed)return finishDeclaredAttack(state,side,{...action,choiceAttackIndex:undefined});board.vstarPowerUsed=true;}
+    // The shared copied-attack resolver consumes the VSTAR marker exactly once.
+    if(chosen?.vstarPower&&board.vstarPowerUsed)return finishDeclaredAttack(state,side,{...action,choiceAttackIndex:undefined});
     const sm7Rule=chosen?.effect?.type==='sm7Rule'||chosen?.effect?.rule==='bw10:crushAndBurn'?chosen.effect.rule:null,matched=action;
     if(['dc1RockStomp','dc1DualBlizzard','sv10LavaBurst','sv10CrescendoWave','sv10ErasureBall','sv8pt5FlashingSpear','sv2Graffiti','sv6SpillTea','czPsyPurge','swsh11ScrapShort','swsh11MaxFrost','swsh11FloeReturn','wpBurningFire','me2InfernoX','swsh9DynamicSpark','swsh7ExtremeFreeze','svpThunderstrikeTail','svpTwoBumpBolt','swsh7SpiralBurst','swsh7MaxBurst','swsh6Tentacles','sv5TricolorPump','sv5CrossBreaker','sv5BellowingThunder','sv4MagmaPurge','swsh6MaxLance','swsh6RepeatedStrike','swsh4FlyingFury','swsh35Whisk','swsh2MaxBeating','sm12FabledFlarebolts','sm10Fireball','sm10RocketSplash','crushBurn','bw10:crushAndBurn','sandyFear','sm75ExplosiveJet','sm8LavaFlow','sm8MindBlown','sm9ElectromagneticBomb'].includes(sm7Rule)&&sm7BeforeAttack(state,side,matched,sm7Rule,0))return state;
     if(sm7Rule==='sandyFear')shuffle(state,state.sides[side==='player'?'opponent':'player'].deck);
