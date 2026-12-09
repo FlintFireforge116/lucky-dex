@@ -4475,7 +4475,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(pending.special==='sv6HandheldFan'){
         const p=findSlotByUid(state,pending.attackerSide,pending.attackerUid),pick=pending.opts?.[matched.choiceOption],dst=state.sides[pending.attackerSide].bench.find(t=>t.uid===pick?.targetUid);
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
-        if(p&&dst&&p!==dst&&pick){if(pick.uid){const i=(p.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i>=0)(dst.specialEnergy||(dst.specialEnergy=[])).push(...p.specialEnergy.splice(i,1));}else if(Number(p.energy?.[pick.type])>0){p.energy[pick.type]--;dst.energy[pick.type]=Number(dst.energy[pick.type]||0)+1;}state.log.push({type:'sv6HandheldFan',side,attackerUid:p.uid,targetUid:dst.uid,energy:pick.uid||pick.type});}
+        if(p&&dst&&p!==dst&&pick){if(pick.uid){effects.movePhysicalSpecial(state,data.cardById,p,dst,pick.uid);}else if(Number(p.energy?.[pick.type])>0){p.energy[pick.type]--;dst.energy[pick.type]=Number(dst.energy[pick.type]||0)+1;}state.log.push({type:'sv6HandheldFan',side,attackerUid:p.uid,targetUid:dst.uid,energy:pick.uid||pick.type});}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='swsh6RuggedHelmet'){
@@ -4555,12 +4555,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(pending.special==='sv151ElectricalGrounding'){
         const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),unit=pending.units?.[matched.choiceOption];
-        if(!matched.choiceSkip&&src&&dst){if(unit?.type==='Lightning'&&Number(src.energy?.Lightning)>0){src.energy.Lightning--;dst.energy.Lightning=Number(dst.energy.Lightning||0)+1;}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Lightning',src,data.cardById,state));if(i>=0)(dst.specialEnergy||(dst.specialEnergy=[])).push(...src.specialEnergy.splice(i,1));}}
+        if(!matched.choiceSkip&&src&&dst){if(unit?.type==='Lightning'&&Number(src.energy?.Lightning)>0){src.energy.Lightning--;dst.energy.Lightning=Number(dst.energy.Lightning||0)+1;}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Lightning',src,data.cardById,state));if(i>=0)effects.movePhysicalSpecial(state,data.cardById,src,dst,unit.uid);}}
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='swsh5DeepSeaKing'){
         const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),unit=pending.units?.[matched.choiceOption];
-        if(src&&dst){if(matched.choiceSkip){(src.swsh5DeepSeaSeen||(src.swsh5DeepSeaSeen=[])).push(dst.uid);}else if(unit?.type==='Water'&&Number(src.energy?.Water)>0){src.energy.Water--;dst.energy.Water=Number(dst.energy.Water||0)+1;}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Water',src,data.cardById,state));if(i>=0){dst.specialEnergy=dst.specialEnergy||[];dst.specialEnergy.push(...src.specialEnergy.splice(i,1));}}}
+        if(src&&dst){if(matched.choiceSkip){(src.swsh5DeepSeaSeen||(src.swsh5DeepSeaSeen=[])).push(dst.uid);}else if(unit?.type==='Water'&&Number(src.energy?.Water)>0){src.energy.Water--;dst.energy.Water=Number(dst.energy.Water||0)+1;}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Water',src,data.cardById,state));if(i>=0)effects.movePhysicalSpecial(state,data.cardById,src,dst,unit.uid);}}
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='sm7Grounding'||pending.special==='sm7WishPrize'){
