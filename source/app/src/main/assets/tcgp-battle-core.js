@@ -5500,6 +5500,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const sv7Goad=attack.effect?.sv7Goad||(attack.effect?.rule==='sm10Sv7Seek'&&matched.sv7SeekUid&&data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex]?.effect?.sv7Goad);
       context=context||{...effectContext(state,side,matched,attacker),isAttack:true};
       if(attack.effect?.det1Copy||attack.effect?.sm12Copy||attack.effect?.source==='dragonDiscard'||state.format==='classic'&&attack.effect?.type==='copyAttack'&&attack.effect.source!=='previousEvolution'&&matched.copiedEffectSelection!=null||attack.effect?.rule==='ex16:97:skillHack'&&matched.skillHackResolved&&matched.choiceCardId||['sm10HypnoticReign','sm10Sv7Seek','sm10Sv10HaughtyOrder'].includes(attack.effect?.rule)){context.action={...JSON.parse(matched.copiedEffectSelection||'{}'),sm7SelectedCount:matched.sm7SelectedCount};context.attack=data.cardById(matched.choiceCardId)?.attacks?.[matched.choiceAttackIndex];}
+      if(result.copyResolution){const leaf=result.copyResolution;context.action=leaf.action;context.attack=data.cardById(leaf.cardId)?.attacks?.[leaf.attackIndex];}
       // Some printed attacks explicitly resolve an effect BEFORE damage.
       // A Pokémon Tool removed by Peck Off must not reduce the incoming hit.
       // General timing metadata keeps those pre-damage effects out of the

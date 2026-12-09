@@ -28779,7 +28779,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(own(ctx).vstarPowerUsed)return {damage:0,pendingEffects:[],damageRules:{}};
       own(ctx).vstarPowerUsed=true;
     }
-    ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
+    ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false,copyResolution;const pending=[];
     function visit(e){
       // Gym Heroes Kindle requires one physical attachment before damage;
       // the opposing discard is a separate secondary effect, not a cost.
@@ -32513,11 +32513,16 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(Number(ctx.copyDepth||0)>4){damage=0;return;}
         if((e.swsh2Copy||e.source==='dragonDiscard')&&chosen.effect?.type==='copyAttack'){damage=0;return;}
         if((ctx.attack?.name==='Nightcap'||e.det1Copy||e.swsh2Copy||e.source==='dragonDiscard')&&(chosen.gxAttack||/\bGX\b/i.test(chosen.name))){if(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked){damage=0;return;}own(ctx).gxAttackUsed=true;if(e.source==='dragonDiscard')own(ctx).sm11LastGxTurn=ctx.state.turnNumber;}
+        const classicBoard=ctx.state.format==='classic'&&['opponentActive','opponentBench','opponentPokemon','selfBench'].includes(e.source)&&!e.det1Copy&&!e.opponentChooses;
+        const key=sourceCard.id+':'+Number(a.choiceAttackIndex),trail=ctx.copyTrail||[];
+        if(classicBoard&&(a.choiceCardId!=null&&sourceCard.id!==a.choiceCardId||chosen.effect?.type==='copyAttack'&&(sourceCard.id==='sm8-106'&&chosen.name==='Nightcap'&&other(ctx).prizes.length!==2||trail.includes(key)||!a.copiedEffectSelection||Number(ctx.copyDepth||0)>=4||chosen.effect.opponentChooses||!['opponentActive','opponentBench','opponentPokemon','selfBench'].includes(chosen.effect.source)||chosen.effect.det1Copy||chosen.effect.swsh4CoinCopy))){damage=0;return;}
         const nestedAction=(e.det1Copy||e.sm12Copy||e.source==='dragonDiscard'||a.copiedEffectSelection!=null&&ctx.state.format==='classic'&&e.source!=='previousEvolution')?{...JSON.parse(a.copiedEffectSelection||'{}'),sm7SelectedCount:a.sm7SelectedCount}:a;
         if((e.det1Copy||e.sm35Trickster)&&chosen.effect?.type==='copyAttack'){damage=0;return;}
         // Copied VSTAR powers are checked and consumed by resolveAttackInternal.
         if(e.det1Copy||e.source==='dragonDiscard')ctx.state.log.push({type:'copyAttack',side:ctx.side,fromCardId:sourceCard.id,attack:chosen.name});
-        const copied=resolveAttack(chosen,{...ctx,action:nestedAction,attack:chosen,copyDepth:Number(ctx.copyDepth||0)+1,ignoreUseCosts:!!e.ignoreUseCosts});damage=copied.damage;damageTarget=copied.damageTarget;damageRules={...damageRules,...copied.damageRules};pending.push(...copied.pendingEffects);return;
+        const copied=resolveAttack(chosen,{...ctx,action:nestedAction,attack:chosen,copyDepth:Number(ctx.copyDepth||0)+1,copyTrail:[...trail,key],ignoreUseCosts:!!e.ignoreUseCosts});
+        if(classicBoard)copyResolution=copied.copyResolution||{cardId:sourceCard.id,attackIndex:Number(a.choiceAttackIndex),action:nestedAction};
+        damage=copied.damage;damageTarget=copied.damageTarget;damageRules={...damageRules,...copied.damageRules};pending.push(...copied.pendingEffects);return;
       }
       if(e.type==='sm7Rule'&&['sm9Swim','sm9DragOff','sm9TrashCrash'].includes(e.rule)){
         const act=ctx.action||{},foe=other(ctx),ss=own(ctx);
@@ -32602,7 +32607,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
        pokemonOn(own(ctx)).some(p=>p.cardId==='xy9-49'&&!abilitiesSuppressed(ctx.state,ctx.side,p,ctx.cardById)))
       damageRules.ignoreEffects=true;
     if(!attackDoesNothing&&snap99HasSign(ctx.state,3,ctx.attacker,ctx.cardById)&&(Number(ctx.attacker?.energy?.Fire||0)>0||(ctx.attacker?.specialEnergy||[]).some(r=>attachedSpecialProvidesType(r,'Fire',ctx.attacker,ctx.cardById,ctx.state))))pending.push({type:'snap99Smoke'});
-    return {damage:Math.max(0,damage),pendingEffects:pending.map(e=>e.sm9CounterPlacement||!printedCounterPlacement(attack.text)?e:{...e,sm9CounterPlacement:true}),damageTarget,damageRules};
+    return {damage:Math.max(0,damage),pendingEffects:pending.map(e=>e.sm9CounterPlacement||!printedCounterPlacement(attack.text)?e:{...e,sm9CounterPlacement:true}),damageTarget,damageRules,...(copyResolution?{copyResolution}:{})};
   }
   function targetChoices(selector,ctx){
     const ownSide=own(ctx),foe=other(ctx);const bench=(ss,prefix)=>ss.bench.filter(Boolean).map(s=>({target:prefix+'bench',benchIndex:Number(s.benchSlot)}));
@@ -33925,7 +33930,12 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         }
         return out.length?out:[{}];
       }
-      for(const slot of slots){const card=ctx.cardById(slot.cardId);if(effect.filter&&!matchesFilter(card,effect.filter,slot))continue;if(effect.allowedNamePrefix&&!card?.name?.startsWith(effect.allowedNamePrefix))continue;if(effect.excludeEx&&(card?.isEx||card?.points>=2||/ ex$/.test(card?.name||'')))continue;for(const [attackIndex,attack] of (card?.attacks||[]).entries()){if(attack.vstarPower&&own(ctx).vstarPowerUsed)continue;if(effect.swsh2Copy&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)||(attack.gxAttack||/\bGX\b/i.test(attack.name))&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked)))continue;if(effect.sm35Trickster&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)))continue;if(effect.nonGxOnly&&(attack.gxAttack||/\bGX\b/i.test(attack.name)||attack.effect?.type==='copyAttack'))continue;if(ctx.attack?.name==='Nightcap'&&/\bGX\b/i.test(attack.name)&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked))continue;if(effect.requiresCopiedCost&&typeof ctx.canPayCopiedCost==='function'&&!ctx.canPayCopiedCost(attack))continue;const depth=Number(ctx.choiceDepth||0);const nested=depth>=2?[{}]:choicesForEffect(attack.effect,{...ctx,attack,choiceDepth:depth+1,ignoreUseCosts:!!effect.ignoreUseCosts});const bases=nested.length?nested:[{}];for(const sub of bases)out.push({...sub,...((effect.sm12Copy||ctx.state.format==='classic'&&attack.effect?.type!=='copyAttack')?{copiedEffectSelection:JSON.stringify(sub)}:{}),choiceTarget:slot===ss.active?'active':'bench',choiceBenchIndex:slot.benchSlot,choiceCardId:slot.cardId,choiceAttackIndex:attackIndex});}}
+      for(const slot of slots){const card=ctx.cardById(slot.cardId);if(effect.filter&&!matchesFilter(card,effect.filter,slot))continue;if(effect.allowedNamePrefix&&!card?.name?.startsWith(effect.allowedNamePrefix))continue;if(effect.excludeEx&&(card?.isEx||card?.points>=2||/ ex$/.test(card?.name||'')))continue;for(const [attackIndex,attack] of (card?.attacks||[]).entries()){if(attack.vstarPower&&own(ctx).vstarPowerUsed)continue;if(effect.swsh2Copy&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)||(attack.gxAttack||/\bGX\b/i.test(attack.name))&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked)))continue;if(effect.sm35Trickster&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)))continue;if(effect.nonGxOnly&&(attack.gxAttack||/\bGX\b/i.test(attack.name)||attack.effect?.type==='copyAttack'))continue;if(ctx.attack?.name==='Nightcap'&&/\bGX\b/i.test(attack.name)&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked))continue;if(effect.requiresCopiedCost&&typeof ctx.canPayCopiedCost==='function'&&!ctx.canPayCopiedCost(attack))continue;const depth=Number(ctx.choiceDepth||0),classic=ctx.state.format==='classic',recursive=attack.effect?.type==='copyAttack',key=card.id+':'+attackIndex,trail=ctx.copyTrail||[];
+        if(classic&&trail.includes(key))continue; // Also bound cycles through compound/coin-flip copy effects.
+        if(classic&&recursive&&(card.id==='sm8-106'&&attack.name==='Nightcap'&&other(ctx).prizes.length!==2||depth>=4||attack.effect.opponentChooses||!['opponentActive','opponentBench','opponentPokemon','selfBench'].includes(attack.effect.source)||attack.effect.det1Copy||attack.effect.swsh4CoinCopy))continue;
+        const nested=(!classic&&depth>=2)||depth>=5?[{}]:choicesForEffect(attack.effect,{...ctx,attack,choiceDepth:depth+1,copyTrail:[...trail,key],ignoreUseCosts:!!effect.ignoreUseCosts});
+        const bases=classic&&recursive?nested.filter(sub=>sub.choiceCardId):nested.length?nested:[{}];
+        for(const sub of bases)out.push({...sub,...((effect.sm12Copy||classic)?{copiedEffectSelection:JSON.stringify(sub)}:{}),choiceTarget:slot===ss.active?'active':'bench',choiceBenchIndex:slot.benchSlot,choiceCardId:slot.cardId,choiceAttackIndex:attackIndex});}}
       if(out.length)return out;
       return effect.requiresCopiedCost?[]:(ctx.isAttack?[{}]:[]);
     }

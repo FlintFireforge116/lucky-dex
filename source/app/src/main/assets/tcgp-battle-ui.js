@@ -165,11 +165,17 @@
     const copied=copiedAttackOption(action,state,side);if(!copied)return null;
     const outcome=copied.damage==='0'||!copied.damage?'EFFECT ONLY':`${copied.damage} DMG`;
     const description=copied.text?` · ${copied.text}`:'';
-    const nested=action.copiedEffectSelection?JSON.parse(action.copiedEffectSelection):null;
+    let nested=action.copiedEffectSelection?JSON.parse(action.copiedEffectSelection):null;
+    const chain=[];let move=copied.attack;
+    for(let depth=0;depth<4&&move?.effect?.type==='copyAttack'&&nested?.choiceCardId&&nested.copiedEffectSelection;depth++){
+      const source=data.cardById(nested.choiceCardId),next=source?.attacks?.[nested.choiceAttackIndex];if(!next)break;
+      const position=nested.choiceTarget==='bench'?` (Bench ${Number(nested.choiceBenchIndex)+1})`:nested.choiceTarget==='active'?' (Active)':'';
+      chain.push(`COPY ${source.name}${position}: ${next.name}`);move=next;nested=JSON.parse(nested.copiedEffectSelection);
+    }
     const target=nested&&(nested.choiceTarget||nested.effectTarget||nested.target),index=nested&&(nested.choiceBenchIndex??nested.effectBenchIndex??nested.benchIndex);
     const aimed=target?`Target ${/bench/i.test(target)?'Bench '+(Number(index)+1):'Active'}${/opponent/i.test(target)?' (opponent)':''}`:'';
     const detail=nested?(action.choiceLabel||nested.choiceLabel||nested.effectSelection||nested.choiceCardId||''):'';
-    const suffix=[aimed,detail].filter(Boolean).join(' · ');
+    const suffix=[...chain,aimed,detail].filter(Boolean).join(' · ');
     const donor=action.choiceTarget==='bench'?` (Bench ${Number(action.choiceBenchIndex)+1})`:action.choiceTarget==='active'?' (Active)':'';
     return `${copied.originalName} → COPY ${copied.source.name}${donor}: ${copied.attack.name} (${outcome})${description}${suffix?' · '+suffix:''}`;
   }
