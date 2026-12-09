@@ -1,0 +1,13 @@
+# v0.69.1176 — Compound post-hit Energy discard audit
+
+Baseline v1175 cumulative patch. GitHub Actions #1482 (1172) successful, #1483 (1173) and #1485 (1175) in progress when checked. #1484 (1174) remains failed at historical BW1 test; recovery in v1175. No APK/device acceptance claimed for v1176.
+
+23 explicit card/name pairs extend the physical Energy choice system to fixed post-hit discard children of sequence effects. Includes Groudon, Kyogre, Infernape, Deoxys, White Kyurem-EX, Hydreigon BREAK, Kyurem, Drapion V, Walrein, Luxray V, custom Snap Zapdos, Donphan, Blaziken, Regice ex, Larry's Staraptor and Garchomp. Preserve printed attack affordability, true use costs and before-damage payments; leave unreviewed Typhlosion Flame Wheel and mixed typed discard sequences outside the opt-in. Scope is registered descriptors and their outcomes, not a comprehensive official print review.
+
+Discard continuation serializes original declaration action, protected-target UID set and dealt damage. On successive mandatory choices the current Energy source choice is used only for payment; subsequent effects receive original declaration action and protection context. Preserves chosen opposing Bench target for Blaziken and Larry's Staraptor; protection, heal, defense and status effects resume after required payment, and multi-target hits continue with distinct legal choices. Existing partial availability and no-progress rules remain unchanged.
+
+Tests: identical 138-case fixture fails all 138 on v1175 (assertions explicitly require new independent choice or partial/empty availability) and passes 138/138 on v1176. Expanded 148/148 adds reduction, original target protection, no Bench, burn checkup and actual printed cost. Bilateral fixtures use a pre-existing Solar Power cost-reduction rule to test partial and zero secondary discard, not a new rule. Existing Legends Awakened Groudon/Kyogre regression updated to perform both mandatory legal selections, assert exact discard and preserve original Bench damage assertions; independent suite 18/18. Initial targeted historical sweep 418/419; sole failure was that old immediate-discard assumption.
+
+Empty-board diagnostic scans 20,022 registered positive-damage attack records: 38 flags, zero exceptions (unchanged; diagnostic not an official legality oracle).
+
+Final validation: 1,928/1,928 release-gate tests passed (1,733 focused + 195 historical), clean shell exit. Targeted historical rerun 419/419 passed after the old Groudon/Kyogre interaction test was updated. Version, Gradle source and 30 shared release contracts passed. APK/device validation pending.

@@ -1361,6 +1361,14 @@ for(const card of CARDS)for(const attack of card.attacks||[]){
   if(SEQUENTIAL_POST_HIT_DISCARDS[card.id]===attack.name&&e?.type==='discardEnergyCard'&&Number(attack.damage)>0&&Number(e.amount)>1&&!e.useCost&&!e.required&&!e.xypChooseEnergy&&e.timing!=='beforeDamage')attack.effect={...e,chooseEachEnergy:true};
 }
 
+// Explicit compound post-hit payments. Preserve older true use costs and
+// leave unaudited descriptors untouched.
+const COMPOUND_POST_HIT_DISCARDS={'dp6-29':'Major Earthquake','dp6-32':'High Tide','dp7-3':'Spreading Fire','col1-2':'Cell Storm','col1-SL1':'Cell Storm','bw7-103':'Ice Burn','bw7-146':'Ice Burn','bwp-BW63':'Ice Burn','xy11-87':'Calamity Blast','sm10-50':'Hail Prison','swsh4-106':'Hazardous Claws','swsh4-175':'Hazardous Claws','swsh6-39':'Hail Prison','swsh10-50':'Radiating Pulse','swsh10-168':'Radiating Pulse','SNAP99-145':'Thunderous Explosion','sv8-103':'Guarded Rolling','sv10-42':'Inferno Kick Flurry','sv10-192':'Inferno Kick Flurry','me2pt5-48':'Ice Prison','me2pt5-170':'Feathery Strike','me2pt5-249':'Feathery Strike','pop9-1':'Jet Sword'};
+for(const card of CARDS)for(const attack of card.attacks||[]){
+  const e=attack.effect;
+  if(COMPOUND_POST_HIT_DISCARDS[card.id]===attack.name&&e?.type==='sequence'&&Number(attack.damage)>0)attack.effect={...e,effects:e.effects.map(x=>x.type==='discardEnergyCard'&&x.target==='self'&&Number(x.amount)>1&&!x.required&&!x.useCost&&!x.condition&&x.timing!=='beforeDamage'?{...x,chooseEachEnergy:true}:x)};
+}
+
 // Legacy v0.69.63 seed details retained as provenance fixtures. v0.69.64's
 // complete Base Set mechanics live in tcg-classic-base1.js; registering these
 // seed rows is idempotent and preserves the original audited starter records.

@@ -56,7 +56,7 @@ test('Groudon and Kyogre let player choose acceleration from actual hand; discar
   const options=core.legalActions(s,'player').filter(x=>x.type==='effectChoice');assert.equal(options.length,3);choose(s,2);
   if(s.phase==='effectChoice')choose(s,1);
   assert.equal(s.sides.player.hand.length,0);assert.ok(s.sides.player.active.energy[type]>=5||s.sides.player.bench[0].energy[type]>=2);
-  s=board(id);s.sides.player.bench=[slot('dp6-117','bench')];s.sides.opponent.bench=[slot('dp5-12','enemy')];attack(s,1);assert.equal(s.sides.player.active.energy[type],3);
+  s=board(id);s.sides.player.bench=[slot('dp6-117','bench')];s.sides.opponent.bench=[slot('dp5-12','enemy')];attack(s,1);for(let i=0;i<2;i++){assert.equal(s.pendingChoice?.kind,'energySource');const choice=core.legalActions(s,'player').find(a=>a.effectEnergyType===type);assert.ok(choice);core.applyAction(s,'player',choice);}assert.equal(s.sides.player.active.energy[type],3);assert.equal(s.sides.player.energyDiscard[type],2);
   assert.equal(id==='dp6-29'?s.sides.player.bench[0].damage:s.sides.opponent.bench[0].damage,id==='dp6-29'?10:20);
  }
 });
