@@ -672,7 +672,7 @@
   }
   function effectContext(state,side,action,attacker){
     const foeSide=side==='player'?'opponent':'player';
-    return {state,side,foeSide,publicSupplement:(owner,id,generated,count)=>knowledgeSupplement(state,owner.id||side,id,generated,count),me4HandEnergyLegal:(who,ref,p)=>state.sides[who].hand.includes(ref)&&data.cardById(ref.cardId)?.basicEnergy&&pokemonOn(state.sides[who]).includes(p)&&physicalHandEnergyTargetLegal(state,who,data.cardById(ref.cardId),p,true),me4AttachHandEnergy:(who,ref,p)=>{const board=state.sides[who],i=board.hand.indexOf(ref);if(i<0||!data.cardById(ref.cardId)?.basicEnergy||!pokemonOn(board).includes(p)||!physicalHandEnergyTargetLegal(state,who,data.cardById(ref.cardId),p,true))return false;attachPhysicalHandEnergy(state,who,{handIndex:i,target:p===board.active?'active':'bench',benchIndex:p.benchSlot},true);return !board.hand.includes(ref)&&!board.discard.includes(ref);},canStartSnap99Duel:()=>snap99DuelPairs(state,side,action?.trainerRef,true).length>0,startSnap99Duel:()=>snap99DuelStart(state,side),attacker:attacker||state.sides[side].active,defender:state.sides[foeSide].active,action:action||{},cardById:data.cardById,handEnergyTargets:ref=>ref?.cardId==='swsh1-186'&&!state.sides[side].hand.some(x=>x.uid!==ref.uid&&x.uid!==action?.trainerRef?.uid)?[]:pokemonOn(state.sides[side]).filter(p=>physicalHandEnergyTargetLegal(state,side,data.cardById(ref?.cardId),p,true)),canAttachRecoveredSpecial:(ref,target)=>physicalHandEnergyTargetLegal(state,pokemonOn(state.sides[foeSide]).includes(target)?foeSide:side,data.cardById(ref?.cardId),target,true,true),canMoveTool:(ref,target)=>toolTargetLegal(state,pokemonOn(state.sides[foeSide]).includes(target)?foeSide:side,data.cardById(ref?.cardId),target),attachPhysicalEnergy:(ref,target,paid=false)=>{const ss=state.sides[side],i=ss.hand.findIndex(x=>x.uid===ref?.uid);if(i<0||!pokemonOn(ss).includes(target)||!physicalHandEnergyTargetLegal(state,side,data.cardById(ref.cardId),target,true,paid))return false;attachPhysicalHandEnergy(state,side,{handIndex:i,target:target===ss.active?'active':'bench',benchIndex:target.benchSlot},true);return !ss.hand.includes(ref)&&!ss.discard.includes(ref);},quizNames:(hint,answer)=>sm11QuizNames(state,hint,answer),rareCandyMatches,random,shuffle,drawCard:(who)=>{const ref=drawCard(who);if(ref&&state.format==='classic'){const from=who===state.sides.player?'player':'opponent',otherSide=from==='player'?'opponent':'player';if(state.sides[otherSide].active?.cardId==='SNAPFOUNJA-033'){
+    return {state,side,foeSide,publicSupplement:(owner,id,generated,count)=>knowledgeSupplement(state,owner.id||side,id,generated,count),me4HandEnergyLegal:(who,ref,p)=>state.sides[who].hand.includes(ref)&&data.cardById(ref.cardId)?.basicEnergy&&pokemonOn(state.sides[who]).includes(p)&&physicalHandEnergyTargetLegal(state,who,data.cardById(ref.cardId),p,true),me4AttachHandEnergy:(who,ref,p)=>{const board=state.sides[who],i=board.hand.indexOf(ref);if(i<0||!data.cardById(ref.cardId)?.basicEnergy||!pokemonOn(board).includes(p)||!physicalHandEnergyTargetLegal(state,who,data.cardById(ref.cardId),p,true))return false;attachPhysicalHandEnergy(state,who,{handIndex:i,target:p===board.active?'active':'bench',benchIndex:p.benchSlot},true);return !board.hand.includes(ref)&&!board.discard.includes(ref);},canStartSnap99Duel:()=>snap99DuelPairs(state,side,action?.trainerRef,true).length>0,startSnap99Duel:()=>snap99DuelStart(state,side),attacker:attacker||state.sides[side].active,defender:state.sides[foeSide].active,action:action||{},cardById:data.cardById,handEnergyTargets:ref=>ref?.cardId==='swsh1-186'&&!state.sides[side].hand.some(x=>x.uid!==ref.uid&&x.uid!==action?.trainerRef?.uid)?[]:pokemonOn(state.sides[side]).filter(p=>physicalHandEnergyTargetLegal(state,side,data.cardById(ref?.cardId),p,true)),canAttachRecoveredSpecial:(ref,target)=>physicalHandEnergyTargetLegal(state,pokemonOn(state.sides[foeSide]).includes(target)?foeSide:side,data.cardById(ref?.cardId),target,true,true,false),canMoveTool:(ref,target)=>toolTargetLegal(state,pokemonOn(state.sides[foeSide]).includes(target)?foeSide:side,data.cardById(ref?.cardId),target),attachPhysicalEnergy:(ref,target,paid=false)=>{const ss=state.sides[side],i=ss.hand.findIndex(x=>x.uid===ref?.uid);if(i<0||!pokemonOn(ss).includes(target)||!physicalHandEnergyTargetLegal(state,side,data.cardById(ref.cardId),target,true,paid))return false;attachPhysicalHandEnergy(state,side,{handIndex:i,target:target===ss.active?'active':'bench',benchIndex:target.benchSlot},true);return !ss.hand.includes(ref)&&!ss.discard.includes(ref);},quizNames:(hint,answer)=>sm11QuizNames(state,hint,answer),rareCandyMatches,random,shuffle,drawCard:(who)=>{const ref=drawCard(who);if(ref&&state.format==='classic'){const from=who===state.sides.player?'player':'opponent',otherSide=from==='player'?'opponent':'player';if(state.sides[otherSide].active?.cardId==='SNAPFOUNJA-033'){
       const idx=who.hand.findIndex(r=>r.uid===ref.uid);if(idx>=0){who.hand.splice(idx,1);who.deck.push(ref);state.log.push({type:'founjaLookout',side:from,cardId:ref.cardId});}}
       if(state.sides[otherSide].active?.cardId==='SNAPFLORIO-096')state.log.push({type:'revealDraw',side:from,cardId:ref.cardId,reason:'Circle Soar'});}return ref;},maxHp:(which,slot)=>maxHp(state,which,slot),retreatCost:(which,slot)=>retreatCost(state,which,slot),effectiveEnergy:slot=>{const which=pokemonOn(state.sides.player).includes(slot)?'player':'opponent';return effectiveEnergy(state,which,slot);},canPayCopiedCost:attack=>effects.canPayCost(effectiveEnergy(state,side,attacker||state.sides[side].active),attackCost(state,side,attack)),endTurn:()=>endTurn(state),requestChoice:spec=>{
       const forced=state.xy3ForcedSupporter;
@@ -4057,7 +4057,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       ['bw9ItemsLockedUntil','ex15TrainerLockUntil','ex7TrainerLockedUntil','ex8TrainerLockUntil','neoDestinyTrainerLockUntil','sm9HandLockUntil','sm4HandLockUntil','ex16ChillingBreathUntil','founjaNoHandUntil'].some(k=>Number(s[k]||0)>=state.turnNumber)||s.neoTrainerLockTurn===state.turnNumber;
   }
 
-  function physicalHandEnergyTargetLegal(state,side,card,slot,extra=false,paid=false){
+  // Effect recovery/movement does not originate in the hand. Keep recipient and general attachment restrictions.
+  function physicalHandEnergyTargetLegal(state,side,card,slot,extra=false,paid=false,fromHand=true){
     if(state.format==='classic'&&Number(slot?.swsh7PrimevalUntil||0)===state.turnNumber)return false;
     const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide];
     if(!card||!slot)return false;
@@ -4067,12 +4068,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(card.id==='swsh8-244'&&!recipient?.fusionStrike)return false;
     if(['swsh5-140','swsh5-182','swsh6-159'].includes(card.id)&&!recipient?.rapidStrike)return false;
     if(['swsh5-141','swsh5-183','swsh6-157'].includes(card.id)&&!recipient?.singleStrike)return false;
-    if(card.id==='swsh1-186'&&!paid&&s.hand.length<2)return false;
+    if(fromHand&&card.id==='swsh1-186'&&!paid&&s.hand.length<2)return false;
     const battery=card.id==='sm10-58',crazy=!!card.specialEnergy&&pokemonOn(s).some(p=>p.cardId==='sm10-157'&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
     if(extra){
       if(card.kind!=='energy'||!(card.basicEnergy||card.specialEnergy)||card.battleEnabled===false&&!card.basicEnergy)return false;
-      if(Number(s.dp7EmperorAuraUntil||0)>=state.turnNumber)return false;
-      if(card.specialEnergy&&(effects.isActionLocked(state,side,'SpecialEnergy',data.cardById)||foe.active?.cardId==='bw10-23'&&!effects.abilitiesSuppressed(state,foeSide,foe.active,data.cardById)))return false;
+      if(fromHand&&Number(s.dp7EmperorAuraUntil||0)>=state.turnNumber)return false;
+      if(card.specialEnergy&&(effects.isActionLocked(state,side,'SpecialEnergy',data.cardById)||fromHand&&foe.active?.cardId==='bw10-23'&&!effects.abilitiesSuppressed(state,foeSide,foe.active,data.cardById)))return false;
     }
     const validEnergyTarget=slot=>slot&&!slot.gymEnergyLock&&(!energyTextActive||card.id!=='neo4-16'||/^(?:Light |Shining )/.test(data.cardById(slot.cardId)?.name||''));if(!validEnergyTarget(slot))return false;if(battery&&!['Vikavolt','Vikavolt-GX'].includes(data.cardById(slot.cardId)?.name))return false;if(!extra&&!battery&&!crazy&&s.handEnergyUsed&&!(s.sm8Harmonics?.turn===state.turnNumber&&s.sm8Harmonics?.uid===slot.uid&&pokemonOn(s).some(p=>p.cardId==='sm8-67'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))&&s.xy5GrowthBonus?.targetUid!==slot.uid&&Number(s.sm1UnlimitedHandEnergyTurn)!==Number(state.turnNumber))return false;const mon=data.cardById(slot.cardId),energyType=card.basicEnergy?(card.energyType||card.subtype):card.effect?.provides&&Object.keys(card.effect.provides)[0];
        if(energyTextActive&&['sm10-190','sm10-234'].includes(card.id)&&!['Stage 1','Stage 2','BREAK'].includes(mon?.stage))return false;
@@ -4084,13 +4085,13 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(energyTextActive&&card.id==='xy6-97'&&!mon?.types?.includes('Dragon'))return false;
        if(energyTextActive&&card.id==='xy7-82'&&!effects.effectiveTypes(state,side,slot,data.cardById).includes('Darkness'))return false;
        if(energyTextActive&&card.id==='xy7-83'&&!effects.effectiveTypes(state,side,slot,data.cardById).includes('Lightning'))return false;
-       if(Number(slot?.swsh2NoHandEnergyUntil||0)>=state.turnNumber||Number(slot?.ex5NoHandEnergyUntil||0)>=state.turnNumber||Number(slot?.xy4NoHandEnergyUntil||0)>=state.turnNumber)return false;
-       if(slot===s.active&&Number(s.dp2EnergyHandLockUntil||0)>=state.turnNumber)return false;
+       if(fromHand&&(Number(slot?.swsh2NoHandEnergyUntil||0)>=state.turnNumber||Number(slot?.ex5NoHandEnergyUntil||0)>=state.turnNumber||Number(slot?.xy4NoHandEnergyUntil||0)>=state.turnNumber))return false;
+       if(fromHand&&slot===s.active&&Number(s.dp2EnergyHandLockUntil||0)>=state.turnNumber)return false;
        // Holon's Stage 1 Pokémon may be attached as Energy only when the
        // recipient already holds an Energy CARD; one card is returned on attach.
        if(effects.holonPokemonProvider(card)?.Miracle===2&&!effects.holonReturnOptions(state,slot,data.cardById).length)return false;
        const opposing=side==='player'?'opponent':'player';
-       if(slot.conditions?.sleep&&pokemonOn(state.sides[opposing]).some(p=>p.cardId==='ex11-23'&&!effects.abilitiesSuppressed(state,opposing,p,data.cardById)))return false;
+       if(fromHand&&slot.conditions?.sleep&&pokemonOn(state.sides[opposing]).some(p=>p.cardId==='ex11-23'&&!effects.abilitiesSuppressed(state,opposing,p,data.cardById)))return false;
        if(energyTextActive&&['ex4-86','dc1-33'].includes(card.id)&&!mon?.name?.startsWith("Team Aqua's"))return false;
        if(energyTextActive&&card.id==='ex7-95'&&!/^(?:Dark |Rocket's )/.test(mon?.name||''))return false;
        if(energyTextActive&&['ex8-93','ex8-95','ex15-87','ex15-89','pop4-10','pop5-8'].includes(card.id)&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
@@ -4099,12 +4100,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(energyTextActive&&card.id==='xy9-113'&&!mon?.types?.includes('Water'))return false;
        if(energyTextActive&&['ex4-87','dc1-34'].includes(card.id)&&!mon?.name?.startsWith("Team Magma's"))return false;
        if(energyTextActive&&['ex4-88','ex9-87','ex14-88','pop5-4'].includes(card.id)&&(!['Stage 1','Stage 2'].includes(mon?.stage)||mon?.pokemonEx))return false;
-       if((battery||card.specialEnergy)&&Number(s.dp2BindPulseUntil||0)>=state.turnNumber)return false;
-       if((battery||card.specialEnergy)&&slot===s.active&&
+       if(fromHand&&(battery||card.specialEnergy)&&Number(s.dp2BindPulseUntil||0)>=state.turnNumber)return false;
+       if(fromHand&&(battery||card.specialEnergy)&&slot===s.active&&
          state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex14-17'&&
          !effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)&&
          !['Darkness Energy','Metal Energy'].includes(card.name))return false;
-       if((battery||card.specialEnergy)&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex9-91'&&slot===s.active&&!['Darkness Energy','Metal Energy'].includes(card.name))return false;
+       if(fromHand&&(battery||card.specialEnergy)&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex9-91'&&slot===s.active&&!['Darkness Energy','Metal Energy'].includes(card.name))return false;
        if(energyTextActive&&card.id==='ex10-98'&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
        if(card.id==='ecard3-142'&&!effects.holonReturnOptions(state,slot,data.cardById).some(p=>!p.uid))return false;
        if(energyTextActive&&card.id==='ecard2-145'&&mon?.stage==='Basic')return false;
