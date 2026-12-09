@@ -1,0 +1,665 @@
+{
+  "total": 20022,
+  "blocked": [
+    {
+      "id": "base1-29",
+      "name": "Haunter",
+      "attack": "Dream Eater",
+      "damage": 50,
+      "cost": "PP",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "This attack only works when the Defending Pokémon is Asleep."
+    },
+    {
+      "id": "base5-40",
+      "name": "Dark Machoke",
+      "attack": "Drag Off",
+      "damage": 20,
+      "cost": "FFC",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "benchAtLeast",
+              "side": "opponent",
+              "amount": 1
+            }
+          },
+          {
+            "type": "neoRule",
+            "rule": "skyridge:dragOff"
+          }
+        ]
+      },
+      "text": "Before damage, switch an opposing Benched Pokémon into Active; this attack targets the new Active Pokémon."
+    },
+    {
+      "id": "gym1-48",
+      "name": "Erika's Weepinbell",
+      "attack": "Flytrap",
+      "damage": 20,
+      "cost": "GG",
+      "effect": {
+        "type": "gymRule",
+        "rule": "flytrap"
+      },
+      "text": "Switch one opposing Benched Pokémon Active before dealing the damage. Requires an opposing Benched Pokémon."
+    },
+    {
+      "id": "gym2-76",
+      "name": "Giovanni's Nidoran ♂",
+      "attack": "Retaliation",
+      "damage": 30,
+      "cost": "G",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "selfRemainingHpAtMost",
+          "amount": 20
+        }
+      },
+      "text": "Can only use this attack with at least two damage counters on Giovanni's Nidoran male."
+    },
+    {
+      "id": "gym2-93",
+      "name": "Sabrina's Abra",
+      "attack": "Synchronize",
+      "damage": 40,
+      "cost": "PC",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "equalEnergyCount"
+        }
+      },
+      "text": "You may use this attack only if both Active Pokémon have the same number of attached Energy cards."
+    },
+    {
+      "id": "ecard1-80",
+      "name": "Haunter",
+      "attack": "Dream Eater",
+      "damage": 50,
+      "cost": "PC",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "Only works while defending Pokémon is Asleep."
+    },
+    {
+      "id": "ex3-34",
+      "name": "Houndoom",
+      "attack": "Flamethrower",
+      "damage": 50,
+      "cost": "FCC",
+      "effect": {
+        "type": "discardEnergyCard",
+        "target": "self",
+        "amount": 1,
+        "energyType": "Fire",
+        "strictEnergyType": true
+      },
+      "text": "Discard a Fire Energy card attached to Houndoom."
+    },
+    {
+      "id": "ex4-21",
+      "name": "Team Magma's Mightyena",
+      "attack": "Overrun",
+      "damage": 10,
+      "cost": "F",
+      "effect": {
+        "type": "neoRule",
+        "rule": "ex4:21:0"
+      },
+      "text": "Choose 1 of your opponent's Benched Pokémon. This attack does 10 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+    },
+    {
+      "id": "ex16-31",
+      "name": "Kirlia",
+      "attack": "Dream Eater",
+      "damage": 50,
+      "cost": "PC",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "If the Defending Pokémon is not Asleep, this attack does nothing."
+    },
+    {
+      "id": "pl1-92",
+      "name": "Shuppet",
+      "attack": "Fade Out",
+      "damage": 30,
+      "cost": "P",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "benchAtLeast",
+              "amount": 1
+            }
+          },
+          {
+            "type": "returnToHand",
+            "target": "self",
+            "returnBasicEnergy": true
+          }
+        ]
+      },
+      "text": "Return Shuppet and all cards attached to it to your hand. (If you don't have any Benched Pokémon, this attack does nothing.)"
+    },
+    {
+      "id": "pl2-9",
+      "name": "Luxray GL",
+      "attack": "Trash Bolt",
+      "damage": 70,
+      "cost": "LCC",
+      "effect": {
+        "type": "discardChosenHand",
+        "filter": {
+          "kind": "energy"
+        },
+        "amount": 1,
+        "side": "self",
+        "required": true,
+        "zeroDamageIfFailed": true
+      },
+      "text": "Discard an Energy card from your hand. (If you can't discard a card from your hand, this attack does nothing.)"
+    },
+    {
+      "id": "bw1-48",
+      "name": "Munna",
+      "attack": "Dream Eater",
+      "damage": 60,
+      "cost": "PP",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "If the Defending Pokémon is not Asleep, this attack does nothing."
+    },
+    {
+      "id": "bw1-49",
+      "name": "Musharna",
+      "attack": "Dream Eater",
+      "damage": 90,
+      "cost": "PP",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "If the Defending Pokémon is not Asleep, this attack does nothing."
+    },
+    {
+      "id": "xy12-48",
+      "name": "Haunter",
+      "attack": "Dream Eater",
+      "damage": 80,
+      "cost": "PC",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "If your opponent's Active Pokémon is not Asleep, this attack does nothing."
+    },
+    {
+      "id": "sm5-63",
+      "name": "Dawn Wings Necrozma-GX",
+      "attack": "Moon's Eclipse-GX",
+      "damage": 180,
+      "cost": "PPP",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "ownPrizesMore"
+            }
+          },
+          {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": true
+          }
+        ]
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. Prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "sm5-90",
+      "name": "Dusk Mane Necrozma-GX",
+      "attack": "Sun's Eclipse-GX",
+      "damage": 250,
+      "cost": "MMM",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "ownPrizesMore"
+        }
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "sm5-143",
+      "name": "Dawn Wings Necrozma-GX",
+      "attack": "Moon's Eclipse-GX",
+      "damage": 180,
+      "cost": "PPP",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "ownPrizesMore"
+            }
+          },
+          {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": true
+          }
+        ]
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. Prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "sm5-145",
+      "name": "Dusk Mane Necrozma-GX",
+      "attack": "Sun's Eclipse-GX",
+      "damage": 250,
+      "cost": "MMM",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "ownPrizesMore"
+        }
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "sm5-161",
+      "name": "Dawn Wings Necrozma-GX",
+      "attack": "Moon's Eclipse-GX",
+      "damage": 180,
+      "cost": "PPP",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "ownPrizesMore"
+            }
+          },
+          {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": true
+          }
+        ]
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. Prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "sm5-163",
+      "name": "Dusk Mane Necrozma-GX",
+      "attack": "Sun's Eclipse-GX",
+      "damage": 250,
+      "cost": "MMM",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "ownPrizesMore"
+        }
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "sm6-96",
+      "name": "Arceus ◇",
+      "attack": "Trinity Star",
+      "damage": 30,
+      "cost": "C",
+      "effect": {
+        "type": "sm6Rule",
+        "rule": "energySpread",
+        "amount": 3,
+        "trinity": true
+      },
+      "text": "You can use this attack only if you have Grass, Water, and Lightning Pokémon on your Bench. Search your deck for up to 3 basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+    },
+    {
+      "id": "sm12-20",
+      "name": "Decidueye",
+      "attack": "Tracking Shot",
+      "damage": 80,
+      "cost": "CC",
+      "effect": {
+        "type": "selectedDamage",
+        "target": "opponentBench",
+        "amount": 80,
+        "filter": {
+          "damaged": true
+        }
+      },
+      "text": "This attack does 80 damage to 1 of your opponent's Benched Pokémon that has any damage counters on it. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+    },
+    {
+      "id": "swsh9-4",
+      "name": "Breloom",
+      "attack": "Powdery Uppercut",
+      "damage": 130,
+      "cost": "G",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "sm10LastAttackSelf",
+          "name": "Spore Ball"
+        }
+      },
+      "text": "You can use this attack only if this Pokémon used Spore Ball during your last turn."
+    },
+    {
+      "id": "swsh12-85",
+      "name": "Dedenne",
+      "attack": "Dede-Short",
+      "damage": 60,
+      "cost": "L",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "swsh12LastAttack",
+              "name": "Togedemaru",
+              "attack": "Toge Dash"
+            }
+          },
+          {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        ]
+      },
+      "text": "You can use this attack only if 1 of your Togedemaru used Toge Dash during your last turn. Your opponent's Active Pokémon is now Paralyzed."
+    },
+    {
+      "id": "SNAPFOUNJA-065",
+      "name": "Yanmega",
+      "attack": "Mach Dart",
+      "damage": 60,
+      "cost": "C",
+      "effect": {
+        "type": "lentalRule",
+        "rule": "founja:machDart"
+      },
+      "text": "Only usable if this Pokémon moved from your Bench to Active this turn."
+    },
+    {
+      "id": "SNAP99-149",
+      "name": "Dragonite",
+      "attack": "Victorious Emerge",
+      "damage": 140,
+      "cost": "CCC",
+      "effect": {
+        "type": "snap99VictoriousEmerge"
+      },
+      "text": "You can use this attack only if this Pokémon moved from your Bench to the Active Spot during this turn. If your opponent’s Active Pokémon is Knocked Out by damage from this attack, take 1 more Prize card. Discard all Energy from this Pokémon."
+    },
+    {
+      "id": "sv2-73",
+      "name": "Pincurchin",
+      "attack": "Follow-Up Kerzap",
+      "damage": 100,
+      "cost": "L",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "sm10LastAttackSelf",
+          "name": "Stun Needle"
+        }
+      },
+      "text": "You can use this attack only if this Pokémon used Stun Needle during your last turn."
+    },
+    {
+      "id": "sv8pt5-81",
+      "name": "Miltank",
+      "attack": "Moomoo Rolling",
+      "damage": 100,
+      "cost": "CC",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "sm10LastAttackSelf",
+          "name": "Rollout"
+        }
+      },
+      "text": "You can use this attack only if this Pokémon used Rollout during your last turn."
+    },
+    {
+      "id": "sv10-14",
+      "name": "Lurantis",
+      "attack": "Petal Blade Dance",
+      "damage": 130,
+      "cost": "G",
+      "effect": {
+        "type": "discardChosenHand",
+        "side": "self",
+        "amount": 2,
+        "filter": {
+          "kind": "energy",
+          "basicEnergy": true,
+          "subtype": "Grass"
+        },
+        "required": true,
+        "zeroDamageIfFailed": true
+      },
+      "text": "Discard 2 Basic Grass Energy cards from your hand. If you can't discard 2 cards in this way, this attack does nothing."
+    },
+    {
+      "id": "zsv10pt5-12",
+      "name": "Victini",
+      "attack": "V-Force",
+      "damage": 120,
+      "cost": "RR",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "benchAtLeast",
+          "side": "self",
+          "amount": 5
+        }
+      },
+      "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+    },
+    {
+      "id": "zsv10pt5-171",
+      "name": "Victini",
+      "attack": "V-Force",
+      "damage": 120,
+      "cost": "RR",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "benchAtLeast",
+          "side": "self",
+          "amount": 5
+        }
+      },
+      "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+    },
+    {
+      "id": "rsv10pt5-172",
+      "name": "Victini",
+      "attack": "V-Force",
+      "damage": 120,
+      "cost": "RR",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "benchAtLeast",
+          "side": "self",
+          "amount": 5
+        }
+      },
+      "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+    },
+    {
+      "id": "me2-20",
+      "name": "Ceruledge",
+      "attack": "Infernal Slash",
+      "damage": 220,
+      "cost": "R",
+      "effect": {
+        "type": "discardChosenHand",
+        "side": "self",
+        "amount": 4,
+        "filter": {
+          "kind": "energy",
+          "basicEnergy": true,
+          "subtype": "Fire"
+        },
+        "required": true,
+        "zeroDamageIfFailed": true
+      },
+      "text": "Discard 4 Basic Fire Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing."
+    },
+    {
+      "id": "base4-43",
+      "name": "Haunter",
+      "attack": "Dream Eater",
+      "damage": 50,
+      "cost": "PP",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "opponentStatus",
+          "status": "sleep"
+        }
+      },
+      "text": "This attack only works when the Defending Pokémon is Asleep."
+    },
+    {
+      "id": "basep-19",
+      "name": "Sabrina's Abra",
+      "attack": "Synchronize",
+      "damage": 40,
+      "cost": "PC",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "equalEnergyCount"
+        }
+      },
+      "text": "You may use this attack only if both Active Pokémon have the same number of attached Energy cards."
+    },
+    {
+      "id": "smp-SM101",
+      "name": "Dawn Wings Necrozma-GX",
+      "attack": "Moon's Eclipse-GX",
+      "damage": 180,
+      "cost": "PPP",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attackRequirement",
+            "condition": {
+              "type": "ownPrizesMore"
+            }
+          },
+          {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": true
+          }
+        ]
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. Prevent all effects of attacks, including damage, done to this Pokémon during your opponent's next turn. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "smp-SM102",
+      "name": "Dusk Mane Necrozma-GX",
+      "attack": "Sun's Eclipse-GX",
+      "damage": 250,
+      "cost": "MMM",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "ownPrizesMore"
+        }
+      },
+      "text": "You can use this attack only if you have more Prize cards remaining than your opponent. (You can't use more than 1 GX attack in a game.)"
+    },
+    {
+      "id": "svp-208",
+      "name": "Victini",
+      "attack": "V-Force",
+      "damage": 120,
+      "cost": "RR",
+      "effect": {
+        "type": "attackRequirement",
+        "condition": {
+          "type": "benchAtLeast",
+          "side": "self",
+          "amount": 5
+        }
+      },
+      "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+    },
+    {
+      "id": "mep-14",
+      "name": "Ceruledge",
+      "attack": "Infernal Slash",
+      "damage": 220,
+      "cost": "R",
+      "effect": {
+        "type": "discardChosenHand",
+        "side": "self",
+        "amount": 4,
+        "filter": {
+          "kind": "energy",
+          "basicEnergy": true,
+          "subtype": "Fire"
+        },
+        "required": true,
+        "zeroDamageIfFailed": true
+      },
+      "text": "Discard 4 Basic Fire Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing."
+    }
+  ],
+  "errs": []
+}

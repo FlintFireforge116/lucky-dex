@@ -27782,7 +27782,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
           }
           applyEffect(effect.effect,ctx);break;
         }
-        if(typeof ctx.requestChoice==='function'){const opponent=effect.target.startsWith('opponent'),bench=effect.target.endsWith('Bench');if(effect.afterCoin){const pool=(bench?(opponent?other(ctx):own(ctx)).bench:pokemonOn(opponent?other(ctx):own(ctx))).filter(p=>matchesFilter(ctx.cardById(p.cardId),effect.filter,p));if(!pool.length)break;}ctx.requestChoice({kind:'pokemon',side:effect.chooser==='owner'?'self':opponent?'opponent':'self',selectionSide:opponent?ctx.foeSide:ctx.side,includeActive:!bench,filter:effect.filter,effect,optional:!!effect.optional});}break;
+        if(typeof ctx.requestChoice==='function'){const opponent=effect.target.startsWith('opponent'),bench=effect.target.endsWith('Bench');if(effect.afterCoin||ctx.isAttack&&effect.optional&&!effect.required&&!effect.useCost){const pool=(bench?(opponent?other(ctx):own(ctx)).bench:pokemonOn(opponent?other(ctx):own(ctx))).filter(p=>matchesFilter(ctx.cardById(p.cardId),effect.filter,p));if(!pool.length)break;}ctx.requestChoice({kind:'pokemon',side:effect.chooser==='owner'?'self':opponent?'opponent':'self',selectionSide:opponent?ctx.foeSide:ctx.side,includeActive:!bench,filter:effect.filter,effect,optional:!!effect.optional});}break;
       }
       case 'snap99ZipOut':{
         const ss=own(ctx),p=ctx.attacker;if(ss.active!==p||scoopUpBlocked(ctx.state,ctx.side,p,ctx.cardById))break;
@@ -33003,7 +33003,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='neoRule'&&String(effect.rule||'').startsWith('ex6:')){
       const key=effect.rule.slice(4),us=own(ctx),foe=other(ctx),a=ctx.attacker;
       if(['7:0','8:1','24:0','27:1','37:1','59:0','60:1','61:0','65:0'].includes(key))return [
-        ...(['24:0','59:0','65:0'].includes(key)?[]:[{effectSelection:'',choiceLabel:'Target opposing Active'}]),
+        ...(['24:0','59:0','65:0'].includes(key)?(key==='24:0'&&ctx.isAttack&&!foe.bench.length?[{}]:[]):[{effectSelection:'',choiceLabel:'Target opposing Active'}]),
         ...foe.bench.map(s=>({effectSelection:s.uid,choiceLabel:'Target '+ctx.cardById(s.cardId)?.name}))];
       if(key==='28:0')return Array.from({length:Math.min(8,us.hand.filter(ref=>ctx.cardById(ref.cardId)?.trainerType==='Tool').length)+1},(_,n)=>({effectSelection:String(n),choiceLabel:'Discard '+n+' Tools · '+n*30+' damage'}));
       if(key==='107:0')return Array.from({length:Math.min(8,pokemonOn(us).reduce((v,p)=>v+totalEnergy(p.energy||{}),0))+1},(_,n)=>({effectSelection:String(n),choiceLabel:'Discard '+n+' Energy · '+(30+n*20)+' damage'}));
@@ -33476,7 +33476,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         ss.deck.some(r=>{const c=ctx.cardById(r.cardId);return c?.kind==='energy'&&(rule==='solBurst'||c.basicEnergy&&(['Grass',...(rule==='strongCharge'?['Lightning']:[])].includes(c.energyType||c.subtype)));}) ||
         rule!=='solBurst'&&['Grass',...(rule==='strongCharge'?['Lightning']:[])].some(t=>(ss.energySupply||[]).includes(t))
       )?[{}]:[];
-      if(rule==='flowerSupply')return ss.discard.some(r=>ctx.cardById(r.cardId)?.basicEnergy)||Object.values(ss.energyDiscard||{}).some(n=>n>0)?[{}]:[];
+      if(rule==='flowerSupply')return ctx.isAttack||ss.discard.some(r=>ctx.cardById(r.cardId)?.basicEnergy)||Object.values(ss.energyDiscard||{}).some(n=>n>0)?[{}]:[];
       if(rule==='hollowHunt')return ss.discard.length||Object.values(ss.energyDiscard||{}).some(n=>n>0)?[{}]:[];
       if(rule==='darkCall')return pokemonOn(foe).some(x=>Object.values(x.energy||{}).some(n=>n>0)||(x.specialEnergy||[]).length>0)?[{}]:[];
       if(rule==='divideGX'||rule==='lunarFall')return pokemonOn(foe).some(x=>rule==='divideGX'||ctx.cardById(x.cardId)?.stage==='Basic'&&!ctx.cardById(x.cardId)?.pokemonGX)?[{}]:[];
@@ -33715,7 +33715,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       const all=pokemonOn(own(ctx));return all.length>=2&&all.some(p=>ctx.cardById(p.cardId)?.name==='Wormadam'&&Number(p.damage||0)>=10)?[{}]:[];
     }
     if(effect.type==='xy10LightSteps'){
-      const a=ctx.attacker;return own(ctx).bench.length&&a&&(Object.values(a.energy||{}).some(n=>Number(n)>0)||(a.specialEnergy||[]).length)?[{}]:[];
+      const a=ctx.attacker;return ctx.isAttack||own(ctx).bench.length&&a&&(Object.values(a.energy||{}).some(n=>Number(n)>0)||(a.specialEnergy||[]).length)?[{}]:[];
     }
     if(effect.type==='xy10MegaCatcher'){
       const board=other(ctx);
@@ -33762,7 +33762,8 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(effect.type==='scoopUp'||effect.type==='devolutionSpray'){const selector=effect.target||'selfPokemon';return targetChoices(selector,ctx).filter(action=>targets(selector,{...ctx,action}).some(slot=>!returnBlocked(ctx,slot)&&(effect.type==='devolutionSpray'?(slot.stack||[]).length>1:true)));}
     if(effect.type==='chooseTarget'){
       if(effect.afterCoin&&ctx.isAttack)return [{}];
-      return targetChoices(effect.target,ctx).filter(action=>targets(effect.target,{...ctx,action}).some(slot=>matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot,ctx.state,ctx.cardById)&&(!ctx.standSentryView||effect.effect?.type!=='discardEnergyCard'||totalEnergy(slot.energy)||(slot.specialEnergy||[]).length)));
+      const picks=targetChoices(effect.target,ctx).filter(action=>targets(effect.target,{...ctx,action}).some(slot=>matchesFilter(ctx.cardById(slot.cardId),effect.filter,slot,ctx.state,ctx.cardById)&&(!ctx.standSentryView||effect.effect?.type!=='discardEnergyCard'||totalEnergy(slot.energy)||(slot.specialEnergy||[]).length)));
+      return picks.length||!ctx.isAttack||!effect.optional||effect.required||effect.useCost?picks:[{}];
     }
     if(effect.type==='discardChosenHand'||effect.type==='shuffleChosenHand'){const ss=effect.side==='opponent'?other(ctx):own(ctx),needed=Math.max(1,Number(effect.amount||1)),count=ss.hand.filter(r=>!effect.filter||matchesFilter(ctx.cardById(r.cardId),effect.filter,r)).length;return count>=needed||ctx.isAttack&&(effect.allowEmptyAttack||ctx.state?.format==='pocket'&&effect.required&&effect.zeroDamageIfFailed)?[{}]:[];}
     if(['forceOpponentSwitch','searchChosen','selectTopToHand','swapHandWithRandomDeck','discardBenchPokemon','chooseOption','shuffleHandMatching','pokemonCenter'].includes(effect.type))return [{}];
@@ -33772,7 +33773,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(effect.type==='discardEnergy'&&!effect.energyType&&!effect.random){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),types=new Set();for(const slot of list)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))if(Number(n)>0)types.add(type);return [...types].map(type=>({...action,effectEnergyType:type}));});return choices.length?choices:ctx.isAttack&&selector==='opponentActive'&&!effect.required?[{}]:[];}
     if(effect.type==='attachEnergyFromDiscard'&&!effect.energyType){
       const selector=effect.target||'self',postAttack=ctx.isAttack&&!effect.useCost&&!effect.required;
-      const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>matchesFilter(ctx.cardById(s.cardId),effect.filter,s));if(!list.length)return[];const owner=own(ctx),types=[...new Set([...Object.keys(owner.energyDiscard||{}),...(owner.discard||[]).map(ref=>ctx.cardById(ref.cardId)).filter(c=>c?.basicEnergy).map(c=>c.subtype)])].filter(type=>(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.includes(type))&&neoDiscardAvailable(ctx,owner,type)>=(postAttack||effect.upTo?1:Number(effect.amount||1)));return types.map(type=>({...action,effectEnergyType:type}));});
+      const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>matchesFilter(ctx.cardById(s.cardId),effect.filter,s));if(!list.length)return[];const owner=own(ctx),types=[...new Set([...Object.keys(owner.energyDiscard||{}),...(owner.discard||[]).map(ref=>ctx.cardById(ref.cardId)).filter(c=>c?.basicEnergy).map(c=>c.energyType||c.subtype)])].filter(type=>(!effect.allowedEnergyTypes||effect.allowedEnergyTypes.includes(type))&&neoDiscardAvailable(ctx,owner,type)>=(postAttack||effect.upTo?1:Number(effect.amount||1)));return types.map(type=>({...action,effectEnergyType:type}));});
       // A post-hit recovery effect is not an additional attack cost. If no
       // eligible card or recipient exists, the attack still resolves damage.
       return choices.length?choices:postAttack?[{}]:[];

@@ -1323,6 +1323,25 @@ for(const card of CARDS)for(const attack of card.attacks||[]){
   if(Array.isArray(raw))attack.cost=cost;
 }
 
+// Audited printed Active damage plus a separate Bench hit. selectedDamage
+// replaces the primary target; use the ordinary secondary Bench effect instead.
+// Explicit print/name pairs prevent changing true snipes (e.g. Tracking Shot).
+const SECONDARY_BENCH_HITS={
+  'ex1-4':'Lava Burn','dp3-82':'Lava Burn','dp7-46':'Overrun','dp7-52':'Shot Air',
+  'bw4-64':'Aura Sphere','bw5-45':'Spark','bw5-63':'Night Spear','bw5-107':'Night Spear',
+  'bw6-40':'Electrobullet','bw6-70':'Muddy Water','bw9-31':'Frost Spear',
+  'sm3-78':'Vigorous Dash','cel25-15':'Psychic Shot','bwp-BW46':'Night Spear'
+};
+function secondaryBenchEffect(e){
+  if(e?.type==='sequence')return {...e,effects:e.effects.map(secondaryBenchEffect)};
+  if(e?.type!=='selectedDamage'||e.target!=='opponentBench')return e;
+  const {target,ignoreWeakness,ignoreResistance,...rest}=e;
+  return {...rest,type:'benchDamage',side:'opponent'};
+}
+for(const card of CARDS)for(const attack of card.attacks||[]){
+  if(SECONDARY_BENCH_HITS[card.id]===attack.name&&Number(attack.damage)>0)attack.effect=secondaryBenchEffect(attack.effect);
+}
+
 // Legacy v0.69.63 seed details retained as provenance fixtures. v0.69.64's
 // complete Base Set mechanics live in tcg-classic-base1.js; registering these
 // seed rows is idempotent and preserves the original audited starter records.
