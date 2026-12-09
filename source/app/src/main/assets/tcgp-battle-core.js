@@ -1331,15 +1331,6 @@
               pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)));
         if(units>=2||doubling){next.Colorless=Number(next.Colorless||0)+1;return;}
       }
-      // Chlorophyll: Colorless-only Energy on Grass Pokemon provides Grass instead.
-      if(state.format==='classic'&&!miracleWind&&data.cardById(slot?.cardId)?.types?.includes('Grass')&&
-         pokemonOn(state.sides[side]).some(p=>p.cardId==='ex14-28'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))&&
-         !activeStadium(state,slot)?.cardId?.includes('ex14-75')&&
-         Object.keys(specialEnergyProvides(ref,slot,state)).every(t=>t==='Colorless')&&
-         Object.values(specialEnergyProvides(ref,slot,state)).some(n=>Number(n)>0)){
-         const units=Object.values(specialEnergyProvides(ref,slot,state)).reduce((sum,n)=>sum+Number(n||0),0);
-         next.Grass=Number(next.Grass||0)+units;return;
-      }
       if(!miracleWind){
         const conditional=effects.conditionalLegacyEnergyProvider(state,ref,slot,data.cardById,side);
         if(conditional){for(const [type,n] of Object.entries(conditional))next[type]=Number(next[type]||0)+n;return;}
@@ -1353,12 +1344,24 @@
       if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;return;}
       for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
   }
+  function accumulateLiveSpecialEnergy(state,side,slot,ref,basic,next,miracleWind,chlorophyll){
+    if(!chlorophyll||miracleWind||!effects.specialEnergyTextActive(state,ref,data.cardById,slot))return accumulateSpecialEnergy(state,side,slot,ref,basic,next,miracleWind);
+    const one={};accumulateSpecialEnergy(state,side,slot,ref,basic,one,miracleWind);
+    const units=effects.totalEnergy(one);
+    if(units>0&&Number(one.Colorless||0)===units){next.Grass=Number(next.Grass||0)+units;return;}
+    for(const [type,n] of Object.entries(one)){
+      if(type==='__sm5UnitCards')(next[type]||(next[type]=[])).push(...n);
+      else if(type==='__crystalAllowed')next[type]={...next[type],...n};
+      else next[type]=Number(next[type]||0)+Number(n||0);
+    }
+  }
   function liveSpecialEnergySupply(state,side,slot,ref){
     const next={};
-    accumulateSpecialEnergy(state,side,slot,ref,effects.projectedBasicEnergy(state,side,slot,data.cardById),next,miraculousWindActive(state));
+    accumulateLiveSpecialEnergy(state,side,slot,ref,effects.projectedBasicEnergy(state,side,slot,data.cardById),next,miraculousWindActive(state),effects.chlorophyllActive(state,side,slot,data.cardById));
     const transformed=effects.wholeEnergyType(state,side,slot,data.cardById);
     if(transformed){const n=effects.totalEnergy(next);return n>0?{[transformed]:n}:{};}
-    return Object.fromEntries(Object.entries(next).filter(([type])=>!type.startsWith('__')));
+    const view=effects.ionCoatingActive(state,slot)?effects.ionCoatingSupply(next):next;
+    return Object.fromEntries(Object.entries(view).filter(([type])=>!type.startsWith('__')));
   }
   function effectiveEnergy(state,side,slot){const basic=effects.projectedBasicEnergy(state,side,slot,data.cardById),next={...basic},values=energyValues(state,side,slot,basic);for(const [type,n] of Object.entries(next))next[type]=Number(n||0)*Number(values[type]||1);const miracleWind=miraculousWindActive(state);
     // Expedition Burning Energy converts ONLY Basic Energy for this turn.
@@ -1379,15 +1382,16 @@
     if(state.format==='classic'&&data.cardById(slot?.cardId)?.types?.includes('Psychic')&&
       pokemonOn(state.sides[side]).some(p=>p.cardId==='bw4-57'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))
       next.Psychic=Number(next.Psychic||0)+Number(basic.Psychic||0);
-    for(const ref of slot?.specialEnergy||[])accumulateSpecialEnergy(state,side,slot,ref,basic,next,miracleWind);
+    const chlorophyll=effects.chlorophyllActive(state,side,slot,data.cardById);
+    for(const ref of slot?.specialEnergy||[])accumulateLiveSpecialEnergy(state,side,slot,ref,basic,next,miracleWind,chlorophyll);
     const transformed=effects.wholeEnergyType(state,side,slot,data.cardById);
     if(transformed)return {[transformed]:effects.totalEnergy(next)};
-    if(slot?.aquapolisIonCoatingUntil===state.turnNumber){next.Water=Number(next.Water||0)+Number(next.Lightning||0);delete next.Lightning;}
+    const ion=effects.ionCoatingActive(state,slot),view=ion?effects.ionCoatingSupply(next):next;
     if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex11-94'&&data.cardById(slot?.cardId)?.deltaSpecies){
       // Each Basic Energy retains its physical unit and its choice of type.
-      next.__towerBasics={...basic};
+      view.__towerBasics=ion?effects.ionCoatingSupply(basic):{...basic};
     }
-    return next;
+    return view;
   }
   function retreatBasicValues(state,side,slot,basic=slot?.energy||{}){
     const values=energyValues(state,side,slot,basic);
@@ -1406,8 +1410,8 @@
     };
     // Plan converted payments without mutating attachments while a retreat
     // recovery choice is pending. Commit the original units only on resolution.
-    const units=state.format==='classic'&&Object.values(state.sides).some(b=>b.neoEnergyConversions?.length)?effects.neoBasicUnits(state,slot,data.cardById):[];
-    if(units.some(u=>u.conversion)){
+    const units=state.format==='classic'&&(effects.ionCoatingActive(state,slot)||Object.values(state.sides).some(b=>b.neoEnergyConversions?.length))?effects.neoBasicUnits(state,slot,data.cardById):[];
+    if(units.some(u=>u.conversion||u.type!==u.originalType)){
       const projected=effects.projectedBasicEnergy(state,side,slot,data.cardById),values=retreatBasicValues(state,side,slot,projected),conversionPayments=[];
       const types=Object.keys(projected).sort((a,b)=>Number(values[b]||1)-Number(values[a]||1)||Number(projected[b]||0)-Number(projected[a]||0));
       for(const type of types)for(const unit of units.filter(u=>u.type===type)){
