@@ -1342,6 +1342,17 @@ for(const card of CARDS)for(const attack of card.attacks||[]){
   if(SECONDARY_BENCH_HITS[card.id]===attack.name&&Number(attack.damage)>0)attack.effect=secondaryBenchEffect(attack.effect);
 }
 
+// Explicitly audited self-to-Bench attacks that move an Energy CARD, not
+// only a Basic Energy unit. Keep the Basic-only prints outside this table.
+const PHYSICAL_MOVE_ATTACKS={'dp7-8':'Split Ball','pl1-1':'Reflect Energy','pl1-100':'Flame Ball','pl2-39':'Reflect Energy','hgss2-18':'Reflect Energy','sm2-97':'Power Cyclone','sm10-103':'Power Cyclone','sm10-163':'Power Cyclone','sm10-208':'Power Cyclone','sm10-228':'Power Cyclone','sm12-82':'Power Cyclone','sm12-244':'Power Cyclone','swsh2-42':'Power Cyclone','swsh8-20':'Bubble Launch','swsh8-123':'Reflect Energy','swsh8-190':'Power Cyclone','swsh10-62':'Swirling Slice','swsh11-146':'Shadow Cyclone','sv2-118':'Make the Assist','sv3-85':'Power Cyclone','sv8pt5-87':'Reflect Energy','smp-SM21':'Power Cyclone','swshp-SWSH297':'Shadow Cyclone','svp-38':'Power Cyclone','me2-56':'Void Gale','me2pt5-125':'Void Gale','me2pt5-269':'Void Gale','me2pt5-284':'Void Gale','mep-73':'Void Gale','me4-19':'Reflect Energy'};
+Object.assign(PHYSICAL_MOVE_ATTACKS,{'me2pt5-53':'Cold Cyclone','sm3-37':'Aqua Reflect','gym1-27':'Electric Current'});
+for(const card of CARDS)for(const attack of card.attacks||[]){
+  if(PHYSICAL_MOVE_ATTACKS[card.id]===attack.name&&attack.effect?.type==='moveEnergy'){
+    attack.effect={...attack.effect,classicPhysicalMove:true,includeSpecialEnergy:true,...(card.id==='gym1-27'?{discardWithoutBench:true}:{})};
+  }
+  if(card.id==='sm3-90'&&attack.name==='Energy Slosh'&&attack.effect?.type==='moveEnergy')attack.effect={...attack.effect,optional:true};
+}
+
 // Legacy v0.69.63 seed details retained as provenance fixtures. v0.69.64's
 // complete Base Set mechanics live in tcg-classic-base1.js; registering these
 // seed rows is idempotent and preserves the original audited starter records.

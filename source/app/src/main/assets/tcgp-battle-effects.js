@@ -28462,13 +28462,31 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           if(options.length&&ctx.requestChoice)ctx.requestChoice({kind:'option',side:'self',options:[...options.map(o=>o.label),'Do not move Energy'],effect:{...effect,xypOptions:options}});
           break;
         }
+        if(effect.classicPhysicalMove&&ctx.state.format==='classic'){
+          const source=ctx.attacker,ss=own(ctx);
+          if(!source)break;
+          const candidates=swsh7EnergyRefs(ctx.state,source,ctx.cardById,effect.energyType);
+          const uid=effect.moveSpecialUid||ctx.action?.effectSpecialEnergyUid;
+          const type=effect.moveBasicType||ctx.action?.effectEnergyType;
+          const pick=uid?candidates.find(p=>p.uid===uid):type?candidates.find(p=>p.type===type):candidates[0];
+          if(!pick)break;
+          const bench=ss.bench.filter(p=>p&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p)&&!protectedFromEffects(p,ctx));
+          if(!bench.length){
+            if(effect.discardWithoutBench&&!ss.bench.some(Boolean))applyEffect({type:'discardEnergyCard',target:'self',amount:1,energyType:effect.energyType,strictEnergyType:true},{...ctx,action:{effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid}});
+            break;
+          }
+          if(!ctx.resolvingChoice&&ctx.requestChoice){ctx.requestChoice({kind:'pokemon',side:'self',includeActive:false,allowedUids:bench.map(p=>p.uid),filter:effect.filter,effect:{...effect,moveSpecialUid:pick.uid,moveBasicType:pick.type}});break;}
+          const dest=selected(ctx,ss);if(bench.includes(dest))swsh7MoveOne(ctx.state,ctx.cardById,source,dest,pick);
+          break;
+        }
+        if(ctx.resolvingChoice&&ctx.action?.choiceSkip&&effect.optional)break;
         if(effect.optional&&effect.source==='opponentActive'&&effect.target==='opponentBench'&&!ctx.action?.effectEnergyType&&!ctx.action?.effectSpecialEnergyUid)break;
         if(!ctx.resolvingChoice&&typeof ctx.requestChoice==='function'&&(effect.source==='selfBench'||effect.target==='selfBench')){
           // No choice prompt is valid when the required Bench is empty. A
           // pending effectChoice with zero legal actions would freeze battles.
           if(!(own(ctx).bench||[]).some(slot=>slot&&matchesFilter(ctx.cardById(slot.cardId),effect.source==='selfBench'?effect.sourceFilter:effect.filter,slot)))break;
           const selector=effect.source==='selfBench'?effect.source:effect.target;
-          ctx.requestChoice({kind:'pokemon',side:'self',includeActive:false,filter:effect.source==='selfBench'?effect.sourceFilter:effect.filter,effect:effect.includeSpecialEnergy&&ctx.action?.effectSpecialEnergyUid?{...effect,moveSpecialUid:ctx.action.effectSpecialEnergyUid}:effect.allowedEnergyTypes&&ctx.action?.effectEnergyType?{...effect,energyType:ctx.action.effectEnergyType}:effect});break;
+          ctx.requestChoice({kind:'pokemon',side:'self',includeActive:false,optional:!!effect.optional,filter:effect.source==='selfBench'?effect.sourceFilter:effect.filter,effect:effect.includeSpecialEnergy&&ctx.action?.effectSpecialEnergyUid?{...effect,moveSpecialUid:ctx.action.effectSpecialEnergyUid}:effect.allowedEnergyTypes&&ctx.action?.effectEnergyType?{...effect,energyType:ctx.action.effectEnergyType}:effect});break;
         }
         const sources=targets(effect.source,ctx).filter(s=>!protectedFromEffects(s,ctx)&&matchesFilter(ctx.cardById(s.cardId),effect.sourceFilter,s)),destination=targets(effect.target,ctx).find(s=>!protectedFromEffects(s,ctx));
         if(!sources.length||!destination)break;
@@ -33752,7 +33770,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(['forceOpponentSwitch','searchChosen','selectTopToHand','swapHandWithRandomDeck','discardBenchPokemon','chooseOption','shuffleHandMatching','pokemonCenter'].includes(effect.type))return [{}];
     if(effect.type==='coinUntilTails'||effect.type==='coinRepeatEffect')return choicesForEffect(effect.effect,ctx);
     if(effect.type==='discardEnergyCard'&&effect.chooseEachEnergy&&effect.target==='self'&&ctx.isAttack)return [{}];
-    if(effect.type==='discardEnergyCard'){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),out=[];for(const slot of list){const count=(effect.specialOnly?0:Object.values(slot.energy||{}).reduce((n,x)=>n+Number(x||0),0))+(slot.specialEnergy||[]).length,needed=effect.amount==='all'?1:Number(effect.amount||1);if(count<needed&&!(ctx.isAttack&&selector==='opponentActive'&&!effect.required&&count>0))continue;if(!effect.specialOnly)for(const [type,n] of Object.entries(slot.energy||{}))if(Number(n)>0&&(!effect.energyType||type===effect.energyType))out.push({...action,effectEnergyType:type});for(const ref of slot.specialEnergy||[]){const card=ctx.cardById(ref.cardId),provides=ref?.provides||card?.effect?.provides||{};if(!effect.energyType||(effect.strictEnergyType?attachedSpecialProvidesType(ref,effect.energyType,slot,ctx.cardById,ctx.state):Number(provides[effect.energyType]||0)>0))out.push({...action,effectSpecialEnergyUid:ref.uid});}}return out;});return choices.length?choices:ctx.isAttack&&selector==='opponentActive'&&!effect.required?[{}]:[];}
+    if(effect.type==='discardEnergyCard'){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),out=[];for(const slot of list){const count=(effect.specialOnly?0:Object.values(slot.energy||{}).reduce((n,x)=>n+Number(x||0),0))+(slot.specialEnergy||[]).length,needed=effect.amount==='all'?1:Number(effect.amount||1);if(count<needed&&!(ctx.isAttack&&selector==='opponentActive'&&!effect.required&&count>0))continue;if(!effect.specialOnly)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))if(Number(n)>0&&(!effect.energyType||type===effect.energyType))out.push({...action,effectEnergyType:type});for(const ref of slot.specialEnergy||[]){const card=ctx.cardById(ref.cardId),provides=ref?.provides||card?.effect?.provides||{};if(!effect.energyType||(effect.strictEnergyType?attachedSpecialProvidesType(ref,effect.energyType,slot,ctx.cardById,ctx.state):Number(provides[effect.energyType]||0)>0))out.push({...action,effectSpecialEnergyUid:ref.uid});}}return out;});return choices.length?choices:ctx.isAttack&&selector==='opponentActive'&&!effect.required?[{}]:[];}
     if(effect.type==='discardEnergy'&&!effect.energyType&&!effect.random){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),types=new Set();for(const slot of list)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))if(Number(n)>0)types.add(type);return [...types].map(type=>({...action,effectEnergyType:type}));});return choices.length?choices:ctx.isAttack&&selector==='opponentActive'&&!effect.required?[{}]:[];}
     if(effect.type==='attachEnergyFromDiscard'&&!effect.energyType){
       const selector=effect.target||'self',postAttack=ctx.isAttack&&!effect.useCost&&!effect.required;
@@ -33762,6 +33780,14 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       return choices.length?choices:postAttack?[{}]:[];
     }
     if(effect.type==='moveEnergy'){
+      if(effect.classicPhysicalMove&&ctx.state.format==='classic'){
+        const bench=targetChoices('selfBench',ctx).filter(a=>targets('selfBench',{...ctx,action:a}).some(p=>matchesFilter(ctx.cardById(p.cardId),effect.filter,p)&&!protectedFromEffects(p,ctx)));
+        const picks=swsh7EnergyRefs(ctx.state,ctx.attacker,ctx.cardById,effect.energyType);
+        const unique=[...new Map(picks.map(p=>[p.uid?'special:'+p.uid:'basic:'+p.type,p])).values()];
+        const endpoints=bench.length?bench:effect.discardWithoutBench&&!own(ctx).bench.some(Boolean)?[{}]:[];
+        const choices=endpoints.flatMap(a=>unique.map(p=>({...a,...(p.uid?{effectSpecialEnergyUid:p.uid}:{effectEnergyType:p.type})})));
+        return choices.length?choices:ctx.isAttack&&!effect.required&&!effect.useCost?[{}]:[];
+      }
       const selector=effect.source==='selfBench'?'selfBench':effect.target;
       const choices=targetChoices(selector,ctx).flatMap(action=>{
         const slots=targets(effect.source,{...ctx,action}).filter(s=>matchesFilter(ctx.cardById(s.cardId),effect.sourceFilter,s));
