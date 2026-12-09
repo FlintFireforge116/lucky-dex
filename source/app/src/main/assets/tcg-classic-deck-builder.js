@@ -719,6 +719,8 @@ function selectionReport(result,options={}){
    if(c.specialEnergy){
      const routes=synergy.doubleColorlessRoutes(c,anchor,energy);
      if(routes.length)reason(c.id,'special-energy-acceleration','Supplies two Colorless units toward '+routes.map(r=>r.attack).join(' / ')+' on the featured attacker.',[anchor.id]);
+     const conditional=synergy.conditionalEnergyRoutes(c,anchor,energy,ctx.pokemon);
+     if(conditional.length)reason(c.id,'conditional-energy-acceleration','Potential '+conditional[0].units+'-unit route for '+conditional.map(r=>r.attack).join(' / ')+'; '+conditional[0].condition+'.',[anchor.id]);
      if(synergy.specialEnergyScore(c,ctx)>0){
        const m=synergy.metadata(c),recipients=ctx.pokemon.filter(p=>!p.pokemonEx&&!p.isEx);
        const triggers=m.specialEnergyConditions.filter(t=>ctx.energy.has(t.basicEnergy));
@@ -2409,6 +2411,24 @@ function buildDeckInternal(rows,options={},attempt={}){
    .sort((a,b)=>Number(b.name==='Double Colorless Energy')-Number(a.name==='Double Colorless Energy')||Number(b.setId===main.setId)-Number(a.setId===main.setId)||a.id.localeCompare(b.id));
  let doubleNeed=Math.max(0,2-cards.filter(id=>synergy.doubleColorlessRoutes(classic.cardById(id),main,selectedTypes).length).length);
  for(const c of doubleColorless){if(!doubleNeed)break;doubleNeed-=add(c,Math.min(doubleNeed,room(c)));}
+ // Conditional alternatives share the same small acceleration budget. Never
+ // reserve multiple comeback or temporary cards merely to fill that budget.
+ const conditionalRoster=cards.map(classic.cardById).filter(Boolean);
+ const conditionalRoute=c=>synergy.conditionalEnergyRoutes(c,main,selectedTypes,conditionalRoster)[0];
+ const conditionalExisting=cards.map(classic.cardById).filter(c=>conditionalRoute(c));
+ doubleNeed=Math.max(0,doubleNeed-conditionalExisting.length);
+ const conditionalChoices=pool.map(c=>({c,route:conditionalRoute(c)})).filter(x=>x.route)
+   .sort((a,b)=>b.route.priority-a.route.priority||a.c.id.localeCompare(b.c.id));
+ let speculativeAdded=conditionalExisting.some(c=>conditionalRoute(c).limit===1&&conditionalRoute(c).priority<80);
+ for(const {c,route} of conditionalChoices){
+   if(!doubleNeed)break;
+   const speculative=route.limit===1&&route.priority<80;
+   if(speculative&&speculativeAdded)continue;
+   const existingName=cards.filter(id=>classic.cardById(id)?.name===c.name).length;
+   const n=add(c,Math.min(doubleNeed,room(c),Math.max(0,route.limit-existingName)));
+   doubleNeed-=n;if(n&&speculative)speculativeAdded=true;
+ }
+
  // Contextual strategy support: select rule-relevant cards before the generic
  // consistency backbone. A Stadium may be taken only if its Pokémon/Energy
  // requirements are satisfied by the completed core; no random dead Stadiums.

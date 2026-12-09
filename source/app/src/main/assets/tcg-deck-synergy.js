@@ -946,6 +946,31 @@
    return {attack:a.name,colorless,typed:symbols.filter(s=>s!=='C'&&s!=='Colorless').map(s=>COST_TYPES[s]||s)};
   }).filter(r=>r.colorless>=2&&r.typed.every(t=>zone.has(t)));
  }
+ // Conditional acceleration is evidence of a possible attack route, never a
+ // guarantee of current payment. Keep printed fallback and attachment legality separate.
+ function conditionalEnergyRoutes(card,mon,energy=[],roster=[]){
+  if(!card?.specialEnergy||mon?.kind!=='pokemon'||!specialEnergyRecipientMet(card,[mon]))return [];
+  const id=card.id, evolved=['Stage 1','Stage 2'].includes(mon.stage),stage2=mon.stage==='Stage 2';
+  const ruleBox=!!(mon.ruleBox||mon.pokemonV||mon.pokemonVMAX||mon.pokemonGX||mon.isPokemonGX||mon.pokemonEX||mon.pokemonEx||mon.isEx||mon.prismStar||mon.isLevelX||mon.breakEvolution||mon.megaEvolution||Number(mon.prizeCards||0)>1||/\b(?:V|VMAX|VSTAR|GX|EX|ex|LV\.X|BREAK)$/.test(mon.name||''));
+  let units=0,rainbow=false,condition='',priority=0,limit=1;
+  if(['sv5-162'].includes(id)&&stage2){units=2;rainbow=true;condition='Stage 2 recipient; uses the ACE SPEC slot';priority=80;}
+  else if(['ex4-88','ex9-87','ex14-88','pop5-4'].includes(id)&&evolved&&!mon.pokemonEx){units=2;rainbow=true;condition='eligible evolved non-ex recipient';priority=85;limit=2;}
+  else if(['swsh9-151','swsh10-216'].includes(id)){units=2;condition='attack damage reduced by 20';priority=65;limit=2;}
+  else if(['sm10-190','sm10-234','ecard2-145','ex8-93','ex10-98','ex15-87','pop5-8','rsv10pt5-86','me2-124'].includes(id)&&(['Stage 1','Stage 2','BREAK'].includes(mon.stage)||['rsv10pt5-86','me2-124'].includes(id)&&['VMAX','VSTAR'].includes(mon.stage))){units=3;condition='eligible evolution; discarded at end of turn'+(['ecard2-145','ex8-93','ex10-98','ex15-87','pop5-8'].includes(id)?'; prevents retreat':'');priority=55;}
+  else if(['sv2-192','sv4-266'].includes(id)&&evolved&&!ruleBox){units=3;rainbow=true;condition='only while behind on Prizes; otherwise one Colorless';priority=40;}
+  else if(['sm4-100','sm4-122'].includes(id)&&!mon.pokemonGX&&!mon.isPokemonGX&&!mon.pokemonEX&&!mon.pokemonEx&&!mon.isEx){units=2;rainbow=true;condition='only while behind on Prizes; otherwise one Colorless';priority=35;}
+  else if(['ex8-95','ex15-89','pop4-10'].includes(id)&&evolved&&!mon.pokemonEx){units=3;rainbow=true;condition='eligible evolution and behind on Prizes; otherwise one Colorless';priority=40;}
+  else if(id==='pl2-102'&&mon.stage!=='Level-Up'){units=2;condition='only while behind on Prizes; otherwise one Colorless';priority=30;}
+  else if(id==='sm5-136'&&stage2&&roster.filter(p=>p?.kind==='pokemon'&&p.stage==='Stage 2').length>=3){units=4;rainbow=true;condition='requires three Stage 2 Pokémon in play; otherwise one unit';priority=25;}
+  if(!units)return [];
+  const zone=new Set(energy);
+  return (mon.attacks||[]).filter(a=>!a.gxAttack&&!a.vstarPower&&!a.oncePerGame&&a.implemented!==false&&a.effect?.type!=='unimplemented').flatMap(a=>{
+   const cost=(Array.isArray(a.cost)?a.cost:[...String(a.cost||'')]).map(k=>COST_TYPES[k]||k);
+   const colorless=cost.filter(t=>t==='Colorless').length,missing=cost.filter(t=>t!=='Colorless'&&!zone.has(t)).length;
+   if(cost.length<units||(!rainbow&&(colorless<units||missing))||(rainbow&&missing>units))return [];
+   return [{attack:a.name,units,rainbow,condition,priority,limit}];
+  });
+ }
  // Audited unconditional attachment candidates for an any-Special-Energy
  // payoff. These are legal on ordinary ex as well as non-Rule-Box Pokemon.
  // Conditional bonus providers may supply Colorless, but are not preferred
@@ -1472,5 +1497,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':(theme==='attack-copy'?'Attack copying':theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,conditionalEnergyRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });

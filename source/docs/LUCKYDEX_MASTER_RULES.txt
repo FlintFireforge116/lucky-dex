@@ -7728,3 +7728,5 @@ v0.69.1113 FOSSIL RECOVERY COMPLETE: both Fossil Ditto prints enabled (62/62). T
 N’s PP Up and Wondrous Patch: exact shared recipient and Basic Energy source checks for five prints. Preserve Mela independent draw. Further compound dependencies and device validation remain open.
 
 [CURRENT] v0.69.1202: Twin Energy (swsh2-174/209) joins the existing two-Colorless attack planning route only on non-V/non-GX recipients, matching specialEnergyProvides. Prefer unrestricted DCE, share the two-card automatic acceleration reservation, retain legal manual attachments and preserve the one-unit fallback. No engine rule change.
+
+[CURRENT] v0.69.1203 — conditional multi-unit Special Energy planning: exact print IDs, attack demand, compatible printed recipient, remaining Zone costs, conditional route explanation. Reliable DCE/Twin first; optional alternatives share normal two-slot allocation; at most one automatic speculative temporary/comeback/board-dependent card. Respect existing ACE SPEC/Prism Star/ownership restrictions, preserve manual legal fallback and live engine conditions. Never claim a conditional provider is guaranteed.
