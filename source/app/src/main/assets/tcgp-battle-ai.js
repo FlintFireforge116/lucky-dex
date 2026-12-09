@@ -546,11 +546,33 @@
     const masked=count=>Array.from({length:count},(_,i)=>({uid:'unknown-'+i,cardId:'BASIC-POKE-BALL'}));
     const view={...state,rngState:123456789,log:[],sides:{}};
     delete view.playerDeck;delete view.opponentDeck;delete view.deckMetadata;
-    for(const id of ['player','opponent']){const s=state.sides[id];view.sides[id]={...s,deck:masked(s.deck.length),hand:id===side?s.hand:masked(s.hand.length)};}
+    for(const id of ['player','opponent']){const s=state.sides[id];view.sides[id]={...s,deck:masked(s.deck.length),hand:id===side?s.hand:masked(s.hand.length),...(state.format==='classic'?{prizes:s.prizes.map((r,i)=>r.faceUp===true?r:{uid:'unknown-prize-'+id+'-'+i,cardId:'BASIC-POKE-BALL'})}:{})};}
     return clone(view);
   }
+  // A human-side CPU pauses at the official manual Prize menu; the opponent
+  // automatically claims its cards. Count only engine-awarded, outstanding
+  // claims, capped by the actual number of remaining positions. Never inspect
+  // card identities or assume an optional reward, a coin or a printed KO value.
+  function pendingPrizeCredit(state,side){
+    if(state.format!=='classic'||state.phase!=='effectChoice'||state.pendingChoice?.special!=='chooseClassicPrize')return 0;
+    const count=(state.pendingPrizeClaims||[]).filter(q=>q.side===side).reduce((n,q)=>n+Math.max(0,Math.floor(Number(q.remaining)||0)),0);
+    return Math.min(state.sides[side].prizes.length,count);
+  }
+  // Mirror the engine's target (including extra Prize requirements), but only
+  // infer a certain Prize win when no opposing claim or simultaneous board
+  // elimination can change the result. Other pending effects stay nonterminal.
+  function pendingPrizeWinner(state){
+    const target=Math.max(1,Number(state.rules?.prizeCount||5));
+    for(const side of ['player','opponent']){
+      const foe=foeOf(side),b=state.sides[side],enemy=state.sides[foe],credit=pendingPrizeCredit(state,side);
+      if(credit>0&&slots(b).length&&slots(enemy).length&&!pendingPrizeCredit(state,foe)&&
+         Number(b.prizesTaken||0)+credit>=target+Number(b.sm11ExtraPrizes||0)&&
+         Number(enemy.prizesTaken||0)<target+Number(enemy.sm11ExtraPrizes||0))return side;
+    }
+    return null;
+  }
   function sideValue(state,side,level){
-    const s=state.sides[side];const progress=Number(state.format==='classic'?s.prizesTaken:s.points)||0;let score=progress*(level>=2?700:350)+s.hand.length*4;
+    const s=state.sides[side];const progress=(Number(state.format==='classic'?s.prizesTaken:s.points)||0)+pendingPrizeCredit(state,side);let score=progress*(level>=2?700:350)+s.hand.length*4;
     for(const slot of slots(s)){
       const card=data.cardById(slot.cardId),hp=core.maxHp(state,side,slot),remaining=Math.max(0,hp-Number(slot.damage||0));
       const attacks=card.attacks||[],need=Math.min(...attacks.map(a=>deficit(slot,a,state,side)),99),power=Math.max(0,...attacks.filter(a=>deficit(slot,a,state,side)===0).map(a=>Number(a.damage||0)));
@@ -570,6 +592,8 @@
   }
   function value(state,side,level){
     if(state.phase==='finished')return state.winner===side?1000000:state.winner===foeOf(side)?-1000000:0;
+    const pendingWinner=pendingPrizeWinner(state);
+    if(pendingWinner)return pendingWinner===side?1000000:-1000000;
     return sideValue(state,side,level)-sideValue(state,foeOf(side),level)*(level>=2?1:.6);
   }
   // Deck searches operate on unknown order/composition in the projection. Value
@@ -1796,8 +1820,8 @@
     const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level));
     // Prize selection may leave a lethal attack in effectChoice rather than
     // finished. Never let the setup bonus outrank a projected opposing KO.
-    if(ranked.some(c=>c.action.type==='attack'&&c.next?.log?.some(e=>e.type==='ko'&&e.side===foeOf(side)))){
-      for(const c of ranked)c.score-=benchSetupAttackBonus(c.action,position,side);
+    if(ranked.some(c=>c.action.type==='attack'&&c.next?.log?.slice(position.log.length).some(e=>e.type==='ko'&&e.side===foeOf(side)))){
+      for(const c of ranked)if(Math.abs(c.score)<1000000)c.score-=benchSetupAttackBonus(c.action,position,side);
     }
     ranked.sort((a,b)=>b.score-a.score);
     // Expert scores short sequences with the real action engine: e.g. damage boost
@@ -1953,5 +1977,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{pendingPrizeCredit,pendingPrizeWinner,cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
