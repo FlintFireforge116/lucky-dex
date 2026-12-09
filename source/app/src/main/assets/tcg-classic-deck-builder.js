@@ -812,7 +812,7 @@ function buildUnionDeck(rows,options,focus){
  const support=[['switch',ordinary.filter(selfSwitch),()=>50,2],['healing',ordinary.filter(c=>healAmount(c)>0),healAmount,2],['draw',ordinary.filter(c=>cleanDraw(c)>=2),c=>Math.min(4,cleanDraw(c))*25,3],['search',ordinary.filter(c=>profile(c).basic>=.65||profile(c).evolved>=.65),c=>profile(c).basic*30+profile(c).evolved*45,2]];
  for(const [role,list,score,target] of support){let n=0;for(const c of rank(list,score)){if(n>=target)break;const k=add(c,Math.min(2,target-n));if(k){n+=k;supportIds[role].push(c.id);}}}
  // Compatible two-unit Colorless Energy is useful, but never required.
- for(const c of pool.filter(c=>c.specialEnergy&&synergy.doubleColorlessRoutes(c,focus,energy).length&&Number.isFinite(synergy.generalSpecialEnergyScore(c,focus)))){if(cards.length>=28)break;const n=add(c,Math.min(2,28-cards.length));if(n)break;}
+ for(const c of pool.filter(c=>c.specialEnergy&&synergy.doubleColorlessRoutes(c,focus,energy).length&&Number.isFinite(synergy.generalSpecialEnergyScore(c,focus))).sort((a,b)=>Number(b.name==='Double Colorless Energy')-Number(a.name==='Double Colorless Energy'))){if(cards.length>=28)break;const n=add(c,Math.min(2,28-cards.length));if(n)break;}
  const fillers=rank(ordinary.filter(c=>{const e=c.effect||{};return !e.condition&&(selfSwitch(c)||healAmount(c)>0||cleanDraw(c)>=2||profile(c).basic>=.65||profile(c).evolved>=.65||e.type==='forceOpponentSwitch');}),c=>Math.min(4,cleanDraw(c))*18+profile(c).basic*35+profile(c).evolved*25+Math.min(60,healAmount(c))*.5+Number(selfSwitch(c))*30+10);
  for(const c of fillers){if(cards.length>=30)break;const n=names.get(classicCardName(c.name))||0;if(n>=2)continue;add(c,Math.min(2-n,30-cards.length));}
  for(const c of fillers){if(cards.length>=30)break;add(c,Math.min(2,30-cards.length));}
@@ -2401,13 +2401,13 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Stage 2 decks value Breeder; add it before generic staples when owned.
  if(cards.map(classic.cardById).some(c=>c?.stage==='Stage 2')){const breeder=classic.cardById('base1-76');if(breeder&&scope.includes(breeder.setId))add(breeder,Math.min(2,room(breeder)));}
  if(focus&&scope.includes(focus.setId)&&focus.kind!=='pokemon')add(focus,Math.min(2,room(focus)));
- // Reserve DCE for the actual main attacker, not a stray pre-evolution,
+ // Reserve unconditional DCE or compatible Twin for the actual main attacker, not a stray pre-evolution,
  // attack donor, or a single Colorless pip anywhere in the roster. Use all
  // owned legal reprints, without requiring Base Set. Preserve explicit
  // manual copies and earlier Special Energy payoff reservations.
  const doubleColorless=pool.filter(c=>synergy.doubleColorlessRoutes(c,main,selectedTypes).length)
-   .sort((a,b)=>Number(b.setId===main.setId)-Number(a.setId===main.setId)||a.id.localeCompare(b.id));
- let doubleNeed=Math.max(0,2-(nameCounts.get('Double Colorless Energy')||0));
+   .sort((a,b)=>Number(b.name==='Double Colorless Energy')-Number(a.name==='Double Colorless Energy')||Number(b.setId===main.setId)-Number(a.setId===main.setId)||a.id.localeCompare(b.id));
+ let doubleNeed=Math.max(0,2-cards.filter(id=>synergy.doubleColorlessRoutes(classic.cardById(id),main,selectedTypes).length).length);
  for(const c of doubleColorless){if(!doubleNeed)break;doubleNeed-=add(c,Math.min(doubleNeed,room(c)));}
  // Contextual strategy support: select rule-relevant cards before the generic
  // consistency backbone. A Stadium may be taken only if its Pokémon/Energy

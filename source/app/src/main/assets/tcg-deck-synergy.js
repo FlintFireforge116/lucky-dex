@@ -930,12 +930,15 @@
   // Extra points reward actual matching Basic types rather than the card's name.
   return (payoff?150:0)+(search?50:0)+conditions.length*70+(eligible.length?10:0);
  }
- // Double Colorless earns a slot for a payable repeatable attack that
+ // Double Colorless or eligible Twin Energy earns a slot for a payable repeatable attack that
  // actually consumes both units. Classic's hand attachment is independent
  // of the Zone; one Colorless is usable but does not exploit the double unit.
  // Printed demand only: no speculative cost reductions or one-shot attacks.
  function doubleColorlessRoutes(card,mon,energy=[]){
-  if(!card?.specialEnergy||card.name!=='Double Colorless Energy'||card.effect?.provides?.Colorless!==2||mon?.kind!=='pokemon')return [];
+  if(!card?.specialEnergy||card.effect?.provides?.Colorless!==2||mon?.kind!=='pokemon')return [];
+  const twin=['swsh2-174','swsh2-209'].includes(card.id);
+  // Twin remains attachable to V/GX, but provides only one unit there.
+  if(card.name!=='Double Colorless Energy'&&(!twin||mon.pokemonV||mon.pokemonGX))return [];
   const zone=new Set(energy);
   return (mon.attacks||[]).filter(a=>!a.gxAttack&&!a.vstarPower&&!a.oncePerGame&&a.implemented!==false&&a.effect?.type!=='unimplemented').map(a=>{
    const symbols=Array.isArray(a.cost)?a.cost:[...String(a.cost||'')];
@@ -949,7 +952,11 @@
  // over useful unconditional effects. Unknown/restricted prints stay out.
  const generalSpecialNames=new Map(['Mist Energy','Therapeutic Energy','Medical Energy','Jet Energy','Gift Energy','Lucky Energy','Draw Energy','Capture Energy','Weakness Guard Energy','Full Heal Energy','Potion Energy','Recycle Energy','Rescue Energy','Double Colorless Energy','Luminous Energy','Boomerang Energy','Enriching Energy','Legacy Energy','Double Turbo Energy','Reversal Energy','Neo Upper Energy','Spiky Energy'].map((n,i)=>[n,100-i*3]));
  function generalSpecialEnergyScore(card,mon){
-  if(!card?.specialEnergy||!generalSpecialNames.has(card.name)||!mon)return -Infinity;
+  if(!card?.specialEnergy||!mon)return -Infinity;
+  // Twin is a low-priority physical payoff candidate only on recipients
+  // with a real two-Colorless demand; do not treat its V/GX fallback as acceleration.
+  if(['swsh2-174','swsh2-209'].includes(card.id))return !mon.pokemonV&&!mon.pokemonGX&&(mon.attacks||[]).some(a=>!a.gxAttack&&!a.vstarPower&&!a.oncePerGame&&a.implemented!==false&&a.effect?.type!=='unimplemented'&&[...a.cost||''].filter(k=>k==='C'||k==='Colorless').length>=2)?45:-Infinity;
+  if(!generalSpecialNames.has(card.name))return -Infinity;
   const demand=energyDemand(mon),provides=card.effect?.provides||{};
   if(!(demand.units.Colorless>0)&&!provides.Miracle&&card.name!=='Luminous Energy')return -Infinity;
   // Do not prefer damage penalties or consume an ACE SPEC slot merely for
