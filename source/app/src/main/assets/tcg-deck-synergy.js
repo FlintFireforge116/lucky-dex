@@ -524,8 +524,21 @@
   if(e.type==='sm7Rule'&&e.rule==='switchRaft'&&!e.modernExHeal)return {filter:{kind:'pokemon',subtype:'Water'},roles:['retreat','healing'],source:e.rule};
   if(e.type==='sm7Rule'&&e.rule==='sm9TopAttach'&&e.benchOnly&&e.targetFilter?.subtype&&[...TYPES,'Dragon'].includes(e.targetFilter.subtype)&&Object.keys(e.targetFilter).length===1)
    return {filter:{kind:'pokemon',subtype:e.targetFilter.subtype},roles:['energy'],source:e.rule};
-  if(e.type==='heal'&&e.target==='selfAll'&&e.filter?.subtype&&TYPES.includes(e.filter.subtype)&&Object.keys(e.filter).length===1)
-   return {filter:{kind:'pokemon',subtype:e.filter.subtype},roles:['healing'],source:e.type};
+  // Single-route healing: project only the immutable recipient filter. Damage
+  // is a battle-state requirement, not a reason to reject a healthy deck card.
+  // Attached-Energy filters and mixed benefits retain their existing handling.
+  const directHeal=e.type==='heal'&&['selfActive','selfAll'].includes(e.target);
+  const chosenHeal=e.type==='chooseTarget'&&e.target==='selfPokemon'&&e.effect?.type==='heal'&&e.effect.target==='selfPokemon'&&!e.effect.filter;
+  if((directHeal||chosenHeal)&&e.filter&&!e.condition&&Number((directHeal?e:e.effect).amount)>0){
+   const f=Object.fromEntries(Object.entries(e.filter).filter(([k,v])=>!(chosenHeal&&k==='damaged'&&v===true)));
+   if(Object.keys(f).length===1&&([...TYPES,'Dragon','Fairy'].includes(f.subtype)||f.pokemonGX===true||f.megaEvolutionEx===true))
+    return {filter:{kind:'pokemon',...f},roles:['healing'],source:e.type};
+  }
+  // Audited two-Energy same-recipient Supporters. Discard timing and Prize
+  // conditions remain battle rules; require a potential Basic Energy source.
+  if(e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===2&&e.basicOnly===true&&e.sameTarget===true&&e.optional===true&&e.targetFilter&&Object.keys(e.targetFilter).length===1&&
+    (e.targetFilter.stage==='Stage 2'&&!e.energyType&&e.condition?.type==='ownPrizesMore'||e.targetFilter.subtype==='Metal'&&e.energyType==='Metal'&&!e.condition))
+   return {filter:{kind:'pokemon',...e.targetFilter},basicEnergySource:e.energyType||'any',roles:['energy'],source:e.rule};
   if(e.type==='chooseTarget'&&e.target==='selfPokemon'&&e.filter?.subtype==='Colorless'&&e.filter.damaged===true&&e.effect?.type==='returnToHand'&&e.effect.target==='selfPokemon'&&e.effect.returnBasicEnergy===true)
    return {filter:{kind:'pokemon',subtype:'Colorless'},roles:['recovery','healing'],source:e.type};
   if(namedTargetContracts[e.rule])return {...namedTargetContracts[e.rule],source:e.rule};
@@ -573,6 +586,10 @@
     case 'ogreExchange':return mons.filter(p=>p.pokemonEx&&p.name?.includes('Ogerpon')).length>=2;
     default:return false;
    }
+  }
+  if(req.basicEnergySource){
+   const type=req.basicEnergySource;
+   if(!(type==='any'?ctx.energy.size>0:ctx.energy.has(type))&&!(ctx.physicalBasicEnergy||[]).some(e=>type==='any'||e.subtype===type||e.energyType===type))return false;
   }
   if(req.zoneAlternative&&ctx.energy.has(req.zoneAlternative))return true;
   if(req.excludeVAndGX)return mons.some(c=>!c.pokemonV&&!c.pokemonGX);
