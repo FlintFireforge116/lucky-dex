@@ -13184,19 +13184,27 @@
     if(key==='steelSlash'){if(a)a.bw7SteelSlashUntil=turn+1;return;}
     if(key==='flyingBeatdown'){
       if(!a||!e.snap99ExactEscrow&&stage!=='pair'&&act.effectSelection!=='discard')return;
-      const grass=sourcesFor(a,'Grass'),fight=sourcesFor(a,'Fighting'),
-        pairs=grass.flatMap(g=>fight.filter(f=>!(g.kind==='special'&&f.kind==='special'&&g.uid===f.uid))
-          .map(f=>({grass:g,fighting:f})));
-      const paralyze=()=>{if(d){d.conditions=d.conditions||{};delete d.conditions.sleep;delete d.conditions.confusion;d.conditions.paralysis={appliedTurn:turn};}};
-      const payPair=pair=>{const basic={},specials=[];for(const x of [pair.grass,pair.fighting]){if(x.kind==='basic')basic[x.type]=Number(basic[x.type]||0)+1;else specials.push(a.specialEnergy.find(r=>r.uid===x.uid));}if(specials.some(x=>!x))return false;return snap99DiscardExactWithChoice(ctx,us,[{slot:a,basic,specials}],e);};
-      if(e.snap99ExactEscrow){if(snap99DiscardExactWithChoice(ctx,us,[],e)){paralyze();log({discardedFlyingBeatdown:2});}return;}
-      if(stage==='pair'&&ctx.resolvingChoice){const pick=(e.pairs||[])[Number(act.choiceOption)];
-        if(!pick||!grass.some(x=>x.kind===pick.grass.kind&&x.uid===pick.grass.uid&&x.type===pick.grass.type)||
-          !fight.some(x=>x.kind===pick.fighting.kind&&x.uid===pick.fighting.uid&&x.type===pick.fighting.type))return;
-        if(payPair(pick)){paralyze();log({discardedFlyingBeatdown:2});}return;}
-      if(pairs.length===1){if(payPair(pairs[0])){paralyze();log({discardedFlyingBeatdown:2});}}
-      else if(pairs.length>1)opt('pair',pairs.map((p,i)=>(i+1)+'. Discard '+p.grass.label+' + '+p.fighting.label),{pairs});
-      return;
+      const targetUid=e.flyingTargetUid||d?.uid;
+      const continuation=ctx.discardContinuation||{action:ctx.action||{},preventedTargets:[...(ctx.preventedTargets||[])],dealtDamage:ctx.dealtDamage};
+      const next={...e,flyingTargetUid:targetUid};
+      const guarded={...ctx,requestChoice:ctx.requestChoice?spec=>ctx.requestChoice({...spec,discardContinuation:continuation}):undefined};
+      const paralyze=()=>{if(d&&d.uid===targetUid)applyEffect({type:'status',target:'opponentActive',status:'paralysis'},ctx);log({discardedFlyingBeatdown:2});};
+      if(e.snap99ExactEscrow){if(snap99DiscardExactWithChoice(guarded,us,[],next))paralyze();return;}
+      const plans=classicMixedCostPlans({energyTypes:['Grass','Fighting']},ctx);
+      const plan=stage==='pair'&&ctx.resolvingChoice?plans.find(p=>p.key===e.planKeys?.[Number(act.choiceOption)]):plans.length===1||!ctx.requestChoice?plans[0]:null;
+      if(!plan){if(stage==='pair'&&ctx.resolvingChoice)return;if(plans.length)guarded.requestChoice?.({kind:'option',side:'self',optional:false,options:plans.map(p=>p.label),effect:{...next,stage:'pair',planKeys:plans.map(p=>p.key)},prompt:'Flying Beatdown — choose a complete Grass + Fighting payment'});return;}
+      // Translate the validated projected plan back to physical Basic units.
+      // Preserve the existing simultaneous Cubone Tree recovery escrow.
+      const units=neoBasicUnits(ctx.state,a,ctx.cardById),basic={},specials=[],conversions=[];
+      for(const {pick} of plan.path){
+        if(pick.uid){const ref=a.specialEnergy.find(r=>r.uid===pick.uid);if(!ref)return;specials.push(ref);}
+        else {const i=units.findIndex(u=>u.type===pick.type);if(i<0)return;const [unit]=units.splice(i,1);basic[unit.originalType]=Number(basic[unit.originalType]||0)+1;if(unit.conversion)conversions.push(unit.conversion);}
+      }
+      const before=Object.values(a.energy||{}).reduce((n,v)=>n+Number(v||0),0)+(a.specialEnergy||[]).length;
+      const finished=snap99DiscardExactWithChoice(guarded,us,[{slot:a,basic,specials}],next);
+      const after=Object.values(a.energy||{}).reduce((n,v)=>n+Number(v||0),0)+(a.specialEnergy||[]).length;
+      if(before-after===2)for(const conversion of conversions)conversion.targetUid=null;
+      if(finished)paralyze();return;
     }
     if(key==='dragonStream'){
       const energy=discardedBasic();if(stage==='attach'&&ctx.resolvingChoice){const pick=energy[Number(act.choiceOption)];if(!pick)return;const ref=takeBasic(pick);if(ref)attach(a,pick.type,ref);return;}
@@ -32765,15 +32773,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         return [{effectSelection:'',choiceLabel:'80 damage — keep Fighting Energy'},...(eligible?[{effectSelection:'discard',choiceLabel:'150 damage — discard all Fighting Energy (including Special)'}]:[])];}
       if(k==='defog')return [{effectSelection:'',choiceLabel:'60 damage — keep Stadium'},...(ctx.state.stadium?[{effectSelection:'discard',choiceLabel:'100 damage — discard Stadium'}]:[])];
       if(k==='flyingBeatdown'){
-        const gives=(ref,type)=>{const v=attachedSpecialProvider(ctx.state,ref,ctx.cardById);
-          if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId))return ctx.cardById(a?.cardId)?.stage==='Basic';
-          if(ref.cardId==='bw6-117')return ['Grass','Fire','Psychic','Darkness'].includes(type);
-          if(ref.cardId==='bw6-118')return ['Water','Lightning','Fighting','Metal'].includes(type);
-          return Number(v[type]||v.Rainbow||v.Miracle||0)>0;},
-          sources=type=>[...(Number(a?.energy?.[type]||0)>0?['basic:'+type]:[]),...(a?.specialEnergy||[]).filter(ref=>gives(ref,type)).map(ref=>'special:'+ref.uid)],
-          grass=sources('Grass'),fighting=sources('Fighting'),
-          possible=grass.some(g=>fighting.some(f=>g!==f));
-        return [{effectSelection:'',choiceLabel:'80 damage — keep Energy'},...(possible?[{effectSelection:'discard',choiceLabel:'80 damage — choose Grass + Fighting to discard and Paralyze'}]:[])];} 
+        const possible=classicMixedCostPlans({energyTypes:['Grass','Fighting']},ctx).length>0;
+        return [{effectSelection:'',choiceLabel:'80 damage — keep Energy'},...(possible?[{effectSelection:'discard',choiceLabel:'80 damage — choose Grass + Fighting to discard and Paralyze'}]:[])];}
       if(k==='hammerhead')return foe.bench.length?foe.bench.map(p=>({effectSelection:p.uid,choiceLabel:'30 Bench damage to '+ctx.cardById(p.cardId)?.name})):[{}];
       return [{}];
     }
