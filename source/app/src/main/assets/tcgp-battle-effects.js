@@ -408,6 +408,25 @@
     const pay=(pick,type)=>{if(!owner||!pick||!candidates(type).some(p=>p.key===pick.key))return false;if(pick.uid)return legacyDiscardSpecial(ctx,owner,slot,slot.specialEnergy.findIndex(r=>r.uid===pick.uid));return effectDiscardBasic(ctx,owner,slot,pick.type,1)>0;};
     return {owner,candidates,preview,score,maximum,pay};
   }
+  // Dragon Burst has two distinct printed contracts: EX Dragon includes
+  // typed Special Energy, Dragons Exalted (and reprints) is Basic-only.
+  // Snapshot the selected pool so removing one provider cannot pull a newly
+  // activated conditional Special Energy into the same simultaneous discard.
+  function classicDragonBurstPool(ctx,type,basicOnly){
+    const slot=ctx.attacker;if(!slot||!['Fire','Lightning'].includes(type)||neoKeepBlocks(ctx,slot))return {quantity:0,specialUids:[]};
+    return {quantity:neoBasicUnits(ctx.state,slot,ctx.cardById).filter(u=>u.type===type).length,
+      specialUids:basicOnly?[]:(slot.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,type,slot,ctx.cardById,ctx.state)).map(r=>r.uid)};
+  }
+  function classicDragonBurstChoices(ctx,basicOnly){
+    const options=['Fire','Lightning'].map(type=>{const p=classicDragonBurstPool(ctx,type,basicOnly),n=p.quantity+p.specialUids.length;
+      return {effectSelection:type,choiceLabel:'Discard all '+type+(basicOnly?' Basic':'')+' Energy ('+(n*(basicOnly?60:40))+' damage)',n};}).filter(p=>p.n>0);
+    return options.length?options.map(({n,...a})=>a):[{effectSelection:'Fire',choiceLabel:'No eligible Energy — 0 damage'}];
+  }
+  function classicDragonBurstDiscard(e,ctx,type){
+    const slot=ctx.attacker,owner=energyOwner(ctx,slot);if(!owner||!slot||neoKeepBlocks(ctx,slot))return;
+    if(e.quantity>0)legacyDiscardBasic(ctx,owner,slot,type,e.quantity);
+    for(const uid of e.specialUids||[]){const i=(slot.specialEnergy||[]).findIndex(r=>r.uid===uid);if(i>=0)legacyDiscardSpecial(ctx,owner,slot,i);}
+  }
   // For an explicit use cost, enumerate complete, physically distinct payment
   // plans before declaration. Deduplicate equivalent selection orderings.
   function classicMixedCostPlans(e,ctx){
@@ -5136,7 +5155,7 @@
     switch(key){
       case 'dragonFlame':if(ctx.action?.effectSelection==='discard')discardOne(us,a);return;
       case 'lavaFlow':{const remaining=Number(e.remaining??e.count??0),types=Object.entries(a?.energy||{}).filter(([,n])=>Number(n)>0).map(([t])=>t);if(remaining<=0||!types.length)return;if(ctx.resolvingChoice){const type=e.options?.[Number(ctx.action?.choiceOption)];if(type&&discard(us,a,type)&&remaining>1)ex3Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});return;}option(types,{effect:{...e,remaining,options:types}});return;}
-      case 'dragonBurst':{const type=e.energyType||'Fire';while(discard(us,a,type));return;}
+      case 'dragonBurst':return classicDragonBurstDiscard(e,ctx,e.energyType||'Fire');
       case 'badNews':{while(them.hand.length>5){const i=Math.floor(ctx.random(ctx.state)*them.hand.length);them.discard.push(...them.hand.splice(i,1));}return;}
       case 'dragonDance':us.ex3DragonDanceUntil=turn+1;return;
       case 'energyShower':case 'speedGrowth':{
@@ -12670,9 +12689,7 @@
     if(key==='dragonBurst'){
       const type=e.chosenType;
       if(!['Fire','Lightning'].includes(type)||!a)return;
-      const n=Math.min(Number(e.quantity||0),Number(a.energy?.[type]||0));
-      if(n>0){a.energy[type]-=n;recordDiscardedEnergy(us,type,n);log({discarded:type,count:n});}
-      return;
+      return classicDragonBurstDiscard(e,ctx,type);
     }
     if(key==='pullOut'){
       const opts=[...us.discard.map(ref=>({uid:ref.uid,label:name(ref)})),...discardedBasic().filter(x=>x.ledger)];
@@ -29550,8 +29567,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(k==='dragonBurst'){
           const type=String(ctx.action?.effectSelection||'');
           if(['Fire','Lightning'].includes(type)){
-            const qty=Number(a?.energy?.[type]||0);damage=60*qty;
-            if(qty)pending.push({...e,chosenType:type,quantity:qty});
+            const pool=classicDragonBurstPool(ctx,type,true);damage=60*pool.quantity;
+            if(pool.quantity)pending.push({...e,chosenType:type,...pool});
           }else damage=0;
           return;
         }
@@ -31479,8 +31496,9 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
             damage=40+20*n;if(n>0)pending.push({...e,count:n});return;
           }
           case 'dragonBurst':{
-            const type=['Fire','Lightning'].includes(ctx.action?.effectSelection)?ctx.action.effectSelection:'Fire';
-            const n=Number(a?.energy?.[type]||0);damage=40*n;if(n)pending.push({...e,energyType:type});return;
+            const type=ctx.action?.effectSelection??'Fire';
+            const pool=classicDragonBurstPool(ctx,type,false),n=pool.quantity+pool.specialUids.length;damage=40*n;
+            if(n)pending.push({...e,energyType:type,...pool});return;
           }
           default:pending.push(e);return;
         }
@@ -32762,8 +32780,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
 
     if(effect?.type==='neoRule'&&String(effect.rule||'').startsWith('bw6:')){
       const k=effect.rule.slice(4),us=own(ctx),foe=other(ctx),a=ctx.attacker;
-      if(k==='dragonBurst')return ['Fire','Lightning'].filter(t=>Number(a?.energy?.[t]||0)>0)
-        .map(t=>({effectSelection:t,choiceLabel:'Discard all '+t+' Basic Energy for '+60*Number(a.energy[t])+' damage'}));
+      if(k==='dragonBurst')return classicDragonBurstChoices(ctx,true);
       if(k==='superpower')return [{effectSelection:'',choiceLabel:'70 damage — no recoil'},{effectSelection:'boost',choiceLabel:'90 damage — 20 self damage'}];
       if(k==='dragonCall'&&(us.hand.length>=Number(us.handLimit||8)||!us.deck.some(r=>ctx.cardById(r.cardId)?.types?.includes('Dragon'))))return [];
       if(k==='energyAssist'&&!(us.energyDiscard&&Object.values(us.energyDiscard).some(n=>n>0))&&!us.discard.some(r=>ctx.cardById(r.cardId)?.basicEnergy))return [];
@@ -33101,7 +33118,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       if(r==='dragonFlame')return [{effectSelection:'',choiceLabel:'40 damage · keep Energy'},
         ...(Object.values(a?.energy||{}).some(n=>Number(n)>0)?[{effectSelection:'discard',choiceLabel:'60 damage · discard one Energy'}]:[])];
       if(r==='lavaFlow')return Array.from({length:Math.min(12,totalEnergy(a?.energy||{}))+1},(_,n)=>({effectSelection:String(n),choiceLabel:`Discard ${n} basic Energy (${40+20*n} damage)`}));
-      if(r==='dragonBurst')return ['Fire','Lightning'].map(t=>({effectSelection:t,choiceLabel:'Discard all '+t+' Energy ('+(40*Number(a?.energy?.[t]||0))+' damage)'}));
+      if(r==='dragonBurst')return classicDragonBurstChoices(ctx,false);
       return [{}];
     }
     if(effect?.type==='neoRule'&&String(effect.rule||'').startsWith('ex2:')){

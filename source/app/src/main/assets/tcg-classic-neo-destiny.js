@@ -267,7 +267,7 @@ D(83,1,'sunbathe','Flip heads to heal self completely and evolve from deck.');
 D(85,0,'waterGun','10 extra damage for each Water Energy above cost, max 20.');
 D(106,0,'healingWater','Heal a selected Bench Pokémon by 10 per Water Energy attached.');
 D(106,1,'miracleLeaf','Flip per opposing Active Energy; on any heads choose Sleep, Poison, or Confusion.');
-D(107,0,'whiteHotFlame','Discard Fire and Lightning Energy attached. Flip tails for 30 recoil.');
+move(107,0,seq({type:'neoRule',rule:'classicMixedDiscard',energyTypes:['Fire','Lightning'],useCost:true},coin(noop,recoil(30))),'Discard 1 Fire Energy card and 1 Lightning Energy card or this attack does nothing. Flip a coin. On tails, Shining Charizard does 30 damage to itself.');
 D(108,0,'lightningCut','Heads: +10 plus 10 to each opposing Bench; tails: 10 recoil.');
 D(108,1,'waterSlash','+10 damage per Water Energy beyond two Water cost; ignore Resistance.');
 D(109,0,'reflectShield','Flip on being hit next turn: heads prevent attack damage and deal 20 to attacker.');
