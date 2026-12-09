@@ -449,6 +449,45 @@
     }
     visit(types,ctx.state,slot,[]);return [...plans.values()].map(path=>({path,key:JSON.stringify(path.map(({type,pick})=>[type,pick.key])),label:'Discard '+path.map(({type,pick})=>pick.label+(pick.uid?' ['+(slot.specialEnergy.findIndex(r=>r.uid===pick.uid)+1)+']':'')+(anyType?'':' as '+type)).join(' + ')}));
   }
+  // Audited optional bilateral payments. The printed text determines who
+  // chooses the defender's card; never auto-discard an arbitrary attachment.
+  const CLASSIC_BILATERAL_PAYMENT=Object.freeze({
+    'ex6:114:0':{root:true,defenderChooses:true},
+    'ex7:35:1':{},
+    'ex5:72:0':{root:true,defenderChooses:true,type:'Psychic'},
+    'bw10:bwpColdCrush':{}
+  });
+  function classicBilateralPool(ctx,slot,type){
+    if(!slot||neoKeepBlocks(ctx,slot))return [];
+    return classicMixedPayment(ctx,slot,!type).candidates(type);
+  }
+  function classicBilateralDiscard(e,ctx,rule){
+    const a=ctx.attacker,d=e.bilateral?.defenderUid?pokemonOn(other(ctx)).find(p=>p.uid===e.bilateral.defenderUid):(ctx.defender||other(ctx).active);
+    const type=fossilDittoCopy(ctx.state,ctx.side,a,ctx.cardById)?null:rule.type;
+    const blocked=()=>!d||!pokemonOn(other(ctx)).includes(d)||ctx.preventedTargets?.has(d.uid)||neoKeepBlocks(ctx,d)||protectedFromEffects(d,ctx)||attackEffectsPrevented(ctx.state,ctx.foeSide,d,a,ctx.cardById);
+    const pool=(stage)=>stage==='foe'?(blocked()?[]:classicBilateralPool(ctx,d,null)):classicBilateralPool(ctx,a,type);
+    const ask=stage=>{
+      const slot=stage==='foe'?d:a,options=pool(stage);if(!options.length)return;
+      const optional=stage==='own'&&!rule.root,labels=options.map(p=>p.label+(p.uid?' ['+(slot.specialEnergy.findIndex(r=>r.uid===p.uid)+1)+']':''));
+      if(ctx.requestChoice){ctx.requestChoice({kind:'option',side:stage==='foe'&&rule.defenderChooses?'opponent':'self',optional:false,
+        options:[...labels.map(l=>'Discard '+l),...(optional?['Keep Energy']:[])],
+        optionCardIds:[...options.map(p=>p.uid?slot.specialEnergy.find(r=>r.uid===p.uid)?.cardId:((p.originalType||p.type)==='Fairy'?'xy12-99':neoBasicIds[p.originalType||p.type])||null),...(optional?[null]:[])],
+        discardContinuation:ctx.discardContinuation||{action:ctx.action||{},preventedTargets:[...(ctx.preventedTargets||[])],dealtDamage:ctx.dealtDamage},
+        prompt:stage==='own'?'Choose your Energy to discard':'Choose the defending Pokémon’s Energy to discard',effect:{...e,bilateral:{stage,options,defenderUid:d?.uid||null}}});return;}
+      // No choice transport: do not invent a voluntary payment. A committed
+      // root selection can resolve via the deterministic legal fallback.
+      if(optional)return;
+      if(classicMixedPayment(ctx,slot,stage==='foe'||!type).pay(options[0],stage==='foe'?null:type)&&stage==='own')ask('foe');
+    };
+    if(ctx.resolvingChoice&&e.bilateral){
+      const {stage,options}=e.bilateral,pick=options[Number(ctx.action?.choiceOption)],slot=stage==='foe'?d:a;
+      if(!pick)return;
+      if(!pool(stage).some(p=>p.key===pick.key)){ask(stage);return;}
+      if(classicMixedPayment(ctx,slot,stage==='foe'||!type).pay(pick,stage==='foe'?null:type)&&stage==='own')ask('foe');return;
+    }
+    if(rule.root&&ctx.action?.effectSelection!=='discard')return;
+    ask('own');
+  }
   function classicMixedDiscard(e,ctx,slot,types){
     const {owner,candidates,score,maximum,pay}=classicMixedPayment(ctx,slot,!!fossilDittoCopy(ctx.state,ctx.side,slot,ctx.cardById));if(!owner||neoKeepBlocks(ctx,slot))return;
     const run=needs=>{if(!needs.length)return;const best=maximum(needs,ctx.state,slot);if(!best)return;
@@ -16467,6 +16506,7 @@
       .flatMap(from=>NEO_CONVERTER_TYPES.filter(to=>to!==from).map(to=>({targetUid:p.uid,from,to,label:(p===own(ctx).active?'Active':'Bench '+(p.benchSlot+1))+' '+ctx.cardById(p.cardId)?.name+' — '+from+' → '+to}))));
   }
   function neoRule(e,ctx){
+    if(CLASSIC_BILATERAL_PAYMENT[e.rule])return classicBilateralDiscard(e,ctx,CLASSIC_BILATERAL_PAYMENT[e.rule]);
     if(e.rule==='classicMixedDiscard')return classicMixedDiscard(e,ctx,ctx.attacker,e.energyTypes);
     if(e.rule==='revelation:energyconverter'){
       const board=own(ctx),source=ctx.attacker;
@@ -31355,7 +31395,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(key==='47:0')damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true};
         if(key==='1:0')damage=10+20*foe.discard.filter(ref=>get(ref)?.specialEnergy).length;
         if(key==='2:0')damage=10*(totalEnergy(a?.energy||{})+totalEnergy(d?.energy||{}));
-        if(key==='6:2'||key==='17:0'||key==='23:0'||key==='25:0'||key==='26:0'||key==='27:0'||key==='30:0'||key==='32:0'||key==='40:0'||key==='43:1'||key==='45:0'||key==='50:0'||key==='54:0'||key==='61:1'||key==='65:1'||key==='71:0'||key==='72:0'||key==='80:0'||key==='81:1'||key==='83:1'||key==='84:0'||key==='85:0'||key==='86:0'||key==='96:0')damage=0;
+        if(key==='6:2'||key==='17:0'||key==='23:0'||key==='25:0'||key==='26:0'||key==='27:0'||key==='30:0'||key==='32:0'||key==='40:0'||key==='43:1'||key==='45:0'||key==='50:0'||key==='54:0'||key==='61:1'||key==='65:1'||key==='71:0'||key==='80:0'||key==='81:1'||key==='83:1'||key==='84:0'||key==='85:0'||key==='86:0'||key==='96:0')damage=0;
         if(key==='5:1'&&a?.specialEnergy?.length){damage=0;attackDoesNothing=true;return;}
         if(key==='9:1')damage=60+30*roll(1);
         if(key==='10:0')damage=20+Number(d?.damage||0);
@@ -32520,6 +32560,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   }
   function choicesForEffect(effect,ctx){
     effect=fossilDittoDiscardEffect(effect,ctx);
+    const bilateral=effect?.type==='neoRule'&&CLASSIC_BILATERAL_PAYMENT[effect.rule];
+    if(bilateral?.root){const type=fossilDittoCopy(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?null:bilateral.type;return [{effectSelection:'',choiceLabel:'Keep attached Energy'},...(classicBilateralPool(ctx,ctx.attacker,type).length?[{effectSelection:'discard',choiceLabel:'Discard Energy for extra effect'}]:[])];}
     if(effect?.type==='neoRule'&&effect.rule==='classicMixedDiscard'&&effect.useCost)return classicMixedCostPlans(effect,ctx).map(p=>({effectSelection:p.key,choiceLabel:p.label}));
     if(effect&&['discardEnergy','discardEnergyCard'].includes(effect.type)){
       const selector=effect.target||'self',actions=targetChoices(selector,ctx);
