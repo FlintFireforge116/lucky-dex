@@ -259,6 +259,37 @@
     const destination=pending.kind==='energyTarget',count=Number((pending.projectBasicEnergy&&slot?effects.projectedBasicEnergy(state,owner,slot,data.cardById):slot?.energy)?.[type]||0);
     return {title:`${type} Energy`,cardId,art,detail:slot?`${destination?'To':'From'} ${owner===side?'your':'opposing'} ${position} · ${cardName(slot.cardId)}${!destination&&count>0?` · ${count} attached · ${core.energyValues(state,owner,slot,{[type]:1})[type]||1} unit(s) per card before other modifiers`:''}`:'Basic Energy',sourceLabel:'BASIC ENERGY'};
   }
+  // Audited older attacks encode a physical Energy payment in effectSelection
+  // rather than the generic effectEnergyType/effectSpecialEnergyUid fields.
+  // Decode only known contracts; arbitrary UID options can be hand cards,
+  // Tools or Pokémon targets, and must not be reinterpreted as Energy.
+  function bespokeAttackEnergyModel(action,state,side){
+    if(state?.format!=='classic'||action?.type!=='attack')return null;
+    const board=state.sides?.[side],slot=[board?.active,...(board?.bench||[])].find(p=>p&&p.uid===action.sourceUid)||board?.active;
+    if(!slot)return null;
+    let move=data.cardById(action.attackCardId||slot.cardId)?.attacks?.[action.attackIndex],selection=action;
+    // A copied payment belongs to the attacker, not the donor.
+    for(let depth=0;selection.copiedEffectSelection&&depth<5;depth++){
+      const next=data.cardById(selection.choiceCardId)?.attacks?.[selection.choiceAttackIndex];if(!next)return null;
+      try{selection=JSON.parse(selection.copiedEffectSelection);}catch(_){return null;}
+      if(!selection)return null;move=next;
+    }
+    const e=move?.effect,key=selection.effectSelection;if(typeof key!=='string'||!key)return null;
+    const prefixed=e?.type==='neoRule'&&['xy5:straightClaw','xy9:moonlightSlash','xy3:jetSonic','xy2:scorchingFang','revelation:darkFlame'].includes(e.rule)||e?.type==='sm4Rule'&&e.rule==='specialArtillery'||e?.type==='gymRule'&&e.rule==='kindle';
+    const raw=e?.type==='neoRule'&&e.rule==='xy1:electronCrush';
+    if(!prefixed&&!raw)return null;
+    const specialUid=key.startsWith('special:')?key.slice(8):raw?key:null;
+    const ref=slot.specialEnergy?.find(r=>r.uid===specialUid);
+    const type=key.startsWith('basic:')?key.split(':')[1]:key==='basicWater'&&e.rule==='xy9:moonlightSlash'?'Water':raw?key:null;
+    const projected=e.rule==='kindle'||e.rule==='revelation:darkFlame';
+    if(!ref&&(!type||!(Number((projected?effects.projectedBasicEnergy(state,side,slot,data.cardById):slot.energy)?.[type])>0)))return null;
+    const model=attachedEnergyChoiceModel({type:'effectChoice',choiceTarget:slot===board.active?'active':'bench',choiceBenchIndex:slot.benchSlot,effectEnergyType:ref?undefined:type,effectSpecialEnergyUid:ref?.uid}, {...state,pendingChoice:{kind:'energySource',selectionSide:side,projectBasicEnergy:projected}},side);
+    if(!ref&&projected&&model){
+      const unit=effects.neoBasicUnits(state,slot,data.cardById).find(u=>u.type===type);
+      if(unit&&unit.originalType!==type){const cardId=uiAssets?.energyCardId?.(unit.originalType);return {...model,title:`${unit.originalType} Energy (currently ${type})`,cardId,art:data.cardById(cardId)?.image||uiAssets?.energyCardUrl?.(unit.originalType)||''};}
+    }
+    return model;
+  }
   function actionLabel(action,state,side){
     if(!action)return'PLAY';
     if(action.type==='setupActive')return`ACTIVE · ${cardName(action.cardId)}`;
@@ -305,9 +336,11 @@
       if(attack?.effect?.rule==='ex5:38:0'&&action.choiceLabel)return `LIGHTNING STRIKE · ${action.choiceLabel}`;
       // Optional attack outcomes may have identical artwork and damage.
       // Display the choice made by the rules engine, not just the attack name.
-      const copyLabel=copiedAttackLabel(action,state,side);if(copyLabel)return copyLabel;
+      const bespoke=bespokeAttackEnergyModel(action,state,side);
+      const physical=bespoke?` · ${bespoke.title} (${bespoke.detail})`:'';
+      const copyLabel=copiedAttackLabel(action,state,side);if(copyLabel)return copyLabel+physical;
       const energyChoice=attachedEnergyChoiceModel(action,state,side);
-      const outcome=action.choiceLabel?` — ${action.choiceLabel}`:energyChoice?` — ${energyChoice.title} (${energyChoice.detail})`:'';
+      const outcome=(action.choiceLabel?` — ${action.choiceLabel}`:energyChoice?` — ${energyChoice.title} (${energyChoice.detail})`:'')+physical;
       return `${attack?.name||'ATTACK'}${action.attackCardId&&action.attackCardId!==active?.cardId?` · ${sourceCard?.name||'PREVIOUS EVOLUTION'}`:''} · ${preview?.text??attack?.damageText??attack?.damage??0} DMG${outcome}${targetLabel(action,state,side)}`;
     }
     if(action.type==='endTurn')return'END TURN';
@@ -1331,7 +1364,7 @@
     // Board-target actions use a non-modal hint; the actual Pokémon is selected
     // in its original slot rather than through duplicate labels in a sheet.
     if(boardOnly)return `<div class="tcgp-live-board-target-hint" role="status"><span>${directTargets?'Tap the Pokémon you want to target on the board.':`Tap a highlighted Bench Pokémon to ${rows.some(r=>r.action.type==='retreat')?'RETREAT':'SELECT'}. ${rows.some(r=>r.action.type==='retreat')?esc(retreatPaymentLabel(currentBattle,'player')):''}`}</span><button type="button" data-tcgp-action="close-overlay">CANCEL</button></div>`;
-    const buttons=rows.map(({index,action})=>{const copy=copiedAttackOption(action,currentBattle,'player'),energy=attachedEnergyChoiceModel(action,currentBattle,'player'),id=copy?.source?.id||action.cardId||action.choiceCardId||(action.target==='bench'?core.benchSlotAt(currentBattle.sides.player,action.benchIndex)?.cardId:null),art=energy?energy.art:id?cardArtUrl(id,copy?.sourceSide||'player'):'';return `<button class="tcgp-live-context-card${copy?' is-copy-attack':''}" type="button" data-tcgp-action="battle-action" data-action-index="${index}">${art?`<img src="${esc(art)}" alt="">`:''}<span>${esc(actionLabel(action,currentBattle,'player'))}</span></button>`;}).join('');
+    const buttons=rows.map(({index,action})=>{const copy=copiedAttackOption(action,currentBattle,'player'),energy=attachedEnergyChoiceModel(action,currentBattle,'player')||bespokeAttackEnergyModel(action,currentBattle,'player')||energyOptionModel(action,currentBattle,'player'),id=copy?.source?.id||action.cardId||action.choiceCardId||(action.target==='bench'?core.benchSlotAt(currentBattle.sides.player,action.benchIndex)?.cardId:null),art=energy?energy.art:id?cardArtUrl(id,copy?.sourceSide||'player'):'';return `<button class="tcgp-live-context-card${copy?' is-copy-attack':''}" type="button" data-tcgp-action="battle-action" data-action-index="${index}">${art?`<img src="${esc(art)}" alt="">`:''}<span>${esc(actionLabel(action,currentBattle,'player'))}</span></button>`;}).join('');
     return `<div class="tcgp-live-context-centre" role="dialog" aria-label="Choose a play"><div class="tcgp-live-context-head"><b>Choose a play</b><button type="button" data-tcgp-action="close-overlay">×</button></div><div class="tcgp-live-context-rail">${buttons}</div></div>`;
   }
   function handActionIndices(handIndex){return battleActionCache.map((action,index)=>({action,index})).filter(({action})=>Number(action.handIndex)===Number(handIndex)&&['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type)).map(({index})=>index);}
@@ -2002,5 +2035,5 @@
   }
   if(root&&root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
 
-  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{energyOptionModel,retreatPaymentLabel,reversibleStadiumActionModel,reversibleStadiumInPlayModel,reversibleStadiumChoicesHtml,stadiumFacingHtml,applyHandCenterDrop,liveHandAndEnergyOverlayHtml,attachedEnergyChoiceModel,hpInfo,birthdaySettingsHtml,birthdayMatchOptions,birthdayCelebration,evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,typedDiscardItemHint,dragPreviewTransform},back};
+  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{bespokeAttackEnergyModel,energyOptionModel,retreatPaymentLabel,reversibleStadiumActionModel,reversibleStadiumInPlayModel,reversibleStadiumChoicesHtml,stadiumFacingHtml,applyHandCenterDrop,liveHandAndEnergyOverlayHtml,attachedEnergyChoiceModel,hpInfo,birthdaySettingsHtml,birthdayMatchOptions,birthdayCelebration,evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,typedDiscardItemHint,dragPreviewTransform},back};
 });
