@@ -697,7 +697,7 @@
       for(let i=0;i<Number(amount||1);i++){
         const fromHand=!!sourceMeta?.fromHand;if(fromHand){sm11MarkLazyHowl(state,targetSide,target);
           const attached=sourceMeta?.energyCardId&&[...(target.specialEnergy||[])].reverse().find(r=>r.cardId===sourceMeta.energyCardId&&(!sourceMeta.energyUid||r.uid===sourceMeta.energyUid));
-          if(attached)for(const stage of ['early','healing','late'])immediateHandSpecialEnergy(state,targetSide,target,attached,stage);
+          if(attached){for(const stage of ['early','healing','late'])immediateHandSpecialEnergy(state,targetSide,target,attached,stage);queueHandSpecialEnergyChoice(state,targetSide,target,attached);}
         }
         triggerAbilities(state,'energyAttached',targetSide,target,{energyType,energyCardId:sourceMeta?.energyCardId,fromZone:!fromHand,fromHand,specialEnergy:!!data.cardById(sourceMeta?.energyCardId)?.specialEnergy});
         // Physical Basic Energy attached by a Power is still attached FROM
@@ -2886,6 +2886,7 @@
 
   function endTurn(state){
     if (state.phase !== 'battle') return;
+    if(offerHandSpecialEnergyChoice(state,'endTurn',null))return;
     if(state.snap99Duel)snap99DuelRestore(state,true);
     if(state.snap99DuelEnding){delete state.snap99DuelEnding;delete state.xy5BarragePending;delete state.xy5BarrageSecond;delete state.pendingRepeatAttack;}
 
@@ -3324,6 +3325,7 @@
   }
   function fossilDittoLethal(state){return state.format==='classic'&&['player','opponent'].some(w=>pokemonOn(state.sides[w]).some(p=>effects.isFossilDitto(p)&&(p!==state.sides[w].active||state.sides[w==='player'?'opponent':'player'].active)&&Number(p.damage||0)>=maxHp(state,w,p)));}
   function resolveKnockOut(state,resume,cause){
+    if(offerHandSpecialEnergyChoice(state,resume,cause))return true;
     if(state.snap99Duel&&(resume==='endTurn'||resume==='repeatAttack'||cause==='attack'))snap99DuelRestore(state,true);
     // Resolve the entire Unstable Charge group only after all Item choices finish.
     if(state.phase==='battle'&&state.snap99ChargeQueue?.length){
@@ -4138,7 +4140,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        return true;
   }
   // Printed, immediate from-hand effects also apply to extra hand attachments.
-  // Choice-based Special Energy effects are resolved separately by the manual path.
+  // Choice-based effects from effect-driven attachments are deferred until the parent choice chain finishes.
   function immediateHandSpecialEnergy(state,side,target,ref,stage){
     const card=data.cardById(ref?.cardId),s=state.sides[side];
     if(!card?.specialEnergy||!target?.specialEnergy?.some(r=>r.uid===ref.uid)||!effects.specialEnergyTextActive(state,ref,data.cardById,target))return;
@@ -4163,6 +4165,38 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(card.name==='Draw Energy')drawCard(s);
       if(card.id==='swsh2-173'&&effects.effectiveTypes(state,side,target,data.cardById).includes('Lightning')){drawCard(s);drawCard(s);}
     }
+  }
+  // Effect-driven attachments may be inside a multi-stage attack or ability.
+  // Queue their printed choice instead of overwriting that effect's pending choice.
+  // Only capture facts at attachment time; resolve against the live board.
+  function queueHandSpecialEnergyChoice(state,side,target,ref){
+    if(state.format!=='classic'||!effects.specialEnergyTextActive(state,ref,data.cardById,target))return;
+    const card=data.cardById(ref.cardId),s=state.sides[side];
+    let kind;
+    if(card?.name==='Capture Energy')kind='capture';
+    else if(target===s.active&&card?.name==='Warp Energy')kind='warp';
+    else if(target===s.active&&card?.name==='Cyclone Energy')kind='cyclone';
+    if(!kind)return;
+    (state.handSpecialEnergyChoices||(state.handSpecialEnergyChoices=[])).push({side,targetUid:target.uid,kind});
+  }
+  function offerHandSpecialEnergyChoice(state,koResume,koCause){
+    if(state.phase!=='battle'||!state.handSpecialEnergyChoices?.length)return false;
+    while(state.handSpecialEnergyChoices.length){
+      const q=state.handSpecialEnergyChoices.shift(),s=state.sides[q.side],foeSide=q.side==='player'?'opponent':'player';
+      const target=findSlotByUid(state,q.side,q.targetUid);
+      if(q.kind==='capture'){
+        effects.applyEffect({type:'sm7Rule',rule:'swsh2CaptureEnergy'},effectContext(state,q.side,{},target||s.active));
+      }else if(target&&target===s.active){
+        const chooser=q.kind==='cyclone'?foeSide:q.side;
+        if(state.sides[chooser].bench.length)beginEffectChoice(state,q.side,target,{kind:'switchBench',side:q.kind==='cyclone'?'opponent':'self',selectionSide:chooser,optional:false,effect:{type:'neoRule',rule:q.kind==='cyclone'?'dp7:94:cycloneEnergy':'dp7:95:warpEnergy'}});
+      }
+      if(state.phase==='effectChoice'){
+        state.pendingChoice.resume='knockout';state.pendingChoice.koResume=koResume;state.pendingChoice.koCause=koCause;
+        if(!state.handSpecialEnergyChoices.length)delete state.handSpecialEnergyChoices;
+        return true;
+      }
+    }
+    delete state.handSpecialEnergyChoices;return false;
   }
   function attachPhysicalHandEnergy(state,side,matched,extra=false){
     const s=state.sides[side],foeSide=side==='player'?'opponent':'player',foe=state.sides[foeSide];
