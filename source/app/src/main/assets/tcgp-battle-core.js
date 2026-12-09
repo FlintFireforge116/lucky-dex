@@ -3508,7 +3508,7 @@
           const receiver=s.bench.find(p=>!data.cardById(p.cardId)?.pokemonEx&&activeToolsOf(state,p).some(t=>t.cardId==='ex6-91'));
           const type=Object.keys(slot.energy||{}).find(t=>Number(slot.energy[t]||0)>0);
           if(receiver&&type){
-            slot.energy[type]--;receiver.energy[type]=Number(receiver.energy[type]||0)+1;
+            effects.neoConsumeBasicUnit(state,slot,effects.neoBasicUnits(state,slot,data.cardById).find(u=>u.originalType===type),receiver);
             const exp=activeToolsOf(state,receiver).find(t=>t.cardId==='ex6-91');
             if(receiver.tool?.uid===exp.uid)receiver.tool=receiver.extraTools?.shift()||null;
             else receiver.extraTools=(receiver.extraTools||[]).filter(t=>t.uid!==exp.uid);
@@ -3553,7 +3553,7 @@
           // Exp. Share watches an ally Active being knocked out by attack damage.
           if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide)triggerPersistent(state,'teammateKnockedOut',side,null,{knockedOut:slot,source:eventSource});
           if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide&&pokemonOn(s).some(p=>p!==slot&&activeToolsOf(state,p).some(r=>r.cardId==='neo4-93'))){
-            for(const target of s.bench){const ref=activeToolsOf(state,target).find(r=>r.cardId==='neo4-93');if(!ref)continue;const sourceType=Object.keys(slot.energy||{}).find(t=>Number(slot.energy[t]||0)>0);if(!sourceType)break;slot.energy[sourceType]--;target.energy[sourceType]=Number(target.energy[sourceType]||0)+1;if(target.tool?.uid===ref.uid)target.tool=target.extraTools?.shift()||null;else target.extraTools=(target.extraTools||[]).filter(r=>r.uid!==ref.uid);s.discard.push(ref);state.log.push({type:'neoDestinyExpAll',side,energyType:sourceType,targetCardId:target.cardId});}
+            for(const target of s.bench){const ref=activeToolsOf(state,target).find(r=>r.cardId==='neo4-93');if(!ref)continue;const sourceType=Object.keys(slot.energy||{}).find(t=>Number(slot.energy[t]||0)>0);if(!sourceType)break;effects.neoConsumeBasicUnit(state,slot,effects.neoBasicUnits(state,slot,data.cardById).find(u=>u.originalType===sourceType),target);if(target.tool?.uid===ref.uid)target.tool=target.extraTools?.shift()||null;else target.extraTools=(target.extraTools||[]).filter(r=>r.uid!==ref.uid);s.discard.push(ref);state.log.push({type:'neoDestinyExpAll',side,energyType:sourceType,targetCardId:target.cardId});}
           }
           if(state.phase==='effectChoice'){state.pendingChoice.resume='knockout';state.pendingChoice.koResume=resume||null;state.pendingChoice.koCause=cause||null;return true;}}
         if(slot.destinyBond&&(slot.destinyBond.expiresTurn==null||state.turnNumber<=slot.destinyBond.expiresTurn)&&eventSource?.attack&&eventSource.side===foeSide){const bonded=[foe.active,...foe.bench].find(x=>x&&x.uid===eventSource.uid);if(bonded)bonded.damage=Math.max(Number(bonded.damage||0),maxHp(state,foeSide,bonded));}
@@ -4550,7 +4550,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(pending.special==='sv5HeavyBaton'){
         const src=findSlotByUid(state,side,pending.sourceUid),pick=pending.opts?.[matched.choiceOption],dst=state.sides[side].bench.find(p=>p.uid===pick?.uid);
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
-        if(!matched.choiceSkip&&src&&dst&&Number(src.energy?.[pick.type])>0){src.energy[pick.type]--;dst.energy[pick.type]=Number(dst.energy[pick.type]||0)+1;state.log.push({type:'sv5HeavyBaton',side,sourceUid:src.uid,targetUid:dst.uid,energyType:pick.type});if(sv5HeavyBatonChoice(state,side,src,pending.left-1,pending.koResume,pending.koCause))return state;}
+        if(!matched.choiceSkip&&src&&dst&&effects.neoConsumeBasicUnit(state,src,effects.neoBasicUnits(state,src,data.cardById).find(u=>u.originalType===pick?.type),dst)){state.log.push({type:'sv5HeavyBaton',side,sourceUid:src.uid,targetUid:dst.uid,energyType:pick.type});if(sv5HeavyBatonChoice(state,side,src,pending.left-1,pending.koResume,pending.koCause))return state;}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='sv151ElectricalGrounding'){
@@ -4565,7 +4565,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(pending.special==='sm7Grounding'||pending.special==='sm7WishPrize'){
         const ss=state.sides[side];
-        if(pending.special==='sm7Grounding'&&!matched.choiceSkip){const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),t=pending.types?.[matched.choiceOption];if(src&&dst&&Number(src.energy?.[t])>0){src.energy[t]--;dst.energy[t]=Number(dst.energy[t]||0)+1;}}
+        if(pending.special==='sm7Grounding'&&!matched.choiceSkip){const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),t=pending.types?.[matched.choiceOption];if(src&&dst)effects.neoConsumeBasicUnit(state,src,effects.neoBasicUnits(state,src,data.cardById).find(u=>u.originalType===t),dst);}
         if(pending.special==='sm7WishPrize'){const ref=state.sm7WishPrize?.ref;delete state.sm7WishPrize;if(ref){const idx=emptyBenchSlots(ss)[0];if(matched.choiceOption===1&&idx!=null&&(ss.prizes.length||ref.cardId==='sv3pt5-113')&&eternalZoneCanPlace(state,side,ref.cardId)){placeOnBench(ss,makePokemonSlot(ref.cardId,ss.turnCount,ref.uid),idx);let bonus=true;if(ref.cardId==='sv3pt5-113'){bonus=effects.coin({...effectContext(state,side,{},ss.active),isAbility:true});state.log.push({type:'coin',side,reason:'Lucky Bonus',heads:bonus,results:[bonus]});}if(bonus&&ss.prizes.length){const queue=state.pendingPrizeClaims||(state.pendingPrizeClaims=[]);const claim=queue.find(x=>x.side===side);if(claim)claim.remaining++;else queue.push({side,remaining:1});}}else ss.hand.push(ref);}}
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
