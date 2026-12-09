@@ -1,0 +1,19 @@
+# v0.69.1174 — sequential post-hit Energy discard
+
+Baseline: verified v0.69.1173 local package (419 files, SHA-256). GitHub Actions check: v1171 run #1481 successful, v1172 #1482 and v1173 #1483 in progress. Device acceptance not confirmed. Work continues the current gameplay audit, not the CPU strength phase.
+
+## Scope
+
+Explicitly audited stored printed-text root `discardEnergyCard` attacks (positive damage, fixed count >1, self or opposing Active, no additional use cost, required flag, before-damage payment or bespoke choice) for 25 registered prints. Untyped self: Zekrom-EX Strong Volt (3), Black Kyurem-EX Black Ballista (1), Lycanroc-GX Lycanfang-GX (3), Torkoal Fire Spin (2), Pikachu ex Topaz Bolt (7). Typed self: Reshiram Blue Flare (6). Opposing Active: Crawdaunt Double Claws (1), Torkoal V Steam Crush (2). Reuse and extend existing Mega Dragonite ex `chooseEachEnergy` path; do not blanket-change historical costs, compound or optional discard-for-bonus effects. Stored text audit, not an independent verification of every original printed card image.
+
+Attack declaration is one action, and printed Energy symbol affordability remains in force. Resolve damage normally, then prompt mandatory per-card choices from the correct side/slot. Recompute projected Basic types and actual Special providers at each step; Special cards supplying several Energy units count as one card. Typed discards do not offer unrelated Special/Basic cards. Clamp remaining count to actual eligible cards. No eligible resource or protected target means no discard prompt, not an unavailable attack. Shared Keep, Mist and other existing guards remain in force; do not repeat a mandatory choice if no physical resource was removed. A changed typed eligibility pool alone does not measure removal progress. Genuine use costs and non-attack effects retain their prior legality. Tested cost reduction via fixture of existing Solar Power marker, not a new cost reduction rule.
+
+## Evidence
+
+Initial bilateral 76-case test suite: 16 passed, 60 failed on v1173; 76/76 after changes. Nine further tests cover converted Fire, Keep (including normal KO/prize handling), partial removal of one Double Colorless card, CPU policy and opposing Energy choice UI. Two additional Luminous Energy eligibility-change cases reproduced a premature stop after discarding another Special Energy. Count actual attached physical cards before and after payment rather than the changing pool of eligible typed providers. Both cases now pass; final focused suite 87/87. Existing Mega Dragonite/energy choice suite 16/16. Two older Lycanfang-GX assertions expected immediate deterministic discards; updated to complete both mandatory choices while preserving damage, actual number removed, typed affordability and GX consumption assertions. That historical suite rerun 25/25.
+
+Additional historical sweep 290/291; the sole failure, `v07328-reshiram-vanilluxe-xy-ui-regressions` packaged XY Base asset count (0 vs 146), reproduced on untouched v1173. Generated catalogue assets absent locally; no attempt to change that assertion or claim APK packaging acceptance. The separate sweep includes overlap with other tests; do not sum counts as unique cases.
+
+Empty-board diagnostic 20,022 positive-damage attack records, 38 flags, zero exceptions (unchanged). Among 214 positive-damage fixed multi-card root discard records, 30 now use shared sequential selection (five preexisting Dragonite + 25), ten use a separate promo choice path, eight have a useCost flag, and 166 remaining records are not yet in these categories. Counts describe descriptors, not proven defects. Further audit remaining root and compound effects, conditional bonus payments, generated-only assets and copied attacks. Continue actual damage, conservation and UI/CPU regressions. Device testing pending.
+
+Final release gate: 1,233 focused + 195 historical = 1,428/1,428, clean shell exit.

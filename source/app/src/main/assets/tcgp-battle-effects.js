@@ -28413,16 +28413,23 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       case 'discardEnergyCard':{
         // Opt-in post-hit payment: select each physical Energy card separately.
         // An attack effect is not an extra declaration cost; discard what remains.
-        if(effect.chooseEachEnergy&&effect.target==='self'){
-          const slot=ctx.attacker,remaining=Math.max(0,Number(effect.amount||0));
-          if(!slot||!remaining)return;
-          const request=n=>{if(n>0&&swsh7EnergyRefs(ctx.state,slot,ctx.cardById,effect.energyType).length)ctx.requestChoice?.({kind:'energySource',side:'self',selectionSide:ctx.side,allowedUids:[slot.uid],energyTypes:effect.energyType?[effect.energyType]:undefined,projectBasicEnergy:true,includeSpecial:true,optional:false,prompt:`Discard ${n} more Energy card${n===1?'':'s'}`,effect:{...effect,amount:n}});};
+        if(effect.chooseEachEnergy&&['self','opponentActive'].includes(effect.target)){
+          const self=effect.target==='self',slot=self?ctx.attacker:other(ctx).active,remaining=Math.max(0,Number(effect.amount||0));
+          if(!slot||!remaining||!affected().includes(slot)||neoKeepBlocks(ctx,slot))break;
+          const owner=energyOwner(ctx,slot);
+          if(!owner||!self&&(brazenTail(ctx)||(slot.temporaryTrainers||[]).some(r=>ctx.cardById(r.cardId)?.id==='gym2-101')||ctx.cardById(slot.cardId)?.stage==='Basic'&&pokemonOn(owner).some(p=>p.cardId==='xy10-49'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,p,ctx.cardById))))break;
+          const candidates=()=>swsh7EnergyRefs(ctx.state,slot,ctx.cardById,effect.energyType).filter(p=>!effect.specialOnly||p.uid);
+          const request=n=>{const count=Math.min(n,candidates().length);if(count>0)ctx.requestChoice?.({kind:'energySource',side:'self',selectionSide:self?ctx.side:ctx.foeSide,allowedUids:[slot.uid],energyTypes:effect.energyType?[effect.energyType]:undefined,projectBasicEnergy:true,includeSpecial:true,specialOnly:!!effect.specialOnly,optional:false,prompt:`Discard ${count} more Energy card${count===1?'':'s'}`,effect:{...effect,amount:count}});};
           if(!ctx.resolvingChoice){request(remaining);break;}
-          const type=ctx.action?.effectEnergyType,uid=ctx.action?.effectSpecialEnergyUid;
-          const picks=swsh7EnergyRefs(ctx.state,slot,ctx.cardById,effect.energyType);
+          const type=ctx.action?.effectEnergyType,uid=ctx.action?.effectSpecialEnergyUid,picks=candidates();
           if(!picks.some(p=>uid?p.uid===uid:!!type&&p.type===type)){request(remaining);break;}
+          const physicalCount=()=>totalEnergy(slot.energy)+(slot.specialEnergy||[]).length,before=physicalCount();
           applyEffect({...effect,chooseEachEnergy:false,amount:1,strictEnergyType:!!effect.energyType},{...ctx,action:{effectEnergyType:type,effectSpecialEnergyUid:uid}});
-          request(remaining-1);break;
+          // A protection or replacement must never cause a phantom paid card
+          // or a repeated mandatory prompt with no progress. Count physical
+          // cards, not typed candidates: Luminous can change eligibility.
+          if(physicalCount()<before)request(remaining-1);
+          break;
         }
         if(effect.xypChooseEnergy){
           const self=effect.target==='self',target=self?ctx.attacker:other(ctx).active;
@@ -33769,7 +33776,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(effect.type==='discardChosenHand'||effect.type==='shuffleChosenHand'){const ss=effect.side==='opponent'?other(ctx):own(ctx),needed=Math.max(1,Number(effect.amount||1)),count=ss.hand.filter(r=>!effect.filter||matchesFilter(ctx.cardById(r.cardId),effect.filter,r)).length;return count>=needed||ctx.isAttack&&(effect.allowEmptyAttack||ctx.state?.format==='pocket'&&effect.required&&effect.zeroDamageIfFailed)?[{}]:[];}
     if(['forceOpponentSwitch','searchChosen','selectTopToHand','swapHandWithRandomDeck','discardBenchPokemon','chooseOption','shuffleHandMatching','pokemonCenter'].includes(effect.type))return [{}];
     if(effect.type==='coinUntilTails'||effect.type==='coinRepeatEffect')return choicesForEffect(effect.effect,ctx);
-    if(effect.type==='discardEnergyCard'&&effect.chooseEachEnergy&&effect.target==='self'&&ctx.isAttack)return [{}];
+    if(effect.type==='discardEnergyCard'&&effect.chooseEachEnergy&&['self','opponentActive'].includes(effect.target)&&ctx.isAttack&&!effect.required&&!effect.useCost)return [{}];
     if(effect.type==='discardEnergyCard'){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),out=[];for(const slot of list){const count=(effect.specialOnly?0:Object.values(slot.energy||{}).reduce((n,x)=>n+Number(x||0),0))+(slot.specialEnergy||[]).length,needed=effect.amount==='all'?1:Number(effect.amount||1);if(count<needed&&!(ctx.isAttack&&selector==='opponentActive'&&!effect.required&&count>0))continue;if(!effect.specialOnly)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))if(Number(n)>0&&(!effect.energyType||type===effect.energyType))out.push({...action,effectEnergyType:type});for(const ref of slot.specialEnergy||[]){const card=ctx.cardById(ref.cardId),provides=ref?.provides||card?.effect?.provides||{};if(!effect.energyType||(effect.strictEnergyType?attachedSpecialProvidesType(ref,effect.energyType,slot,ctx.cardById,ctx.state):Number(provides[effect.energyType]||0)>0))out.push({...action,effectSpecialEnergyUid:ref.uid});}}return out;});return choices.length?choices:ctx.isAttack&&selector==='opponentActive'&&!effect.required?[{}]:[];}
     if(effect.type==='discardEnergy'&&!effect.energyType&&!effect.random){const selector=effect.target||'self';const choices=targetChoices(selector,ctx).flatMap(action=>{const list=targets(selector,{...ctx,action}).filter(s=>!neoKeepBlocks(ctx,s)&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s)),types=new Set();for(const slot of list)for(const [type,n] of Object.entries(projectedBasicEnergy(ctx.state,ctx.side,slot,ctx.cardById)))if(Number(n)>0)types.add(type);return [...types].map(type=>({...action,effectEnergyType:type}));});return choices.length?choices:ctx.isAttack&&selector==='opponentActive'&&!effect.required?[{}]:[];}
     if(effect.type==='attachEnergyFromDiscard'&&!effect.energyType){

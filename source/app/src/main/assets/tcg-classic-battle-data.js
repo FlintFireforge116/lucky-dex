@@ -1353,6 +1353,14 @@ for(const card of CARDS)for(const attack of card.attacks||[]){
   if(card.id==='sm3-90'&&attack.name==='Energy Slosh'&&attack.effect?.type==='moveEnergy')attack.effect={...attack.effect,optional:true};
 }
 
+// Audited positive-damage root post-hit discards. Never opt true use costs,
+// before-damage payments or bespoke conditional bonus attacks into this path.
+const SEQUENTIAL_POST_HIT_DISCARDS={'bw4-51':'Strong Volt','bw4-97':'Strong Volt','bwp-BW38':'Strong Volt','bw8-95':'Black Ballista','sm3-136':'Lycanfang-GX','sm3-155':'Lycanfang-GX','smp-SM14':'Lycanfang-GX','sv6-30':'Fire Spin','sv6-172':'Fire Spin','sv8-57':'Topaz Bolt','sv8-219':'Topaz Bolt','sv8-238':'Topaz Bolt','sv8-247':'Topaz Bolt','sv8pt5-179':'Topaz Bolt','me2pt5-57':'Topaz Bolt','me2pt5-277':'Topaz Bolt','bw1-26':'Blue Flare','bw1-113':'Blue Flare','bw4-21':'Blue Flare','cel25c-113_A':'Blue Flare','bwp-BW004':'Blue Flare','bwp-BW23':'Blue Flare','sm4-25':'Double Claws','swsh1-24':'Steam Crush','swsh1-188':'Steam Crush'};
+for(const card of CARDS)for(const attack of card.attacks||[]){
+  const e=attack.effect;
+  if(SEQUENTIAL_POST_HIT_DISCARDS[card.id]===attack.name&&e?.type==='discardEnergyCard'&&Number(attack.damage)>0&&Number(e.amount)>1&&!e.useCost&&!e.required&&!e.xypChooseEnergy&&e.timing!=='beforeDamage')attack.effect={...e,chooseEachEnergy:true};
+}
+
 // Legacy v0.69.63 seed details retained as provenance fixtures. v0.69.64's
 // complete Base Set mechanics live in tcg-classic-base1.js; registering these
 // seed rows is idempotent and preserves the original audited starter records.
