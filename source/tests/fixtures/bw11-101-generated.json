@@ -1,0 +1,112 @@
+{
+  "id": "bw11-101",
+  "setId": "bw11",
+  "number": "101",
+  "name": "White Kyurem-EX",
+  "source": "tcg",
+  "battleFormat": "classic",
+  "kind": "pokemon",
+  "rarity": "Rare Holo EX",
+  "image": "https://images.pokemontcg.io/bw11/101.png",
+  "imageLarge": "https://images.pokemontcg.io/bw11/101_hires.png",
+  "battleEnabled": true,
+  "deckEligible": true,
+  "support": {
+    "status": "FULL",
+    "reasons": []
+  },
+  "tags": [
+    "pokemon-ex"
+  ],
+  "teamPlasma": false,
+  "stage": "Basic",
+  "hp": 180,
+  "types": [
+    "Dragon"
+  ],
+  "subtype": "Dragon",
+  "evolvesFrom": null,
+  "retreat": 3,
+  "weakness": "Dragon",
+  "weaknessValue": "×2",
+  "weaknesses": [
+    {
+      "type": "Dragon",
+      "value": "×2"
+    }
+  ],
+  "resistance": null,
+  "resistanceValue": null,
+  "resistances": [],
+  "attacks": [
+    {
+      "name": "Dragon Stream",
+      "cost": [
+        "R",
+        "C",
+        "C"
+      ],
+      "damage": 60,
+      "damageText": "60",
+      "text": "Flip a coin. If heads, attach a basic Energy card from your discard pile to this Pokémon.",
+      "effect": {
+        "type": "neoRule",
+        "rule": "bw11:dragonStream"
+      }
+    },
+    {
+      "name": "Ice Burn",
+      "cost": [
+        "R",
+        "R",
+        "W",
+        "C"
+      ],
+      "damage": 150,
+      "damageText": "150",
+      "text": "Discard 2 Fire Energy attached to this Pokémon. The Defending Pokémon is now Burned.",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "discardEnergyCard",
+            "amount": 2,
+            "target": "self",
+            "energyType": "Fire",
+            "strictEnergyType": true
+          },
+          {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          }
+        ]
+      }
+    }
+  ],
+  "abilities": [],
+  "prizeCards": 2,
+  "pokemonEX": true,
+  "isPokemonSP": false,
+  "isLevelX": false,
+  "deckMeta": {
+    "roles": [
+      "status"
+    ],
+    "synergy": [
+      "status"
+    ],
+    "energyTypes": [
+      "Fire",
+      "Water"
+    ],
+    "preferredEnergyTypes": [
+      "Fire",
+      "Water"
+    ],
+    "conditionalAttackEnergyTypes": [],
+    "preferredPartners": [],
+    "inflicts": [],
+    "payoffs": []
+  }
+}

@@ -391,6 +391,36 @@
     return [...Object.entries(projectedBasicEnergy(state,state?.activeSide,p,cardById)).flatMap(([t,n])=>!type||t===type?Array.from({length:Math.max(0,Number(n)||0)},(_,i)=>({key:'basic:'+t+':'+i,type:t,label:t+' Energy'})):[]),
       ...(p.specialEnergy||[]).filter(r=>!type||attachedSpecialProvidesType(r,type,p,cardById,state)).map(r=>({key:'special:'+r.uid,uid:r.uid,label:cardById(r.cardId)?.name||'Special Energy'}))];
   }
+  // Audited post-hit typed discard: reserve distinct physical providers for
+  // the remaining types. Recompute live eligibility after each actual removal.
+  function classicMixedDiscard(e,ctx,slot,types){
+    const owner=energyOwner(ctx,slot);if(!owner||neoKeepBlocks(ctx,slot))return;
+    const candidates=(t,state=ctx.state,p=slot)=>{const all=swsh7EnergyRefs(state,p,ctx.cardById,t);return all.filter((r,i)=>r.uid||all.findIndex(q=>q.type===r.type)===i);};
+    // Preview removal without touching the real board or its conversion ledger.
+    // Unlike a static matching table this also sees Luminous Energy activate
+    // when the other Special Energy leaves play. Only three distinct types
+    // are audited here; the search ends as soon as every remaining type fits.
+    const preview=(state,p,pick)=>{
+      const nextSlot={...p,energy:{...p.energy},specialEnergy:[...(p.specialEnergy||[])]};
+      const next={...state,sides:Object.fromEntries(Object.entries(state.sides).map(([side,b])=>[side,{...b,active:b.active===p?nextSlot:b.active,bench:b.bench.map(q=>q===p?nextSlot:q),neoEnergyConversions:(b.neoEnergyConversions||[]).map(r=>({...r}))}]))};
+      if(pick.uid)nextSlot.specialEnergy=nextSlot.specialEnergy.filter(r=>r.uid!==pick.uid);
+      else if(!neoConsumeBasicUnit(next,nextSlot,neoBasicUnits(next,nextSlot,ctx.cardById).find(u=>u.type===pick.type)))return null;
+      return {state:next,slot:nextSlot};
+    };
+    const score=(needs,state,p,pick)=>{const next=preview(state,p,pick);return next?1+maximum(needs,next.state,next.slot):0;};
+    const maximum=(needs,state,p)=>{if(!needs.length)return 0;let best=0;for(const type of needs){const rest=needs.filter(t=>t!==type);for(const pick of candidates(type,state,p)){best=Math.max(best,score(rest,state,p,pick));if(best===needs.length)return best;}}return best;};
+    const run=needs=>{if(!needs.length)return;const best=maximum(needs,ctx.state,slot);if(!best)return;
+      // If a type has no qualifying card or would reduce the total payment,
+      // process a different remaining type first rather than wasting a provider.
+      for(const type of needs){const rest=needs.filter(t=>t!==type);const unique=candidates(type).filter(p=>score(rest,ctx.state,slot,p)===best);if(!unique.length)continue;
+        if(ctx.requestChoice){ctx.requestChoice({kind:'option',side:'self',optional:false,options:unique.map((p,i)=>`Discard ${p.label}${p.uid?' ('+(i+1)+')':''} as ${type}`),effect:{...e,mixedDiscard:{type,rest,options:unique}},prompt:`Discard ${type} Energy`});return;}
+        if(pay(unique[0],type))run(rest);return;
+      }
+    };
+    const pay=(pick,type)=>{if(!pick||!candidates(type).some(p=>p.key===pick.key))return false;if(pick.uid)return legacyDiscardSpecial(ctx,owner,slot,slot.specialEnergy.findIndex(r=>r.uid===pick.uid));return effectDiscardBasic(ctx,owner,slot,type,1)>0;};
+    if(ctx.resolvingChoice&&e.mixedDiscard){const {type,rest,options}=e.mixedDiscard;const pick=options[Number(ctx.action?.choiceOption)];if(pay(pick,type))run(rest);else run([type,...rest]);return;}
+    run(types);
+  }
   function swsh7MoveOne(state,cardById,source,dest,pick){if(!source||!dest||!pick||source===dest)return false;if(pick.uid){const i=(source.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i<0)return false;(dest.specialEnergy||(dest.specialEnergy=[])).push(...source.specialEnergy.splice(i,1));return true;}const units=neoBasicUnits(state,source,cardById).filter(u=>u.type===pick.type);const index=Number(pick.key?.split(':')[2]||0);return neoConsumeBasicUnit(state,source,units[index],dest);}
   // Damage-only, one-shot Tools: call on committed opposing attack hits, never previews or counters.
   // Threshold protection is damage-only, after matchup and reductions. Do not
@@ -7569,7 +7599,7 @@
       case '50:0':if(e.step==='switch'){if(ctx.resolvingChoice&&!choice.choiceSkip)switchPokemon(us,choice.choiceBenchIndex,ctx.state);return;}draw(2);if(us.bench.length)pick('switchBench',{effect:{...e,step:'switch'},optional:true});return;
       case '101:0':{const remaining=Number(e.remaining||3);chosenDiscard('attach',null,a,remaining);return;}
       case '103:0':applyEffect({type:'benchDamage',side:'opponent',all:true,amount:10},ctx);return;
-      case '105:0':for(const t of ['Fire','Water','Lightning'])removeEnergy(us,a,t);return;
+      case '105:0':return classicMixedDiscard(e,ctx,a,['Fire','Water','Lightning']);
       case '106:1':{const types=Object.keys(a.energy||{}).filter(t=>Number(a.energy[t])>0);if(e.step==='discard'&&ctx.resolvingChoice){const t=types[Number(choice.choiceOption)];if(t&&removeEnergy(us,a,t))status('poison');return;}
           if(types.length)pick('option',{options:types.map(t=>'Discard '+t+' Energy — Poison the opponent'),effect:{...e,step:'discard'}});return;}
       case '109:0':a.damage=Number(a.damage||0)+10;return;
@@ -11146,26 +11176,7 @@
       if(ctx.resolvingChoice){const p=selection(ss);if(!p||!energy)return;const i=ss.discard.findIndex(ref=>basicCard(ref,'Fire'));if(i>=0)ss.discard.splice(i,1);else ss.energyDiscard.Fire--;add(p,'Fire');p.damage=Number(p.damage||0)+10;ctx.onEnergyAttached?.(p,'Fire',1,{fromHand:false});log({to:p.uid,energyType:'Fire',damage:10});return;}
       if(energy&&all(ss).length)me('target',{optional:true});return;
     }
-    if(key==='113:elementalBlast'){
-      const need=['Fire','Water','Lightning'];
-      if(ctx.resolvingChoice&&e.stage==='discard'){
-        const type=need[Number(e.index||0)],choices=energyCards(a,[type]);
-        const chosen=choices[Number(ctx.action.choiceOption)];
-        if(!chosen)return;
-        if(transfer(a,null,chosen,'discard')){
-          const next=Number(e.index||0)+1;
-          if(next<need.length)return hgss1Rule({...e,index:next,stage:'discard'},{...ctx,resolvingChoice:false});
-        }
-        return;
-      }
-      if(e.stage==='discard'){
-        const type=need[Number(e.index||0)],choices=energyCards(a,[type]);
-        if(choices.length)ask('option','discard',{options:choices.map(x=>x.label),effect:{...e,stage:'discard',index:Number(e.index||0)}});
-        return;
-      }
-      if(need.every(type=>energyCards(a,[type]).length))return hgss1Rule({...e,stage:'discard',index:0},{...ctx,resolvingChoice:false});
-      return;
-    }
+    if(key==='113:elementalBlast')return classicMixedDiscard(e,ctx,a,['Fire','Water','Lightning']);
     if(key==='113:oceanGrow'||key==='114:oceanGrow'){
       if(ctx.resolvingChoice&&Number(ctx.action.choiceOption)!==1)return;
       if(ctx.resolvingChoice){const top=ss.deck.splice(0,5);for(const ref of top){const c=card(ref);if(c?.kind==='energy'){const type=c.basicEnergy?c.energyType:Object.keys(c.effect?.provides||{})[0]||'Colorless';add(a,type,c.specialEnergy?ref:null);ctx.onEnergyAttached?.(a,type,1,{fromHand:false});}else ss.discard.push(ref);}log({cards:top.map(x=>x.cardId)});return;}

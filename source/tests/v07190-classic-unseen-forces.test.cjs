@@ -63,12 +63,15 @@ test('Unown Q searches distinct fresh Basic Energy types from Energy Zone to han
  assert.ok(p.hand.some(ref=>data.cardById(ref.cardId)?.subtype==='Fire'));
  while(s.phase==='effectChoice')choose(s,x=>x.choiceOption===0);assert.equal(new Set(p.hand.filter(ref=>data.cardById(ref.cardId)?.basicEnergy).map(ref=>data.cardById(ref.cardId).subtype)).size,3);
 });
-test('Energy Search takes actual Basic Energy from Zone to hand; normal Computer Search does not offer Zone as a generic card',()=>{
- const s=game(),p=s.sides.player;p.energySupply=['Fire','Water'];p.hand=[];p.deck=[];
- apply(s,'trainer:94');assert.equal(s.phase,'effectChoice');choose(s,x=>x.choiceOption===0);
- assert.ok(p.hand.length===1&&data.cardById(p.hand[0].cardId)?.basicEnergy);assert.equal(p.energySupply.length,1);
- const e={type:'searchChosen',source:'deck',amount:1,filter:{}};
- effects.applyEffect(e,{...core.effectContext(s,'player',{},p.active),random:()=>0.01});assert.notEqual(s.phase,'effectChoice','Generic any-card search must not create Energy Zone choices');
+test('Energy Search takes actual Basic Energy from Zone only on heads; normal Computer Search does not offer Zone as a generic card',()=>{
+ for(const [seed,heads] of [[2,true],[10000,false]]){
+  const s=game(),p=s.sides.player;p.energySupply=['Fire','Water'];p.hand=[];p.deck=[];
+  apply(s,'trainer:94');assert.equal(s.phase,'effectChoice');s.rngState=seed;choose(s,x=>x.choiceOption===0);
+  const flips=s.log.filter(x=>x.type==='coin'&&x.reason==='Hybrid Basic Energy deck search');assert.equal(flips.length,1);assert.equal(flips[0].heads,heads);
+  assert.equal(p.hand.length,heads?1:0);if(heads)assert.ok(data.cardById(p.hand[0].cardId)?.basicEnergy);assert.equal(p.energySupply.length,heads?1:2);
+  const e={type:'searchChosen',source:'deck',amount:1,filter:{}};
+  effects.applyEffect(e,{...core.effectContext(s,'player',{},p.active),random:()=>0.01});assert.notEqual(s.phase,'effectChoice','Generic any-card search must not create Energy Zone choices');
+ }
 });
 test('New EX-era Darkness and Metal Energy apply the correct pre-Weakness bonus and damage reduction',()=>{
  const dark=data.cardById('ex10-96'),metal=data.cardById('ex10-97');assert.equal(dark.specialEnergy,true);assert.equal(metal.specialEnergy,true);
