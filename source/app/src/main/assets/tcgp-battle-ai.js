@@ -113,8 +113,9 @@
     else if(handCard?.basicEnergy){const t=handCard.energyType||handCard.subtype;next.energy[t]=Number(next.energy[t]||0)+1;}
     else if(handCard?.specialEnergy||handCard?.holonEnergyPokemon){
       const provider=effects.holonPokemonProvider(handCard);next.specialEnergy.push(provider?{...ref,provides:provider}:ref);
-      if(provider?.Miracle===2){const attacks=effects.fossilDittoEffectiveCard(state,side,slot,data.cardById)?.attacks||[];
-        const options=effects.holonReturnOptions(state,next,data.cardById,ref.uid).map(p=>holonReturnRank(state,side,next,attacks,p)).filter(Boolean).sort((a,b)=>b.value-a.value);
+      const bounce=handCard.id==='ecard3-142'&&effects.specialEnergyTextActive(state,ref,data.cardById,slot);
+      if(provider?.Miracle===2||bounce){const attacks=effects.fossilDittoEffectiveCard(state,side,slot,data.cardById)?.attacks||[];
+        const options=effects.holonReturnOptions(state,next,data.cardById,ref.uid).filter(p=>!bounce||!p.uid).map(p=>holonReturnRank(state,side,next,attacks,p)).filter(Boolean).sort((a,b)=>b.value-a.value);
         return options[0]||null;}
     }else return null;
     return {slot:next,state,energy:core.effectiveEnergy(state,side,next)};
@@ -1175,7 +1176,7 @@
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
     if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===side){
       const pending=state.pendingChoice,e=pending.effect||{};
-      if(e.rule==='ex11:holonReturn'){
+      if(e.rule==='ex11:holonReturn'||e.rule==='skyridge:bounceEnergy'){
         const target=slots(state.sides[side]).find(p=>p.uid===e.targetUid),attacks=target?effects.fossilDittoEffectiveCard(state,side,target,data.cardById)?.attacks||[]:[];
         if(target){const ranked=legal.map(a=>({a,rank:holonReturnRank(state,side,target,attacks,e.eligible?.[a.choiceOption])})).filter(x=>x.rank).sort((a,b)=>b.rank.value-a.rank.value);if(ranked.length)return ranked[0].a;}
       }

@@ -12,7 +12,7 @@ const groups=[
  ['Dark/Rocket',['ex7-95'],'base5-1'],
  ['Light/Shining',['neo4-16'],'neo4-12'],
  ['non-ex evolution',['ex4-88','ex9-87','ex14-88','pop5-4','ex8-95','ex15-89','pop4-10'],'base1-6'],
- ['Stage 1/2',['ex8-93','ex15-87','pop5-8','ex10-98','ecard3-144'],'ex2-94'],
+ ['Stage 1/2',['ex8-93','ex15-87','pop5-8','ex10-98'],'ex2-94'],
  ['Stage 1/2/BREAK',['sm10-190','sm10-234'],'xy10-14'],
  ['evolved',['ecard2-145'],'base1-6']
 ];
@@ -26,6 +26,10 @@ for(const [label,ids,yes] of groups)test(`${label}: audited print recipient guar
 });
 test('ordinary unrestricted Energy and ex evolution exceptions are preserved',()=>{
  assert.ok(!S.specialEnergyRecipientRequirement(c('base1-96')));assert.ok(S.specialEnergyRecipientMet(c('base1-96'),[c(base)]));
+ // Retro Energy's printed attachment is unrestricted; only its optional bonus requires evolution.
+ assert.ok(!S.specialEnergyRecipientRequirement(c('ecard3-144')));assert.ok(S.specialEnergyRecipientMet(c('ecard3-144'),[c(base)]));
+ for(const side of ['player','opponent']){assert.equal(legal('ecard3-144',base,side),true);assert.equal(legal('ecard3-144','ex2-94',side),true);}
+ assert.ok(!S.report([c(base),c('ecard3-144')],['Lightning']).dead.includes('Retro Energy'));
  for(const id of groups[8][1]){assert.equal(S.specialEnergyRecipientMet(c(id),[c('ex2-94')]),false);assert.equal(legal(id,'ex2-94'),false);}
  assert.equal(S.specialEnergyRecipientMet(c('ecard2-145'),[c('ecard1-17')]),false);assert.equal(legal('ecard2-145','ecard1-17'),false);
 });

@@ -876,7 +876,7 @@
   [['ex7-95'],p=>/^(?:Dark |Rocket's )/.test(p.name||'')],
   [['neo4-16'],p=>/^(?:Light |Shining )/.test(p.name||'')],
   [['ex4-88','ex9-87','ex14-88','pop5-4','ex8-95','ex15-89','pop4-10'],p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx],
-  [['ex8-93','ex15-87','pop5-8','ex10-98','ecard3-144'],p=>['Stage 1','Stage 2'].includes(p.stage)],
+  [['ex8-93','ex15-87','pop5-8','ex10-98'],p=>['Stage 1','Stage 2'].includes(p.stage)],
   [['sm10-190','sm10-234'],p=>['Stage 1','Stage 2','BREAK'].includes(p.stage)],
   [['ecard2-145'],p=>!['Basic','Baby'].includes(p.stage)],
   [['xy3-103'],p=>p.types?.includes('Grass')],

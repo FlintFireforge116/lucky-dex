@@ -4063,7 +4063,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if(!card||!slot)return false;
     const energyTextActive=effects.specialEnergyTextActive(state,{cardId:card.id},data.cardById,slot);
     const recipient=data.cardById(slot.cardId);
-    if(['sv10-182','me2pt5-217'].includes(card.id)&&energyTextActive&&!String(recipient?.name||'').startsWith("Team Rocket's "))return false;
+    if(['sv10-182','me2pt5-217'].includes(card.id)&&!String(recipient?.name||'').startsWith("Team Rocket's "))return false;
     if(card.id==='swsh8-244'&&!recipient?.fusionStrike)return false;
     if(['swsh5-140','swsh5-182','swsh6-159'].includes(card.id)&&!recipient?.rapidStrike)return false;
     if(['swsh5-141','swsh5-183','swsh6-157'].includes(card.id)&&!recipient?.singleStrike)return false;
@@ -4106,8 +4106,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
          !['Darkness Energy','Metal Energy'].includes(card.name))return false;
        if((battery||card.specialEnergy)&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex9-91'&&slot===s.active&&!['Darkness Energy','Metal Energy'].includes(card.name))return false;
        if(energyTextActive&&card.id==='ex10-98'&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
-       if(energyTextActive&&card.id==='ecard3-142'&&!Object.values(slot.energy||{}).some(n=>Number(n)>0))return false;
-       if(energyTextActive&&card.id==='ecard3-144'&&!['Stage 1','Stage 2'].includes(mon?.stage))return false;
+       if(card.id==='ecard3-142'&&!effects.holonReturnOptions(state,slot,data.cardById).some(p=>!p.uid))return false;
        if(energyTextActive&&card.id==='ecard2-145'&&mon?.stage==='Basic')return false;
        if(energyTextActive&&card.id==='ecard2-145'&&mon?.stage==='Baby')return false;
        if(['ecard2-44','ecard2-H32'].includes(slot.cardId)&&card.basicEnergy&&energyType==='Lightning')return false;
@@ -4163,9 +4162,9 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // Aquapolis hand-attached Energy rules, distinct from the generated
       // one-per-turn Energy Zone.
       if(energyTextActive&&card.id==='ecard3-142'){
-        const types=Object.keys(target.energy||{}).filter(t=>Number(target.energy[t])>0);
-        if(types.length)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:types.map(t=>'Return '+t+' Energy to hand'),
-          effect:{type:'neoRule',rule:'skyridge:bounceEnergy',types},resume:'trainer'});
+        const eligible=effects.holonReturnOptions(state,target,data.cardById,ref.uid).filter(p=>!p.uid);
+        if(eligible.length)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:eligible.map(p=>p.label),optionCardIds:eligible.map(p=>p.cardId),optional:false,
+          effect:{type:'neoRule',rule:'skyridge:bounceEnergy',eligible,targetUid:target.uid},resume:'trainer'});
       }
       // Stormfront's Cyclone/Warp Energy trigger ONLY on hand attachment to Active.
       // They use the same mandatory printed switch choice as previous sets.
@@ -4176,7 +4175,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(energyTextActive&&card.id==='ecard3-143'&&target===s.active&&foe.bench.length)
         beginEffectChoice(state,side,target,{kind:'switchBench',side:'opponent',selectionSide:foeSide,
           effect:{type:'neoRule',rule:'skyridge:cycloneEnergy'},resume:'trainer'});
-      if(energyTextActive&&card.id==='ecard3-144')beginEffectChoice(state,side,target,{kind:'option',side:'self',options:['Keep this Evolution','Heal 20 and devolve'],
+      if(energyTextActive&&card.id==='ecard3-144'&&(target.stack||[]).length>1)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:['Keep this Evolution','Heal 20 and devolve'],
         effect:{type:'neoRule',rule:'skyridge:retroEnergy'},resume:'trainer'});
       if(energyTextActive){if(['base5-17','base5-80','ecard2-144','ex1-95','ex12-81','pl1-121','hgss1-104','xy1-131','xy8-152','sm1-137','sm7-151','sm7-183'].includes(card.id)){
         target.damage=Number(target.damage||0)+10;

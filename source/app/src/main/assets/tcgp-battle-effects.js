@@ -3251,17 +3251,17 @@
       }
       case 'bounceEnergy':{
         if(!ctx.resolvingChoice||!self)break;
-        const type=e.types?.[Number(ctx.action?.choiceOption)];
-        if(!type||Number(self.energy?.[type]||0)<=0)break;
-        self.energy[type]--;
-        neoRecoveredEnergyToHand(ctx,us,type,1);
-        log({returnedBasicEnergy:type,from:self.cardId});break;
+        const index=Number(ctx.action?.choiceOption),legacy=e.types?.[index];
+        const pick=e.eligible?.[index]||holonReturnOptions(ctx.state,self,ctx.cardById).find(p=>!p.uid&&p.originalType===legacy);
+        if(!pick||pick.uid)break;
+        const returned=removeHolonReturnUnit(ctx.state,self,pick,ctx.cardById);
+        if(returned){us.hand.push({...returned,uid:'skyridge-bounce-'+ctx.state.turnNumber+'-'+self.uid+'-'+us.hand.length});log({returnedBasicEnergy:pick.originalType,from:self.cardId});}break;
       }
       case 'retroEnergy':{
         if(!ctx.resolvingChoice||Number(ctx.action?.choiceOption)!==1||!self||self.stack?.length<2)break;
         if(!healingIsBlocked(ctx.state,self,ctx.cardById))self.damage=Math.max(0,Number(self.damage||0)-legendaryHealAmount(ctx.state,self,ctx.cardById,(20)));
         const top=self.stack.pop();us.discard.push({uid:`skyridge-retro-${ctx.state.turnNumber}-${self.uid}`,cardId:top});
-        self.cardId=self.stack.at(-1);log({devolvedFrom:top,into:self.cardId});break;
+        self.cardId=self.stack.at(-1);clearTemporaryEffects(ctx.state,self,true);log({devolvedFrom:top,into:self.cardId});break;
       }
       default:throw new Error('Unsupported Skyridge follow-up: '+rule);
     }
