@@ -252,7 +252,7 @@
       owner=['player','opponent'].find(w=>[state?.sides?.[w]?.active,...(state?.sides?.[w]?.bench||[])].includes(slot))||owner;
       const same=slot.specialEnergy.filter(r=>r.cardId===ref.cardId),copy=same.length>1?` · copy ${same.indexOf(ref)+1}/${same.length}`:'';
       const position=slot===state?.sides?.[owner]?.active?'Active':`Bench ${Number(slot.benchSlot)+1}`;
-      return {title:c.name+copy,cardId:c.id,art:cardArtUrl(c.id,owner),detail:`From ${owner===side?'your':'opposing'} ${position} · ${cardName(slot.cardId)} · ${energySupplyLabel(core.specialEnergyProvides(ref,slot,state))}`,sourceLabel:'SPECIAL ENERGY'};
+      return {title:c.name+copy,cardId:c.id,art:cardArtUrl(c.id,owner),detail:`From ${owner===side?'your':'opposing'} ${position} · ${cardName(slot.cardId)} · ${energySupplyLabel(core.liveSpecialEnergySupply(state,owner,slot,ref))}`,sourceLabel:'SPECIAL ENERGY'};
     }
     const type=action.effectEnergyType,cardId=uiAssets?.energyCardId?.(type),c=data.cardById(cardId),art=c?.image||uiAssets?.energyCardUrl?.(type)||'';
     const position=slot?(slot===state?.sides?.[owner]?.active?'Active':`Bench ${Number(slot.benchSlot)+1}`):'';

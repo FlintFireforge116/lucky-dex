@@ -1283,6 +1283,115 @@
     for(const bird of state.sides[side].bench.filter(p=>data.cardById(p.cardId)?.name==='Articuno'))for(const [type,amount] of Object.entries(effectiveEnergy(state,side,bird))){if(Array.isArray(amount))own[type]=[...(own[type]||[]),...amount];else if(Number.isFinite(Number(amount)))own[type]=Number(own[type]||0)+Number(amount);}
     return own;
   }
+  // One physical Special Energy contribution, shared by attack totals and retreat.
+  // Preserve the full attachment list and live board for conditional providers.
+  function accumulateSpecialEnergy(state,side,slot,ref,basic,next,miracleWind){
+      if(!effects.specialEnergyTextActive(state,ref,data.cardById,slot)){next.Colorless=Number(next.Colorless||0)+1;return;}
+      if(ref.cardId==='swsh8-244'&&!data.cardById(slot?.cardId)?.fusionStrike)return;
+      if(['sm10-190','sm10-234'].includes(ref.cardId)&&!['Stage 1','Stage 2','BREAK'].includes(data.cardById(slot?.cardId)?.stage))return;
+      if(ref.cardId==='sm6-117'&&!miracleWind){const type=data.cardById(slot?.cardId)?.ultraBeast?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
+      if(['swsh6-157','swsh6-159'].includes(ref.cardId)&&!miracleWind){const mon=data.cardById(slot?.cardId);if(ref.cardId==='swsh6-157'?mon?.singleStrike:mon?.rapidStrike)next.Miracle=Number(next.Miracle||0)+1;return;}
+      if(['sv10-182','me2pt5-217','swsh5-140','swsh5-182','swsh5-141','swsh5-183'].includes(ref.cardId)&&!miracleWind){
+        const rocket=['sv10-182','me2pt5-217'].includes(ref.cardId),rapid=['swsh5-140','swsh5-182'].includes(ref.cardId),mon=data.cardById(slot?.cardId);
+        if(!(rocket?String(mon?.name||'').startsWith("Team Rocket's "):rapid?mon?.rapidStrike:mon?.singleStrike))return;
+        if((rapid||rocket)&&activeStadium(state,slot)?.cardId==='ex14-75'){next.Colorless=Number(next.Colorless||0)+1;return;}
+        const units=rapid||rocket?2:1,allowed=rocket?['Psychic','Darkness']:rapid?['Water','Fighting']:['Fighting','Darkness'];
+        next.Crystal=Number(next.Crystal||0)+units;
+        for(let i=0;i<units;i++)(next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(allowed);
+        return;
+      }
+      if(['sm5-137','sm5-170','sm5-138','sm5-171','sm6-118','sm6-146'].includes(ref.cardId)&&!miracleWind){
+        // A Unit Energy card is one selectable unit, not three simultaneous ones.
+        // Crystal is just its counted unit; __sm5UnitCards records the physical
+        // per-card options and canPayCost performs exact matching.
+        const allowed=['sm6-118','sm6-146'].includes(ref.cardId)?['Fighting','Darkness','Fairy']:
+          ['sm5-137','sm5-170'].includes(ref.cardId)?['Grass','Fire','Water']:['Lightning','Psychic','Metal'];
+        next.Crystal=Number(next.Crystal||0)+1;
+        (next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(allowed);
+        return;
+      }
+      if(ref.cardId==='sm5-136'&&!miracleWind){
+        const attachedStage2=data.cardById(slot?.cardId)?.stage==='Stage 2';
+        const stage2InPlay=pokemonOn(state.sides[side]).filter(p=>data.cardById(p.cardId)?.stage==='Stage 2').length;
+        const boosted=attachedStage2&&stage2InPlay>=3;
+        // Crystal Beach reduces a multi-unit Special Energy to one Colorless.
+        if(boosted&&activeStadium(state,slot)?.cardId==='ex14-75')
+          next.Colorless=Number(next.Colorless||0)+1;
+        else if(attachedStage2)next.Miracle=Number(next.Miracle||0)+(boosted?4:1);
+        else next.Colorless=Number(next.Colorless||0)+1;
+        return;
+      }
+      if(ref.cardId==='xy6-97' &&!data.cardById(slot?.cardId)?.types?.includes('Dragon'))return;
+      // Crystal Beach: two- or three-unit Special Energy becomes ONE Colorless
+      // regardless of the attached Pokemon's Powers or Bodies. Keep the Basic
+      // Energy Zone (slot.energy) completely separate.
+      if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex14-75'&&!miracleWind){
+        const printed=specialEnergyProvides(ref,slot,state),units=Object.values(printed).reduce((n,v)=>n+Number(v||0),0),
+          doubling=(['sm4-100','sm4-122','pl2-102'].includes(ref.cardId)&&state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length||ref.cardId==='ex9-87'||['ex14-88','pop5-4'].includes(ref.cardId)||['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)||
+            ref.cardId==='ex13-44'||ref.provides?.Miracle>=2||
+            ref.cardId==='ex12-82'&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
+              pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)));
+        if(units>=2||doubling){next.Colorless=Number(next.Colorless||0)+1;return;}
+      }
+      // Chlorophyll: Colorless-only Energy on Grass Pokemon provides Grass instead.
+      if(state.format==='classic'&&!miracleWind&&data.cardById(slot?.cardId)?.types?.includes('Grass')&&
+         pokemonOn(state.sides[side]).some(p=>p.cardId==='ex14-28'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))&&
+         !activeStadium(state,slot)?.cardId?.includes('ex14-75')&&
+         Object.keys(specialEnergyProvides(ref,slot,state)).every(t=>t==='Colorless')&&
+         Object.values(specialEnergyProvides(ref,slot,state)).some(n=>Number(n)>0)){
+         const units=Object.values(specialEnergyProvides(ref,slot,state)).reduce((sum,n)=>sum+Number(n||0),0);
+         next.Grass=Number(next.Grass||0)+units;return;
+      }
+      // BW Next Destinies Prism: all types only while on a Basic Pokemon;
+      // single Colorless elsewhere.  This is one physical Special Energy.
+      if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId)&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
+        const type=basic?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
+      // Dragons Exalted Blend Energy: one unrestricted Colorless unit or
+      // one unit of one of the four printed types, never four at once.
+      if(['bw6-117','bw6-118'].includes(ref.cardId)&&!miracleWind){
+        const allowed=ref.cardId==='bw6-117'?['Grass','Fire','Psychic','Darkness']:['Water','Lightning','Fighting','Metal'];
+        next.Crystal=Number(next.Crystal||0)+1;
+        next.__crystalAllowed={...next.__crystalAllowed,...Object.fromEntries(allowed.map(t=>[t,true]))};
+        return;
+      }
+      // Rising Rivals SP Energy is one rainbow unit ONLY on a Pokemon SP.
+      // Upper Energy supplies two Colorless only while behind on Prizes and
+      // never to a Level-Up Pokemon. Each remains a single physical card.
+      if(ref.cardId==='pl2-101'&&!miracleWind){const sp=!!data.cardById(slot.cardId)?.isPokemonSP;const type=sp?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
+      if(['sm4-100','sm4-122'].includes(ref.cardId)&&!miracleWind){
+        const c=data.cardById(slot?.cardId),behind=(state.sides[side].prizes||[]).length>(state.sides[side==='player'?'opponent':'player'].prizes||[]).length;
+        const eligible=!c?.pokemonGX&&!c?.pokemonEX&&!c?.pokemonEx&&!c?.isEx&&!c?.isPokemonGX;
+        const key=behind&&eligible?'Miracle':'Colorless',units=behind&&eligible?2:1;next[key]=Number(next[key]||0)+units;return;
+      }
+      if(ref.cardId==='pl2-102'&&!miracleWind){const behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length,levelX=data.cardById(slot.cardId)?.stage==='Level-Up';next.Colorless=Number(next.Colorless||0)+(behind&&!levelX?2:1);return;}
+      if(['ex14-88','pop5-4'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;return;}
+      if(ref.cardId==='ex12-82'&&!miracleWind&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
+          pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))){
+        next.Miracle=Number(next.Miracle||0)+2;return;
+      }
+      if(ref.cardId==='ex9-87'&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;return;}
+      if(['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)&&!miracleWind){
+        const mon=data.cardById(slot.cardId),behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length;
+        const t=behind&&['Stage 1','Stage 2'].includes(mon?.stage)&&!mon?.pokemonEx?'Miracle':'Colorless';
+        next[t]=Number(next[t]||0)+(t==='Miracle'?3:1);return;
+      }
+      if(ref.cardId==='ex7-94'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};return;}
+      // EX Holon Phantoms: Dark Metal provides ONE unit usable as D or M, not two.
+      if(ref.cardId==='ex13-97'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};return;}
+      // Delta Rainbow works only as rainbow while attached to a delta-species Pokemon.
+      if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;return;}
+      if(['ex2-93','ex6-103','ex9-89','ex13-96','ex16-89','dp2-118'].includes(ref.cardId)&&!miracleWind){const another=(slot.specialEnergy||[]).some(x=>x!==ref&&x.uid!==ref.uid);const t=another?'Colorless':'Miracle';next[t]=Number(next[t]||0)+1;return;}
+      if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;return;}
+      if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(basic).filter(([,n])=>Number(n)>0).map(([type])=>type);
+        if(!basicTypes.length)next.Colorless=Number(next.Colorless||0)+1;
+        else {next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed=Object.fromEntries(basicTypes.map(type=>[type,true]));}
+      }else for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
+  }
+  function liveSpecialEnergySupply(state,side,slot,ref){
+    const next={};
+    accumulateSpecialEnergy(state,side,slot,ref,effects.projectedBasicEnergy(state,side,slot,data.cardById),next,miraculousWindActive(state));
+    return Object.fromEntries(Object.entries(next).filter(([type])=>!type.startsWith('__')));
+  }
   function effectiveEnergy(state,side,slot){const basic=effects.projectedBasicEnergy(state,side,slot,data.cardById),next={...basic},values=energyValues(state,side,slot,basic);for(const [type,n] of Object.entries(next))next[type]=Number(n||0)*Number(values[type]||1);const miracleWind=miraculousWindActive(state);
     // Expedition Burning Energy converts ONLY Basic Energy for this turn.
     // Keep the card's special Energy units unchanged.
@@ -1302,108 +1411,7 @@
     if(state.format==='classic'&&data.cardById(slot?.cardId)?.types?.includes('Psychic')&&
       pokemonOn(state.sides[side]).some(p=>p.cardId==='bw4-57'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))
       next.Psychic=Number(next.Psychic||0)+Number(basic.Psychic||0);
-    for(const ref of slot?.specialEnergy||[]){
-      if(!effects.specialEnergyTextActive(state,ref,data.cardById,slot)){next.Colorless=Number(next.Colorless||0)+1;continue;}
-      if(ref.cardId==='swsh8-244'&&!data.cardById(slot?.cardId)?.fusionStrike)continue;
-      if(['sm10-190','sm10-234'].includes(ref.cardId)&&!['Stage 1','Stage 2','BREAK'].includes(data.cardById(slot?.cardId)?.stage))continue;
-      if(ref.cardId==='sm6-117'&&!miracleWind){const type=data.cardById(slot?.cardId)?.ultraBeast?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;continue;}
-      if(['swsh6-157','swsh6-159'].includes(ref.cardId)&&!miracleWind){const mon=data.cardById(slot?.cardId);if(ref.cardId==='swsh6-157'?mon?.singleStrike:mon?.rapidStrike)next.Miracle=Number(next.Miracle||0)+1;continue;}
-      if(['sv10-182','me2pt5-217','swsh5-140','swsh5-182','swsh5-141','swsh5-183'].includes(ref.cardId)&&!miracleWind){
-        const rocket=['sv10-182','me2pt5-217'].includes(ref.cardId),rapid=['swsh5-140','swsh5-182'].includes(ref.cardId),mon=data.cardById(slot?.cardId);
-        if(!(rocket?String(mon?.name||'').startsWith("Team Rocket's "):rapid?mon?.rapidStrike:mon?.singleStrike))continue;
-        if((rapid||rocket)&&activeStadium(state,slot)?.cardId==='ex14-75'){next.Colorless=Number(next.Colorless||0)+1;continue;}
-        const units=rapid||rocket?2:1,allowed=rocket?['Psychic','Darkness']:rapid?['Water','Fighting']:['Fighting','Darkness'];
-        next.Crystal=Number(next.Crystal||0)+units;
-        for(let i=0;i<units;i++)(next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(allowed);
-        continue;
-      }
-      if(['sm5-137','sm5-170','sm5-138','sm5-171','sm6-118','sm6-146'].includes(ref.cardId)&&!miracleWind){
-        // A Unit Energy card is one selectable unit, not three simultaneous ones.
-        // Crystal is just its counted unit; __sm5UnitCards records the physical
-        // per-card options and canPayCost performs exact matching.
-        const allowed=['sm6-118','sm6-146'].includes(ref.cardId)?['Fighting','Darkness','Fairy']:
-          ['sm5-137','sm5-170'].includes(ref.cardId)?['Grass','Fire','Water']:['Lightning','Psychic','Metal'];
-        next.Crystal=Number(next.Crystal||0)+1;
-        (next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(allowed);
-        continue;
-      }
-      if(ref.cardId==='sm5-136'&&!miracleWind){
-        const attachedStage2=data.cardById(slot?.cardId)?.stage==='Stage 2';
-        const stage2InPlay=pokemonOn(state.sides[side]).filter(p=>data.cardById(p.cardId)?.stage==='Stage 2').length;
-        const boosted=attachedStage2&&stage2InPlay>=3;
-        // Crystal Beach reduces a multi-unit Special Energy to one Colorless.
-        if(boosted&&activeStadium(state,slot)?.cardId==='ex14-75')
-          next.Colorless=Number(next.Colorless||0)+1;
-        else if(attachedStage2)next.Miracle=Number(next.Miracle||0)+(boosted?4:1);
-        else next.Colorless=Number(next.Colorless||0)+1;
-        continue;
-      }
-      if(ref.cardId==='xy6-97' &&!data.cardById(slot?.cardId)?.types?.includes('Dragon'))continue;
-      // Crystal Beach: two- or three-unit Special Energy becomes ONE Colorless
-      // regardless of the attached Pokemon's Powers or Bodies. Keep the Basic
-      // Energy Zone (slot.energy) completely separate.
-      if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex14-75'&&!miracleWind){
-        const printed=specialEnergyProvides(ref,slot,state),units=Object.values(printed).reduce((n,v)=>n+Number(v||0),0),
-          doubling=(ref.cardId==='ex9-87'||['ex14-88','pop5-4'].includes(ref.cardId)||['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)||
-            ref.cardId==='ex13-44'||ref.provides?.Miracle>=2||
-            ref.cardId==='ex12-82'&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
-              pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)));
-        if(units>=2||doubling){next.Colorless=Number(next.Colorless||0)+1;continue;}
-      }
-      // Chlorophyll: Colorless-only Energy on Grass Pokemon provides Grass instead.
-      if(state.format==='classic'&&!miracleWind&&data.cardById(slot?.cardId)?.types?.includes('Grass')&&
-         pokemonOn(state.sides[side]).some(p=>p.cardId==='ex14-28'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))&&
-         !activeStadium(state,slot)?.cardId?.includes('ex14-75')&&
-         Object.keys(specialEnergyProvides(ref,slot,state)).every(t=>t==='Colorless')&&
-         Object.values(specialEnergyProvides(ref,slot,state)).some(n=>Number(n)>0)){
-         const units=Object.values(specialEnergyProvides(ref,slot,state)).reduce((sum,n)=>sum+Number(n||0),0);
-         next.Grass=Number(next.Grass||0)+units;continue;
-      }
-      // BW Next Destinies Prism: all types only while on a Basic Pokemon;
-      // single Colorless elsewhere.  This is one physical Special Energy.
-      if(['bw4-93','zsv10pt5-86','me2pt5-216'].includes(ref.cardId)&&!miracleWind){const basic=data.cardById(slot?.cardId)?.stage==='Basic';
-        const type=basic?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;continue;}
-      // Dragons Exalted Blend Energy: one unrestricted Colorless unit or
-      // one unit of one of the four printed types, never four at once.
-      if(['bw6-117','bw6-118'].includes(ref.cardId)&&!miracleWind){
-        const allowed=ref.cardId==='bw6-117'?['Grass','Fire','Psychic','Darkness']:['Water','Lightning','Fighting','Metal'];
-        next.Crystal=Number(next.Crystal||0)+1;
-        next.__crystalAllowed={...next.__crystalAllowed,...Object.fromEntries(allowed.map(t=>[t,true]))};
-        continue;
-      }
-      // Rising Rivals SP Energy is one rainbow unit ONLY on a Pokemon SP.
-      // Upper Energy supplies two Colorless only while behind on Prizes and
-      // never to a Level-Up Pokemon. Each remains a single physical card.
-      if(ref.cardId==='pl2-101'&&!miracleWind){const sp=!!data.cardById(slot.cardId)?.isPokemonSP;const type=sp?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;continue;}
-      if(['sm4-100','sm4-122'].includes(ref.cardId)&&!miracleWind){
-        const c=data.cardById(slot?.cardId),behind=(state.sides[side].prizes||[]).length>(state.sides[side==='player'?'opponent':'player'].prizes||[]).length;
-        const eligible=!c?.pokemonGX&&!c?.pokemonEX&&!c?.pokemonEx&&!c?.isEx&&!c?.isPokemonGX;
-        const key=behind&&eligible?'Miracle':'Colorless',units=behind&&eligible?2:1;next[key]=Number(next[key]||0)+units;continue;
-      }
-      if(ref.cardId==='pl2-102'&&!miracleWind){const behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length,levelX=data.cardById(slot.cardId)?.stage==='Level-Up';next.Colorless=Number(next.Colorless||0)+(behind&&!levelX?2:1);continue;}
-      if(['ex14-88','pop5-4'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;continue;}
-      if(ref.cardId==='ex12-82'&&!miracleWind&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
-          pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))){
-        next.Miracle=Number(next.Miracle||0)+2;continue;
-      }
-      if(ref.cardId==='ex9-87'&&!miracleWind){next.Miracle=Number(next.Miracle||0)+2;continue;}
-      if(['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)&&!miracleWind){
-        const mon=data.cardById(slot.cardId),behind=state.sides[side].prizes.length>state.sides[side==='player'?'opponent':'player'].prizes.length;
-        const t=behind&&['Stage 1','Stage 2'].includes(mon?.stage)&&!mon?.pokemonEx?'Miracle':'Colorless';
-        next[t]=Number(next[t]||0)+(t==='Miracle'?3:1);continue;
-      }
-      if(ref.cardId==='ex7-94'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};continue;}
-      // EX Holon Phantoms: Dark Metal provides ONE unit usable as D or M, not two.
-      if(ref.cardId==='ex13-97'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};continue;}
-      // Delta Rainbow works only as rainbow while attached to a delta-species Pokemon.
-      if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;continue;}
-      if(['ex2-93','ex6-103','ex9-89','ex13-96','ex16-89','dp2-118'].includes(ref.cardId)&&!miracleWind){const another=(slot.specialEnergy||[]).some(x=>x!==ref&&x.uid!==ref.uid);const t=another?'Colorless':'Miracle';next[t]=Number(next[t]||0)+1;continue;}
-      if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;continue;}
-      if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(basic).filter(([,n])=>Number(n)>0).map(([type])=>type);
-        if(!basicTypes.length)next.Colorless=Number(next.Colorless||0)+1;
-        else {next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed=Object.fromEntries(basicTypes.map(type=>[type,true]));}
-      }else for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
-    }
+    for(const ref of slot?.specialEnergy||[])accumulateSpecialEnergy(state,side,slot,ref,basic,next,miracleWind);
     if(effects.fossilDittoCopy(state,side,slot,data.cardById))return {Miracle:Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0)};
     if(state.format==='classic'&&['hgss1-111','hgss1-112'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const n=Object.values(next).filter(Number.isFinite).reduce((x,y)=>x+Number(y||0),0);return {Fire:n};}
     if(state.format==='classic'&&(slot?.cardId==='dp7-103'||slot?.cardId==='clc-3'&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k]))&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
@@ -1430,26 +1438,39 @@
       const n=Object.values(next).reduce((total,value)=>total+Number(value||0),0);
       return {Fire:n};
     }if(state.format==='classic'&&state.sides[side].sm8BlazingTurn===state.turnNumber)return {Fire:Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0)};const override=slot?.energyTypeOverride;if(override&&(override.expiresTurn==null||state.turnNumber<=override.expiresTurn)){const total=Object.values(next).reduce((a,b)=>a+Number(b||0),0);return {[override.type]:total};}return next;}
+  function retreatBasicValues(state,side,slot,basic=slot?.energy||{}){
+    const values=energyValues(state,side,slot,basic);
+    if(state.format==='classic'&&Number(basic.Psychic)>0&&data.cardById(slot?.cardId)?.types?.includes('Psychic')&&pokemonOn(state.sides[side]).some(p=>p.cardId==='bw4-57'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))values.Psychic=Number(values.Psychic||1)+1;
+    return values;
+  }
   function spendRetreatEnergy(state,side,slot,cost){
     let remaining=Math.max(0,Number(cost||0)),generated={...(slot.energy||{})},special=(slot.specialEnergy||[]).slice(),discardSpecial=[];
+    const paySpecial=()=>{
+      const kept=[];
+      for(const ref of special){
+        const value=remaining>0?effects.totalEnergy(liveSpecialEnergySupply(state,side,slot,ref)):0;
+        if(remaining>0&&value>0){discardSpecial.push(ref);remaining-=value;}else kept.push(ref);
+      }
+      special=kept;
+    };
     // Plan converted payments without mutating attachments while a retreat
     // recovery choice is pending. Commit the original units only on resolution.
     const units=state.format==='classic'&&Object.values(state.sides).some(b=>b.neoEnergyConversions?.length)?effects.neoBasicUnits(state,slot,data.cardById):[];
     if(units.some(u=>u.conversion)){
-      const projected=effects.projectedBasicEnergy(state,side,slot,data.cardById),values=energyValues(state,side,slot,projected),conversionPayments=[];
+      const projected=effects.projectedBasicEnergy(state,side,slot,data.cardById),values=retreatBasicValues(state,side,slot,projected),conversionPayments=[];
       const types=Object.keys(projected).sort((a,b)=>Number(values[b]||1)-Number(values[a]||1)||Number(projected[b]||0)-Number(projected[a]||0));
       for(const type of types)for(const unit of units.filter(u=>u.type===type)){
         if(remaining<=0)break;
         generated[unit.originalType]--;remaining=Math.max(0,remaining-Number(values[type]||1));
         if(unit.conversion)conversionPayments.push({sourceUid:unit.conversion.sourceUid,targetUid:unit.conversion.targetUid,turn:unit.conversion.turn});
       }
-      while(remaining>0&&special.length){const ref=special.shift(),value=Object.values(specialEnergyProvides(ref,slot,state)).reduce((a,b)=>a+Number(b||0),0)||1;discardSpecial.push(ref);remaining-=value;}
+      paySpecial();
       return remaining<=0?{energy:generated,specialEnergy:special,discardSpecial,conversionPayments}:null;
     }
-    const values=energyValues(state,side,slot),basicTotal=Object.entries(generated).reduce((sum,[type,n])=>sum+Number(n||0)*Number(values[type]||1),0);
+    const values=retreatBasicValues(state,side,slot),basicTotal=Object.entries(generated).reduce((sum,[type,n])=>sum+Number(n||0)*Number(values[type]||1),0);
     if(basicTotal>=remaining){const paid=effects.spendGenericEnergyWithValue(generated,remaining,values);return paid?{energy:paid,specialEnergy:special,discardSpecial}:null;}
     remaining-=basicTotal;generated={};
-    while(remaining>0&&special.length){const ref=special.shift(),value=Object.values(specialEnergyProvides(ref,slot,state)).reduce((a,b)=>a+Number(b||0),0)||1;discardSpecial.push(ref);remaining-=value;}
+    paySpecial();
     return remaining<=0?{energy:generated,specialEnergy:special,discardSpecial}:null;
   }
   // The existing automatic retreat policy remains authoritative. UI previews
@@ -2156,7 +2177,7 @@
     if (!wpGuard && !(state.format==='classic'&&['swsh3-91','sv3pt5-139'].includes(foe.active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',foe.active,data.cardById)) && !(state.format==='classic'&&conditions.poison&&effects.isActionLocked(state,side,'RetreatPoisoned',data.cardById)) && !sm12Strangle && !xy2PoisonBarrier && !(state.format==='classic'&&['bw8-101','pgo-55','sm35-47'].includes(state.sides[side==='player'?'opponent':'player'].active?.cardId)&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && !pl2SnorlaxLock && !ex10Octillery && !s.retreated && s.active && !(state.format==='classic'&&state.sides[side==='player'?'opponent':'player'].active?.cardId==='ex2-3'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',state.sides[side==='player'?'opponent':'player'].active,data.cardById)) && Number(s.skyridgeMirageFailedTurn)!==state.turnNumber && !effects.activeSpecialEnergy(state,s.active,data.cardById).some(r=>['ecard2-145','ex8-93','ex10-98','ex15-87','pop5-8'].includes(r.cardId)) && s.bench.length&&(s.active.cardId==='SNAPFLORIO-073'||!neoTrapActive(state,side,s.active,'retreat'))&&(!conditions.sleep&&!conditions.paralysis||
         activeToolsOf(state,s.active).some(ref=>['sm5-122','sm5-122a','sm5-167'].includes(ref.cardId))||
         s.active.cardId==='ex5-33'&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById))&&(s.active.cardId==='SNAPFLORIO-073'||!effects.isLocked(state,s.active,'retreat'))&&data.cardById(s.active.cardId).effect?.type!=='playFossil'&&effects.fossilDittoCopy(state,side,s.active,data.cardById)?.effect?.canRetreat!==false){
-      if (s.active.cardId!=='xy4-102'&&effects.totalEnergy(effectiveEnergy(state,side,s.active)) >= retreatCost(state,side)){
+      if (s.active.cardId!=='xy4-102'&&spendRetreatEnergy(state,side,s.active,retreatCost(state,side))){
         s.bench.forEach(slot=>{if(slot&&effects.snap99CanEnterActive(state,s,slot))actions.push({type:'retreat',benchIndex:Number(slot.benchSlot)});});
       }
     }
@@ -6327,5 +6348,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });
