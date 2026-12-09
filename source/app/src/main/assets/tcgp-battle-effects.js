@@ -417,6 +417,15 @@
     return {quantity:neoBasicUnits(ctx.state,slot,ctx.cardById).filter(u=>u.type===type).length,
       specialUids:basicOnly?[]:(slot.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,type,slot,ctx.cardById,ctx.state)).map(r=>r.uid)};
   }
+  // Land's Judgment: one simultaneous discard of the current Fighting pool.
+  // Use the same eligibility for the mode menu, damage and physical payment.
+  function classicLandsJudgmentPool(ctx){
+    const slot=ctx.attacker;if(!slot||neoKeepBlocks(ctx,slot))return {basic:{},specials:[],conversions:[],count:0};
+    const basic={},conversions=[],units=neoBasicUnits(ctx.state,slot,ctx.cardById).filter(u=>u.type==='Fighting');
+    for(const unit of units){basic[unit.originalType]=Number(basic[unit.originalType]||0)+1;if(unit.conversion)conversions.push(unit.conversion);}
+    const specials=(slot.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Fighting',slot,ctx.cardById,ctx.state));
+    return {basic,specials,conversions,count:units.length+specials.length};
+  }
   function classicDragonBurstChoices(ctx,basicOnly){
     const options=['Fire','Lightning'].map(type=>{const p=classicDragonBurstPool(ctx,type,basicOnly),n=p.quantity+p.specialUids.length;
       return {effectSelection:type,choiceLabel:'Discard all '+type+(basicOnly?' Basic':'')+' Energy ('+(n*(basicOnly?60:40))+' damage)',n};}).filter(p=>p.n>0);
@@ -13161,9 +13170,14 @@
     }
     if(key==='landsJudgment'){
       if(!e.doDiscard||!a)return;
-      const basic={Fighting:Number(a.energy?.Fighting||0)},specials=(a.specialEnergy||[]).filter(ref=>specialMatches(ref,'Fighting',a));
-      const n=e.snap99PaidCount??(basic.Fighting+specials.length);if(!snap99DiscardExactWithChoice(ctx,us,[{slot:a,basic,specials}],{...e,snap99PaidCount:n}))return;
-      log({discardedAllFighting:n});return;
+      const continuation=ctx.discardContinuation||{action:ctx.action||{},preventedTargets:[...(ctx.preventedTargets||[])],dealtDamage:ctx.dealtDamage};
+      const guarded={...ctx,requestChoice:ctx.requestChoice?spec=>ctx.requestChoice({...spec,discardContinuation:continuation}):undefined};
+      if(e.snap99ExactEscrow){if(snap99DiscardExactWithChoice(guarded,us,[],e))log({discardedAllFighting:e.snap99PaidCount});return;}
+      const {basic,specials,conversions,count}=classicLandsJudgmentPool(ctx);if(!count)return;
+      const physical=()=>totalEnergy(a.energy)+(a.specialEnergy||[]).length,before=physical();
+      const finished=snap99DiscardExactWithChoice(guarded,us,[{slot:a,basic,specials}],{...e,snap99PaidCount:count});
+      if(before-physical()===count)for(const conversion of conversions)conversion.targetUid=null;
+      if(finished)log({discardedAllFighting:count});return;
     }
     if(key==='assist'){
       // Liepard Assist copies an attack of a BENCHED Pokemon after heads,
@@ -29542,7 +29556,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(k==='extrasensory'){if(us.hand.length===foe.hand.length)damage+=60;return;}
         if(k==='dreamWaltz'){if(a?.conditions?.sleep)damage+=30;return;}
         if(k==='venoshock'){if(d?.conditions?.poison)damage+=40;return;}
-        if(k==='landsJudgment'){if(ctx.action?.effectSelection==='discard'&&(Number(a?.energy?.Fighting||0)>0||(a?.specialEnergy||[]).some(r=>['bw4-93','zsv10pt5-86','me2pt5-216'].includes(r.cardId)?ctx.cardById(a.cardId)?.stage==='Basic':r.cardId==='bw6-118'||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Fighting||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Miracle||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Rainbow||0)>0))){damage+=70;pending.push({...e,doDiscard:true});}return;}
+        if(k==='landsJudgment'){if(ctx.action?.effectSelection==='discard'&&classicLandsJudgmentPool(ctx).count){damage+=70;pending.push({...e,doDiscard:true});}return;}
         if(k==='defog'){if(ctx.action?.effectSelection==='discard'&&ctx.state.stadium){damage+=40;pending.push({...e,doDiscard:true});}return;}
         if(k==='psychUp'){if(Number(a?.bw7PsychUpUntil||0)>=Number(ctx.state.turnNumber)&&Number(a?.bw7PsychUpPrimedAt||0)<Number(ctx.state.turnNumber))damage+=30;pending.push(e);return;}
         if(k==='superFang'){damage=0;pending.push(e);return;}
@@ -32769,7 +32783,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='neoRule'&&String(effect.rule||'').startsWith('bw7:')){
       const k=effect.rule.slice(4),a=ctx.attacker,foe=other(ctx);
       if(k==='landsJudgment'){
-        const eligible=Number(a?.energy?.Fighting||0)>0||(a?.specialEnergy||[]).some(r=>['bw4-93','zsv10pt5-86','me2pt5-216'].includes(r.cardId)?ctx.cardById(a.cardId)?.stage==='Basic':r.cardId==='bw6-118'||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Fighting||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Miracle||0)>0||Number((attachedSpecialProvider(ctx.state,r,ctx.cardById)).Rainbow||0)>0);
+        const eligible=classicLandsJudgmentPool(ctx).count>0;
         return [{effectSelection:'',choiceLabel:'80 damage — keep Fighting Energy'},...(eligible?[{effectSelection:'discard',choiceLabel:'150 damage — discard all Fighting Energy (including Special)'}]:[])];}
       if(k==='defog')return [{effectSelection:'',choiceLabel:'60 damage — keep Stadium'},...(ctx.state.stadium?[{effectSelection:'discard',choiceLabel:'100 damage — discard Stadium'}]:[])];
       if(k==='flyingBeatdown'){
