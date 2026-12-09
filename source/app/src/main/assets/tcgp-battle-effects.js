@@ -519,7 +519,7 @@
       if(classicMixedPayment(ctx,slot,stage==='foe'||!type).pay(pick,stage==='foe'?null:type)&&stage==='own')ask('foe');return;
     }
     if(rule.root&&ctx.action?.effectSelection!=='discard')return;
-    ask('own');
+    ask(rule.foeOnly?'foe':'own');
   }
   function classicMixedDiscard(e,ctx,slot,types){
     const {owner,candidates,score,maximum,pay}=classicMixedPayment(ctx,slot,!!fossilDittoCopy(ctx.state,ctx.side,slot,ctx.cardById));if(!owner||neoKeepBlocks(ctx,slot))return;
@@ -21109,6 +21109,7 @@
     if(!effect)return;
     assertEffect(effect);
     if(!conditionMatches(effect.condition,ctx))return;
+    if(ctx.state?.format==='classic'&&ctx.isAttack&&effect.type==='gymRule'&&effect.rule==='kindle'&&effect.kindlePaid)return classicBilateralDiscard(effect,ctx,{mandatory:true,foeOnly:true});
     const bilateralRule=classicMandatoryBilateral(effect,ctx)||classicOptionalModernBilateral(effect,ctx);if(bilateralRule)return classicBilateralDiscard(effect,ctx,bilateralRule);
     if(effect.type==='dc1Grunt'){
       const ss=own(ctx);if(ctx.resolvingChoice){const i=Number(ctx.action?.choiceHandIndex),ref=ss.hand[i];if(!ref)return;const c=ctx.cardById(ref.cardId);ss.hand.splice(i,1);if(c?.basicEnergy)recordDiscardedEnergy(ss,c.subtype,1);else ss.discard.push(ref);const n=c?.kind==='pokemon'&&String(c.name).startsWith(`Team ${effect.faction}'s `)?4:3;for(let j=0;j<n;j++)ctx.drawCard?.(ss);}else if(ss.hand.length)ctx.requestChoice?.({kind:'handCard',side:'self',effect});return;
@@ -28772,6 +28773,16 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
     function visit(e){
+      // Gym Heroes Kindle requires one physical attachment before damage;
+      // the opposing discard is a separate secondary effect, not a cost.
+      if(ctx.state?.format==='classic'&&e?.type==='gymRule'&&e.rule==='kindle'){
+        if(!ctx.ignoreUseCosts){
+          const pool=classicBilateralPool(ctx,ctx.attacker,null),selection=ctx.action?.effectSelection;
+          const pick=selection==null?pool[0]:pool.find(p=>p.key===selection);
+          if(!pick||!classicMixedPayment(ctx,ctx.attacker,true).pay(pick,null)){damage=0;attackDoesNothing=true;pending.length=0;return;}
+        }
+        pending.push({...e,kindlePaid:true});return;
+      }
       if(classicMandatoryBilateral(e,ctx)||classicOptionalModernBilateral(e,ctx)){pending.push(e);return;}
       if(e?.type==='neoRule'&&e.rule==='classicMixedDiscard'&&e.useCost){
         if(ctx.ignoreUseCosts)return;
@@ -32595,6 +32606,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   }
   function choicesForEffect(effect,ctx){
     effect=fossilDittoDiscardEffect(effect,ctx);
+    if(ctx.state?.format==='classic'&&ctx.isAttack&&effect?.type==='gymRule'&&effect.rule==='kindle')return ctx.ignoreUseCosts?[{}]:classicBilateralPool(ctx,ctx.attacker,null).map(p=>({effectSelection:p.key,choiceLabel:'Discard '+p.label+(p.uid?' ['+(ctx.attacker.specialEnergy.findIndex(r=>r.uid===p.uid)+1)+']':'')}));
     if(classicMandatoryBilateral(effect,ctx)||classicOptionalModernBilateral(effect,ctx))return [{}];
     const bilateral=effect?.type==='neoRule'&&CLASSIC_BILATERAL_PAYMENT[effect.rule];
     if(bilateral?.root){const type=fossilDittoCopy(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?null:bilateral.type;return [{effectSelection:'',choiceLabel:'Keep attached Energy'},...(classicBilateralPool(ctx,ctx.attacker,type).length?[{effectSelection:'discard',choiceLabel:'Discard Energy for extra effect'}]:[])];}
@@ -33905,7 +33917,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         }
         return out.length?out:[{}];
       }
-      for(const slot of slots){const card=ctx.cardById(slot.cardId);if(effect.filter&&!matchesFilter(card,effect.filter,slot))continue;if(effect.allowedNamePrefix&&!card?.name?.startsWith(effect.allowedNamePrefix))continue;if(effect.excludeEx&&(card?.isEx||card?.points>=2||/ ex$/.test(card?.name||'')))continue;for(const [attackIndex,attack] of (card?.attacks||[]).entries()){if(attack.vstarPower&&own(ctx).vstarPowerUsed)continue;if(effect.swsh2Copy&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)||(attack.gxAttack||/\bGX\b/i.test(attack.name))&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked)))continue;if(effect.sm35Trickster&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)))continue;if(effect.nonGxOnly&&(attack.gxAttack||/\bGX\b/i.test(attack.name)||attack.effect?.type==='copyAttack'))continue;if(ctx.attack?.name==='Nightcap'&&/\bGX\b/i.test(attack.name)&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked))continue;if(effect.requiresCopiedCost&&typeof ctx.canPayCopiedCost==='function'&&!ctx.canPayCopiedCost(attack))continue;const depth=Number(ctx.choiceDepth||0);const nested=depth>=2?[{}]:choicesForEffect(attack.effect,{...ctx,attack,choiceDepth:depth+1});const bases=nested.length?nested:[{}];for(const sub of bases)out.push({...sub,...(effect.sm12Copy?{copiedEffectSelection:JSON.stringify(sub)}:{}),choiceTarget:slot===ss.active?'active':'bench',choiceBenchIndex:slot.benchSlot,choiceCardId:slot.cardId,choiceAttackIndex:attackIndex});}}
+      for(const slot of slots){const card=ctx.cardById(slot.cardId);if(effect.filter&&!matchesFilter(card,effect.filter,slot))continue;if(effect.allowedNamePrefix&&!card?.name?.startsWith(effect.allowedNamePrefix))continue;if(effect.excludeEx&&(card?.isEx||card?.points>=2||/ ex$/.test(card?.name||'')))continue;for(const [attackIndex,attack] of (card?.attacks||[]).entries()){if(attack.vstarPower&&own(ctx).vstarPowerUsed)continue;if(effect.swsh2Copy&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)||(attack.gxAttack||/\bGX\b/i.test(attack.name))&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked)))continue;if(effect.sm35Trickster&&(attack.effect?.type==='copyAttack'||!supportsEffect(attack.effect)))continue;if(effect.nonGxOnly&&(attack.gxAttack||/\bGX\b/i.test(attack.name)||attack.effect?.type==='copyAttack'))continue;if(ctx.attack?.name==='Nightcap'&&/\bGX\b/i.test(attack.name)&&(own(ctx).gxAttackUsed||own(ctx).sm11GxLocked))continue;if(effect.requiresCopiedCost&&typeof ctx.canPayCopiedCost==='function'&&!ctx.canPayCopiedCost(attack))continue;const depth=Number(ctx.choiceDepth||0);const nested=depth>=2?[{}]:choicesForEffect(attack.effect,{...ctx,attack,choiceDepth:depth+1,ignoreUseCosts:!!effect.ignoreUseCosts});const bases=nested.length?nested:[{}];for(const sub of bases)out.push({...sub,...(effect.sm12Copy?{copiedEffectSelection:JSON.stringify(sub)}:{}),choiceTarget:slot===ss.active?'active':'bench',choiceBenchIndex:slot.benchSlot,choiceCardId:slot.cardId,choiceAttackIndex:attackIndex});}}
       if(out.length)return out;
       return effect.requiresCopiedCost?[]:(ctx.isAttack?[{}]:[]);
     }

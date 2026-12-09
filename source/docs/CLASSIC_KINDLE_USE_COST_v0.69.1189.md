@@ -1,0 +1,9 @@
+# v0.69.1189 — Gym Heroes Kindle mandatory use cost
+
+Printed source: https://limitlesstcg.com/cards/G1/61 and https://bulbapedia.bulbagarden.net/wiki/Blaine%27s_Charmander_(Gym_Heroes_61). Gym1-61 has a Fire symbol cost, 10 damage, mandatory discard of one attached Energy card, and separate attacker-selected opposing discard if possible. No typed restriction on either discarded card.
+
+Use the existing physical bilateral pool for legal root choices, pay selected attachment before damage, then queue the existing bilateral resolver starting at the opposing stage. Missing or invalid own payment produces no damage or secondary effect. Opposing protection and missing opposing targets do not undo payment or damage. Preserve physical Special UID, original Basic type, opposing selection art and original defending target. Retain old gym handler for already-pending legacy saves. Fossil Ditto must actually pay; explicit ignoreUseCosts paths such as Clefairy Metronome waive own payment only, with no redundant payment menu. No broad copy-attack migration or CPU strategic changes. UID-bearing root actions still use existing live fallback rather than expanded public planner support.
+
+Focused 24-case bilateral suite 4/24 on unchanged 1188, 24/24 corrected. Includes live Clefairy and Fossil Ditto, stale choices, converted Basic, duplicate Special, missing resources and Mist Energy protection. Earlier 386/386 historical sweep (Gym, Fossil Ditto, Lugia and bilateral regressions). CI 1184–1186 successful, 1187–1188 in progress at check. APK/device pending.
+
+Final local release gate: 2,690 focused + 195 historical = 2,885/2,885 passed, clean shell exit. Final additional historical sweep 386/386. Empty-board diagnostic: 20,022 records, 38 review flags, zero exceptions. CI confirms 1187 successful; 1188 still in progress at last check. Full generated-catalogue/APK and Android validation pending.
