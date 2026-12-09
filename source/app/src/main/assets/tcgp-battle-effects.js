@@ -457,6 +457,18 @@
     'ex5:72:0':{root:true,defenderChooses:true,type:'Psychic'},
     'bw10:bwpColdCrush':{}
   });
+  // Modern optional "if you do" payments: only a committed own discard
+  // enables the opposing choice, which belongs to the attacking player.
+  const CLASSIC_OPTIONAL_MODERN_BILATERAL=Object.freeze({
+    'sm4Rule:darkDestruction':{},
+    'sm7Rule:swsh3RadiatingHeat':{}
+  });
+  function classicOptionalModernBilateral(effect,ctx){
+    if(ctx.state?.format!=='classic'||!ctx.isAttack||!effect)return null;
+    // Retain the old handler for an in-progress pre-1187 saved menu.
+    if(effect.stage&&!effect.bilateral)return null;
+    return CLASSIC_OPTIONAL_MODERN_BILATERAL[effect.type+':'+effect.rule]||null;
+  }
   // Mandatory secondary discards are not additional attack declaration costs.
   // Older "and/then" text is unconditional; newer "if you do" needs payment.
   const CLASSIC_MANDATORY_BILATERAL=Object.freeze({
@@ -21097,7 +21109,7 @@
     if(!effect)return;
     assertEffect(effect);
     if(!conditionMatches(effect.condition,ctx))return;
-    const mandatoryBilateral=classicMandatoryBilateral(effect,ctx);if(mandatoryBilateral)return classicBilateralDiscard(effect,ctx,mandatoryBilateral);
+    const bilateralRule=classicMandatoryBilateral(effect,ctx)||classicOptionalModernBilateral(effect,ctx);if(bilateralRule)return classicBilateralDiscard(effect,ctx,bilateralRule);
     if(effect.type==='dc1Grunt'){
       const ss=own(ctx);if(ctx.resolvingChoice){const i=Number(ctx.action?.choiceHandIndex),ref=ss.hand[i];if(!ref)return;const c=ctx.cardById(ref.cardId);ss.hand.splice(i,1);if(c?.basicEnergy)recordDiscardedEnergy(ss,c.subtype,1);else ss.discard.push(ref);const n=c?.kind==='pokemon'&&String(c.name).startsWith(`Team ${effect.faction}'s `)?4:3;for(let j=0;j<n;j++)ctx.drawCard?.(ss);}else if(ss.hand.length)ctx.requestChoice?.({kind:'handCard',side:'self',effect});return;
     }
@@ -28760,7 +28772,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     }
     ctx={...ctx,attack};let damage=ctx.attacker?.sm10BaseNext&&ctx.attacker.sm10BaseNext.turn===ctx.state.turnNumber&&ctx.attacker.sm10BaseNext.name===attack.name?ctx.attacker.sm10BaseNext.amount:Math.max(0,Number(attack.damage)||0),damageTarget=undefined,damageRules={},attackDoesNothing=false;const pending=[];
     function visit(e){
-      if(classicMandatoryBilateral(e,ctx)){pending.push(e);return;}
+      if(classicMandatoryBilateral(e,ctx)||classicOptionalModernBilateral(e,ctx)){pending.push(e);return;}
       if(e?.type==='neoRule'&&e.rule==='classicMixedDiscard'&&e.useCost){
         if(ctx.ignoreUseCosts)return;
         const plans=classicMixedCostPlans(e,ctx),plan=ctx.action?.effectSelection==null?plans[0]:plans.find(p=>p.key===ctx.action.effectSelection);
@@ -32583,7 +32595,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
   }
   function choicesForEffect(effect,ctx){
     effect=fossilDittoDiscardEffect(effect,ctx);
-    if(classicMandatoryBilateral(effect,ctx))return [{}];
+    if(classicMandatoryBilateral(effect,ctx)||classicOptionalModernBilateral(effect,ctx))return [{}];
     const bilateral=effect?.type==='neoRule'&&CLASSIC_BILATERAL_PAYMENT[effect.rule];
     if(bilateral?.root){const type=fossilDittoCopy(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?null:bilateral.type;return [{effectSelection:'',choiceLabel:'Keep attached Energy'},...(classicBilateralPool(ctx,ctx.attacker,type).length?[{effectSelection:'discard',choiceLabel:'Discard Energy for extra effect'}]:[])];}
     if(effect?.type==='neoRule'&&effect.rule==='classicMixedDiscard'&&effect.useCost)return classicMixedCostPlans(effect,ctx).map(p=>({effectSelection:p.key,choiceLabel:p.label}));
