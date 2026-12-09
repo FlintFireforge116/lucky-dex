@@ -1136,7 +1136,7 @@
       pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-14'&&(p.specialEnergy||[]).some(r=>r.cardId==='ex12-82')&&
         !effects.abilitiesSuppressed(state,side,p,data.cardById)))return 0;
     if(state.format==='classic'&&slot&&!data.cardById(slot.cardId)?.pokemonEx&&data.cardById(slot.cardId)?.stage!=='Baby'&&pokemonOn(state.sides[side]).some(p=>p.cardId==='ex8-103'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))return 0;
-    if(state.format==='classic'&&slot&&!data.cardById(slot.cardId)?.pokemonEx&&Number(slot.energy?.Psychic||0)>0&&effects.activeSpecialEnergy(state,slot,data.cardById).some(r=>['ex11-106','ex15-86'].includes(r.cardId)))return 0;
+    if(effects.holonEnergyCount(state,slot,data.cardById,'Psychic'))return 0;
     if(state.format==='classic'&&state.sides[side==='player'?'opponent':'player']?.active&&
       pokemonOn(state.sides[side==='player'?'opponent':'player']).some(p=>p.cardId==='ex12-28'&&p.stack?.some(id=>data.cardById(id)?.name==='Wynaut')&&
         !effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById))){
