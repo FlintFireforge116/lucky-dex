@@ -4099,7 +4099,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(slot===s.active&&Number(s.dp2EnergyHandLockUntil||0)>=state.turnNumber)return false;
        // Holon's Stage 1 Pokémon may be attached as Energy only when the
        // recipient already holds an Energy CARD; one card is returned on attach.
-       if(card.holonEnergyPokemon&&['ex11-21','ex11-22','ex13-44'].includes(card.id)&&!(Object.values(slot.energy||{}).some(n=>Number(n)>0)||(slot.specialEnergy||[]).length))return false;
+       if(effects.holonPokemonProvider(card)?.Miracle===2&&!effects.holonReturnOptions(state,slot,data.cardById).length)return false;
        const opposing=side==='player'?'opponent':'player';
        if(slot.conditions?.sleep&&pokemonOn(state.sides[opposing]).some(p=>p.cardId==='ex11-23'&&!effects.abilitiesSuppressed(state,opposing,p,data.cardById)))return false;
        if(energyTextActive&&['ex4-86','dc1-33'].includes(card.id)&&!mon?.name?.startsWith("Team Aqua's"))return false;
@@ -4147,7 +4147,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       let provides={};if(card.basicEnergy){const t=card.energyType||card.subtype;target.energy[t]=Number(target.energy[t]||0)+1;provides={[t]:1};}else{
         // Attached Holon Pokémon remain Pokémon cards in every other zone.
         // Holon's Voltorb/Magnemite = 1 Colorless; evolutions = 2 of any type.
-        if(battery)ref.provides={Lightning:2};if(card.holonEnergyPokemon)ref.provides=['ex11-21','ex11-22','ex13-44'].includes(card.id)?{Miracle:2}:{Colorless:1};
+        if(battery)ref.provides={Lightning:2};if(card.holonEnergyPokemon)ref.provides=effects.holonPokemonProvider(card);
         if(['sm10-190','sm10-234'].includes(ref.cardId))delete ref.sm10SpectralSkippedExpiry;target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push(ref);provides={...specialEnergyProvides(ref,target,state)};
       }
       // Alpha Growth permits exactly one additional HAND Energy card on the
@@ -4161,10 +4161,9 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(energyTextActive&&card.id==='sv8-191'){for(let i=0;i<4&&s.deck.length;i++)drawCard(s,state);}
        if(energyTextActive&&card.id==='sv4-182'&&!effects.healingIsBlocked(state,target,data.cardById)){const before=Number(target.damage||0);target.damage=Math.max(0,before-effects.legendaryHealAmount(state,target,data.cardById,(30)));if(target.damage<before)target.xy8HealedTurn=Number(state.turnNumber);state.log.push({type:'sv4MedicalEnergy',side,targetUid:target.uid,healed:before-target.damage});}
       if(energyTextActive&&card.id==='xy3-103'&&!effects.healingIsBlocked(state,target,data.cardById)){target.damage=Math.max(0,Number(target.damage||0)-effects.legendaryHealAmount(state,target,data.cardById,(30)));state.log.push({type:'xy3HerbalEnergy',side,targetUid:target.uid,healed:30});}
-      if(card.holonEnergyPokemon&&['ex11-21','ex11-22','ex13-44'].includes(card.id)){
-        const eligible=[...Object.entries(target.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({type,label:'Return '+type+' Basic Energy'})),
-          ...(target.specialEnergy||[]).filter(r=>r.uid!==ref.uid).map(r=>({uid:r.uid,label:'Return '+data.cardById(r.cardId)?.name}))];
-        if(eligible.length)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:eligible.map(x=>x.label),optional:false,
+      if(effects.holonPokemonProvider(card)?.Miracle===2){
+        const eligible=effects.holonReturnOptions(state,target,data.cardById,ref.uid);
+        if(eligible.length)beginEffectChoice(state,side,target,{kind:'option',side:'self',options:eligible.map(x=>x.label),optionCardIds:eligible.map(x=>x.cardId),optional:false,
           effect:{type:'neoRule',rule:'ex11:holonReturn',eligible,targetUid:target.uid},resume:'trainer'});
       }
       // Umbreon δ Delta Moon affects opponents attaching Special Energy from hand.

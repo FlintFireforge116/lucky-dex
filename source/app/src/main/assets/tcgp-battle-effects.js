@@ -6870,8 +6870,8 @@
     if(key==='holonReturn'){
       if(!ctx.resolvingChoice)return;
       const target=byUid(us,e.targetUid),pick=e.eligible?.[Number(c.choiceOption)];if(!target||!pick)return;
-      if(pick.type){if(remove(us,target,pick.type)){us.energyDiscard[pick.type]--;us.hand.push({uid:'ex11-holon-return-'+turn+'-'+target.uid+'-'+pick.type,cardId:neoBasicIds[pick.type],zoneGenerated:false});}}
-      else {const i=(target.specialEnergy||[]).findIndex(ref=>ref.uid===pick.uid);if(i>=0)us.hand.push(...target.specialEnergy.splice(i,1));}
+      const returned=removeHolonReturnUnit(ctx.state,target,pick,ctx.cardById);
+      if(returned){const owner=ctx.state.sides[returned.ownerSide]||us;owner.hand.push(returned.uid?returned:{...returned,uid:'ex11-holon-return-'+turn+'-'+target.uid+'-'+owner.hand.length});}
       return;
     }
     if(key.startsWith('power:')){
@@ -16595,6 +16595,30 @@
     if(!cardId||!ctx.cardById(cardId)?.basicEnergy||!neoConsumeBasicUnit(ctx.state,slot,unit))return false;
     owner.hand.push({uid:`${prefix}-${ctx.state.turnNumber}-${slot.uid}-${owner.hand.length}`,cardId,zoneGenerated});
     return true;
+  }
+  // Holon Pokémon are cards in hand, and Special Energy only on the board.
+  function holonPokemonProvider(card){
+    if(!card?.holonEnergyPokemon)return null;
+    return ['ex11-21','ex11-22','ex13-44'].includes(card.id)?{Miracle:2}:{Colorless:1};
+  }
+  function holonReturnOptions(state,slot,cardById,excludeUid){
+    const seen=new Set(),basic=[];
+    for(const [unitIndex,u] of neoBasicUnits(state,slot,cardById).entries()){
+      const key=u.type+':'+u.originalType;if(seen.has(key))continue;seen.add(key);
+      const cardId=neoBasicIds[u.originalType];if(!cardById(cardId)?.basicEnergy)continue;
+      basic.push({unitIndex,type:u.type,originalType:u.originalType,cardId,label:'Return '+u.originalType+' Basic Energy'+(u.type!==u.originalType?' (currently '+u.type+')':'')});
+    }
+    const refs=(slot.specialEnergy||[]).filter(r=>r.uid!==excludeUid);
+    return [...basic,...refs.map((r,i)=>{const same=refs.filter(x=>x.cardId===r.cardId);return {uid:r.uid,cardId:r.cardId,label:'Return '+(cardById(r.cardId)?.name||r.cardId)+(same.length>1?' — copy '+(same.indexOf(r)+1)+'/'+same.length:'')};})];
+  }
+  // No discard hooks or synthetic discard ledger changes: this is a return.
+  function removeHolonReturnUnit(state,slot,pick,cardById){
+    if(!slot||!pick)return null;
+    if(pick.uid){const i=(slot.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);return i<0?null:slot.specialEnergy.splice(i,1)[0];}
+    const units=neoBasicUnits(state,slot,cardById),u=pick.unitIndex==null?units.find(x=>x.type===pick.type):units[pick.unitIndex];
+    if(!u||u.type!==pick.type||(pick.originalType&&u.originalType!==pick.originalType))return null;
+    const cardId=neoBasicIds[u.originalType];if(!cardById(cardId)?.basicEnergy||!neoConsumeBasicUnit(state,slot,u))return null;
+    return {cardId,zoneGenerated:false};
   }
   function neoConverterChoices(ctx){
     return pokemonOn(own(ctx)).flatMap(p=>NEO_CONVERTER_TYPES.filter(t=>neoBasicUnits(ctx.state,p,ctx.cardById).some(u=>!u.conversion&&u.originalType===t))
@@ -35734,5 +35758,5 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}
-  return {typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,flexibleLegacyEnergyProvider,teamSpecialEnergyProvider,teamEnergyRecipientEligible,conditionalLegacyEnergyProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,holonEnergyCount,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
+  return {holonPokemonProvider,holonReturnOptions,removeHolonReturnUnit,typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,flexibleLegacyEnergyProvider,teamSpecialEnergyProvider,teamEnergyRecipientEligible,conditionalLegacyEnergyProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,holonEnergyCount,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
 });

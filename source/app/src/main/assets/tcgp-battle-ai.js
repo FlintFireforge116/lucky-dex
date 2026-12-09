@@ -90,6 +90,35 @@
     }
     return best;
   }
+  // Evaluate a Holon exchange after returning one real card, not after a
+  // fictitious free two-unit attachment. Use the same menu and removal rules
+  // as resolution. Copy conversion records before consuming them in preview.
+  function holonReturnPreview(state,side,slot,pick){
+    const next={...slot,energy:{...(slot.energy||{})},specialEnergy:[...(slot.specialEnergy||[])]};
+    const shadow={...state,sides:{...state.sides}};
+    for(const who of ['player','opponent'])if(state.sides[who].neoEnergyConversions?.length)shadow.sides[who]={...state.sides[who],neoEnergyConversions:state.sides[who].neoEnergyConversions.map(r=>({...r}))};
+    if(!effects.removeHolonReturnUnit(shadow,next,pick,data.cardById))return null;
+    return {slot:next,state:shadow};
+  }
+  function holonReturnRank(state,side,slot,attacks,pick){
+    const preview=holonReturnPreview(state,side,slot,pick);if(!preview)return null;
+    const energy=core.effectiveEnergy(preview.state,side,preview.slot);
+    const ready=Math.max(0,...attacks.filter(a=>effects.canPayCost(energy,a.cost)).map(a=>Math.max(10,Number(a.damage)||0)));
+    const progress=Math.max(0,...attacks.map(a=>Math.max(0,12-missingForCost(a.cost,energy))*2));
+    return {...preview,energy,value:ready*4+progress+effects.totalEnergy(energy)*3};
+  }
+  function attachmentProjection(state,side,slot,action,energyType,ref,handCard){
+    const next={...slot,energy:{...(slot.energy||{})},specialEnergy:[...(slot.specialEnergy||[])]};
+    if(action.type==='attach'&&energyType)next.energy[energyType]=Number(next.energy[energyType]||0)+1;
+    else if(handCard?.basicEnergy){const t=handCard.energyType||handCard.subtype;next.energy[t]=Number(next.energy[t]||0)+1;}
+    else if(handCard?.specialEnergy||handCard?.holonEnergyPokemon){
+      const provider=effects.holonPokemonProvider(handCard);next.specialEnergy.push(provider?{...ref,provides:provider}:ref);
+      if(provider?.Miracle===2){const attacks=effects.fossilDittoEffectiveCard(state,side,slot,data.cardById)?.attacks||[];
+        const options=effects.holonReturnOptions(state,next,data.cardById,ref.uid).map(p=>holonReturnRank(state,side,next,attacks,p)).filter(Boolean).sort((a,b)=>b.value-a.value);
+        return options[0]||null;}
+    }else return null;
+    return {slot:next,state,energy:core.effectiveEnergy(state,side,next)};
+  }
   // The Classic Energy Zone and an Energy card in hand are TWO independent
   // attachments. An AI that scores only `attach` can draw/recover Basic Energy
   // repeatedly yet never attach the real cards in its hand.
@@ -98,12 +127,8 @@
     const card=effects.fossilDittoEffectiveCard(state,side,slot,data.cardById),attacks=card?.attacks||[];
     const energyType=action.type==='attach'?s.energyType:null;
     const ref=action.type==='attachSpecial'?s.hand[action.handIndex]:null,handCard=ref?data.cardById(ref.cardId):null;
-    const after={...slot,energy:{...(slot.energy||{})},specialEnergy:[...(slot.specialEnergy||[])]};
-    if(action.type==='attach'&&energyType)after.energy[energyType]=Number(after.energy[energyType]||0)+1;
-    else if(handCard?.basicEnergy)after.energy[handCard.subtype]=Number(after.energy[handCard.subtype]||0)+1;
-    else if(handCard?.specialEnergy||handCard?.holonEnergyPokemon)after.specialEnergy.push(handCard?.holonEnergyPokemon?{...ref,provides:['ex11-21','ex11-22'].includes(handCard.id)?{Miracle:2}:{Colorless:1}}:ref);
-    else return -100;
-    const beforeEnergy=core.effectiveEnergy(state,side,slot),afterEnergy=core.effectiveEnergy(state,side,after);
+    const projection=attachmentProjection(state,side,slot,action,energyType,ref,handCard);if(!projection)return -100;
+    const after=projection.slot,beforeEnergy=core.effectiveEnergy(state,side,slot),afterEnergy=projection.energy;
     // A slot that already uses its best attack gains little from gratuitous
     // Energy. Preserve useful Energy for the next attacker when possible.
     const active=action.target==='active',hasAttack=attacks.length>0;
@@ -128,7 +153,7 @@
     }
     // Both formats pay printed attack costs through the same engine.
     // Pocket also needs to charge expensive attacks after a cheap move is ready.
-    const progress=Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(state,side,slot,after));
+    const progress=Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(projection.state,side,slot,after));
     // Repeated opponent disruption suggests charging a viable backup. Keep an
     // immediately useful attack and don't redirect into an unusable Bench.
     let denialPenalty=0;
@@ -137,12 +162,9 @@
       const immediate=attacks.some(a=>effects.canPayCost(afterEnergy,a.cost)&&Number(a.damage||0)>0);
       if(losses>=2&&!immediate&&progress>0){
         const backup=s.bench.some(p=>{
-          const next={...p,energy:{...(p.energy||{})},specialEnergy:[...(p.specialEnergy||[])]};
-          if(action.type==='attach'&&energyType)next.energy[energyType]=Number(next.energy[energyType]||0)+1;
-          else if(handCard?.basicEnergy)next.energy[handCard.subtype]=Number(next.energy[handCard.subtype]||0)+1;
-          else if(handCard?.specialEnergy||handCard?.holonEnergyPokemon)next.specialEnergy.push(after.specialEnergy.at(-1));
-          const before=core.effectiveEnergy(state,side,p),end=core.effectiveEnergy(state,side,next);
-          return Math.max(classicAttachmentProgress(data.cardById(p.cardId)?.attacks||[],before,end),visibleEvolutionProgress(state,side,p,next))>0;
+          const alternative=attachmentProjection(state,side,p,action,energyType,ref,handCard);if(!alternative)return false;
+          const before=core.effectiveEnergy(state,side,p),end=alternative.energy;
+          return Math.max(classicAttachmentProgress(data.cardById(p.cardId)?.attacks||[],before,end),visibleEvolutionProgress(alternative.state,side,p,alternative.slot))>0;
         });
         if(backup)denialPenalty=losses>=3?80:55;
       }
@@ -1153,6 +1175,10 @@
     if(state.format==='classic'&&state.phase==='effectChoice'){const choice=accelerationChoice(state,side,legal)||classicPokemonSearch(state,side,legal)||classicDefensiveSwitchChoice(state,side,legal,3);if(choice)return choice;}
     if(state.format==='classic'&&state.phase==='effectChoice'&&state.pendingChoice?.originSide===side){
       const pending=state.pendingChoice,e=pending.effect||{};
+      if(e.rule==='ex11:holonReturn'){
+        const target=slots(state.sides[side]).find(p=>p.uid===e.targetUid),attacks=target?effects.fossilDittoEffectiveCard(state,side,target,data.cardById)?.attacks||[]:[];
+        if(target){const ranked=legal.map(a=>({a,rank:holonReturnRank(state,side,target,attacks,e.eligible?.[a.choiceOption])})).filter(x=>x.rank).sort((a,b)=>b.rank.value-a.rank.value);if(ranked.length)return ranked[0].a;}
+      }
       if(e.rule==='sv10DiversCatch')return legal.find(a=>a.choiceOption===0)||legal[0];
       if(pending.special==='sv10HaughtyOrderAttack'){
         const target=state.sides[foeOf(side)].active,source=state.sides[side].active;
@@ -1977,5 +2003,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{pendingPrizeCredit,pendingPrizeWinner,cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{attachmentProjection,holonReturnRank,pendingPrizeCredit,pendingPrizeWinner,cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });
