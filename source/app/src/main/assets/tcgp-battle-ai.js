@@ -1322,8 +1322,15 @@
         return choices.find(a=>a.choiceTarget==='active')||choices.find(a=>!a.choiceSkip)||choices[0];
       }
       if(e.type==='redistributeEnergy'&&e.toActive){
-        if(e.phase==='continue')return choices.find(a=>a.choiceLabel==='Move another Energy')||choices[0];
-        return choices.find(a=>!a.choiceSkip&&a.choiceTarget==='bench')||choices[0];
+        const board=state.sides[side],dest=board.active;
+        const safeRef=ref=>dest&&effects.movedSpecialRecipientEligible(state,ref,dest,data.cardById);
+        const canContinue=board.bench.some(p=>Object.values(p.energy||{}).some(n=>Number(n)>0)||(p.specialEnergy||[]).some(safeRef));
+        if(e.phase==='continue')return choices.find(a=>a.choiceLabel===(canContinue?'Move another Energy':'Done'))||choices[0];
+        const safe=choices.find(a=>{if(a.choiceSkip||a.choiceTarget!=='bench')return false;
+          if(!a.effectSpecialEnergyUid)return !!a.effectEnergyType;
+          const ref=(slotFor(board,a.choiceTarget,a.choiceBenchIndex)?.specialEnergy||[]).find(r=>r.uid===a.effectSpecialEnergyUid);
+          return !!ref&&safeRef(ref);});
+        return safe||choices.find(a=>a.choiceSkip)||choices[0];
       }
       if(e.type==='redistributeEnergy'&&e.optional){
         if(e.phase==='continue')return choices.find(a=>a.choiceLabel==='Done')||choices[0];

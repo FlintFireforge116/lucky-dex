@@ -24,3 +24,37 @@ for(const side of ['player','opponent']){
  test(`${side} recovery ignores normal hand quota and Aurora hand payment`,()=>{const h=scene(side);h.b.handEnergyUsed=true;h.b.hand=[];h.b.discard=[ref('swsh1-186','aurora')];assert.equal(recover(h,'swsh1-186'),true);play(h);const a=choices(h).find(a=>a.choiceLabel?.includes('(Active)'));assert.ok(a);core.applyAction(h.s,h.side,a);assert.ok(h.b.active.specialEnergy.some(r=>r.uid==='aurora'));assert.equal(h.b.discard.length,0);});
 }
 for(const side of ['player','opponent'])test(`${side} Joyful Jump recovers physical Energy under Froslass Cursed Glare`,()=>{const h=scene(side);h.b.active.cardId='SNAP99-133';h.b.active.energy={Fire:2};h.f.active.cardId='bw10-23';const p=h.b.bench[0];p.cardId='SNAP99-113';p.snap99BenchedOnSideTurn=h.b.turnCount;h.b.discard=[ref('base1-96','dce')];h.b.hand=[ref('base1-96','hand')];const a=legal(h).find(a=>a.type==='attack'&&a.attackIndex===1);assert.ok(a);core.applyAction(h.s,h.side,a);assert.equal(h.s.phase,'effectChoice');for(let n=0;h.s.phase==='effectChoice'&&n<5;n++){const choice=legal(h).find(a=>a.type==='effectChoice'&&!a.choiceSkip);assert.ok(choice);core.applyAction(h.s,h.side,choice);}assert.ok(p.specialEnergy.some(r=>r.uid==='dce'));assert.ok(h.b.hand.some(r=>r.uid==='hand'));assert.equal(h.b.discard.length,0);});
+
+// A hand-only lock must not block discard recovery, but Crystal Beam and
+// Primeval Beak are recipient attachment restrictions, not hand restrictions.
+function seedRecovery(h,kind){
+ if(kind==='ledger')h.b.energyDiscard.Fire=1;
+ else h.b.discard=[ref(kind==='physical-basic'?'neo1-107':'base1-96','recovery')];
+}
+function checkRecovered(h,p,kind){
+ if(kind==='special')assert.ok(p.specialEnergy.some(r=>r.uid==='recovery'));
+ else assert.equal(p.energy.Fire,1);
+ assert.equal(h.b.energyDiscard.Fire||0,0);
+ assert.equal(h.b.discard.length,0);
+}
+function blockRecipient(p,lock,turn){if(lock==='Crystal Beam')p.gymEnergyLock=turn;else p.swsh7PrimevalUntil=turn;}
+for(const side of ['player','opponent'])for(const lock of ['Crystal Beam','Primeval Beak'])for(const kind of ['ledger','physical-basic','special']){
+ test(side+' Energy Recycle '+lock+' excludes blocked '+kind+' recipient',()=>{
+  const h=scene(side),blocked=h.b.active,allowed=h.b.bench[0];
+  blockRecipient(blocked,lock,h.s.turnNumber);h.b.handEnergyUsed=true;h.b.dp7EmperorAuraUntil=h.s.turnNumber;seedRecovery(h,kind);
+  play(h);const opts=choices(h).filter(a=>!a.choiceSkip);assert.equal(opts.length,1,JSON.stringify(opts));
+  assert.match(opts[0].choiceLabel,/Bench/);core.applyAction(h.s,side,opts[0]);
+  checkRecovered(h,allowed,kind);assert.equal(blocked.energy.Fire||0,0);assert.equal(blocked.specialEnergy.length,0);assert.equal(h.b.handEnergyUsed,true);
+ });
+ test(side+' Joyful Jump '+lock+' excludes blocked '+kind+' recipient',()=>{
+  const h=scene(side),blocked=h.b.bench[0];h.b.active.cardId='SNAP99-133';h.b.active.energy={Fire:2};
+  blocked.cardId='SNAP99-113';blocked.snap99BenchedOnSideTurn=h.b.turnCount;blockRecipient(blocked,lock,h.s.turnNumber);
+  const allowed={...core.makePokemonSlot('SNAP99-113',1,side+'otherChansey'),benchSlot:1,snap99BenchedOnSideTurn:h.b.turnCount};h.b.bench.push(allowed);
+  h.b.handEnergyUsed=true;h.b.dp7EmperorAuraUntil=h.s.turnNumber;seedRecovery(h,kind);
+  const a=legal(h).find(a=>a.type==='attack'&&a.attackIndex===1);assert.ok(a);core.applyAction(h.s,side,a);
+  assert.equal(h.s.phase,'effectChoice');const opts=choices(h).filter(a=>!a.choiceSkip);assert.equal(opts.length,1,JSON.stringify(opts));
+  assert.equal(Number(opts[0].choiceBenchIndex),1);core.applyAction(h.s,side,opts[0]);
+  for(let i=0;h.s.phase==='effectChoice'&&i<5;i++){const pick=choices(h).find(a=>!a.choiceSkip);assert.ok(pick);core.applyAction(h.s,side,pick);}
+  checkRecovered(h,allowed,kind);assert.equal(blocked.energy.Fire||0,0);assert.equal(blocked.specialEnergy.length,0);
+ });
+}
