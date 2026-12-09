@@ -42,7 +42,7 @@ const RAW=`1|Absol|P|D|0|70|1|F|P||Rare Holo|Bad News~D~;Prize Count~DC~20+|
 31|Grovyle|P|G|1|70|1|R|W|Treecko|Uncommon|Fury Cutter~GC~10+|
 32|Gyarados|P|W|1|100|2|L||Magikarp|Uncommon|Dragon Crush~W~;Aqua Sonic~WCCCC~80|
 33|Horsea|P|W|0|40|1|L|||Uncommon|Retaliate~C~10×;Smokescreen~W~10|
-34|Houndoom|P|D|1|70|1|F|P|Houndour|Uncommon|Feint Attack~DC~;Flamethrower~FCC~50|
+34|Houndoom|P|D|1|70|1|F|P|Houndour|Uncommon|Feint Attack~DC~;Flamethrower~RCC~50|
 35|Magneton|P|L|1|80|1|F||Magnemite|Uncommon|Ram~CC~20;Triple Smash~LCC~20+|
 36|Marshtomp|P|W|1|80|1|L||Mudkip|Uncommon|Mud Splash~WC~20|
 37|Meditite|P|F|0|50|1|P|||Uncommon|Punch~C~10;Meditate~FC~10+|

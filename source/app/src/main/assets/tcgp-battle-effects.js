@@ -6844,11 +6844,7 @@
       }
       if(id===100){ // Super Scoop Up: heads, choose which Pokémon and return full stack and attachments.
         if(!e.step){if(flip())ex11Rule({...e,step:'select'},{...ctx,resolvingChoice:false});return;}
-        if(ctx.resolvingChoice){const target=selected(us);if(!target)return;
-          for(const [type,n] of Object.entries(target.energy||{}))for(let i=0;i<Number(n||0);i++)us.hand.push({uid:'ex11-scoop-'+turn+'-'+target.uid+'-'+type+'-'+i,cardId:neoBasicIds[type],zoneGenerated:false});
-          us.hand.push(...(target.stack||[target.cardId]).map((id,i)=>({uid:'ex11-scoop-'+target.uid+'-'+i,cardId:id})),...(target.specialEnergy||[]));
-          for(const tool of [target.tool,...target.extraTools||[],...(target.temporaryTrainers||[])].filter(Boolean))us.hand.push(tool);
-          if(us.active===target)us.active=null;else us.bench=us.bench.filter(p=>p!==target);return;}
+        if(ctx.resolvingChoice){const target=selected(us);if(target)classicScoopAll(ctx,target);return;}
         choosePokemon(us,{optional:false});return;
       }
       if([93,95,97].includes(id)){
@@ -11324,10 +11320,7 @@
       if(heads)choosePokemon('target','self');return;
     }
     if(key==='83:superScoopUp'){
-      if(ctx.resolvingChoice){const p=chosen(ss);if(!p||returnBlocked(ctx,p))return;
-        const refs=[...(p.stack||[p.cardId]).map((cardId,i)=>({uid:p.uid+'-hgss2-'+i,cardId})),...(p.specialEnergy||[]),...(p.temporaryTrainers||[]),...(p.tool?[p.tool]:[]),...(p.extraTools||[])];
-        for(const [type,n] of Object.entries(p.energy||{}))for(let j=0;j<Number(n||0);j++)refs.push({uid:p.uid+'-energy-'+type+'-'+j,cardId:basicIds[type],zoneGenerated:true});
-        if(ss.hand.length+refs.length>Number(ss.handLimit||10))return;ss.hand.push(...refs);if(ss.active===p)ss.active=null;else ss.bench.splice(ss.bench.indexOf(p),1);return;}
+      if(ctx.resolvingChoice){const p=chosen(ss);if(p)classicScoopAll(ctx,p,basicIds);return;}
       const heads=coin(ctx);ctx.state.log.push({type:'coin',side:ctx.side,reason:'Super Scoop Up',results:[heads],heads});if(heads&&all(ss).length)choosePokemon('target','self');return;
     }
     if(key==='85:spraySplash'){if(ctx.resolvingChoice){const p=chosen(foe);if(p){p.damage=Number(p.damage||0)+10;log('damageCounter',{targetUid:p.uid});}return;}
@@ -12074,7 +12067,7 @@
       if(ss.bench.length<Number(ss.benchLimit||3)&&ss.discard.some(r=>ctx.canPutInPlay?.(ss,r)!==false&&card(r)?.kind==='pokemon'&&card(r)?.stage==='Basic'))ctx.requestChoice?.({kind:'discardCard',side:'self',filter:{kind:'pokemon',stage:'Basic'},allowedUids:ss.discard.filter(r=>ctx.canPutInPlay?.(ss,r)!==false).map(r=>r.uid),effect:e});return;
     }
     if(key==='superScoop'){
-      if(ctx.resolvingChoice){const p=chosen('self');if(p)applyEffect({type:'returnToHand',target:'selfPokemon',returnBasicEnergy:true},ctx);return;}
+      if(ctx.resolvingChoice){const p=chosen('self');if(p)classicScoopAll(ctx,p,{...neoBasicIds,Fighting:'gym1-127',Fire:'gym1-128',Grass:'gym1-129',Lightning:'gym1-130',Psychic:'gym1-131',Water:'gym1-132',Fairy:'sm3-169'});return;}
       if(coin(ctx))pick('target');return;
     }
     if(key==='energySearch'){
@@ -16381,6 +16374,22 @@
       else unit.conversion.targetUid=null;
     }
     return true;
+  }
+  // Shared full-stack Scoop Up. The Classic action boundary handles overflow.
+  function classicScoopAll(ctx,slot,ids=neoBasicIds){
+    const ss=slot&&energyOwner(ctx,slot);if(!ss||returnBlocked(ctx,slot))return false;
+    const stack=(slot.stack?.length?slot.stack:[slot.cardId]).map((cardId,i)=>({uid:`${slot.uid}-scoop-${ctx.state.turnNumber}-${i}`,cardId}));
+    for(const [i,unit] of neoBasicUnits(ctx.state,slot,ctx.cardById).entries()){
+      const type=unit.originalType,cardId=[ids[type],neoBasicIds[type],type==='Fairy'?'xy12-99':null].find(id=>id&&ctx.cardById(id)?.basicEnergy);
+      if(!neoConsumeBasicUnit(ctx.state,slot,unit))continue;
+      if(cardId)ss.hand.push({uid:`${slot.uid}-scoop-energy-${ctx.state.turnNumber}-${type}-${i}`,cardId,zoneGenerated:true});
+      else {ss.energyDiscard=ss.energyDiscard||{};ss.energyDiscard[type]=Number(ss.energyDiscard[type]||0)+1;}
+    }
+    for(const ref of [...(slot.specialEnergy||[]),...toolsOf(slot),...temporaryTrainersOf(slot)])(ctx.state.sides[ref.ownerSide]||ss).hand.push(ref);
+    // Preserve the returned evolution stack ahead of attachment overflow.
+    ss.hand.push(...stack);
+    if(ss.active===slot)ss.active=null;else ss.bench.splice(ss.bench.indexOf(slot),1);
+    ctx.state.log.push({type:'scoopUp',side:ctx.side,cardId:slot.cardId,allAttachments:true});return true;
   }
   function neoReturnBasicUnitToHand(ctx,owner,slot,type,ids=neoBasicIds,prefix='returned-basic',zoneGenerated=true){
     if(!owner||!slot||!pokemonOn(owner).includes(slot))return false;
@@ -22989,7 +22998,7 @@
           if(k==='ScoopNet'){
             const pool=pokemonOn(ss).filter(p=>(effect.allowRuleBox||!card(p)?.pokemonV&&!card(p)?.pokemonGX)&&!returnBlocked(ctx,p)&&(p!==ss.active||ss.bench.length));
             if(!res){if(pool.length)ask({kind:'pokemon',includeActive:pool.includes(ss.active),allowedUids:pool.map(p=>p.uid)});break;}
-            const p=selected(ctx,ss);if(pool.includes(p))applyEffect({type:'returnToHand',target:'selfPokemon',...(effect.returnAttachments?{returnBasicEnergy:true}:{discardAttached:true})},ctx);break;
+            const p=selected(ctx,ss);if(pool.includes(p)){if(effect.returnAttachments)classicScoopAll(ctx,p,{...neoBasicIds,Fighting:'gym1-127',Fire:'gym1-128',Grass:'gym1-129',Lightning:'gym1-130',Psychic:'gym1-131',Water:'gym1-132',Fairy:'sm3-169'});else applyEffect({type:'returnToHand',target:'selfPokemon',discardAttached:true},ctx);}break;
           }
           if(k==='ToolScrapper'){
             const opts=()=>(effect.opponentOnly?[foe]:[ss,foe]).flatMap(board=>pokemonOn(board).filter(p=>board===ss||eligible(p)).flatMap(p=>toolsOf(p).map(t=>({uid:t.uid,slot:p.uid,owner:board===ss?ctx.side:ctx.foeSide,label:card(t)?.name+' on '+card(p)?.name}))));
@@ -26116,36 +26125,10 @@
       }
       case 'scoopUp':{
         const slot=affected()[0],ss=slot&&energyOwner(ctx,slot);if(!slot||!ss||returnBlocked(ctx,slot))break;
-        if(ctx.state.format==='classic'&&effect.returnAll){
-          // Scoop Up Cyclone: preserve each physical attachment, and synthesize
-          // original-type Basic Energy refs from the Classic Energy Zone ledger.
-          // The shared Classic hand-cap operation handles overflow after play.
-          const ids={...neoBasicIds,Grass:'bw1-105',Fire:'bw1-106',Water:'bw1-107',Lightning:'bw1-108',Psychic:'bw1-109',Fighting:'bw1-110',Darkness:'bw1-111',Metal:'bw1-112'};
-          const refs=(slot.stack?.length?slot.stack:[slot.cardId]).map((cardId,i)=>({uid:`${slot.uid}-cyclone-${i}`,cardId}));
-          for(const [i,unit] of neoBasicUnits(ctx.state,slot,ctx.cardById).entries()){
-            if(!neoConsumeBasicUnit(ctx.state,slot,unit))continue;
-            const type=unit.originalType,cardId=ids[type];
-            if(cardId)refs.push({uid:`${slot.uid}-cyclone-energy-${type}-${i}`,cardId,zoneGenerated:true});
-            else {ss.energyDiscard=ss.energyDiscard||{};ss.energyDiscard[type]=Number(ss.energyDiscard[type]||0)+1;}
-          }
-          ss.hand.push(...refs);
-          for(const ref of [...(slot.specialEnergy||[]),...toolsOf(slot),...(slot.temporaryTrainers||[])]){
-            const owner=ctx.state.sides[ref.ownerSide]||ss;owner.hand.push(ref);
-          }
-          if(ss.active===slot)ss.active=null;else{const index=ss.bench.indexOf(slot);if(index>=0)ss.bench.splice(index,1);}
-          log({type:'scoopUp',cardId:slot.cardId,allAttachments:true});break;
-        }
-        if(ctx.state.format==='classic'&&['neo1-98','ecard1-151','ex6-99','dp1-115'].includes(ctx.trainerRef?.cardId)){
-          // Unlike Base Set Scoop Up, Super Scoop Up returns the entire evolution
-          // stack and every attachment to hand on heads.
-          const refs=[...(slot.stack||[slot.cardId]).map((cardId,i)=>({uid:`${slot.uid}-neo-scoop-${i}`,cardId})),...(slot.specialEnergy||[]),...toolsOf(slot),...(slot.temporaryTrainers||[])];
-          const dpBasicIds={Grass:'dp1-123',Fire:'dp1-124',Water:'dp1-125',Lightning:'dp1-126',Psychic:'dp1-127',Fighting:'dp1-128',Darkness:'dp1-129',Metal:'dp1-130'};
-          const returnIds=ctx.trainerRef?.cardId==='dp1-115'?dpBasicIds:neoBasicIds;
-          for(const [type,count] of Object.entries(slot.energy||{}))for(let i=0;i<Number(count||0);i++)if(returnIds[type])refs.push({uid:`${slot.uid}-neo-energy-${type}-${i}`,cardId:returnIds[type],zoneGenerated:true});
-          if(ss.handLimit!=null&&ss.hand.length+refs.length>ss.handLimit)break;
-          ss.hand.push(...refs);
-          if(ss.active===slot)ss.active=null;else{const index=ss.bench.indexOf(slot);if(index>=0)ss.bench.splice(index,1);}
-          break;
+        if(ctx.state.format==='classic'&&(effect.returnAll||['neo1-98','ecard1-151','ex6-99','dp1-115','dp5-87'].includes(ctx.trainerRef?.cardId))){
+          const bwIds={...neoBasicIds,Grass:'bw1-105',Fire:'bw1-106',Water:'bw1-107',Lightning:'bw1-108',Psychic:'bw1-109',Fighting:'bw1-110',Darkness:'bw1-111',Metal:'bw1-112'};
+          const dpIds={...neoBasicIds,Grass:'dp1-123',Fire:'dp1-124',Water:'dp1-125',Lightning:'dp1-126',Psychic:'dp1-127',Fighting:'dp1-128',Darkness:'dp1-129',Metal:'dp1-130'};
+          classicScoopAll(ctx,slot,effect.returnAll?bwIds:['dp1-115','dp5-87'].includes(ctx.trainerRef?.cardId)?dpIds:neoBasicIds);break;
         }
         const basicId=slot.stack?.[0]||slot.cardId;if(ss.handLimit!=null&&ss.hand.length>=ss.handLimit)break;
         ss.hand.push({uid:`${slot.uid}-scoop-basic`,cardId:basicId});
