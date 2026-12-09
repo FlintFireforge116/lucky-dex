@@ -1369,6 +1369,30 @@ for(const card of CARDS)for(const attack of card.attacks||[]){
   if(COMPOUND_POST_HIT_DISCARDS[card.id]===attack.name&&e?.type==='sequence'&&Number(attack.damage)>0)attack.effect={...e,effects:e.effects.map(x=>x.type==='discardEnergyCard'&&x.target==='self'&&Number(x.amount)>1&&!x.required&&!x.useCost&&!x.condition&&x.timing!=='beforeDamage'?{...x,chooseEachEnergy:true}:x)};
 }
 
+// Explicit printed post-hit mixed-type pairs. Collapse the leading pair into
+// the shared physical reservation resolver, retaining any trailing effect and
+// the original coin condition. Do not convert optional or variable payments.
+const MIXED_POST_HIT_PAIRS={
+  'ex3-90':['Dragon Wave','Water','Lightning'],'ex3-93':['Mist Ball','Fire','Water'],
+  'dp4-22':['Mist Ball','Fire','Water'],'pop7-3':['Mist Ball','Fire','Water'],
+  'dp6-142':['Cyber Shock','Lightning','Metal'],'dp7-24':['Steam Twister','Fire','Water'],
+  'pl4-96':['Psychic Bolt','Lightning','Psychic'],'col1-20':['Inferno Spear','Fire','Lightning'],
+  'col1-SL10':['Inferno Spear','Fire','Lightning'],'sm1-96':['Dragon Wave','Grass','Lightning'],
+  'sm3-100':['Core Enforcer','Darkness','Fairy'],'smp-SM48':['Core Enforcer','Darkness','Fairy'],
+  'xyp-XY141':['Dragon Blast','Fire','Lightning'],'xyp-XY39':['Dragon Blast','Water','Lightning'],
+  'smp-SM135':['Mist Ball','Fire','Psychic']
+};
+function mixedPostHitPair(e,types){
+  if(e?.type==='coinFlip')return {...e,tails:mixedPostHitPair(e.tails,types)};
+  if(e?.type!=='sequence'||!types.every((t,i)=>{const x=e.effects[i];return x?.type==='discardEnergyCard'&&x.target==='self'&&x.energyType===t&&Number(x.amount)===1&&!x.useCost&&!x.required&&!x.condition&&x.timing!=='beforeDamage';}))return e;
+  const payment={type:'neoRule',rule:'classicMixedDiscard',energyTypes:types};
+  return e.effects.length===2?payment:{...e,effects:[payment,...e.effects.slice(2)]};
+}
+for(const card of CARDS)for(const attack of card.attacks||[]){
+  const spec=MIXED_POST_HIT_PAIRS[card.id];
+  if(spec?.[0]===attack.name&&Number(attack.damage)>0)attack.effect=mixedPostHitPair(attack.effect,spec.slice(1));
+}
+
 // Legacy v0.69.63 seed details retained as provenance fixtures. v0.69.64's
 // complete Base Set mechanics live in tcg-classic-base1.js; registering these
 // seed rows is idempotent and preserves the original audited starter records.

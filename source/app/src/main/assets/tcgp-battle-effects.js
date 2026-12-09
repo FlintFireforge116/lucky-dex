@@ -425,7 +425,7 @@
     const {owner,candidates,score,maximum,pay}=classicMixedPayment(ctx,slot,!!fossilDittoCopy(ctx.state,ctx.side,slot,ctx.cardById));if(!owner||neoKeepBlocks(ctx,slot))return;
     const run=needs=>{if(!needs.length)return;const best=maximum(needs,ctx.state,slot);if(!best)return;
       for(const [i,type] of needs.entries()){const rest=needs.filter((_,j)=>j!==i);const unique=candidates(type).filter(p=>score(rest,ctx.state,slot,p)===best);if(!unique.length)continue;
-        if(ctx.requestChoice){ctx.requestChoice({kind:'option',side:'self',optional:false,options:unique.map((p,i)=>`Discard ${p.label}${p.uid?' ('+(i+1)+')':''} as ${type}`),optionCardIds:unique.map(p=>p.uid?slot.specialEnergy.find(r=>r.uid===p.uid)?.cardId:neoBasicIds[p.originalType||p.type]||null),effect:{...e,mixedDiscard:{type,rest,options:unique}},prompt:`Discard ${type} Energy`});return;}
+        if(ctx.requestChoice){ctx.requestChoice({kind:'option',side:'self',optional:false,discardContinuation:ctx.discardContinuation||{action:ctx.action||{},preventedTargets:[...(ctx.preventedTargets||[])],dealtDamage:ctx.dealtDamage},options:unique.map((p,i)=>`Discard ${p.label}${p.uid?' ('+(i+1)+')':''} as ${type}`),optionCardIds:unique.map(p=>p.uid?slot.specialEnergy.find(r=>r.uid===p.uid)?.cardId:((p.originalType||p.type)==='Fairy'?'xy12-99':neoBasicIds[p.originalType||p.type])||null),effect:{...e,mixedDiscard:{type,rest,options:unique}},prompt:`Discard ${type} Energy`});return;}
         if(pay(unique[0],type))run(rest);return;
       }
     };
