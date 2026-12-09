@@ -51,7 +51,7 @@ Object.assign(cards,{
  'demo-normal':{id:'demo-normal',kind:'pokemon',name:'Test Normal',stage:'Basic',types:['Colorless'],subtype:'Colorless',hp:240,retreat:1,attacks:[{name:'Tap',cost:'C',damage:10,effect:{type:'noop'}}],battleEnabled:true},
  'demo-item':{id:'demo-item',kind:'trainer',name:'Test Item',trainerType:'Item',battleEnabled:true,effect:{type:'noop'}},
  'demo-fire-hand':{id:'demo-fire-hand',kind:'energy',name:'Basic Fire Energy',basicEnergy:true,subtype:'Fire',energyType:'Fire',battleEnabled:true},
- 'demo-dragon-special':{id:'demo-dragon-special',kind:'energy',name:'Double Dragon Energy',specialEnergy:true,basicEnergy:false,effect:{type:'specialEnergy',provides:{Miracle:2},attachOnlyTypes:['Dragon']}},
+ 'xy6-97':{id:'xy6-97',kind:'energy',name:'Double Dragon Energy',specialEnergy:true,basicEnergy:false,effect:{type:'specialEnergy',provides:{Miracle:2},attachOnlyTypes:['Dragon']}},
  'demo-weak':{id:'demo-weak',kind:'pokemon',name:'Weak Example',stage:'Basic',hp:200,types:['Grass'],weakness:'Fighting',weaknessValue:'×2',battleEnabled:true},
  'demo-resist':{id:'demo-resist',kind:'pokemon',name:'Resist Example',stage:'Basic',hp:200,types:['Colorless'],resistance:'Fighting',resistanceValue:'-20',battleEnabled:true},
  'demo-weak-dragon':{id:'demo-weak-dragon',kind:'pokemon',name:'Weak to Dragon',stage:'Basic',hp:300,types:['Colorless'],weakness:'Dragon',weaknessValue:'×2',battleEnabled:true},
@@ -61,6 +61,9 @@ Object.assign(cards,{
  'demo-nincada':{id:'demo-nincada',kind:'pokemon',name:'Nincada',stage:'Basic',types:['Grass'],subtype:'Grass',hp:60,battleEnabled:true,attacks:[{name:'Tap',cost:'C',damage:10,effect:{type:'noop'}}]},
  'demo-dragonair':{id:'demo-dragonair',kind:'pokemon',name:'Dragonair',stage:'Stage 1',types:['Dragon'],subtype:'Dragon',hp:100,battleEnabled:true,attacks:[{name:'Tap',cost:'C',damage:10,effect:{type:'noop'}}]}
 });
+// A Dragon Pokémon with the same redistribution attack provides a legal Double Dragon Energy source.
+cards['demo-dragon-electrode']={...cards['xy6-22'],id:'demo-dragon-electrode',types:['Dragon'],subtype:'Dragon'};
+cards['demo-unrestricted-special']={id:'demo-unrestricted-special',kind:'energy',name:'Double Colorless Energy',specialEnergy:true,basicEnergy:false,effect:{type:'specialEnergy',provides:{Colorless:2}}};
 const ref=(id,uid)=>({cardId:id,uid:uid||id+'-'+Math.random().toString(36).slice(2)});
 const slot=(id,uid,benchSlot=null)=>({uid,cardId:id,stack:[id],damage:0,energy:{},specialEnergy:[],tool:null,extraTools:[],benchSlot,conditions:{},playedOnSideTurn:1});
 function using(fn){const old=data.cardById;data.cardById=id=>cards[id]||old(id);try{return fn();}finally{data.cardById=old;}}
@@ -86,9 +89,9 @@ test('Electrode Energy Bomb allows declining the optional full transfer',()=>usi
  assert.equal(s.sides.player.bench[0].energy.Lightning||0,0);
 }));
 
-test('Electrode Energy Bomb transfers each physical basic and Dragon-only Special Energy to chosen eligible Bench',()=>using(()=>{
+test('Electrode Energy Bomb transfers each physical Basic and unrestricted Special Energy to chosen Bench',()=>using(()=>{
  const s=battle('xy6-22');s.sides.player.active.energy={Lightning:2,Fire:1,Colorless:1};
- s.sides.player.active.specialEnergy=[ref('demo-dragon-special','special1')];
+ s.sides.player.active.specialEnergy=[ref('demo-unrestricted-special','special1')];
  s.sides.player.bench=[slot('demo-normal','normal',0),slot('demo-dragon','dragon',1)];
  play(s,'attack',a=>a.attackIndex===1);
  play(s,'effectChoice',a=>a.choiceOption===0);
@@ -98,13 +101,46 @@ test('Electrode Energy Bomb transfers each physical basic and Dragon-only Specia
  }
  assert.equal(s.phase,'effectChoice');
  const options=core.legalActions(s,'player').filter(a=>a.type==='effectChoice');
- assert.deepEqual(options.filter(a=>a.choiceTarget==='bench').map(a=>a.choiceBenchIndex),[1]);
+ assert.deepEqual(options.filter(a=>a.choiceTarget==='bench').map(a=>a.choiceBenchIndex),[0,1]);
  play(s,'effectChoice',a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===1);
  assert.deepEqual(s.sides.player.active.energy,{Lightning:0,Fire:0,Colorless:0});
  assert.equal(s.sides.player.active.specialEnergy.length,0);
  assert.equal(s.sides.player.bench[1].specialEnergy[0].uid,'special1');
  assert.equal(s.sides.player.bench[0].energy.Lightning,1);
  assert.equal(s.sides.player.bench[1].energy.Lightning,1);
+}));
+
+test('Energy Bomb redistribution from a legal Dragon source discards a moved Double Dragon Energy on a non-Dragon recipient',()=>using(()=>{
+ const s=battle('demo-dragon-electrode');s.sides.player.active.energy={Lightning:2,Fire:1,Colorless:1};
+ s.sides.player.active.specialEnergy=[ref('xy6-97','special-discard')];
+ s.sides.player.bench=[slot('demo-normal','normal',0),slot('demo-dragon','dragon',1)];
+ play(s,'attack',a=>a.attackIndex===1);
+ play(s,'effectChoice',a=>a.choiceOption===0);
+ for(const index of [0,1,0,1]) play(s,'effectChoice',a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===index);
+ assert.equal(s.phase,'effectChoice');
+ const before=s.sides.player.discard.filter(c=>c.uid==='special-discard').length;
+ play(s,'effectChoice',a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===0);
+ assert.equal(s.sides.player.active.specialEnergy.length,0);
+ assert.equal(s.sides.player.bench[0].specialEnergy.length,0);
+ assert.equal(s.sides.player.bench[1].specialEnergy.length,0);
+ assert.equal(s.sides.player.discard.filter(c=>c.uid==='special-discard').length,before+1);
+ assert.equal(s.sides.opponent.discard.filter(c=>c.uid==='special-discard').length,0);
+}));
+test('Energy Bomb redistribution from a legal Dragon source preserves a moved Double Dragon Energy on a Dragon recipient',()=>using(()=>{
+ const s=battle('demo-dragon-electrode');s.sides.player.active.energy={Lightning:2,Fire:1,Colorless:1};
+ s.sides.player.active.specialEnergy=[ref('xy6-97','special-discard')];
+ s.sides.player.bench=[slot('demo-normal','normal',0),slot('demo-dragon','dragon',1)];
+ play(s,'attack',a=>a.attackIndex===1);
+ play(s,'effectChoice',a=>a.choiceOption===0);
+ for(const index of [0,1,0,1]) play(s,'effectChoice',a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===index);
+ assert.equal(s.phase,'effectChoice');
+ const before=s.sides.player.discard.filter(c=>c.uid==='special-discard').length;
+ play(s,'effectChoice',a=>a.choiceTarget==='bench'&&a.choiceBenchIndex===1);
+ assert.equal(s.sides.player.active.specialEnergy.length,0);
+ assert.equal(s.sides.player.bench[0].specialEnergy.length,0);
+ assert.equal(s.sides.player.bench[1].specialEnergy[0].uid,'special-discard');
+ assert.equal(s.sides.player.discard.filter(c=>c.uid==='special-discard').length,before);
+ assert.equal(s.sides.opponent.discard.filter(c=>c.uid==='special-discard').length,0);
 }));
 
 test('Absol Cursed Eyes offers optional choice only when there are enough counters and a destination',()=>using(()=>{
