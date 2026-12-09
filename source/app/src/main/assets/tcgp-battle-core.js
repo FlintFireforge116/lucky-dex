@@ -1301,15 +1301,19 @@
       }
       if(['sm10-190','sm10-234'].includes(ref.cardId)&&!['Stage 1','Stage 2','BREAK'].includes(data.cardById(slot?.cardId)?.stage))return;
       if(ref.cardId==='sm6-117'&&!miracleWind){const type=data.cardById(slot?.cardId)?.ultraBeast?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
-      if(['sm5-137','sm5-170','sm5-138','sm5-171','sm6-118','sm6-146'].includes(ref.cardId)&&!miracleWind){
-        // A Unit Energy card is one selectable unit, not three simultaneous ones.
-        // Crystal is just its counted unit; __sm5UnitCards records the physical
-        // per-card options and canPayCost performs exact matching.
-        const allowed=['sm6-118','sm6-146'].includes(ref.cardId)?['Fighting','Darkness','Fairy']:
-          ['sm5-137','sm5-170'].includes(ref.cardId)?['Grass','Fire','Water']:['Lightning','Psychic','Metal'];
-        next.Crystal=Number(next.Crystal||0)+1;
-        (next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(allowed);
-        return;
+      if(!miracleWind){
+        const flexible=effects.flexibleLegacyEnergyProvider(state,ref,slot,data.cardById,side,basic);
+        if(flexible){
+          for(const [type,n] of Object.entries(flexible)){
+            if(type==='__sm5UnitCards'){
+              (next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(...n);
+              // Retain aggregate display metadata for older consumers; exact
+              // payment uses the per-unit list, not the union of types.
+              next.__crystalAllowed={...next.__crystalAllowed,...Object.fromEntries(n.flat().map(t=>[t,true]))};
+            }else next[type]=Number(next[type]||0)+n;
+          }
+          return;
+        }
       }
       if(ref.cardId==='sm5-136'&&!miracleWind){
         for(const [type,n] of Object.entries(effects.conditionalLegacyEnergyProvider(state,ref,slot,data.cardById,side)))next[type]=Number(next[type]||0)+n;
@@ -1340,28 +1344,14 @@
         const conditional=effects.conditionalLegacyEnergyProvider(state,ref,slot,data.cardById,side);
         if(conditional){for(const [type,n] of Object.entries(conditional))next[type]=Number(next[type]||0)+n;return;}
       }
-      // Dragons Exalted Blend Energy: one unrestricted Colorless unit or
-      // one unit of one of the four printed types, never four at once.
-      if(['bw6-117','bw6-118'].includes(ref.cardId)&&!miracleWind){
-        const allowed=ref.cardId==='bw6-117'?['Grass','Fire','Psychic','Darkness']:['Water','Lightning','Fighting','Metal'];
-        next.Crystal=Number(next.Crystal||0)+1;
-        next.__crystalAllowed={...next.__crystalAllowed,...Object.fromEntries(allowed.map(t=>[t,true]))};
-        return;
-      }
       if(ref.cardId==='ex12-82'&&!miracleWind&&['ex12-17','ex12-18'].includes(slot?.cardId)&&
           pokemonOn(state.sides[side]).some(p=>p.cardId==='ex12-17'&&!effects.abilitiesSuppressed(state,side,p,data.cardById))){
         next.Miracle=Number(next.Miracle||0)+2;return;
       }
-      if(ref.cardId==='ex7-94'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};return;}
-      // EX Holon Phantoms: Dark Metal provides ONE unit usable as D or M, not two.
-      if(ref.cardId==='ex13-97'&&!miracleWind){next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed={...next.__crystalAllowed,Darkness:true,Metal:true};return;}
       // Delta Rainbow works only as rainbow while attached to a delta-species Pokemon.
       if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId)&&!miracleWind){const delta=!!data.cardById(slot?.cardId)?.deltaSpecies;const t=delta?'Miracle':'Colorless';next[t]=Number(next[t]||0)+1;return;}
       if(['ex1-95','ex12-81'].includes(ref.cardId)&&!miracleWind){next.Miracle=Number(next.Miracle||0)+1;return;}
-      if(ref.cardId==='ecard2-146'&&!miracleWind){const basicTypes=Object.entries(basic).filter(([,n])=>Number(n)>0).map(([type])=>type);
-        if(!basicTypes.length)next.Colorless=Number(next.Colorless||0)+1;
-        else {next.Crystal=Number(next.Crystal||0)+1;next.__crystalAllowed=Object.fromEntries(basicTypes.map(type=>[type,true]));}
-      }else for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
+      for(const [type,n] of Object.entries(miracleWind?{Colorless:1}:specialEnergyProvides(ref,slot,state)))next[type]=Number(next[type]||0)+Number(n||0);
   }
   function liveSpecialEnergySupply(state,side,slot,ref){
     const next={};

@@ -292,6 +292,28 @@
     if(r.flexible)return {Crystal:r.units,__sm5UnitCards:Array.from({length:r.units},()=>r.types.slice())};
     return Object.fromEntries(r.types.map(t=>[t,r.units/r.types.length]));
   }
+  // Keep the choices of each physical flexible unit distinct. Crystal Energy
+  // follows the Basic Energy currently attached to its recipient.
+  const flexibleLegacyTypes=new Map();
+  for(const [ids,types] of [
+    [['sm5-137','sm5-170'],['Grass','Fire','Water']],
+    [['sm5-138','sm5-171'],['Lightning','Psychic','Metal']],
+    [['sm6-118','sm6-146'],['Fighting','Darkness','Fairy']],
+    [['bw6-117'],['Grass','Fire','Psychic','Darkness']],
+    [['bw6-118'],['Water','Lightning','Fighting','Metal']],
+    [['ex7-94','ex13-97'],['Darkness','Metal']]
+  ])for(const id of ids)flexibleLegacyTypes.set(id,types);
+  function flexibleLegacyEnergyProvider(state,ref,slot,cardById,side,basic){
+    const id=ref?.cardId;
+    if(!flexibleLegacyTypes.has(id)&&id!=='ecard2-146')return null;
+    if(state&&!specialEnergyTextActive(state,ref,cardById,slot))return {Colorless:1};
+    if(id==='ecard2-146'){
+      const owner=side||(state?.sides&&['player','opponent'].find(w=>pokemonOn(state.sides[w]).includes(slot)));
+      const types=Object.entries(basic||(owner?projectedBasicEnergy(state,owner,slot,cardById):slot?.energy)||{}).filter(([,n])=>Number(n)>0).map(([t])=>t);
+      return types.length?{Crystal:1,__sm5UnitCards:[types]}:{Colorless:1};
+    }
+    return {Crystal:1,__sm5UnitCards:[flexibleLegacyTypes.get(id).slice()]};
+  }
   function attachedSpecialProvidesType(ref,type,slot,cardById,state){
     if(!ref||!type)return false;
     if(state&&!specialEnergyTextActive(state,ref,cardById,slot))return type==='Colorless';
@@ -300,12 +322,9 @@
     if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId))return type==='Colorless'||!!cardById(slot?.cardId)?.deltaSpecies;
     const team=teamSpecialEnergyProvider(state,ref,slot,cardById);
     if(team)return !!(team[type]||team.Miracle||team.__sm5UnitCards?.some(types=>types.includes(type)));
-    if(['sm5-137','sm5-170'].includes(ref.cardId))return ['Grass','Fire','Water'].includes(type);
-    if(['sm5-138','sm5-171'].includes(ref.cardId))return ['Lightning','Psychic','Metal'].includes(type);
+    const flexible=flexibleLegacyEnergyProvider(state,ref,slot,cardById);
+    if(flexible)return !!(flexible[type]||flexible.__sm5UnitCards?.some(types=>types.includes(type)));
     if(ref.cardId==='sm6-117')return type==='Colorless'||!!cardById?.(slot?.cardId)?.ultraBeast;
-    if(['sm6-118','sm6-146'].includes(ref.cardId))return ['Fighting','Darkness','Fairy','Colorless'].includes(type);
-    if(ref.cardId==='bw6-117')return ['Grass','Fire','Psychic','Darkness'].includes(type);
-    if(ref.cardId==='bw6-118')return ['Water','Lightning','Fighting','Metal'].includes(type);
     const card=cardById?.(ref.cardId),provided=ref.provides||card?.effect?.provides||{};
     return Number(provided[type]||0)>0||Number(provided.Miracle||0)>0||Number(provided.Rainbow||0)>0||card?.name==='Rainbow Energy';
   }
@@ -318,48 +337,31 @@
     // can pay only ONE cost symbol. Count Crystal in other legacy energy cards
     // separately; a combined allowed-type map would let a single Grass/Fire/
     // Water Unit Energy pay two Grass costs when paired with a Lightning Unit.
-    if(Array.isArray(energy?.__sm5UnitCards)&&energy.__sm5UnitCards.length){
-      const pool={...energy},resources=[];
-      const units=pool.__sm5UnitCards;
-      const sm5Units=units.length;
+    if(energy?.__sm5UnitCards?.length||energy?.__towerBasics){
+      const resources=[],units=energy.__sm5UnitCards||[],basics=energy.__towerBasics||{};
       for(const u of units)resources.push(u.slice());
-      for(const [type,count] of Object.entries(pool)){
+      for(const [type,count] of Object.entries(energy)){
         if(type.startsWith('__'))continue;
         let n=Math.max(0,Math.floor(Number(count)||0));
-        if(type==='Crystal')n=Math.max(0,n-sm5Units);
+        const tower=Math.min(n,Math.max(0,Math.floor(Number(basics[type])||0)));
+        for(let i=0;i<tower;i++)resources.push([type,'Metal']);
+        n-=tower;
+        if(type==='Crystal')n=Math.max(0,n-units.length);
         for(let i=0;i<n;i++)resources.push(type==='Miracle'?['*']:
-          type==='Crystal'?Object.keys(pool.__crystalAllowed||{}):[type]);
+          type==='Crystal'?Object.keys(energy.__crystalAllowed||{}):[type]);
       }
       const symbols=cost.split(''),typed=symbols.filter(c=>c!=='C').map(c=>ENERGY_CODE[c]);
       if(typed.some(t=>!t)||resources.length<symbols.length)return false;
-      // Assign the most constrained type first; preserving resources for the
-      // remaining typed costs also enforces any number of Colorless units.
-      typed.sort((a,b)=>resources.filter(r=>r.includes(a)||r.includes('*')).length-
-                         resources.filter(r=>r.includes(b)||r.includes('*')).length);
-      const taken=new Set();
-      const assign=i=>{if(i===typed.length)return true;
-        for(let j=0;j<resources.length;j++)if(!taken.has(j)&&
-          (resources[j].includes(typed[i])||resources[j].includes('*'))){
-          taken.add(j);if(assign(i+1))return true;taken.delete(j);
-        }return false;};
-      return assign(0);
-    }
-    if(energy?.__towerBasics){
-      // Holon Research Tower: each Basic Energy can provide either its normal
-      // type or Metal, never two units. Try all valid assignments so mixed
-      // Grass/Metal requirements cannot double-spend the same Energy.
-      const basics=energy.__towerBasics,resources=[];
-      for(const [type,count] of Object.entries(basics))for(let i=0;i<Number(count||0);i++)resources.push([type,'Metal']);
-      for(const [type,count] of Object.entries(energy)){
-        if(type.startsWith('__'))continue;
-        const extra=Math.max(0,Number(count||0)-Number(basics[type]||0));
-        for(let i=0;i<extra;i++)resources.push(type==='Miracle'?['*']:type==='Crystal'?['*']:[type]);
+      // Bipartite matching: reassign previously matched units if necessary.
+      // Each physical resource satisfies at most one typed cost symbol.
+      const matched=Array(resources.length).fill(-1);
+      function assign(i,seen){
+        for(let j=0;j<resources.length;j++)if(!seen.has(j)&&(resources[j].includes(typed[i])||resources[j].includes('*'))){
+          seen.add(j);if(matched[j]<0||assign(matched[j],seen)){matched[j]=i;return true;}
+        }
+        return false;
       }
-      const codes=String(cost||'').split('').filter(c=>c!=='C').map(c=>ENERGY_CODE[c]);
-      if(codes.some(c=>!c)||resources.length<String(cost||'').length)return false;
-      const visit=(at,used)=>{if(at>=codes.length)return resources.length-used.size>=String(cost||'').split('C').length-1;
-        for(let i=0;i<resources.length;i++)if(!used.has(i)&&(resources[i].includes(codes[at])||resources[i].includes('*'))){used.add(i);if(visit(at+1,used))return true;used.delete(i);}return false;};
-      return visit(0,new Set());
+      return typed.every((_,i)=>assign(i,new Set()));
     }
     const pool={...(energy||{})};const symbols=String(cost||'').split('').filter(Boolean);for(const symbol of symbols){if(symbol==='C')continue;const type=ENERGY_CODE[symbol];if(!type)return false;if(Number(pool[type]||0)>0)pool[type]--;else if(Number(pool.Crystal||0)>0&&pool.__crystalAllowed?.[type])pool.Crystal--;else if(Number(pool.Miracle||0)>0)pool.Miracle--;else return false;}return totalEnergy(pool)>=symbols.filter(s=>s==='C').length;}
   function spendGenericEnergy(energy,amount){let left=Math.max(0,Number(amount||0));const next={...(energy||{})};for(const type of Object.keys(next).sort((a,b)=>Number(next[b]||0)-Number(next[a]||0))){const n=Math.min(left,Math.max(0,Number(next[type]||0)));next[type]-=n;left-=n;if(!left)break;}return left?null:next;}
@@ -29543,7 +29545,9 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           },
           typed=(p,t)=>{
             const effective=ctx.effectiveEnergy?.(p);
-            if(effective)return Number(effective[t]||0)+Number(effective.Miracle||0)+(effective.__crystalAllowed?.[t]?Number(effective.Crystal||0):0);
+            if(effective){const flexible=effective.__sm5UnitCards||[],legacy=Math.max(0,Number(effective.Crystal||0)-flexible.length);
+              return Number(effective[t]||0)+Number(effective.Miracle||0)+flexible.filter(types=>types.includes(t)).length+(effective.__crystalAllowed?.[t]?legacy:0);
+            }
             return Number(p?.energy?.[t]||0)+(p?.specialEnergy||[]).filter(r=>Number(ctx.cardById(r.cardId)?.effect?.provides?.[t]||0)>0).length;
           },
           count=p=>Math.floor(Number(p?.damage||0)/10),rewards=Number(foe.prizesTaken||0);
@@ -35718,5 +35722,5 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}
-  return {typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,teamSpecialEnergyProvider,teamEnergyRecipientEligible,conditionalLegacyEnergyProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
+  return {typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,flexibleLegacyEnergyProvider,teamSpecialEnergyProvider,teamEnergyRecipientEligible,conditionalLegacyEnergyProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
 });
