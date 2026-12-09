@@ -534,6 +534,22 @@
    if(Object.keys(f).length===1&&([...TYPES,'Dragon','Fairy'].includes(f.subtype)||f.pokemonGX===true||f.megaEvolutionEx===true))
     return {filter:{kind:'pokemon',...f},roles:['healing'],source:e.type};
   }
+  // Compound acceleration: only exact audited whole-card routes. The coin,
+  // poison, counter and end-turn effects are not independent deck payoffs.
+  // Do not require two recipients for Janine: the printed choice is up to two.
+  const discard=e.type==='stadiumAction'?e.effect:e;
+  if(e.type==='stadiumAction'&&discard?.type==='sm7Rule'&&discard.rule==='sm12DiscardAttach'&&discard.left===1&&discard.energyType==='Fire'&&discard.targetType==='Fire'&&discard.benchOnly===true&&discard.counterAfter===20&&discard.optional===true)
+   return {filter:{kind:'pokemon',subtype:'Fire'},basicEnergySource:'Fire',roles:['energy'],source:discard.rule};
+  if(e.type==='sm7Rule'&&e.rule==='sm9SearchAttach'&&e.amount===2&&e.energyTypes?.length===1&&e.energyTypes[0]==='Darkness'&&e.targetFilter?.subtype==='Darkness'&&Object.keys(e.targetFilter).length===1&&e.distinctTargets===true&&e.poisonActiveAfterAttach===true)
+   return {filter:{kind:'pokemon',subtype:'Darkness'},basicEnergySource:'Darkness',roles:['energy'],source:e.rule};
+  const heads=e.type==='coinFlip'&&e.tails?.type==='noop'?e.heads:null;
+  if(heads?.type==='sm7Rule'&&heads.rule==='sm12DiscardAttach'&&heads.left===1&&heads.targetFilter?.stage==='Basic'&&heads.targetFilter.pokemonGX===false&&Object.keys(heads.targetFilter).length===2&&!heads.energyType)
+   return {filter:{kind:'pokemon',stage:'Basic',pokemonGX:false},basicEnergySource:'any',roles:['energy'],source:heads.rule};
+  if(e.type==='attachEnergyFromDiscard'&&e.target==='selfActive'&&e.amount===1&&e.filter?.kind==='pokemon'&&e.filter.nameContains==="Team Aqua's "&&Object.keys(e.filter).length===2)
+   return {filter:e.filter,basicEnergySource:'any',roles:['energy'],source:e.type};
+  const first=e.type==='sequence'&&e.effects?.length===2&&e.effects[1].type==='endTurn'?e.effects[0]:null;
+  if(first?.type==='sm7Rule'&&first.rule==='sm9SearchAttach'&&first.amount===4&&first.energyTypes?.length===1&&first.energyTypes[0]==='Water'&&first.sameTarget===true&&first.optional===true&&!first.targetFilter)
+   return {filter:{kind:'pokemon'},basicEnergySource:'Water',roles:['energy'],source:first.rule};
   // Exact single discard-attachment contracts, including equivalent reprints.
   if(e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===1&&e.basicOnly===true&&e.benchOnly===true&&!e.drawToAfter&&!e.condition){
    if(e.targetType==='Psychic'&&e.energyType==='Psychic'&&!e.targetFilter)return {filter:{kind:'pokemon',subtype:'Psychic'},basicEnergySource:'Psychic',roles:['energy'],source:e.rule};
