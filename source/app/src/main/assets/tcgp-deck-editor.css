@@ -74,3 +74,6 @@ body.tcgp-deck-editing #tcgpDeckResults,body.tcgp-deck-editing #classicDeckResul
 .tcgp-editor .tcgp-editor-energy-option[aria-pressed=true]{box-shadow:inset 0 0 0 2px #d2ecff;background:#215f80;color:white;border-color:#215f80}
 .tcgp-auto-section .tcgp-editor-energy-option{flex:0 1 calc(25% - 7px)}
 @media(max-width:380px){.tcgp-editor-energy-grid{gap:5px}.tcgp-editor .tcgp-editor-energy-option{padding:3px}.tcgp-editor-energy-option span{font-size:10px}}
+
+/* Physical V-UNION deck pieces must remain distinguishable even in compact tiles. */
+.tcgp-editor-art[data-union-piece]::before{content:attr(data-union-piece);position:absolute;right:2px;bottom:2px;z-index:1;background:#152334;color:#fff;font-size:9px;font-weight:700;padding:2px 4px;border-radius:4px;pointer-events:none}.tcgp-editor-art .tcgp-editor-fallback:not([hidden]){display:grid;place-content:center;height:100%;padding:4px;color:#fff;font-size:10px;overflow-wrap:anywhere}.tcgp-editor-art .tcgp-editor-fallback[hidden]{display:none}

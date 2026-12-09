@@ -704,7 +704,7 @@ function selectionReport(result,options={}){
    for(const p of plan[key]?.routes||[])reason(p.cardId,key+'-'+p.role,label+' route: '+p.role+(p.attack?' · '+p.attack:'')+'.');
    for(const p of plan[key]?.links||[]){const target=p.payoffId||p.lockId;reason(p.sourceId,key+'-enabler','Supports '+name(target)+' via '+p.role+'.',[target]);reason(target,key+'-payoff','Benefits from '+name(p.sourceId)+'.',[p.sourceId]);}
  }
- if(plan.vUnion){const u=plan.vUnion;for(const id of u.parts)reason(id,'v-union-piece','One of four matching physical assembly pieces.',u.parts);for(const id of u.outletIds)reason(id,'v-union-discard','Discard outlet for assembling the featured V-UNION.',u.parts);for(const id of u.backupIds)reason(id,'v-union-backup','Independently payable opening attacker while assembling.',u.parts);}
+ if(plan.vUnion){const u=plan.vUnion;for(const id of u.parts)reason(id,'v-union-piece','One of four matching physical assembly pieces.',u.parts);for(const id of u.outletIds)reason(id,'v-union-discard',u.deckOutletIds?.includes(id)?'Search the deck for pieces to discard.':'Discard pieces stranded in hand.',u.parts);for(const [role,ids] of Object.entries(u.supportIds||{}))for(const id of ids)reason(id,'v-union-'+role,'Independent '+role+' support while assembling or using the V-UNION.',u.parts);for(const id of u.backupIds)reason(id,'v-union-backup','Independently payable opening attacker while assembling.',u.parts);}
  for(const p of plan.earlyAttackSupport||[])reason(p.cardId,'early-attacker','Can attack before the late-Prize restriction is satisfied.',p.forIds);
  for(const p of plan.attackCopy?.routes||[])reason(p.cardId,'attack-donor','Copyable attack: '+p.attack+' ('+p.damage+' damage, '+p.route.source+' donor).',[plan.attackCopy.anchor]);
  for(const id of plan.attackCopy?.outlets||[])if(plan.attackCopy.routes.some(r=>r.route.source==='discard'))reason(id,'copy-outlet','Discard outlet for attack donors.',plan.attackCopy.routes.filter(r=>r.route.source==='discard').map(r=>r.cardId));
@@ -756,6 +756,7 @@ function unionDiscardCapacity(c){
  if(e.rule==='xy4:battleCompressor')return Number(e.remaining||3);
  if(e.rule==='sm10Pay'&&!Object.keys(e.filter||{}).length&&e.after?.type==='searchChosen')return Number(e.amount||0);
  if(['bw5:ultraBall','bw9:ultraBall','bw7:computerSearch'].includes(e.rule))return 2;
+ if(e.type==='sequence'&&e.effects?.some(x=>x.type==='discardHand'&&x.side==='self'&&x.chosen===true&&!x.filter&&x.amount>0)&&e.effects.some(x=>x.type==='searchChosen'&&(!x.source||x.source==='deck')))return 2;
  if(synergy.copyDiscardOutlet(c))return 2;
  return 0;
 }
@@ -774,7 +775,7 @@ function buildUnionDeck(rows,options,focus){
  if(!energy.length)energy.push(focus.types.find(t=>decks.ENERGY_TYPES.includes(t))||'Fighting');
  const rand=rng(options.randomSeed),style=options.style==='random'?'random':'competitive',cards=ids.slice(),counts=new Map(),names=new Map();
  for(const c of parts){counts.set(c.id,1);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+1);}
- function room(c){return Math.max(0,Math.min(30-cards.length,(owned.get(c.id)||0)-(counts.get(c.id)||0),(c.prismStar?1:4)-(names.get(classicCardName(c.name))||0),c.aceSpec&&cards.some(id=>classic.cardById(id)?.aceSpec)?0:30,c.radiant&&cards.some(id=>classic.cardById(id)?.radiant)?0:30,c.pokemonStar&&cards.some(id=>classic.cardById(id)?.pokemonStar)?0:30));}
+ function room(c){return Math.max(0,Math.min(30-cards.length,(owned.get(c.id)||0)-(counts.get(c.id)||0),(c.prismStar?1:4)-(names.get(classicCardName(c.name))||0),c.aceSpec?(cards.some(id=>classic.cardById(id)?.aceSpec)?0:1):30,c.radiant?(cards.some(id=>classic.cardById(id)?.radiant)?0:1):30,c.pokemonStar?(cards.some(id=>classic.cardById(id)?.pokemonStar)?0:1):30));}
  function add(c,n){n=Math.min(n,room(c));for(let i=0;i<n;i++)cards.push(c.id);counts.set(c.id,(counts.get(c.id)||0)+n);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+n);return n;}
  const backupPool=pool.filter(c=>earlyBackupAttack(c,energy)&&!c.radiant&&!c.pokemonStar&&!c.prismStar&&!c.tagTeam&&!specialRequiredForUnion(c)&&[...attackTypes(c)].every(t=>energy.includes(t))&&(!requested.length||c.types.some(t=>requested.includes(t))));
  function specialRequiredForUnion(c){return synergy.metadata(c).specialEnergyPayoffs.length>0;}
@@ -786,22 +787,43 @@ function buildUnionDeck(rows,options,focus){
  for(const c of backups){if(basics>=8)break;if(backupIds.some(id=>classic.cardById(id).name===c.name))continue;const n=add(c,Math.min(4,8-basics));if(n){basics+=n;backupIds.push(c.id);}}
  if(basics<6)return fail(`Cannot build ${focus.name}: need at least six owned independently payable Basic attackers to start and take Prizes while assembling.`);
  const trainers=pool.filter(c=>c.kind==='trainer'&&!isEvolutionFossil(c));
- const outlets=rank(trainers.filter(c=>unionDiscardCapacity(c)>0),c=>c.effect.rule==='xy4:battleCompressor'?200:synergy.copyDiscardOutlet(c)?120:100);
- let outletSlots=0,capacity=0;const outletIds=[];
- // Prioritize a deck-to-discard search when available, then hand outlets.
- for(const c of outlets){if(outletSlots>=10)break;const n=add(c,Math.min(4,10-outletSlots));if(n){outletSlots+=n;capacity+=n*unionDiscardCapacity(c);outletIds.push(c.id);}}
+ const direct=c=>c.effect?.rule==='xy4:battleCompressor';
+ const mass=c=>c.effect?.type==='sequence'&&c.effect.effects.some(e=>e.type==='discardHand'&&e.amount>=999);
+ const outlets=rank(trainers.filter(c=>unionDiscardCapacity(c)>0),c=>direct(c)?200:mass(c)?20:120);
+ const outletIds=[],deckOutletIds=[],handOutletIds=[],supportIds={switch:[],healing:[],draw:[],search:[]};
+ let outletSlots=0,capacity=0;
+ function addOutlet(c,n){const k=add(c,n);if(k){outletSlots+=k;capacity+=k*unionDiscardCapacity(c);if(!outletIds.includes(c.id))outletIds.push(c.id);const list=direct(c)?deckOutletIds:handOutletIds;if(!list.includes(c.id))list.push(c.id);}return k;}
+ // Prefer both routes, not ten copies of the best discard engine. A piece in
+ // hand cannot be found by Burnet/Compressor; a piece still in deck needs draw/search.
+ function fillOutlet(list,target){let added=0;const seen=new Set();for(const c of list){if(added>=target)break;const name=classicCardName(c.name);if(seen.has(name))continue;const n=addOutlet(c,Math.min(mass(c)?1:2,target-added));if(n){added+=n;seen.add(name);}}for(const c of list){if(added>=target)break;if(mass(c)&&(names.get(classicCardName(c.name))||0)>=1)continue;added+=addOutlet(c,Math.min(mass(c)?1:2,target-added));}return added;}
+ const deckRoutes=outlets.filter(direct),handRoutes=outlets.filter(c=>!direct(c));
+ fillOutlet(deckRoutes,3);fillOutlet(handRoutes,3);
+ // Restricted ownership may only have one route. Preserve the previous
+ // minimum assembly capacity, rather than manufacturing unavailable cards.
+ for(const c of outlets){if(outletSlots>=6&&capacity>=8)break;addOutlet(c,Math.min(Math.max(0,6-outletSlots),4));}
  if(outletSlots<4||capacity<8)return fail(`Cannot build ${focus.name}: insufficient owned discard outlets (Professor Burnet, Battle Compressor, discard-and-draw or discard-and-search Trainers).`);
- // Only independent, executable setup/mobility effects here; do not fill
- // with arbitrary Trainers that have no recipient in the finished deck.
- const fillers=rank(trainers.filter(c=>{const e=c.effect||{};return !e.condition&&((e.type==='draw'&&e.side!=='opponent')||e.type==='forceOpponentSwitch'||e.type==='switch'||['Bill','Poké Ball','Poke Ball','Switch','Marnie','Great Ball','Pokémon Trader','Pokemon Trader'].includes(c.name))}),c=>trainerSetupProfile(c,[...parts,...backups.filter(p=>backupIds.includes(p.id))]).draw*60+trainerSetupProfile(c,backups.filter(p=>backupIds.includes(p.id))).basic*30+10);
+ const mons=[...parts,...backups.filter(p=>backupIds.includes(p.id))];
+ const ordinary=trainers.filter(c=>!unionDiscardCapacity(c));
+ const selfSwitch=c=>{const e=c.effect||{};return !e.condition&&e.type==='switch'&&(!e.side||e.side==='self')&&(!e.target||e.target==='self')&&!e.source&&!e.filter;};
+ const healAmount=c=>{const e=c.effect||{},h=e.type==='chooseTarget'&&!e.filter?e.effect:e;return !e.condition&&!h?.condition&&h?.type==='heal'&&['self','selfPokemon','selfActive','selfAll'].includes(h.target||e.target)&&Number(h.amount)>0&&Number(h.amount)<999?Number(h.amount):0;};
+ const profile=c=>trainerSetupProfile(c,mons);
+ const cleanDraw=c=>{const e=c.effect||{};return !e.condition&&e.type==='draw'&&e.side!=='opponent'?Number(e.amount||0):0;};
+ const support=[['switch',ordinary.filter(selfSwitch),()=>50,2],['healing',ordinary.filter(c=>healAmount(c)>0),healAmount,2],['draw',ordinary.filter(c=>cleanDraw(c)>=2),c=>Math.min(4,cleanDraw(c))*25,3],['search',ordinary.filter(c=>profile(c).basic>=.65||profile(c).evolved>=.65),c=>profile(c).basic*30+profile(c).evolved*45,2]];
+ for(const [role,list,score,target] of support){let n=0;for(const c of rank(list,score)){if(n>=target)break;const k=add(c,Math.min(2,target-n));if(k){n+=k;supportIds[role].push(c.id);}}}
  // Compatible two-unit Colorless Energy is useful, but never required.
  for(const c of pool.filter(c=>c.specialEnergy&&synergy.doubleColorlessRoutes(c,focus,energy).length&&Number.isFinite(synergy.generalSpecialEnergyScore(c,focus)))){if(cards.length>=28)break;const n=add(c,Math.min(2,28-cards.length));if(n)break;}
- for(const c of fillers){if(cards.length>=30)break;add(c,Math.min(3,30-cards.length));}
+ const fillers=rank(ordinary.filter(c=>{const e=c.effect||{};return !e.condition&&(selfSwitch(c)||healAmount(c)>0||cleanDraw(c)>=2||profile(c).basic>=.65||profile(c).evolved>=.65||e.type==='forceOpponentSwitch');}),c=>Math.min(4,cleanDraw(c))*18+profile(c).basic*35+profile(c).evolved*25+Math.min(60,healAmount(c))*.5+Number(selfSwitch(c))*30+10);
+ for(const c of fillers){if(cards.length>=30)break;const n=names.get(classicCardName(c.name))||0;if(n>=2)continue;add(c,Math.min(2-n,30-cards.length));}
+ for(const c of fillers){if(cards.length>=30)break;add(c,Math.min(2,30-cards.length));}
+ for(const c of rank(ordinary.filter(c=>profile(c).draw>0||profile(c).basic>0||profile(c).evolved>0),c=>profile(c).draw*40+profile(c).basic*30)){if(cards.length>=30)break;add(c,Math.min(2,30-cards.length));}
+ // Only expand assembly support if the restricted pool otherwise cannot fill.
+ for(const c of outlets){if(cards.length>=30||outletSlots>=10)break;addOutlet(c,Math.min(2,10-outletSlots));}
  for(const c of backups){if(cards.length>=30)break;if(basics>=12)break;const n=add(c,Math.min(4,12-basics,30-cards.length));if(n){basics+=n;if(!backupIds.includes(c.id))backupIds.push(c.id);}}
  const legal=decks.validateDraft(cards,rows,{requireFull:true}),analysis=decks.analyzeDeck(cards,energy);
  if(!legal.ok||!analysis.energyValid||analysis.missingEnergyTypes.length)return fail(`Cannot complete ${focus.name} within the owned/selected pool: ${legal.errors.join(' ')} ${analysis.missingEnergyTypes.length?'missing Energy '+analysis.missingEnergyTypes.join(' / '):''}`);
- const plan={theme:'any',anchorId:ids[0],vUnion:{parts:ids.slice(),backupIds,outletIds,discardCapacity:capacity},warnings:[]};
- const result={ok:true,cards,energyTypes:energy,errors:[],warnings:[],plan,style,archetypeKey:archetypeKey(parts[0]),focusCardId:focus.id,strategy:`${style==='random'?'Random':'Competitive'} · ${focus.name} assembly · ${4+basics} Pokémon / ${26-basics} Trainers & Special Energy`};
+ const warnings=[];if(!handOutletIds.length)warnings.push('No owned hand-discard outlet in the selected pool; drawn V-UNION pieces may be stranded.');if(!deckOutletIds.length)warnings.push('No owned direct deck-discard outlet in the selected pool; assemble via hand discards.');
+ const plan={theme:'any',anchorId:ids[0],vUnion:{parts:ids.slice(),backupIds,outletIds,deckOutletIds,handOutletIds,supportIds,discardCapacity:capacity},warnings};
+ const result={ok:true,cards,energyTypes:energy,errors:[],warnings,plan,style,archetypeKey:archetypeKey(parts[0]),focusCardId:focus.id,strategy:`${style==='random'?'Random':'Competitive'} · ${focus.name} assembly · ${4+basics} Pokémon / ${26-basics} Trainers & Special Energy`};
  result.selectionReport=selectionReport(result,options);return result;
 }
 function buildDeck(rows,options={}){
