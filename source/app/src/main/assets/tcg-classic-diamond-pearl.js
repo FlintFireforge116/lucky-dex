@@ -339,7 +339,7 @@ const EFFECTS={
   // Diamond & Pearl v0.69.228: checked attack effects.
   1:[{type:'draw',amount:1},{type:'neoRule',rule:'dp1:1:flashCannon'}],
   11:[seq({type:'searchChosen',source:'deck',amount:1,filter:{trainerType:'Stadium'}},{type:'discardStadium'}),{type:'neoRule',rule:'dp1:11:transback'}],
-  22:[{type:'coinDamage',coins:2,amount:30,mode:'replace'},{type:'copyAttack',source:'opponentActive',ignoreUseCosts:true}],
+  22:[{type:'coinDamage',coins:2,amount:30,mode:'replace'},{type:'copyAttack',source:'opponentActive'}],
   27:[{type:'neoRule',rule:'dp1:27:lifeDrain'},{type:'neoRule',rule:'dp1:27:shadowDance'}],
   29:[lock('retreat'),{type:'neoRule',rule:'dp1:29:sandEject'}],
   34:[{type:'neoRule',rule:'dp1:34:seeBeyond'},{type:'neoRule',rule:'dp1:34:extrasensory'}],

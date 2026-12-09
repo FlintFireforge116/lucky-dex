@@ -144,7 +144,7 @@ test('151 stage 5 exact attack copy, damage counters and modifiers',()=>{
  assert.deepEqual(by(106).attacks[0].effect.effects,[{type:'bonusDamage',amount:10},{type:'benchDamage',side:'opponent',all:true,amount:10},{type:'switch',target:'self',optional:false}]);
  for(const n of [151,193,205]){
   assert.equal(by(n).attacks[0].cost,'CCC');
-  assert.deepEqual(by(n).attacks[0].effect,{type:'copyAttack',source:'opponentActive',ignoreUseCosts:true,sm12Copy:true});
+  assert.deepEqual(by(n).attacks[0].effect,{type:'copyAttack',source:'opponentActive',sm12Copy:true});
   assert.deepEqual(by(n).abilities,by(151).abilities);
  }
  assert.deepEqual(by(164).effect,{type:'weaknessGuard',duration:'whileInPlay',scope:'self',filter:{stage:'Basic'}});

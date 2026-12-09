@@ -1,0 +1,23 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',data=require(A+'tcg-classic-battle-data'),core=require(A+'tcgp-battle-core');
+const modern=['dp1-22','sv3pt5-151','sv3pt5-193','sv3pt5-205','sv4pt5-216','sv4pt5-232','svp-53'];
+const legacy=['base1-5','base2-1','base2-17','base4-5','base4-6','clc-13','clc-14'];
+function scene(side,id,targetId,energy){const s=core.createBattle({format:'classic',playerDeck:data.CLASSIC30_LOANER_DECK,opponentDeck:data.CLASSIC30_LOANER_DECK,seed:31,firstSide:side,playerEnergyTypes:['Metal'],opponentEnergyTypes:['Metal']});s.phase='battle';s.activeSide=side;s.turnNumber=8;const other=side==='player'?'opponent':'player';for(const w of ['player','opponent']){const b=s.sides[w];b.turnCount=4;b.hand=[];b.discard=[];b.energyDiscard={};b.active=core.makePokemonSlot(w===side?id:targetId,1,w+'a');b.active.weaknessOverride='None';b.active.resistanceOverride='None';b.bench=[{...core.makePokemonSlot('LAB-SUBSTITUTE',1,w+'b'),benchSlot:0}];}const us=s.sides[side],them=s.sides[other];us.active.energy={...energy};const attacker=us.active,defender=them.active;defender.energy={Metal:1,Lightning:1};return {s,side,id,us,them,attacker,defender};}
+function copies(h,name){const card=data.cardById(h.id),source=data.cardById(h.defender.cardId),i=card.attacks.findIndex(a=>a.effect?.type==='copyAttack'),j=source.attacks.findIndex(a=>a.name===name);assert.ok(i>=0&&j>=0);return core.legalActions(h.s,h.side).filter(a=>a.type==='attack'&&a.attackIndex===i&&a.choiceAttackIndex===j);}
+function choose(h,name,pattern){const actions=copies(h,name),a=pattern?actions.find(a=>pattern.test(a.choiceLabel||'')):actions[0];assert.ok(a,JSON.stringify(actions));core.applyAction(h.s,h.side,a);}
+function chooseFoe(h,pattern){const p=h.s.pendingChoice;assert.ok(p);const a=core.legalActions(h.s,h.side).find(a=>pattern.test(p.options[a.choiceOption]));assert.ok(a,JSON.stringify(p));core.applyAction(h.s,h.side,a);}
+for(const side of ['player','opponent'])for(const id of modern){
+ test(`${side} ${id} copies Kindle without Fire symbol but pays an exact own card`,()=>{const h=scene(side,id,'gym1-61',{Grass:2,Water:1});assert.equal(copies(h,'Kindle').length,2);choose(h,'Kindle',/Water Energy/);assert.equal(h.us.energyDiscard.Water,1);assert.equal(h.attacker.energy.Grass,2);chooseFoe(h,/Lightning Energy/);assert.equal(h.defender.damage,10);assert.equal(h.them.energyDiscard.Lightning,1);assert.equal(h.defender.energy.Metal,1);});
+ test(`${side} ${id} copied Neo Lugia fails without the mandatory types`,()=>{const h=scene(side,id,'neo1-9',{Grass:3});choose(h,'Elemental Blast');assert.equal(h.defender.damage,0);assert.deepEqual(h.us.energyDiscard,{});assert.equal(h.attacker.energy.Grass,3);});
+ test(`${side} ${id} copied Neo Lugia pays all three physical cards when available`,()=>{const h=scene(side,id,'neo1-9',{Fire:1,Water:1,Lightning:1,Grass:1});choose(h,'Elemental Blast');assert.equal(h.defender.damage,90);assert.equal(h.us.energyDiscard.Fire,1);assert.equal(h.us.energyDiscard.Water,1);assert.equal(h.us.energyDiscard.Lightning,1);assert.equal(h.attacker.energy.Grass,1);});
+}
+for(const side of ['player','opponent'])for(const id of legacy){
+ test(`${side} ${id} retains original Metronome discard waiver`,()=>{const h=scene(side,id,'gym1-61',{Grass:3});assert.equal(copies(h,'Kindle').length,1);choose(h,'Kindle');chooseFoe(h,/Lightning Energy/);assert.equal(h.defender.damage,10);assert.deepEqual(h.us.energyDiscard,{});assert.equal(h.attacker.energy.Grass,3);assert.equal(h.them.energyDiscard.Lightning,1);});
+}
+// Official JP FAQ: Genome Hacking copying Decidueye Power Shot fails
+// unless Mew's own hand can supply the required Basic Grass Energy.
+for(const side of ['player','opponent'])for(const id of modern.slice(1)){
+ test(`${side} ${id} copied Power Shot fails without Basic Grass in hand`,()=>{const h=scene(side,id,'sv6pt5-5',{Psychic:3});h.us.hand=[{uid:'wrong-type',cardId:'base1-98'}];choose(h,'Power Shot');assert.equal(h.defender.damage,0);assert.equal(h.us.hand.length,1);assert.equal(h.attacker.energy.Psychic,3);});
+ test(`${side} ${id} copied Power Shot consumes the selected own hand card`,()=>{const h=scene(side,id,'sv6pt5-5',{Psychic:3});h.us.hand=[{uid:'first',cardId:'base1-99'},{uid:'second',cardId:'gym1-129'}];const a=copies(h,'Power Shot').find(a=>JSON.parse(a.copiedEffectSelection||'{}').effectSelection==='second');assert.ok(a);core.applyAction(h.s,side,a);assert.equal(h.defender.damage,170);assert.ok(h.us.discard.some(r=>r.uid==='second'));assert.ok(h.us.hand.some(r=>r.uid==='first'));assert.equal(h.attacker.energy.Psychic,3);});
+}

@@ -1,0 +1,9 @@
+# v0.69.1190 — Copied attack use-cost distinctions
+
+Diamond & Pearl Clefable's Metronome explicitly retains the chosen attack's requirements other than its printed Energy symbols: https://www.serebii.net/card/diamondandpearl/022.shtml . The official Japanese Pokémon FAQ confirms Genome Hacking copying Decidueye's Power Shot (Japanese name Strong Shot) fails without discarding Basic Grass Energy from the copying player's hand: https://www.pokemon-card.com/rules/faq/search.php?page=3&regulation=all&sc_group_id=882 .
+
+Remove the erroneous ignoreUseCosts flag from DP1-22, SV3PT5-151/193/205, SV4PT5-216/232 and inherited SVP-53; continue ignoring the copied symbol cost via existing copy rules. Original Base/Jungle/Base Set 2/Classic Collection Metronome implementations retain their explicit waiver. No global change to copy semantics, other copy cards, special conditions or CPU strategy. Keep physical payment selection and post-hit discards from previous shared resolver. Missing Neo Lugia mandatory payment fails the copied attack without partial payment or damage. Preserve the existing source selection menu when copied effects have no payable option.
+
+Initial identical 56-case bilateral suite 14/56 on 1189, 56/56 corrected. Expanded 80/80 including actual Power Shot hand-card choices, wrong-type hand resources and original attached Energy conservation. Update historical 151 descriptor assertion to reflect corrected rule; all other assertions retained. CI #1496 (1187) confirmed successful; #1497 and #1498 (1188/1189) in progress at latest check. Full generated catalogue and Android testing remain pending.
+
+Final local gate: 2,770 focused + 195 historical = 2,965/2,965, clean exit. Additional related historical sweep 609/609. Empty-board diagnostic 20,022 records, 38 review flags, zero exceptions.

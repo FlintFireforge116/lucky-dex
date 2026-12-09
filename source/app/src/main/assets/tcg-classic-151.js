@@ -56,7 +56,7 @@ function stage5Attack(a){
  if(a.name==='Raging Smash'&&t==="If this Pokémon isn't Confused, this attack does nothing.")return {type:'attackDamageGate',condition:{type:'selfStatus',status:'confusion'}};
  if(a.name==='Friend Tackle'&&t==='If you played a Supporter card from your hand during this turn, this attack does 90 more damage.')return bonus(90,'supporterPlayed');
  if(a.name==='Twister Kick'&&t==="This attack does 10 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Switch this Pokémon with 1 of your Benched Pokémon.")return seq({type:'bonusDamage',amount:10},{type:'benchDamage',side:'opponent',all:true,amount:10},{type:'switch',target:'self',optional:false});
- if(a.name==='Genome Hacking'&&t==="Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack.")return {type:'copyAttack',source:'opponentActive',ignoreUseCosts:true,sm12Copy:true};
+ if(a.name==='Genome Hacking'&&t==="Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack.")return {type:'copyAttack',source:'opponentActive',sm12Copy:true};
  return null;
 }
 function stage5Ability(a){
