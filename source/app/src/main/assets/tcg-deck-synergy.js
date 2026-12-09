@@ -517,6 +517,17 @@
   if(e.type==='rareCandy')return {evolution:e.allowStage1?'stage1-or-stage2':'stage2',roles:['evolution'],source:'rareCandy'};
   if(e.rule==='swsh4Nessa'){const type=e.energyType||'Water';return {filter:{subtype:type},zoneAlternative:type,roles:['recovery','energy-recovery'],source:e.rule};}
   if(e.rule==='swsh2ScoopNet'&&e.allowRuleBox)return {filter:{kind:'pokemon'},roles:['recovery','retreat'],source:e.rule};
+  // Typed Pokémon recipients are not interchangeable with Energy Zone types.
+  // These handlers have no independent off-type payoff worth automatic slots.
+  // Grant's discard recovery remains a legal manual tactic, not a deck requirement.
+  if(e.type==='sm7Rule'&&e.rule==='swsh10Grant')return {filter:{kind:'pokemon',subtype:'Fighting'},roles:['damage'],source:e.rule};
+  if(e.type==='sm7Rule'&&e.rule==='switchRaft'&&!e.modernExHeal)return {filter:{kind:'pokemon',subtype:'Water'},roles:['retreat','healing'],source:e.rule};
+  if(e.type==='sm7Rule'&&e.rule==='sm9TopAttach'&&e.benchOnly&&e.targetFilter?.subtype&&[...TYPES,'Dragon'].includes(e.targetFilter.subtype)&&Object.keys(e.targetFilter).length===1)
+   return {filter:{kind:'pokemon',subtype:e.targetFilter.subtype},roles:['energy'],source:e.rule};
+  if(e.type==='heal'&&e.target==='selfAll'&&e.filter?.subtype&&TYPES.includes(e.filter.subtype)&&Object.keys(e.filter).length===1)
+   return {filter:{kind:'pokemon',subtype:e.filter.subtype},roles:['healing'],source:e.type};
+  if(e.type==='chooseTarget'&&e.target==='selfPokemon'&&e.filter?.subtype==='Colorless'&&e.filter.damaged===true&&e.effect?.type==='returnToHand'&&e.effect.target==='selfPokemon'&&e.effect.returnBasicEnergy===true)
+   return {filter:{kind:'pokemon',subtype:'Colorless'},roles:['recovery','healing'],source:e.type};
   if(namedTargetContracts[e.rule])return {...namedTargetContracts[e.rule],source:e.rule};
   // Only unwrap a mandatory discard cost followed by a single search.
   // Mixed benefits, alternate branches and stateful filters remain for review.

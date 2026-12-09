@@ -803,7 +803,8 @@ function buildUnionDeck(rows,options,focus){
  for(const c of outlets){if(outletSlots>=6&&capacity>=8)break;addOutlet(c,Math.min(Math.max(0,6-outletSlots),4));}
  if(outletSlots<4||capacity<8)return fail(`Cannot build ${focus.name}: insufficient owned discard outlets (Professor Burnet, Battle Compressor, discard-and-draw or discard-and-search Trainers).`);
  const mons=[...parts,...backups.filter(p=>backupIds.includes(p.id))];
- const ordinary=trainers.filter(c=>!unionDiscardCapacity(c));
+ const unionContext=synergy.context(mons,energy);
+ const ordinary=trainers.filter(c=>!unionDiscardCapacity(c)&&(!synergy.trainerTargetRequirement(c)||Number.isFinite(synergy.trainerScore(c,unionContext))));
  const selfSwitch=c=>{const e=c.effect||{};return !e.condition&&e.type==='switch'&&(!e.side||e.side==='self')&&(!e.target||e.target==='self')&&!e.source&&!e.filter;};
  const healAmount=c=>{const e=c.effect||{},h=e.type==='chooseTarget'&&!e.filter?e.effect:e;return !e.condition&&!h?.condition&&h?.type==='heal'&&['self','selfPokemon','selfActive','selfAll'].includes(h.target||e.target)&&Number(h.amount)>0&&Number(h.amount)<999?Number(h.amount):0;};
  const profile=c=>trainerSetupProfile(c,mons);
