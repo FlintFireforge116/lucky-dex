@@ -564,6 +564,16 @@
   }
 
   function findSlotByUid(state,side,uid){return [state.sides[side]?.active,...(state.sides[side]?.bench||[])].find(slot=>slot&&slot.uid===uid)||null;}
+  // Typed movement selects live Energy, but transfers the actual Basic card.
+  function typedBasicMoveOptions(state,slot,type){
+    const units=effects.neoBasicUnits(state,slot,data.cardById).filter(u=>u.type===type);
+    return [...new Set(units.map(u=>u.originalType))].map(originalType=>({type,originalType,label:originalType===type?'Basic '+type+' Energy':'Basic '+originalType+' Energy (provides '+type+')'}));
+  }
+  function moveTypedBasicChoice(state,source,dest,option,type){
+    if(option?.type!==type||!source||!dest||source===dest)return false;
+    const unit=effects.neoBasicUnits(state,source,data.cardById).find(u=>u.type===type&&u.originalType===(option.originalType||type));
+    return effects.neoConsumeBasicUnit(state,source,unit,dest);
+  }
   function beginEffectChoice(state,originSide,source,spec){
     const side=spec.side==='opponent'?(originSide==='player'?'opponent':'player'):spec.side==='self'?originSide:spec.side;
     if(spec.kind==='switchBench'&&state.format==='classic'&&state.sides[spec.selectionSide||side].bench.some(p=>p?.cardId==='SNAP99-149')){const board=state.sides[spec.selectionSide||side],mandatory=spec.effect?.type==='snap99ZipOut'||spec.special==='sm10HypnoPromote';const pool=mandatory?snap99PromotionOptions(state,board):board.bench.filter(p=>effects.snap99CanEnterActive(state,board,p));const allowed=pool.filter(p=>!spec.allowedUids||spec.allowedUids.includes(p.uid));if(!allowed.length&&!mandatory&&!spec.optional)return false;spec={...spec,allowedUids:allowed.map(p=>p.uid)};}
@@ -3533,10 +3543,10 @@
           }
         }
 
-        if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0){
+        if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false){
           const seen=slot.swsh5DeepSeaSeen||(slot.swsh5DeepSeaSeen=[]);
           const receiver=s.bench.find(p=>(data.cardById(p.cardId)?.reprintOf||p.cardId)==='swsh5-33'&&Number(p.damage||0)<maxHp(state,side,p)&&!seen.includes(p.uid)&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
-          const units=[...(Number(slot.energy?.Water)>0?[{type:'Water',label:'Basic Water Energy'}]:[]),...(slot.specialEnergy||[]).filter(x=>effects.attachedSpecialProvidesType(x,'Water',slot,data.cardById,state)).map(x=>({uid:x.uid,label:data.cardById(x.cardId)?.name||'Special Energy'}))];
+          const units=[...typedBasicMoveOptions(state,slot,'Water'),...(slot.specialEnergy||[]).filter(x=>effects.attachedSpecialProvidesType(x,'Water',slot,data.cardById,state)).map(x=>({uid:x.uid,label:data.cardById(x.cardId)?.name||'Special Energy'}))];
           if(receiver&&units.length){beginEffectChoice(state,side,slot,{kind:'option',side:'self',options:units.map(x=>'Move '+x.label+' to Kingdra'),optional:true,special:'swsh5DeepSeaKing',receiverUid:receiver.uid,units,koResume:resume||null,koCause:cause||null});return true;}
         }
         if(state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&(eventSource.damage==null||Number(eventSource.damage)>0)){
@@ -3546,7 +3556,7 @@
         }
         if(state.format==='classic'&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.turn)===Number(state.turnNumber)&&Number(eventSource.damage)>0&&eventSource.damageKo!==false){
           const seen=slot.sv151GroundingSeen||(slot.sv151GroundingSeen=[]),receiver=pokemonOn(s).find(p=>p!==slot&&["sv3pt5-26","sv4pt5-19","sv4pt5-132"].includes(p.cardId)&&Number(p.damage||0)<maxHp(state,side,p)&&!seen.includes(p.uid)&&!effects.abilitiesSuppressed(state,side,p,data.cardById)&&!p.gymEnergyLock);
-          const units=[...(Number(slot.energy?.Lightning)>0?[{type:'Lightning',label:'Basic Lightning Energy'}]:[]),...(slot.specialEnergy||[]).filter(x=>effects.attachedSpecialProvidesType(x,'Lightning',slot,data.cardById,state)).map(x=>({uid:x.uid,label:data.cardById(x.cardId)?.name||'Special Energy'}))];
+          const units=[...typedBasicMoveOptions(state,slot,'Lightning'),...(slot.specialEnergy||[]).filter(x=>effects.attachedSpecialProvidesType(x,'Lightning',slot,data.cardById,state)).map(x=>({uid:x.uid,label:data.cardById(x.cardId)?.name||'Special Energy'}))];
           if(receiver&&units.length){seen.push(receiver.uid);beginEffectChoice(state,side,slot,{kind:'option',side:'self',options:units.map(x=>'Move '+x.label+' to Raichu'),optional:true,special:'sv151ElectricalGrounding',sourceUid:slot.uid,receiverUid:receiver.uid,units,koResume:resume||null,koCause:cause||null});return true;}
         }
         if(!slot._koTriggersResolved&&!slot.dp2ForcedDiscard){slot._koTriggersResolved=true;if(eventSource?.attack&&eventSource.side===foeSide){s.dp3AllyKoPreviousTurn=state.turnNumber;triggerAbilities(state,'knockedOutAlly',side,null,{source:eventSource,knockedOut:slot});}triggerAbilities(state,'knockedOutByAttack',side,slot,{source:eventSource,attacker:findSlotByUid(state,foeSide,eventSource?.uid)});triggerAbilities(state,'knockedOut',side,slot,{source:eventSource});if(state.format==='classic'&&slot===s.active&&eventSource?.attack&&eventSource.side===foeSide&&Number(eventSource.damage||0)>0&&data.cardById(slot.cardId)?.abilities?.some(a=>a.effect?.rule==='sm12ArfBark')&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))effects.applyEffect({type:'sm7Rule',rule:'sm12ArfBark'},{...effectContext(state,side,{},slot),isAbility:true,eventData:{source:eventSource}});triggerPersistent(state,'knockedOut',side,slot,{source:eventSource});
@@ -4475,12 +4485,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(pending.special==='sv6HandheldFan'){
         const p=findSlotByUid(state,pending.attackerSide,pending.attackerUid),pick=pending.opts?.[matched.choiceOption],dst=state.sides[pending.attackerSide].bench.find(t=>t.uid===pick?.targetUid);
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
-        if(p&&dst&&p!==dst&&pick){if(pick.uid){effects.movePhysicalSpecial(state,data.cardById,p,dst,pick.uid);}else if(Number(p.energy?.[pick.type])>0){p.energy[pick.type]--;dst.energy[pick.type]=Number(dst.energy[pick.type]||0)+1;}state.log.push({type:'sv6HandheldFan',side,attackerUid:p.uid,targetUid:dst.uid,energy:pick.uid||pick.type});}
+        if(p&&dst&&p!==dst&&pick){if(pick.uid){effects.movePhysicalSpecial(state,data.cardById,p,dst,pick.uid);}else {effects.neoConsumeBasicUnit(state,p,effects.neoBasicUnits(state,p,data.cardById).find(u=>u.originalType===pick.type),dst);}state.log.push({type:'sv6HandheldFan',side,attackerUid:p.uid,targetUid:dst.uid,energy:pick.uid||pick.type});}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='swsh6RuggedHelmet'){
         const p=findSlotByUid(state,pending.attackerSide,pending.attackerUid),board=state.sides[pending.attackerSide],pick=pending.opts?.[matched.choiceOption];state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
-        if(p&&pick){if(pick.uid){const i=(p.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i>=0)board.hand.push(...p.specialEnergy.splice(i,1));}else if(pick.cardId&&Number(p.energy?.[pick.type])>0){p.energy[pick.type]--;board.hand.push({uid:'swsh6-helmet-'+state.turnNumber+'-'+p.uid+'-'+board.hand.length,cardId:pick.cardId,zoneGenerated:true});}state.log.push({type:'swsh6RuggedHelmet',side,attackerUid:p.uid,energy:pick.uid||pick.type});}
+        if(p&&pick){if(pick.uid){const i=(p.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i>=0)board.hand.push(...p.specialEnergy.splice(i,1));}else if(pick.cardId&&effects.neoConsumeBasicUnit(state,p,effects.neoBasicUnits(state,p,data.cardById).find(u=>u.originalType===pick.type))){board.hand.push({uid:'swsh6-helmet-'+state.turnNumber+'-'+p.uid+'-'+board.hand.length,cardId:pick.cardId,zoneGenerated:true});}state.log.push({type:'swsh6RuggedHelmet',side,attackerUid:p.uid,energy:pick.uid||pick.type});}
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='swsh1SnapTrap'){
@@ -4555,12 +4565,12 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       }
       if(pending.special==='sv151ElectricalGrounding'){
         const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),unit=pending.units?.[matched.choiceOption];
-        if(!matched.choiceSkip&&src&&dst){if(unit?.type==='Lightning'&&Number(src.energy?.Lightning)>0){src.energy.Lightning--;dst.energy.Lightning=Number(dst.energy.Lightning||0)+1;}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Lightning',src,data.cardById,state));if(i>=0)effects.movePhysicalSpecial(state,data.cardById,src,dst,unit.uid);}}
+        if(!matched.choiceSkip&&src&&dst){if(unit?.type==='Lightning'){moveTypedBasicChoice(state,src,dst,unit,'Lightning');}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Lightning',src,data.cardById,state));if(i>=0)effects.movePhysicalSpecial(state,data.cardById,src,dst,unit.uid);}}
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='swsh5DeepSeaKing'){
         const src=findSlotByUid(state,side,pending.sourceUid),dst=findSlotByUid(state,side,pending.receiverUid),unit=pending.units?.[matched.choiceOption];
-        if(src&&dst){if(matched.choiceSkip){(src.swsh5DeepSeaSeen||(src.swsh5DeepSeaSeen=[])).push(dst.uid);}else if(unit?.type==='Water'&&Number(src.energy?.Water)>0){src.energy.Water--;dst.energy.Water=Number(dst.energy.Water||0)+1;}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Water',src,data.cardById,state));if(i>=0)effects.movePhysicalSpecial(state,data.cardById,src,dst,unit.uid);}}
+        if(src&&dst){if(matched.choiceSkip){(src.swsh5DeepSeaSeen||(src.swsh5DeepSeaSeen=[])).push(dst.uid);}else if(unit?.type==='Water'){moveTypedBasicChoice(state,src,dst,unit,'Water');}else if(unit?.uid){const i=(src.specialEnergy||[]).findIndex(x=>x.uid===unit.uid&&effects.attachedSpecialProvidesType(x,'Water',src,data.cardById,state));if(i>=0)effects.movePhysicalSpecial(state,data.cardById,src,dst,unit.uid);}}
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='sm7Grounding'||pending.special==='sm7WishPrize'){
