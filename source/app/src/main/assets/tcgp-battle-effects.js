@@ -264,17 +264,42 @@
     const another=(slot?.specialEnergy||[]).some(x=>x!==ref&&x.uid!==ref.uid);
     return another?{Colorless:1}:{Miracle:1};
   }
+  // Faction-restricted Energy: keep recipient validity, typed availability and
+  // exact per-unit alternatives in the same live provider for both sides.
+  const teamEnergyRules=new Map();
+  for(const [ids,recipient,units,types,flexible] of [
+    [['ex4-86'],'aqua',2,['Water','Darkness'],false],
+    [['ex4-87'],'magma',2,['Fighting','Darkness'],true],
+    [['dc1-33'],'aqua',2,['Water'],false],
+    [['dc1-34'],'magma',2,['Fighting'],false],
+    [['swsh5-140','swsh5-182'],'rapidStrike',2,['Water','Fighting'],true],
+    [['swsh5-141','swsh5-183'],'singleStrike',1,['Fighting','Darkness'],true],
+    [['swsh6-157'],'singleStrike',1,['Miracle'],false],
+    [['swsh6-159'],'rapidStrike',1,['Miracle'],false],
+    [['swsh8-244'],'fusionStrike',1,['Miracle'],false],
+    [['sv10-182','me2pt5-217'],'rocket',2,['Psychic','Darkness'],true]
+  ])for(const id of ids)teamEnergyRules.set(id,{recipient,units,types,flexible});
+  function teamEnergyRecipientEligible(ref,slot,cardById){
+    const r=teamEnergyRules.get(ref?.cardId);if(!r)return null;
+    const mon=cardById(slot?.cardId),prefix={aqua:"Team Aqua's ",magma:"Team Magma's ",rocket:"Team Rocket's "}[r.recipient];
+    return prefix?String(mon?.name||'').startsWith(prefix):!!mon?.[r.recipient];
+  }
+  function teamSpecialEnergyProvider(state,ref,slot,cardById){
+    const r=teamEnergyRules.get(ref?.cardId);if(!r)return null;
+    if(state&&!specialEnergyTextActive(state,ref,cardById,slot))return {Colorless:1};
+    if(!teamEnergyRecipientEligible(ref,slot,cardById))return {};
+    if(r.units>1&&activeStadium(state,slot,cardById)?.cardId==='ex14-75')return {Colorless:1};
+    if(r.flexible)return {Crystal:r.units,__sm5UnitCards:Array.from({length:r.units},()=>r.types.slice())};
+    return Object.fromEntries(r.types.map(t=>[t,r.units/r.types.length]));
+  }
   function attachedSpecialProvidesType(ref,type,slot,cardById,state){
     if(!ref||!type)return false;
     if(state&&!specialEnergyTextActive(state,ref,cardById,slot))return type==='Colorless';
     const conditional=conditionalLegacyEnergyProvider(state,ref,slot,cardById);if(conditional)return !!(conditional[type]||conditional.Miracle);
     const sv2=sv2SpecialProvider(state,ref,slot,cardById);if(sv2)return !!(sv2[type]||sv2.Miracle);
     if(['ex13-98','ex15-88','pop5-9'].includes(ref.cardId))return type==='Colorless'||!!cardById(slot?.cardId)?.deltaSpecies;
-    if(ref.cardId==='swsh8-244')return !!cardById(slot?.cardId)?.fusionStrike;
-    if(['swsh6-157','swsh6-159'].includes(ref.cardId))return !!cardById(slot?.cardId)?.[ref.cardId==='swsh6-157'?'singleStrike':'rapidStrike'];
-    if(['sv10-182','me2pt5-217'].includes(ref.cardId))return activeStadium(state,slot,cardById)?.cardId==='ex14-75'?type==='Colorless':String(cardById(slot?.cardId)?.name||'').startsWith("Team Rocket's ")&&['Psychic','Darkness'].includes(type);
-    if(['swsh5-140','swsh5-182'].includes(ref.cardId))return !!cardById(slot?.cardId)?.rapidStrike&&['Water','Fighting'].includes(type);
-    if(['swsh5-141','swsh5-183'].includes(ref.cardId))return !!cardById(slot?.cardId)?.singleStrike&&['Fighting','Darkness'].includes(type);
+    const team=teamSpecialEnergyProvider(state,ref,slot,cardById);
+    if(team)return !!(team[type]||team.Miracle||team.__sm5UnitCards?.some(types=>types.includes(type)));
     if(['sm5-137','sm5-170'].includes(ref.cardId))return ['Grass','Fire','Water'].includes(type);
     if(['sm5-138','sm5-171'].includes(ref.cardId))return ['Lightning','Psychic','Metal'].includes(type);
     if(ref.cardId==='sm6-117')return type==='Colorless'||!!cardById?.(slot?.cardId)?.ultraBeast;
@@ -35693,5 +35718,5 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     return heads?0:amount;
   }
   function applyAttackEffect(effect,context){return applyEffect(effect,context);}
-  return {typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,conditionalLegacyEnergyProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
+  return {typedDiscardItemInfo,isFossilDitto,fossilDittoCopy,fossilDittoEffectiveCard,projectedBasicEnergy,neoBasicUnits,neoConsumeBasicUnit,neoConverterChoices,xy1FairyTransferSources,effectOperationAllowed,dampeningShieldActive,wpTowerSnapshot,wpTowerRestore,legendaryHealAmount,snap99ApplyThickSmog,snap99ResolvePayment,snap99RecoveryOptions,snap99RecoverSelected,snap99EvaluationCapture,snap99EvaluationRecord,snap99DiscardAttachedBasic,snap99DiscardAttachedSpecial,snap99CanEnterActive,snap99BubbleIntact,snap99BubbleDamage,snap99SignNumber,snap99HasSign,snap99DiscardSecond,snap99WaterfallEntry,snap99MtReduction,snap99LavaEntry,protectedFromEffects,sv7ImperviousDamage,sv7BerryDamage,slimeMoldActive,overthinkForcesTails,newMoonProtects,newMoonAllowsStadiumAction,newMoonBeforeStadium,setNewMoonCardLookup,deckDiscardProtected,discardFromDeck,sv2SpecialProvider,teamSpecialEnergyProvider,teamEnergyRecipientEligible,conditionalLegacyEnergyProvider,maxHp,guardianOfLove,zoneSampleSpec,zoneSampleBounds,outgoingAttackDamage,slimyRoomAllows,activeToolsOf,spectralBreachActive,specialEnergyTextActive,activeSpecialEnergy,attachedSpecialProvider,coin,spiritLinkSpecies,spiritLinkEvolution,usefulToolRecipient,sm11ReturnSnapshot,sm11ReturnDiscarded,sv65RecoverySnapshot,sv65EnforceRecovery,ENERGY_CODE,det1EvasionDamage,scoopUpBlocked,metalGogglesActive,attachedSpecialProvidesType,effectTypes,supportsEffect,validateEffect,matchesFilter,totalEnergy,canPayCost,spendGenericEnergy,spendGenericEnergyWithValue,attackDamage,applyAttackEffect,applyEffect,resolveAttack,choicesForEffect,neoDiscoveryReduction,modifierAmount,clearConditions,clearTemporaryEffects,revertShapeshift,switchPokemon,spikemuthSwitch,attackIsPrevented,attackEffectsPrevented,statusIsPrevented,isLocked,isActionLocked,passiveAttackAllowed,applyPersistentEvent,findPassiveRule,healingIsBlocked,canUsePreviousEvolutionAttacks,attackSpecificBonus,consumeDamageGuard,topDeckCountAmount,coinBonusAmount,abilitiesSuppressed,evolutionRule,attackCostOverride,effectiveTypes,applyContinuousRules,swsh3ActiveDamageBonus,attackDamageWithState,wideLensBenchMatchup,toolEffectsSuppressed,resolveDelayedEffects,toolCapacity,coinRerollSource,lentalDefenseReduction,florioReactToAttackDamage,florio114RescueKO,florio114PrismCleanup};
 });

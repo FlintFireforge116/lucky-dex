@@ -617,7 +617,7 @@
         // Energy. Other Energy-source effects continue selecting Basic Energy.
         if(p.includeSpecial)for(const ref of slot.specialEnergy||[]){
           const provides=specialEnergyProvides(ref,slot,state);
-          if(p.specialOnly||!p.energyTypes||p.energyTypes.some(t=>(p.special==='sm7BeforeAttack'||p.effect?.rule==='swsh35FoodTin'||p.effect?.type==='redistributeEnergy'||p.effect?.type==='discardEnergyCard'&&p.effect.chooseEachEnergy)?effects.attachedSpecialProvidesType(ref,t,slot,data.cardById,state):Number(provides[t]||0)>0))out.push({...target,effectSpecialEnergyUid:ref.uid,...(p.special==='sm7BeforeAttack'||(['rainbowBrush','swsh10FrontierRoad'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'&&!!p.effect?.maxMoves)?{choiceLabel:`${data.cardById(slot.cardId)?.name}: ${data.cardById(ref.cardId)?.name}`}:{})});
+          if(p.specialOnly||!p.energyTypes||p.energyTypes.some(t=>(effects.teamEnergyRecipientEligible(ref,slot,data.cardById)!==null||p.special==='sm7BeforeAttack'||p.effect?.rule==='swsh35FoodTin'||p.effect?.type==='redistributeEnergy'||p.effect?.type==='discardEnergyCard'&&p.effect.chooseEachEnergy)?effects.attachedSpecialProvidesType(ref,t,slot,data.cardById,state):Number(provides[t]||0)>0))out.push({...target,effectSpecialEnergyUid:ref.uid,...(p.special==='sm7BeforeAttack'||(['rainbowBrush','swsh10FrontierRoad'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'&&!!p.effect?.maxMoves)?{choiceLabel:`${data.cardById(slot.cardId)?.name}: ${data.cardById(ref.cardId)?.name}`}:{})});
         }
       }
     }else if(p.kind==='energyTarget'){
@@ -1287,19 +1287,20 @@
   // Preserve the full attachment list and live board for conditional providers.
   function accumulateSpecialEnergy(state,side,slot,ref,basic,next,miracleWind){
       if(!effects.specialEnergyTextActive(state,ref,data.cardById,slot)){next.Colorless=Number(next.Colorless||0)+1;return;}
-      if(ref.cardId==='swsh8-244'&&!data.cardById(slot?.cardId)?.fusionStrike)return;
-      if(['sm10-190','sm10-234'].includes(ref.cardId)&&!['Stage 1','Stage 2','BREAK'].includes(data.cardById(slot?.cardId)?.stage))return;
-      if(ref.cardId==='sm6-117'&&!miracleWind){const type=data.cardById(slot?.cardId)?.ultraBeast?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
-      if(['swsh6-157','swsh6-159'].includes(ref.cardId)&&!miracleWind){const mon=data.cardById(slot?.cardId);if(ref.cardId==='swsh6-157'?mon?.singleStrike:mon?.rapidStrike)next.Miracle=Number(next.Miracle||0)+1;return;}
-      if(['sv10-182','me2pt5-217','swsh5-140','swsh5-182','swsh5-141','swsh5-183'].includes(ref.cardId)&&!miracleWind){
-        const rocket=['sv10-182','me2pt5-217'].includes(ref.cardId),rapid=['swsh5-140','swsh5-182'].includes(ref.cardId),mon=data.cardById(slot?.cardId);
-        if(!(rocket?String(mon?.name||'').startsWith("Team Rocket's "):rapid?mon?.rapidStrike:mon?.singleStrike))return;
-        if((rapid||rocket)&&activeStadium(state,slot)?.cardId==='ex14-75'){next.Colorless=Number(next.Colorless||0)+1;return;}
-        const units=rapid||rocket?2:1,allowed=rocket?['Psychic','Darkness']:rapid?['Water','Fighting']:['Fighting','Darkness'];
-        next.Crystal=Number(next.Crystal||0)+units;
-        for(let i=0;i<units;i++)(next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(allowed);
+      const team=effects.teamSpecialEnergyProvider(state,ref,slot,data.cardById);
+      if(team){
+        // Never turn an invalid attachment into a payable unit, even during
+        // Miraculous Wind. The global conversion still applies to valid cards.
+        if(!Object.keys(team).length)return;
+        if(miracleWind){next.Colorless=Number(next.Colorless||0)+1;return;}
+        for(const [type,n] of Object.entries(team)){
+          if(type==='__sm5UnitCards')(next.__sm5UnitCards||(next.__sm5UnitCards=[])).push(...n);
+          else next[type]=Number(next[type]||0)+n;
+        }
         return;
       }
+      if(['sm10-190','sm10-234'].includes(ref.cardId)&&!['Stage 1','Stage 2','BREAK'].includes(data.cardById(slot?.cardId)?.stage))return;
+      if(ref.cardId==='sm6-117'&&!miracleWind){const type=data.cardById(slot?.cardId)?.ultraBeast?'Miracle':'Colorless';next[type]=Number(next[type]||0)+1;return;}
       if(['sm5-137','sm5-170','sm5-138','sm5-171','sm6-118','sm6-146'].includes(ref.cardId)&&!miracleWind){
         // A Unit Energy card is one selectable unit, not three simultaneous ones.
         // Crystal is just its counted unit; __sm5UnitCards records the physical
@@ -6114,7 +6115,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         const types=data.cardById(pokemon.cardId)?.types||[],kept=[];
         for(const ref of pokemon.specialEnergy||[]){
           if(!effects.specialEnergyTextActive(state,ref,data.cardById)){kept.push(ref);continue;}
-          const mon=data.cardById(pokemon.cardId),wrongStrike=['dc1-33','dc1-34'].includes(ref.cardId)&&!String(mon?.name||'').startsWith(ref.cardId==='dc1-33'?"Team Aqua's ":"Team Magma's ")||['sv10-182','me2pt5-217'].includes(ref.cardId)&&!String(mon?.name||'').startsWith("Team Rocket's ")||ref.cardId==='swsh8-244'&&!mon?.fusionStrike||['swsh5-140','swsh5-182','swsh6-159'].includes(ref.cardId)&&!mon?.rapidStrike||['swsh5-141','swsh5-183','swsh6-157'].includes(ref.cardId)&&!mon?.singleStrike;
+          const mon=data.cardById(pokemon.cardId),wrongStrike=effects.teamEnergyRecipientEligible(ref,pokemon,data.cardById)===false;
           if(wrongStrike){board.discard.push(ref);state.log.push({type:'swsh5StrikeEnergyDiscard',side:owner,cardId:ref.cardId});continue;}
           if(['ex8-95','ex15-89','pop4-10'].includes(ref.cardId)&&(!['Stage 1','Stage 2'].includes(mon?.stage)||mon?.pokemonEx)){board.discard.push(ref);state.log.push({type:'scrambleEnergyDiscard',side:owner,cardId:ref.cardId});continue;}
           const required=ref.cardId==='xy9-113'?'Water':ref.cardId==='xy8-151'?'Fire':ref.cardId==='xy3-103'?'Grass':['xy3-104','xy10-115'].includes(ref.cardId)?'Fighting':ref.cardId==='xy4-112'?'Psychic':ref.cardId==='xy5-143'?'Metal':ref.cardId==='xy5-144'?'Fairy':ref.cardId==='xy6-97'?'Dragon':null;
