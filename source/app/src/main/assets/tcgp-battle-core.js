@@ -1356,6 +1356,8 @@
   function liveSpecialEnergySupply(state,side,slot,ref){
     const next={};
     accumulateSpecialEnergy(state,side,slot,ref,effects.projectedBasicEnergy(state,side,slot,data.cardById),next,miraculousWindActive(state));
+    const transformed=effects.wholeEnergyType(state,side,slot,data.cardById);
+    if(transformed){const n=effects.totalEnergy(next);return n>0?{[transformed]:n}:{};}
     return Object.fromEntries(Object.entries(next).filter(([type])=>!type.startsWith('__')));
   }
   function effectiveEnergy(state,side,slot){const basic=effects.projectedBasicEnergy(state,side,slot,data.cardById),next={...basic},values=energyValues(state,side,slot,basic);for(const [type,n] of Object.entries(next))next[type]=Number(n||0)*Number(values[type]||1);const miracleWind=miraculousWindActive(state);
@@ -1378,32 +1380,15 @@
       pokemonOn(state.sides[side]).some(p=>p.cardId==='bw4-57'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))
       next.Psychic=Number(next.Psychic||0)+Number(basic.Psychic||0);
     for(const ref of slot?.specialEnergy||[])accumulateSpecialEnergy(state,side,slot,ref,basic,next,miracleWind);
-    if(effects.fossilDittoCopy(state,side,slot,data.cardById))return {Miracle:Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0)};
-    if(state.format==='classic'&&['hgss1-111','hgss1-112'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const n=Object.values(next).filter(Number.isFinite).reduce((x,y)=>x+Number(y||0),0);return {Fire:n};}
-    if(state.format==='classic'&&(slot?.cardId==='dp7-103'||slot?.cardId==='clc-3'&&!['sleep','confusion','paralysis'].some(k=>slot.conditions?.[k]))&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
-      const n=Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((total,[,v])=>total+Number(v||0),0);
-      return {Fire:n};
-    }
+    const transformed=effects.wholeEnergyType(state,side,slot,data.cardById);
+    if(transformed)return {[transformed]:effects.totalEnergy(next)};
     if(slot?.aquapolisIonCoatingUntil===state.turnNumber){next.Water=Number(next.Water||0)+Number(next.Lightning||0);delete next.Lightning;}
-    if(slot?.cardId==='ex12-21'&&(slot.stack||[]).some(id=>data.cardById(id)?.name==='Magby')&&
-       !effects.abilitiesSuppressed(state,side,slot,data.cardById)){
-      const n=Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((sum,[,v])=>sum+Number(v||0),0);
-      return {Fire:n};
-    }
-    if(slot?.cardId==='ex6-105'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const total=Object.entries(next).filter(([type])=>!type.startsWith('__')).reduce((n,[,amount])=>n+Number(amount||0),0);return {Fire:total};}
-    if(['ecard1-29','ecard1-66'].includes(slot?.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
-      return {Darkness:Object.values(next).reduce((n,x)=>n+Number(x||0),0)};
-    }
     if(state.format==='classic'&&activeStadium(state,slot)?.cardId==='ex11-94'&&data.cardById(slot?.cardId)?.deltaSpecies){
-      // Every Basic Energy attached to δ Pokémon provides its original type OR
-      // Metal (not both simultaneously). Preserve token identity in cost checks.
+      // Each Basic Energy retains its physical unit and its choice of type.
       next.__towerBasics={...basic};
     }
-    if(state.format==='classic'&&slot?.cardId==='bw3-79'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){const units=Object.entries(next).filter(([type])=>!type.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0);return {Darkness:units};}
-    if(slot?.cardId==='gym1-47'){const count=Object.values(next).reduce((n,x)=>n+Number(x||0),0);return {Grass:count};}if(state.format==='classic'&&slot?.cardId==='xy12-11'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)){
-      const n=Object.values(next).reduce((total,value)=>total+Number(value||0),0);
-      return {Fire:n};
-    }if(state.format==='classic'&&state.sides[side].sm8BlazingTurn===state.turnNumber)return {Fire:Object.entries(next).filter(([t])=>!t.startsWith('__')).reduce((n,[,v])=>n+Number(v||0),0)};const override=slot?.energyTypeOverride;if(override&&(override.expiresTurn==null||state.turnNumber<=override.expiresTurn)){const total=Object.values(next).reduce((a,b)=>a+Number(b||0),0);return {[override.type]:total};}return next;}
+    return next;
+  }
   function retreatBasicValues(state,side,slot,basic=slot?.energy||{}){
     const values=energyValues(state,side,slot,basic);
     if(state.format==='classic'&&Number(basic.Psychic)>0&&data.cardById(slot?.cardId)?.types?.includes('Psychic')&&pokemonOn(state.sides[side]).some(p=>p.cardId==='bw4-57'&&!effects.abilitiesSuppressed(state,side,p,data.cardById)))values.Psychic=Number(values.Psychic||1)+1;
