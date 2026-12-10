@@ -534,19 +534,44 @@
   }
   // Shared mixed-type physical payment search. Preview only attachment and
   // conversion changes; never mutate live cards, logs, RNG or discard piles.
+  // A Basic payment identifies the original unit as well as its live type.
+  // Equivalent unconverted cards stay fungible, preserving stable legacy keys.
+  function mixedConversionKey(unit){const r=unit.conversion;return r?JSON.stringify([r.sourceUid,r.from,r.to,r.turn]):null;}
+  function mixedBasicMatches(unit,pick){return unit.originalType===pick.originalType&&mixedConversionKey(unit)===(pick.conversionKey||null);}
   function classicMixedPayment(ctx,slot,anyType=false){
     const owner=energyOwner(ctx,slot);
-    const candidates=(t,state=ctx.state,p=slot)=>{if(!p)return [];const all=swsh7EnergyRefs(state,p,ctx.cardById,anyType?null:t),units=neoBasicUnits(state,p,ctx.cardById);return all.filter((r,i)=>r.uid||all.findIndex(q=>q.type===r.type)===i).map(r=>{if(r.uid)return r;const originalType=units.find(u=>u.type===r.type)?.originalType||r.type;return {...r,originalType,label:r.label+(originalType!==r.type?' (original '+originalType+')':'')};});};
+    const candidates=(t,state=ctx.state,p=slot)=>{
+      if(!p)return [];
+      const units=anyType?neoBasicUnits(state,p,ctx.cardById):liveTypedBasicUnits(state,p,ctx.cardById,t);
+      const seen=new Set(),basic=[];
+      for(const unit of units){
+        const type=anyType?unit.type:t,originalType=unit.originalType,conversionKey=mixedConversionKey(unit);
+        const key='basic:'+type+':0'+(originalType!==type||conversionKey?':'+JSON.stringify([originalType,conversionKey]):'');
+        if(seen.has(key))continue;seen.add(key);
+        basic.push({key,type,originalType,conversionKey,label:type+' Energy'+(originalType!==type?' (original '+originalType+')':conversionKey?' (converted unit)':'')});
+      }
+      return [...basic,...(p.specialEnergy||[]).filter(r=>anyType||attachedSpecialProvidesType(r,t,p,ctx.cardById,state)).map(r=>({key:'special:'+r.uid,uid:r.uid,label:ctx.cardById(r.cardId)?.name||'Special Energy'}))];
+    };
     const preview=(state,p,pick)=>{
       const nextSlot={...p,energy:{...p.energy},specialEnergy:[...(p.specialEnergy||[])]};
       const next={...state,sides:Object.fromEntries(Object.entries(state.sides).map(([side,b])=>[side,{...b,active:b.active===p?nextSlot:b.active,bench:b.bench.map(q=>q===p?nextSlot:q),neoEnergyConversions:(b.neoEnergyConversions||[]).map(r=>({...r}))}]))};
       if(pick.uid)nextSlot.specialEnergy=nextSlot.specialEnergy.filter(r=>r.uid!==pick.uid);
-      else if(!neoConsumeBasicUnit(next,nextSlot,neoBasicUnits(next,nextSlot,ctx.cardById).find(u=>u.type===pick.type)))return null;
+      else if(!neoConsumeBasicUnit(next,nextSlot,neoBasicUnits(next,nextSlot,ctx.cardById).find(u=>mixedBasicMatches(u,pick))))return null;
       return {state:next,slot:nextSlot};
     };
     const score=(needs,state,p,pick)=>{const next=preview(state,p,pick);return next?1+maximum(needs,next.state,next.slot):0;};
     const maximum=(needs,state,p)=>{if(!needs.length)return 0;let best=0;for(const [i,type] of needs.entries()){const rest=needs.filter((_,j)=>j!==i);for(const pick of candidates(type,state,p)){best=Math.max(best,score(rest,state,p,pick));if(best===needs.length)return best;}}return best;};
-    const pay=(pick,type)=>{if(!owner||!pick||!candidates(type).some(p=>p.key===pick.key))return false;if(pick.uid)return legacyDiscardSpecial(ctx,owner,slot,slot.specialEnergy.findIndex(r=>r.uid===pick.uid));return effectDiscardBasic(ctx,owner,slot,pick.type,1)>0;};
+    const pay=(pick,type)=>{
+      if(!owner||!pick||neoKeepBlocks(ctx,slot))return false;
+      const current=candidates(type).find(p=>p.key===pick.key);if(!current)return false;
+      if(current.uid){const i=slot.specialEnergy.findIndex(r=>r.uid===current.uid),ref=slot.specialEnergy[i];
+        if(ref?.cardId==='neo1-105'&&specialEnergyTextActive(ctx.state,ref,ctx.cardById,slot)){owner.hand.push(...slot.specialEnergy.splice(i,1));return true;}
+        return legacyDiscardSpecial(ctx,owner,slot,i);
+      }
+      const unit=neoBasicUnits(ctx.state,slot,ctx.cardById).find(u=>mixedBasicMatches(u,current));
+      if(!neoConsumeBasicUnit(ctx.state,slot,unit))return false;
+      snap99DiscardAttachedBasic(ctx.state,owner,slot,unit.originalType,1,ctx.cardById);return true;
+    };
     return {owner,candidates,preview,score,maximum,pay};
   }
   // Dragon Burst has two distinct printed contracts: EX Dragon includes
@@ -606,7 +631,7 @@
     if(!owner||maximum(types,ctx.state,slot)!==types.length)return [];
     const plans=new Map();
     function visit(needs,state,p,path){
-      if(!needs.length){const key=JSON.stringify(path.map(x=>x.pick.key).sort());if(!plans.has(key))plans.set(key,path);return;}
+      if(!needs.length){const key=JSON.stringify(path.map(({pick})=>pick.uid?pick.key:JSON.stringify([pick.originalType,pick.conversionKey])).sort());if(!plans.has(key))plans.set(key,path);return;}
       for(const [i,type] of needs.entries()){const rest=needs.filter((_,j)=>j!==i);for(const pick of candidates(type,state,p)){const next=preview(state,p,pick);if(next&&maximum(rest,next.state,next.slot)===rest.length)visit(rest,next.state,next.slot,[...path,{type,pick}]);}}
     }
     visit(types,ctx.state,slot,[]);return [...plans.values()].map(path=>({path,key:JSON.stringify(path.map(({type,pick})=>[type,pick.key])),label:'Discard '+path.map(({type,pick})=>pick.label+(pick.uid?' ['+(slot.specialEnergy.findIndex(r=>r.uid===pick.uid)+1)+']':'')+(anyType?'':' as '+type)).join(' + ')}));
@@ -691,7 +716,9 @@
         if(pay(unique[0],type))run(rest);return;
       }
     };
-    if(ctx.resolvingChoice&&e.mixedDiscard){const {type,rest,options}=e.mixedDiscard;const pick=options[Number(ctx.action?.choiceOption)];if(pay(pick,type))run(rest);else run([type,...rest]);return;}
+    if(ctx.resolvingChoice&&e.mixedDiscard){const {type,rest,options}=e.mixedDiscard;const pick=options[Number(ctx.action?.choiceOption)],needs=[type,...rest];
+      const current=candidates(type).find(p=>p.key===pick?.key);
+      if(current&&score(rest,ctx.state,slot,current)===maximum(needs,ctx.state,slot)&&pay(current,type))run(rest);else run(needs);return;}
     run(types);
   }
   // Moving an attached card is not a hand attachment. Official advanced rules
@@ -13549,7 +13576,7 @@
       const units=neoBasicUnits(ctx.state,a,ctx.cardById),basic={},specials=[],conversions=[];
       for(const {pick} of plan.path){
         if(pick.uid){const ref=a.specialEnergy.find(r=>r.uid===pick.uid);if(!ref)return;specials.push(ref);}
-        else {const i=units.findIndex(u=>u.type===pick.type);if(i<0)return;const [unit]=units.splice(i,1);basic[unit.originalType]=Number(basic[unit.originalType]||0)+1;if(unit.conversion)conversions.push(unit.conversion);}
+        else {const i=units.findIndex(u=>mixedBasicMatches(u,pick));if(i<0)return;const [unit]=units.splice(i,1);basic[unit.originalType]=Number(basic[unit.originalType]||0)+1;if(unit.conversion)conversions.push(unit.conversion);}
       }
       const before=Object.values(a.energy||{}).reduce((n,v)=>n+Number(v||0),0)+(a.specialEnergy||[]).length;
       const finished=snap99DiscardExactWithChoice(guarded,us,[{slot:a,basic,specials}],next);
