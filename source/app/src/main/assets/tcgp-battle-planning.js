@@ -1134,6 +1134,57 @@
     if(a.type==='promote')return 30+next.potential*0.55+next.damage*0.55+Math.min(150,next.hp)*0.2-next.exposure;
     return 20+(next.potential-before.potential)*0.55+(next.damage-before.damage)*0.5+Math.max(-20,Math.min(20,(next.hp-before.hp)*0.15))+before.exposure-next.exposure-paidCards*10;
   }
+  // Coordinate one currently legal manual Basic attachment with a separate,
+  // audited same-type Bench-only discard attachment. Do not presume a future
+  // draw, activation, or recipient that the current menu cannot support.
+  function coordinatedBasicOrder(state,actor,a,t,gain,legal,context){
+    const b=state.sides[actor];
+    if(gain<=0||!b.bench.length||!legal.length||!TYPES.includes(t))return 0;
+    const sameManual=x=>x.type===a.type&&(a.type==='attach'||x.cardId===a.cardId&&x.handIndex===a.handIndex);
+    const manualBench=new Set(legal.filter(x=>sameManual(x)&&x.target==='bench').map(x=>x.benchIndex));
+    if(!manualBench.size)return 0;
+    // Zone and physical hand attachments have independent allowances. If a
+    // second same-type manual source is already legal, do not claim scarcity.
+    if(legal.some(x=>x.target==='active'&&x.type!==a.type&&
+      (x.type==='attach'?b.energyType===t:x.type==='attachSpecial'&&data.cardById(x.cardId)?.basicEnergy&&(data.cardById(x.cardId).energyType||data.cardById(x.cardId).subtype)===t)))return 0;
+    if(!(Number(b.energyDiscard?.[t]||0)>0||b.discard.some(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===t;}))||
+      !effects.effectOperationAllowed({state,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))return 0;
+    const recipients=new Set();
+    for(const x of legal){
+      if(x.type!=='trainer'&&x.type!=='ability')continue;
+      const c=data.cardById(x.cardId);let e,index;
+      if(x.type==='trainer'){
+        e=c?.effect;index=x.effectBenchIndex??x.benchIndex;
+        if(c?.trainerType!=='Item'||x.swsh4Substitution||x.effectSelection||x.choiceLabel||e?.type!=='attachEnergyFromDiscard'||e.target!=='selfBench'||e.amount!==1||e.energyType!==t||
+          Object.keys(e).some(k=>!['type','target','amount','energyType','basicEnergy','filter'].includes(k))||e.filter?.subtype!==t||Object.keys(e.filter).length!==1||(x.effectTarget??x.target)!=='bench')continue;
+      }else{
+        const source=x.target==='active'?b.active:b.bench.find(p=>p.benchSlot===x.benchIndex);
+        if(!source||source.cardId!==c?.id||x.choiceLabel||source.snap99TransformCard||effects.isFossilDitto(source))continue;
+        e=c.abilities?.[x.abilityIndex]?.effect;
+        if(!resourceEngineAbilities(c).includes(e)||e.energyType!==t)continue;
+        if(e.type==='sm7Rule'){
+          for(const p of b.bench)if(manualBench.has(p.benchSlot))recipients.add(p);
+          continue;
+        }
+        if(e.target!=='selfBench'||x.effectTarget!=='bench')continue;
+        index=x.effectBenchIndex;
+      }
+      const p=b.bench.find(p=>p.benchSlot===index);
+      if(p&&manualBench.has(index)&&effects.matchesFilter(data.cardById(p.cardId),e.filter,p,context.board,data.cardById))recipients.add(p);
+    }
+    let best=0;
+    for(const p of recipients){
+      // Compare splitting the two sources with concentrating both on this
+      // reserve. Only credit useful first acceleration, and never claim
+      // that a second attachment on the reserve would be worthless.
+      const before=context.potential(actor,p),board=context.board,side=board.sides[actor];
+      const potential=n=>{const preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+n}},after={...board,sides:{...board.sides,[actor]:{...side,bench:side.bench.map(q=>q===p?preview:q)}}};return printedAttackPotential(after,actor,preview,true);};
+      const first=potential(1);if(first<=before)continue;
+      const second=Math.max(0,potential(2)-first);
+      best=Math.max(best,Math.min(35,first-before,Math.max(0,gain-second)));
+    }
+    return best;
+  }
   function tacticalOrderScore(state,actor,a,riskAware=false,legal=[],orderContext=()=>attachmentOrderContext(state)){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
@@ -1173,7 +1224,7 @@
         const counter=directPublicDamage(after,actor,preview,foe),enemyHp=Math.max(0,effects.maxHp(after,enemy,foe,data.cardById)-foe.damage);
         if(!enemyHp||counter<enemyHp)weight=0.5;
       }
-      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0);
+      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0)+(riskAware&&slot===b.active&&weight===2&&TYPES.includes(t)?coordinatedBasicOrder(state,actor,a,t,gain,legal,context):0);
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
@@ -1262,7 +1313,7 @@
       return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&['ability','trainer'].includes(a.type)?menu(actor()).actions:[],orderContext),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&['ability','trainer','attach','attachSpecial'].includes(a.type)?menu(actor()).actions:[],orderContext),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
