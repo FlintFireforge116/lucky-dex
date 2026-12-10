@@ -1222,6 +1222,63 @@
     }
     return best;
   }
+  // Fixed counter placement is not ordinary attack damage: no Weakness,
+  // Resistance or damage-only prevention. Use the shared protection queries
+  // and public board only; actual counters, KOs and Prize awards are simulated.
+  function fixedCounterEffect(e){
+    return e?.type==='placeDamageCounters'&&['opponentPokemon','opponentBench'].includes(e.target)&&
+      Number.isInteger(e.amount)&&e.amount>0&&e.amount%10===0&&Object.keys(e).every(k=>['type','target','amount'].includes(k));
+  }
+  function counterTargetOrder(state,actor,source,target,amount,kind,orderContext){
+    const foe=actor==='player'?'opponent':'player',b=state.sides[foe],context=orderContext(),board=context.board;
+    const hp=context.hp(foe,target);if(hp<=0)return 0;
+    const ctx={state:board,side:actor,foeSide:foe,attacker:source,defender:b.active,cardById:data.cardById,isAttack:kind==='attack',isAbility:kind==='ability'};
+    if(effects.counterPlacementBlocked(ctx,target)||effects.protectedFromEffects(target,ctx)||
+      ctx.isAttack&&(effects.attackEffectsPrevented(board,foe,target,source,data.cardById)||
+        target.attackGuard||Number(target.neoDestinyPreventEffectsUntil||0)>=board.turnNumber))return 0;
+    // Cap useful counters at remaining HP; favour actual Prize thresholds,
+    // then preparing a future KO. Never score an already lethal target twice.
+    let value=Math.min(120,hp,amount);
+    if(amount>=hp){
+      const prizes=Math.min(board.sides[actor].prizes.length,data.CLASSIC.prizeValue(data.cardById(target.cardId)));
+      value+=180+45*prizes+(printedMatchPoint(board,foe,target)?150:0);
+      // Only marginal value of the opposing audited engine; an identical
+      // usable backup may make this particular engine redundant.
+      if(resourceEngineAbilities(data.cardById(target.cardId)).length){
+        const side=board.sides[foe],after={...board,sides:{...board.sides,[foe]:{...side,active:side.active===target?null:side.active,bench:side.bench.filter(p=>p!==target)}}};
+        const before=publicResourceEngineValue(board,foe,b.hand.length,b.deck.length).total;
+        value+=Math.max(0,before-publicResourceEngineValue(after,foe,b.hand.length,b.deck.length).total);
+      }
+    }else if(hp<=2*amount)value+=15;
+    return value;
+  }
+  function counterAttackOrder(state,actor,a,source,attack,orderContext){
+    const e=attack?.effect,b=state.sides[actor],foe=state.sides[actor==='player'?'opponent':'player'];
+    if(!fixedCounterEffect(e)||source!==b.active||!source||source.cardId!==a.attackCardId||effects.isFossilDitto(source)||source.snap99TransformCard||
+      source.conditions?.confusion||source.attackGate?.expiresTurn>=state.turnNumber)return null;
+    const target=a.target==='opponentActive'&&e.target==='opponentPokemon'?foe.active:
+      a.target==='opponentBench'?foe.bench.find(p=>p.benchSlot===a.benchIndex):null;
+    if(!target)return null;
+    // Keep the previous printed Active damage ordering for compound roots.
+    return 1000+Math.min(500,Math.max(0,Number(attack.damage)||0))+counterTargetOrder(state,actor,source,target,e.amount,'attack',orderContext);
+  }
+  function counterChoiceOrder(state,actor,a,orderContext){
+    const q=state.pendingChoice,e=q?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player';
+    if(state.phase!=='effectChoice'||q?.kind!=='pokemon'||q.side!==actor||q.originSide!==actor||q.selectionSide!==foe||q.trainerRef||q.discardContinuation||q.afterEffects?.length)return null;
+    const source=[b.active,...b.bench].find(p=>p?.uid===q.sourceUid);
+    if(!source||effects.isFossilDitto(source)||source.snap99TransformCard)return null;
+    const multi=e?.type==='multiTargetDamage'&&e.countersOnly===true&&e.target==='opponentPokemon'&&Number.isInteger(e.amount)&&e.amount>0&&e.amount%10===0&&
+      Number.isInteger(e.count)&&e.count>0&&Number.isInteger(e.remaining)&&e.remaining>0&&e.remaining<=e.count&&Array.isArray(e.chosenUids)&&
+      Object.keys(e).every(k=>['type','target','amount','count','countersOnly','optionalFirst','remaining','chosenUids'].includes(k));
+    // The audited evolution Ability uses distinct recipients. Match its
+    // printed descriptor, rather than assigning a value to arbitrary choices.
+    if(!multi||!data.cardById(source.cardId)?.abilities?.some(x=>x.type==='triggered'&&x.event==='evolved'&&x.effect?.type==='multiTargetDamage'&&x.effect.countersOnly===true&&x.effect.target===e.target&&x.effect.amount===e.amount&&x.effect.count===e.count))return null;
+    if(a.choiceSkip)return q.optional?26:null;
+    const enemy=state.sides[foe],target=a.choiceTarget==='active'?enemy.active:a.choiceTarget==='bench'?enemy.bench.find(p=>p.benchSlot===a.choiceBenchIndex):null;
+    if(!target||target.cardId!==a.choiceCardId||!q.allowedUids?.includes(target.uid)||e.chosenUids.includes(target.uid))return null;
+    const kind=q.isAttack?'attack':q.isAbility||q.resume==='ability'?'ability':'other';
+    return 25+counterTargetOrder(state,actor,source,target,e.amount,kind,orderContext);
+  }
   function tacticalOrderScore(state,actor,a,riskAware=false,legal=[],orderContext=()=>attachmentOrderContext(state)){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
@@ -1229,6 +1286,7 @@
     if(a.type==='attack'){
       const source=a.sourceUid?[b.active,...b.bench].find(p=>p?.uid===a.sourceUid):b.active;
       const attack=data.cardById(a.attackCardId||a.cardId||source?.cardId)?.attacks?.[a.attackIndex];
+      if(riskAware){const counter=counterAttackOrder(state,actor,a,source,attack,orderContext);if(counter!==null)return counter;}
       const board=attack?.effect||riskAware?energyBoard(state):null;
       const raw=publicAttackDamage(board,actor,source,attack);
       if(riskAware&&source&&source===b.active&&!source.conditions?.confusion&&!(source.attackGate?.expiresTurn>=board.turnNumber)){const foe=actor==='player'?'opponent':'player',target=board.sides[foe].active;
@@ -1287,7 +1345,7 @@
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='effectChoice'&&riskAware)return counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
