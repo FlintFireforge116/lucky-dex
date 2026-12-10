@@ -2145,6 +2145,23 @@
     // forward, and a narrow but consequential tactical menu is not shortened.
     return {kind,ms:Math.min(maxMs,remaining,allowance)};
   }
+  // Optional late searches are reserved for real tactical alternatives, not
+  // repeated trivial setup or unsupported roots. The live menu is already
+  // public to the acting seat; this is only an admission policy, not legality.
+  function extraTacticalMenu(state,viewer,legal){
+    const roots=new Set();let tactical=false;
+    try{
+      for(const a of legal){
+        const key=shadowActionKey(a)||shadowActionKey(publicEnergyRoot(a,state,viewer));
+        if(!key)continue;
+        const equivalentCopy=a.cardId&&['attachSpecial','bench','evolve','trainer'].includes(a.type);
+        roots.add(equivalentCopy?JSON.stringify(JSON.parse(key).filter(([k])=>k!=='handIndex')):key);
+        if(['attack','retreat','evolve','trainer','ability','stadiumAction'].includes(a.type))tactical=true;
+        if(tactical&&roots.size>=2)return true;
+      }
+    }catch(_){/* Unsupported menu or board: do not unlock extra speculation. */}
+    return false;
+  }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
     keys(options,['strategicEvaluation','offlineBenchmark'],'tactical session options');
     if(options.offlineBenchmark!==undefined&&(options.offlineBenchmark!=='quick'||difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid offline benchmark profile');
@@ -2159,26 +2176,41 @@
     // Reduced-work ablation only: not representative of the default live Expert.
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
-    let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
+    let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0,turnSearchSelections=0;
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
       if(bound&&bound!==state)return null;if(!bound)bound=state;
-      if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;turnNodes=0;turnMs=0;}
+      if(turn!==state.turnNumber){turn=state.turnNumber;attempts=0;lastStamp=null;turnNodes=0;turnMs=0;turnSearchSelections=0;}
       const stamp=String(actionCount);if(lastStamp===stamp)return null;lastStamp=stamp;
-      if(attempts>=attemptCap){stats.capSkips++;return null;}
+      const extra=expert&&!quick&&attempts>=attemptCap;
+      if(attempts>=attemptCap){
+        if(!extra||attempts>=attemptCap+2){stats.capSkips++;return null;}
+        if(turnNodeCap-turnNodes<128||turnMsCap-turnMs<500){stats.budgetSkips++;stats.extraBudgetSkips++;return null;}
+        if(!turnSearchSelections||!extraTacticalMenu(state,viewer,legal)){stats.capSkips++;stats.extraPolicySkips++;return null;}
+      }
       if(expert&&(turnNodeCap-turnNodes<10||turnMsCap-turnMs<1)){stats.budgetSkips++;return null;}
-      if(attempts>0)stats.replans++;attempts++;stats.attempted++;const start=now();let reason='unsupported-observation';
+      if(attempts>0)stats.replans++;attempts++;stats.attempted++;if(extra)stats.extraAttempts++;const start=now();let reason='unsupported-observation';
       try{
         const o=trackedObservation(state,viewer);
         // A single classified live legal action needs no speculative search.
         if(expert&&legal.length===1&&shadowActionKey(legal[0])){stats.selected++;stats.forced++;stats.depthCounts[0]=(stats.depthCounts[0]||0)+1;return legal[0];}
         reason='unsupported-hypothesis';
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
-        const allocation=expert?(quick?{kind:'quick',ms:Math.min(config.maxMs,turnMsCap-turnMs)}:expertTimeAllocation(legal,turnMsCap-turnMs,attemptCap-attempts+1,config.maxMs)):null;
+        // Keep the original first three allocations exactly as before. A
+        // fourth mixed tactical menu can reserve at least 500ms for a fifth
+        // when both resources permit it; terminal and final menus get the
+        // remaining allowance, bounded by the normal per-search ceiling.
+        const remainingMs=turnMsCap-turnMs,remainingNodes=turnNodeCap-turnNodes;
+        const slots=extra?(attempts===attemptCap+1&&remainingMs>=1000&&remainingNodes>=256?2:1):attemptCap-attempts+1;
+        const allocation=expert?(quick?{kind:'quick',ms:Math.min(config.maxMs,remainingMs)}:expertTimeAllocation(legal,remainingMs,slots,config.maxMs)):null;
+        if(extra){
+          if(slots===2&&allocation.kind!=='terminal')allocation.ms=Math.min(allocation.ms,remainingMs-500);
+          allocation.kind='extra-'+allocation.kind;
+        }
         const liveConfig=expert?{...config,maxNodes:Math.min(config.maxNodes,turnNodeCap-turnNodes),maxMs:Math.floor(allocation.ms-(now()-start))}:config;
-        if(expert&&liveConfig.maxMs<1){reason='time-limit';}
+        if(expert&&liveConfig.maxMs<(extra?500:1)){reason='time-limit';}
         else {
           if(expert){stats.allocatedMs+=liveConfig.maxMs;stats.budgetAllocations[allocation.kind]=(stats.budgetAllocations[allocation.kind]||0)+1;}
           const r=yield {observation:o,deck,next,difficulty,config:liveConfig};
@@ -2186,7 +2218,7 @@
           for(const [k,n] of Object.entries(r.hypothesisFailures||{}))stats.hypothesisFailures[k]=(stats.hypothesisFailures[k]||0)+n;
           if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionCoverageRejections+=r.extensionCoverageRejections||0;stats.extensionExpanded+=r.extensionExpanded||0;stats.recoveryAttempts+=r.recoveryAttempts||0;stats.recoveryExpanded+=r.recoveryExpanded||0;if(r.timeCut)stats.timeCutSearches++;}
           const chosen=r.action?.effectSpecialEnergyUid!==undefined?null:mapLiveRoot(r.action,legal,state,viewer);
-          if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;if(expert&&r.checkpointSelection)stats.checkpointSelections++;return chosen;}
+          if(chosen){stats.selected++;turnSearchSelections++;if(extra)stats.extraSelections++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;if(expert&&r.checkpointSelection)stats.checkpointSelections++;return chosen;}
           if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
         }
       }catch(error){countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}
@@ -2205,7 +2237,7 @@
       }finally{inFlight=false;}
     }
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
-    return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs)}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
+    return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
   return Object.freeze({createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
