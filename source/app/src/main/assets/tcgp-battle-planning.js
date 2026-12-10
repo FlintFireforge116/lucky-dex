@@ -570,16 +570,17 @@
   // effects. Never execute attacks, inspect hidden zones or sample coins here.
   // Other effects (including sequences, costs and conditional choices) keep
   // the previous printed estimate; actual outcomes are resolved by simulation.
-  function publicAttackDamage(board,who,slot,attack,available){
+  function publicAttackDamage(board,who,slot,attack,available,auditedOnly=false){
     const base=Math.max(0,Number(attack?.damage)||0),e=attack?.effect;
-    if(!e||!slot||!Number.isFinite(e.amount))return base;
+    if(!e)return base;
+    if(!slot||!Number.isFinite(e.amount))return auditedOnly?null:base;
     const foe=who==='player'?'opponent':'player',own=board.sides[who],enemy=board.sides[foe],defender=enemy.active;
     const allowed=extra=>Object.keys(e).every(k=>['type','amount','mode',...extra].includes(k));
     const slots=b=>[b.active,...b.bench].filter(Boolean);let amount;
     if(e.type==='energyDamage'&&allowed(['source','all','allInPlay','energyType','energyTypes','extraAbove','maxCount','countCards','specialCardsOnly','basicOnly','countProvidedType'])){
       const list=e.allInPlay?[...slots(own),...slots(enemy)]:e.source==='both'?[slot,defender].filter(Boolean):e.all?slots(e.source==='opponent'?enemy:own):[e.source==='opponent'?defender:slot].filter(Boolean);
       // Ditto's copied Energy semantics are deliberately left to the resolver.
-      if(e.energyType&&effects.isFossilDitto(slot))return base;
+      if(e.energyType&&effects.isFossilDitto(slot))return auditedOnly?null:base;
       const count=p=>{if(e.specialCardsOnly)return (p.specialEnergy||[]).length;if(e.countCards)return effects.totalEnergy(p.energy||{})+(p.specialEnergy||[]).length;
         const side=slots(own).includes(p)?who:foe,pool=e.basicOnly?p.energy||{}:p===slot&&available?available:core.effectiveEnergy(board,side,p);
         return e.energyType?Number(pool[e.energyType]||0)+(e.countProvidedType?Number(pool.Miracle||0)+Number(pool.Rainbow||0)+(pool.__sm5UnitCards||[]).filter(types=>types.includes(e.energyType)).length:0):Array.isArray(e.energyTypes)?e.energyTypes.reduce((n,t)=>n+Number(pool[t]||0),0):effects.totalEnergy(pool);};
@@ -590,7 +591,7 @@
     }else if(e.type==='damageFromDamage'&&allowed(['source','all','benchOnly'])){
       const b=e.source==='self'?own:enemy;amount=(e.all?(e.benchOnly?b.bench:slots(b)).reduce((n,p)=>n+Number(p?.damage||0),0):Number((e.source==='self'?slot:defender)?.damage||0))*e.amount;
     }else if(e.type==='statusDamage'&&allowed(['status']))amount=defender?.conditions?.[e.status]?e.amount:0;
-    else return base;
+    else return auditedOnly?null:base;
     return Math.max(0,e.mode==='replace'?amount:base+amount);
   }
   function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
@@ -613,7 +614,9 @@
         const board=o.sides[who],enemy=o.sides[foe],active=board.active;
         info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
         info.base.boardSecurity=active&&!board.bench.length?-12:0;
-        const threatened=active&&info.active.hp>0&&opposing.active.damage>0&&directPrintedDamage(publicBoard,foe,enemy.active,active)>=info.active.hp;
+        const threat=active&&opposing.active.damage>0?directPublicDamage(publicBoard,foe,enemy.active,active):0;
+        const hp=threat>0?Math.max(0,effects.maxHp(publicBoard,who,active,data.cardById)-active.damage):0;
+        const threatened=hp>0&&threat>=hp;
         // Printed prize value is only an estimate; modifiers and prevention
         // are resolved by the engine in simulated actions. Cap by prizes left.
         const prizeRisk=threatened?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
@@ -650,21 +653,38 @@
     }
     return best;
   }
-  // A conservative ordering hint, not a prediction of the next legal attack.
-  // Only already-powered ordinary printed attacks without effects are used.
-  // Never read hand, deck, Zone tail, RNG or any actual hidden opponent data.
-  function directPrintedDamage(board,who,slot,defender){
-    if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion)return 0;
-    const c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);if(!c||!d)return 0;
+  // Bounded public matchup hint. Full damage/guard resolvers may roll coins;
+  // never invoke them here. Unknown effect roots are excluded from KO hints.
+  function publicMatchupDamage(board,who,slot,defender,attack,available){
+    if(!slot||!defender||!attack)return null;
+    const raw=publicAttackDamage(board,who,slot,attack,available,true);
+    if(raw===null)return null;if(!raw)return 0;
+    const foe=who==='player'?'opponent':'player',c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);
+    if(!c||!d)return null;
+    let n=raw+effects.modifierAmount(board,who,slot,'attackDamage',data.cardById)+effects.modifierAmount(board,who,slot,'attackDamageAllTargets',data.cardById);
+    n=effects.outgoingAttackDamage(board,who,slot,foe,n,data.cardById);
+    if(n<=0)return 0;
+    const types=effects.effectiveTypes(board,who,slot,data.cardById),tools=effects.activeToolsOf(board,defender,data.cardById),stadium=board.stadium?.cardId;
+    const noWeakness=tools.some(r=>['xy5-142','xy5-164','sm3-126'].includes(r.cardId));
+    if(!noWeakness&&types.includes(defender.weaknessOverride??d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))n*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))n+=Number(v.slice(1));}
+    if(!['ex5-91','xy2-91','hgss3-76'].includes(stadium)&&types.includes(defender.resistanceOverride??d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))n-=Math.abs(Number(d.resistanceValue));
+    if(n<=0)return 0;
+    const reduced=Math.max(0,n-effects.modifierAmount(board,foe,defender,'damageReduction',data.cardById,slot));
+    const g=defender.attackGuard;
+    if(g&&board.turnNumber<=g.expiresTurn&&['preventDamage','preventAll','preventEx',undefined].includes(g.kind)&&!g.attackerFilter&&!g.attackerStatus&&
+       (g.kind!=='preventEx'||c.pokemonEX||c.pokemonEx||c.isEx)&&
+       (g.maxDamage==null||n<=g.maxDamage)&&(g.minDamage==null||reduced>=g.minDamage))return 0;
+    return reduced;
+  }
+  function directPublicDamage(board,who,slot,defender){
+    if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion||slot.attackGate?.expiresTurn>=board.turnNumber)return 0;
+    const c=data.cardById(slot.cardId);if(!c)return 0;
+    if((c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return 0;
     const available=core.effectiveEnergy(board,who,slot);let best=0;
     for(const a of c.attacks||[]){
-      if(a.effect||a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
+      if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||'')||effects.isLocked(board,slot,'attack',a.name))continue;
       const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
-      let damage=Math.max(0,Number(a.damage)||0);if(!damage)continue;
-      const types=c.types||[c.subtype];
-      if(types.includes(d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))damage*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))damage+=Number(v.slice(1));}
-      if(types.includes(d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))damage-=Math.abs(Number(d.resistanceValue));
-      best=Math.max(best,damage);
+      best=Math.max(best,publicMatchupDamage(board,who,slot,defender,a,available)||0);
     }
     return best;
   }
@@ -676,7 +696,13 @@
     if(a.type==='attack'){
       const source=a.sourceUid?[b.active,...b.bench].find(p=>p?.uid===a.sourceUid):b.active;
       const attack=data.cardById(a.attackCardId||a.cardId||source?.cardId)?.attacks?.[a.attackIndex];
-      return 1000+Math.min(500,publicAttackDamage(attack?.effect?energyBoard(state):null,actor,source,attack));
+      const board=attack?.effect||riskAware?energyBoard(state):null;
+      const raw=publicAttackDamage(board,actor,source,attack);
+      if(riskAware&&source&&source===b.active&&!source.conditions?.confusion&&!(source.attackGate?.expiresTurn>=board.turnNumber)){const foe=actor==='player'?'opponent':'player',target=board.sides[foe].active;
+        const damage=publicMatchupDamage(board,actor,source,target,attack);
+        if(damage!==null){const hp=target?Math.max(0,effects.maxHp(board,foe,target,data.cardById)-target.damage):0;
+          return 1000+Math.min(500,damage)+(hp>0&&damage>=hp?250:0);}}
+      return 1000+Math.min(500,raw);
     }
     if(a.type==='attach'||a.type==='attachSpecial'){
       const c=a.type==='attachSpecial'?data.cardById(a.cardId):null;
@@ -690,15 +716,15 @@
       else preview.specialEnergy.push({uid:'planning-preview-energy',cardId:c.id});
       if(slot===b.active)old.active=preview;else old.bench=old.bench.map(p=>p===slot?preview:p);
       const gain=printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,slot);
-      const hp=remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
+      const hp=riskAware?Math.max(0,effects.maxHp(board,actor,slot,data.cardById)-slot.damage):remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
       const foe=state.sides[actor==='player'?'opponent':'player']?.active;
       // Preserve immediate counter-KOs and last-Pokémon survival priorities.
       // A vulnerable Active with a backup receives a modest ordering discount,
       // not a ban; effects, modifiers, future attachments and switches may
       // change the actual result, which remains evaluated by the engine.
       const enemy=actor==='player'?'opponent':'player';
-      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&directPrintedDamage(board,enemy,foe,slot)>=hp){
-        const counter=directPrintedDamage(after,actor,preview,foe),enemyHp=remainingPrintedHp(foe);
+      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&directPublicDamage(board,enemy,foe,slot)>=hp){
+        const counter=directPublicDamage(after,actor,preview,foe),enemyHp=Math.max(0,effects.maxHp(after,enemy,foe,data.cardById)-foe.damage);
         if(!enemyHp||counter<enemyHp)weight=0.5;
       }
       return 10+Math.max(0,gain)*weight+Math.min(5,hp/40);
