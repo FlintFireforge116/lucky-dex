@@ -614,6 +614,12 @@
         const board=o.sides[who],enemy=o.sides[foe],active=board.active;
         info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
         info.base.boardSecurity=active&&!board.bench.length?-12:0;
+        // Low hand count matters more when neither the Active nor a reserve
+        // has a payable printed attack. Use already-computed public readiness,
+        // not sampled hand contents, future draws or actual attack legality.
+        const stalled=active&&info.active.readiness<1&&info.bench.every(p=>p.readiness<1);
+        const shortage=board.deckCount===0?3:Math.max(0,3-board.handCount);
+        info.base.resourceStarvation=stalled&&shortage>0?-5*shortage:0;
         const threat=active&&opposing.active.damage>0?directPublicDamage(publicBoard,foe,enemy.active,active):0;
         const hp=active?Math.max(0,effects.maxHp(publicBoard,who,active,data.cardById)-active.damage):0;
         const threatened=hp>0&&threat>=hp;
@@ -817,6 +823,18 @@
       ability=printed[a.abilityIndex];if(ability?.type!=='activated'||ability.oncePerTurn===false||ability.vstarPower)return null;
       e=ability.effect;
     }else return null;
+    // The exact unconditional discard-entire-hand / self-draw sequence
+    // can be a safe refill when the Trainer is literally the last card.
+    // Do not promote it if any other card would be lost, if an attack is
+    // available, or if it would leave no card for the next turn's draw.
+    if(spent&&e?.type==='sequence'&&Object.keys(e).every(k=>['type','effects'].includes(k))&&e.effects?.length===2){
+      const [discard,draw]=e.effects;
+      if(discard?.type==='discardHand'&&discard.side==='self'&&discard.amount===999&&Object.keys(discard).every(k=>['type','side','amount'].includes(k))&&
+        draw?.type==='draw'&&draw.side==='self'&&Number.isInteger(draw.amount)&&draw.amount>0&&Object.keys(draw).every(k=>['type','side','amount'].includes(k))){
+        const gain=Math.min(draw.amount,b.handLimit??Infinity,b.deck.length);
+        if(b.hand.length===1&&gain>=3&&gain<b.deck.length&&!legal.some(x=>x.type==='attack'))return 86+Math.min(24,gain*4);
+      }
+    }
     if(!e||!['draw','drawToHandSize'].includes(e.type))return null;
     const allowed=e.type==='draw'?['type','side','amount','fromBottom']:['type','size','fieldFilter'];
     if(Object.keys(e).some(k=>!allowed.includes(k)))return null;
@@ -1104,7 +1122,7 @@
       return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&a.type==='ability'?menu(actor()).actions:[],orderContext),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&['ability','trainer'].includes(a.type)?menu(actor()).actions:[],orderContext),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
