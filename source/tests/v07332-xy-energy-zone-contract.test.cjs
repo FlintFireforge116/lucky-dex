@@ -65,7 +65,12 @@ test('Energy Salon can select three distinct Zone types including Fairy, never d
  let q=x.start('energySalon');assert.equal(q.options.length,4); // three types + Done
  q=x.choose(0);assert.equal(p.hand.length,1);assert.equal(q.options.some(o=>o.startsWith('Take Fire')),false);
  q=x.choose(0);assert.equal(p.hand.length,2);assert.deepEqual(p.energySupply,['Fire','Fairy']);
- q=x.choose(0);assert.equal(p.hand.length,3);assert.equal(p.hand[2].cardId,'xy1-140');
+ q=x.choose(0);assert.equal(p.hand.length,3);
+ // A generated Basic Energy need not use the XY Base printing. Verify the real
+ // integrated catalogue, not sourceCards, which can mask a missing card ID.
+ const fairy=battleData.cardById(p.hand[2].cardId);
+ assert.ok(fairy?.basicEnergy,'Energy Salon must return a real Basic Energy: '+p.hand[2].cardId);
+ assert.equal(fairy.energyType||fairy.subtype,'Fairy');assert.ok(p.hand[2].zoneGenerated);
  assert.equal(x.pending(),null);assert.deepEqual(p.energySupply,['Fire']);
 });
 test('Flame Charge and Energy Glide attach from Zone and consume actual ordered entries',()=>{
