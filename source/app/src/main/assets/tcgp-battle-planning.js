@@ -1245,7 +1245,7 @@
     let state=initial,steps=initialSteps,memo=initialMemo||{};
     function actor(){if(state.phase==='finished')return null;return state.phase==='effectChoice'?state.choiceSide:state.phase==='promote'?(state.promotionSide||state.activeSide):state.activeSide;}
     function menu(side){
-      if(!memo.menu){const normalized=clone(state);memo.menu={state:normalized,actions:core.legalActions(normalized,side)};}
+      if(!memo.menu){const normalized=clone(state);memo.menu={state:normalized,actions:core.legalActions(normalized,side,true)};}
       return memo.menu;
     }
     function options(){const side=actor();return side?clone(menu(side).actions):[];}
@@ -1276,7 +1276,7 @@
           if(!Number.isInteger(index)||index<0||index>=normalized.actions.length)fail('invalid legal action index');
           // Clone the selected action with its normalized state in ONE graph,
           // retaining aliases to state while avoiding all unused menu entries.
-          try{const detached=structuredClone({state:normalized.state,action:normalized.actions[index]});next=detached.state;action=detached.action;}catch(_){/* fall through to reconciliation */}
+          try{const detached=structuredClone({state:normalized.state,action:normalized.actions[index]});next=detached.state;action=detached.action;core.prepareSimulationAction?.(next,side,action,normalized.actions,index);}catch(_){/* fall through to reconciliation */}
         }
       }
       if(!next){next=clone(state);const actions=core.legalActions(next,side);if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');action=actions[index];}

@@ -1914,14 +1914,52 @@
     const foe=side==='player'?'opponent':'player';
     beginEffectChoice(state,side,state.sides[side].active,{kind:'option',side:'self',special:'snap99DuelPair',pairs,options:pairs.map(d=>{const a=findSlotByUid(state,side,d.uids[side]),b=findSlotByUid(state,foe,d.uids[foe]);return data.cardById(a.cardId).name+' (Bench '+(Number(a.benchSlot)+1)+') vs '+data.cardById(b.cardId).name+' (Bench '+(Number(b.benchSlot)+1)+')';}),prompt:'Fighting Magmar — choose two Benched Pokémon'});return true;
   }
-  function legalActions(state, side){
-    if(state?.snap99Duel&&!state.snap99DuelProjected){const sim=cloneState(state);snap99DuelProject(sim);return legalActionsRaw(sim,side);}
-    const actions=legalActionsRaw(state,side);
+  // A prepared menu is useful only on an exact, unchanged, ordinary Classic
+  // simulation snapshot. Never put a bypass flag on the action or battle state.
+  const simulationMenus=new WeakMap(),simulationActions=new WeakMap();
+  const simulationActionTypes=new Set(['bench','evolve','attach','attachSpecial','trainer','ability','retreat','stadiumAction','endTurn']);
+  function sameSimulationGraph(a,b){
+    try{return compareSimulationGraph(a,b,new WeakMap(),new WeakMap());}catch(_){return false;}
+  }
+  function compareSimulationGraph(a,b,seenA,seenB){
+    if(a===null||b===null||typeof a!=='object'||typeof b!=='object')return Object.is(a,b);
+    if(seenA.has(a)||seenB.has(b))return seenA.get(a)===b&&seenB.get(b)===a;
+    const proto=Object.getPrototypeOf(a);if(proto!==Object.getPrototypeOf(b)||(proto!==Object.prototype&&proto!==Array.prototype))return false;
+    if(Array.isArray(a)&&a.length!==b.length)return false;
+    const ak=Reflect.ownKeys(a),bk=Reflect.ownKeys(b);if(ak.length!==bk.length)return false;
+    seenA.set(a,b);seenB.set(b,a);
+    for(let i=0;i<ak.length;i++){
+      const key=ak[i];if(typeof key!=='string'||key!==bk[i])return false;
+      const property=Object.getOwnPropertyDescriptor(a,key);
+      if(!property||!('value' in property)||(!property.enumerable&&!(Array.isArray(a)&&key==='length'))||!compareSimulationGraph(property.value,b[key],seenA,seenB))return false;
+    }
+    return true;
+  }
+  function plainSimulationAction(action){return simulationActionTypes.has(action?.type)&&Object.values(action).every(v=>v==null||['string','number','boolean'].includes(typeof v));}
+  function prepareSimulationAction(state,side,action,menu,index){
+    simulationActions.delete(state);
+    const prepared=simulationMenus.get(menu),entry=prepared?.entries[index];
+    if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==side||knowledgeObservers.has(state)||snap99EvaluationStates.has(state)||!Number.isInteger(index)||!prepared||prepared.side!==side||!entry||!plainSimulationAction(action)||!sameSimulationGraph(action,entry))return false;
+    simulationActions.set(state,{side,action,entry,snapshot:prepared.snapshot});return true;
+  }
+  function filterLegalActions(state,side,actions){
     const foeSide=side==='player'?'opponent':'player',ss=state.sides[side];
     if(state.format==='classic'&&state.phase==='battle'&&!ss.hand.length&&!(state.pl1InvisibleTentaclesResolved?.side===side&&state.pl1InvisibleTentaclesResolved?.turn===state.turnNumber)&&pokemonOn(state.sides[foeSide]).some(p=>abilitiesFor(data.cardById(p.cardId),p,state).some(a=>a.effect?.rule==='dpp:invisibleTentacles')&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById)))return actions.filter(a=>a.type!=='attack');
     return actions;
   }
-  function legalActionsRaw(state, side){
+  function legalActions(state, side,prepareSimulation=false){
+    if(state?.snap99Duel&&!state.snap99DuelProjected){const sim=cloneState(state);snap99DuelProject(sim);return legalActionsRaw(sim,side);}
+    const capture=prepareSimulation===true&&typeof structuredClone==='function'?{}:null;
+    const actions=filterLegalActions(state,side,legalActionsRaw(state,side,capture));
+    // Enumeration has historical bookkeeping side effects. Reuse only menus
+    // proved to have left the already reconciled snapshot exactly unchanged.
+    if(capture?.snapshot&&actions.length<=128&&sameSimulationGraph(state,capture.snapshot)){
+      const entries=actions.map(a=>plainSimulationAction(a)&&actions.find(item=>actionMatches(item,a))===a?{...a}:null);
+      if(entries.some(Boolean))simulationMenus.set(actions,{side,snapshot:capture.snapshot,entries});
+    }
+    return actions;
+  }
+  function reconcileLegalActionState(state){
     if(state?.format==='classic')reconcileSkyField(state);
     if(state?.format==='classic')for(const who of ['player','opponent']){
       const foeSide=who==='player'?'opponent':'player',foe=state.sides[foeSide],board=state.sides[who];
@@ -1932,10 +1970,21 @@
     effects.applyContinuousRules?.(state,data.cardById);
     if(state?.format==='classic')effects.florio114PrismCleanup?.(state);
     if(state?.format==='classic')ex9MiloticScaleCleanup(state);
-    if (!state) return [];
-    if(state.phase==='battle'&&reconcileSkyField(state))return effectChoiceActions(state,side);
-    if(state.lentalDamOverflow&&state.phase==='battle'&&checkNarrowGymOverflow(state))return effectChoiceActions(state,side);
-    if(state.phase==='battle'&&swsh7ToolOverflow(state,null,null))return effectChoiceActions(state,side);
+    if (!state) return false;
+    if(state.phase==='battle'&&reconcileSkyField(state))return true;
+    if(state.lentalDamOverflow&&state.phase==='battle'&&checkNarrowGymOverflow(state))return true;
+    if(state.phase==='battle'&&swsh7ToolOverflow(state,null,null))return true;
+    return false;
+  }
+  function legalActionsRaw(state,side,capture=null){
+    if(reconcileLegalActionState(state))return effectChoiceActions(state,side);
+    if(capture&&state?.format==='classic'&&state.phase==='battle'&&state.activeSide===side&&!state.snap99Duel&&!state.snap99DuelProjected&&!knowledgeObservers.has(state)&&!snap99EvaluationStates.has(state)){
+      try{capture.snapshot=structuredClone(state);}catch(_){/* older runtime or unsupported snapshot */}
+    }
+    return enumerateLegalActions(state,side);
+  }
+  function enumerateLegalActions(state,side){
+    if(!state)return [];
     if (state.phase === 'setup') return setupActions(state,side);
     if (state.phase === 'effectChoice') return effectChoiceActions(state,side);
     if (state.phase === 'promote') {
@@ -4483,8 +4532,15 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
     if (state.phase === 'effectChoice' && state.choiceSide !== side) throw new Error(`It is not ${side}'s choice.`);
     if (state.phase === 'setup' && state.setupSide !== side) throw new Error(`It is not ${side}'s setup.`);
     if (state.phase === 'promote' && state.promotionSide !== side) throw new Error(`It is not ${side}'s promotion.`);
-    const legal = legalActions(state,side);
-    const matched = legal.find(item => actionMatches(item,action));
+    const prepared=simulationActions.get(state);simulationActions.delete(state);
+    let matched;
+    if(prepared&&prepared.side===side&&prepared.action===action&&state.format==='classic'&&state.phase==='battle'&&!state.snap99Duel&&!state.snap99DuelProjected&&!manualRetreat&&!knowledgeObservers.has(state)&&!snap99EvaluationStates.has(state)&&sameSimulationGraph(action,prepared.entry)){
+      // Reconciliation remains mandatory and can open a new choice. Fall back
+      // to full enumeration if *anything* changed, without reconciling twice.
+      const forced=reconcileLegalActionState(state);
+      if(!forced&&sameSimulationGraph(state,prepared.snapshot))matched=action;
+      else matched=filterLegalActions(state,side,forced?effectChoiceActions(state,side):enumerateLegalActions(state,side)).find(item=>actionMatches(item,action));
+    }else matched=legalActions(state,side).find(item=>actionMatches(item,action));
     if (!matched){
       if(action?.type==='attachSpecial'&&state.format==='classic'&&state.sides[side].handEnergyUsed&&Number(state.sides[side].sm1UnlimitedHandEnergyTurn)!==Number(state.turnNumber))throw new Error('Only one Energy card may be attached from hand each turn.');
       if (action?.type === 'attach' && state.sides[side].energyUsed) throw new Error('Energy Zone can only be attached once per turn.');
@@ -6290,6 +6346,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(state.snap99Duel&&!state.snap99DuelProjected)snap99DuelProject(state);
       try{const result=applyActionInner(state,side,action);ok=true;return result;}finally{if(state.snap99DuelProjected)snap99DuelRestore(state,state.phase==='finished');}
     }finally{
+      simulationActions.delete(state);
       // A diagnostic observer must never interrupt a real action. On adapter
       // failure detach it rather than allowing questionable memory to persist.
       if(journal)try{finishKnowledgeAction(state,journal,ok);}catch(_){knowledgeObservers.delete(state);}
@@ -6438,5 +6495,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {classicItemPlayLocked,watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {classicItemPlayLocked,watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,prepareSimulationAction,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });
