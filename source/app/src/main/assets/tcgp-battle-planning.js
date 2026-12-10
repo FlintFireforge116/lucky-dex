@@ -1262,6 +1262,39 @@
     // Keep the previous printed Active damage ordering for compound roots.
     return 1000+Math.min(500,Math.max(0,Number(attack.damage)||0))+counterTargetOrder(state,actor,source,target,e.amount,'attack',orderContext);
   }
+  // Fixed ordinary Bench damage is separate from counter placement. Only
+  // audited simple roots are ranked; all other attacks retain prior ordering.
+  function benchDamageAttackOrder(state,actor,a,source,attack,orderContext){
+    const e=attack?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player',enemy=state.sides[foe];
+    if(e?.type!=='benchDamage'||e.side!=='opponent'||!Number.isInteger(e.amount)||e.amount<=0||
+      Object.keys(e).some(k=>!['type','side','amount','all'].includes(k))||!source||source!==b.active||source.cardId!==a.attackCardId||
+      effects.isFossilDitto(source)||source.snap99TransformCard||source.conditions?.confusion||source.attackGate?.expiresTurn>=state.turnNumber)return null;
+    const targets=e.all?enemy.bench:a.target==='opponentBench'?enemy.bench.filter(p=>p.benchSlot===a.benchIndex):[];
+    if(!targets.length)return null;
+    const context=orderContext(),board=context.board,ctx={state:board,side:actor,foeSide:foe,attacker:source,defender:enemy.active,cardById:data.cardById,isAttack:true};
+    // The main Active hit can suppress secondary effects. Be conservative
+    // about guards; don't promise a secondary KO from an uncertain root.
+    if(enemy.active&&(enemy.active.attackGuard||effects.attackEffectsPrevented(board,foe,enemy.active,source,data.cardById)))return null;
+    let value=0,prizes=0;const knocked=[];
+    for(const target of targets){
+      const hp=context.hp(foe,target);if(hp<=0)continue;
+      const n=effects.fixedBenchDamagePreview(e,ctx,target);if(!(n>0))continue;
+      value+=Math.min(120,hp,n);
+      if(n>=hp){knocked.push(target);prizes+=data.CLASSIC.prizeValue(data.cardById(target.cardId));}
+      else if(hp<=2*n)value+=15;
+    }
+    if(knocked.length){
+      const remaining=b.prizes.length;
+      value+=180*Math.min(3,knocked.length)+45*Math.min(remaining,prizes)+(remaining>0&&prizes>=remaining?150:0);
+      // Evaluate removal jointly, so two identical engines knocked out at
+      // once are not each treated as having a surviving redundant copy.
+      if(knocked.some(p=>resourceEngineAbilities(data.cardById(p.cardId)).length)){
+        const side=board.sides[foe],after={...board,sides:{...board.sides,[foe]:{...side,bench:side.bench.filter(p=>!knocked.includes(p))}}};
+        value+=Math.max(0,publicResourceEngineValue(board,foe,enemy.hand.length,enemy.deck.length).total-publicResourceEngineValue(after,foe,enemy.hand.length,enemy.deck.length).total);
+      }
+    }
+    return 1000+Math.min(500,Math.max(0,Number(attack.damage)||0))+Math.min(850,value);
+  }
   function counterChoiceOrder(state,actor,a,orderContext){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player';
     if(state.phase!=='effectChoice'||q?.kind!=='pokemon'||q.side!==actor||q.originSide!==actor||q.selectionSide!==foe||q.trainerRef||q.discardContinuation||q.afterEffects?.length)return null;
@@ -1287,6 +1320,7 @@
       const source=a.sourceUid?[b.active,...b.bench].find(p=>p?.uid===a.sourceUid):b.active;
       const attack=data.cardById(a.attackCardId||a.cardId||source?.cardId)?.attacks?.[a.attackIndex];
       if(riskAware){const counter=counterAttackOrder(state,actor,a,source,attack,orderContext);if(counter!==null)return counter;}
+      if(riskAware){const spread=benchDamageAttackOrder(state,actor,a,source,attack,orderContext);if(spread!==null)return spread;}
       const board=attack?.effect||riskAware?energyBoard(state):null;
       const raw=publicAttackDamage(board,actor,source,attack);
       if(riskAware&&source&&source===b.active&&!source.conditions?.confusion&&!(source.attackGate?.expiresTurn>=board.turnNumber)){const foe=actor==='player'?'opponent':'player',target=board.sides[foe].active;
