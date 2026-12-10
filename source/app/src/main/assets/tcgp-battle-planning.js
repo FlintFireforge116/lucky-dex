@@ -1465,6 +1465,13 @@
         const future=extend(c.tree,1,Math.floor((extra-stats.expanded)/(retainedRoots.length-i)));
         if(future)upgraded.push(reportLine(c.action,c.ownMean,c.steps,future));
       }
+      // Do not silently compare a surviving subset of the four-turn roots.
+      // Use exact sampled action identity, not action type or array length.
+      // Terminal and promotion-boundary lines still use the existing leaf rules.
+      if(openingCoverage&&riskAware){
+        const covered=new Set(upgraded.map(c=>key(c.action)));
+        stats.extensionMissingRoots=base.candidates.filter(c=>!covered.has(key(c.action))).length;
+      }
       return report(upgraded,5);
     };}
     return base;
@@ -1498,7 +1505,14 @@
     const attempts=[];let expanded=0,chosen=null,selectedReducedBreadth=false;const retained={};
     function record(r,n,incremental=false,allocatedMs=null,reducedBreadth=false){expanded+=r.stats.expanded;
       attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{}),...(openingCoverage?{comparedRoots:r.candidates.length,...(r.stats.openingCompletedRoots!==undefined?{completedRoots:r.stats.openingCompletedRoots,openingQuotaCuts:r.stats.openingQuotaCuts,openingDiversitySwaps:r.stats.openingDiversitySwaps}:{})}:{})});
-      if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns)){chosen=r;selectedReducedBreadth=reducedBreadth;}
+      // A fifth turn is useful only if the earlier comparison survives.
+      // Keep the complete four-turn report intact; never mix horizon scores.
+      const coverageRejected=incremental&&!!chosen&&!!r.best&&r.stats.extensionMissingRoots>0;
+      if(incremental&&r.stats.extensionMissingRoots!==undefined){
+        attempts[attempts.length-1].missingRoots=r.stats.extensionMissingRoots;
+        attempts[attempts.length-1].coverageRejected=coverageRejected;
+      }
+      if(!coverageRejected&&r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns)){chosen=r;selectedReducedBreadth=reducedBreadth;}
     }
     function run(horizon,n,limit=Infinity,retain=null,reducedBreadth=false){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
       const r=planAlternatingTurns(o,worlds,{...options,...(reducedBreadth?{beamWidth:1,maxLines:1}:{}),maxNodes:n,maxMs:left},horizon,retain,prepared);record(r,n,false,left,reducedBreadth);}
@@ -1682,7 +1696,7 @@
       const upgrades=expert?r.diagnostics.attempts.filter(a=>a.incremental):[];
       const recovery=expert?r.diagnostics.attempts.filter(a=>a.reducedBreadth):[];
       // Serialize only whitelisted root selectors (including no synthetic UIDs).
-      return {reason:uncontestedPass?'uncontested-pass':r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!uncontestedPass&&!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,timeCut:expert&&r.diagnostics.timeCut};
+      return {reason:uncontestedPass?'uncontested-pass':r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!uncontestedPass&&!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionCoverageRejections:upgrades.filter(a=>a.coverageRejected).length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,timeCut:expert&&r.diagnostics.timeCut};
     }catch(error){const diag={hypothesisFailures:{}};countHypothesisFailure(diag,reason,error);return {reason,expanded:0,hypothesisFailures:diag.hypothesisFailures};}
   }
   // Dedicated worker transport. The main-page API cannot reissue arbitrary
@@ -1737,7 +1751,7 @@
     const quick=options.offlineBenchmark==='quick';if(quick)config.maxNodes=128;
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,timeCutSearches:0,hypothesisFailures:{},unmappedTypes:{}};
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,timeCutSearches:0,hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -1759,7 +1773,7 @@
           const r=yield {observation:o,deck,next,difficulty,config:liveConfig};
           reason=r.reason;const expanded=r.expanded||0;stats.expanded+=expanded;turnNodes+=expanded;
           for(const [k,n] of Object.entries(r.hypothesisFailures||{}))stats.hypothesisFailures[k]=(stats.hypothesisFailures[k]||0)+n;
-          if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionExpanded+=r.extensionExpanded||0;stats.recoveryAttempts+=r.recoveryAttempts||0;stats.recoveryExpanded+=r.recoveryExpanded||0;if(r.timeCut)stats.timeCutSearches++;}
+          if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionCoverageRejections+=r.extensionCoverageRejections||0;stats.extensionExpanded+=r.extensionExpanded||0;stats.recoveryAttempts+=r.recoveryAttempts||0;stats.recoveryExpanded+=r.recoveryExpanded||0;if(r.timeCut)stats.timeCutSearches++;}
           const chosen=mapLiveRoot(r.action,legal);
           if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;return chosen;}
           if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
