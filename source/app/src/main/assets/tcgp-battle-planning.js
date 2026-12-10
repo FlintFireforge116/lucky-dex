@@ -768,6 +768,59 @@
     const supporter=spent&&(c.trainerType||c.subtype)==='Supporter';
     return (ability?65:supporter?44:57)+Math.min(24,gain*4);
   }
+  // Ordering hints for unconditional healing and explicitly typed, single-target
+  // discard acceleration. The engine still decides legality and actual outcomes.
+  function publicRecoveryOrder(state,actor,a){
+    const b=state.sides[actor],c=data.cardById(a.cardId);let e,source,ability;
+    const get=(target,index)=>target==='active'?b.active:target==='bench'?b.bench.find(p=>p.benchSlot===index):null;
+    if(a.type==='trainer'){
+      if(!c||c.kind!=='trainer'||a.swsh4Substitution||a.effectSelection||a.choiceLabel)return null;
+      e=c.effect;
+    }else if(a.type==='ability'){
+      source=get(a.target,a.benchIndex);
+      if(a.choiceLabel||!source||source.cardId!==c?.id||c.isLevelX||c.breakEvolution||source.snap99TransformCard||effects.isFossilDitto(source))return null;
+      ability=(c.abilities?.length?c.abilities:Array.isArray(c.ability)?c.ability:[c.ability]).filter(Boolean)[a.abilityIndex];
+      if(ability?.type!=='activated'||ability.oncePerTurn===false||ability.vstarPower)return null;
+      e=ability.effect;
+    }else return null;
+    if(!e||!['heal','healSelf','attachEnergyFromDiscard'].includes(e.type)||!Number.isInteger(e.amount)||e.amount<=0)return null;
+    const allowed=['type','amount','target','filter',...(e.type==='attachEnergyFromDiscard'?['energyType','basicEnergy']:[])];
+    if(Object.keys(e).some(k=>!allowed.includes(k)))return null;
+    const board=energyBoard(state),foe=actor==='player'?'opponent':'player',enemy=board.sides[foe].active;
+    const selected=get(a.effectTarget??(ability?undefined:a.target),a.effectBenchIndex??(ability?undefined:a.benchIndex));
+    let targets;
+    switch(e.type==='healSelf'?'self':e.target){
+      case 'self':targets=[source];break;
+      case 'selfActive':targets=[b.active];break;
+      case 'selfAll':targets=[b.active,...b.bench];break;
+      case 'selfBenchAll':targets=b.bench;break;
+      case 'selfPokemon':targets=[selected];break;
+      case 'selfBench':targets=[b.bench.includes(selected)?selected:null];break;
+      default:return null;
+    }
+    targets=targets.filter(p=>p&&effects.matchesFilter(data.cardById(p.cardId),e.filter,p,board,data.cardById));
+    if(!targets.length)return null;
+    const supporter=!ability&&(c.trainerType||c.subtype)==='Supporter';
+    if(e.type!=='attachEnergyFromDiscard'){
+      let value=0;
+      for(const p of targets){
+        if(!p.damage||effects.healingIsBlocked(board,p,data.cardById))continue;
+        const healed=Math.min(p.damage,effects.legendaryHealAmount(board,p,data.cardById,e.amount));
+        if(healed<=0)continue;
+        value+=healed*(p===b.active?0.65:0.35);
+        if(p===b.active&&enemy){const hp=effects.maxHp(board,actor,p,data.cardById)-p.damage,threat=directPublicDamage(board,foe,enemy,p);
+          if(hp>0&&threat>=hp&&threat<hp+healed)value+=55;}
+      }
+      return value>0?(ability?43:supporter?20:32)+Math.min(100,value):1;
+    }
+    if(targets.length!==1||!TYPES.includes(e.energyType)||e.amount>4)return null;
+    const p=targets[0],t=e.energyType,available=Number(b.energyDiscard?.[t]||0)+b.discard.filter(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===t;}).length;
+    const n=Math.min(available,e.amount);if(!n)return 1;
+    const after=energyBoard(state),side=after.sides[actor],preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+n}};
+    if(p===b.active)side.active=preview;else side.bench=side.bench.map(q=>q===p?preview:q);
+    const gain=Math.max(0,printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,p));
+    return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1))+n*3;
+  }
   function tacticalOrderScore(state,actor,a,riskAware=false,legal=[]){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
@@ -811,7 +864,7 @@
     }
     if(a.type==='evolve')return a.target==='active'?65:48;
     if(a.type==='bench')return b.bench.length===0?70:20;
-    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??40):40;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a)??40):40;
     if(a.type==='retreat'&&bench){const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return 30+printedAttackPotential(energyBoard(state),actor,bench);
     return 25;
