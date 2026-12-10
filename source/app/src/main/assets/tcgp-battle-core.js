@@ -610,7 +610,7 @@
       const targetSide=state.sides[p.attackSide||side],slots=p.zone==='bench'?(targetSide.bench||[]):p.zone==='all'?[targetSide.active,...(targetSide.bench||[])].filter(Boolean):[targetSide.active].filter(Boolean);
       for(const slot of slots){const card=data.cardById(slot.cardId);for(const [attackIndex,attack] of (card?.attacks||[]).entries())out.push({type:'effectChoice',choiceTarget:slot===targetSide.active?'active':'bench',choiceBenchIndex:slot.benchSlot,choiceCardId:slot.cardId,choiceAttackIndex:attackIndex});}
     }else if(p.kind==='option'){
-      (p.options||[]).forEach((label,index)=>out.push({type:'effectChoice',choiceOption:index,choiceLabel:label,...(p.optionCardIds?.[index]?{choiceCardId:p.optionCardIds[index]}:{})}));
+      (p.options||[]).forEach((label,index)=>out.push({type:'effectChoice',choiceOption:index,choiceLabel:label,...(p.optionCardIds?.[index]?{choiceCardId:p.optionCardIds[index]}:{}),...(p.special==='manualRetreatPayment'?{effectSelection:JSON.stringify([p.retreatKeys,p.opts?.[index]?.key])}:{})}));
     }else if(p.kind==='topDeckCard'){
       const target=state.sides[p.deckSide||side],n=Math.min(Number(p.count||1),target.deck.length),excluded=new Set(p.excludeUids||[]);for(let i=0;i<n;i++){const ref=target.deck[i];if(!excluded.has(ref.uid)&&(!p.allowedUids||p.allowedUids.includes(ref.uid))&&(!p.allowedKinds||p.allowedKinds.includes(data.cardById(ref.cardId)?.kind))&&(!p.filter||effects.matchesFilter(data.cardById(ref.cardId),p.filter,ref)))out.push({type:'effectChoice',choiceDeckIndex:i,choiceCardId:ref.cardId});}
     }else if(p.kind==='energySource'){
@@ -1447,8 +1447,54 @@
     paySpecial();
     return remaining<=0?{energy:generated,specialEnergy:special,discardSpecial}:null;
   }
-  // The existing automatic retreat policy remains authoritative. UI previews
-  // the exact planned physical cards without spending or changing anything.
+  // Manual retreat payments are a reservation, not a sequence of discards.
+  // Value every physical card against the same pre-payment board, including
+  // conditional Special Energy and dormant Basic conversion records.
+  function retreatPhysicalCards(state,side,slot){
+    const units=effects.neoBasicUnits(state,slot,data.cardById),projected=effects.projectedBasicEnergy(state,side,slot,data.cardById),values=retreatBasicValues(state,side,slot,projected);
+    const ids={Grass:'base1-99',Fire:'base1-98',Water:'base1-102',Lightning:'base1-100',Psychic:'base1-101',Fighting:'base1-97',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy12-99'};
+    const basic=units.map((unit,i)=>{
+      const r=unit.conversion,conversion=r?{sourceUid:r.sourceUid,targetUid:r.targetUid,turn:r.turn}:null;
+      return {key:'basic:'+i,originalType:unit.originalType,type:unit.type,conversion,value:Number(values[unit.type]||1),cardId:ids[unit.originalType],label:unit.originalType+' Energy'+(unit.type!==unit.originalType?' (provides '+unit.type+')':r?' (converted unit)':'')};
+    });
+    const special=(slot.specialEnergy||[]).map((ref,i)=>({key:'special:'+ref.uid,uid:ref.uid,cardId:ref.cardId,value:effects.totalEnergy(liveSpecialEnergySupply(state,side,slot,ref)),label:(data.cardById(ref.cardId)?.name||'Special Energy')+' (attached card '+(i+1)+')'}));
+    return [...basic,...special].filter(p=>p.value>0);
+  }
+  // A sufficient payment must not contain any wholly unnecessary card. Use
+  // bounded sum/minimum DP to rule out selections with no legal completion.
+  function retreatCanComplete(cards,selected,cost){
+    const total=selected.reduce((n,p)=>n+p.value,0),min=Math.min(Infinity,...selected.map(p=>p.value));
+    if(total>=cost)return total-min<cost;
+    let sums=new Map([[total,new Set([min])]]);
+    for(const card of cards){const next=new Map([...sums].map(([n,mins])=>[n,new Set(mins)]));
+      for(const [sum,mins] of sums)for(const m of mins){const n=sum+card.value,small=Math.min(m,card.value);if(n>=cost){if(n-small<cost)return true;continue;}
+        if(!next.has(n))next.set(n,new Set());next.get(n).add(small);
+      }sums=next;
+    }return false;
+  }
+  function retreatManualSnapshot(state,side,action){
+    const s=state.sides[side],slot=s.active,bench=benchSlotAt(s,action.benchIndex);if(!slot||!bench)return null;
+    const balloon=state.format==='classic'?activeToolsOf(state,slot).find(ref=>['neo3-60','ex3-82','ex8-84'].includes(ref.cardId)):null;
+    const cost=balloon?0:retreatCost(state,side),cards=retreatPhysicalCards(state,side,slot);
+    return {cost,cards,sourceUid:slot.uid,targetUid:bench.uid,turn:state.turnNumber};
+  }
+  function retreatManualChoice(state,side,action,snapshot,keys=[]){
+    const selected=keys.map(k=>snapshot.cards.find(p=>p.key===k)),remaining=snapshot.cards.filter(p=>!keys.includes(p.key)),total=selected.reduce((n,p)=>n+p.value,0),seen=new Set();
+    const opts=remaining.filter(p=>{
+      const signature=p.uid?p.key:JSON.stringify([p.originalType,p.type,p.conversion,p.value]);if(seen.has(signature))return false;seen.add(signature);
+      return retreatCanComplete(remaining.filter(q=>q.key!==p.key),[...selected,p],snapshot.cost);
+    });
+    beginEffectChoice(state,side,state.sides[side].active,{kind:'option',side:'self',special:'manualRetreatPayment',optional:true,retreatAction:action,retreatSnapshot:snapshot,retreatKeys:keys,opts,optionCardIds:opts.map(p=>p.cardId),options:opts.map(p=>p.label+' — pays '+p.value+' Energy'),prompt:'Retreat payment: '+total+'/'+snapshot.cost+' Energy — choose a card or cancel'});
+  }
+  function retreatSelectedPayment(state,side,slot,snapshot,keys){
+    const current=retreatPhysicalCards(state,side,slot),selected=keys.map(k=>current.find(p=>p.key===k));
+    if(new Set(keys).size!==keys.length||selected.some(p=>!p)||JSON.stringify(current)!==JSON.stringify(snapshot.cards)||!retreatCanComplete([],selected,snapshot.cost))return null;
+    const energy={...slot.energy},discardSpecial=[],conversionPayments=[];
+    for(const p of selected){if(p.uid)discardSpecial.push(slot.specialEnergy.find(r=>r.uid===p.uid));else{energy[p.originalType]--;if(p.conversion)conversionPayments.push(p.conversion);}}
+    return {energy,specialEnergy:(slot.specialEnergy||[]).filter(r=>!discardSpecial.includes(r)),discardSpecial,conversionPayments};
+  }
+  // Automatic payment remains the compatibility path for CPU/search callers.
+  // This pure preview also supplies a suggested plan to the live player UI.
   function retreatPaymentPreview(state,side){
     // Existing cost modifiers cache temporary adjustments on the slot.
     // Run that calculation on a detached snapshot for a pure UI preview.
@@ -4431,7 +4477,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(!s.active){if(s.bench.length){state.phase='promote';state.promotionSide=side;}else resolveKnockOut(state,null,'effect');}return state;
   }
 
-  function applyActionRaw(state, side, action){
+  function applyActionRaw(state, side, action, manualRetreat=null){
     if (!state || !['setup','battle','promote','effectChoice'].includes(state.phase)) throw new Error('Battle is not active.');
     if (state.phase === 'battle' && state.activeSide !== side) throw new Error(`It is not ${side}'s turn.`);
     if (state.phase === 'effectChoice' && state.choiceSide !== side) throw new Error(`It is not ${side}'s choice.`);
@@ -4476,6 +4522,17 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         effects.snap99ResolvePayment(state,board,pending.escrow,pick);
         const result={...pending.attackResult};if(pending.damageTargetDefined)result.damageTarget=pending.damageTargetUid?['player','opponent'].map(w=>findSlotByUid(state,w,pending.damageTargetUid)).find(Boolean)||null:null;
         state.pendingChoice=null;state.choiceSide=null;state.phase='battle';return snap99CompleteResolvedAttack(state,side,pending.attackAction,result);
+      }
+      if(pending.special==='manualRetreatPayment'){
+        const clear=()=>{state.pendingChoice=null;state.choiceSide=null;state.phase='battle';};
+        if(matched.choiceSkip){clear();return state;}
+        const snapshot=retreatManualSnapshot(state,side,pending.retreatAction),pick=pending.opts?.[matched.choiceOption];
+        if(!snapshot||JSON.stringify(snapshot)!==JSON.stringify(pending.retreatSnapshot)||!pick){clear();return state;}
+        const keys=[...pending.retreatKeys,pick.key],selected=keys.map(k=>snapshot.cards.find(p=>p.key===k));
+        if(selected.some(p=>!p)||new Set(keys).size!==keys.length){clear();return state;}
+        if(selected.reduce((n,p)=>n+p.value,0)<snapshot.cost){retreatManualChoice(state,side,pending.retreatAction,snapshot,keys);return state;}
+        if(!retreatSelectedPayment(state,side,state.sides[side].active,snapshot,keys)){clear();return state;}
+        clear();return applyActionRaw(state,side,pending.retreatAction,{snapshot,keys});
       }
       if(pending.special==='snap99CuboneRetreat'){
         const board=state.sides[side],pick=pending.opts?.[matched.choiceOption],paid=pending.retreatPaid;
@@ -5212,6 +5269,10 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       return snap99DiscardFossilResolved(state,side,slot);
     }
     if (matched.type === 'retreat'){
+      if(action.manualPayment===true&&!manualRetreat){
+        const snapshot=retreatManualSnapshot(state,side,matched);
+        if(snapshot?.cost>0&&retreatCanComplete(snapshot.cards,[],snapshot.cost)){retreatManualChoice(state,side,matched,snapshot);return state;}
+      }
       const foeSide=side==='player'?'opponent':'player';
       if(state.format==='classic'&&pokemonOn(foe).some(p=>(data.cardById(p.cardId)?.reprintOf||p.cardId)==='me4-68'&&!effects.abilitiesSuppressed(state,foeSide,p,data.cardById))){
         const heads=flipTurnCoin(state,side);state.log.push({type:'coin',side,reason:'Slimy Sliding',heads,results:[heads]});
@@ -5231,7 +5292,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         }
       }
       const balloon=state.format==='classic'?activeToolsOf(state,s.active).find(ref=>['neo3-60','ex3-82','ex8-84'].includes(ref.cardId)):null;
-      const beforeEnergy={...(s.active.energy||{})},paid=spendRetreatEnergy(state,side,s.active,balloon?0:retreatCost(state,side));
+      const cost=balloon?0:retreatCost(state,side);
+      const paid=manualRetreat?(manualRetreat.snapshot.sourceUid===s.active.uid&&manualRetreat.snapshot.cost===cost?retreatSelectedPayment(state,side,s.active,manualRetreat.snapshot,manualRetreat.keys):null):spendRetreatEnergy(state,side,s.active,cost);
       if (!paid) throw new Error('Not enough Energy to retreat.');
       const pouch=state.format==='classic'&&activeToolsOf(state,s.active).some(r=>r.cardId==='sm4-92');
       const opts=snap99RetreatRecoveryOptions(state,side,paid,pouch);

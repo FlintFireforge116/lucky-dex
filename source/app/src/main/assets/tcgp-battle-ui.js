@@ -196,7 +196,7 @@
   function retreatPaymentLabel(state,side){
     const plan=core.retreatPaymentPreview(state,side);if(!plan)return '';
     const parts=[...plan.basic.map(x=>`${x.count} × ${x.type} Energy`),...plan.special.map(x=>cardName(x.cardId))];
-    return plan.balloon?`Automatic payment: discard ${cardName(plan.balloon)}`:parts.length?`Automatic payment: ${parts.join(', ')}`:'No Energy payment';
+    return plan.balloon?`Automatic payment: discard ${cardName(plan.balloon)}`:parts.length?`${side==='player'?'Choose payment · suggested':'Automatic payment'}: ${parts.join(', ')}`:'No Energy payment';
   }
   function energyOptionModel(action,state,side){
     const p=state?.pendingChoice||{},e=p.effect||{},owner=p.selectionSide||side,b=state?.sides?.[owner];
@@ -410,6 +410,7 @@
       const notices=checks.map(actionEventText);
       return notices.length?notices.join(' · '):actionEventText({type:'endTurn',side});
     }
+    if(currentBattle.pendingChoice?.special==='manualRetreatPayment')return currentBattle.pendingChoice.prompt;
     if(action.type==='effectChoice')return `${side==='player'?'You':'CPU'} selected ${actionLabel(action,currentBattle,side).replace(/^CHOOSE\s*/,'')}`;
     if(action.type==='setupReady')return side==='player'?'You finished setting up':'CPU finished setting up';
     return actionEventText({...action,side});
@@ -1353,7 +1354,7 @@
     const showCards=!boardDirect&&!handDirect;
     const prompt=pending.prompt||(boardDirect?'Choose a Pokémon on the board':handDirect?'Choose a raised card in your hand':'Choose a card');
     const note=pending.special==='sv10HaughtyOrderAttack'?'Revealed: '+(pending.revealedCardIds||[]).map(cardName).join(', '):boardDirect?'Tap a highlighted Pokémon. The card stays in its slot.':handDirect?'Valid cards are raised in your hand. Tap one to select it.':kind==='deckCard'||kind==='topDeckCard'?'Browse the available deck cards, then confirm.':kind==='discardCard'?'Choose a card from the discard pile, then confirm.':'Select a card or option, then confirm.';
-    return `<section class="tcgp-live-choice-centre ${showCards?'has-card-rail':'board-instruction'}" aria-label="Card effect selection"><div class="tcgp-live-choice-head"><div><small>${esc((pending.kind||'CHOICE').replace(/([A-Z])/g,' $1').toUpperCase())}</small><b>${esc(prompt)}</b><span>${esc(note)}</span></div>${battleChoiceBoardFilter?'<button type="button" class="tcgp-live-choice-cancel" data-tcgp-action="clear-choice-filter">BACK</button>':''}</div>${showCards?`<div class="tcgp-live-choice-rail" role="group" aria-label="Available cards">${normal.map(({action,index})=>choiceCardTileHtml(action,index)).join('')||'<span>No valid cards.</span>'}</div>`:''}<div class="tcgp-live-choice-footer">${skip?`<button type="button" class="tcgp-live-choice-skip" data-tcgp-action="battle-action" data-action-index="${skip.index}">${pending.optional?'SKIP':'DONE'}</button>`:''}${showCards?`<button type="button" class="tcgp-live-choice-confirm" data-tcgp-action="confirm-choice-card" ${selected?'':'disabled'}>CONFIRM ${selected?'CARD':'SELECTION'}</button>`:''}</div></section>`;
+    return `<section class="tcgp-live-choice-centre ${showCards?'has-card-rail':'board-instruction'}" aria-label="Card effect selection"><div class="tcgp-live-choice-head"><div><small>${esc((pending.kind||'CHOICE').replace(/([A-Z])/g,' $1').toUpperCase())}</small><b>${esc(prompt)}</b><span>${esc(note)}</span></div>${battleChoiceBoardFilter?'<button type="button" class="tcgp-live-choice-cancel" data-tcgp-action="clear-choice-filter">BACK</button>':''}</div>${showCards?`<div class="tcgp-live-choice-rail" role="group" aria-label="Available cards">${normal.map(({action,index})=>choiceCardTileHtml(action,index)).join('')||'<span>No valid cards.</span>'}</div>`:''}<div class="tcgp-live-choice-footer">${skip?`<button type="button" class="tcgp-live-choice-skip" data-tcgp-action="battle-action" data-action-index="${skip.index}">${pending.special==='manualRetreatPayment'?'CANCEL RETREAT':pending.optional?'SKIP':'DONE'}</button>`:''}${showCards?`<button type="button" class="tcgp-live-choice-confirm" data-tcgp-action="confirm-choice-card" ${selected?'':'disabled'}>CONFIRM ${selected?'CARD':'SELECTION'}</button>`:''}</div></section>`;
   }
   function liveContextActionsOverlayHtml(){
     if(battleOverlay!=='context-actions')return'';
@@ -1889,7 +1890,7 @@
     const chosen=battleActionCache[Number(actionIndex)];if(!chosen||battlePresentationBusy||battleOverlay==='evaluation')return false;
     battleOverlay=null;battleInspect=null;battleContextActionIndices=[];battlePokemonActionSpec=null;battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;
     const anchors=capturePresentationAnchors(chosen,'player'),before=currentBattle.log.length;
-    try{core.applyAction(currentBattle,'player',chosen);}catch(error){console.error('[TCGP Battle] action error',error);toast(error.message||'That play is not legal.');return false;}
+    try{core.applyAction(currentBattle,'player',chosen.type==='retreat'?{...chosen,manualPayment:true}:chosen);}catch(error){console.error('[TCGP Battle] action error',error);toast(error.message||'That play is not legal.');return false;}
     const added=currentBattle.log.slice(before);battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);setBattleEvent(eventForAction(chosen,'player',before));renderBattle();
     const reveal=tellRevealFromLogs(added);
     const done=()=>{releasePrizePresentation();if(openEvaluationFromLogs(added))return;if(reveal){battleHandReveal=reveal;battleOverlay='hand-reveal';renderBattle();return;}if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();};
