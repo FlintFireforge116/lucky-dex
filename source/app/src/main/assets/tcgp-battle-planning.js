@@ -566,13 +566,40 @@
       const next=new Set();for(const c of level)for(let i=0;i<c.length;i++){if(i&&c[i]===c[i-1])continue;const part=c.slice(0,i)+c.slice(i+1);if(next.has(part))continue;if(effects.canPayCost(available,part))return missing;next.add(part);}level=next;
     }return cost.length;
   }
+  // A bounded pre-matchup damage estimate for audited, deterministic root
+  // effects. Never execute attacks, inspect hidden zones or sample coins here.
+  // Other effects (including sequences, costs and conditional choices) keep
+  // the previous printed estimate; actual outcomes are resolved by simulation.
+  function publicAttackDamage(board,who,slot,attack,available){
+    const base=Math.max(0,Number(attack?.damage)||0),e=attack?.effect;
+    if(!e||!slot||!Number.isFinite(e.amount))return base;
+    const foe=who==='player'?'opponent':'player',own=board.sides[who],enemy=board.sides[foe],defender=enemy.active;
+    const allowed=extra=>Object.keys(e).every(k=>['type','amount','mode',...extra].includes(k));
+    const slots=b=>[b.active,...b.bench].filter(Boolean);let amount;
+    if(e.type==='energyDamage'&&allowed(['source','all','allInPlay','energyType','energyTypes','extraAbove','maxCount','countCards','specialCardsOnly','basicOnly','countProvidedType'])){
+      const list=e.allInPlay?[...slots(own),...slots(enemy)]:e.source==='both'?[slot,defender].filter(Boolean):e.all?slots(e.source==='opponent'?enemy:own):[e.source==='opponent'?defender:slot].filter(Boolean);
+      // Ditto's copied Energy semantics are deliberately left to the resolver.
+      if(e.energyType&&effects.isFossilDitto(slot))return base;
+      const count=p=>{if(e.specialCardsOnly)return (p.specialEnergy||[]).length;if(e.countCards)return effects.totalEnergy(p.energy||{})+(p.specialEnergy||[]).length;
+        const side=slots(own).includes(p)?who:foe,pool=e.basicOnly?p.energy||{}:p===slot&&available?available:core.effectiveEnergy(board,side,p);
+        return e.energyType?Number(pool[e.energyType]||0)+(e.countProvidedType?Number(pool.Miracle||0)+Number(pool.Rainbow||0)+(pool.__sm5UnitCards||[]).filter(types=>types.includes(e.energyType)).length:0):Array.isArray(e.energyTypes)?e.energyTypes.reduce((n,t)=>n+Number(pool[t]||0),0):effects.totalEnergy(pool);};
+      let n=Math.max(0,list.reduce((sum,p)=>sum+count(p),0)-Number(e.extraAbove||0));if(e.maxCount!=null)n=Math.min(n,Number(e.maxCount));amount=n*e.amount;
+    }else if(e.type==='benchCountDamage'&&allowed(['side','includeActive','pokemonType'])){
+      const list=e.includeActive?slots(e.side==='opponent'?enemy:own):e.side==='both'?[...own.bench,...enemy.bench]:(e.side==='opponent'?enemy:own).bench;
+      amount=list.filter(p=>p&&(!e.pokemonType||data.CLASSIC.hasType(data.cardById(p.cardId),e.pokemonType))).length*e.amount;
+    }else if(e.type==='damageFromDamage'&&allowed(['source','all','benchOnly'])){
+      const b=e.source==='self'?own:enemy;amount=(e.all?(e.benchOnly?b.bench:slots(b)).reduce((n,p)=>n+Number(p?.damage||0),0):Number((e.source==='self'?slot:defender)?.damage||0))*e.amount;
+    }else if(e.type==='statusDamage'&&allowed(['status']))amount=defender?.conditions?.[e.status]?e.amount:0;
+    else return base;
+    return Math.max(0,e.mode==='replace'?amount:base+amount);
+  }
   function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
     const code=energyCode;
     function slotValue(p,enemy,own,who){
       if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
       const total=effects.totalEnergy(available),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
       let readiness=0,damage=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed)continue;const cost=Array.from(a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
-        if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,Number(a.damage)||0);}}
+        if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,strategic?publicAttackDamage(publicBoard,who,p,a,available):Number(a.damage)||0);}}
       if(p.conditions.confusion)damage*=0.5;
       return {hp,energy:total,readiness,damage,setup:p.stack.length-1};
     }
@@ -647,8 +674,9 @@
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
     if(a.type==='endTurn')return 2000; // Preserve a cheap completed baseline.
     if(a.type==='attack'){
-      const attack=data.cardById(a.attackCardId||a.cardId)?.attacks?.[a.attackIndex];
-      return 1000+Math.min(500,Math.max(0,Number(attack?.damage)||0));
+      const source=a.sourceUid?[b.active,...b.bench].find(p=>p?.uid===a.sourceUid):b.active;
+      const attack=data.cardById(a.attackCardId||a.cardId||source?.cardId)?.attacks?.[a.attackIndex];
+      return 1000+Math.min(500,publicAttackDamage(attack?.effect?energyBoard(state):null,actor,source,attack));
     }
     if(a.type==='attach'||a.type==='attachSpecial'){
       const c=a.type==='attachSpecial'?data.cardById(a.cardId):null;
