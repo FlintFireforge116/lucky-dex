@@ -34906,6 +34906,12 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(state.stadium){const st=cardById(activeStadium(state,slot,cardById)?.cardId);const find=e=>e&&(e.type==='healingBlock'?e:e.type==='sequence'?(e.effects.map(find).find(Boolean)||null):null);if(find(st?.effect))return true;}
     return false;
   }
+  // Static effect-shape prefilter only; never cache live suppression or conditions.
+  function hasPassiveRule(effect,type,key,value){
+    if(!effect)return false;
+    if(effect.type==='sequence')return effect.effects.some(e=>hasPassiveRule(e,type,key,value));
+    return effect.type===type&&effect[key]===value;
+  }
   function modifierAmount(state,side,slot,stat,cardById,attacker=null){
     if(!slot)return 0;const values=[],subjectCard=cardById(slot.cardId);
     if(stat==='damageReduction')values.push(snap99Exoskeleton(state,side,slot,cardById));
@@ -34939,10 +34945,15 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(state?.format==='classic'&&stat==='damageReduction'&&cardById(state.sides[side==='player'?'opponent':'player']?.active?.cardId)?.pokemonV&&activeSpecialEnergy(state,slot,cardById).some(r=>['swsh12-169','swsh12-215'].includes(r.cardId)))values.push(30);
     if(stat==='damageReduction'&&metalGogglesActive(state,side,slot,cardById))values.push(30);
     for(const source of pokemonOn(state.sides[side])){
-      const card=cardById(source.cardId);if(!abilitiesSuppressed(state,side,source,cardById))for(const a of upgradeAbilities(source,cardById,state))if(a.type==='passive'&&(!a.activeOnly||state.sides[side].active===source)&&(!a.benchOnly||state.sides[side].active!==source))passiveModifiers(a.effect,source,side,state,slot,stat,values,cardById);
+      const candidates=upgradeAbilities(source,cardById,state).filter(a=>a.type==='passive'&&(!a.activeOnly||state.sides[side].active===source)&&(!a.benchOnly||state.sides[side].active!==source)&&hasPassiveRule(a.effect,'modifier','stat',stat));
+      if(candidates.length&&!abilitiesSuppressed(state,side,source,cardById))for(const a of candidates)passiveModifiers(a.effect,source,side,state,slot,stat,values,cardById);
       for(const tool of activeToolsOf(state,source,cardById))passiveModifiers(cardById(tool.cardId)?.effect,source,side,state,slot,stat,values,cardById);for(const ref of temporaryTrainersOf(source))passiveModifiers(cardById(ref.cardId)?.effect,source,side,state,slot,stat,values,cardById);
     }
-    const foeSide=side==='player'?'opponent':'player';for(const source of pokemonOn(state.sides[foeSide])){if(guardianOfLove(state,side,slot,cardById)||abilitiesSuppressed(state,foeSide,source,cardById))continue;const card=cardById(source.cardId);for(const a of upgradeAbilities(source,cardById,state))if(a.type==='passive'&&(['opponentActive','opponentTeam'].includes(a.effect?.scope)||source.cardId==='dc1-8'&&a.effect?.scope==='both')&&(!a.activeOnly||state.sides[foeSide].active===source)&&(!a.benchOnly||state.sides[foeSide].active!==source))passiveModifiers(a.effect,source,foeSide,state,slot,stat,values,cardById);}
+    const foeSide=side==='player'?'opponent':'player';for(const source of pokemonOn(state.sides[foeSide])){
+      const candidates=upgradeAbilities(source,cardById,state).filter(a=>a.type==='passive'&&(['opponentActive','opponentTeam'].includes(a.effect?.scope)||source.cardId==='dc1-8'&&a.effect?.scope==='both')&&(!a.activeOnly||state.sides[foeSide].active===source)&&(!a.benchOnly||state.sides[foeSide].active!==source)&&hasPassiveRule(a.effect,'modifier','stat',stat));
+      if(!candidates.length||guardianOfLove(state,side,slot,cardById)||abilitiesSuppressed(state,foeSide,source,cardById))continue;
+      for(const a of candidates)passiveModifiers(a.effect,source,foeSide,state,slot,stat,values,cardById);
+    }
     if(state?.format==='classic'&&stat==='retreatCost'&&pokemonOn(state.sides[side]).some(p=>['sm8-86','sm8-201','sm8-221'].includes(p.cardId)&&!abilitiesSuppressed(state,side,p,cardById))&&
       (Number(slot.energy?.Lightning)>0||(slot.specialEnergy||[]).some(ref=>attachedSpecialProvidesType(ref,'Lightning',slot,cardById,state))))values.push(-999);
     // Steam Up stacks per activated Volcanion-EX, this turn only, on Basic Fire attacks.
@@ -36021,7 +36032,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   function passiveActionLock(effect,source,sourceSide,state,targetSide,cardType,cardById){if(!effect)return false;if(effect.type==='sequence')return effect.effects.some(e=>passiveActionLock(e,source,sourceSide,state,targetSide,cardType,cardById));if(effect.type!=='actionLock'||effect.cardType!==cardType)return false;if(effect.side==='opponent'&&targetSide===sourceSide||effect.side==='self'&&targetSide!==sourceSide)return false;if(effect.duration==='whileActive'&&state.sides[sourceSide].active!==source)return false;const ctx={state,side:sourceSide,foeSide:sourceSide==='player'?'opponent':'player',attacker:source,defender:state.sides[sourceSide==='player'?'opponent':'player']?.active,cardById};return conditionMatches(effect.condition,ctx);}
   function isActionLocked(state,side,cardType,cardById){
     if(state?.format==='classic'&&['Item','Tool','Stadium'].includes(cardType)){const opposite=side==='player'?'opponent':'player',ssOpp=state.sides[opposite],source=pokemonOn(ssOpp).find(p=>p.cardId==='ex10-7'&&!abilitiesSuppressed(state,opposite,p,cardById));if(source&&pokemonOn(ssOpp).length<pokemonOn(state.sides[side]).length)return true;}
-    const ss=state.sides[side];if((ss.actionLocks||[]).some(l=>l.cardType===cardType&&(l.expiresTurn==null||state.turnNumber<=l.expiresTurn)))return true;for(const sourceSide of ['player','opponent'])for(const source of pokemonOn(state.sides[sourceSide])){if(abilitiesSuppressed(state,sourceSide,source,cardById))continue;const card=cardById(source.cardId),abilities=upgradeAbilities(source,cardById,state);for(const a of abilities)if(!(a.disabledByStatus&&(source.conditions?.sleep||source.conditions?.confusion||source.conditions?.paralysis))&&a.type==='passive'&&passiveActionLock(a.effect,source,sourceSide,state,side,cardType,cardById))return true;}return false;}
+    const ss=state.sides[side];if((ss.actionLocks||[]).some(l=>l.cardType===cardType&&(l.expiresTurn==null||state.turnNumber<=l.expiresTurn)))return true;for(const sourceSide of ['player','opponent'])for(const source of pokemonOn(state.sides[sourceSide])){const candidates=upgradeAbilities(source,cardById,state).filter(a=>!(a.disabledByStatus&&(source.conditions?.sleep||source.conditions?.confusion||source.conditions?.paralysis))&&a.type==='passive'&&hasPassiveRule(a.effect,'actionLock','cardType',cardType));if(!candidates.length||abilitiesSuppressed(state,sourceSide,source,cardById))continue;for(const a of candidates)if(passiveActionLock(a.effect,source,sourceSide,state,side,cardType,cardById))return true;}return false;}
   function passiveAttackAllowed(state,side,slot,cardById){
     if(state?.format==='classic'&&slot&&state.sides[side].sv8FrigidFangsTurn===state.turnNumber&&sm8EnergyUnits(state,side,slot,cardById)<=2)return false;
     if(state?.format==='classic'&&slot&&maxHp(state,side,slot,cardById)-Number(slot.damage||0)<=40&&!guardianOfLove(state,side,slot,cardById)&&!fusionEnergyGuard(state,slot,cardById)){
