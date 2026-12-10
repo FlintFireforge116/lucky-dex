@@ -1998,6 +1998,7 @@
     'ex7:67:0':{count:1,mode:'hand'}, // Mareep
     'ex7:68:0':{count:2,mode:'hand'}, // Marill
     'dp3:50:attractCurrent':{count:1,type:'Lightning',mode:'any'}, // Flaaffy
+    'pl1:attractCurrent':{count:1,type:'Lightning',mode:'any'}, // Manectric
     'dp6:118:recharge':{count:1,type:'Lightning',mode:'self'}, // Shinx
     'pl3:38:nutritionalSupport':{count:2,type:'Grass',mode:'any'}, // Parasect
     'hgss3:21:steelCoat':{count:1,type:'Metal',mode:'any'}, // Skarmory, COL1 reprint
@@ -10027,10 +10028,13 @@
     }
     if(key==='powerWave'){for(const owner of [ss,foe])for(const p of board(owner)){const hasPower=(card({cardId:p.cardId})?.abilities||[]).some(x=>x.printedPowerType==='power');if(hasPower)deal(p,30,owner===foe,true);}return;}
     if(key==='attractCurrent'){
-      const list=deckOptions(ss,ref=>card(ref)?.basicEnergy&&card(ref)?.subtype==='Lightning');
-      if(e.stage==='target'&&ctx.resolvingChoice){const slot=chosenOwn(),ref=ss.deck.find(x=>x.uid===e.energyUid);if(slot&&ref){attachDeck(ref,slot);ctx.shuffle?.(ctx.state,ss.deck);}return;}
-      if(ctx.resolvingChoice){const pick=list[choiceIndex()];if(pick)askPokemon('target',false,true,false,{energyUid:pick.uid});return;}
-      options('energy',list,true);return;
+      const typed=ref=>card(ref)?.basicEnergy&&card(ref)?.subtype==='Lightning';
+      const list=deckOptions(ss,typed),finish=()=>ctx.shuffle?.(ctx.state,ss.deck);
+      if(ctx.resolvingChoice&&ctx.action?.choiceSkip){finish();return;}
+      if(e.stage==='target'&&ctx.resolvingChoice){const slot=chosenOwn(),ref=ss.deck.find(x=>x.uid===e.energyUid);
+        if(pokemonOn(ss).includes(slot)&&typed(ref))attachRecoveredPhysicalEnergy(ctx,ss.deck,ref,slot);finish();return;}
+      if(ctx.resolvingChoice){const uid=(e.energyUids||list.map(x=>x.uid))[choiceIndex()],ref=ss.deck.find(r=>r.uid===uid);if(typed(ref))askPokemon('target',false,true,false,{energyUid:uid});else finish();return;}
+      if(list.length)options('energy',list,true,{energyUids:list.map(x=>x.uid)});else finish();return;
     }
     if(key==='darknessSwitch'){
       if(ctx.resolvingChoice){const pick=energyList(actor)[choiceIndex()];if(!takeEnergy(ss,actor,pick))return;const before=Number(actor.damage||0);actor.damage=Number(foe.active?.damage||0);if(foe.active)foe.active.damage=before;return;}
@@ -12096,19 +12100,23 @@
       if(ss.hand.some(r=>card(r)?.basicEnergy&&card(r)?.subtype==='Grass'))ctx.requestChoice?.({kind:'handCard',side:'self',filter:{kind:'energy',subtype:'Grass'},effect:{...e,stage:'hand'}});return;
     }
     if(key==='93:energymite'){
-      // KO the source first; the top seven Energy cards remain visible while choosing targets.
-      if(stage==='start'){if(!src)return;src.damage=Math.max(Number(src.damage||0),Number(card(src)?.hp||0));
-        const top=ss.deck.splice(0,7);ss.hgss4EnergymiteRefs=top;
-        const available=top.filter(ref=>card(ref)?.kind==='energy');
-        if(available.length)opt('energy',[...available.map(x=>'Attach '+card(x)?.name),'Done'],{remainingUids:available.map(x=>x.uid)});
-        else ss.discard.push(...top);return;}
+      // The sacrificed Electrode is never an eligible recipient, even while its KO is pending.
+      const pending=()=>ss.hgss4EnergymiteRefs||[],sourceUid=e.sourceUid||src?.uid;
+      const targets=ref=>us().filter(p=>p.uid!==sourceUid&&recoverPhysicalEnergyLegal(ctx,ref,p));
+      const available=()=>pending().filter(ref=>targets(ref).length);
+      const finish=()=>{ss.discard.push(...pending());ss.hgss4EnergymiteRefs=[];};
+      const offer=()=>{const choices=available();if(choices.length)opt('energy',[...choices.map(r=>'Attach '+card(r)?.name),'Done'],{sourceUid,remainingUids:choices.map(r=>r.uid)});else finish();};
+      if(stage==='start'){if(!src)return;src.damage=Math.max(Number(src.damage||0),Number(ctx.maxHp?.(ctx.side,src)||card(src)?.hp||0));
+        ss.hgss4EnergymiteRefs=ss.deck.splice(0,7);offer();return;}
       if(ctx.resolvingChoice&&stage==='energy'){
-        const pending=(ss.hgss4EnergymiteRefs||[]),choices=pending.filter(r=>card(r)?.kind==='energy');if(i>=choices.length){ss.discard.push(...pending);ss.hgss4EnergymiteRefs=[];return;}
-        const ref=choices[i];pick('target','self',{effect:{uid:ref.uid}});return;}
+        const ids=e.remainingUids||available().map(r=>r.uid);
+        if(act.choiceSkip||i===ids.length){finish();return;}
+        const ref=pending().find(r=>r.uid===ids[i]);if(!ref||!targets(ref).length){offer();return;}
+        pick('target','self',{allowedUids:targets(ref).map(p=>p.uid),effect:{uid:ref.uid,sourceUid}});return;}
       if(ctx.resolvingChoice&&stage==='target'){
-        const target=selectedOwn(),pending=ss.hgss4EnergymiteRefs||[],j=pending.findIndex(r=>r.uid===e.uid);if(!target||j<0)return;const ref=pending.splice(j,1)[0],c=card(ref);
-        if(c.basicEnergy){const type=c.subtype||c.energyType;target.energy[type]=Number(target.energy?.[type]||0)+1;ctx.onEnergyAttached?.(target,type,1,{fromHand:false});}
-        else target.specialEnergy.push(ref);const left=pending.filter(r=>card(r)?.kind==='energy');if(left.length)opt('energy',[...left.map(r=>'Attach '+card(r)?.name),'Done']);else{ss.discard.push(...pending);ss.hgss4EnergymiteRefs=[];}return;}
+        const target=selectedOwn(),ref=pending().find(r=>r.uid===e.uid);
+        if(targets(ref).includes(target))attachRecoveredPhysicalEnergy(ctx,pending(),ref,target);
+        offer();return;}
       return;
     }
     if(key==='94:hurlIntoDarkness'){
@@ -18309,15 +18317,18 @@
       const heads=coin(ctx);if(heads)ctx.requestChoice?.({kind:'discardCard',side:'self',filter:{kind:'energy'},effect:{...e,stage:'choose'}});return;
     }
     if(dp3Rule==='40:shadowCharge'||dp3Rule==='50:attractCurrent'){
-      const energyType=dp3Rule==='40:shadowCharge'?'Darkness':'Lightning',total=dp3Rule==='40:shadowCharge'?2:1;
-      if(e.stage==='target'&&ctx.resolvingChoice){const target=sel('self');if(!target)return;
-        const ref=ss.deck.find(r=>r.uid===e.uid);if(ref){ss.deck.splice(ss.deck.indexOf(ref),1);target.specialEnergy=target.specialEnergy||[];
-          if(ctx.cardById(ref.cardId)?.basicEnergy){target.energy[energyType]=Number(target.energy[energyType]||0)+1;}else target.specialEnergy.push(ref);
-          ctx.onEnergyAttached?.(target,energyType,1,{fromHand:false});}
-        if(Number(e.taken||0)+1<total)neoRule({...e,stage:undefined,taken:Number(e.taken||0)+1,uid:undefined},{...ctx,resolvingChoice:false});else ctx.shuffle?.(ctx.state,ss.deck);return;}
-      if(e.stage==='energy'&&ctx.resolvingChoice){const i=Number(ctx.action.choiceDeckIndex),ref=ss.deck[i];if(ref)dp3Pick('self',{effect:{...e,stage:'target',uid:ref.uid}});return;}
-      const eligible=ss.deck.filter(ref=>{const card=ctx.cardById(ref.cardId);return card?.kind==='energy'&&card.subtype===energyType;});
-      if(eligible.length)ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'energy',subtype:energyType},effect:{...e,stage:'energy'}});else ctx.shuffle?.(ctx.state,ss.deck);return;
+      const energyType=dp3Rule==='40:shadowCharge'?'Darkness':'Lightning',total=dp3Rule==='40:shadowCharge'?2:1,taken=Number(e.taken||0);
+      const typed=ref=>{const c=ctx.cardById(ref?.cardId);return c?.kind==='energy'&&c.subtype===energyType;};
+      const targets=ref=>pokemonOn(ss).filter(p=>typed(ref)&&recoverPhysicalEnergyLegal(ctx,ref,p));
+      const eligible=()=>ss.deck.filter(ref=>targets(ref).length);
+      const finish=()=>ctx.shuffle?.(ctx.state,ss.deck);
+      const offer=next=>{if(next>=total){finish();return;}const refs=eligible();if(refs.length)ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'energy',subtype:energyType},allowedUids:refs.map(r=>r.uid),optional:true,effect:{...e,stage:'energy',taken:next,uid:undefined}});else finish();};
+      if(ctx.resolvingChoice&&ctx.action?.choiceSkip){finish();return;}
+      if(e.stage==='target'&&ctx.resolvingChoice){const target=sel('self'),ref=ss.deck.find(r=>r.uid===e.uid);
+        const added=targets(ref).includes(target)&&attachRecoveredPhysicalEnergy(ctx,ss.deck,ref,target);offer(taken+(added?1:0));return;}
+      if(e.stage==='energy'&&ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];const valid=targets(ref);if(!valid.length){offer(taken);return;}
+        ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:valid.map(p=>p.uid),effect:{...e,stage:'target',uid:ref.uid,taken}});return;}
+      offer(taken);return;
     }
     if(dp3Rule==='40:chipOff'){if(foe.hand.length>=6)dp3RandomDiscard(foe,foe.hand.length-5);return;}
     if(dp3Rule==='40:darkEngage'){if(ss.active)ss.active.dp3DarkUntil=ctx.state.turnNumber;return;}
