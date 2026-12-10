@@ -733,19 +733,37 @@
   // Reward improvement to the best genuinely attack-ready replacement, not
   // every additional powered bench Pokémon. An immediate counter-KO remains
   // more urgent; a possible one-Basic threat is worth less than a current KO.
-  function reserveAttachmentBonus(board,after,who,slot,preview){
+  // Reuse only original-board estimates from the exact immutable sandbox
+  // snapshot. Proposed attachments and promotion previews never enter this
+  // cache. Identity keys avoid conflating identical-looking slots or worlds.
+  function attachmentOrderContext(state){
+    const board=energyBoard(state);
+    const cached=fn=>{const entries=[];return (...args)=>{
+      const hit=entries.find(e=>e.args.length===args.length&&e.args.every((v,i)=>v===args[i]));
+      if(hit)return hit.value;
+      const value=fn(...args);if(entries.length<32)entries.push({args,value});return value;
+    };};
+    return {board,
+      potential:cached((who,slot)=>printedAttackPotential(board,who,slot,true)),
+      damage:cached((who,slot,target)=>directPublicDamage(board,who,slot,target)),
+      replacement:cached((who,slot)=>replacementDamage(board,who,slot)),
+      hp:cached((who,slot)=>Math.max(0,effects.maxHp(board,who,slot,data.cardById)-slot.damage)),
+      possible:cached((who,slot,target,hp)=>oneBasicCounterThreat(board,who,slot,target,hp))};
+  }
+  function reserveAttachmentBonus(context,after,who,slot,preview){
+    const board=context.board;
     const side=board.sides[who],foe=who==='player'?'opponent':'player',active=side.active,target=board.sides[foe].active;
     if(!active||!target||!side.bench.includes(slot))return 0;
-    const next=replacementDamage(after,who,preview),old=replacementDamage(board,who,slot);
+    const next=replacementDamage(after,who,preview),old=context.replacement(who,slot);
     if(next<=old)return 0;
-    const activeDamage=directPublicDamage(board,who,active,target),enemyHp=Math.max(0,effects.maxHp(board,foe,target,data.cardById)-target.damage);
+    const activeDamage=context.damage(who,active,target),enemyHp=context.hp(foe,target);
     if(!enemyHp||activeDamage>=enemyHp)return 0;
     let best=old;
-    for(const p of side.bench)if(p!==slot){best=Math.max(best,replacementDamage(board,who,p));if(best>=next)return 0;}
-    const hp=Math.max(0,effects.maxHp(board,who,active,data.cardById)-active.damage);
+    for(const p of side.bench)if(p!==slot){best=Math.max(best,context.replacement(who,p));if(best>=next)return 0;}
+    const hp=context.hp(who,active);
     if(!hp)return 0;
-    const threatened=directPublicDamage(board,foe,target,active)>=hp;
-    const possible=!threatened&&oneBasicCounterThreat(board,foe,target,active,hp);
+    const threatened=context.damage(foe,target,active)>=hp;
+    const possible=!threatened&&context.possible(foe,target,active,hp);
     return (next-best)*(threatened?0.75:possible?0.5:activeDamage>0?0.25:0);
   }
   // Ordering-only resource hint for simple, unconditional self-cost roots.
@@ -830,7 +848,7 @@
   }
   // Ordering hints for unconditional healing and explicitly typed, single-target
   // discard acceleration. The engine still decides legality and actual outcomes.
-  function publicRecoveryOrder(state,actor,a){
+  function publicRecoveryOrder(state,actor,a,orderContext){
     const b=state.sides[actor],c=data.cardById(a.cardId);let e,source,ability;
     const get=(target,index)=>target==='active'?b.active:target==='bench'?b.bench.find(p=>p.benchSlot===index):null;
     if(a.type==='trainer'){
@@ -846,7 +864,7 @@
     if(!e||!['heal','healSelf','attachEnergyFromDiscard'].includes(e.type)||!Number.isInteger(e.amount)||e.amount<=0)return null;
     const allowed=['type','amount','target','filter',...(e.type==='attachEnergyFromDiscard'?['energyType','basicEnergy']:[])];
     if(Object.keys(e).some(k=>!allowed.includes(k)))return null;
-    const board=energyBoard(state),foe=actor==='player'?'opponent':'player',enemy=board.sides[foe].active;
+    const context=orderContext(),board=context.board,foe=actor==='player'?'opponent':'player',enemy=board.sides[foe].active;
     const selected=get(a.effectTarget??(ability?undefined:a.target),a.effectBenchIndex??(ability?undefined:a.benchIndex));
     let targets;
     switch(e.type==='healSelf'?'self':e.target){
@@ -868,7 +886,7 @@
         const healed=Math.min(p.damage,effects.legendaryHealAmount(board,p,data.cardById,e.amount));
         if(healed<=0)continue;
         value+=healed*(p===b.active?0.65:0.35);
-        if(p===b.active&&enemy){const hp=effects.maxHp(board,actor,p,data.cardById)-p.damage,threat=directPublicDamage(board,foe,enemy,p);
+        if(p===b.active&&enemy){const hp=context.hp(actor,p),threat=context.damage(foe,enemy,p);
           if(hp>0&&threat>=hp&&threat<hp+healed)value+=55;}
       }
       return value>0?(ability?43:supporter?20:32)+Math.min(100,value):1;
@@ -878,8 +896,8 @@
     const n=Math.min(available,e.amount);if(!n)return 1;
     const after=energyBoard(state),side=after.sides[actor],preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+n}};
     if(p===b.active)side.active=preview;else side.bench=side.bench.map(q=>q===p?preview:q);
-    const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-printedAttackPotential(board,actor,p,true));
-    return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1)+reserveAttachmentBonus(board,after,actor,p,preview))+n*3;
+    const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-context.potential(actor,p));
+    return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1)+reserveAttachmentBonus(context,after,actor,p,preview))+n*3;
   }
   // Ordinary evolution lines only. Exotic timing, inherited attacks and
   // transformed forms remain engine-resolved with their previous ordering.
@@ -958,7 +976,7 @@
     if(a.type==='promote')return 30+next.potential*0.55+next.damage*0.55+Math.min(150,next.hp)*0.2-next.exposure;
     return 20+(next.potential-before.potential)*0.55+(next.damage-before.damage)*0.5+Math.max(-20,Math.min(20,(next.hp-before.hp)*0.15))+before.exposure-next.exposure-paidCards*10;
   }
-  function tacticalOrderScore(state,actor,a,riskAware=false,legal=[]){
+  function tacticalOrderScore(state,actor,a,riskAware=false,legal=[],orderContext=()=>attachmentOrderContext(state)){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
     if(a.type==='endTurn')return 2000; // Preserve a cheap completed baseline.
@@ -978,31 +996,31 @@
       const c=a.type==='attachSpecial'?data.cardById(a.cardId):null;
       const t=a.type==='attach'?b.energyType:c?.basicEnergy?(c.energyType||c.subtype):null;
       if(!slot||(!TYPES.includes(t)&&!c?.specialEnergy))return 15;
-      const board=energyBoard(state),after=energyBoard(state),old=after.sides[actor];
+      const context=riskAware?orderContext():null,board=context?context.board:energyBoard(state),after=energyBoard(state),old=after.sides[actor];
       // Replace only the recipient in a detached board so continuous effects
       // (e.g. Luminous Energy, multipliers) see the proposed physical card.
       const preview={...slot,energy:{...slot.energy},specialEnergy:[...slot.specialEnergy]};
       if(t&&TYPES.includes(t))preview.energy[t]=(preview.energy[t]||0)+1;
       else preview.specialEnergy.push({uid:'planning-preview-energy',cardId:c.id});
       if(slot===b.active)old.active=preview;else old.bench=old.bench.map(p=>p===slot?preview:p);
-      const gain=printedAttackPotential(after,actor,preview,riskAware)-printedAttackPotential(board,actor,slot,riskAware);
-      const hp=riskAware?Math.max(0,effects.maxHp(board,actor,slot,data.cardById)-slot.damage):remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
+      const gain=printedAttackPotential(after,actor,preview,riskAware)-(context?context.potential(actor,slot):printedAttackPotential(board,actor,slot,false));
+      const hp=context?context.hp(actor,slot):remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
       const foe=state.sides[actor==='player'?'opponent':'player']?.active;
       // Preserve immediate counter-KOs and last-Pokémon survival priorities.
       // A vulnerable Active with a backup receives a modest ordering discount,
       // not a ban; effects, modifiers, future attachments and switches may
       // change the actual result, which remains evaluated by the engine.
       const enemy=actor==='player'?'opponent':'player';
-      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&directPublicDamage(board,enemy,foe,slot)>=hp){
+      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&context.damage(enemy,foe,slot)>=hp){
         const counter=directPublicDamage(after,actor,preview,foe),enemyHp=Math.max(0,effects.maxHp(after,enemy,foe,data.cardById)-foe.damage);
         if(!enemyHp||counter<enemyHp)weight=0.5;
       }
-      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(board,after,actor,slot,preview):0);
+      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0);
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench')return (riskAware?basicSetupOrder(b,data.cardById(a.cardId)):null)??(b.bench.length===0?70:20);
     if(a.type==='effectChoice'&&riskAware)return searchPokemonOrder(state,actor,a)??25;
-    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a)??40):40;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
@@ -1017,6 +1035,9 @@
       return memo.menu;
     }
     function options(){const side=actor();return side?clone(menu(side).actions):[];}
+    // Forks of this exact snapshot share the estimates; step() replaces the
+    // memo with the child's memo, including on a cached prefix transition.
+    function orderContext(){return memo.attachmentOrder||(memo.attachmentOrder=attachmentOrderContext(state));}
     function step(index){
       if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');
       // Reuse only an identical action on the identical sampled snapshot.
@@ -1083,7 +1104,7 @@
       return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&a.type==='ability'?menu(actor()).actions:[]),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&a.type==='ability'?menu(actor()).actions:[],orderContext),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
