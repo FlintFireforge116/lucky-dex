@@ -1441,13 +1441,13 @@
       for(const c of complete)if(lines.length<lineLimit&&!lines.includes(c))lines.push(c);
       if(count)stats.pruned+=complete.length-lines.length;return lines;
     }
-    function leaf(c){
+    function leaf(c,count=true){
       const terminalWorlds=c.ws.filter(w=>w.sim.summary().phase==='finished').length,boundaryWorlds=c.ws.filter(w=>w.boundary).length;
-      stats.boundaryLeaves+=boundaryWorlds?1:0;
+      if(count)stats.boundaryLeaves+=boundaryWorlds?1:0;
       return {mean:c.mean,min:c.min,max:c.max,wins:c.wins,losses:c.losses,achievedTurns:Math.min(...c.ws.map(w=>w.sim.summary().completedTurns)),terminalWorlds,boundaryWorlds,steps:[]};
     }
-    function descend(start,stage,allowance,tree){
-      if(start.every(w=>w.sim.summary().phase==='finished')){if(tree)tree.terminal=start;return {...leaf({ws:start,...aggregate(start)}),steps:Array(horizon-stage).fill(0)};}
+    function descend(start,stage,allowance,tree,checkpoint=null){
+      if(start.every(w=>w.sim.summary().phase==='finished')){if(tree)tree.terminal=start;if(checkpoint)checkpoint.reply={...leaf({ws:start,...aggregate(start)},false),steps:[0]};return {...leaf({ws:start,...aggregate(start)}),steps:Array(horizon-stage).fill(0)};}
       const startCount=stats.expanded,remaining=horizon-stage,activeCount=start.filter(w=>!w.done).length;
       if(expired()||allowance<activeCount){stats.incompleteBranches++;return null;}
       // Reserve work for future stages; share the remaining allowance fairly
@@ -1455,6 +1455,10 @@
       const stageBudget=remaining===1?allowance:Math.min(allowance,Math.max(activeCount,Math.floor(allowance/remaining)));
       const {complete}=search(start,stage,stageBudget);stats.stageLines[stage]+=complete.length;
       if(!complete.length){stats.incompleteBranches++;return null;}
+      // Save the worst completed opposing reply only if this reply search
+      // was not interrupted by its clock. Never score a favourable subset
+      // of root openings as if the full comparison had completed.
+      if(checkpoint&&stage===1&&!stats.timeCut)checkpoint.reply={...leaf(complete[0],false),steps:[complete[0].path.length]};
       if(remaining===1){if(tree)tree.complete=diverse(complete,false,stage);const c=complete[0];return {...leaf(c),steps:[c.path.length]};}
       const lines=diverse(complete,true,stage),results=[];if(tree)tree.children=[];
       for(const [i,c] of lines.entries()){
@@ -1471,19 +1475,32 @@
     }
     const own=search(roots,0,Math.floor(budget/horizon));stats.stageLines[0]=own.complete.length;
     const lines=diverse(own.complete),evaluated=[],retainedRoots=[];
+    const checkpointEnabled=!!retain?.collectCheckpoint&&horizon===4&&new Set(lines.map(c=>key(c.path[0]))).size>=2;
+    const openingCheckpoint=checkpointEnabled?lines.map(c=>reportLine(c.path[0],c.mean,c.path.length,{...leaf(c,false),steps:[]})):[];
+    const replyCheckpoint=[];
     for(const [i,c] of lines.entries()){
       const start=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished',boundary:false}));
-      const tree=retain?{}:null;const future=descend(start,1,Math.floor((budget-stats.expanded)/(lines.length-i)),tree);if(!future)continue;
+      const tree=retain?{}:null,checkpoint=checkpointEnabled?{}:null;
+      const future=descend(start,1,Math.floor((budget-stats.expanded)/(lines.length-i)),tree,checkpoint);
+      if(checkpoint?.reply)replyCheckpoint.push(reportLine(c.path[0],c.mean,c.path.length,checkpoint.reply));
+      if(!future)continue;
       if(retain)retainedRoots.push({action:c.path[0],ownMean:c.mean,steps:c.path.length,tree});
       evaluated.push(reportLine(c.path[0],c.mean,c.path.length,future));
     }
     function reportLine(action,ownMean,ownSteps,future){return {action,ownMean,mean:future.mean,min:future.min,max:future.max,wins:future.wins,losses:future.losses,ownSteps,replySteps:future.steps[0],followupSteps:future.steps[1],...(expert?{turnSteps:[ownSteps,...future.steps]}:{}),samples:worlds.length,achievedTurns:future.achievedTurns,terminalWorlds:future.terminalWorlds,boundaryWorlds:future.boundaryWorlds};}
-    function report(evaluated,requested){
+    function report(evaluated,requested,reportStats=stats){
     const reports=new Map();for(const c of evaluated){const k=key(c.action),old=reports.get(k);if(!old||c.mean>old.mean||c.mean===old.mean&&c.min>old.min)reports.set(k,c);}
     const candidates=[...reports.values()].sort(order(0)),best=candidates[0]||null;
-    return freeze({status:best?(best.boundaryWorlds?'promotion-boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon:requested,initialScore,best,candidates,stats,approximate:true,offlineOnly:true});
+    return freeze({status:best?(best.boundaryWorlds?'promotion-boundary':'complete'):'no-complete-plan',viewer:o.viewer,horizon:requested,initialScore,best,candidates,stats:reportStats,approximate:true,offlineOnly:true});
     }
     const base=report(evaluated,horizon);
+    // Preserve a same-depth comparison across every retained opening line.
+    // The checkpoint reports actual work from the source attempt, including
+    // deeper work that did not finish. No extra simulation or new budget.
+    if(checkpointEnabled){
+      const repliesComplete=replyCheckpoint.length===lines.length;
+      retain.checkpoint=report(repliesComplete?replyCheckpoint:openingCheckpoint,repliesComplete?2:1,{...stats,checkpointSourceHorizon:horizon});
+    }
     // A private one-use continuation over the same sampled worlds. Never
     // retain this tree across a real action or a different observation.
     if(retain&&horizon===4&&base.best){retain.extend=(extra,ms)=>{
@@ -1534,12 +1551,13 @@
   // blended with five-turn evaluations. Time checks are cooperative only.
   function planAdaptiveExpert(o,worlds,config={}){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage'],'adaptive expert config');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','checkpointRecovery'],'adaptive expert config');
     const reserveExtension=config.reserveExtension===undefined?false:bool(config.reserveExtension);
     const prioritizeActions=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const strategicEvaluation=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
     const openingCoverage=config.openingCoverage===undefined?false:bool(config.openingCoverage);
+    const checkpointRecovery=config.checkpointRecovery===undefined?false:bool(config.checkpointRecovery);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
@@ -1555,7 +1573,7 @@
     const board=o.sides.player.bench.length+o.sides.opponent.bench.length;
     const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
-    const attempts=[];let expanded=0,chosen=null,selectedReducedBreadth=false;const retained={};
+    const attempts=[];let expanded=0,chosen=null,selectedReducedBreadth=false;const retained={collectCheckpoint:checkpointRecovery&&riskAware&&reserveExtension&&openingCoverage};
     function record(r,n,incremental=false,allocatedMs=null,reducedBreadth=false){expanded+=r.stats.expanded;
       attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{}),...(openingCoverage?{comparedRoots:r.candidates.length,...(r.stats.openingCompletedRoots!==undefined?{completedRoots:r.stats.openingCompletedRoots,openingQuotaCuts:r.stats.openingQuotaCuts,openingDiversitySwaps:r.stats.openingDiversitySwaps}:{})}:{})});
       // A fifth turn is useful only if the earlier comparison survives.
@@ -1601,8 +1619,19 @@
         if(!chosen)run(4,budget-expanded);
       }
     }
-    const status=forced?'forced-root':chosen?(chosen.horizon===4?'four-turn-fallback':chosen.status):remaining()<1?'time-limit':'no-complete-plan';
-    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),selectedReducedBreadth,...(transitionCache?{reusedTransitions:transitionCache.hits,transitionCacheEntries:transitionCache.entries}:{}),attempts},offlineOnly:true});
+    // The existing live guard refuses a lone budget-cut pass. A completed
+    // comparison is more useful than that rejected result or no result at all.
+    const rejectedPass=chosen?.best?.action?.type==='endTurn'&&chosen.candidates.length===1&&rootCount>1&&attempts.some(a=>a.budgetCut||a.timeCut);
+    // A deadline-truncated deep result with only one root also cannot
+    // compare alternatives. Prefer the complete two-turn comparison (with
+    // an opposing reply), but never discard a sampled terminal win or replace
+    // a non-pass deep result with an own-turn-only heuristic.
+    const incompleteDeepComparison=!!chosen&&retained.checkpoint?.horizon===2&&chosen.candidates.length<retained.checkpoint.candidates.length&&attempts.some(a=>a.timeCut)&&!(chosen.best.wins===worlds.length&&chosen.best.terminalWorlds===worlds.length);
+    const terminalWin=chosen?.best?.wins===worlds.length&&chosen.best.terminalWorlds===worlds.length;
+    const checkpointSelected=!!retained.checkpoint?.best&&!terminalWin&&(!chosen||rejectedPass||incompleteDeepComparison);
+    if(checkpointSelected){chosen=retained.checkpoint;selectedReducedBreadth=false;}
+    const status=forced?'forced-root':checkpointSelected?'checkpoint-fallback':chosen?(chosen.horizon===4?'four-turn-fallback':chosen.status):remaining()<1?'time-limit':'no-complete-plan';
+    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),selectedReducedBreadth,...(checkpointRecovery?{checkpointHorizon:retained.checkpoint?.horizon??0,checkpointSelected}:{}),...(transitionCache?{reusedTransitions:transitionCache.hits,transitionCacheEntries:transitionCache.entries}:{}),attempts},offlineOnly:true});
   }
   // Shadow diagnostics are deliberately unable to return a playable action.
   // The adapter only compares stable, explicitly classified root-action fields.
@@ -1726,8 +1755,8 @@
     return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
-  // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true,strategicEvaluation:true,openingCoverage:true}});
+  // attempts. Only Expert may reuse an explicitly completed checkpoint.
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true,strategicEvaluation:true,openingCoverage:true,checkpointRecovery:true}});
   // The worker receives only an issued, visibility-filtered observation and the
   // CPU's own original deck. All hypothetical worlds remain in the search realm.
   function tacticalWork({observation:o,deck,next,difficulty,config}){
@@ -1749,7 +1778,7 @@
       const upgrades=expert?r.diagnostics.attempts.filter(a=>a.incremental):[];
       const recovery=expert?r.diagnostics.attempts.filter(a=>a.reducedBreadth):[];
       // Serialize only whitelisted root selectors (including no synthetic UIDs).
-      return {reason:uncontestedPass?'uncontested-pass':r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!uncontestedPass&&!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionCoverageRejections:upgrades.filter(a=>a.coverageRejected).length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,timeCut:expert&&r.diagnostics.timeCut};
+      return {reason:uncontestedPass?'uncontested-pass':r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!uncontestedPass&&!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionCoverageRejections:upgrades.filter(a=>a.coverageRejected).length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,checkpointSelection:expert&&r.diagnostics.checkpointSelected,timeCut:expert&&r.diagnostics.timeCut};
     }catch(error){const diag={hypothesisFailures:{}};countHypothesisFailure(diag,reason,error);return {reason,expanded:0,hypothesisFailures:diag.hypothesisFailures};}
   }
   // Dedicated worker transport. The main-page API cannot reissue arbitrary
@@ -1781,7 +1810,7 @@
       try{keys(task,['observation','deck','next','difficulty','config'],'worker task');if(!issued.has(task.observation))fail('requires an issued observation');
         const deck=list(task.deck).map(card);if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,task.difficulty))fail('invalid worker tier');
         if(!Number.isInteger(task.next)||task.next<1||task.next>0xffffffff)fail('invalid worker seed');
-        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage'],'worker config');
+        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','checkpointRecovery'],'worker config');
         const config={};for(const [k,v] of Object.entries(task.config)){if(typeof v!=='boolean'&&(!Number.isSafeInteger(v)||v<1))fail('invalid worker config value');config[k]=v;}
         payload={observation:task.observation,deck,next:task.next,difficulty:task.difficulty,config};
       }catch(_){return Promise.resolve(failure('worker-invalid-task'));}
@@ -1813,10 +1842,10 @@
     // Explicit offline evaluation ablation; existing callers keep their default.
     if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
     // Reduced-work ablation only: not representative of the default live Expert.
-    const quick=options.offlineBenchmark==='quick';if(quick)config.maxNodes=128;
+    const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -1842,7 +1871,7 @@
           for(const [k,n] of Object.entries(r.hypothesisFailures||{}))stats.hypothesisFailures[k]=(stats.hypothesisFailures[k]||0)+n;
           if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionCoverageRejections+=r.extensionCoverageRejections||0;stats.extensionExpanded+=r.extensionExpanded||0;stats.recoveryAttempts+=r.recoveryAttempts||0;stats.recoveryExpanded+=r.recoveryExpanded||0;if(r.timeCut)stats.timeCutSearches++;}
           const chosen=mapLiveRoot(r.action,legal);
-          if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;return chosen;}
+          if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;if(expert&&r.checkpointSelection)stats.checkpointSelections++;return chosen;}
           if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
         }
       }catch(error){countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}
