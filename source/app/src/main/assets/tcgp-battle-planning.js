@@ -646,14 +646,19 @@
   // Ordering-only printed attack estimate; use the shared live Energy provider
   // on an isolated public board, including conditional and flexible Energy.
   const energyCode=Object.fromEntries(Object.entries(data.CLASSIC?.ENERGY_CODE||{}).map(([t,c])=>[c,t]));
-  function printedAttackPotential(board,who,slot){
+  // Risk-aware Energy allocation can use the same audited deterministic
+  // public damage model as attack scoring. Keep the old printed estimate for
+  // baseline ordering and unknown/compound effects; this is not a legal menu.
+  function printedAttackPotential(board,who,slot,dynamicDamage=false){
     if(!slot)return 0;
     const available=core.effectiveEnergy(board,who,slot);let best=0;
     for(const a of data.cardById(slot.cardId)?.attacks||[]){
       const cost=Array.from(a.cost||'');if(cost.some(c=>!energyCode[c]))continue;
       if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
       const missing=missingEnergy(available,cost.join(''));
-      best=Math.max(best,(15+Math.min(180,Math.max(0,Number(a.damage)||0)))/(1+missing)**2);
+      const printed=Math.max(0,Number(a.damage)||0);
+      const damage=dynamicDamage?(publicAttackDamage(board,who,slot,a,available,true)??printed):printed;
+      best=Math.max(best,(15+Math.min(180,damage))/(1+missing)**2);
     }
     return best;
   }
@@ -846,7 +851,7 @@
     const n=Math.min(available,e.amount);if(!n)return 1;
     const after=energyBoard(state),side=after.sides[actor],preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+n}};
     if(p===b.active)side.active=preview;else side.bench=side.bench.map(q=>q===p?preview:q);
-    const gain=Math.max(0,printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,p));
+    const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-printedAttackPotential(board,actor,p,true));
     return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1))+n*3;
   }
   // Ordinary evolution lines only. Exotic timing, inherited attacks and
@@ -953,7 +958,7 @@
       if(t&&TYPES.includes(t))preview.energy[t]=(preview.energy[t]||0)+1;
       else preview.specialEnergy.push({uid:'planning-preview-energy',cardId:c.id});
       if(slot===b.active)old.active=preview;else old.bench=old.bench.map(p=>p===slot?preview:p);
-      const gain=printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,slot);
+      const gain=printedAttackPotential(after,actor,preview,riskAware)-printedAttackPotential(board,actor,slot,riskAware);
       const hp=riskAware?Math.max(0,effects.maxHp(board,actor,slot,data.cardById)-slot.damage):remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
       const foe=state.sides[actor==='player'?'opponent':'player']?.active;
       // Preserve immediate counter-KOs and last-Pokémon survival priorities.
