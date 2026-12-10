@@ -1819,16 +1819,33 @@
     return Object.freeze({search,close});
   }
   // Distribute the existing turn deadline, not the adversarial horizon.
-  // Classify only the real legal menu; no private cards or guessed future moves.
+  // Estimate branching from distinct supported live roots, not hidden cards,
+  // hypothetical states or duplicate copies of the same printed hand card.
   function expertTimeAllocation(legal,remaining,slots,maxMs){
     const attackOnly=legal.some(a=>a.type==='attack')&&legal.every(a=>a.type==='attack'||a.type==='endTurn');
     if(attackOnly||slots<=1)return {kind:attackOnly?'terminal':'final',ms:Math.min(maxMs,remaining)};
     const setup=legal.every(a=>['attach','attachSpecial','bench','endTurn'].includes(a.type));
-    // Protect later attempts even under a partially consumed turn allowance.
-    // Unused time is naturally available again on the next real decision.
+    const roots=new Set(),families=new Set();let unsupported=false;
+    for(const a of legal){
+      if(a.type==='endTurn')continue;
+      const key=shadowActionKey(a);if(!key){unsupported=true;continue;}
+      const equivalentCopy=a.cardId&&['attachSpecial','bench','evolve','trainer'].includes(a.type);
+      roots.add(equivalentCopy?JSON.stringify(JSON.parse(key).filter(([k])=>k!=='handIndex')):key);
+      families.add(a.type==='attachSpecial'?'attach':a.type);
+      // Beyond this threshold the menu is already wide. Avoid needless work.
+      if(roots.size>=12)break;
+    }
     const share=Math.max(1,Math.floor(remaining/slots));
-    const allowance=setup?Math.min(1500,share):Math.min(2000,Math.max(share,remaining-1000*(slots-1)));
-    return {kind:setup?'setup':'tactical',ms:Math.min(maxMs,remaining,allowance)};
+    let kind=setup?'setup':'tactical';
+    let allowance=setup?Math.min(1500,share):Math.min(2000,Math.max(share,remaining-1000*(slots-1)));
+    if(setup&&!unsupported&&roots.size<=2){kind='setup-simple';allowance=Math.min(1000,share);}
+    else if(setup&&roots.size>=10){kind='setup-wide';allowance=Math.max(allowance,Math.min(2000,Math.max(share,remaining-1250*(slots-1))));}
+    else if(!setup&&(roots.size>=12||roots.size>=6&&families.size>=3)){
+      kind='tactical-wide';allowance=Math.min(2250,Math.max(share,remaining-1000*(slots-1)));
+    }
+    // Existing per-search and turn ceilings still apply. Unused time carries
+    // forward, and a narrow but consequential tactical menu is not shortened.
+    return {kind,ms:Math.min(maxMs,remaining,allowance)};
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
     keys(options,['strategicEvaluation','offlineBenchmark'],'tactical session options');
