@@ -1462,13 +1462,13 @@
     const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
     const attempts=[];let expanded=0,chosen=null;const retained={};
-    function record(r,n,incremental=false,allocatedMs=null){expanded+=r.stats.expanded;
-      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{})});
+    function record(r,n,incremental=false,allocatedMs=null,reducedBreadth=false){expanded+=r.stats.expanded;
+      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{})});
       if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns))chosen=r;
     }
-    function run(horizon,n,limit=Infinity,retain=null){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
-      const r=planAlternatingTurns(o,worlds,{...options,maxNodes:n,maxMs:left},horizon,retain,prepared);record(r,n,false,left);}
-    function upgrade(){const left=remaining(),n=budget-expanded;if(left<1||n<worlds.length||!retained.extend)return;record(retained.extend(n,left),n,true,left);}
+    function run(horizon,n,limit=Infinity,retain=null,reducedBreadth=false){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
+      const r=planAlternatingTurns(o,worlds,{...options,...(reducedBreadth?{beamWidth:1,maxLines:1}:{}),maxNodes:n,maxMs:left},horizon,retain,prepared);record(r,n,false,left,reducedBreadth);}
+    function upgrade(reducedBreadth=false){const left=remaining(),n=budget-expanded;if(left<1||n<worlds.length||!retained.extend)return;record(retained.extend(n,left),n,true,left,reducedBreadth);}
     if(!forced&&remaining()>0){
       // Under the tight live deadline, seek a four-turn result first. Keep
       // it if a subsequent five-turn search cannot improve actual depth.
@@ -1482,7 +1482,17 @@
         // Offline callers retain the wider original search unless opting in.
         const baseMs=reserveExtension&&split?Math.max(1,Math.floor(left*0.8)):left;
         run(4,split?Math.max(minFour,budget-reserve):budget,baseMs,retained);
-        if(!chosen)run(5,budget-expanded);
+        if(!chosen){
+          // A failed four-turn search is not a reason to spend the reserved
+          // work on a still harder five-turn search. In the live risk-aware
+          // policy, narrow breadth, not the adversarial horizon. The retry
+          // still evaluates the worst retained reply at every minimizing turn.
+          if(reserveExtension&&riskAware){
+            const narrow=options.beamWidth>1||options.maxLines>1;
+            run(4,budget-expanded,Infinity,retained,narrow);
+            if(chosen&&chosen.best.achievedTurns>=4)upgrade(narrow);
+          }else run(5,budget-expanded);
+        }
         else if(chosen.best.achievedTurns>=4)upgrade();
       }else{
         const reserve=Math.max(minFour,Math.floor(budget*0.35)),split=budget>=minFour+minFive;
