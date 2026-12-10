@@ -5,9 +5,9 @@
  * unresolved choices and unclassified historical mechanics fail closed for now.
  */
 (function(root,factory){
-  if(typeof module==='object'&&module.exports)module.exports=factory(require('./tcgp-battle-core'),require('./tcgp-battle-data'));
-  else root.LuckyDexTCGPBattlePlanning=factory(root.LuckyDexTCGPBattleCore,root.LuckyDexTCGPBattleData);
-})(typeof globalThis!=='undefined'?globalThis:this,function(core,data){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./tcgp-battle-core'),require('./tcgp-battle-data'),require('./tcgp-battle-effects'));
+  else root.LuckyDexTCGPBattlePlanning=factory(root.LuckyDexTCGPBattleCore,root.LuckyDexTCGPBattleData,root.LuckyDexTCGPBattleEffects);
+})(typeof globalThis!=='undefined'?globalThis:this,function(core,data,effects){
   'use strict';
   const SIDES=['player','opponent'],TYPES=['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Fairy','Colorless'];
   const clone=x=>JSON.parse(JSON.stringify(x));
@@ -28,7 +28,7 @@
   function publicRef(r,uid,turn){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated',...(turn===undefined?[]:['pl2PlayedThisTurn','attachedTurn','sm10FromHand'])],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);if(r.pl2PlayedThisTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).trainerType!=='Supporter')fail('invalid public Supporter reference');o.pl2PlayedThisTurn=num(r.pl2PlayedThisTurn);if(o.pl2PlayedThisTurn>turn)fail('future Supporter reference');}if(r.attachedTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).kind!=='trainer')fail('invalid attachment history');o.attachedTurn=num(r.attachedTurn);if(o.attachedTurn>turn)fail('future attachment history');}if(r.sm10FromHand!==undefined){if(turn===undefined||!['Tool','Pokémon Tool'].includes(data.cardById(o.cardId).trainerType)||o.attachedTurn===undefined)fail('invalid Tool history');o.sm10FromHand=bool(r.sm10FromHand);}return o;}
   // Audited public Stadiums with no external state requirements. All other
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
-  const plainStadiums=new Set(['neo1-97','neo4-100','SNAPFOUNJA-078','sv4pt5-81']);
+  const plainStadiums=new Set(['neo1-97','neo4-100','SNAPFOUNJA-078','sv4pt5-81','swsh10-155','swsh10-214','ex14-75']);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
@@ -508,19 +508,39 @@
   function evaluatePosition(o,strategic=false){
     if(!issued.has(o))fail('requires an issued observation');return scorePublicPosition(o,bool(strategic));
   }
+  // This board contains only public resources. In particular, even a synthetic
+  // opponent's sampled hand and future deck order cannot influence this estimate.
+  function energyBoard(o){
+    const sides={};for(const who of SIDES){const b=o.sides[who],v={active:b.active,bench:b.bench,discard:b.discard||[],lostZone:b.lostZone||[],hand:[],deck:[],prizes:Array(b.prizes.length).fill(null)};
+      for(const k of [...counters,...flags,...sideHistoryKeys,'neoEnergyConversions'])if(b[k]!==undefined)v[k]=b[k];sides[who]=v;}
+    return {format:'classic',turnNumber:o.turnNumber,activeSide:o.activeSide,stadium:o.stadium||null,modifiers:o.modifiers||[],sides};
+  }
+  // Exact cost matching, including separate flexible units. A printed readiness
+  // estimate, not full attack legality (effects and costs resolve in simulation).
+  // Bounded subset search only for flexible pools; common Basic-only positions
+  // retain the cheap typed-shortfall formula. Never enumerate unbounded costs.
+  function missingEnergy(available,cost){
+    if(effects.canPayCost(available,cost))return 0;
+    const total=effects.totalEnergy(available),counts={};for(const x of cost)if(x!=='C')counts[energyCode[x]]=(counts[energyCode[x]]||0)+1;
+    const simple=Math.max(1,cost.length-total,Object.entries(counts).reduce((n,[t,v])=>n+Math.max(0,v-(available[t]||0)),0));
+    if(!available.Miracle&&!available.Crystal&&!available.__sm5UnitCards&&!available.__towerBasics)return simple;
+    if(cost.length>8)return simple;
+    let level=new Set([Array.from(cost).sort().join('')]);
+    for(let missing=1;missing<=cost.length;missing++){
+      const next=new Set();for(const c of level)for(let i=0;i<c.length;i++){if(i&&c[i]===c[i-1])continue;const part=c.slice(0,i)+c.slice(i+1);if(next.has(part))continue;if(effects.canPayCost(available,part))return missing;next.add(part);}level=next;
+    }return cost.length;
+  }
   function scorePublicPosition(o,strategic=false){
-    const code=Object.fromEntries(Object.entries(data.CLASSIC.ENERGY_CODE).map(([t,c])=>[c,t]));
-    function slotValue(p,enemy,own){
-      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available={...p.energy};
-      // Only unconditional numeric Colorless providers are recognized here.
-      for(const r of p.specialEnergy){const e=data.cardById(r.cardId)?.effect;if(e?.type==='specialEnergy'&&Object.keys(e.provides||{}).length===1&&Number.isFinite(e.provides.Colorless)&&r.cardId==='base1-96')available.Colorless=(available.Colorless||0)+e.provides.Colorless;}
-      const total=Object.values(available).reduce((a,n)=>a+n,0),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
-      let readiness=0,damage=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed)continue;const cost=Array.from(a.cost||'');if(cost.some(x=>!code[x]))continue;const counts={};for(const x of cost)if(x!=='C')counts[code[x]]=(counts[code[x]]||0)+1;const missing=Math.max(cost.length-total,Object.entries(counts).reduce((n,[t,v])=>n+Math.max(0,v-(available[t]||0)),0),0);
+    const publicBoard=energyBoard(o),code=energyCode;
+    function slotValue(p,enemy,own,who){
+      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
+      const total=effects.totalEnergy(available),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
+      let readiness=0,damage=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed)continue;const cost=Array.from(a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
         if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,Number(a.damage)||0);}}
       if(p.conditions.confusion)damage*=0.5;
       return {hp,energy:total,readiness,damage,setup:p.stack.length-1};
     }
-    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy,b),bench=b.bench.map(p=>slotValue(p,enemy,b));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {active,bench,base:{prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3}};}
+    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy,b,who),bench=b.bench.map(p=>slotValue(p,enemy,b,who));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {active,bench,base:{prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3}};}
     const enemySide=o.viewer==='player'?'opponent':'player',a=side(o.viewer),b=side(enemySide);
     if(strategic){
       // Bounded, symmetric heuristics: a prepared replacement is useful,
@@ -530,7 +550,7 @@
         const board=o.sides[who],enemy=o.sides[foe],active=board.active;
         info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
         info.base.boardSecurity=active&&!board.bench.length?-12:0;
-        const threatened=active&&info.active.hp>0&&opposing.active.damage>0&&directPrintedDamage(enemy.active,active)>=info.active.hp;
+        const threatened=active&&info.active.hp>0&&opposing.active.damage>0&&directPrintedDamage(publicBoard,foe,enemy.active,active)>=info.active.hp;
         // Printed prize value is only an estimate; modifiers and prevention
         // are resolved by the engine in simulated actions. Cap by prizes left.
         const prizeRisk=threatened?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
@@ -548,20 +568,16 @@
     const state=materialize(observation,scenario,seed);
     return simulationSession(state,observation.viewer,state.turnNumber,0);
   }
-  // Ordering-only printed readiness estimate. Conditional providers, modifiers
-  // and effects are deliberately not guessed; the engine still scores outcomes.
+  // Ordering-only printed attack estimate; use the shared live Energy provider
+  // on an isolated public board, including conditional and flexible Energy.
   const energyCode=Object.fromEntries(Object.entries(data.CLASSIC?.ENERGY_CODE||{}).map(([t,c])=>[c,t]));
-  function printedAttackPotential(slot,additional={}){
+  function printedAttackPotential(board,who,slot){
     if(!slot)return 0;
-    const available={...slot.energy};
-    for(const r of slot.specialEnergy||[])if(r.cardId==='base1-96')available.Colorless=(available.Colorless||0)+2;
-    for(const [t,n] of Object.entries(additional))available[t]=(available[t]||0)+n;
-    const total=Object.values(available).reduce((n,v)=>n+v,0);let best=0;
+    const available=core.effectiveEnergy(board,who,slot);let best=0;
     for(const a of data.cardById(slot.cardId)?.attacks||[]){
       const cost=Array.from(a.cost||'');if(cost.some(c=>!energyCode[c]))continue;
       if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
-      const counts={};for(const c of cost)if(c!=='C')counts[energyCode[c]]=(counts[energyCode[c]]||0)+1;
-      const missing=Math.max(0,cost.length-total,Object.entries(counts).reduce((n,[t,v])=>n+Math.max(0,v-(available[t]||0)),0));
+      const missing=missingEnergy(available,cost.join(''));
       best=Math.max(best,(15+Math.min(180,Math.max(0,Number(a.damage)||0)))/(1+missing)**2);
     }
     return best;
@@ -569,18 +585,13 @@
   // A conservative ordering hint, not a prediction of the next legal attack.
   // Only already-powered ordinary printed attacks without effects are used.
   // Never read hand, deck, Zone tail, RNG or any actual hidden opponent data.
-  function directPrintedDamage(slot,defender,additional={}){
+  function directPrintedDamage(board,who,slot,defender){
     if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion)return 0;
     const c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);if(!c||!d)return 0;
-    const available={...slot.energy};
-    for(const r of slot.specialEnergy||[])if(r.cardId==='base1-96')available.Colorless=(available.Colorless||0)+2;
-    for(const [t,n] of Object.entries(additional))available[t]=(available[t]||0)+n;
-    const total=Object.values(available).reduce((n,v)=>n+v,0);let best=0;
+    const available=core.effectiveEnergy(board,who,slot);let best=0;
     for(const a of c.attacks||[]){
       if(a.effect||a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
-      const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||cost.length>total)continue;
-      const counts={};for(const x of cost)if(x!=='C')counts[energyCode[x]]=(counts[energyCode[x]]||0)+1;
-      if(Object.entries(counts).some(([t,n])=>n>(available[t]||0)))continue;
+      const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
       let damage=Math.max(0,Number(a.damage)||0);if(!damage)continue;
       const types=c.types||[c.subtype];
       if(types.includes(d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))damage*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))damage+=Number(v.slice(1));}
@@ -601,17 +612,24 @@
     if(a.type==='attach'||a.type==='attachSpecial'){
       const c=a.type==='attachSpecial'?data.cardById(a.cardId):null;
       const t=a.type==='attach'?b.energyType:c?.basicEnergy?(c.energyType||c.subtype):null;
-      const added=t&&TYPES.includes(t)?{[t]:1}:c?.id==='base1-96'?{Colorless:2}:null;
-      if(!slot||!added)return 15; // Unknown conditional Energy: do not guess.
-      const gain=printedAttackPotential(slot,added)-printedAttackPotential(slot);
+      if(!slot||(!TYPES.includes(t)&&!c?.specialEnergy))return 15;
+      const board=energyBoard(state),after=energyBoard(state),old=after.sides[actor];
+      // Replace only the recipient in a detached board so continuous effects
+      // (e.g. Luminous Energy, multipliers) see the proposed physical card.
+      const preview={...slot,energy:{...slot.energy},specialEnergy:[...slot.specialEnergy]};
+      if(t&&TYPES.includes(t))preview.energy[t]=(preview.energy[t]||0)+1;
+      else preview.specialEnergy.push({uid:'planning-preview-energy',cardId:c.id});
+      if(slot===b.active)old.active=preview;else old.bench=old.bench.map(p=>p===slot?preview:p);
+      const gain=printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,slot);
       const hp=remainingPrintedHp(slot);let weight=slot===b.active?2:1.25;
       const foe=state.sides[actor==='player'?'opponent':'player']?.active;
       // Preserve immediate counter-KOs and last-Pokémon survival priorities.
       // A vulnerable Active with a backup receives a modest ordering discount,
       // not a ban; effects, modifiers, future attachments and switches may
       // change the actual result, which remains evaluated by the engine.
-      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&directPrintedDamage(foe,slot)>=hp){
-        const counter=directPrintedDamage(slot,foe,added),enemyHp=remainingPrintedHp(foe);
+      const enemy=actor==='player'?'opponent':'player';
+      if(riskAware&&slot===b.active&&b.bench.length&&hp>0&&foe&&directPrintedDamage(board,enemy,foe,slot)>=hp){
+        const counter=directPrintedDamage(after,actor,preview,foe),enemyHp=remainingPrintedHp(foe);
         if(!enemyHp||counter<enemyHp)weight=0.5;
       }
       return 10+Math.max(0,gain)*weight+Math.min(5,hp/40);
@@ -619,8 +637,8 @@
     if(a.type==='evolve')return a.target==='active'?65:48;
     if(a.type==='bench')return b.bench.length===0?70:20;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return 40;
-    if(a.type==='retreat'&&bench)return 20+Math.max(0,printedAttackPotential(bench)-printedAttackPotential(b.active));
-    if(a.type==='promote'&&bench)return 30+printedAttackPotential(bench);
+    if(a.type==='retreat'&&bench){const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
+    if(a.type==='promote'&&bench)return 30+printedAttackPotential(energyBoard(state),actor,bench);
     return 25;
   }
   function simulationSession(initial,observer,start,initialSteps,initialMemo){
@@ -657,9 +675,8 @@
       // Synthetic state can acquire ordinary effect bookkeeping after a step.
       // Project only the fields needed for the static score; this is not a
       // relaxation of observe() or materialization's strict live boundary.
-      function slot(p){return p?{cardId:p.cardId,damage:p.damage,energy:p.energy,specialEnergy:p.specialEnergy,stack:p.stack,conditions:p.conditions}:null;}
-      const sides={};for(const who of SIDES){const b=state.sides[who];sides[who]={active:slot(b.active),bench:b.bench.map(slot),handCount:b.hand.length,deckCount:b.deck.length,prizes:Array(b.prizes.length).fill(null),prizesTaken:b.prizesTaken,gxAttackUsed:b.gxAttackUsed,vstarPowerUsed:b.vstarPowerUsed,sm11GxLocked:b.sm11GxLocked};}
-      return scorePublicPosition({viewer,sides},strategic);
+      const board=energyBoard(state);for(const who of SIDES){const b=state.sides[who];board.sides[who].handCount=b.hand.length;board.sides[who].deckCount=b.deck.length;}
+      return scorePublicPosition({...board,viewer},strategic);
     }
     // A KO may finish our attack but await the opponent's mandatory promotion
     // before the engine advances the turn. Value the immediate KO without
