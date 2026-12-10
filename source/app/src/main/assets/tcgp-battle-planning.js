@@ -862,6 +862,42 @@
     // never preferred to a currently uncovered board evolution.
     return held===0&&b.hand.some(r=>nextInLine(data.cardById(r.cardId),c))?50:8;
   }
+  // Risk-aware switch ordering uses only the public board. The live resolver
+  // still decides payment, triggers, KO resolution and subsequent legality.
+  function publicSwitchOrder(state,actor,a,incoming){
+    const b=state.sides[actor],foe=actor==='player'?'opponent':'player',outgoing=b.active;
+    if(!incoming||a.type==='retreat'&&!outgoing||a.type==='promote'&&outgoing)return null;
+    const board=energyBoard(state);
+    const physical=p=>effects.totalEnergy(p.energy||{})+(p.specialEnergy||[]).length;
+    const profile=(field,p)=>{
+      if(!p)return {potential:0,damage:0,hp:0,exposure:0};
+      const target=field.sides[foe].active,hp=Math.max(0,effects.maxHp(field,actor,p,data.cardById)-p.damage),threat=directPublicDamage(field,foe,target,p);
+      const prizes=Math.min(field.sides[foe].prizes.length,data.CLASSIC.prizeValue(data.cardById(p.cardId)));
+      return {potential:printedAttackPotential(field,actor,p),damage:directPublicDamage(field,actor,p,target),hp,
+        exposure:hp>0&&threat>=hp?25+prizes*18+Math.min(6,physical(p))*6:0};
+    };
+    const before=profile(board,outgoing),after=clone(board),side=after.sides[actor],index=side.bench.findIndex(p=>p.uid===incoming.uid);
+    if(index<0)return null;
+    let paidCards=0;
+    if(a.type==='retreat'){
+      // Converted Basic payment records and exceptional switch triggers are
+      // left to full simulation. Never guess which conversion gets consumed.
+      if(SIDES.some(w=>(board.sides[w].neoEnergyConversions||[]).some(r=>r.targetUid===outgoing.uid)))return null;
+      const payment=core.retreatPaymentPreview(board,actor);if(!payment)return null;
+      const leaving=side.active;
+      for(const r of payment.basic){leaving.energy[r.type]=Math.max(0,Number(leaving.energy[r.type]||0)-r.count);paidCards+=r.count;}
+      const spent=new Set(payment.special.map(r=>r.uid));leaving.specialEnergy=leaving.specialEnergy.filter(r=>!spent.has(r.uid));paidCards+=spent.size;
+      if(payment.balloon){if(leaving.tool?.cardId===payment.balloon)leaving.tool=leaving.extraTools.shift()||null;else{const i=leaving.extraTools.findIndex(r=>r.cardId===payment.balloon);if(i>=0)leaving.extraTools.splice(i,1);}paidCards++;}
+      leaving.benchSlot=incoming.benchSlot;effects.clearTemporaryEffects(after,leaving);side.active=side.bench[index];side.bench[index]=leaving;
+    }else side.active=side.bench.splice(index,1)[0];
+    side.active.benchSlot=null;side.active.movedToActiveTurn=after.turnNumber;
+    const next=profile(after,side.active);
+    // Threat is a current-board estimate, not a promise about the next turn.
+    // Penalise exposing a prepared or multi-Prize Pokémon, reward readiness,
+    // and count actual cards paid rather than the nominal retreat cost.
+    if(a.type==='promote')return 30+next.potential*0.55+next.damage*0.55+Math.min(150,next.hp)*0.2-next.exposure;
+    return 20+(next.potential-before.potential)*0.55+(next.damage-before.damage)*0.5+Math.max(-20,Math.min(20,(next.hp-before.hp)*0.15))+before.exposure-next.exposure-paidCards*10;
+  }
   function tacticalOrderScore(state,actor,a,riskAware=false,legal=[]){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
@@ -907,8 +943,8 @@
     if(a.type==='bench')return (riskAware?basicSetupOrder(b,data.cardById(a.cardId)):null)??(b.bench.length===0?70:20);
     if(a.type==='effectChoice'&&riskAware)return searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a)??40):40;
-    if(a.type==='retreat'&&bench){const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
-    if(a.type==='promote'&&bench)return 30+printedAttackPotential(energyBoard(state),actor,bench);
+    if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
+    if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
   }
   function simulationSession(initial,observer,start,initialSteps,initialMemo,scoreCache=publicScoreCache()){
