@@ -34395,7 +34395,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   }
   function toolCapacity(state,side,slot,cardById){if(!slot)return 1;if(Number(slot.syntheticToolCapacity)>0)return Number(slot.syntheticToolCapacity);const card=cardById(slot.cardId);let cap=state?.format==='classic'&&card?.ancientTrait?.name==='θ Double'?2:1;// Multi Adapter is a team aura; suppression applies to its source, not recipients.
     if(state?.format==='classic'&&String(card?.name||'').includes('Rotom')&&pokemonOn(state.sides[side]).some(p=>['me2-29','me2-111','me2-126'].includes(p.cardId)&&!abilitiesSuppressed(state,side,p,cardById)))cap=Math.max(cap,2);
-    if(abilitiesSuppressed(state,side,slot,cardById))return cap;const abilities=upgradeAbilities(slot,cardById,state),ctx={state,side,foeSide:side==='player'?'opponent':'player',attacker:slot,defender:state.sides[side==='player'?'opponent':'player'].active,cardById};const scan=e=>{if(!e)return;if(e.type==='sequence'){for(const x of e.effects||[])scan(x);return;}if(e.type==='toolCapacity'&&conditionMatches(e.condition,ctx))cap=Math.max(cap,Number(e.amount||1));};for(const ability of abilities)if(ability.type==='passive')scan(ability.effect);return cap;}
+    const abilities=upgradeAbilities(slot,cardById,state);if(!abilities.some(a=>a.type==='passive'&&hasPassiveRule(a.effect,'toolCapacity'))||abilitiesSuppressed(state,side,slot,cardById))return cap;const ctx={state,side,foeSide:side==='player'?'opponent':'player',attacker:slot,defender:state.sides[side==='player'?'opponent':'player'].active,cardById};const scan=e=>{if(!e)return;if(e.type==='sequence'){for(const x of e.effects||[])scan(x);return;}if(e.type==='toolCapacity'&&conditionMatches(e.condition,ctx))cap=Math.max(cap,Number(e.amount||1));};for(const ability of abilities)if(ability.type==='passive')scan(ability.effect);return cap;}
   function passiveModifiers(effect,source,side,state,slot,stat,out,cardById){
     if(!effect)return;
     if(effect.type==='sequence'){effect.effects.forEach(e=>passiveModifiers(e,source,side,state,slot,stat,out,cardById));return;}
@@ -34436,8 +34436,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
       if(esp)return {sourceUid:subject.uid,abilityName:"Sabrina's ESP",rule:{type:'coinReroll',scope:'attack'}};
     }
     for(const source of pokemonOn(ss)){
-      if(abilitiesSuppressed(state,side,source,cardById))continue;
-      const card=cardById(source.cardId),abilities=upgradeAbilities(source,cardById,state);
+      const abilities=upgradeAbilities(source,cardById,state);if(!abilities.some(a=>a.type==='passive'&&hasPassiveRule(a.effect,'coinReroll','scope',scope))||abilitiesSuppressed(state,side,source,cardById))continue;
       for(const ability of abilities){if(ability.disabledByStatus&&(source.conditions?.sleep||source.conditions?.paralysis||source.conditions?.confusion))continue;if(ability.type!=='passive'||ability.activeOnly&&ss.active!==source||ability.benchOnly&&ss.active===source)continue;
         const ctx={state,side,foeSide:side==='player'?'opponent':'player',attacker:source,defender:state.sides[side==='player'?'opponent':'player'].active,cardById};
         const rule=scanEffect(ability.effect,'coinReroll',ctx);if(!rule||rule.scope!==scope)continue;
@@ -34873,15 +34872,14 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(activeToolsOf(state,slot,cardById).some(ref=>ref.cardId==='ex14-80'))return true;
     for(const tool of activeToolsOf(state,slot,cardById))if(find(cardById(tool.cardId)?.effect))return true;
     for(const source of pokemonOn(ss)){
-      if(abilitiesSuppressed(state,side,source,cardById))continue;
-      const card=cardById(source.cardId),abilities=upgradeAbilities(source,cardById,state);
+      const abilities=upgradeAbilities(source,cardById,state);if(!abilities.some(a=>a.type==='passive'&&hasPassiveRule(a.effect,'previousEvolutionAttacks'))||abilitiesSuppressed(state,side,source,cardById))continue;
       for(const a of abilities){if(a.type!=='passive'||a.activeOnly&&ss.active!==source||a.benchOnly&&ss.active===source)continue;const rule=find(a.effect);if(!rule)continue;if(source===slot&&(!rule.scope||rule.scope==='self'))return true;if(rule.scope==='team'&&matchesFilter(cardById(slot.cardId),rule.filter,slot))return true;}
     }
     return false;
   }
 
 
-  function coinBonusAmount(state,side,slot,attackName,cardById){if(!slot||!attackName)return 0;let total=0;for(const source of pokemonOn(state.sides[side])){if(abilitiesSuppressed(state,side,source,cardById))continue;const card=cardById(source.cardId),abilities=upgradeAbilities(source,cardById,state);for(const a of abilities){if(a.type!=='passive'||a.activeOnly&&state.sides[side].active!==source||a.benchOnly&&state.sides[side].active===source)continue;const scan=e=>{if(!e)return;if(e.type==='sequence')return e.effects.forEach(scan);if(e.type==='coinBonus'&&e.attackName===attackName)total+=Number(e.amount||0);};scan(a.effect);}}return total;}
+  function coinBonusAmount(state,side,slot,attackName,cardById){if(!slot||!attackName)return 0;let total=0;for(const source of pokemonOn(state.sides[side])){const abilities=upgradeAbilities(source,cardById,state);if(!abilities.some(a=>a.type==='passive'&&hasPassiveRule(a.effect,'coinBonus','attackName',attackName))||abilitiesSuppressed(state,side,source,cardById))continue;for(const a of abilities){if(a.type!=='passive'||a.activeOnly&&state.sides[side].active!==source||a.benchOnly&&state.sides[side].active===source)continue;const scan=e=>{if(!e)return;if(e.type==='sequence')return e.effects.forEach(scan);if(e.type==='coinBonus'&&e.attackName===attackName)total+=Number(e.amount||0);};scan(a.effect);}}return total;}
 
   function attackSpecificBonus(slot,attackName){return Number(slot?.stackedAttackBonuses?.[attackName]||0);}
   function consumeDamageGuard(slot,kind){if(!slot)return;if(kind==='firstDamage')slot.firstDamageGuardConsumed=true;}
@@ -34905,8 +34903,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     }
 
     for(const sourceSide of ['player','opponent'])for(const source of pokemonOn(state.sides[sourceSide])){
-      if(abilitiesSuppressed(state,sourceSide,source,cardById))continue;
-      const card=cardById(source.cardId),abilities=upgradeAbilities(source,cardById,state);
+      const abilities=upgradeAbilities(source,cardById,state);if(!abilities.some(a=>a.type==='passive'&&hasPassiveRule(a.effect,'healingBlock'))||abilitiesSuppressed(state,sourceSide,source,cardById))continue;
       for(const a of abilities){if(a.type!=='passive')continue;const find=e=>e&&(e.type==='healingBlock'?e:e.type==='sequence'?(e.effects.map(find).find(Boolean)||null):null),rule=find(a.effect);if(!rule)continue;if(a.activeOnly&&state.sides[sourceSide].active!==source||a.benchOnly&&state.sides[sourceSide].active===source)continue;if(rule.condition&&!conditionMatches(rule.condition,{state,side:sourceSide,foeSide:sourceSide==='player'?'opponent':'player',attacker:source,defender:state.sides[sourceSide==='player'?'opponent':'player'].active,cardById}))continue;if(rule.scope==='opponentActive'){if(sourceSide!==targetSide&&state.sides[targetSide].active===slot)return true;continue;}if(rule.scope==='both'||sourceSide===targetSide)return true;}
     }
     if(state.stadium){const st=cardById(activeStadium(state,slot,cardById)?.cardId);const find=e=>e&&(e.type==='healingBlock'?e:e.type==='sequence'?(e.effects.map(find).find(Boolean)||null):null);if(find(st?.effect))return true;}
@@ -36070,7 +36067,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
         !abilitiesSuppressed(state,otherSide,opp.active,cardById))return false;
     }
     if(state?.format==='classic'&&cardById(slot?.cardId)?.stage==='Basic'){const foe=state.sides[side==='player'?'opponent':'player']?.active;if(foe?.cardId==='ex10-18'&&!abilitiesSuppressed(state,side==='player'?'opponent':'player',foe,cardById))return false;}
-    if(!slot||abilitiesSuppressed(state,side,slot,cardById))return true;const card=cardById(slot.cardId),ctx={state,side,foeSide:side==='player'?'opponent':'player',attacker:slot,defender:state.sides[side==='player'?'opponent':'player'].active,cardById,maxHp:null};const check=e=>{if(!e)return true;if(e.type==='sequence')return e.effects.every(check);if(e.type==='attackRequirement')return conditionMatches(e.condition,ctx);return true;};for(const ability of upgradeAbilities(slot,cardById,state))if(ability.type==='passive'&&!check(ability.effect))return false;return true;}
+    if(!slot)return true;const abilities=upgradeAbilities(slot,cardById,state);if(!abilities.some(a=>a.type==='passive'&&hasPassiveRule(a.effect,'attackRequirement'))||abilitiesSuppressed(state,side,slot,cardById))return true;const ctx={state,side,foeSide:side==='player'?'opponent':'player',attacker:slot,defender:state.sides[side==='player'?'opponent':'player'].active,cardById,maxHp:null};const check=e=>{if(!e)return true;if(e.type==='sequence')return e.effects.every(check);if(e.type==='attackRequirement')return conditionMatches(e.condition,ctx);return true;};for(const ability of abilities)if(ability.type==='passive'&&!check(ability.effect))return false;return true;}
   function isLocked(state,slot,action,attackName){if(action==='retreat'&&slot?.swsh1Octolock&&state.sides[slot.swsh1Octolock.sourceSide]?.active?.uid===slot.swsh1Octolock.sourceUid)return true;return (slot?.locks||[]).some(l=>l.action===action&&(l.expiresTurn==null||state.turnNumber<=l.expiresTurn)&&(!l.attackName||l.attackName===attackName));}
   // Evasion Jutsu is damage prevention, not attack-effect or counter prevention.
   function det1EvasionDamage(state,side,slot,amount,cardById,random){
