@@ -23,6 +23,15 @@ function recordCoverage(row,{phase,enabled,invoked,before={},after={},proposal,a
  // Only count actual live legal menus; never infer availability from Energy.
  if(phase==='battle'&&Array.isArray(legal)){const available=legal.some(a=>a.type==='attack'),m=row.attackOpportunity;if(available)m.available++;if(type==='attack')m.attacks++;if(type==='endTurn'){if(available){m.endTurnWithAttack++;inc(m.passedByPath,kind);}else m.endTurnWithoutAttack++;}}return kind;
 }
+// Offline public-board decision trace. No hidden cards, sampled states, RNG or
+// raw action payloads; never used to select a move. Snapshot the position before
+// the engine applies the action (including choices and promotions).
+function traceDecision(state,side,kind,action,legal,before={},after={}){
+ const delta=k=>(after[k]||0)-(before[k]||0);
+ const incremented=k=>Object.entries(after[k]||{}).filter(([key,n])=>n>(before[k]?.[key]||0)).map(([key])=>key);
+ const publicBoard=w=>{const b=state.sides[w],p=b.active;return {prizes:b.prizes.length,active:p?{cardId:p.cardId,damage:p.damage}:null,bench:b.bench.filter(Boolean).length,handCount:b.hand.length,deckCount:b.deck.length};};
+ return {turn:state.turnNumber,phase:state.phase,side,kind,action:action?.type||'none',legalCount:legal.length,legalAttacks:legal.filter(a=>a.type==='attack').length,depth:kind==='planned'||kind==='forced'?Number(incremented('depthCounts')[0]??0):null,reason:kind==='failed-search'?incremented('reasons')[0]??null:null,expanded:delta('expanded'),timeCut:delta('timeCutSearches')>0,extensionRejected:delta('extensionCoverageRejections')>0,recovered:delta('recoverySelections')>0,board:{player:publicBoard('player'),opponent:publicBoard('opponent')}};
+}
 function mergeCoverage(rows,tier){const r=coverageRow();for(const row of rows){r.decisions+=row.decisions;r.battleDecisions+=row.battleDecisions;for(const k of ['counts','depths','actions','fallbackReasons'])for(const [key,n] of Object.entries(row[k]))inc(r[k],key,n);const m=row.attackOpportunity||{};for(const k of ['available','attacks','endTurnWithAttack','endTurnWithoutAttack'])r.attackOpportunity[k]+=m[k]||0;for(const [k,n] of Object.entries(m.passedByPath||{}))inc(r.attackOpportunity.passedByPath,k,n);}
  const planned=r.counts.planned,attempts=planned+r.counts.forced+r.counts['failed-search'];const target=horizonFor[tier];
  const depthAtLeast=n=>Object.entries(r.depths).filter(([d])=>Number(d)>=n).reduce((v,[,c])=>v+c,0);
@@ -37,7 +46,8 @@ function play(task,opts={}){
  const {pair,fixture,lower,higher,mode}=task,sideTier=side=>side===fixture.competitiveSide?higher:lower;
  const deck=pair.competitive.selected.flatMap(c=>Array(c.quantity).fill(c.id)).sort(),sessions={},trackers=[];let initialized=false;
  const opportunities={player:0,opponent:0},observationFailures={player:{},opponent:{}};
- const coverage={player:coverageRow(),opponent:coverageRow()};
+ const coverage={player:coverageRow(),opponent:coverageRow()},trace=[];
+ if(opts.trace&&!opts.coverage)throw Error('Decision trace requires coverage');
  const nodeOnly=opts.nodeOnly===true,profile=opts.profile??'full';if(nodeOnly&&mode!=='evaluation-ablation')throw Error('Node-only clock is restricted to evaluation ablation');
  if(!['full','quick'].includes(profile)||profile==='quick'&&(!nodeOnly||mode!=='evaluation-ablation'))throw Error('Quick profile is restricted to node-only evaluation ablation');
  const maxActions=opts.maxActions??1200;if(!Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)throw Error('Invalid benchmark action cap');
@@ -63,12 +73,12 @@ function play(task,opts={}){
    let action;const original=globalThis.performance;
    try{if(nodeOnly)globalThis.performance={now:()=>0};action=AI.chooseAction(state,side,sideTier(side),n,choose);}
    finally{if(nodeOnly)globalThis.performance=original;}
-   if(opts.coverage)recordCoverage(coverage[side],{phase,enabled:!!session,invoked,before,after:session?.summary()||{},proposal,action,legal});
+   if(opts.coverage){const after=session?.summary()||{},kind=recordCoverage(coverage[side],{phase,enabled:!!session,invoked,before,after,proposal,action,legal});if(opts.trace)trace.push(traceDecision(state,side,kind,action,legal,before,after));}
    return action;
  }};
  let game;try{game=A.simulate(pair,fixture,{...opts,policy});}finally{for(const t of trackers)t.stop();}
  const label=w=>w===fixture.competitiveSide?'higher':'lower';
- return {...game,difficulty:null,mode,lower,higher,clock:nodeOnly?'node-only':'wall-time',profile,maxActions,elapsedMs:Number(process.hrtime.bigint()-start)/1e6,...(mode==='evaluation-ablation'?{evaluation:{higher:'strategic',lower:'baseline'}}:{}),tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner,...(opts.coverage?{coverage:Object.fromEntries(sides.map(w=>[label(w),mergeCoverage([coverage[w]],sideTier(w))]))}:{}),...(opts.diagnoseObservations?{observationFailures:Object.fromEntries(sides.map(w=>[label(w),observationFailures[w]]))}:{})};
+ return {...game,difficulty:null,mode,lower,higher,clock:nodeOnly?'node-only':'wall-time',profile,maxActions,elapsedMs:Number(process.hrtime.bigint()-start)/1e6,...(mode==='evaluation-ablation'?{evaluation:{higher:'strategic',lower:'baseline'}}:{}),tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner,...(opts.trace?{trace}:{}),...(opts.coverage?{coverage:Object.fromEntries(sides.map(w=>[label(w),mergeCoverage([coverage[w]],sideTier(w))]))}:{}),...(opts.diagnoseObservations?{observationFailures:Object.fromEntries(sides.map(w=>[label(w),observationFailures[w]]))}:{})};
 }
 function summarize(games){const r={attempted:games.length,statuses:{},wins:{higher:0,lower:0,draw:0},unresolved:0,turnLimit:0,planner:{}};
  for(const label of ['higher','lower'])r.planner[label]={enabledGames:0,battleDecisions:0,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,totalMs:0,achievedTurns:0,depthCounts:{},reasons:{},forced:0,fourTurnFallback:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,timeCutSearches:0,hypothesisFailures:{},unmappedTypes:{},observationFailures:{}};
@@ -85,4 +95,4 @@ if(require.main===module){const args=process.argv.slice(2),get=(k,d)=>args.find(
  for(const task of selected){const g=play(task,{diagnoseObservations:args.includes('--diagnose-observations'),coverage:args.includes('--coverage'),nodeOnly,profile,maxActions});games.push(g);console.error(g.id,g.status,g.winnerStyle,g.turnNumber,JSON.stringify(g.planner));}
  console.log(JSON.stringify({schema:3,scope:'Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Evaluation-ablation compares strategic Expert with baseline Expert, both using the same search and fallback. Node-only mode disables wall deadlines for offline evaluation; planner timings are zero, actual elapsedMs is diagnostic only. Wall-time outcomes may vary by machine. Recovery attempts count narrow retries, recovery selections count their mapped legal proposals, and recovery expanded nodes include incremental extensions. Time-cut searches include partial cuts even if a move was selected. Optional coverage counts every policy decision; successful searches and Expert forced-root selections are separated from failed searches, skips, and non-battle phases. Quick profile is an offline reduced-work experiment (128 nodes, one search per turn on both sides); it is not full Expert. Turn limits and action caps are unresolved, not wins.',settings,summary:summarize(games),games},null,2));if(summarize(games).unresolved)process.exitCode=1;
 }
-module.exports={tasks,play,summarize,coverageRow,recordCoverage,mergeCoverage};
+module.exports={tasks,play,summarize,coverageRow,recordCoverage,mergeCoverage,traceDecision};
