@@ -2009,6 +2009,7 @@
     const spec=legacyZoneSearchSpecs[effect.rule];if(!spec)return false;
     const ss=own(ctx),zone=ss.energySupply;
     if(!Array.isArray(zone))return false;
+    if(['dp3:50:attractCurrent','pl1:attractCurrent'].includes(effect.rule)&&(effect.typedChoices||effect.stage))return false;
     if(!effect.hybridBasicStage&&(ss.deck||[]).some(ref=>ctx.cardById(ref.cardId)?.basicEnergy))return false;
     const cards=pokemonOn(ss),foes=pokemonOn(other(ctx));
     if(spec.requireOpponentEx&&!foes.some(p=>{
@@ -2066,6 +2067,48 @@
       options:options.map(t=>'Search for '+t+' Basic Energy'),
       effect:{...effect,hybridBasicStage:'type',hybridBasicOptions:options,hybridBasicRemaining:remaining,hybridBasicSuccessfulTypes:successful}});
     return true;
+  }
+
+  // Typed legacy searches can use physical Energy cards AND the finite Zone.
+  // The Zone coin spends one attempt on tails, but never consumes a unit.
+  function typedPhysicalOrZoneSearch(ctx,e,energyType,total,basicOnly=false){
+    const ss=own(ctx),taken=Math.max(0,Number(e.taken||0));
+    const typed=ref=>{const c=ctx.cardById(ref?.cardId);return c?.kind==='energy'&&c.subtype===energyType&&(!basicOnly||c.basicEnergy);};
+    const targets=ref=>pokemonOn(ss).filter(p=>typed(ref)&&recoverPhysicalEnergyLegal(ctx,ref,p));
+    const eligible=()=>ss.deck.filter(ref=>targets(ref).length);
+    const zoneAvailable=()=>ctx.state.format==='classic'&&Array.isArray(ss.energySupply)&&ss.energySupply.includes(energyType)&&pokemonOn(ss).length>0;
+    const finish=()=>ctx.shuffle?.(ctx.state,ss.deck);
+    const askTarget=(next,choice)=>ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:(choice.kind==='zone'?pokemonOn(ss):targets(ss.deck.find(r=>r.uid===choice.uid))).map(p=>p.uid),effect:{...e,stage:choice.kind==='zone'?'typedZoneTarget':'target',uid:choice.uid,taken:next}});
+    const offer=next=>{
+      if(next>=total){finish();return;}
+      const refs=eligible();
+      if(zoneAvailable()){
+        const choices=[...refs.map(r=>({kind:'deck',uid:r.uid,cardId:r.cardId})),{kind:'zone'}];
+        ctx.requestChoice?.({kind:'option',side:'self',optional:true,options:choices.map(c=>c.kind==='zone'?'Search Energy Zone for '+energyType+' Basic Energy':ctx.cardById(c.cardId)?.name||c.cardId),optionCardIds:choices.map(c=>c.cardId||neoBasicIds[energyType]),effect:{...e,stage:'typedSource',typedChoices:choices,taken:next,uid:undefined}});return;
+      }
+      if(refs.length)ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'energy',subtype:energyType,...(basicOnly?{basicEnergy:true}:{})},allowedUids:refs.map(r=>r.uid),optional:true,effect:{...e,stage:'energy',taken:next,uid:undefined}});else finish();
+    };
+    if(ctx.resolvingChoice&&ctx.action?.choiceSkip){finish();return;}
+    if(ctx.resolvingChoice&&e.stage==='typedSource'){
+      const c=e.typedChoices?.[Number(ctx.action.choiceOption)];
+      if(!c||(c.kind==='zone'?!zoneAvailable():c.kind!=='deck'||!eligible().some(r=>r.uid===c.uid))){offer(taken);return;}
+      askTarget(taken,c);return;
+    }
+    if(ctx.resolvingChoice&&e.stage==='typedZoneTarget'){
+      const target=selected(ctx,ss);if(!pokemonOn(ss).includes(target)||!zoneAvailable()){offer(taken);return;}
+      const got=neoSupplyTake({...ctx,basicEnergyDeckSearch:true},ss,energyType,1);
+      if(got){target.energy=target.energy||{};target.energy[energyType]=Number(target.energy[energyType]||0)+got;ctx.onEnergyAttached?.(target,energyType,got,{fromHand:false,fromZone:true,source:'printed Basic Energy deck search'});}
+      offer(taken+1);return;
+    }
+    if(ctx.resolvingChoice&&e.stage==='target'){
+      const target=selected(ctx,ss),ref=ss.deck.find(r=>r.uid===e.uid);
+      const added=targets(ref).includes(target)&&attachRecoveredPhysicalEnergy(ctx,ss.deck,ref,target);offer(taken+(added?1:0));return;
+    }
+    if(ctx.resolvingChoice&&e.stage==='energy'){
+      const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];if(!targets(ref).length){offer(taken);return;}
+      askTarget(taken,{kind:'deck',uid:ref.uid});return;
+    }
+    offer(taken);
   }
 
   function neoSupplyTakeAt(ctx,ss,index,type){
@@ -10028,6 +10071,7 @@
     }
     if(key==='powerWave'){for(const owner of [ss,foe])for(const p of board(owner)){const hasPower=(card({cardId:p.cardId})?.abilities||[]).some(x=>x.printedPowerType==='power');if(hasPower)deal(p,30,owner===foe,true);}return;}
     if(key==='attractCurrent'){
+      if(e.typedChoices||(!e.stage&&ctx.state.format==='classic'&&(ss.energySupply||[]).includes('Lightning'))){typedPhysicalOrZoneSearch(ctx,e,'Lightning',1,true);return;}
       const typed=ref=>card(ref)?.basicEnergy&&card(ref)?.subtype==='Lightning';
       const list=deckOptions(ss,typed),finish=()=>ctx.shuffle?.(ctx.state,ss.deck);
       if(ctx.resolvingChoice&&ctx.action?.choiceSkip){finish();return;}
@@ -18317,18 +18361,7 @@
       const heads=coin(ctx);if(heads)ctx.requestChoice?.({kind:'discardCard',side:'self',filter:{kind:'energy'},effect:{...e,stage:'choose'}});return;
     }
     if(dp3Rule==='40:shadowCharge'||dp3Rule==='50:attractCurrent'){
-      const energyType=dp3Rule==='40:shadowCharge'?'Darkness':'Lightning',total=dp3Rule==='40:shadowCharge'?2:1,taken=Number(e.taken||0);
-      const typed=ref=>{const c=ctx.cardById(ref?.cardId);return c?.kind==='energy'&&c.subtype===energyType;};
-      const targets=ref=>pokemonOn(ss).filter(p=>typed(ref)&&recoverPhysicalEnergyLegal(ctx,ref,p));
-      const eligible=()=>ss.deck.filter(ref=>targets(ref).length);
-      const finish=()=>ctx.shuffle?.(ctx.state,ss.deck);
-      const offer=next=>{if(next>=total){finish();return;}const refs=eligible();if(refs.length)ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'energy',subtype:energyType},allowedUids:refs.map(r=>r.uid),optional:true,effect:{...e,stage:'energy',taken:next,uid:undefined}});else finish();};
-      if(ctx.resolvingChoice&&ctx.action?.choiceSkip){finish();return;}
-      if(e.stage==='target'&&ctx.resolvingChoice){const target=sel('self'),ref=ss.deck.find(r=>r.uid===e.uid);
-        const added=targets(ref).includes(target)&&attachRecoveredPhysicalEnergy(ctx,ss.deck,ref,target);offer(taken+(added?1:0));return;}
-      if(e.stage==='energy'&&ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];const valid=targets(ref);if(!valid.length){offer(taken);return;}
-        ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:valid.map(p=>p.uid),effect:{...e,stage:'target',uid:ref.uid,taken}});return;}
-      offer(taken);return;
+      typedPhysicalOrZoneSearch(ctx,e,dp3Rule==='40:shadowCharge'?'Darkness':'Lightning',dp3Rule==='40:shadowCharge'?2:1);return;
     }
     if(dp3Rule==='40:chipOff'){if(foe.hand.length>=6)dp3RandomDiscard(foe,foe.hand.length-5);return;}
     if(dp3Rule==='40:darkEngage'){if(ss.active)ss.active.dp3DarkUntil=ctx.state.turnNumber;return;}
