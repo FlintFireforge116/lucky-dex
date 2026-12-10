@@ -24799,9 +24799,10 @@
         if(effect.rule==='solBurstGX'){
           const ss=own(ctx),remaining=Math.max(0,Number(effect.remaining??5));
           // Keep the finite Energy Zone separate from actual cards in deck.
+          const targets=ref=>pokemonOn(ss).filter(p=>!ref||recoverPhysicalEnergyLegal(ctx,ref,p));
           const choices=()=>[
-            ...ss.deck.filter(ref=>ctx.cardById(ref.cardId)?.kind==='energy').map(ref=>({kind:'deck',uid:ref.uid,cardId:ref.cardId})),
-            ...[...new Set(ss.energySupply||[])].map(type=>({kind:'zone',type}))
+            ...ss.deck.filter(ref=>targets(ref).length).map(ref=>({kind:'deck',uid:ref.uid,cardId:ref.cardId})),
+            ...[...new Set(ss.energySupply||[])].filter(()=>targets().length).map(type=>({kind:'zone',type}))
           ];
           const offer=left=>{
             const pool=choices();if(left<=0||!pool.length){ctx.shuffle?.(ctx.state,ss.deck);return;}
@@ -24811,28 +24812,24 @@
             const i=Number(ctx.action?.choiceOption);
             if(i===(effect.options||[]).length){ctx.shuffle?.(ctx.state,ss.deck);break;}
             const c=(effect.options||[])[i];
-            if(!c||c.kind==='deck'&&!ss.deck.some(r=>r.uid===c.uid)||c.kind==='zone'&&!(ss.energySupply||[]).includes(c.type))break;
-            ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,effect:{...effect,phase:'target',selectedSource:c,remaining}});
+            if(!c||!choices().some(x=>x.kind===c.kind&&(x.kind==='deck'?x.uid===c.uid:x.type===c.type))){offer(remaining);break;}
+            const ref=c.kind==='deck'?ss.deck.find(r=>r.uid===c.uid):null;
+            ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:targets(ref).map(p=>p.uid),effect:{...effect,phase:'target',selectedSource:c,remaining}});
             break;
           }
           if(ctx.resolvingChoice&&effect.phase==='target'){
             const target=selected(ctx,ss),c=effect.selectedSource;
-            if(!target||!pokemonOn(ss).includes(target)||!c)break;
+            if(!target||!pokemonOn(ss).includes(target)||!c){offer(remaining);break;}
             let type=null,uid=null,added=false;
             if(c.kind==='deck'){
-              const i=ss.deck.findIndex(ref=>ref.uid===c.uid),ref=ss.deck[i],card=ref&&ctx.cardById(ref.cardId);
-              if(i>=0&&card?.kind==='energy'){
-                ss.deck.splice(i,1);uid=ref.uid;
-                if(card.basicEnergy){type=card.energyType||card.subtype;
-                  target.energy=target.energy||{};target.energy[type]=Number(target.energy[type]||0)+1;
-                  ctx.onEnergyAttached?.(target,type,1,{fromHand:false,energyCardId:ref.cardId});}
-                else{target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push(ref);}
-                added=true;
-              }
+              const ref=ss.deck.find(ref=>ref.uid===c.uid),card=ref&&ctx.cardById(ref.cardId);
+              if(!attachRecoveredPhysicalEnergy(ctx,ss.deck,ref,target)){offer(remaining);break;}
+              uid=ref.uid;type=card.basicEnergy?(card.energyType||card.subtype):null;added=true;
             }else if(c.kind==='zone'){
               // Each NEW Basic Energy search gets a coin flip as required by
               // the shared hybrid Energy Zone rule. Tails does not spend it.
               const index=(ss.energySupply||[]).indexOf(c.type);
+              if(index<0){offer(remaining);break;}
               if(index>=0){const taken=neoSupplyTakeAt({...ctx,basicEnergyDeckSearch:true},ss,index,c.type);
                 if(taken){type=c.type;target.energy=target.energy||{};
                   target.energy[type]=Number(target.energy[type]||0)+1;
@@ -25417,11 +25414,8 @@
         }
         if(k==='eatSloppily'){
           for(let i=0;i<5&&ss.deck.length;i++){
-            const ref=ss.deck.shift(),c=card(ref);
-            if(c?.kind==='energy'&&a){if(c.basicEnergy){const type=c.energyType||c.subtype;a.energy[type]=Number(a.energy[type]||0)+1;
-                ctx.onEnergyAttached?.(a,type,1,{fromHand:false});}
-              else {a.specialEnergy=a.specialEnergy||[];a.specialEnergy.push(ref);ctx.onEnergyAttached?.(a,Object.keys(c.effect?.provides||{})[0]||'Colorless',1,{fromHand:false,energyCardId:ref.cardId});}
-            }else ss.discard.push(ref);
+            const ref=ss.deck[0];
+            if(!attachRecoveredPhysicalEnergy(ctx,ss.deck,ref,a))ss.discard.push(ss.deck.shift());
           }break;
         }
         if(k==='glutton')break; // Damage-triggered +2 prizes in KO resolver.
@@ -26726,9 +26720,11 @@
           if(opts.length)ask({kind:'option',options:opts.map(src=>'Find '+src.label),optional:true},{stage:'source',sources:opts,remainingTypes:remaining,zoneSearchMode:true});
           break;
         }
-        if(rule==='strongCharge'||rule==='synthesis'||rule==='solBurst'){
-          const required=rule==='synthesis'?['Grass']:rule==='strongCharge'?['Grass','Lightning']:null;
-          const left=effect.remainingTypes||required;const count=Number(effect.count??(rule==='solBurst'?5:left?.length||0));
+        // All Sol Burst-GX printings use the same physical/Zone search and target validation.
+        if(rule==='solBurst'){applyEffect({...effect,type:'sm5Rule',rule:'solBurstGX'},ctx);break;}
+        if(rule==='strongCharge'||rule==='synthesis'){
+          const required=rule==='synthesis'?['Grass']:['Grass','Lightning'];
+          const left=effect.remainingTypes||required;const count=Number(effect.count??(left?.length||0));
           if(effect.stage==='target'&&ctx.resolvingChoice){const target=getTarget();const ref=ss.deck.find(r=>r.uid===effect.refUid);if(!target||!ref||!validEnergy(ref))break;const i=ss.deck.indexOf(ref);ss.deck.splice(i,1);const en=c(ref);if(en.specialEnergy){target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push(ref);}else if(en.basicEnergy){const type=en.energyType||en.subtype;target.energy[type]=Number(target.energy?.[type]||0)+1;ctx.onEnergyAttached?.(target,type,1,{fromDeck:true});}
             ctx.shuffle(ctx.state,ss.deck);const more=required?left.filter(t=>t!==(c(ref)?.energyType||c(ref)?.subtype)):[];if(count>1){const remaining=ss.deck.filter(r=>validEnergy(r)&&(!required||more.includes(c(r)?.energyType||c(r)?.subtype)));if(remaining.length)ask({kind:'deckCard',filter:{kind:'energy'},allowedUids:remaining.map(r=>r.uid)},{stage:'source',remainingTypes:more,count:count-1});}break;}
           if(ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action?.choiceDeckIndex)];if(!ref||!validEnergy(ref)||required&&!left?.includes(c(ref)?.energyType||c(ref)?.subtype))break;ask({kind:'pokemon',includeActive:true},{stage:'target',refUid:ref.uid,remainingTypes:left,count});break;}
@@ -26830,37 +26826,26 @@ if(limit>1&&available().length)ask({kind:'option',options:available().map(x=>x.l
         if(rule==='energyAbsorption'){
           const target=ctx.attacker;if(!target)return;
           const available=()=>[
-            ...(ss.discard||[]).filter(ref=>get(ref)?.kind==='energy')
+            ...(ss.discard||[]).filter(ref=>recoverPhysicalEnergyLegal(ctx,ref,target))
               .map(ref=>({kind:'physical',uid:ref.uid,label:get(ref)?.name||'Energy'})),
             ...Object.entries(ss.energyDiscard||{}).filter(([,n])=>Number(n)>0)
               .map(([type])=>({kind:'zone',type,label:type+' Energy (discarded Zone card)'}))
           ];
           if(ctx.resolvingChoice){
-            const option=available()[Number(ctx.action?.choiceOption)];if(!option)return;
+            const option=(effect.recoveryOptions||available())[Number(ctx.action?.choiceOption)];if(!option)return;
             if(option.kind==='zone'){
               if(Number(ss.energyDiscard?.[option.type]||0)<=0)return;
               ss.energyDiscard[option.type]--;target.energy=target.energy||{};
               target.energy[option.type]=Number(target.energy[option.type]||0)+1;
               ctx.onEnergyAttached?.(target,option.type,1,{fromDiscard:true});
             }else{
-              const ix=(ss.discard||[]).findIndex(ref=>ref.uid===option.uid),ref=ss.discard[ix];
-              if(ix<0||get(ref)?.kind!=='energy')return;
-              ss.discard.splice(ix,1);const c=get(ref);
-              if(c.specialEnergy){target.specialEnergy=target.specialEnergy||[];
-                target.specialEnergy.push(ref);
-                const provides=ref.provides||c.effect?.provides||{};
-                const first=Object.entries(provides).find(([,n])=>Number(n)>0);
-                if(first)ctx.onEnergyAttached?.(target,first[0],Number(first[1]),{fromDiscard:true,cardId:ref.cardId});
-              }else if(c.basicEnergy){const type=c.energyType||c.subtype;
-                target.energy=target.energy||{};
-                target.energy[type]=Number(target.energy[type]||0)+1;
-                ctx.onEnergyAttached?.(target,type,1,{fromDiscard:true,cardId:ref.cardId});
-              }
+              const ref=ss.discard.find(ref=>ref.uid===option.uid);
+              attachRecoveredPhysicalEnergy(ctx,ss.discard,ref,target);
             }
             break;
           }
           const options=available();if(options.length)
-            ask({kind:'option',options:options.map(x=>'Attach '+x.label)});
+            ask({kind:'option',options:options.map(x=>'Attach '+x.label)},{recoveryOptions:options});
           break;
         }
         if(rule==='sparkBoltDiscard'){
