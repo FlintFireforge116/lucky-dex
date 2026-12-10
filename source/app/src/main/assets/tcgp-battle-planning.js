@@ -615,12 +615,16 @@
         info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
         info.base.boardSecurity=active&&!board.bench.length?-12:0;
         const threat=active&&opposing.active.damage>0?directPublicDamage(publicBoard,foe,enemy.active,active):0;
-        const hp=threat>0?Math.max(0,effects.maxHp(publicBoard,who,active,data.cardById)-active.damage):0;
+        const hp=active?Math.max(0,effects.maxHp(publicBoard,who,active,data.cardById)-active.damage):0;
         const threatened=hp>0&&threat>=hp;
         // Printed prize value is only an estimate; modifiers and prevention
         // are resolved by the engine in simulated actions. Cap by prizes left.
-        const prizeRisk=threatened?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
-        info.base.knockoutExposure=threatened?-(12*prizeRisk+Math.min(6,info.active.energy)*3+(board.bench.length?0:12)):0;
+        const prizeRisk=active?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
+        const exposure=12*prizeRisk+Math.min(6,info.active.energy)*3+(board.bench.length?0:12);
+        info.base.knockoutExposure=threatened?-exposure:0;
+        // A one-attachment counterattack is a possibility, not a known card
+        // in the opponent's hand. Discount it and never double count a KO.
+        info.base.futureKnockoutExposure=!threatened&&hp>0&&oneBasicCounterThreat(publicBoard,foe,enemy.active,active,hp)?-exposure/2:0;
       }
       add(o.viewer,a,enemySide,b);add(enemySide,b,o.viewer,a);
     }
@@ -687,6 +691,30 @@
       best=Math.max(best,publicMatchupDamage(board,who,slot,defender,a,available)||0);
     }
     return best;
+  }
+  // Public, conditional counterattack estimate: at most one hypothetical
+  // ordinary Basic Energy, not a prediction of a sampled hand or deck draw.
+  // Restrict to plain Energy pools and deterministic printed attacks. Current
+  // locks/modifiers are retained; future turn changes are simulated separately.
+  function oneBasicCounterThreat(board,who,slot,defender,hp){
+    if(!slot||!defender||slot.specialEnergy?.length||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion||slot.attackGate?.expiresTurn>=board.turnNumber)return false;
+    const c=data.cardById(slot.cardId);if(!c||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return false;
+    const pool=core.effectiveEnergy(board,who,slot),basic=slot.energy||{};
+    if(TYPES.some(t=>Number(pool[t]||0)!==Number(basic[t]||0))||Object.keys(pool).some(k=>!TYPES.includes(k))||SIDES.some(w=>(board.sides[w].neoEnergyConversions||[]).some(r=>r.targetUid===slot.uid)))return false;
+    const candidates=(c.attacks||[]).filter(a=>!a.effect&&!a.gxAttack&&!a.vstarPower&&!/\bGX\b/i.test(a.name||'')&&Number(a.damage)>0&&!effects.isLocked(board,slot,'attack',a.name)&&Array.from(a.cost||'').every(x=>energyCode[x])&&missingEnergy(pool,a.cost||'')===1);
+    for(const a of candidates){
+      const counts={};for(const x of a.cost||'')if(x!=='C')counts[energyCode[x]]=(counts[energyCode[x]]||0)+1;
+      const deficits=Object.keys(counts).filter(t=>counts[t]>Number(pool[t]||0));
+      if(deficits.length>1)continue;
+      // One representative Basic for a purely Colorless shortfall; do not
+      // assume an unavailable printed Colorless Basic Energy card exists.
+      const type=deficits[0]||TYPES.find(t=>t!=='Colorless'&&basic[t]>0)||'Fighting';
+      if(type==='Colorless')continue;
+      const preview={...slot,energy:{...basic,[type]:Number(basic[type]||0)+1}},side={...board.sides[who],active:preview};
+      const after={...board,sides:{...board.sides,[who]:side}},available=core.effectiveEnergy(after,who,preview);
+      if(effects.canPayCost(available,a.cost||'')&&(publicMatchupDamage(after,who,preview,defender,a,available)||0)>=hp)return true;
+    }
+    return false;
   }
   // Ordering-only resource hint for simple, unconditional self-cost roots.
   // Physical cards, not supplied units: a Double Colorless is one card.

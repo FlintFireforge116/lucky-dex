@@ -1,0 +1,23 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',core=require(A+'tcgp-battle-core'),classic=require(A+'tcg-classic-battle-data'),p=require(A+'tcgp-battle-planning'),effects=require(A+'tcgp-battle-effects');
+const deck=classic.CLASSIC30_LOANER_DECK,other=w=>w==='player'?'opponent':'player',filler='base1-60';
+function scene(viewer='opponent',id='base1-7'){
+ const s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:120,firstSide:viewer});s.turnNumber=8;
+ for(const who of ['player','opponent']){const b=s.sides[who],refs=(n,z)=>Array.from({length:n},(_,i)=>({uid:who+z+i,cardId:filler}));b.turnCount=4;b.active=core.makePokemonSlot(who===viewer?id:'base1-60',1,who+'active');b.bench=[];b.hand=[];b.deck=refs(5,'deck');b.discard=[];b.lostZone=[];b.energyUsed=false;b.energyAvailable=true;b.energyDiscard={};b.energyTypes=['Fighting'];b.energyType='Fighting';b.energySupply=Array(240).fill('Fighting');b.prizes=refs(5,'prize');}
+ return s;
+}
+function bench(s,who,id){const slot=core.makePokemonSlot(id,1,who+'-b'+s.sides[who].bench.length);slot.benchSlot=s.sides[who].bench.length;s.sides[who].bench.push(slot);return slot;}
+function scenario(o){const q={};for(const who of ['player','opponent']){const b=o.sides[who];q[who]={deck:Array(b.deckCount).fill(filler),prizes:Array(b.prizes.filter(x=>x===null).length).fill(filler),...(who===o.viewer?{energyTail:Array(b.energySupplyCount-b.energyPreview.length).fill(b.energyTypes[0])}:{hand:Array(b.handCount).fill(filler),energyTypes:['Fighting'],energyType:'Fighting',energySupply:Array(240).fill('Fighting')})};}return q;}
+function hand(s,w,...ids){s.sides[w].hand=ids.map((cardId,i)=>({uid:w+'hand'+i,cardId}));}
+function simFor(s,change){const o=p.observe(s,s.activeSide),q=scenario(o);if(change)change(q);return p.simulate(o,q,71);}
+const ev=(s,w=s.activeSide)=>p.evaluatePosition(p.observe(s,w),true);
+function threat(w){const s=scene(w,'base1-7');s.sides[w].active.energy={Fighting:2};return s;}
+for(const w of ['player','opponent']){
+ test(w+' one additional Basic enables lethal counterattack, no double count',()=>{const s=threat(w),a=s.sides[w].active;const before=JSON.stringify(s);assert.equal(ev(s,w).enemy.knockoutExposure,0);assert.equal(ev(s,w).enemy.futureKnockoutExposure,-12);assert.equal(JSON.stringify(s),before);a.energy.Fighting=3;assert.equal(ev(s,w).enemy.knockoutExposure,-24);assert.equal(ev(s,w).enemy.futureKnockoutExposure,0);});
+ test(w+' two attachments short or wrong types do not qualify',()=>{const s=threat(w),a=s.sides[w].active;a.energy={Fighting:1};assert.equal(ev(s,w).enemy.futureKnockoutExposure,0);a.energy={Water:2};assert.equal(ev(s,w).enemy.futureKnockoutExposure,0);});
+ test(w+' typed weakness and Weakness Policy affect prospective damage',()=>{const s=scene(w,'base1-65'),d=s.sides[other(w)].active;assert.equal(ev(s,w).enemy.futureKnockoutExposure,-12);d.tool={uid:'policy',cardId:'sm3-126'};assert.equal(ev(s,w).enemy.futureKnockoutExposure,0);});
+ test(w+' current damage guard and attack lock prevent speculative KO',()=>{const s=threat(w),a=s.sides[w].active,d=s.sides[other(w)].active;d.attackGuard={kind:'preventDamage',expiresTurn:s.turnNumber,maxDamage:40};assert.equal(ev(s,w).enemy.futureKnockoutExposure,0);delete d.attackGuard;a.locks=[{action:'attack',attackName:'Special Punch',expiresTurn:s.turnNumber}];assert.equal(ev(s,w).enemy.futureKnockoutExposure,0);});
+ test(w+' actual attach then attack confirms prospective knockout',()=>{const s=threat(w);assert.equal(ev(s,w).enemy.futureKnockoutExposure,-12);const sim=simFor(s);let m=sim.options(),i=m.findIndex(a=>a.type==='attach'&&a.target==='active');assert.ok(i>=0,JSON.stringify(m));sim.step(i);m=sim.options();i=m.findIndex(a=>a.type==='attack'&&a.attackIndex===1);assert.ok(i>=0,JSON.stringify(m));sim.step(i);assert.equal(sim.scenarioSnapshot().sides[other(w)].active,null);});
+ test(w+' future threat ignores hidden card identities and does not alter legacy scoring',()=>{const s=threat(w),before=ev(s,w);const trap=r=>new Proxy(r,{get(t,k){if(k==='uid'||k==='cardId')throw Error('private');return Reflect.get(t,k);}});for(const b of Object.values(s.sides)){b.deck=b.deck.map(trap);b.prizes=b.prizes.map(trap);}s.sides[other(w)].hand=[{uid:'hidden',cardId:filler}];const expected=ev(s,w);s.sides[other(w)].hand=s.sides[other(w)].hand.map(trap);Object.defineProperty(s,'rngState',{get(){throw Error('private rng');}});assert.deepEqual(ev(s,w),expected);assert.equal(expected.enemy.futureKnockoutExposure,before.enemy.futureKnockoutExposure);assert.equal(p.evaluatePosition(p.observe(s,w),false).enemy.futureKnockoutExposure,undefined);});
+}
