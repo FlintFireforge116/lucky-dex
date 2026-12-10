@@ -1865,7 +1865,7 @@
 
   // Johto mechanics use the same seeded RNG, choices and board as other
   // Classic cards. Basic Energy remains in the separate Energy Zone.
-  const neoBasicIds={Fighting:'neo1-106',Fire:'neo1-107',Grass:'neo1-108',Lightning:'neo1-109',Psychic:'neo1-110',Water:'neo1-111',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy1-140'};
+  const neoBasicIds={Fighting:'neo1-106',Fire:'neo1-107',Grass:'neo1-108',Lightning:'neo1-109',Psychic:'neo1-110',Water:'neo1-111',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy12-99'};
   // Allergic Pollen: both discard piles are protected from attacks and
   // Pokemon Powers, not Trainers, new discards or read-only discard counts.
   // Shared policy for both physical cards and the hybrid Basic Energy ledger.
@@ -3585,7 +3585,7 @@
         if(ctx.resolvingChoice){
           const selectedType=e.energyTypes?.[Number(ctx.action?.choiceOption)-1];
           if(!selectedType)return;
-          if(Number(slot.energy[selectedType]||0)>0){slot.energy[selectedType]--;ss.hand.push({uid:`aq-time-shard-${ctx.state.turnNumber}-${slot.uid}-${ss.hand.length}`,cardId:neoBasicIds[selectedType]||'base1-99',zoneGenerated:true});log({rescued:selectedType});}
+          if(!historicalRemoveBasic(ctx,ss,slot,selectedType,'hand',neoBasicIds,'aq-time-shard'))return;log({rescued:selectedType});
           if(remaining>1&&Object.values(slot.energy||{}).some(n=>n>0))aquapolisRule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});return;
         }
         if(types.length&&remaining>0)request('option',undefined,'timeShardRescue',{options:['Keep all Energy in discard',...types.map(x=>'Return '+x+' Energy')],effect:{...e,energyTypes:types}});
@@ -6895,7 +6895,7 @@
       case '36:0':a.ex12GraniteUntil=turn+1;return;
       case '40:0':{
         if(ctx.resolvingChoice){if(c.choiceSkip)return;const list=[...Object.entries(a.energy||{}).filter(([,n])=>n>0).map(([type])=>({type})),...(a.specialEnergy||[]).map(ref=>({ref}))];const ent=list[Number(c.choiceOption)];if(!ent)return;
-          if(ent.type){a.energy[ent.type]--;us.hand.push({uid:'ex12-misdreavus-'+turn+'-'+ent.type,cardId:neoBasicIds[ent.type]});}
+          if(ent.type){if(!historicalRemoveBasic(ctx,us,a,ent.type,'hand',neoBasicIds,'ex12-misdreavus',false))return;}
           else{const i=a.specialEnergy.findIndex(ref=>ref.uid===ent.ref.uid);if(i>=0)us.hand.push(...a.specialEnergy.splice(i,1));}status('sleep');return;}
         const list=[...Object.entries(a.energy||{}).filter(([,n])=>n>0).map(([type])=>type+' Basic Energy'),...(a.specialEnergy||[]).map(ref=>card(ref)?.name||'Special Energy')];
         if(list.length)pick('option',{options:list.map(x=>'Return '+x+' to hand')});return;
@@ -7572,7 +7572,7 @@
         const energy=[...Object.entries(target.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({kind:'basic',type,label:type+' Energy'})),
           ...(target.specialEnergy||[]).map(ref=>({kind:'special',ref,label:card(ref)?.name||ref.cardId}))];
         if(ctx.resolvingChoice){const item=energy[Number(choice.choiceOption)];if(!item)return;
-          if(item.kind==='basic'){target.energy[item.type]--;neoRecoveredEnergyToHand(ctx,foe,item.type,1);}else {const i=target.specialEnergy.findIndex(r=>r.uid===item.ref.uid);if(i>=0)foe.hand.push(...target.specialEnergy.splice(i,1));}return;}
+          if(item.kind==='basic')historicalRemoveBasic(ctx,foe,target,item.type,'hand',neoBasicIds,'ex10-silver-sparkle');else {const i=target.specialEnergy.findIndex(r=>r.uid===item.ref.uid);if(i>=0)foe.hand.push(...target.specialEnergy.splice(i,1));}return;}
         if(energy.length)pick('option',{options:energy.map(x=>'Return '+x.label+' to opponent hand'),effect:e,optional:false});return;
       }
     }
@@ -8420,7 +8420,7 @@
       }
       if(e.stage==='energy'&&ctx.resolvingChoice){const item=available()[Number(ctx.action?.choiceOption||0)];if(!item)return;
         if(item.ref){d.specialEnergy.splice(d.specialEnergy.indexOf(item.ref),1);foe.deck.push(item.ref);}
-        else{d.energy[item.type]--;neoRecoveredToDeck(ctx,foe,item.type,1);}
+        else if(!historicalRemoveBasic(ctx,foe,d,item.type,'deck',neoBasicIds,'dp2-tail-influence'))return;
         const remain=Math.max(0,Number(ctx.state.dp2TailInfluenceRemaining||1)-1);ctx.state.dp2TailInfluenceRemaining=remain;
         if(remain&&available().length)options(available().map(x=>x.label),'energy');return;
       }return;
@@ -10011,7 +10011,7 @@
     const energyList=slot=>[...Object.entries(slot?.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({label:type+' Basic Energy',type})),...(slot?.specialEnergy||[]).map(ref=>({label:card(ref)?.name||'Special Energy',uid:ref.uid}))];
     const takeEnergy=(owner,slot,pick,to='discard')=>{
       if(!slot||!pick||to==='discard'&&neoKeepBlocks(ctx,slot))return null;
-      if(pick.type){if(Number(slot.energy?.[pick.type]||0)<1)return null;slot.energy[pick.type]--;if(to==='hand')owner.hand.push({uid:'pl1-energ-'+ctx.state.turnNumber+'-'+owner.hand.length,cardId:({Grass:'dp1-123',Fire:'dp1-124',Water:'dp1-125',Lightning:'dp1-126',Psychic:'dp1-127',Fighting:'dp1-128',Darkness:'dp1-129',Metal:'dp1-130'})[pick.type]||'dp1-123',zoneGenerated:true});else if(to==='lost')owner.lostZone.push({uid:'pl1-lost-energy-'+ctx.state.turnNumber+'-'+owner.lostZone.length,cardId:({Grass:'dp1-123',Fire:'dp1-124',Water:'dp1-125',Lightning:'dp1-126',Psychic:'dp1-127',Fighting:'dp1-128',Darkness:'dp1-129',Metal:'dp1-130'})[pick.type]||'dp1-123'});else recordDiscardedEnergy(owner,pick.type,1);return {type:pick.type};}
+      if(pick.type){const ids={Grass:'dp1-123',Fire:'dp1-124',Water:'dp1-125',Lightning:'dp1-126',Psychic:'dp1-127',Fighting:'dp1-128',Darkness:'dp1-129',Metal:'dp1-130'};return historicalRemoveBasic(ctx,owner,slot,pick.type,to==='lost'?'lostZone':to,ids,'pl1-removed-energy')?{type:pick.type}:null;}
       const i=(slot.specialEnergy||[]).findIndex(ref=>ref.uid===pick.uid);if(i<0)return null;
       const ref=slot.specialEnergy.splice(i,1)[0];owner[to==='lost'?'lostZone':to==='hand'?'hand':'discard'].push(ref);return {ref};
     };
@@ -16777,6 +16777,20 @@
     const cardId=unit.originalType==='Fairy'&&!ctx.cardById(preferred)?.basicEnergy?'xy12-99':preferred;
     if(!cardId||!ctx.cardById(cardId)?.basicEnergy||!neoConsumeBasicUnit(ctx.state,slot,unit))return false;
     owner.hand.push({uid:`${prefix}-${ctx.state.turnNumber}-${slot.uid}-${owner.hand.length}`,cardId,zoneGenerated});
+    return true;
+  }
+  // Historical removal menus select the original Basic card type. Consume the
+  // corresponding unit, including its live conversion record, before materialising
+  // the card outside play. Do not substitute the temporary supplied type.
+  function historicalRemoveBasic(ctx,owner,slot,type,to,ids=neoBasicIds,prefix='historical-basic',zoneGenerated=true){
+    if(!owner||!slot||!pokemonOn(owner).includes(slot))return false;
+    const unit=neoBasicUnits(ctx.state,slot,ctx.cardById).find(u=>u.originalType===type);
+    if(!unit)return false;
+    const cardId=[ids[type],neoBasicIds[type]].find(id=>id&&ctx.cardById(id)?.basicEnergy);
+    if(to!=='discard'&&(!cardId||!Array.isArray(owner[to])))return false;
+    if(!neoConsumeBasicUnit(ctx.state,slot,unit))return false;
+    if(to==='discard')recordDiscardedEnergy(owner,type,1);
+    else owner[to].push({uid:`${prefix}-${ctx.state.turnNumber}-${slot.uid}-${owner[to].length}`,cardId,...(to==='hand'?{zoneGenerated}:to==='deck'?{zoneGenerated:false}:{})});
     return true;
   }
   // Holon Pokémon are cards in hand, and Special Energy only on the board.
