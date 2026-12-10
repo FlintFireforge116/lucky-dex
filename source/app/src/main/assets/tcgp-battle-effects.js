@@ -15484,7 +15484,7 @@
       if(!a||!s.bench.includes(a)||(step==='start'&&ctx.eventData?.fromHand!==true&&effect.movedCount==null))return;
       const sources=board(s).filter(p=>p!==a).flatMap(p=>attached(p).filter(x=>x.kind==='basic').map(x=>({slot:p,energy:x}))),
         available=sources.filter(x=>Number(x.slot.energy?.[x.energy.type]||0)>0);
-      if(step==='move'&&ctx.resolvingChoice){const entry=available[Number(action.choiceOption)];if(entry){entry.slot.energy[entry.energy.type]--;a.energy[entry.energy.type]=Number(a.energy?.[entry.energy.type]||0)+1;
+      if(step==='move'&&ctx.resolvingChoice){const entry=available[Number(action.choiceOption)];if(entry){if(!moveOriginalBasicUnit(ctx,entry.slot,a,entry.energy.type))return;
         note({moved:entry.energy.type,source:entry.slot.uid});return xy3Rule({...effect,movedCount:Number(effect.movedCount||0)+1,step:'start'},{...ctx,resolvingChoice:false});}
         if(Number(effect.movedCount||0)>0&&s.active){const i=s.bench.indexOf(a);if(i>=0){const outgoing=s.active,benchSlot=a.benchSlot;s.active=a;a.benchSlot=null;outgoing.benchSlot=benchSlot;s.bench[i]=outgoing;clearTemporaryEffects(ctx.state,outgoing);note({switchedTo:a.uid});}}return;}
       ask('move',[...available.map(x=>'Move '+x.energy.type+' from '+name({cardId:x.slot.cardId})), Number(effect.movedCount||0)>0?'Finish transfer and switch to Dragonite-EX':'Do not use Bust In']);return;
@@ -15642,8 +15642,8 @@
       const xs=attached(foe.active);
       if(step==='energy'&&ctx.resolvingChoice){const picked=xs[Number(action.choiceOption)];if(picked&&foe.bench.length)ask('target',foe.bench.map(p=>'Move '+picked.label+' to '+name({cardId:p.cardId})),{energy:picked,targets:foe.bench.map(p=>p.uid)});return;}
       if(step==='target'&&ctx.resolvingChoice){const p=foe.bench.find(q=>q.uid===effect.targets?.[Number(action.choiceOption)]),energy=effect.energy;
-        if(!p||!energy)return;if(energy.kind==='basic'){if(Number(foe.active.energy?.[energy.type]||0)<1)return;foe.active.energy[energy.type]--;p.energy[energy.type]=Number(p.energy?.[energy.type]||0)+1;}
-        else{const i=(foe.active.specialEnergy||[]).findIndex(ref=>ref.uid===energy.uid);if(i<0)return;p.specialEnergy=p.specialEnergy||[];p.specialEnergy.push(...foe.active.specialEnergy.splice(i,1));}
+        if(!p||!energy)return;if(energy.kind==='basic'){if(!moveOriginalBasicUnit(ctx,foe.active,p,energy.type))return;}
+        else if(!movePhysicalSpecial(ctx.state,ctx.cardById,foe.active,p,energy.uid))return;
         note({movedEnergy:energy.label,to:p.uid});return;}
       if(xs.length)ask('energy',xs.map(x=>'Move '+x.label));return;
     }
@@ -15789,10 +15789,8 @@
         return xy5Rule({...e,step:'recipient',energy},{...ctx,resolvingChoice:false});}
       if(e.step==='recipient'&&ctx.resolvingChoice){const donor=team().find(p=>p.uid===e.donorUid),target=team().find(p=>p.uid===e.uids?.[Number(action.choiceOption)]),energy=e.energy;
         if(!donor||!target||donor===target||!energy)return;
-        if(energy.kind==='basic'){if(!Number(donor.energy?.[energy.type]||0))return;donor.energy[energy.type]--;
-          target.energy=target.energy||{};target.energy[energy.type]=Number(target.energy[energy.type]||0)+1;}
-        else{const i=(donor.specialEnergy||[]).findIndex(r=>r.uid===energy.uid);if(i<0)return;
-          target.specialEnergy=target.specialEnergy||[];target.specialEnergy.push(...donor.specialEnergy.splice(i,1));}
+        if(energy.kind==='basic'){if(!moveOriginalBasicUnit(ctx,donor,target,energy.type))return;}
+        else if(!movePhysicalSpecial(ctx.state,ctx.cardById,donor,target,energy.uid))return;
         ctx.state.log.push({type:'xy5Replace',side:ctx.side,donorUid:donor.uid,targetUid:target.uid,energy:energy.label});
         if(turns+1<24)return xy5Rule({...e,step:'start',moves:turns+1},{...ctx,resolvingChoice:false});return;}
       if(e.step==='energy'){const donor=team().find(p=>p.uid===e.donorUid),list=units(donor);
@@ -15890,7 +15888,7 @@
         .map(([type])=>({kind:'basic',type,label:type+' Basic Energy'})),
         ...(target.specialEnergy||[]).map(ref=>({kind:'special',uid:ref.uid,label:label(ref)}))];
       if(ctx.resolvingChoice){const pick=choices()[Number(action.choiceOption)];if(!pick)return;
-        if(pick.kind==='basic'){target.energy[pick.type]--;recordDiscardedEnergy(enemy(),pick.type,1);}
+        if(pick.kind==='basic'){if(!historicalRemoveBasic(ctx,enemy(),target,pick.type,'discard'))return;} // Twister: remove original physical Basic
         else{const i=target.specialEnergy.findIndex(r=>r.uid===pick.uid);if(i<0)return;enemy().discard.push(...target.specialEnergy.splice(i,1));}
         ctx.state.log.push({type:'xy5Twister',side:ctx.side,discarded:pick.label});
         if(remaining>1)return xy5Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});return;}
@@ -16061,8 +16059,7 @@
          ...(target.specialEnergy||[]).map(ref=>({kind:'special',uid:ref.uid,label:label(ref)}))];
       if(ctx.resolvingChoice){const options=available(),idx=Number(action.choiceOption),pick=options[idx];
         if(!pick)return;
-        if(pick.kind==='basic'){target.energy[pick.type]--;enemy().energyDiscard=enemy().energyDiscard||{};
-          enemy().energyDiscard[pick.type]=Number(enemy().energyDiscard[pick.type]||0)+1;}
+        if(pick.kind==='basic'){if(!historicalRemoveBasic(ctx,enemy(),target,pick.type,'discard'))return;} // Unruly Claw: remove original physical Basic
         else{const i=target.specialEnergy.findIndex(r=>r.uid===pick.uid);if(i<0)return;enemy().discard.push(...target.specialEnergy.splice(i,1));}
         ctx.state.log.push({type:'xy5UnrulyClaw',side:ctx.side,targetUid:target.uid,energy:pick.label});return;}
       const options=available();if(options.length)ask('discard',[...options.map(x=>'Discard '+x.label),'Keep opponent’s Energy'],{});return;
@@ -16134,9 +16131,7 @@
       if(stage==='transfer'&&ctx.resolvingChoice){
         const pick=available()[Number(action.choiceOption)];if(!pick)return;
         if(pick.kind==='basic'){
-          if(Number(source.energy[pick.type]||0)<1)return;
-          source.energy[pick.type]--;target.energy=target.energy||{};
-          target.energy[pick.type]=Number(target.energy[pick.type]||0)+1;
+          if(!moveOriginalBasicUnit(ctx,source,target,pick.type))return;
         }else{
           const i=(source.specialEnergy||[]).findIndex(ref=>ref.uid===pick.uid);
           if(i<0||!movePhysicalSpecial(ctx.state,ctx.cardById,source,target,pick.uid))return;
@@ -16831,6 +16826,13 @@
     if(!cardId||!ctx.cardById(cardId)?.basicEnergy||!neoConsumeBasicUnit(ctx.state,slot,unit))return false;
     owner.hand.push({uid:`${prefix}-${ctx.state.turnNumber}-${slot.uid}-${owner.hand.length}`,cardId,zoneGenerated});
     return true;
+  }
+  // Legacy untyped move menus identify the original Basic card type, not
+  // its projected supply. Keep its conversion record with the moved unit.
+  function moveOriginalBasicUnit(ctx,source,target,type){
+    if(!source||!target||source===target||!energyOwner(ctx,source)||energyOwner(ctx,source)!==energyOwner(ctx,target))return false;
+    const unit=neoBasicUnits(ctx.state,source,ctx.cardById).find(u=>u.originalType===type);
+    return neoConsumeBasicUnit(ctx.state,source,unit,target);
   }
   // Historical removal menus select the original Basic card type. Consume the
   // corresponding unit, including its live conversion record, before materialising
