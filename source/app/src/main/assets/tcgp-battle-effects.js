@@ -6288,25 +6288,17 @@
       case '4:0':{ // Metal Burn: discard every attached source of Metal Energy.
         // Rainbow/double-unit sources are Metal if they currently provide it,
         // but Crystal Beach may convert a double-unit source to Colorless.
-        const basic=Number(a?.energy?.Metal||0);
-        if(basic){a.energy.Metal=0;recordDiscardedEnergy(us,'Metal',basic);}
-        const keep=[];let spent=0;
-        for(const ref of a?.specialEnergy||[]){
-          const energy=ctx.effectiveEnergy?.({...a,energy:{},specialEnergy:[ref]})||{},
-            otherSpecial=(a.specialEnergy||[]).some(r=>r!==ref),
-            inactiveMulti=ref.cardId==='ex13-96'&&otherSpecial,
-            metal=!inactiveMulti&&(Number(energy.Metal||0)>0||Number(energy.Miracle||0)>0||
-              Number(energy.Crystal||0)>0&&energy.__crystalAllowed?.Metal);
-          if(metal){us.discard.push(ref);spent++;}else keep.push(ref);
-        }
-        a.specialEnergy=keep;
+        const units=liveTypedBasicUnits(ctx.state,a,ctx.cardById,'Metal'),specials=(a.specialEnergy||[]).filter(ref=>attachedSpecialProvidesType(ref,'Metal',a,ctx.cardById,ctx.state));
+        let basic=0,spent=0;
+        for(const unit of units)if(neoConsumeBasicUnit(ctx.state,a,unit)){recordDiscardedEnergy(us,unit.originalType,1);basic++;}
+        for(const ref of specials){const i=a.specialEnergy.findIndex(r=>r.uid===ref.uid);if(i>=0){us.discard.push(...a.specialEnergy.splice(i,1));spent++;}}
         ctx.state.log.push({type:'ex14MetalBurnDiscard',side:ctx.side,cardId:a.cardId,basic,physical:spent});
         return;
       }
       case '93:0':{const choices=[...Object.entries(a?.energy||{}).filter(([,count])=>Number(count)>0).map(([type])=>({kind:'basic',type,label:type+' Basic Energy'})),
           ...(a?.specialEnergy||[]).map(ref=>({kind:'special',ref,label:card(ref)?.name||ref.cardId}))];
         if(ctx.resolvingChoice){if(c.choiceSkip)return;const x=choices[Number(c.choiceOption)];if(!x)return;
-          if(x.kind==='basic'){a.energy[x.type]--;recordDiscardedEnergy(us,x.type,1);}else{const i=a.specialEnergy.findIndex(ref=>ref.uid===x.ref.uid);if(i<0)return;us.discard.push(...a.specialEnergy.splice(i,1));}
+          if(x.kind==='basic'){if(!consumeOriginalBasicUnit(ctx,a,x.type))return;recordDiscardedEnergy(us,x.type,1);}else{const i=a.specialEnergy.findIndex(ref=>ref.uid===x.ref.uid);if(i<0)return;us.discard.push(...a.specialEnergy.splice(i,1));}
           if(Number(e.remaining||2)>1)ex14Rule({...e,remaining:Number(e.remaining||2)-1},{...ctx,resolvingChoice:false});return;}
         if(choices.length)pick('option',{options:choices.map(x=>'Discard '+x.label),optional:false});return;
       }
@@ -6409,9 +6401,9 @@
         const remaining=Number(e.remaining??2),available=[...Object.entries(a.energy||{}).filter(([,qty])=>Number(qty)>0).map(([type])=>({kind:'basic',type,label:type+' Basic Energy'})),
           ...(a.specialEnergy||[]).map(ref=>({kind:'special',ref,label:card(ref)?.name||ref.cardId}))];
         if(ctx.resolvingChoice){const x=available[Number(c.choiceOption)];if(!x)return;
-          if(x.kind==='basic'){a.energy[x.type]--;recordDiscardedEnergy(us,x.type,1);}
+          if(x.kind==='basic'){if(!consumeOriginalBasicUnit(ctx,a,x.type))return;recordDiscardedEnergy(us,x.type,1);}
           else{const index=a.specialEnergy.findIndex(r=>r.uid===x.ref.uid);if(index<0)return;us.discard.push(...a.specialEnergy.splice(index,1));}
-          if(remaining>1&&available.length>1)ex14Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});
+          if(remaining>1&&(Object.values(a.energy||{}).some(q=>q>0)||(a.specialEnergy||[]).length))ex14Rule({...e,remaining:remaining-1},{...ctx,resolvingChoice:false});
           else ex14Rule({...e,step:'target'},{...ctx,resolvingChoice:false});return;
         }
         if(available.length)pick('option',{options:available.map(x=>'Discard '+x.label),optional:false});
@@ -8104,6 +8096,18 @@
       log('ex16DiscardEnergyRecovered',{energyType:pick.type,destination:toDeck?'deck':'hand'});
       return true;
     };
+    // Typed legacy payments count physical cards, not supplied units. Store the
+    // menu's keys so an obsolete index cannot spend a different card.
+    const typedPaymentChoices=type=>{
+      const basic=liveTypedBasicUnits(ctx.state,source,ctx.cardById,type).map(unit=>({kind:'basic',unit,key:JSON.stringify(['basic',unit.originalType,unit.conversion?.sourceUid||null,unit.conversion?.from||null,unit.conversion?.to||null]),label:'Discard '+unit.originalType+' Basic Energy'+(unit.originalType!==type?' (provides '+type+')':'')}));
+      return [...basic.filter((x,i,list)=>list.findIndex(y=>y.key===x.key)===i),...(source.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,type,source,ctx.cardById,ctx.state)).map(r=>({kind:'special',uid:r.uid,key:JSON.stringify(['special',r.uid]),label:'Discard '+(card(r)?.name||'Special Energy')}))];
+    };
+    const spendTypedPayment=(choices)=>{
+      const index=Number(ctx.action?.choiceOption),key=e.paymentKeys?.[index],x=e.paymentKeys?choices.find(o=>o.key===key):choices[index];
+      if(!x)return false;
+      if(x.kind==='basic'){if(!neoConsumeBasicUnit(ctx.state,source,x.unit))return false;recordDiscardedEnergy(us,x.unit.originalType,1);return true;}
+      const i=source.specialEnergy.findIndex(r=>r.uid===x.uid);if(i<0)return false;us.discard.push(...source.specialEnergy.splice(i,1));return true;
+    };
     // Printed "you may use this power" is an actual decision, not an
     // automatically fired Bench / evolution effect. This shared choice works
     // for the player, CPU and Test Lab, without changing other sets' triggers.
@@ -8204,27 +8208,23 @@
           p.damage=Number(p.damage||0)+hit;log('ex16RockBlastHit',{targetUid:p.uid,damage:hit});
           if(Number(e.remaining)>1)return ex16Rule({...e,stage:'chooseEnergy',remaining:Number(e.remaining)-1},{...ctx,resolvingChoice:false});return;}
         if(e.stage==='chooseEnergy'&&ctx.resolvingChoice){if(ctx.action.choiceSkip)return;
-          const choices=[...Object.keys(source.energy||{}).filter(t=>t==='Fighting'&&Number(source.energy[t])>0).map(t=>({type:t,kind:'basic'})),...(source.specialEnergy||[]).filter(r=>Number((r.provides||card(r)?.effect?.provides||{}).Fighting)>0).map(r=>({kind:'special',uid:r.uid}))];
-          const x=choices[Number(ctx.action.choiceOption)];if(!x)return;
-          if(x.kind==='basic'){source.energy.Fighting--;us.energyDiscard.Fighting=Number(us.energyDiscard?.Fighting||0)+1;}
-          else{const i=source.specialEnergy.findIndex(r=>r.uid===x.uid);if(i<0)return;us.discard.push(...source.specialEnergy.splice(i,1));}
+          if(!spendTypedPayment(typedPaymentChoices('Fighting')))return;
           request('pokemon',{stage:'target',remaining:e.remaining},{selectionSide:ctx.foeSide,includeActive:true});return;}
-        const choices=[...Object.keys(source.energy||{}).filter(t=>t==='Fighting'&&Number(source.energy[t])>0).map(t=>({kind:'basic',label:'Discard Fighting Basic Energy'})),...(source.specialEnergy||[]).filter(r=>Number((r.provides||card(r)?.effect?.provides||{}).Fighting)>0).map(r=>({kind:'special',label:'Discard '+(card(r)?.name||'Special Energy')}))];
-        if(choices.length&&Number(e.remaining||5)>0)request('option',{stage:'chooseEnergy',remaining:e.remaining||5},{options:choices.map(x=>x.label),optional:true});return;
+        const choices=typedPaymentChoices('Fighting');
+        if(choices.length&&Number(e.remaining||5)>0)request('option',{stage:'chooseEnergy',remaining:e.remaining||5,paymentKeys:choices.map(x=>x.key)},{options:choices.map(x=>x.label),optional:true});return;
       }
       case '5:fireStream':case '100:flamethrower':case '93:shadowCrush':{
         const typ=rule==='93:shadowCrush'?'Psychic':'Fire';
         if(e.stage==='discard'&&ctx.resolvingChoice){if(ctx.action.choiceSkip)return;
-          const list=[...Object.keys(source.energy||{}).filter(t=>t===typ&&source.energy[t]>0).map(t=>({type:t,kind:'basic'})),...(source.specialEnergy||[]).filter(r=>Number((r.provides||card(r)?.effect?.provides||{})[typ])>0).map(r=>({kind:'special',uid:r.uid}))],x=list[Number(ctx.action.choiceOption)];if(!x)return;
-          if(x.kind==='basic'){source.energy[x.type]--;us.energyDiscard[x.type]=Number(us.energyDiscard?.[x.type]||0)+1;}else{const i=source.specialEnergy.findIndex(r=>r.uid===x.uid);if(i<0)return;us.discard.push(...source.specialEnergy.splice(i,1));}
+          if(!spendTypedPayment(typedPaymentChoices(typ)))return;
           if(rule==='5:fireStream')for(const p of foe.bench||[]){if(attackIsPrevented(ctx.state,ctx.foeSide,p,source,ctx.cardById))continue;const amt=Math.max(0,outgoingAttackDamage(ctx.state,ctx.side,source,ctx.foeSide,10,ctx.cardById)-modifierAmount(ctx.state,ctx.foeSide,p,'damageReduction',ctx.cardById));p.damage=Number(p.damage||0)+amt;}
           if(rule==='93:shadowCrush')return ex16Rule({...e,stage:'opponentDiscard'},{...ctx,resolvingChoice:false});return;}
         if(e.stage==='opponentDiscard'&&ctx.resolvingChoice){const p=foe.active,t=ctx.action.effectEnergyType,uid=ctx.action.effectSpecialEnergyUid;
           if(!p||neoKeepBlocks(ctx,p))return;if(uid){const i=(p.specialEnergy||[]).findIndex(r=>r.uid===uid);effectDiscardSpecial(ctx,foe,p,i);}
           else if(t)effectDiscardBasic(ctx,foe,p,t,1);return;}
         if(e.stage==='opponentDiscard'){if(foe.active&&!neoKeepBlocks(ctx,foe.active)&&(Object.values(foe.active.energy||{}).some(n=>n>0)||(foe.active.specialEnergy||[]).length))request('energySource',{stage:'opponentDiscard'}, {selectionSide:ctx.foeSide,energySourceUid:foe.active.uid,includeSpecial:true});return;}
-        const options=[...Object.keys(source.energy||{}).filter(t=>t===typ&&source.energy[t]>0).map(t=>'Discard '+t+' Basic Energy'),...(source.specialEnergy||[]).filter(r=>Number((r.provides||card(r)?.effect?.provides||{})[typ])>0).map(r=>'Discard '+(card(r)?.name||'Special Energy'))];
-        if(options.length)request('option',{stage:'discard'},{options,optional:rule==='93:shadowCrush'});return;
+        const options=typedPaymentChoices(typ);
+        if(options.length)request('option',{stage:'discard',paymentKeys:options.map(x=>x.key)},{options:options.map(x=>x.label),optional:rule==='93:shadowCrush'});return;
       }
       case '7:poisonRing':if(foe.active){
         if(!statusIsPrevented(ctx.state,foe.active,ctx.cardById,'poison'))foe.active.conditions={...(foe.active.conditions||{}),poison:{amount:10}};
