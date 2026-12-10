@@ -594,6 +594,13 @@
     else return auditedOnly?null:base;
     return Math.max(0,e.mode==='replace'?amount:base+amount);
   }
+  // Printed Prize estimates only: the engine resolves actual modifiers,
+  // simultaneous KOs, prize choices and the final winner. A board on match
+  // point deserves more protection, not less just because the Prize cap fell.
+  function printedMatchPoint(board,who,slot){
+    const foe=who==='player'?'opponent':'player',left=board.sides[foe].prizes.length;
+    return !!slot&&left>0&&left<=data.CLASSIC.prizeValue(data.cardById(slot.cardId));
+  }
   function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
     const code=energyCode;
     function slotValue(p,enemy,own,who){
@@ -633,6 +640,7 @@
         // A one-attachment counterattack is a possibility, not a known card
         // in the opponent's hand. Discount it and never double count a KO.
         info.base.futureKnockoutExposure=!threatened&&hp>0&&oneBasicCounterThreat(publicBoard,foe,enemy.active,active,hp)?-exposure/2:0;
+        info.base.matchPointExposure=printedMatchPoint(publicBoard,who,active)?(threatened?-48:info.base.futureKnockoutExposure<0?-24:0):0;
       }
       add(o.viewer,a,enemySide,b);add(enemySide,b,o.viewer,a);
     }
@@ -787,7 +795,8 @@
       const recoil=protectedRecoil?0:e.amount,hp=Math.max(0,effects.maxHp(board,who,slot,data.cardById)-slot.damage);
       // A possible self-KO is expensive, especially with no replacement.
       // It is not prohibited: actual simultaneous KOs and wins are simulated.
-      return {penalty:Math.min(100,recoil*0.5)+(hp>0&&recoil>=hp?(board.sides[who].bench.length?80:120):0)};
+      const selfKo=hp>0&&recoil>=hp;
+      return {penalty:Math.min(100,recoil*0.5)+(selfKo?(board.sides[who].bench.length?80:120):0),selfKo};
     }
     if(!['discardEnergy','discardEnergyCard'].includes(e.type)||e.target!=='self'||(!finite&&e.amount!=='all')||!only(['target','energyType','useCost','chooseEachEnergy','strictEnergyType','specialOnly']))return null;
     const basic=effects.projectedBasicEnergy(board,who,slot,data.cardById),basics=effects.totalEnergy(basic),specials=(slot.specialEnergy||[]).length,total=basics+specials;
@@ -1110,7 +1119,7 @@
       const target=field.sides[foe].active,hp=Math.max(0,effects.maxHp(field,actor,p,data.cardById)-p.damage),threat=directPublicDamage(field,foe,target,p);
       const prizes=Math.min(field.sides[foe].prizes.length,data.CLASSIC.prizeValue(data.cardById(p.cardId)));
       return {potential:printedAttackPotential(field,actor,p),damage:directPublicDamage(field,actor,p,target),hp,
-        exposure:hp>0&&threat>=hp?25+prizes*18+Math.min(6,physical(p))*6+publicResourceEngineValue(field,actor,b.hand.length,b.deck.length).activeMarginal:0};
+        exposure:hp>0&&threat>=hp?25+prizes*18+Math.min(6,physical(p))*6+publicResourceEngineValue(field,actor,b.hand.length,b.deck.length).activeMarginal+(printedMatchPoint(field,actor,p)?48:0):0};
     };
     const before=profile(board,outgoing),after=clone(board),side=after.sides[actor],index=side.bench.findIndex(p=>p.uid===incoming.uid);
     if(index<0)return null;
@@ -1198,7 +1207,21 @@
         const resource=publicAttackResourceCost(board,actor,source,attack);
         const damage=publicMatchupDamage(board,actor,source,target,attack,undefined,resource!==null);
         if(damage!==null){const hp=target?Math.max(0,effects.maxHp(board,foe,target,data.cardById)-target.damage):0;
-          return 1000+Math.min(500,damage)+(hp>0&&damage>=hp?250:0)-(resource?.penalty||0);}}
+          const ko=hp>0&&damage>=hp;
+          let trade=0;
+          if(resource?.selfKo){
+            // Only deterministic recoil roots enter this estimate. A favorable
+            // printed trade or match-point KO may justify losing our attacker;
+            // never infer a terminal result here (actual awards can differ).
+            const own=board.sides[actor],enemy=board.sides[foe];
+            const given=Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(source.cardId)));
+            const taken=ko?Math.min(own.prizes.length,data.CLASSIC.prizeValue(data.cardById(target.cardId))):0;
+            const ourFinish=ko&&(printedMatchPoint(board,foe,target)||!enemy.bench.length);
+            const theirFinish=printedMatchPoint(board,actor,source)||!own.bench.length;
+            trade=ko?30*(taken-given):0;
+            if(ourFinish!==theirFinish)trade+=ourFinish?150:-150;
+          }
+          return 1000+Math.min(500,damage)+(ko?250:0)-(resource?.penalty||0)+trade;}}
       return 1000+Math.min(500,raw);
     }
     if(a.type==='attach'||a.type==='attachSpecial'){
@@ -1293,7 +1316,7 @@
     function positionKey(){if(memo.position===undefined){const snapshot={...state};delete snapshot.log;memo.position=JSON.stringify(snapshot);}return memo.position;}
     function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
     function evaluate(viewer=observer,strategic=false){
-      sideOf(viewer);if(state.phase==='finished')return freeze({score:state.winner===viewer?1000000:state.winner? -1000000:0,terminal:true,approximate:false});
+      sideOf(viewer);if(state.phase==='finished')return freeze({score:state.winner===viewer?1000000:SIDES.includes(state.winner)?-1000000:0,terminal:true,approximate:false});
       if(state.phase!=='battle')fail('resolve pending choices before evaluation');
       return projectedScore(viewer,strategic);
     }
@@ -1430,7 +1453,7 @@
     // Index remapping is local to the synthetic session only.
     const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
     const actionKey=a=>JSON.stringify(canonical(a));
-    const aggregate=ws=>{const scores=ws.map(w=>w.score),mean=scores.reduce((a,b)=>a+b,0)/scores.length;return {mean,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.done&&w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.done&&w.sim.summary().winner&&w.sim.summary().winner!==o.viewer).length};};
+    const aggregate=ws=>{const scores=ws.map(w=>w.score),mean=scores.reduce((a,b)=>a+b,0)/scores.length;return {mean,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.done&&w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.done&&w.sim.summary().winner===(o.viewer==='player'?'opponent':'player')).length};};
     const initialScore=aggregate(roots).mean;
     const keyOf=compactPositionKey();
     const seen=new Set([keyOf(roots)]),rootReports=new Map();

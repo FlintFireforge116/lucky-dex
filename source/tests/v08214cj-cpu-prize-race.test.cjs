@@ -1,0 +1,34 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',core=require(A+'tcgp-battle-core'),classic=require(A+'tcg-classic-battle-data'),p=require(A+'tcgp-battle-planning');
+const deck=classic.CLASSIC30_LOANER_DECK,other=w=>w==='player'?'opponent':'player',filler='base1-60';
+function scene(viewer='opponent',id='base1-7'){
+ const s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:120,firstSide:viewer});s.turnNumber=8;
+ for(const who of ['player','opponent']){const b=s.sides[who],refs=(n,z)=>Array.from({length:n},(_,i)=>({uid:who+z+i,cardId:filler}));b.turnCount=4;b.active=core.makePokemonSlot(who===viewer?id:'base1-60',1,who+'active');b.bench=[];b.hand=[];b.deck=refs(5,'deck');b.discard=[];b.lostZone=[];b.energyUsed=false;b.energyAvailable=true;b.energyDiscard={};b.energyTypes=['Fighting'];b.energyType='Fighting';b.energySupply=Array(240).fill('Fighting');b.prizes=refs(5,'prize');}
+ return s;
+}
+function bench(s,who,id){const slot=core.makePokemonSlot(id,1,who+'-b'+s.sides[who].bench.length);slot.benchSlot=s.sides[who].bench.length;s.sides[who].bench.push(slot);return slot;}
+const evalFor=(s,w=s.activeSide)=>p.evaluatePosition(p.observe(s,w),true);
+function scenario(o){const q={};for(const who of ['player','opponent']){const b=o.sides[who];q[who]={deck:Array(b.deckCount).fill(filler),prizes:Array(b.prizes.filter(x=>x===null).length).fill(filler),...(who===o.viewer?{energyTail:Array(b.energySupplyCount-b.energyPreview.length).fill(b.energyTypes[0])}:{hand:Array(b.handCount).fill(filler),energyTypes:['Fighting'],energyType:'Fighting',energySupply:Array(240).fill('Fighting')})};}return q;}
+function attackScore(s,index,risk=true){const who=s.activeSide,o=p.observe(s,who),sim=p.simulate(o,scenario(o),71),before=sim.scenarioSnapshot(),a=sim.options().find(a=>a.type==='attack'&&a.attackIndex===index);assert.ok(a,JSON.stringify(sim.options()));const result=sim.orderScore(a,risk);assert.deepEqual(sim.scenarioSnapshot(),before);return result-1000;}
+
+
+function remaining(s,w,n){const b=s.sides[w];b.prizes=b.prizes.slice(0,n);b.prizesTaken=5-n;}
+function simulation(s){const o=p.observe(s,s.activeSide);return p.simulate(o,scenario(o),71);}
+function recoil(w,ownLeft,enemyLeft){const s=scene(w,'base1-3'),f=other(w);s.sides[w].active.energy={Colorless:4};s.sides[w].active.damage=50;s.sides[f].active=core.makePokemonSlot('ex1-97',1,f+'active');s.sides[f].active.damage=10;bench(s,w,'base1-7');bench(s,f,'base1-7');remaining(s,w,ownLeft);remaining(s,f,enemyLeft);return s;}
+function resolveAttack(s,index){const sim=simulation(s);sim.step(sim.options().findIndex(a=>a.type==='attack'&&a.attackIndex===index));for(let i=0;i<10&&sim.summary().phase==='effectChoice';i++)sim.step(0);return sim;}
+function threatened(w,remainingPrizes){const s=scene(w,'sm1-138'),f=other(w);s.sides[w].active.damage=190;s.sides[f].active=core.makePokemonSlot('base1-7',1,f+'active');s.sides[f].active.energy={Fighting:1};bench(s,w,'base1-7');remaining(s,f,remainingPrizes);return s;}
+for(const w of ['player','opponent']){
+ test(w+' match-point exposure increases rather than decreases as Prize count falls',()=>{const s=threatened(w,3),f=other(w),a=evalFor(s,w);assert.equal(a.own.matchPointExposure,0);remaining(s,f,2);const b=evalFor(s,w);assert.equal(b.own.matchPointExposure,-48);remaining(s,f,1);const c=evalFor(s,w);assert.equal(c.own.matchPointExposure,-48);assert.ok(c.own.knockoutExposure+c.own.matchPointExposure<a.own.knockoutExposure);assert.equal(p.evaluatePosition(p.observe(s,w),false).own.matchPointExposure,undefined);});
+ test(w+' no imminent attack means no match-point penalty',()=>{const s=threatened(w,1);s.sides[other(w)].active.conditions.sleep=true;assert.equal(evalFor(s,w).own.matchPointExposure,0);});
+ test(w+' one additional Basic enables discounted match-point threat',()=>{const s=threatened(w,1);s.sides[other(w)].active.energy={};const e=evalFor(s,w);assert.equal(e.own.knockoutExposure,0);assert.ok(e.own.futureKnockoutExposure<0);assert.equal(e.own.matchPointExposure,-24);});
+ test(w+' match-point retreat has greater priority when it escapes a lethal hit',()=>{const s=threatened(w,3),f=other(w);s.sides[w].active.energy={Grass:2};const order=()=>{const sim=simulation(s),a=sim.options().find(a=>a.type==='retreat');assert.ok(a);return sim.orderScore(a,true);};const before=order();remaining(s,f,1);assert.ok(order()>before+20);});
+ test(w+' favorable recoil trade has more priority than losing trade',()=>{const win=recoil(w,2,3),loss=recoil(w,3,1);assert.ok(attackScore(win,1)>attackScore(loss,1)+250);assert.equal(attackScore(win,1,false),attackScore(loss,1,false));});
+ test(w+' real engine resolves favorable recoil trade as a win',()=>{const sim=resolveAttack(recoil(w,2,3),1);assert.equal(sim.summary().winner,w);assert.equal(sim.evaluate(w,true).score,1000000);assert.equal(sim.evaluate(other(w),true).score,-1000000);});
+ test(w+' real engine resolves unfavorable recoil trade as a loss',()=>{const sim=resolveAttack(recoil(w,3,1),1);assert.equal(sim.summary().winner,other(w));assert.equal(sim.evaluate(w,true).score,-1000000);assert.equal(sim.evaluate(other(w),true).score,1000000);});
+ test(w+' simultaneous final Prize Knock Outs score a draw for both perspectives',()=>{const sim=resolveAttack(recoil(w,2,1),1);assert.equal(sim.summary().winner,'draw');for(const viewer of [w,other(w)])for(const strategic of [true,false])assert.deepEqual(sim.evaluate(viewer,strategic),{score:0,terminal:true,approximate:false});});
+ test(w+' positive non-terminal trade favors taking two Prizes over losing one',()=>{const s=recoil(w,4,4),f=other(w),multi=attackScore(s,1);s.sides[f].active=core.makePokemonSlot('base1-7',1,f+'active');assert.ok(multi>attackScore(s,1));});
+}
+test('uncertain one-turn search counts a resolved draw as neither a win nor a loss',()=>{const s=recoil('player',2,1),o=p.observe(s,'player'),worlds=[71,72].map(seed=>({scenario:scenario(o),seed}));const r=p.planUncertainCurrentTurn(o,worlds,{maxNodes:512,beamWidth:8,maxActions:8});const c=r.candidates.find(c=>c.action.type==='attack'&&c.action.attackIndex===1);assert.ok(c,JSON.stringify(r));assert.equal(c.mean,0);assert.equal(c.wins,0);assert.equal(c.losses,0);assert.equal(r.best.action.type,'attack');assert.equal(r.best.action.attackIndex,1);});
+
+for(const w of ['player','opponent'])test(w+' match-point score does not access hidden identities or RNG',()=>{const s=threatened(w,1),f=other(w);s.sides[f].hand=[{uid:'secret',cardId:filler}];const expected=evalFor(s,w),trap=r=>new Proxy(r,{get(t,k){if(k==='uid'||k==='cardId')throw Error('private');return Reflect.get(t,k);}});s.sides[f].hand=s.sides[f].hand.map(trap);for(const b of Object.values(s.sides))for(const z of ['deck','prizes'])b[z]=b[z].map(trap);Object.defineProperty(s,'rngState',{get(){throw Error('private rng');}});assert.deepEqual(evalFor(s,w),expected);});
