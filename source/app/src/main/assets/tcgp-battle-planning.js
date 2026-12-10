@@ -821,6 +821,47 @@
     const gain=Math.max(0,printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,p));
     return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1))+n*3;
   }
+  // Ordinary evolution lines only. Exotic timing, inherited attacks and
+  // transformed forms remain engine-resolved with their previous ordering.
+  function ordinaryLine(c){return c?.kind==='pokemon'&&['Basic','Stage 1','Stage 2'].includes(c.stage)&&!c.isLevelX&&!c.breakEvolution&&!c.pokemonVMAX&&!c.pokemonVSTAR&&!c.pokemonMega&&!c.mega&&!c.megaEvolution&&!c.baby&&!c.pokemonVUnion&&!/^M |^Mega /i.test(c.name||'');}
+  function nextInLine(base,evo){return ordinaryLine(base)&&ordinaryLine(evo)&&evo.evolvesFrom===base.name&&((base.stage==='Basic'&&evo.stage==='Stage 1')||(base.stage==='Stage 1'&&evo.stage==='Stage 2'));}
+  function lineSlots(b){return [b.active,...b.bench].filter(Boolean);}
+  function heldLine(b,c){return b.hand.reduce((n,r)=>n+Number(nextInLine(c,data.cardById(r.cardId))),0);}
+  function unservedLine(b,c){return Math.max(0,heldLine(b,c)-lineSlots(b).filter(p=>data.cardById(p.cardId)?.name===c.name).length);}
+  function evolutionOrder(state,actor,a,slot){
+    const b=state.sides[actor],c=data.cardById(a.cardId),base=data.cardById(slot?.cardId);
+    if(!slot||!nextInLine(base,c)||effects.isFossilDitto(slot)||slot.snap99TransformCard)return null;
+    const board=energyBoard(state),after=energyBoard(state),side=after.sides[actor],preview={...slot,cardId:c.id,stack:[...slot.stack,c.id]};
+    if(slot===b.active)side.active=preview;else side.bench=side.bench.map(p=>p===slot?preview:p);
+    const gain=printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,slot);
+    const hp=effects.maxHp(after,actor,preview,data.cardById)-effects.maxHp(board,actor,slot,data.cardById);
+    return Math.max(5,Math.min(160,(slot===b.active?53:40)+Math.max(-55,Math.min(80,gain*(slot===b.active?1.1:0.8)))+Math.max(-20,Math.min(30,hp*0.35))+(heldLine(b,c)>0?12:0)));
+  }
+  // Use only the acting side's hand and public board. Never scan a sampled
+  // deck for future evolution partners before an actual search choice.
+  function basicSetupOrder(b,c){
+    if(!ordinaryLine(c)||c.stage!=='Basic')return null;
+    const same=lineSlots(b).filter(p=>data.cardById(p.cardId)?.name===c.name).length;
+    return (b.bench.length===0?70:20)+Math.min(35,unservedLine(b,c)*35)-Math.min(12,same*6);
+  }
+  function searchPokemonOrder(state,actor,a){
+    const pending=state.pendingChoice,b=state.sides[actor];
+    if(state.phase!=='effectChoice'||pending?.kind!=='deckCard'||pending.side!==actor||pending.originSide!==actor||(pending.selectionSide&&pending.selectionSide!==actor)||pending.effect?.type!=='searchChosen'||(pending.effect.source||'deck')!=='deck'||!Number.isInteger(a.choiceDeckIndex))return null;
+    const c=data.cardById(a.choiceCardId);if(!ordinaryLine(c))return null;
+    // The choice itself reveals this candidate; no other deck identity or
+    // order is read. Existing held copies cover corresponding board slots.
+    const held=b.hand.filter(r=>data.cardById(r.cardId)?.name===c.name).length;
+    if(c.stage==='Basic'){
+      const same=lineSlots(b).filter(p=>data.cardById(p.cardId)?.name===c.name).length;
+      return Math.max(5,(b.bench.length===0?45:25)+Math.min(35,Math.max(0,unservedLine(b,c)-held)*35)-Math.min(20,(same+held)*10));
+    }
+    const targets=lineSlots(b).filter(p=>nextInLine(data.cardById(p.cardId),c));
+    if(targets.length>held)return 95+(targets.includes(b.active)?10:0);
+    if(targets.length)return 15;
+    // An evolution for a held pre-evolution is a useful future option, but
+    // never preferred to a currently uncovered board evolution.
+    return held===0&&b.hand.some(r=>nextInLine(data.cardById(r.cardId),c))?50:8;
+  }
   function tacticalOrderScore(state,actor,a,riskAware=false,legal=[]){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
@@ -862,8 +903,9 @@
       }
       return 10+Math.max(0,gain)*weight+Math.min(5,hp/40);
     }
-    if(a.type==='evolve')return a.target==='active'?65:48;
-    if(a.type==='bench')return b.bench.length===0?70:20;
+    if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
+    if(a.type==='bench')return (riskAware?basicSetupOrder(b,data.cardById(a.cardId)):null)??(b.bench.length===0?70:20);
+    if(a.type==='effectChoice'&&riskAware)return searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a)??40):40;
     if(a.type==='retreat'&&bench){const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return 30+printedAttackPotential(energyBoard(state),actor,bench);
