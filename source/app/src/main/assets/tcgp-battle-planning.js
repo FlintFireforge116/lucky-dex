@@ -812,7 +812,7 @@
   function remainingPrintedHp(slot){return slot?Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0)):0;}
   // Ordering-only draw sequencing. Never inspect the identities or order of
   // unseen cards. Actual legal actions, draw limits and search remain authoritative.
-  function publicDrawOrder(state,actor,a,legal){
+  function publicDrawOrder(state,actor,a,legal,orderContext){
     const b=state.sides[actor],c=data.cardById(a.cardId);let e,ability,spent=0;
     if(a.type==='trainer'){
       if(a.swsh4Substitution||a.effectSelection||!c||c.kind!=='trainer')return null;
@@ -861,6 +861,11 @@
       // If a real hand-consuming setup action is available, a one-card draw
       // can be deferred to refill a larger gap. Never force this sequence.
       if(gain===1&&limit-hand>=2&&deck>=3&&legal.some(x=>['bench','evolve','attachSpecial'].includes(x.type)))return 9;
+      // For audited fixed-size repeatable Abilities, a productive hand
+      // play before a modest refill gains another card. Do not postpone a
+      // large emergency refill, a field-count draw, or risk deck exhaustion.
+      if(ability&&resourceEngineAbilities(c).includes(e)&&gain>=2&&gain<=3&&deck>gain+1&&limit-hand>=gain+1&&
+        legal.some(x=>['bench','evolve','attachSpecial'].includes(x.type)&&tacticalOrderScore(state,actor,x,true,[],orderContext)>=45))return 9;
       return 82+Math.min(20,gain*4);
     }
     const supporter=spent&&(c.trainerType||c.subtype)==='Supporter';
@@ -881,6 +886,13 @@
       if(ability?.type!=='activated'||ability.oncePerTurn===false||ability.vstarPower)return null;
       e=ability.effect;
     }else return null;
+    // Legacy Dynamotor opens a source/target choice rather than emitting
+    // targeted roots. Rank its best legal public recipient using the same
+    // estimate as the direct attachment descriptor.
+    if(ability&&e?.type==='sm7Rule'&&resourceEngineAbilities(c).includes(e)){
+      const context=orderContext();
+      return Math.max(1,...b.bench.map(p=>discardAccelerationOrder(state,actor,p,e.energyType,1,34,context)));
+    }
     if(!e||!['heal','healSelf','attachEnergyFromDiscard'].includes(e.type)||!Number.isInteger(e.amount)||e.amount<=0)return null;
     const allowed=['type','amount','target','filter',...(e.type==='attachEnergyFromDiscard'?['energyType','basicEnergy']:[])];
     if(Object.keys(e).some(k=>!allowed.includes(k)))return null;
@@ -912,13 +924,35 @@
       return value>0?(ability?43:supporter?20:32)+Math.min(100,value):1;
     }
     if(targets.length!==1||!TYPES.includes(e.energyType)||e.amount>4)return null;
-    const p=targets[0],t=e.energyType,available=Number(b.energyDiscard?.[t]||0)+b.discard.filter(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===t;}).length;
-    const n=Math.min(available,e.amount);if(!n)return 1;
+    return discardAccelerationOrder(state,actor,targets[0],e.energyType,e.amount,ability?34:supporter?15:26,context);
+  }
+  function discardAccelerationOrder(state,actor,p,t,amount,base,context){
+    const b=state.sides[actor],available=Number(b.energyDiscard?.[t]||0)+b.discard.filter(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===t;}).length;
+    const n=Math.min(available,amount);if(!n)return 1;
     const after=energyBoard(state),side=after.sides[actor],preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+n}};
     if(p===b.active)side.active=preview;else side.bench=side.bench.map(q=>q===p?preview:q);
     const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-context.potential(actor,p));
-    return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1)+reserveAttachmentBonus(context,after,actor,p,preview))+n*3;
+    return base+Math.min(130,gain*(p===b.active?1.5:1.1)+reserveAttachmentBonus(context,after,actor,p,preview))+n*3;
   }
+  function legacyAccelerationChoiceOrder(state,actor,a,orderContext){
+    const q=state.pendingChoice,e=q?.effect,b=state.sides[actor];
+    if(state.phase!=='effectChoice'||q?.side!==actor||q.originSide!==actor||q.resume!=='ability'||q.isAttack||q.trainerRef||
+      e?.type!=='sm7Rule'||e.rule!=='sm12DiscardAttach'||e.left!==1||e.benchOnly!==true||!TYPES.includes(e.energyType))return null;
+    const source=[b.active,...b.bench].find(p=>p?.uid===q.sourceUid);
+    if(!source||effects.isFossilDitto(source)||source.snap99TransformCard||!resourceEngineAbilities(data.cardById(source.cardId)).some(x=>x.type==='sm7Rule'&&x.energyType===e.energyType))return null;
+    if(Object.keys(e).some(k=>!['type','rule','left','energyType','benchOnly','basicOnly','optional','stage','types','energyTypeChosen'].includes(k)))return null;
+    const context=orderContext();
+    if(e.stage==='source'&&q.kind==='option'){
+      if(a.choiceSkip)return 25;
+      if(!Number.isInteger(a.choiceOption)||e.types?.[a.choiceOption]!==e.energyType)return null;
+      const gain=Math.max(0,...b.bench.map(p=>discardAccelerationOrder(state,actor,p,e.energyType,1,0,context)-3));
+      return gain>0?25+gain:1;
+    }
+    if(e.stage!=='target'||q.kind!=='pokemon'||q.selectionSide!==actor||e.energyTypeChosen!==e.energyType||a.choiceTarget!=='bench')return null;
+    const p=b.bench.find(p=>p.benchSlot===a.choiceBenchIndex&&q.allowedUids?.includes(p.uid));
+    return p?discardAccelerationOrder(state,actor,p,e.energyType,1,34,context):null;
+  }
+
   // Ordinary evolution lines only. Exotic timing, inherited attacks and
   // transformed forms remain engine-resolved with their previous ordering.
   function ordinaryLine(c){return c?.kind==='pokemon'&&['Basic','Stage 1','Stage 2'].includes(c.stage)&&!c.isLevelX&&!c.breakEvolution&&!c.pokemonVMAX&&!c.pokemonVSTAR&&!c.pokemonMega&&!c.mega&&!c.megaEvolution&&!c.baby&&!c.pokemonVUnion&&!/^M |^Mega /i.test(c.name||'');}
@@ -1143,8 +1177,8 @@
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return searchPokemonOrder(state,actor,a)??25;
-    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
+    if(a.type==='effectChoice'&&riskAware)return legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
