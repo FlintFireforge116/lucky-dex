@@ -1295,6 +1295,64 @@
     }
     return 1000+Math.min(500,Math.max(0,Number(attack.damage)||0))+Math.min(850,value);
   }
+  // Free counter pools allow the same recipient repeatedly. Rank each legal
+  // first choice by the best bounded allocation of the entire remaining pool,
+  // not just the next ten damage. This is an ordering hint, not an engine
+  // transition: every actual counter, protection check and KO is simulated.
+  function freeCounterChoiceOrder(state,actor,a,legal,orderContext){
+    const q=state.pendingChoice,e=q?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player',enemy=state.sides[foe];
+    if(state.phase!=='effectChoice'||q?.kind!=='pokemon'||q.side!==actor||q.originSide!==actor||q.selectionSide!==foe||q.resume!=='attack'||!q.isAttack||q.trainerRef||q.discardContinuation||q.afterEffects?.length||q.optional||q.filter||q.excludeUids?.length||q.allowedUids||q.includeActive!==true||
+      e?.type!=='distributeDiscardCounters'||e.amount!==10||!Number.isInteger(e.remaining)||e.remaining<1||e.remaining>32||Object.keys(e).some(k=>!['type','amount','remaining','sm9CounterPlacement'].includes(k)))return null;
+    const source=b.active;
+    if(!source||source.uid!==q.sourceUid||effects.isFossilDitto(source)||source.snap99TransformCard||!data.cardById(source.cardId)?.attacks?.some(x=>x.effect?.type===e.type&&x.effect.amount===e.amount&&Object.keys(x.effect).every(k=>['type','amount','remaining'].includes(k))&&(x.effect.remaining===undefined||x.effect.remaining>=e.remaining)))return null;
+    if(!legal.length||legal.length>9||legal.some(x=>x.type!=='effectChoice'||x.choiceSkip))return null;
+    const targetFor=x=>x.choiceTarget==='active'?enemy.active:x.choiceTarget==='bench'?enemy.bench.find(p=>p.benchSlot===x.choiceBenchIndex):null;
+    const target=targetFor(a);if(!target||target.cardId!==a.choiceCardId)return null;
+    const context=orderContext();
+    if(!context.freeCounterScores){
+      const pool=e.remaining,limit=b.prizes.length,entries=[];let pendingPrizes=0;
+      for(const x of legal){
+        const p=targetFor(x);if(!p||p.cardId!==x.choiceCardId||entries.some(z=>z.p===p))return null;
+        const hp=context.hp(foe,p),prizes=Math.min(limit,data.CLASSIC.prizeValue(data.cardById(p.cardId))),hits=Math.ceil(hp/e.amount);
+        if(!hp)pendingPrizes=Math.min(limit,pendingPrizes+prizes);
+        // The same shared protection queries as fixed counter ordering. A
+        // blocked or already lethal target cannot usefully consume a counter.
+        const max=hp&&counterTargetOrder(state,actor,source,p,e.amount,'attack',orderContext)>0?Math.min(pool,hits):0;
+        const options=[{n:0,v:0,prizes:0}];
+        for(let n=1;n<=max;n++){
+          const ko=n===hits,amount=n*e.amount;
+          // Keep the existing capped damage and KO weights, but award the
+          // match-point bonus only once for the entire allocation below.
+          const v=ko?counterTargetOrder(state,actor,source,p,amount,'attack',orderContext)-(printedMatchPoint(context.board,foe,p)?150:0):Math.min(120,hp,amount)+(hp<=2*amount?15:0);
+          options.push({n,v,prizes:ko?prizes:0});
+        }
+        entries.push({p,hits,options});
+      }
+      const scores=new Map(),stride=limit+1;
+      for(const first of entries){
+        if(first.options.length<2){scores.set(first.p,25);continue;}
+        // DP over used counters and capped printed Prizes. Requiring at
+        // least one counter on the first recipient yields its best complete
+        // allocation. Unusable leftovers may be mandatory but add no value.
+        let dp=new Map([[pendingPrizes,0]]);
+        for(const entry of entries){
+          const next=new Map();
+          for(const [key,value] of dp){const used=Math.floor(key/stride),taken=key%stride;
+            for(const opt of entry.options){if((entry===first&&!opt.n)||used+opt.n>pool)continue;
+              const k=(used+opt.n)*stride+Math.min(limit,taken+opt.prizes),v=value+opt.v;
+              if(v>(next.get(k)??-Infinity))next.set(k,v);
+            }
+          }
+          dp=next;
+        }
+        let best=0;for(const [key,v] of dp)best=Math.max(best,v+(limit>0&&pendingPrizes<limit&&key%stride===limit?5000:0));
+        // Equal complete allocations prefer the recipient closest to KO.
+        scores.set(first.p,25+best+1/Math.max(1,first.hits));
+      }
+      context.freeCounterScores=scores;
+    }
+    return context.freeCounterScores.get(target)??null;
+  }
   function counterChoiceOrder(state,actor,a,orderContext){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player';
     if(state.phase!=='effectChoice'||q?.kind!=='pokemon'||q.side!==actor||q.originSide!==actor||q.selectionSide!==foe||q.trainerRef||q.discardContinuation||q.afterEffects?.length)return null;
@@ -1379,7 +1437,7 @@
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
@@ -1482,7 +1540,7 @@
       return projectedScore(observer,strategic);
     }
     function orderScore(a,riskAware=false){
-      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&['ability','trainer','attach','attachSpecial'].includes(a.type)?menu(actor()).actions:[],orderContext);
+      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&(['ability','trainer','attach','attachSpecial'].includes(a.type)||a.type==='effectChoice'&&state.pendingChoice?.effect?.type==='distributeDiscardCounters')?menu(actor()).actions:[],orderContext);
       // Four-turn, narrow recovery and fifth-turn extension can rank the
       // same retained opening snapshots again. Cache only scalar menu
       // selectors, on early prefixes, with the exact same immutable memo.
