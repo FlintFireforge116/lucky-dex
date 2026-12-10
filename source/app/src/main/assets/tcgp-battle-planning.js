@@ -566,8 +566,8 @@
       const next=new Set();for(const c of level)for(let i=0;i<c.length;i++){if(i&&c[i]===c[i-1])continue;const part=c.slice(0,i)+c.slice(i+1);if(next.has(part))continue;if(effects.canPayCost(available,part))return missing;next.add(part);}level=next;
     }return cost.length;
   }
-  function scorePublicPosition(o,strategic=false){
-    const publicBoard=energyBoard(o),code=energyCode;
+  function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
+    const code=energyCode;
     function slotValue(p,enemy,own,who){
       if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
       const total=effects.totalEnergy(available),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
@@ -600,10 +600,15 @@
   // No callbacks to live UI, reward system or existing CPU. Diagnostics remain
   // synthetic and developer-only. Opponent policies must not inspect the full
   // scenario when tactical search is later introduced.
-  function simulate(observation,scenario,seed){
+  function simulate(observation,scenario,seed){return createSimulation(observation,scenario,seed);}
+  function createSimulation(observation,scenario,seed,scoreCache){
     const state=materialize(observation,scenario,seed);
-    return simulationSession(state,observation.viewer,state.turnNumber,0);
+    return simulationSession(state,observation.viewer,state.turnNumber,0,undefined,scoreCache);
   }
+  // Scores are deterministic functions of the complete projected public
+  // board, not of the sampled hidden identities or RNG. Reuse only inside
+  // one search (and its forks/extension); bound retained entries.
+  function publicScoreCache(){return new Map();}
   // Ordering-only printed attack estimate; use the shared live Energy provider
   // on an isolated public board, including conditional and flexible Energy.
   const energyCode=Object.fromEntries(Object.entries(data.CLASSIC?.ENERGY_CODE||{}).map(([t,c])=>[c,t]));
@@ -677,7 +682,7 @@
     if(a.type==='promote'&&bench)return 30+printedAttackPotential(energyBoard(state),actor,bench);
     return 25;
   }
-  function simulationSession(initial,observer,start,initialSteps,initialMemo){
+  function simulationSession(initial,observer,start,initialSteps,initialMemo,scoreCache=publicScoreCache()){
     // State belongs exclusively to the sandbox. Forks share a read-only
     // snapshot until stepping; all engine calls receive detached copies.
     let state=initial,steps=initialSteps,memo=initialMemo||{};
@@ -711,8 +716,18 @@
       // Synthetic state can acquire ordinary effect bookkeeping after a step.
       // Project only the fields needed for the static score; this is not a
       // relaxation of observe() or materialization's strict live boundary.
+      const key=viewer+':'+strategic;
+      const scores=memo.scores||(memo.scores=new Map());
+      if(scores.has(key))return scores.get(key);
       const board=energyBoard(state);for(const who of SIDES){const b=state.sides[who];board.sides[who].handCount=b.hand.length;board.sides[who].deckCount=b.deck.length;}
-      return scorePublicPosition({...board,viewer},strategic);
+      const signature=JSON.stringify([viewer,strategic,board]);
+      let score=scoreCache.get(signature);
+      if(!score){
+        score=scorePublicPosition({...board,viewer},strategic,board);
+        if(scoreCache.size>=512)scoreCache.delete(scoreCache.keys().next().value);
+        scoreCache.set(signature,score);
+      }
+      scores.set(key,score);return score;
     }
     // A KO may finish our attack but await the opponent's mandatory promotion
     // before the engine advances the turn. Value the immediate KO without
@@ -731,7 +746,7 @@
       return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -953,7 +968,7 @@
     if(horizon!==4&&horizon!==5)fail('Expert horizon must be four or five turns');
     return planAlternatingTurns(o,worlds,options,horizon);
   }
-  function planAlternatingTurns(o,worlds,config,horizon,retain=null){
+  function planAlternatingTurns(o,worlds,config,horizon,retain=null,prepared=null){
     if(!issued.has(o))fail('requires an issued observation');
     keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation'],'alternating search config');
     const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
@@ -966,7 +981,8 @@
     list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and sufficient horizon sample budget');
     const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
     const key=a=>JSON.stringify(canonical(a)),enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
-    const roots=worlds.map(w=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=simulate(o,w.scenario,w.seed);return {sim,score:sim.evaluate(o.viewer,strategic).score,done:false,boundary:false};});
+    const scoreCache=publicScoreCache();
+    const roots=worlds.map((w,i)=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=prepared?prepared[i].fork():createSimulation(o,w.scenario,w.seed,scoreCache);return {sim,score:sim.evaluate(o.viewer,strategic).score,done:false,boundary:false};});
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
     const initialScore=aggregate(roots).mean;let stats={expanded:0,stageExpanded:Array(horizon).fill(0),stageLines:Array(horizon).fill(0),invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,incompleteBranches:0,boundaryLeaves:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     if(config.maxMs!==undefined)stats.timeCut=false;
@@ -1122,7 +1138,8 @@
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
     const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware,strategicEvaluation};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
-    const seeds=new Set(),menus=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return simulate(o,w.scenario,w.seed).options();});
+    const seeds=new Set(),scoreCache=publicScoreCache(),prepared=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return createSimulation(o,w.scenario,w.seed,scoreCache);});
+    const menus=prepared.map(sim=>sim.options());
     const rootCount=Math.max(...menus.map(m=>m.length)),first=menus[0][0],rootKey=shadowActionKey(first);
     const forced=!!rootKey&&menus.every(m=>m.length===1&&shadowActionKey(m[0])===rootKey);
     // Visible branching and public board size are proxies for work, not
@@ -1136,7 +1153,7 @@
       if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns))chosen=r;
     }
     function run(horizon,n,limit=Infinity,retain=null){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
-      const r=planAlternatingTurns(o,worlds,{...options,maxNodes:n,maxMs:left},horizon,retain);record(r,n,false,left);}
+      const r=planAlternatingTurns(o,worlds,{...options,maxNodes:n,maxMs:left},horizon,retain,prepared);record(r,n,false,left);}
     function upgrade(){const left=remaining(),n=budget-expanded;if(left<1||n<worlds.length||!retained.extend)return;record(retained.extend(n,left),n,true,left);}
     if(!forced&&remaining()>0){
       // Under the tight live deadline, seek a four-turn result first. Keep
