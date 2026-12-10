@@ -547,7 +547,7 @@
   // This board contains only public resources. In particular, even a synthetic
   // opponent's sampled hand and future deck order cannot influence this estimate.
   function energyBoard(o){
-    const sides={};for(const who of SIDES){const b=o.sides[who],v={active:b.active,bench:b.bench,discard:b.discard||[],lostZone:b.lostZone||[],hand:[],deck:[],prizes:Array(b.prizes.length).fill(null)};
+    const sides={};for(const who of SIDES){const b=o.sides[who],v={active:b.active,bench:b.bench,discard:b.discard||[],lostZone:b.lostZone||[],energyDiscard:b.energyDiscard||{},hand:[],deck:[],prizes:Array(b.prizes.length).fill(null)};
       for(const k of [...counters,...flags,...sideHistoryKeys,...energySideTurns,'neoEnergyConversions'])if(b[k]!==undefined)v[k]=b[k];sides[who]=v;}
     return {format:'classic',turnNumber:o.turnNumber,activeSide:o.activeSide,stadium:o.stadium||null,modifiers:o.modifiers||[],...Object.fromEntries(energyBattleTurns.filter(k=>o[k]!==undefined).map(k=>[k,o[k]])),sides};
   }
@@ -626,7 +626,9 @@
         // Printed prize value is only an estimate; modifiers and prevention
         // are resolved by the engine in simulated actions. Cap by prizes left.
         const prizeRisk=active?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
-        const exposure=12*prizeRisk+Math.min(6,info.active.energy)*3+(board.bench.length?0:12);
+        const engines=publicResourceEngineValue(publicBoard,who,board.handCount,board.deckCount);
+        info.base.resourceEngines=engines.total;
+        const exposure=12*prizeRisk+Math.min(6,info.active.energy)*3+(board.bench.length?0:12)+engines.activeMarginal;
         info.base.knockoutExposure=threatened?-exposure:0;
         // A one-attachment counterattack is a possibility, not a known card
         // in the opponent's hand. Discount it and never double count a KO.
@@ -927,39 +929,63 @@
   // Conservative repeatable resource engines. Recognise only unconditional
   // printed modern Abilities with audited descriptors; not triggered effects,
   // once-per-game powers, costs, conditional draw, or arbitrary sequences.
+  function engineEffectKind(e){
+    if(!e)return null;const only=keys=>Object.keys(e).every(k=>keys.includes(k));
+    if((e.type==='draw'&&only(['type','amount','side'])&&(!e.side||e.side==='self')&&Number.isInteger(e.amount)&&e.amount>0)||
+      (e.type==='drawToHandSize'&&only(['type','size'])&&Number.isInteger(e.size)&&e.size>0))return 'draw';
+    const plain=e.type==='attachEnergyFromDiscard'&&e.amount===1&&['selfBench','selfActive'].includes(e.target)&&only(['type','target','amount','energyType','basicEnergy']);
+    const legacy=e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===1&&e.benchOnly===true&&only(['type','rule','left','energyType','benchOnly','basicOnly','optional']);
+    return (plain||legacy)&&TYPES.includes(e.energyType)?'acceleration':null;
+  }
   function resourceEngineAbilities(c){
     if(!ordinaryLine(c)||!c.battleEnabled)return [];
     return (c.abilities||[]).filter(a=>a.type==='activated'&&a.oncePerTurn===true&&a.printedPowerType==='ability'&&!a.disabledByStatus&&
-      Object.keys(a).every(k=>['name','text','type','printedPowerType','disabledByStatus','oncePerTurn','effect'].includes(k))).map(a=>a.effect).filter(Boolean);
+      Object.keys(a).every(k=>['name','text','type','printedPowerType','disabledByStatus','oncePerTurn','effect'].includes(k))).map(a=>a.effect).filter(engineEffectKind);
   }
-  function engineOpportunity(state,actor,source,hand,deck){
-    const b=state.sides[actor],c=data.cardById(source.cardId),abilities=resourceEngineAbilities(c);
-    if(!abilities.length||effects.isFossilDitto(source)||source.snap99TransformCard||Number(source.neoDestinyPowerLockUntil||0)>=state.turnNumber||effects.isLocked(state,source,'ability')||effects.abilitiesSuppressed(state,actor,source,data.cardById))return 0;
-    let best=0;
+  function engineProfile(state,actor,source,hand,deck,durable=false,abilities=resourceEngineAbilities(data.cardById(source.cardId))){
+    const b=state.sides[actor];
+    if(!abilities.length||effects.isFossilDitto(source)||source.snap99TransformCard||Number(source.neoDestinyPowerLockUntil||0)>=state.turnNumber||effects.isLocked(state,source,'ability')||effects.abilitiesSuppressed(state,actor,source,data.cardById))return {draw:0,acceleration:0};
+    let draw=0,acceleration=0;
     for(const e of abilities){
-      const only=keys=>Object.keys(e).every(k=>keys.includes(k));
-      if((e.type==='draw'&&only(['type','amount','side'])&&(!e.side||e.side==='self')&&Number.isInteger(e.amount)&&e.amount>0)||
-        (e.type==='drawToHandSize'&&only(['type','size'])&&Number.isInteger(e.size)&&e.size>0)){
+      if(engineEffectKind(e)==='draw'){
         const n=Math.min(e.type==='draw'?e.amount:Math.max(0,e.size-hand),Math.max(0,(b.handLimit??8)-hand),Math.max(0,deck));
-        if(n>0&&n<deck)best=Math.max(best,Math.min(35,10+n*5));
+        if(n>0&&n<deck)draw=Math.max(draw,Math.min(35,10+n*5));
+        // A temporarily full hand does not make a repeatable engine worthless.
+        // Give only a small residual value, and never assume future draws.
+        else if(durable&&n===0&&deck>=3)draw=Math.max(draw,10);
         continue;
       }
-      const plain=e.type==='attachEnergyFromDiscard'&&e.amount===1&&['selfBench','selfActive'].includes(e.target)&&only(['type','target','amount','energyType','basicEnergy']);
-      const legacy=e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===1&&e.benchOnly===true&&only(['type','rule','left','energyType','benchOnly','basicOnly','optional']);
       const t=e.energyType;
-      if(!(plain||legacy)||!TYPES.includes(t)||!effects.effectOperationAllowed({state,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))continue;
+      if(!effects.effectOperationAllowed({state,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))continue;
       if(!(Number(b.energyDiscard?.[t]||0)>0||b.discard.some(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===t;})))continue;
-      const board=energyBoard(state),side=board.sides[actor];
-      for(const p of (plain&&e.target==='selfActive'?[b.active]:b.bench)){
+      const board=durable?state:energyBoard(state),side=board.sides[actor];
+      for(const p of (e.target==='selfActive'?[b.active]:b.bench)){
         // This is a team-development bonus, not another self-attack bonus.
         if(!p||p===source)continue;
         const before=printedAttackPotential(board,actor,p,true),preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+1}};
         const after={...board,sides:{...board.sides,[actor]:{...side,active:p===b.active?preview:side.active,bench:side.bench.map(q=>q===p?preview:q)}}};
         const gain=printedAttackPotential(after,actor,preview,true)-before;
-        if(gain>0)best=Math.max(best,Math.min(40,12+gain*0.6));
+        if(gain>0)acceleration=Math.max(acceleration,Math.min(40,12+gain*0.6));
       }
     }
-    return best;
+    return {draw,acceleration};
+  }
+  function engineOpportunity(state,actor,source,hand,deck){
+    const e=engineProfile(state,actor,source,hand,deck);return Math.max(e.draw,e.acceleration);
+  }
+  // Retain a modest public value for engines at the search frontier. Credit
+  // the strongest source in each category, not every duplicate or a promised
+  // number of future activations. Used-this-turn is deliberately irrelevant.
+  function publicResourceEngineValue(board,who,hand,deck){
+    const b=board.sides[who];let draw=0,acceleration=0,reserveDraw=0,reserveAcceleration=0;
+    for(const p of [b.active,...b.bench]){
+      if(!p)continue;const abilities=resourceEngineAbilities(data.cardById(p.cardId));if(!abilities.length)continue;
+      const e=engineProfile(board,who,p,hand,deck,true,abilities);
+      draw=Math.max(draw,e.draw);acceleration=Math.max(acceleration,e.acceleration);
+      if(p!==b.active){reserveDraw=Math.max(reserveDraw,e.draw);reserveAcceleration=Math.max(reserveAcceleration,e.acceleration);}
+    }
+    const value=(d,a)=>Math.min(12,d*0.4)+Math.min(16,a*0.4);
+    const total=value(draw,acceleration);return {total,activeMarginal:total-value(reserveDraw,reserveAcceleration)};
   }
   function engineEvolutionBonus(state,actor,slot,c,hand,deck){
     if(!resourceEngineAbilities(c).length||!slot||!nextInLine(data.cardById(slot.cardId),c)||effects.isFossilDitto(slot)||slot.snap99TransformCard)return 0;
@@ -1050,7 +1076,7 @@
       const target=field.sides[foe].active,hp=Math.max(0,effects.maxHp(field,actor,p,data.cardById)-p.damage),threat=directPublicDamage(field,foe,target,p);
       const prizes=Math.min(field.sides[foe].prizes.length,data.CLASSIC.prizeValue(data.cardById(p.cardId)));
       return {potential:printedAttackPotential(field,actor,p),damage:directPublicDamage(field,actor,p,target),hp,
-        exposure:hp>0&&threat>=hp?25+prizes*18+Math.min(6,physical(p))*6:0};
+        exposure:hp>0&&threat>=hp?25+prizes*18+Math.min(6,physical(p))*6+publicResourceEngineValue(field,actor,b.hand.length,b.deck.length).activeMarginal:0};
     };
     const before=profile(board,outgoing),after=clone(board),side=after.sides[actor],index=side.bench.findIndex(p=>p.uid===incoming.uid);
     if(index<0)return null;
