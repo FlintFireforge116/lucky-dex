@@ -635,9 +635,9 @@
   // synthetic and developer-only. Opponent policies must not inspect the full
   // scenario when tactical search is later introduced.
   function simulate(observation,scenario,seed){return createSimulation(observation,scenario,seed);}
-  function createSimulation(observation,scenario,seed,scoreCache){
+  function createSimulation(observation,scenario,seed,scoreCache,transitionCache){
     const state=materialize(observation,scenario,seed);
-    return simulationSession(state,observation.viewer,state.turnNumber,0,undefined,scoreCache);
+    return simulationSession(state,observation.viewer,state.turnNumber,0,undefined,scoreCache,transitionCache);
   }
   // Scores are deterministic functions of the complete projected public
   // board, not of the sampled hidden identities or RNG. Reuse only inside
@@ -975,7 +975,7 @@
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
   }
-  function simulationSession(initial,observer,start,initialSteps,initialMemo,scoreCache=publicScoreCache()){
+  function simulationSession(initial,observer,start,initialSteps,initialMemo,scoreCache=publicScoreCache(),transitionCache){
     // State belongs exclusively to the sandbox. Forks share a read-only
     // snapshot until stepping; all engine calls receive detached copies.
     let state=initial,steps=initialSteps,memo=initialMemo||{};
@@ -987,6 +987,10 @@
     function options(){const side=actor();return side?clone(menu(side).actions):[];}
     function step(index){
       if(steps>=256)fail('simulation action budget exhausted');const side=actor();if(!side)fail('finished simulation');
+      // Reuse only an identical action on the identical sampled snapshot.
+      // The caller still charges every logical expansion against its budget.
+      const cached=transitionCache&&memo.transitions?.get(index);
+      if(cached){state=cached.state;memo=cached.memo;steps++;transitionCache.hits++;return summary();}
       // legalActions performs continuous-rule reconciliation. Cache its
       // normalized snapshot AND its menu together, then copy both before use.
       // structuredClone retains undefined fields and internal reference links
@@ -996,7 +1000,15 @@
         try{const detached=structuredClone(menu(side));next=detached.state;actions=detached.actions;}catch(_){next=clone(state);actions=core.legalActions(next,side);}
       }else{next=clone(state);actions=core.legalActions(next,side);}
       if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');
-      core.applyAction(next,side,actions[index]);state=next;memo={};steps++;return summary();
+      core.applyAction(next,side,actions[index]);
+      const childMemo={};
+      // Keep early prefixes for recovery, never an entire search tree.
+      // Stop inserting when full so late branches cannot evict root prefixes.
+      if(transitionCache&&steps<3&&transitionCache.entries<64){
+        (memo.transitions||(memo.transitions=new Map())).set(index,{state:next,memo:childMemo});
+        transitionCache.entries++;
+      }
+      state=next;memo=childMemo;steps++;return summary();
     }
     function positionKey(){if(memo.position===undefined){const snapshot={...state};delete snapshot.log;memo.position=JSON.stringify(snapshot);}return memo.position;}
     function summary(){return {phase:state.phase,actor:actor(),turnNumber:state.turnNumber,completedTurns:state.turnNumber-start,steps,winner:state.winner||null};}
@@ -1039,7 +1051,7 @@
       return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&a.type==='ability'?menu(actor()).actions:[]),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&a.type==='ability'?menu(actor()).actions:[]),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -1452,7 +1464,8 @@
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
     const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware,strategicEvaluation};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
-    const seeds=new Set(),scoreCache=publicScoreCache(),prepared=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return createSimulation(o,w.scenario,w.seed,scoreCache);});
+    const transitionCache=reserveExtension&&riskAware?{entries:0,hits:0}:undefined;
+    const seeds=new Set(),scoreCache=publicScoreCache(),prepared=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return createSimulation(o,w.scenario,w.seed,scoreCache,transitionCache);});
     const menus=prepared.map(sim=>sim.options());
     const rootCount=Math.max(...menus.map(m=>m.length)),first=menus[0][0],rootKey=shadowActionKey(first);
     const forced=!!rootKey&&menus.every(m=>m.length===1&&shadowActionKey(m[0])===rootKey);
@@ -1501,7 +1514,7 @@
       }
     }
     const status=forced?'forced-root':chosen?(chosen.horizon===4?'four-turn-fallback':chosen.status):remaining()<1?'time-limit':'no-complete-plan';
-    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),selectedReducedBreadth,attempts},offlineOnly:true});
+    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),selectedReducedBreadth,...(transitionCache?{reusedTransitions:transitionCache.hits,transitionCacheEntries:transitionCache.entries}:{}),attempts},offlineOnly:true});
   }
   // Shadow diagnostics are deliberately unable to return a playable action.
   // The adapter only compares stable, explicitly classified root-action fields.
