@@ -1330,8 +1330,29 @@
       }
       return {complete:complete.sort(sort),used};
     }
-    function diverse(complete,count=true){
-      const lines=[],seen=new Set();for(const c of complete){const k=key(c.path[0]);if(!seen.has(k)&&lines.length<lineLimit){seen.add(k);lines.push(c);}}
+    function diverse(complete,count=true,stage=0){
+      const lines=[],seen=new Set();
+      // The minimizing actor's real threat is its attack, not whether it
+      // attached Energy or played a Trainer first. Keep the worst immediate
+      // reply, then prioritize distinct attacks/targets over setup permutations.
+      // This operates only on legal sampled lines, never on live hidden cards.
+      if(riskAware&&stage%2===1){
+        const tactics=new Set();
+        for(const c of complete){
+          if(lines.length>=lineLimit)break;
+          const attacks=c.path.filter(a=>a.type==='attack').map(a=>[a.cardId,a.attackCardId,a.attackIndex,a.target??'active',a.benchIndex??null]);
+          // A non-attacking switch is a different defensive reply from passing.
+          const switches=c.path.filter(a=>a.type==='retreat'||a.type==='promote').map(a=>[a.type,a.benchIndex]);
+          const tactic=key(attacks.length?['attack',attacks]:['no-attack',switches]);
+          if(!tactics.has(tactic)){tactics.add(tactic);lines.push(c);seen.add(key(c.path[0]));}
+        }
+        // Only aggregate counts leave the planner; never expose sampled moves.
+        stats.replyTacticalSelections=(stats.replyTacticalSelections||0)+lines.length;
+        stats.replyDiversityGroups=(stats.replyDiversityGroups||0)+(lines.length>1?1:0);
+        // Count when diversity retained a reply outside the top raw lines.
+        stats.replyDiversitySwaps=(stats.replyDiversitySwaps||0)+lines.filter(c=>complete.indexOf(c)>=lineLimit).length;
+      }
+      for(const c of complete){const k=key(c.path[0]);if(!seen.has(k)&&lines.length<lineLimit){seen.add(k);lines.push(c);}}
       for(const c of complete)if(lines.length<lineLimit&&!lines.includes(c))lines.push(c);
       if(count)stats.pruned+=complete.length-lines.length;return lines;
     }
@@ -1349,8 +1370,8 @@
       const stageBudget=remaining===1?allowance:Math.min(allowance,Math.max(activeCount,Math.floor(allowance/remaining)));
       const {complete}=search(start,stage,stageBudget);stats.stageLines[stage]+=complete.length;
       if(!complete.length){stats.incompleteBranches++;return null;}
-      if(remaining===1){if(tree)tree.complete=diverse(complete,false);const c=complete[0];return {...leaf(c),steps:[c.path.length]};}
-      const lines=diverse(complete),results=[];if(tree)tree.children=[];
+      if(remaining===1){if(tree)tree.complete=diverse(complete,false,stage);const c=complete[0];return {...leaf(c),steps:[c.path.length]};}
+      const lines=diverse(complete,true,stage),results=[];if(tree)tree.children=[];
       for(const [i,c] of lines.entries()){
         const next=c.ws.map(w=>({...w,done:w.sim.summary().phase==='finished',boundary:false}));
         const nextBudget=Math.floor((allowance-(stats.expanded-startCount))/(lines.length-i));
