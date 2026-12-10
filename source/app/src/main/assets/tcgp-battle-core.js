@@ -619,7 +619,8 @@
         if(p.onlyBench&&slot===energyBoard.active)continue;
         if((p.excludeUids||[]).includes(slot.uid)||p.energySourceUid&&slot.uid!==p.energySourceUid||p.allowedUids&&!p.allowedUids.includes(slot.uid))continue;
         const target={type:'effectChoice',choiceTarget:slot===energyBoard.active?'active':'bench',choiceBenchIndex:slot===energyBoard.active?undefined:Number(slot.benchSlot),choiceCardId:slot.cardId};
-        for(const [energyType,amount] of Object.entries(p.projectBasicEnergy?effects.projectedBasicEnergy(state,p.selectionSide||side,slot,data.cardById):slot.energy||{})){
+        const typedDiscard=p.effect?.type==='discardEnergyCard'&&p.effect.chooseEachEnergy&&p.energyTypes?.length;
+        for(const [energyType,amount] of Object.entries(typedDiscard?effects.typedDiscardBasicView(state,slot,data.cardById,p.energyTypes):p.projectBasicEnergy?effects.projectedBasicEnergy(state,p.selectionSide||side,slot,data.cardById):slot.energy||{})){
           if((p.excludeBasicEnergyUids||[]).includes(slot.uid)||p.specialOnly||Number(amount)<=0||(p.energyTypes&&!p.energyTypes.includes(energyType)))continue;
           out.push({...target,effectEnergyType:energyType,...(p.special==='sm7BeforeAttack'||(['rainbowBrush','swsh10FrontierRoad'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'&&!!p.effect?.maxMoves)?{choiceLabel:`${data.cardById(slot.cardId)?.name}: ${energyType} Energy`}:{})});
         }
@@ -627,7 +628,7 @@
         // Energy. Other Energy-source effects continue selecting Basic Energy.
         if(p.includeSpecial)for(const ref of slot.specialEnergy||[]){
           const provides=specialEnergyProvides(ref,slot,state);
-          if(p.specialOnly||!p.energyTypes||p.energyTypes.some(t=>(effects.teamEnergyRecipientEligible(ref,slot,data.cardById)!==null||p.special==='sm7BeforeAttack'||p.effect?.rule==='swsh35FoodTin'||p.effect?.rule==='psychicTransfer'||p.effect?.rule==='ex1:energyTrans'||p.effect?.rule==='dp4:9:washOut'||['hgss1:109:leafTrans','hgss2:5:magicalTrans','hgss2:13:washOut'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'||p.effect?.type==='discardEnergyCard'&&p.effect.chooseEachEnergy)?effects.attachedSpecialProvidesType(ref,t,slot,data.cardById,state):Number(provides[t]||0)>0))out.push({...target,effectSpecialEnergyUid:ref.uid,...(p.special==='sm7BeforeAttack'||(['rainbowBrush','swsh10FrontierRoad'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'&&!!p.effect?.maxMoves)?{choiceLabel:`${data.cardById(slot.cardId)?.name}: ${data.cardById(ref.cardId)?.name}`}:{})});
+          if((p.specialOnly&&!typedDiscard)||!p.energyTypes||p.energyTypes.some(t=>(effects.teamEnergyRecipientEligible(ref,slot,data.cardById)!==null||p.special==='sm7BeforeAttack'||p.effect?.rule==='swsh35FoodTin'||p.effect?.rule==='psychicTransfer'||p.effect?.rule==='ex1:energyTrans'||p.effect?.rule==='dp4:9:washOut'||['hgss1:109:leafTrans','hgss2:5:magicalTrans','hgss2:13:washOut'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'||p.effect?.type==='discardEnergyCard'&&p.effect.chooseEachEnergy)?effects.attachedSpecialProvidesType(ref,t,slot,data.cardById,state):Number(provides[t]||0)>0))out.push({...target,effectSpecialEnergyUid:ref.uid,...(p.special==='sm7BeforeAttack'||(['rainbowBrush','swsh10FrontierRoad'].includes(p.effect?.rule)||p.effect?.type==='redistributeEnergy'&&!!p.effect?.maxMoves)?{choiceLabel:`${data.cardById(slot.cardId)?.name}: ${data.cardById(ref.cardId)?.name}`}:{})});
         }
       }
     }else if(p.kind==='energyTarget'){
