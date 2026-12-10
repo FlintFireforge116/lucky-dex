@@ -1312,8 +1312,19 @@
       if(state.phase!=='promote'||actor()===current||state.activeSide!==current||state.turnNumber!==start+turn||state.pendingAfterPromotion!=='endTurn'||state.promotionQueue?.length||state.pendingPrizeClaims?.length)return null;
       return projectedScore(observer,strategic);
     }
+    function orderScore(a,riskAware=false){
+      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&['ability','trainer','attach','attachSpecial'].includes(a.type)?menu(actor()).actions:[],orderContext);
+      // Four-turn, narrow recovery and fifth-turn extension can rank the
+      // same retained opening snapshots again. Cache only scalar menu
+      // selectors, on early prefixes, with the exact same immutable memo.
+      // Complex payloads and baseline tiers keep the original path.
+      if(!riskAware||steps>=3||!['attack','attach','attachSpecial','bench','evolve','trainer','ability','retreat','stadiumAction','promote','effectChoice'].includes(a?.type)||!Object.values(a).every(v=>v===undefined||v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v)))return calculate();
+      const key=JSON.stringify(a),cache=memo.orderScores||(memo.orderScores=new Map());
+      if(cache.has(key))return cache.get(key);
+      const value=calculate();if(cache.size<48)cache.set(key,value);return value;
+    }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&['ability','trainer','attach','attachSpecial'].includes(a.type)?menu(actor()).actions:[],orderContext),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
+    return Object.freeze({options,step,summary,evaluate,orderScore,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -1846,6 +1857,30 @@
   // The adapter only compares stable, explicitly classified root-action fields.
   // UIDs, targets requiring private identities, and unresolved choice menus
   // are not mapped. No live legalActions or applyAction calls occur here.
+  // Audited one-card removal/payment roots. An attached Special Energy is
+  // public, but its physical UID is different in every observation. Transport
+  // only its public slot, ordinal and printed identity; never a synthetic UID.
+  const mappedEnergyRoots=new WeakMap();
+  function auditedEnergyTrainer(a){
+    if(a?.type!=='trainer'||!Number.isSafeInteger(a.handIndex)||a.handIndex<0)return false;
+    const targets=a.cardId==='base1-92'?['opponentActive','opponentBench']:a.cardId==='base1-90'?['active','bench']:[];
+    if(!targets.includes(a.target))return false;
+    return ['active','opponentActive'].includes(a.target)?a.benchIndex===undefined:Number.isSafeInteger(a.benchIndex)&&a.benchIndex>=0;
+  }
+  function energyTrainerSlot(a,board,viewer){
+    if(!SIDES.includes(viewer)||!auditedEnergyTrainer(a)||board?.sides?.[viewer]?.hand?.[a.handIndex]?.cardId!==a.cardId)return null;
+    const who=a.target.startsWith('opponent')?(viewer==='player'?'opponent':'player'):viewer,b=board.sides[who];
+    if(!b)return null;
+    return ['active','opponentActive'].includes(a.target)?b.active:b.bench.find(p=>p?.benchSlot===a.benchIndex);
+  }
+  function publicEnergyRoot(a,board,viewer){
+    if(!auditedEnergyTrainer(a)||typeof a.effectSpecialEnergyUid!=='string'||Object.keys(a).some(k=>!['type','cardId','handIndex','target','benchIndex','effectSpecialEnergyUid'].includes(k)))return null;
+    const refs=energyTrainerSlot(a,board,viewer)?.specialEnergy;if(!Array.isArray(refs))return null;
+    const indices=refs.map((r,i)=>r.uid===a.effectSpecialEnergyUid?i:-1).filter(i=>i>=0);
+    if(indices.length!==1)return null;
+    const i=indices[0],id=refs[i].cardId;if(!data.cardById(id)?.specialEnergy)return null;
+    const {effectSpecialEnergyUid,...root}=a;return {...root,effectSpecialEnergyIndex:i,effectSpecialEnergyCardId:id};
+  }
   function shadowActionKey(a){
     if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability'].includes(a.type))return null;
     // Only the already-audited Stadium action, with its exact public descriptor.
@@ -1873,6 +1908,11 @@
       allowed.push('abilityIndex','effectTarget','effectBenchIndex','effectEnergyType');
     }
     if(a.type==='trainer'){
+      if(a.effectEnergyType!==undefined||a.effectSpecialEnergyIndex!==undefined||a.effectSpecialEnergyCardId!==undefined){
+        if(!auditedEnergyTrainer(a)||Object.keys(a).some(k=>!['type','cardId','handIndex','target','benchIndex','effectEnergyType','effectSpecialEnergyIndex','effectSpecialEnergyCardId'].includes(k)))return null;
+        if(a.effectEnergyType!==undefined){if(!TYPES.includes(a.effectEnergyType)||a.effectSpecialEnergyIndex!==undefined||a.effectSpecialEnergyCardId!==undefined)return null;allowed.push('effectEnergyType');}
+        else {if(!Number.isSafeInteger(a.effectSpecialEnergyIndex)||a.effectSpecialEnergyIndex<0||!data.cardById(a.effectSpecialEnergyCardId)?.specialEnergy)return null;allowed.push('effectSpecialEnergyIndex','effectSpecialEnergyCardId');}
+      }
       // Rare Candy/Breeder identifies the actual evolution by printed card ID,
       // not a hidden deck position. The observer's own hand is exact.
       if(a.evolutionCardId!==undefined){const trainer=data.cardById(a.cardId),evo=data.cardById(a.evolutionCardId);
@@ -1922,8 +1962,26 @@
   }
   // Only a unique, fully classified root action may cross the live boundary.
   // Return the engine's actual menu entry, never a synthetic action or UID.
-  function mapLiveRoot(action,legal){
-    const key=shadowActionKey(action);if(!key||!Array.isArray(legal))return null;
+  function mapLiveRoot(action,legal,state,viewer){
+    if(!action||!Array.isArray(legal))return null;
+    // The UI asks the shared AI to validate its proposal against a fresh
+    // legal menu. Only a previously issued live entry can take this path;
+    // arbitrary UID-bearing objects (including worker messages) fail closed.
+    const issuedRoot=mappedEnergyRoots.get(action);
+    if(issuedRoot){
+      const b=issuedRoot.state;
+      if(b.turnNumber!==issuedRoot.turn||b.log?.length!==issuedRoot.logLength||b.phase!=='battle'||b.activeSide!==issuedRoot.viewer||shadowActionKey(publicEnergyRoot(action,b,issuedRoot.viewer))!==shadowActionKey(issuedRoot.root))return null;
+      return mapLiveRoot(issuedRoot.root,legal,b,issuedRoot.viewer);
+    }
+    const key=shadowActionKey(action);if(!key)return null;
+    if(action.effectSpecialEnergyIndex!==undefined){
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)return null;
+      const refs=energyTrainerSlot(action,state,viewer)?.specialEnergy;
+      if(refs?.[action.effectSpecialEnergyIndex]?.cardId!==action.effectSpecialEnergyCardId)return null;
+      const matches=legal.filter(a=>shadowActionKey(publicEnergyRoot(a,state,viewer))===key);
+      if(matches.length!==1)return null;
+      const chosen=matches[0];mappedEnergyRoots.set(chosen,{state,viewer,turn:state.turnNumber,logLength:state.log?.length,root:freeze({...action})});return chosen;
+    }
     const matches=legal.filter(a=>shadowActionKey(a)===key);
     return matches.length===1?matches[0]:null;
   }
@@ -1982,7 +2040,7 @@
       // Use the existing same-tier fallback rather than repeatedly passing
       // because a broad board could not finish another opening line.
       const uncontestedPass=expert&&config.riskAware&&config.reserveExtension&&r.action?.type==='endTurn'&&r.diagnostics.rootCount>1&&r.plan?.candidates.length===1&&r.diagnostics.attempts.some(a=>a.budgetCut||a.timeCut);
-      const raw=uncontestedPass?null:expert?r.action:r.best?.action, key=shadowActionKey(raw),unmapped={unmappedTypes:{}};
+      const raw=uncontestedPass?null:expert?r.action:r.best?.action, key=shadowActionKey(publicEnergyRoot(raw,o,o.viewer)||raw),unmapped={unmappedTypes:{}};
       if(raw&&!key)countUnmapped(unmapped,raw);
       const upgrades=expert?r.diagnostics.attempts.filter(a=>a.incremental):[];
       const recovery=expert?r.diagnostics.attempts.filter(a=>a.reducedBreadth):[];
@@ -2096,7 +2154,7 @@
           reason=r.reason;const expanded=r.expanded||0;stats.expanded+=expanded;turnNodes+=expanded;
           for(const [k,n] of Object.entries(r.hypothesisFailures||{}))stats.hypothesisFailures[k]=(stats.hypothesisFailures[k]||0)+n;
           if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionCoverageRejections+=r.extensionCoverageRejections||0;stats.extensionExpanded+=r.extensionExpanded||0;stats.recoveryAttempts+=r.recoveryAttempts||0;stats.recoveryExpanded+=r.recoveryExpanded||0;if(r.timeCut)stats.timeCutSearches++;}
-          const chosen=mapLiveRoot(r.action,legal);
+          const chosen=r.action?.effectSpecialEnergyUid!==undefined?null:mapLiveRoot(r.action,legal,state,viewer);
           if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;if(expert&&r.checkpointSelection)stats.checkpointSelections++;return chosen;}
           if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
         }
