@@ -14029,7 +14029,7 @@
       const avail=()=>[...Object.entries(a?.energy||{}).filter(([,n])=>n>0).map(([type])=>({kind:'basic',type,label:type+' Basic Energy'})),
         ...(a?.specialEnergy||[]).map(r=>({kind:'special',uid:r.uid,label:label(r)}))];
       if(stage==='discard'&&ctx.resolvingChoice){const x=avail()[Number(action.choiceOption)];if(!x)return;
-        if(x.kind==='basic'){a.energy[x.type]--;recordDiscardedEnergy(us,x.type,1);}
+        if(x.kind==='basic'){if(!historicalRemoveBasic(ctx,us,a,x.type,'discard'))return;}
         else{const i=a.specialEnergy.findIndex(r=>r.uid===x.uid);if(i>=0)us.discard.push(...a.specialEnergy.splice(i,1));}
         if(Number(e.remaining||2)>1&&avail().length)ask('discard',avail().map(x=>'Discard '+x.label),{remaining:Number(e.remaining)-1});return;}
       if(avail().length)ask('discard',avail().map(x=>'Discard '+x.label),{remaining:2});return;
@@ -14093,12 +14093,12 @@
       ownedEnergy=(p,type)=>[...Object.entries(p?.energy||{}).filter(([t,n])=>Number(n)>0&&(!type||t===type)).map(([t])=>({kind:'basic',type:t,p,label:t+' Basic Energy'})),
         ...(p?.specialEnergy||[]).filter(r=>!type||provides(r,type)).map(r=>({kind:'special',uid:r.uid,p,label:label(r)}))],
       discardEnergy=(ss,x)=>{if(!x?.p||neoKeepBlocks(ctx,x.p))return false;
-        if(x.kind==='basic'){if(Number(x.p.energy?.[x.type]||0)<=0)return false;x.p.energy[x.type]--;recordDiscardedEnergy(ss,x.type,1);return true;}
+        if(x.kind==='basic')return historicalRemoveBasic(ctx,ss,x.p,x.type,'discard'); // BW11 physical Basic discard
         const index=(x.p.specialEnergy||[]).findIndex(r=>r.uid===x.uid);if(index<0)return false;
         ss.discard.push(...x.p.specialEnergy.splice(index,1));return true;},
       moveEnergy=(x,dest)=>{if(!x||!dest||!x.p||x.p===dest)return false;
-        if(x.kind==='basic'){if(Number(x.p.energy?.[x.type]||0)<=0)return false;x.p.energy[x.type]--;dest.energy=dest.energy||{};dest.energy[x.type]=Number(dest.energy[x.type]||0)+1;return true;}
-        const i=(x.p.specialEnergy||[]).findIndex(r=>r.uid===x.uid);if(i<0)return false;dest.specialEnergy=dest.specialEnergy||[];dest.specialEnergy.push(...x.p.specialEnergy.splice(i,1));return true;},
+        if(x.kind==='basic')return moveOriginalBasicUnit(ctx,x.p,dest,x.type);
+        return movePhysicalSpecial(ctx.state,ctx.cardById,x.p,dest,x.uid);},
       basicIds={Grass:'bw1-105',Fire:'bw1-106',Water:'bw1-107',Lightning:'bw1-108',Psychic:'bw1-109',Fighting:'bw1-110',Darkness:'bw1-111',Metal:'bw1-112'},
       discardBasic=(type)=>[...us.discard.filter(r=>card(r)?.basicEnergy&&(!type||(card(r)?.energyType||card(r)?.subtype)===type)).map(r=>({kind:'physical',uid:r.uid,type:card(r)?.energyType||card(r)?.subtype,label:label(r)})),
         ...Object.entries(us.energyDiscard||{}).filter(([t,n])=>Number(n)>0&&(!type||t===type)).map(([t])=>({kind:'ledger',type:t,label:t+' Energy (discard)'}))],
@@ -14201,7 +14201,7 @@
         // deliberately has only one row for each Basic type.
         if(!d)return;
         for(const [type,n] of Object.entries(d.energy||{}))if(Number(n)>0){
-          recordDiscardedEnergy(foe,type,Number(n));d.energy[type]=0;
+          for(let i=0;i<Number(n);i++)if(!historicalRemoveBasic(ctx,foe,d,type,'discard'))break;
         }
         foe.discard.push(...(d.specialEnergy||[]));d.specialEnergy=[];
         return;
@@ -14306,7 +14306,7 @@
       special=p=>(p?.specialEnergy||[]),
       energySources=p=>[...Object.entries(p?.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({kind:'basic',type,label:type+' Basic Energy'})),...special(p).map(r=>({kind:'special',uid:r.uid,label:label(r)}))],
       discard=(ss,p,x)=>{if(!p||!x||neoKeepBlocks(ctx,p))return false;
-        if(x.kind==='basic'){if(!(Number(p.energy?.[x.type]||0)>0))return false;p.energy[x.type]--;recordDiscardedEnergy(ss,x.type,1);return true;}
+        if(x.kind==='basic')return historicalRemoveBasic(ctx,ss,p,x.type,'discard');
         const i=special(p).findIndex(r=>r.uid===x.uid);if(i<0)return false;ss.discard.push(...p.specialEnergy.splice(i,1));return true;},
       pickDiscard=(p,ss,step,callback)=>{const xs=energySources(p);if(stage===step&&ctx.resolvingChoice){const x=xs[Number(act.choiceOption)];if(x&&discard(ss,p,x))callback?.();return;}
         if(xs.length===1){if(discard(ss,p,xs[0]))callback?.();}else if(xs.length>1)ask(step,xs.map(x=>'Discard '+x.label));},
@@ -14408,8 +14408,8 @@
     if(k==='pistonHeadbutt'){
       if(stage==='target'&&ctx.resolvingChoice){const p=selectedTarget('opponent'),from=e.pick;if(!p||!foe.bench.includes(p)||!from)return;
         const x=energySources(d).find(q=>q.kind===from.kind&&(from.kind==='basic'?q.type===from.type:q.uid===from.uid));if(!x)return;
-        if(x.kind==='basic'){d.energy[x.type]--;p.energy=p.energy||{};p.energy[x.type]=Number(p.energy[x.type]||0)+1;}
-        else{const i=d.specialEnergy.findIndex(r=>r.uid===x.uid);if(i>=0){p.specialEnergy=p.specialEnergy||[];p.specialEnergy.push(...d.specialEnergy.splice(i,1));}}return;}
+        if(x.kind==='basic')moveOriginalBasicUnit(ctx,d,p,x.type);
+        else movePhysicalSpecial(ctx.state,ctx.cardById,d,p,x.uid);return;}
       if(stage==='energy'&&ctx.resolvingChoice){const x=energySources(d)[Number(act.choiceOption)];if(x)target('target','opponent',{includeActive:false,pick:x});return;}
       const xs=energySources(d);if(xs.length&&foe.bench.length)ask('energy',xs.map(x=>'Move '+x.label));return;
     }
@@ -14543,16 +14543,11 @@
       provides=(r,t)=>{const p=r?.provides||card(r)?.effect?.provides||{};return Number(p[t]||0)>0||Number(p.Miracle||0)>0||Number(p.Rainbow||0)>0;},
       eligibleEnergy=p=>[...Object.entries(p?.energy||{}).filter(([,n])=>Number(n)>0).map(([t])=>({kind:'basic',type:t,p,label:t+' Basic Energy'})),
         ...(p?.specialEnergy||[]).map(r=>({kind:'special',uid:r.uid,p,label:label(r)}))],
-      discardEnergy=(ss,x)=>{if(!x?.p||neoKeepBlocks(ctx,x.p))return false;if(x.kind==='basic'){
-        if(Number(x.p.energy?.[x.type]||0)<1)return false;x.p.energy[x.type]--;
-        ss.energyDiscard=ss.energyDiscard||{};ss.energyDiscard[x.type]=Number(ss.energyDiscard[x.type]||0)+1;return true;
-      }const i=(x.p.specialEnergy||[]).findIndex(r=>r.uid===x.uid);if(i<0)return false;
+      discardEnergy=(ss,x)=>{if(!x?.p||neoKeepBlocks(ctx,x.p))return false;if(x.kind==='basic')return historicalRemoveBasic(ctx,ss,x.p,x.type,'discard');
+      const i=(x.p.specialEnergy||[]).findIndex(r=>r.uid===x.uid);if(i<0)return false;
        ss.discard.push(...x.p.specialEnergy.splice(i,1));return true;},
-      moveEnergy=(x,p)=>{if(!x||!p||x.p===p)return false;if(x.kind==='basic'){
-        if(Number(x.p.energy?.[x.type]||0)<1)return false;x.p.energy[x.type]--;
-        p.energy=p.energy||{};p.energy[x.type]=Number(p.energy[x.type]||0)+1;return true;
-       }const i=(x.p.specialEnergy||[]).findIndex(r=>r.uid===x.uid);if(i<0)return false;
-       p.specialEnergy=p.specialEnergy||[];p.specialEnergy.push(...x.p.specialEnergy.splice(i,1));return true;},
+      moveEnergy=(x,p)=>{if(!x||!p||x.p===p)return false;if(x.kind==='basic')return moveOriginalBasicUnit(ctx,x.p,p,x.type);
+       return movePhysicalSpecial(ctx.state,ctx.cardById,x.p,p,x.uid);},
       attachBasic=(r,p,shouldShuffle=true)=>{const i=us.deck.findIndex(x=>x.uid===r?.uid);if(i<0||!p||!basic(r))return false;
        us.deck.splice(i,1);const t=basicType(r);p.energy=p.energy||{};p.energy[t]=Number(p.energy[t]||0)+1;
        ctx.onEnergyAttached?.(p,t,1,{fromHand:false,energyCardId:r.cardId});if(shouldShuffle)shuffle();return true;},
