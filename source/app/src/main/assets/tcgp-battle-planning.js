@@ -655,9 +655,9 @@
   }
   // Bounded public matchup hint. Full damage/guard resolvers may roll coins;
   // never invoke them here. Unknown effect roots are excluded from KO hints.
-  function publicMatchupDamage(board,who,slot,defender,attack,available){
+  function publicMatchupDamage(board,who,slot,defender,attack,available,resourceRoot=false){
     if(!slot||!defender||!attack)return null;
-    const raw=publicAttackDamage(board,who,slot,attack,available,true);
+    const raw=resourceRoot?Math.max(0,Number(attack.damage)||0):publicAttackDamage(board,who,slot,attack,available,true);
     if(raw===null)return null;if(!raw)return 0;
     const foe=who==='player'?'opponent':'player',c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);
     if(!c||!d)return null;
@@ -688,6 +688,41 @@
     }
     return best;
   }
+  // Ordering-only resource hint for simple, unconditional self-cost roots.
+  // Physical cards, not supplied units: a Double Colorless is one card.
+  // Leave compound, conditional, random and bespoke costs to the simulation.
+  function publicAttackResourceCost(board,who,slot,attack){
+    const e=attack?.effect;if(!e||!slot)return null;
+    const only=keys=>Object.keys(e).every(k=>['type','amount',...keys].includes(k));
+    const finite=Number.isInteger(e.amount)&&e.amount>0;
+    if(e.type==='selfDamage'&&finite&&only(['asCounters'])){
+      const g=slot.attackGuard;
+      const protectedRecoil=!e.asCounters&&((g?.duration==='nextOwnTurn'&&(g.expiresTurn==null||board.turnNumber<=g.expiresTurn))||effects.activeToolsOf(board,slot,data.cardById).some(r=>r.cardId==='xy2-95'));
+      const recoil=protectedRecoil?0:e.amount,hp=Math.max(0,effects.maxHp(board,who,slot,data.cardById)-slot.damage);
+      // A possible self-KO is expensive, especially with no replacement.
+      // It is not prohibited: actual simultaneous KOs and wins are simulated.
+      return {penalty:Math.min(100,recoil*0.5)+(hp>0&&recoil>=hp?(board.sides[who].bench.length?80:120):0)};
+    }
+    if(!['discardEnergy','discardEnergyCard'].includes(e.type)||e.target!=='self'||(!finite&&e.amount!=='all')||!only(['target','energyType','useCost','chooseEachEnergy','strictEnergyType','specialOnly']))return null;
+    const basic=effects.projectedBasicEnergy(board,who,slot,data.cardById),basics=effects.totalEnergy(basic),specials=(slot.specialEnergy||[]).length,total=basics+specials;
+    // Typed Special Energy eligibility and ambiguous conditional payments
+    // are deliberately not approximated here.
+    if(e.energyType&&e.type==='discardEnergyCard'&&specials)return null;
+    const eligible=e.specialOnly?specials:e.energyType?Number(basic[e.energyType]||0):e.type==='discardEnergy'?basics:total;
+    const lost=Math.min(eligible,e.amount==='all'?eligible:e.amount);
+    let penalty=lost?12*lost+16*lost/Math.max(1,total):0;
+    // For a simple Basic-only typed payment, check whether the remaining
+    // printed pool would still cover this attack, before a new attachment.
+    // Skip modified pools rather than guessing conditional/multiplied units.
+    if(lost&&e.energyType&&!specials&&!e.specialOnly){
+      const live=core.effectiveEnergy(board,who,slot),cost=String(attack.cost||'');
+      if(TYPES.every(t=>Number(live[t]||0)===Number(basic[t]||0))&&effects.totalEnergy(live)===basics&&effects.canPayCost(live,cost)){
+        const after={...basic,[e.energyType]:Math.max(0,eligible-lost)};
+        if(!effects.canPayCost(after,cost))penalty+=12;
+      }
+    }
+    return {penalty:Math.min(160,penalty)};
+  }
   function remainingPrintedHp(slot){return slot?Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0)):0;}
   function tacticalOrderScore(state,actor,a,riskAware=false){
     const b=state.sides[actor];if(!b)return 0;
@@ -699,9 +734,10 @@
       const board=attack?.effect||riskAware?energyBoard(state):null;
       const raw=publicAttackDamage(board,actor,source,attack);
       if(riskAware&&source&&source===b.active&&!source.conditions?.confusion&&!(source.attackGate?.expiresTurn>=board.turnNumber)){const foe=actor==='player'?'opponent':'player',target=board.sides[foe].active;
-        const damage=publicMatchupDamage(board,actor,source,target,attack);
+        const resource=publicAttackResourceCost(board,actor,source,attack);
+        const damage=publicMatchupDamage(board,actor,source,target,attack,undefined,resource!==null);
         if(damage!==null){const hp=target?Math.max(0,effects.maxHp(board,foe,target,data.cardById)-target.damage):0;
-          return 1000+Math.min(500,damage)+(hp>0&&damage>=hp?250:0);}}
+          return 1000+Math.min(500,damage)+(hp>0&&damage>=hp?250:0)-(resource?.penalty||0);}}
       return 1000+Math.min(500,raw);
     }
     if(a.type==='attach'||a.type==='attachSpecial'){
