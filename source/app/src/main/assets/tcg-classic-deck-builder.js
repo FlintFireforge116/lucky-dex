@@ -2733,6 +2733,26 @@ function buildDeckInternal(rows,options={},attempt={}){
      if(cards.length>=30)break;
    }
  }
+ // A Stadium-heavy single-set pool may appear to have ample Trainers, but
+ // only one Stadium name can coexist in the draft. After normal support is
+ // exhausted, allow up to four extra independent, payable Basic Pokémon
+ // rather than fail a focused deck or insert mutually exclusive/dead Trainers.
+ // Keep the actual Energy plan, ownership, name limits and all dependency gates.
+ if(cards.length<30&&scope.length===1&&theme==='any'&&rarityFocus==='any'&&focus&&!existing.length){
+   const usable=pool.filter(c=>c.kind==='trainer'&&!isEvolutionFossil(c)&&trainerIsUseful(c)&&Number.isFinite(cachedTrainerScore(c)));
+   const nonStadiumNames=new Set(usable.filter(c=>c.trainerType!=='Stadium').map(c=>classicCardName(c.name)));
+   const stadiumNames=new Set(usable.filter(c=>c.trainerType==='Stadium').map(c=>classicCardName(c.name)));
+   if(stadiumNames.size>1&&nonStadiumNames.size+1<=4){
+     autoPokemonCap=Math.max(autoPokemonCap,22);
+     const rescue=fallbackBasics.filter(c=>openingBasic(c)&&!babyEvolutionTargets(c).length&&
+       (c.attacks||[]).some(a=>[...String(a.cost||'')].every(sym=>sym==='C'||plannedEnergy.includes(CODE_TO_TYPE[sym]))));
+     while(cards.length<30&&pokemonCount()<autoPokemonCap){
+       const ranked=rescue.filter(c=>room(c)>0&&canFitEnergy(c)&&cohesiveBasic(c))
+         .sort((a,b)=>(nameCounts.get(classicCardName(a.name))||0)-(nameCounts.get(classicCardName(b.name))||0)||standaloneScore(b)-standaloneScore(a)||a.id.localeCompare(b.id));
+       if(!ranked.some(c=>add(c,1)))break;
+     }
+   }
+ }
  if(cards.length!==30){
    // An exact-size starter inventory has no selection freedom. Return its
    // legal Basic + unconditional Colorless Energy deck rather than failing

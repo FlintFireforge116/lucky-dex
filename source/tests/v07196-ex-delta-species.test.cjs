@@ -24,8 +24,12 @@ test('All 114 printed identities are implemented and eligible for legal construc
  assert.equal(data.cardById('ex11-14')?.evolvesFrom,'Shelgon');assert.deepEqual(data.cardById('ex11-14')?.types,['Fire','Metal']);
 });
 test('Complete Fire, Grass, Darkness and Water delta evolution decks and matching Energy types',()=>{
- const cores=[['Fire','ex11-58','ex11-53','ex11-14'],['Grass','ex11-56','ex11-86','ex11-32'],['Darkness','ex11-79','ex11-24'],['Water','ex11-84','ex11-15']];
- for(const [type,...line] of cores){const d=cpu.generate({sets:['ex11'],type,seed:3});assert.ok(d.ok,type+' '+d.error);assert.equal(d.cards.length,30);assert.ok(data.validateDeck(d.cards).ok,type);for(const card of line)assert.ok(d.cards.includes(card),type+' missing '+card);for(const needed of data.cardById(line.at(-1)).attacks.flatMap(a=>[...(a.cost||'')]).map(x=>({R:'Fire',G:'Grass',L:'Lightning',M:'Metal',W:'Water',D:'Darkness',P:'Psychic',F:'Fighting'})[x]).filter(Boolean))assert.ok(d.energyTypes.includes(needed),`${type} missing ${needed}`);}
+ const builder=require(dir+'/tcg-classic-deck-builder.js');
+ const owned=set.CARDS.filter(c=>c.battleEnabled).map(c=>({gameplayId:c.id,quantity:4}));
+ const cores=[['Fire','ex11-58','ex11-58','ex11-53','ex11-14'],['Grass','ex11-56','ex11-56','ex11-86','ex11-32'],['Darkness','ex11-24','ex11-79','ex11-24'],['Water','ex11-15','ex11-84','ex11-15']];
+ // Exact printed families are a focused-builder contract, not a random CPU
+ // seed contract. The CPU may select any legal, type-compatible family.
+ for(const [type,focusCardId,...line] of cores){const d=builder.buildDeck(owned,{sets:['ex11'],types:[type],focusCardId,style:'competitive'});assert.ok(d.ok,type+' '+d.errors);assert.equal(d.cards.length,30);assert.ok(data.validateDeck(d.cards).ok,type);for(const card of line)assert.ok(d.cards.includes(card),type+' missing '+card);for(const needed of data.cardById(line.at(-1)).attacks.flatMap(a=>[...(a.cost||'')]).map(x=>({R:'Fire',G:'Grass',L:'Lightning',M:'Metal',W:'Water',D:'Darkness',P:'Psychic',F:'Fighting'})[x]).filter(Boolean))assert.ok(d.energyTypes.includes(needed),`${type} missing ${needed}`);}
 });
 test('Holon Energy FF removes Weakness with a basic Fire Energy, but not without it',()=>{
  const s=game('ex11-5','ex11-1'),a=s.sides.player.active,d=s.sides.opponent.active;
