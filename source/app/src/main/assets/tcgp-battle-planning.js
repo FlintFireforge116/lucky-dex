@@ -724,7 +724,51 @@
     return {penalty:Math.min(160,penalty)};
   }
   function remainingPrintedHp(slot){return slot?Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0)):0;}
-  function tacticalOrderScore(state,actor,a,riskAware=false){
+  // Ordering-only draw sequencing. Never inspect the identities or order of
+  // unseen cards. Actual legal actions, draw limits and search remain authoritative.
+  function publicDrawOrder(state,actor,a,legal){
+    const b=state.sides[actor],c=data.cardById(a.cardId);let e,ability,spent=0;
+    if(a.type==='trainer'){
+      if(a.swsh4Substitution||a.effectSelection||!c||c.kind!=='trainer')return null;
+      e=c.effect;spent=1;
+    }else if(a.type==='ability'){
+      // Transformed/copied or injected moves may not use printed indices.
+      const source=a.target==='active'?b.active:b.bench.find(p=>p.benchSlot===a.benchIndex);
+      if(a.choiceLabel||!source||source.cardId!==c?.id||c.isLevelX||c.breakEvolution||source.snap99TransformCard||effects.isFossilDitto(source))return null;
+      const printed=(c.abilities?.length?c.abilities:Array.isArray(c.ability)?c.ability:[c.ability]).filter(Boolean);
+      ability=printed[a.abilityIndex];if(ability?.type!=='activated'||ability.oncePerTurn===false||ability.vstarPower)return null;
+      e=ability.effect;
+    }else return null;
+    if(!e||!['draw','drawToHandSize'].includes(e.type))return null;
+    const allowed=e.type==='draw'?['type','side','amount','fromBottom']:['type','size','fieldFilter'];
+    if(Object.keys(e).some(k=>!allowed.includes(k)))return null;
+    const hand=Math.max(0,b.hand.length-spent),limit=b.handLimit==null?Infinity:Number(b.handLimit),deck=b.deck.length;
+    let wanted;
+    if(e.type==='draw'){
+      if(e.side&&e.side!=='self'||!Number.isInteger(e.amount)||e.amount<=0)return null;
+      wanted=e.amount;
+    }else{
+      let goal=e.size;
+      if(e.fieldFilter){if(Object.keys(e.fieldFilter).some(k=>k!=='tag')||typeof e.fieldFilter.tag!=='string')return null;
+        goal=[b.active,...b.bench].filter(p=>p&&effects.matchesFilter(data.cardById(p.cardId),e.fieldFilter,p)).length;}
+      if(!Number.isInteger(goal)||goal<0)return null;
+      wanted=Math.max(0,goal-hand);
+    }
+    const gain=Math.max(0,Math.min(wanted,limit-hand,deck));
+    if(!gain)return 1;
+    // Drawing the final card may still be correct if it enables a win, but
+    // do not order it ahead of ordinary setup. Leave the action legal.
+    if(gain===deck)return 5;
+    if(e.type==='drawToHandSize'){
+      // If a real hand-consuming setup action is available, a one-card draw
+      // can be deferred to refill a larger gap. Never force this sequence.
+      if(gain===1&&limit-hand>=2&&deck>=3&&legal.some(x=>['bench','evolve','attachSpecial'].includes(x.type)))return 9;
+      return 82+Math.min(20,gain*4);
+    }
+    const supporter=spent&&(c.trainerType||c.subtype)==='Supporter';
+    return (ability?65:supporter?44:57)+Math.min(24,gain*4);
+  }
+  function tacticalOrderScore(state,actor,a,riskAware=false,legal=[]){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
     if(a.type==='endTurn')return 2000; // Preserve a cheap completed baseline.
@@ -767,7 +811,7 @@
     }
     if(a.type==='evolve')return a.target==='active'?65:48;
     if(a.type==='bench')return b.bench.length===0?70:20;
-    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return 40;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??40):40;
     if(a.type==='retreat'&&bench){const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return 30+printedAttackPotential(energyBoard(state),actor,bench);
     return 25;
@@ -836,7 +880,7 @@
       return projectedScore(observer,strategic);
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache)});
+    return Object.freeze({options,step,summary,evaluate,orderScore:(a,riskAware=false)=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&a.type==='ability'?menu(actor()).actions:[]),scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache)});
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
