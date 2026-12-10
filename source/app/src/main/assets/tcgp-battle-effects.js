@@ -9360,23 +9360,23 @@
     // DP6 v0.69.258: reuse the physical Energy, selection, status, Bench
     // and prize utilities. Actions use the same choice queue for both sides.
     if(rule==='6:magmaStorm'){
-      let remaining=Number(e.spend||0);for(const type of Object.keys(a?.energy||{})){
-        const n=Math.min(remaining,Number(a.energy[type]||0));if(n>0){a.energy[type]-=n;us.energyDiscard=us.energyDiscard||{};us.energyDiscard[type]=Number(us.energyDiscard[type]||0)+n;remaining-=n;}
-        if(!remaining)break;
+      let remaining=Math.max(0,Number(e.spend||0));
+      for(const unit of neoBasicUnits(ctx.state,a,ctx.cardById)){
+        if(remaining<=0)break;
+        if(neoConsumeBasicUnit(ctx.state,a,unit)){snap99DiscardAttachedBasic(ctx.state,us,a,unit.originalType,1,ctx.cardById);remaining--;}
       }
       ctx.state.log.push({type:'discardEnergy',side:ctx.side,reason:'Magma Storm',count:Number(e.spend||0)-remaining});return;
     }
     if(rule==='6:flashFire'){
       const sources=()=>all(us).filter(p=>p!==a).flatMap(p=>[
-        ...(Number(p.energy?.Fire||0)>0?[{from:p,type:'Fire',label:'Fire Basic Energy from '+name(p)}]:[]),
-        ...(p.specialEnergy||[]).filter(ref=>Number((ref.provides||card(ref)?.effect?.provides||{})?.Fire||0)>0)
-          .map(ref=>({from:p,ref,label:(card(ref)?.name||'Special Energy')+' from '+name(p)}))]);
-      const list=sources();
-      if(ctx.resolvingChoice){const hit=list[Number(ctx.action?.choiceOption)];if(!hit||!a)return;
-        if(hit.ref){const i=hit.from.specialEnergy.findIndex(ref=>ref.uid===hit.ref.uid);if(i<0)return;(a.specialEnergy=a.specialEnergy||[]).push(...hit.from.specialEnergy.splice(i,1));}
-        else {hit.from.energy.Fire--;a.energy.Fire=Number(a.energy?.Fire||0)+1;}
-        ctx.state.log.push({type:'moveEnergy',side:ctx.side,reason:'Flash Fire',target:a.cardId});return;}
-      if(list.length)choose('option','pick',{options:list.map(x=>x.label)});return;
+        ...liveTypedBasicUnits(ctx.state,p,ctx.cardById,'Fire').map(unit=>({from:p,unit,key:JSON.stringify([p.uid,'basic',unit.originalType,unit.conversion?.sourceUid||null,unit.conversion?.from||null,unit.conversion?.to||null]),label:unit.originalType+' Basic Energy'+(unit.originalType!=='Fire'?' (provides Fire)':'')+' from '+name(p)})),
+        ...(p.specialEnergy||[]).filter(ref=>attachedSpecialProvidesType(ref,'Fire',p,ctx.cardById,ctx.state))
+          .map(ref=>({from:p,ref,key:JSON.stringify([p.uid,'special',ref.uid]),label:(card(ref)?.name||'Special Energy')+' from '+name(p)}))]);
+      const list=sources().filter((x,i,arr)=>arr.findIndex(y=>y.key===x.key)===i);
+      if(ctx.resolvingChoice){const key=e.flashFireKeys?.[Number(ctx.action?.choiceOption)],hit=key?list.find(x=>x.key===key):null;if(!hit||!a)return;
+        const moved=hit.ref?movePhysicalSpecial(ctx.state,ctx.cardById,hit.from,a,hit.ref.uid):neoConsumeBasicUnit(ctx.state,hit.from,hit.unit,a);
+        if(moved)ctx.state.log.push({type:'moveEnergy',side:ctx.side,reason:'Flash Fire',target:a.cardId});return;}
+      if(list.length)choose('option','pick',{options:list.map(x=>x.label),optionCardIds:list.map(x=>x.ref?.cardId||(x.unit.originalType==='Fairy'?'xy12-99':neoBasicIds[x.unit.originalType])),effect:{flashFireKeys:list.map(x=>x.key)}});return;
     }
     if(rule==='14:speedGain'){
       if(all(us).some(p=>p!==a&&name(p)==='Rayquaza'))return;
