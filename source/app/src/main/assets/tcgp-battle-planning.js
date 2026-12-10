@@ -1275,10 +1275,11 @@
   }
   function planAlternatingTurns(o,worlds,config,horizon,retain=null,prepared=null){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation','openingCoverage'],'alternating search config');
     const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const strategic=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
+    const openingCoverage=config.openingCoverage===undefined?false:bool(config.openingCoverage);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
@@ -1297,11 +1298,15 @@
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
     function search(start,stage,allowance){
       const actor=stage%2?enemy:o.viewer,sort=order(stage),complete=[],seen=new Set([position(start)]);
+      // Only strategic Expert's broad opening gets protected breadth. Leave
+      // narrow recovery and every other turn/tier on their existing policy.
+      const opening=stage===0&&expert&&riskAware&&openingCoverage&&prioritize&&width>1&&lineLimit>1;
+      if(opening){stats.openingQuotaCuts=0;stats.openingDiversitySwaps=0;}
       let used=0,frontier=[{ws:start,path:[],...aggregate(start)}];
       if(start.every(w=>w.done))return {complete:frontier,used};
       outer:for(let level=0;level<depth&&frontier.length;level++){
         const next=[];
-        for(const node of frontier){
+        for(const [nodeIndex,node] of frontier.entries()){
           const active=node.ws.filter(w=>!w.done);if(!active.length)continue;
           if(active.some(w=>w.sim.summary().actor!==actor)){stats.blocked++;continue;}
           let menus;try{menus=active.map(w=>{const m=new Map();for(const [i,a] of w.sim.options().entries()){const k=key(a);m.set(k,m.has(k)?null:{a,i});}return m;});}catch(_){stats.invalid++;continue;}
@@ -1312,9 +1317,16 @@
             common.splice(0,common.length,...ranked.map(x=>x.entry));
           }else common.sort((a,b)=>priority(a[1].a)-priority(b[1].a)||a[0].localeCompare(b[0]));
           if(!common.length){stats.blocked++;continue;}
+          // Root fanout must leave enough work to actually finish a setup
+          // line. On later levels give each surviving opening a fair share
+          // rather than exhausting the entire stage on the first beam node.
+          const left=allowance-used;
+          const reserve=opening&&level+1<depth?Math.min(Math.floor(left/3),width*worlds.length*2):0;
+          const quota=opening?used+Math.max(active.length,Math.floor((left-reserve)/(frontier.length-nodeIndex))):allowance;
           for(const [k,{a}] of common){
             if(expired())break outer;
             if(used+active.length>allowance){stats.budgetCut=true;break outer;}
+            if(opening&&used+active.length>quota){stats.openingQuotaCuts++;stats.budgetCut=true;break;}
             let j=0,failed=false;const ws=[];
             for(const w of node.ws){
               if(w.done){ws.push(w);continue;}
@@ -1338,8 +1350,16 @@
             next.push(candidate);
           }
         }
-        next.sort(sort);stats.pruned+=Math.max(0,next.length-width);frontier=next.slice(0,width);
+        next.sort(sort);stats.pruned+=Math.max(0,next.length-width);
+        if(opening){
+          const distinct=new Set(),selected=[];
+          for(const c of next){if(selected.length>=width)break;const k=key(c.path[0]);if(!distinct.has(k)){distinct.add(k);selected.push(c);}}
+          stats.openingDiversitySwaps+=selected.filter(c=>next.indexOf(c)>=width).length;
+          for(const c of next)if(selected.length<width&&!selected.includes(c))selected.push(c);
+          frontier=selected;
+        }else frontier=next.slice(0,width);
       }
+      if(opening)stats.openingCompletedRoots=new Set(complete.map(c=>key(c.path[0]))).size;
       return {complete:complete.sort(sort),used};
     }
     function diverse(complete,count=true,stage=0){
@@ -1454,15 +1474,16 @@
   // blended with five-turn evaluations. Time checks are cooperative only.
   function planAdaptiveExpert(o,worlds,config={}){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation'],'adaptive expert config');
+    keys(config,['maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage'],'adaptive expert config');
     const reserveExtension=config.reserveExtension===undefined?false:bool(config.reserveExtension);
     const prioritizeActions=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const strategicEvaluation=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
+    const openingCoverage=config.openingCoverage===undefined?false:bool(config.openingCoverage);
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     list(worlds);if(worlds.length<2||worlds.length>16)fail('requires 2–16 worlds');
     const cap=bounded(config.maxNodes??4096,5*worlds.length,8192,'node budget'),ms=bounded(config.maxMs??5000,1,30000,'time budget');
-    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware,strategicEvaluation};
+    const options={beamWidth:bounded(config.beamWidth??4,1,16,'beam width'),maxActions:bounded(config.maxActions??8,1,24,'action depth'),maxLines:bounded(config.maxLines??2,1,12,'line limit'),prioritizeActions,riskAware,strategicEvaluation,openingCoverage};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now(),start=now(),remaining=()=>Math.floor(ms-(now()-start));
     const transitionCache=reserveExtension&&riskAware?{entries:0,hits:0}:undefined;
     const seeds=new Set(),scoreCache=publicScoreCache(),prepared=worlds.map(w=>{keys(w,['scenario','seed'],'adaptive world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);return createSimulation(o,w.scenario,w.seed,scoreCache,transitionCache);});
@@ -1476,7 +1497,7 @@
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
     const attempts=[];let expanded=0,chosen=null,selectedReducedBreadth=false;const retained={};
     function record(r,n,incremental=false,allocatedMs=null,reducedBreadth=false){expanded+=r.stats.expanded;
-      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{})});
+      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{}),...(openingCoverage?{comparedRoots:r.candidates.length,...(r.stats.openingCompletedRoots!==undefined?{completedRoots:r.stats.openingCompletedRoots,openingQuotaCuts:r.stats.openingQuotaCuts,openingDiversitySwaps:r.stats.openingDiversitySwaps}:{})}:{})});
       if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns)){chosen=r;selectedReducedBreadth=reducedBreadth;}
     }
     function run(horizon,n,limit=Infinity,retain=null,reducedBreadth=false){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
@@ -1639,7 +1660,7 @@
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. A missing complete plan is not evidence for a shallower move.
-  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true,strategicEvaluation:true}});
+  const LIVE_TIERS=Object.freeze({Intermediate:{horizon:2,maxNodes:256,beamWidth:3,maxLines:3,maxActions:6},Advanced:{horizon:3,maxNodes:512,beamWidth:3,maxLines:2,maxActions:6},Expert:{horizon:5,maxNodes:512,beamWidth:2,maxLines:2,maxActions:5,maxMs:2500,reserveExtension:true,prioritizeActions:true,riskAware:true,strategicEvaluation:true,openingCoverage:true}});
   // The worker receives only an issued, visibility-filtered observation and the
   // CPU's own original deck. All hypothetical worlds remain in the search realm.
   function tacticalWork({observation:o,deck,next,difficulty,config}){
@@ -1693,7 +1714,7 @@
       try{keys(task,['observation','deck','next','difficulty','config'],'worker task');if(!issued.has(task.observation))fail('requires an issued observation');
         const deck=list(task.deck).map(card);if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,task.difficulty))fail('invalid worker tier');
         if(!Number.isInteger(task.next)||task.next<1||task.next>0xffffffff)fail('invalid worker seed');
-        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation'],'worker config');
+        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage'],'worker config');
         const config={};for(const [k,v] of Object.entries(task.config)){if(typeof v!=='boolean'&&(!Number.isSafeInteger(v)||v<1))fail('invalid worker config value');config[k]=v;}
         payload={observation:task.observation,deck,next:task.next,difficulty:task.difficulty,config};
       }catch(_){return Promise.resolve(failure('worker-invalid-task'));}
