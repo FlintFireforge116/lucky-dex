@@ -6438,5 +6438,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {classicItemPlayLocked,watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });

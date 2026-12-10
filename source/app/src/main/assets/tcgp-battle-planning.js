@@ -940,6 +940,38 @@
     const same=lineSlots(b).filter(p=>data.cardById(p.cardId)?.name===c.name).length;
     return (b.bench.length===0?70:20)+Math.min(35,unservedLine(b,c)*35)-Math.min(12,same*6);
   }
+  // A bounded sequencing hint: putting a new Basic onto the Bench can
+  // unlock a held, unconditional typed discard-attachment Item that has no
+  // matching recipient yet. Never inspect a deck for potential search hits.
+  // The shared lock/filter checks and actual simulated actions remain authoritative.
+  function benchAccelerationOrder(state,actor,c){
+    const b=state.sides[actor];
+    if(!ordinaryLine(c)||c.stage!=='Basic'||!c.battleEnabled||b.bench.length>=Number(b.benchLimit??3))return 0;
+    const items=b.hand.map(r=>data.cardById(r.cardId)).filter(t=>{
+      const e=t?.effect;
+      return t?.kind==='trainer'&&t.battleEnabled&&t.trainerType==='Item'&&e?.type==='attachEnergyFromDiscard'&&e.target==='selfBench'&&e.amount===1&&TYPES.includes(e.energyType)&&
+        Object.keys(e).every(k=>['type','target','amount','energyType','basicEnergy','filter'].includes(k))&&e.filter?.subtype===e.energyType&&Object.keys(e.filter).length===1&&effects.matchesFilter(c,e.filter);
+    });
+    if(!items.length||core.classicItemPlayLocked(state,actor)||!core.eternalZoneCanPlace(state,actor,c.id)||!effects.effectOperationAllowed({state,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))return 0;
+    const types=[...new Map(items.map(t=>[t.effect.energyType,t.effect])).values()].filter(e=>
+      !b.bench.some(p=>effects.matchesFilter(data.cardById(p.cardId),e.filter,p))&&
+      (Number(b.energyDiscard?.[e.energyType]||0)>0||b.discard.some(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===e.energyType;}))).map(e=>e.energyType);
+    if(!types.length)return 0;
+    const board=energyBoard(state),side=board.sides[actor],candidate=core.makePokemonSlot(c.id,b.turnCount,'planning-preview-bench'),used=new Set(b.bench.map(p=>p.benchSlot));
+    candidate.benchSlot=Array.from({length:Number(b.benchLimit??3)},(_,i)=>i).find(i=>!used.has(i));
+    side.bench=[...side.bench,candidate];
+    // Recheck the same shared restrictions on the proposed public board;
+    // the candidate itself could introduce a passive lock.
+    const previewState={...state,sides:{...state.sides,[actor]:{...b,bench:side.bench}}};
+    if(core.classicItemPlayLocked(previewState,actor)||!effects.effectOperationAllowed({state:previewState,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))return 0;
+    const before=printedAttackPotential(board,actor,candidate,true);let best=0;
+    for(const type of types){
+      const next={...candidate,energy:{[type]:1}};side.bench[side.bench.length-1]=next;
+      best=Math.max(best,printedAttackPotential(board,actor,next,true)-before);
+      side.bench[side.bench.length-1]=candidate;
+    }
+    return Math.min(40,Math.max(0,best));
+  }
   function searchPokemonOrder(state,actor,a){
     const pending=state.pendingChoice,b=state.sides[actor];
     if(state.phase!=='effectChoice'||pending?.kind!=='deckCard'||pending.side!==actor||pending.originSide!==actor||(pending.selectionSide&&pending.selectionSide!==actor)||pending.effect?.type!=='searchChosen'||(pending.effect.source||'deck')!=='deck'||!Number.isInteger(a.choiceDeckIndex))return null;
@@ -949,7 +981,7 @@
     const held=b.hand.filter(r=>data.cardById(r.cardId)?.name===c.name).length;
     if(c.stage==='Basic'){
       const same=lineSlots(b).filter(p=>data.cardById(p.cardId)?.name===c.name).length;
-      return Math.max(5,(b.bench.length===0?45:25)+Math.min(35,Math.max(0,unservedLine(b,c)-held)*35)-Math.min(20,(same+held)*10));
+      return Math.max(5,(b.bench.length===0?45:25)+Math.min(35,Math.max(0,unservedLine(b,c)-held)*35)-Math.min(20,(same+held)*10))+(held===0?benchAccelerationOrder(state,actor,c):0);
     }
     const targets=lineSlots(b).filter(p=>nextInLine(data.cardById(p.cardId),c));
     if(targets.length>held)return 95+(targets.includes(b.active)?10:0);
@@ -1036,7 +1068,7 @@
       return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0);
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
-    if(a.type==='bench')return (riskAware?basicSetupOrder(b,data.cardById(a.cardId)):null)??(b.bench.length===0?70:20);
+    if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
     if(a.type==='effectChoice'&&riskAware)return searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
