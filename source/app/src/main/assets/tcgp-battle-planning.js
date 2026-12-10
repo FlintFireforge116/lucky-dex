@@ -1651,12 +1651,17 @@
       const expert=difficulty==='Expert',liveConfig=expert?{...config,maxMs:Math.floor(config.maxMs-(now()-start))}:config;
       if(expert&&liveConfig.maxMs<1)return {reason:'time-limit',expanded:0};
       const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
-      const raw=expert?r.action:r.best?.action, key=shadowActionKey(raw),unmapped={unmappedTypes:{}};
+      // A deep line consisting only of the cheap pass root is not a
+      // meaningful comparison when the budget excluded every alternative.
+      // Use the existing same-tier fallback rather than repeatedly passing
+      // because a broad board could not finish another opening line.
+      const uncontestedPass=expert&&config.riskAware&&config.reserveExtension&&r.action?.type==='endTurn'&&r.diagnostics.rootCount>1&&r.plan?.candidates.length===1&&r.diagnostics.attempts.some(a=>a.budgetCut||a.timeCut);
+      const raw=uncontestedPass?null:expert?r.action:r.best?.action, key=shadowActionKey(raw),unmapped={unmappedTypes:{}};
       if(raw&&!key)countUnmapped(unmapped,raw);
       const upgrades=expert?r.diagnostics.attempts.filter(a=>a.incremental):[];
       const recovery=expert?r.diagnostics.attempts.filter(a=>a.reducedBreadth):[];
       // Serialize only whitelisted root selectors (including no synthetic UIDs).
-      return {reason:r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,timeCut:expert&&r.diagnostics.timeCut};
+      return {reason:uncontestedPass?'uncontested-pass':r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!uncontestedPass&&!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,timeCut:expert&&r.diagnostics.timeCut};
     }catch(error){const diag={hypothesisFailures:{}};countHypothesisFailure(diag,reason,error);return {reason,expanded:0,hypothesisFailures:diag.hypothesisFailures};}
   }
   // Dedicated worker transport. The main-page API cannot reissue arbitrary

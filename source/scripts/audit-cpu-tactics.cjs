@@ -8,9 +8,9 @@ const levels=AI.DIFFICULTIES,sides=['player','opponent'];
 const coverageKinds=['planned','forced','failed-search','cap-skip','budget-skip','session-skip','policy-bypass','legacy','effect-choice','promotion','setup','other-phase'];
 const phases={effectChoice:'effect-choice',promote:'promotion',setup:'setup'};
 const horizonFor={Beginner:1,Intermediate:2,Advanced:3,Expert:5};
-const coverageRow=()=>({decisions:0,battleDecisions:0,counts:Object.fromEntries(coverageKinds.map(k=>[k,0])),depths:{},actions:{},fallbackReasons:{}});
+const coverageRow=()=>({decisions:0,battleDecisions:0,counts:Object.fromEntries(coverageKinds.map(k=>[k,0])),depths:{},actions:{},fallbackReasons:{},attackOpportunity:{available:0,attacks:0,endTurnWithAttack:0,endTurnWithoutAttack:0,passedByPath:{}}});
 const inc=(obj,k,n=1)=>{obj[k]=(obj[k]||0)+n;};
-function recordCoverage(row,{phase,enabled,invoked,before={},after={},proposal,action}){
+function recordCoverage(row,{phase,enabled,invoked,before={},after={},proposal,action,legal}){
  row.decisions++;if(phase==='battle')row.battleDecisions++;
  const delta=k=>(after[k]||0)-(before[k]||0);let kind;
  if(phase!=='battle')kind=phases[phase]||'other-phase';
@@ -19,9 +19,11 @@ function recordCoverage(row,{phase,enabled,invoked,before={},after={},proposal,a
  else if(proposal&&action===proposal&&delta('selected')===1){kind=delta('forced')===1?'forced':'planned';for(const [d,n] of Object.entries(after.depthCounts||{}))if(n>(before.depthCounts?.[d]||0))inc(row.depths,d,n-(before.depthCounts?.[d]||0));}
  else if(delta('fallback')===1){kind='failed-search';for(const [r,n] of Object.entries(after.reasons||{}))if(n>(before.reasons?.[r]||0))inc(row.fallbackReasons,r,n-(before.reasons?.[r]||0));}
  else if(delta('capSkips')===1)kind='cap-skip';else if(delta('budgetSkips')===1)kind='budget-skip';else kind='session-skip';
- inc(row.counts,kind);const type=typeof action?.type==='string'?action.type:'none';inc(row.actions,type);return kind;
+ inc(row.counts,kind);const type=typeof action?.type==='string'?action.type:'none';inc(row.actions,type);
+ // Only count actual live legal menus; never infer availability from Energy.
+ if(phase==='battle'&&Array.isArray(legal)){const available=legal.some(a=>a.type==='attack'),m=row.attackOpportunity;if(available)m.available++;if(type==='attack')m.attacks++;if(type==='endTurn'){if(available){m.endTurnWithAttack++;inc(m.passedByPath,kind);}else m.endTurnWithoutAttack++;}}return kind;
 }
-function mergeCoverage(rows,tier){const r=coverageRow();for(const row of rows){r.decisions+=row.decisions;r.battleDecisions+=row.battleDecisions;for(const k of ['counts','depths','actions','fallbackReasons'])for(const [key,n] of Object.entries(row[k]))inc(r[k],key,n);}
+function mergeCoverage(rows,tier){const r=coverageRow();for(const row of rows){r.decisions+=row.decisions;r.battleDecisions+=row.battleDecisions;for(const k of ['counts','depths','actions','fallbackReasons'])for(const [key,n] of Object.entries(row[k]))inc(r[k],key,n);const m=row.attackOpportunity||{};for(const k of ['available','attacks','endTurnWithAttack','endTurnWithoutAttack'])r.attackOpportunity[k]+=m[k]||0;for(const [k,n] of Object.entries(m.passedByPath||{}))inc(r.attackOpportunity.passedByPath,k,n);}
  const planned=r.counts.planned,attempts=planned+r.counts.forced+r.counts['failed-search'];const target=horizonFor[tier];
  const depthAtLeast=n=>Object.entries(r.depths).filter(([d])=>Number(d)>=n).reduce((v,[,c])=>v+c,0);
  return {...r,attempts,plannedShare:r.battleDecisions?planned/r.battleDecisions:null,attemptSuccessShare:attempts?(planned+r.counts.forced)/attempts:null,targetTurns:target??null,targetDepthCount:target?depthAtLeast(target):null,targetDepthShare:target&&planned?depthAtLeast(target)/planned:null,fourOrFiveTurns:tier==='Expert'?depthAtLeast(4):null};
@@ -40,7 +42,7 @@ function play(task,opts={}){
  if(!['full','quick'].includes(profile)||profile==='quick'&&(!nodeOnly||mode!=='evaluation-ablation'))throw Error('Quick profile is restricted to node-only evaluation ablation');
  const maxActions=opts.maxActions??1200;if(!Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)throw Error('Invalid benchmark action cap');
  const start=process.hrtime.bigint();
- const policy={sameAction:AI.sameAction,chooseAction(state,side,_difficulty,n){
+ const policy={sameAction:AI.sameAction,chooseAction(state,side,_difficulty,n,legal){
    if(!initialized){initialized=true;for(const w of sides){const tier=sideTier(w);if(mode==='legacy'||mode==='same-tier'&&w!==fixture.competitiveSide)continue;
      trackers.push(P.trackBattle(state,w));
      const seed=((fixture.seed^0x51ed270b^(w==='player'?0x12345678:0x76543210))>>>0)||1;
@@ -61,7 +63,7 @@ function play(task,opts={}){
    let action;const original=globalThis.performance;
    try{if(nodeOnly)globalThis.performance={now:()=>0};action=AI.chooseAction(state,side,sideTier(side),n,choose);}
    finally{if(nodeOnly)globalThis.performance=original;}
-   if(opts.coverage)recordCoverage(coverage[side],{phase,enabled:!!session,invoked,before,after:session?.summary()||{},proposal,action});
+   if(opts.coverage)recordCoverage(coverage[side],{phase,enabled:!!session,invoked,before,after:session?.summary()||{},proposal,action,legal});
    return action;
  }};
  let game;try{game=A.simulate(pair,fixture,{...opts,policy});}finally{for(const t of trackers)t.stop();}

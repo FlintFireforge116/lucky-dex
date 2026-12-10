@@ -34,7 +34,7 @@ function simulate(pair,fixture,{difficulty='Intermediate',maxActions=1200,maxTur
    const side=actingSide(state);if(!sides.includes(side))throw Error('Invalid acting side: '+side);
    const legal=engine.legalActions(state,side);const m=metrics[side],ownTurn=state.sides[side].turnCount;
    if(state.phase==='battle'&&m.firstReadyOwnTurn===null&&legal.some(a=>a.type==='attack'))m.firstReadyOwnTurn=ownTurn;
-   const action=policy.chooseAction(state,side,difficulty,turnActions);
+   const action=policy.chooseAction(state,side,difficulty,turnActions,legal);
    if(!action){status='no-ai-action';break;}
    // sameAction compares the engine's choice fields; applyAction also checks legality.
    if(!legal.some(a=>policy.sameAction(a,action)))throw Error('AI returned a non-legal action: '+JSON.stringify(action));
