@@ -1234,6 +1234,11 @@
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
   }
+  // Internal canonical menu projection. The public options() API continues
+  // returning detached copies; no mutable map or raw engine action is exposed.
+  const indexedMenus=new WeakMap();
+  const canonicalAction=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonicalAction):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonicalAction(x[k])]))):x;
+  const canonicalActionKey=a=>JSON.stringify(canonicalAction(a));
   function simulationSession(initial,observer,start,initialSteps,initialMemo,scoreCache=publicScoreCache(),transitionCache){
     // State belongs exclusively to the sandbox. Forks share a read-only
     // snapshot until stepping; all engine calls receive detached copies.
@@ -1244,6 +1249,13 @@
       return memo.menu;
     }
     function options(){const side=actor();return side?clone(menu(side).actions):[];}
+    function indexedMenu(){
+      if(memo.indexedMenu)return memo.indexedMenu;
+      const m=new Map();
+      // Preserve the old JSON-detached action semantics and ambiguity rule.
+      for(const [i,a] of options().entries()){const k=canonicalActionKey(a);m.set(k,m.has(k)?null:{a,i});}
+      return memo.indexedMenu=m;
+    }
     // Forks of this exact snapshot share the estimates; step() replaces the
     // memo with the child's memo, including on a cached prefix transition.
     function orderContext(){return memo.attachmentOrder||(memo.attachmentOrder=attachmentOrderContext(state));}
@@ -1254,15 +1266,21 @@
       const cached=transitionCache&&memo.transitions?.get(index);
       if(cached){state=cached.state;memo=cached.memo;steps++;transitionCache.hits++;return summary();}
       // legalActions performs continuous-rule reconciliation. Cache its
-      // normalized snapshot AND its menu together, then copy both before use.
-      // structuredClone retains undefined fields and internal reference links
+      // normalized snapshot AND its menu together, then copy the selected
+      // action with that snapshot. structuredClone retains undefined fields and internal reference links
       // created by reconciliation. On older WebViews recompute as before.
-      let next,actions;
+      let next,action;
       if(typeof structuredClone==='function'){
-        try{const detached=structuredClone(menu(side));next=detached.state;actions=detached.actions;}catch(_){next=clone(state);actions=core.legalActions(next,side);}
-      }else{next=clone(state);actions=core.legalActions(next,side);}
-      if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');
-      core.applyAction(next,side,actions[index]);
+        let normalized;try{normalized=menu(side);}catch(_){/* fall through to reconciliation */}
+        if(normalized){
+          if(!Number.isInteger(index)||index<0||index>=normalized.actions.length)fail('invalid legal action index');
+          // Clone the selected action with its normalized state in ONE graph,
+          // retaining aliases to state while avoiding all unused menu entries.
+          try{const detached=structuredClone({state:normalized.state,action:normalized.actions[index]});next=detached.state;action=detached.action;}catch(_){/* fall through to reconciliation */}
+        }
+      }
+      if(!next){next=clone(state);const actions=core.legalActions(next,side);if(!Number.isInteger(index)||index<0||index>=actions.length)fail('invalid legal action index');action=actions[index];}
+      core.applyAction(next,side,action);
       const childMemo={};
       // Keep early prefixes for recovery, never an entire search tree.
       // Stop inserting when full so late branches cannot evict root prefixes.
@@ -1324,7 +1342,8 @@
       const value=calculate();if(cache.size<48)cache.set(key,value);return value;
     }
     // Explicit diagnostic snapshot: only the synthetic battle, never live data.
-    return Object.freeze({options,step,summary,evaluate,orderScore,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
+    const session=Object.freeze({options,step,summary,evaluate,orderScore,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
+    indexedMenus.set(session,indexedMenu);return session;
   }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
@@ -1558,8 +1577,7 @@
     let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
     const expert=horizon>3,width=bounded(config.beamWidth??(expert?4:5),1,16,'beam width'),depth=bounded(config.maxActions??8,1,24,'action depth'),budget=bounded(config.maxNodes??(expert?4096:1536),6,8192,'node budget'),lineLimit=bounded(config.maxLines??(expert?2:4),1,12,'line limit');
     list(worlds);if(worlds.length<2||worlds.length>16||budget<horizon*worlds.length)fail('requires 2–16 worlds and sufficient horizon sample budget');
-    const canonical=x=>x&&typeof x==='object'?(Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))):x;
-    const key=a=>JSON.stringify(canonical(a)),enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
+    const key=canonicalActionKey,enemy=o.viewer==='player'?'opponent':'player',seeds=new Set();
     const scoreCache=publicScoreCache();
     const roots=worlds.map((w,i)=>{keys(w,['scenario','seed'],'three-turn world');if(seeds.has(w.seed))fail('duplicate world seed');seeds.add(w.seed);const sim=prepared?prepared[i].fork():createSimulation(o,w.scenario,w.seed,scoreCache);return {sim,score:sim.evaluate(o.viewer,strategic).score,done:false,boundary:false};});
     const aggregate=ws=>{const scores=ws.map(w=>w.score);return {mean:scores.reduce((a,b)=>a+b,0)/scores.length,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.sim.summary().winner===enemy).length};};
@@ -1582,7 +1600,7 @@
         for(const [nodeIndex,node] of frontier.entries()){
           const active=node.ws.filter(w=>!w.done);if(!active.length)continue;
           if(active.some(w=>w.sim.summary().actor!==actor)){stats.blocked++;continue;}
-          let menus;try{menus=active.map(w=>{const m=new Map();for(const [i,a] of w.sim.options().entries()){const k=key(a);m.set(k,m.has(k)?null:{a,i});}return m;});}catch(_){stats.invalid++;continue;}
+          let menus;try{menus=active.map(w=>indexedMenus.get(w.sim)());}catch(_){stats.invalid++;continue;}
           const common=[...menus[0]].filter(([k,v])=>v&&menus.every(m=>m.get(k)));
           if(prioritize){
             const ranked=common.map(entry=>({entry,score:active.reduce((n,w)=>n+w.sim.orderScore(entry[1].a,riskAware),0)}));
