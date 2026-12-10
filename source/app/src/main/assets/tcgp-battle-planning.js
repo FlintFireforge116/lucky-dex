@@ -721,6 +721,33 @@
     }
     return false;
   }
+  // Reserve development is ordering-only: preview the recipient as the
+  // replacement after losing the Active, not as an extra attacker alongside
+  // it. No KO triggers, prizes, hypothetical draws or actual promotion occur.
+  function replacementDamage(board,who,slot){
+    const side=board.sides[who],foe=who==='player'?'opponent':'player';
+    if(!slot||!side.bench.includes(slot))return 0;
+    const active={...slot,benchSlot:null},field={...board,sides:{...board.sides,[who]:{...side,active,bench:side.bench.filter(p=>p!==slot)}}};
+    return Math.min(120,directPublicDamage(field,who,active,field.sides[foe].active));
+  }
+  // Reward improvement to the best genuinely attack-ready replacement, not
+  // every additional powered bench Pokémon. An immediate counter-KO remains
+  // more urgent; a possible one-Basic threat is worth less than a current KO.
+  function reserveAttachmentBonus(board,after,who,slot,preview){
+    const side=board.sides[who],foe=who==='player'?'opponent':'player',active=side.active,target=board.sides[foe].active;
+    if(!active||!target||!side.bench.includes(slot))return 0;
+    const next=replacementDamage(after,who,preview),old=replacementDamage(board,who,slot);
+    if(next<=old)return 0;
+    const activeDamage=directPublicDamage(board,who,active,target),enemyHp=Math.max(0,effects.maxHp(board,foe,target,data.cardById)-target.damage);
+    if(!enemyHp||activeDamage>=enemyHp)return 0;
+    let best=old;
+    for(const p of side.bench)if(p!==slot){best=Math.max(best,replacementDamage(board,who,p));if(best>=next)return 0;}
+    const hp=Math.max(0,effects.maxHp(board,who,active,data.cardById)-active.damage);
+    if(!hp)return 0;
+    const threatened=directPublicDamage(board,foe,target,active)>=hp;
+    const possible=!threatened&&oneBasicCounterThreat(board,foe,target,active,hp);
+    return (next-best)*(threatened?0.75:possible?0.5:activeDamage>0?0.25:0);
+  }
   // Ordering-only resource hint for simple, unconditional self-cost roots.
   // Physical cards, not supplied units: a Double Colorless is one card.
   // Leave compound, conditional, random and bespoke costs to the simulation.
@@ -852,7 +879,7 @@
     const after=energyBoard(state),side=after.sides[actor],preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+n}};
     if(p===b.active)side.active=preview;else side.bench=side.bench.map(q=>q===p?preview:q);
     const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-printedAttackPotential(board,actor,p,true));
-    return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1))+n*3;
+    return (ability?34:supporter?15:26)+Math.min(130,gain*(p===b.active?1.5:1.1)+reserveAttachmentBonus(board,after,actor,p,preview))+n*3;
   }
   // Ordinary evolution lines only. Exotic timing, inherited attacks and
   // transformed forms remain engine-resolved with their previous ordering.
@@ -970,7 +997,7 @@
         const counter=directPublicDamage(after,actor,preview,foe),enemyHp=Math.max(0,effects.maxHp(after,enemy,foe,data.cardById)-foe.damage);
         if(!enemyHp||counter<enemyHp)weight=0.5;
       }
-      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40);
+      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(board,after,actor,slot,preview):0);
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench')return (riskAware?basicSetupOrder(b,data.cardById(a.cardId)):null)??(b.bench.length===0?70:20);
