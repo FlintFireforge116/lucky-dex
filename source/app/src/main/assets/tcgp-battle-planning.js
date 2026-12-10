@@ -1345,6 +1345,19 @@
     const session=Object.freeze({options,step,summary,evaluate,orderScore,scenarioSnapshot:()=>clone(state),promotionBoundary,replyPromotionPending,turnPromotionBoundary,positionKey,fork:()=>simulationSession(state,observer,start,steps,memo,scoreCache,transitionCache)});
     indexedMenus.set(session,indexedMenu);return session;
   }
+  // Intern the exact serialized sampled positions within ONE seen-set scope.
+  // No hashing, omitted fields or cross-stage identity reuse: Map compares the
+  // entire original string. Encode each ordered world ID and its done bit in
+  // an unambiguous decimal tuple, rather than joining several large JSONs.
+  // The table dies with the stage; positionKey() itself is unchanged.
+  function compactPositionKey(){
+    const ids=new Map();
+    return ws=>ws.map(w=>{
+      const full=w.sim.positionKey();let id=ids.get(full);
+      if(id===undefined){id=ids.size;ids.set(full,id);}
+      return id*2+(w.done?1:0);
+    }).join(',');
+  }
   // Offline one-turn beam search on an explicitly sampled world. No opponent
   // decision is executed (even a mandatory promotion); stop at that boundary.
   // This is not yet a live policy: a deterministic hypothetical world can
@@ -1419,7 +1432,7 @@
     const actionKey=a=>JSON.stringify(canonical(a));
     const aggregate=ws=>{const scores=ws.map(w=>w.score),mean=scores.reduce((a,b)=>a+b,0)/scores.length;return {mean,min:Math.min(...scores),max:Math.max(...scores),wins:ws.filter(w=>w.done&&w.sim.summary().winner===o.viewer).length,losses:ws.filter(w=>w.done&&w.sim.summary().winner&&w.sim.summary().winner!==o.viewer).length};};
     const initialScore=aggregate(roots).mean;
-    const keyOf=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
+    const keyOf=compactPositionKey();
     const seen=new Set([keyOf(roots)]),rootReports=new Map();
     let frontier=[{ws:roots,path:[],...aggregate(roots)}],best=null,expanded=0,invalid=0,blocked=0,duplicates=0,pruned=0,finished=0,budgetCut=false;
     const better=(a,b)=>a.mean>b.mean||a.mean===b.mean&&(a.min>b.min||a.min===b.min&&a.path.length<b.path.length);
@@ -1483,10 +1496,10 @@
     const initialScore=aggregate(roots).mean,stats={expanded:0,ownExpanded:0,replyExpanded:0,invalid:0,blocked:0,duplicates:0,pruned:0,budgetCut:false,ownLines:0,replyLines:0,incompleteReplies:0,nodeBudget:budget,beamWidth:width,maxActionsPerTurn:depth,maxLines:lineLimit};
     const rank=(a,b)=>b.mean-a.mean||b.min-a.min||a.path.length-b.path.length;
     const reverse=(a,b)=>a.mean-b.mean||a.min-b.min||a.path.length-b.path.length;
-    const position=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
     // No synthetic action is exported except the first own legal action.
     function search(start,reply,allowance){
+      const position=compactPositionKey();
       const actor=reply?enemy:o.viewer,sort=reply?reverse:rank,complete=[],seen=new Set([position(start)]);
       let used=0,frontier=[{ws:start,path:[],...aggregate(start)}];
       if(start.every(w=>w.done))return {complete:frontier,used};
@@ -1585,9 +1598,9 @@
     if(config.maxMs!==undefined)stats.timeCut=false;
     function expired(){if(deadline===Infinity||now()<deadline)return false;stats.timeCut=true;return true;}
     const order=stage=>(a,b)=>(stage%2===0?1:-1)*(b.mean-a.mean||b.min-a.min)||((a.path?.length||0)-(b.path?.length||0));
-    const position=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
     const priority=a=>a.type==='endTurn'?0:a.type==='attack'?1:2;
     function search(start,stage,allowance){
+      const position=compactPositionKey();
       const actor=stage%2?enemy:o.viewer,sort=order(stage),complete=[],seen=new Set([position(start)]);
       // Only strategic Expert's broad opening gets protected breadth. Leave
       // narrow recovery and every other turn/tier on their existing policy.
