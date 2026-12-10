@@ -1353,6 +1353,57 @@
     }
     return context.freeCounterScores.get(target)??null;
   }
+  // Distinct ordinary damage recipients: compare the complete remaining
+  // selection, including already lethal Pokemon awaiting KO resolution.
+  // At most nine recipients (512 subsets); no extra engine transitions.
+  function multiDamageChoiceOrder(state,actor,a,legal,orderContext){
+    const q=state.pendingChoice,e=q?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player',enemy=state.sides[foe];
+    if(state.phase!=='effectChoice'||q?.kind!=='pokemon'||q.side!==actor||q.originSide!==actor||q.selectionSide!==foe||q.resume!=='attack'||!q.isAttack||q.trainerRef||q.discardContinuation||q.afterEffects?.length||q.filter||q.allowedUids||
+      e?.type!=='multiTargetDamage'||!['opponentPokemon','opponentBench'].includes(e.target)||q.includeActive!==(e.target==='opponentPokemon')||!!q.optional!==!!e.upTo||
+      !Number.isInteger(e.amount)||e.amount<=0||!Number.isInteger(e.count)||e.count<1||e.count>9||!Number.isInteger(e.remaining)||e.remaining<1||e.remaining>e.count||
+      Object.keys(e).some(k=>!['type','target','amount','count','upTo','ignoreWeaknessResistance','ignoreTargetEffects','remaining','chosenUids'].includes(k)))return null;
+    const chosen=e.chosenUids||[],exclude=q.excludeUids||[];
+    if(!Array.isArray(chosen)||!Array.isArray(exclude)||chosen.length!==e.count-e.remaining||new Set(chosen).size!==chosen.length||exclude.length!==chosen.length||chosen.some(uid=>!exclude.includes(uid)))return null;
+    const source=b.active,descriptor=Object.fromEntries(Object.entries(e).filter(([k])=>!['remaining','chosenUids'].includes(k)));
+    if(!source||source.uid!==q.sourceUid||effects.isFossilDitto(source)||source.snap99TransformCard||!data.cardById(source.cardId)?.attacks?.some(x=>x.effect?.type===e.type&&Object.keys(x.effect).length===Object.keys(descriptor).length&&Object.entries(descriptor).every(([k,v])=>x.effect[k]===v)))return null;
+    if(!legal.length||legal.length>10||legal.some(x=>x.type!=='effectChoice'||x.choiceSkip&&!q.optional))return null;
+    const targetFor=x=>x.choiceTarget==='active'?enemy.active:x.choiceTarget==='bench'?enemy.bench.find(p=>p.benchSlot===x.choiceBenchIndex):null;
+    const target=targetFor(a);if(!a.choiceSkip&&(!target||target.cardId!==a.choiceCardId||chosen.includes(target.uid)))return null;
+    const context=orderContext();
+    if(!context.multiDamageScores){
+      const board=context.board,ctx={state:board,side:actor,foeSide:foe,attacker:source,defender:enemy.active,cardById:data.cardById,isAttack:true};
+      const limit=b.prizes.length,entries=[],pending=[enemy.active,...enemy.bench].filter(p=>p&&context.hp(foe,p)<=0);
+      const prize=p=>data.CLASSIC.prizeValue(data.cardById(p.cardId)),pendingPrizes=pending.reduce((n,p)=>n+prize(p),0);
+      for(const x of legal){if(x.choiceSkip)continue;const p=targetFor(x);
+        if(!p||p.cardId!==x.choiceCardId||chosen.includes(p.uid)||entries.some(z=>z.p===p)||e.target==='opponentBench'&&p===enemy.active)return null;
+        const hp=context.hp(foe,p),n=hp>0?effects.fixedMultiTargetDamagePreview(descriptor,ctx,p):0;
+        // A single unknown defense can alter the best complete allocation.
+        if(n===null)return null;
+        const ko=hp>0&&n>=hp,v=n>0?Math.min(120,hp,n)+(ko?180+45*Math.min(limit,prize(p)):hp<=2*n?15:0):0;
+        entries.push({p,ko,v});
+      }
+      if(!entries.length||entries.length>9)return null;
+      const scores=new Map(entries.map(x=>[x.p,25])),engineCache=new Map();
+      const engineValue=knocked=>{
+        if(!knocked.some(p=>resourceEngineAbilities(data.cardById(p.cardId)).length))return 0;
+        const key=knocked.map(p=>p.uid).join('|');if(engineCache.has(key))return engineCache.get(key);
+        const side=board.sides[foe],after={...board,sides:{...board.sides,[foe]:{...side,active:knocked.includes(side.active)?null:side.active,bench:side.bench.filter(p=>!knocked.includes(p))}}};
+        const v=Math.max(0,publicResourceEngineValue(board,foe,enemy.hand.length,enemy.deck.length).total-publicResourceEngineValue(after,foe,enemy.hand.length,enemy.deck.length).total);
+        engineCache.set(key,v);return v;
+      };
+      for(let mask=1;mask<(1<<entries.length);mask++){
+        const picked=entries.filter((x,i)=>mask&(1<<i));if(picked.length>e.remaining||picked.some(x=>!x.v))continue;
+        const knocked=picked.filter(x=>x.ko).map(x=>x.p),taken=pendingPrizes+knocked.reduce((n,p)=>n+prize(p),0);
+        // Subtract the already-counted Prize contribution above, then cap
+        // the aggregate printed Prize estimate. Award match point once.
+        const v=picked.reduce((n,x)=>n+x.v-(x.ko?45*Math.min(limit,prize(x.p)):0),0)+45*Math.min(Math.max(0,limit-pendingPrizes),taken-pendingPrizes)+
+          (limit>0&&pendingPrizes<limit&&taken>=limit?5000:0)+Math.max(0,engineValue([...pending,...knocked])-engineValue(pending));
+        for(const x of picked)scores.set(x.p,Math.max(scores.get(x.p),25+v+x.v/10000));
+      }
+      context.multiDamageScores=scores;
+    }
+    return a.choiceSkip?26:context.multiDamageScores.get(target)??null;
+  }
   function counterChoiceOrder(state,actor,a,orderContext){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor],foe=actor==='player'?'opponent':'player';
     if(state.phase!=='effectChoice'||q?.kind!=='pokemon'||q.side!==actor||q.originSide!==actor||q.selectionSide!==foe||q.trainerRef||q.discardContinuation||q.afterEffects?.length)return null;
@@ -1437,7 +1488,7 @@
     }
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
@@ -1540,7 +1591,7 @@
       return projectedScore(observer,strategic);
     }
     function orderScore(a,riskAware=false){
-      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&(['ability','trainer','attach','attachSpecial'].includes(a.type)||a.type==='effectChoice'&&state.pendingChoice?.effect?.type==='distributeDiscardCounters')?menu(actor()).actions:[],orderContext);
+      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&(['ability','trainer','attach','attachSpecial'].includes(a.type)||a.type==='effectChoice'&&['distributeDiscardCounters','multiTargetDamage'].includes(state.pendingChoice?.effect?.type))?menu(actor()).actions:[],orderContext);
       // Four-turn, narrow recovery and fifth-turn extension can rank the
       // same retained opening snapshots again. Cache only scalar menu
       // selectors, on early prefixes, with the exact same immutable memo.
