@@ -542,3 +542,6 @@ Aquapolis Growth Spurt/Growth and Flower Supplement, Skyridge Sudden Growth, Pla
 
 ### v0.69.1214 follow-up X — Recovered Energy eligibility
 EX Ruby & Sapphire Energy Call and Energy Absorption, EX Legend Maker Energy Link and Power Move, and Lost Thunder Polka-Dot Search and Burst-GX now filter incompatible Special Energy before selection and revalidate on resolution. Physical non-hand attachments preserve card identity, emit source-correct attachment events, and do not pay Aurora hand costs. 42 focused tests (both sides) and 768/768 cumulative B–X tests passed; 8 targeted historical checks passed. Other recovery paths and Basic Energy exceptions remain; full APK/release gate not verified.
+
+### v0.69.1214 follow-up Y — Shared recovered attachment paths
+Morgan and Larimar Rain share corrected top-deck/search attachment eligibility; Crown Zenith Horoscope, Dark Union-GX, and Rayquaza-EX Celestial Roar now use the physical recovery helper. Compatible recipients only, original top-card windows preserved, successful attachment quota and explicit non-hand notifications. Celestial Roar discards revealed unattachable Energy. 32 focused tests (0/32 before), 826/826 v08214* tests, 7/7 targeted historical tests. Next: Sol Burst-GX and remaining direct recovery paths, Basic Energy exceptions, then manual retreat payment selection. Full APK not verified locally.
