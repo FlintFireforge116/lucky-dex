@@ -617,7 +617,13 @@
       // Bounded, symmetric heuristics: a prepared replacement is useful,
       // but only the strongest reserve gets the bonus. Printed threats are
       // estimates, never substitute for resolved engine damage or legality.
-      function add(who,info,foe,opposing){
+      const matchups={};
+      for(const [who,foe,info] of [[o.viewer,enemySide,a],[enemySide,o.viewer,b]]){
+        const slot=o.sides[who].active,target=o.sides[foe].active,profile={repeatable:0};
+        const damage=slot&&target&&info.active.damage>0?directPublicDamage(publicBoard,who,slot,target,profile):0;
+        matchups[who]={damage,repeatable:profile.repeatable,hp:slot?Math.max(0,effects.maxHp(publicBoard,who,slot,data.cardById)-slot.damage):0};
+      }
+      function add(who,info,foe){
         const board=o.sides[who],enemy=o.sides[foe],active=board.active;
         info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
         info.base.boardSecurity=active&&!board.bench.length?-12:0;
@@ -627,8 +633,7 @@
         const stalled=active&&info.active.readiness<1&&info.bench.every(p=>p.readiness<1);
         const shortage=board.deckCount===0?3:Math.max(0,3-board.handCount);
         info.base.resourceStarvation=stalled&&shortage>0?-5*shortage:0;
-        const threat=active&&opposing.active.damage>0?directPublicDamage(publicBoard,foe,enemy.active,active):0;
-        const hp=active?Math.max(0,effects.maxHp(publicBoard,who,active,data.cardById)-active.damage):0;
+        const threat=matchups[foe].damage,hp=matchups[who].hp;
         const threatened=hp>0&&threat>=hp;
         // Printed prize value is only an estimate; modifiers and prevention
         // are resolved by the engine in simulated actions. Cap by prizes left.
@@ -640,9 +645,17 @@
         // A one-attachment counterattack is a possibility, not a known card
         // in the opponent's hand. Discount it and never double count a KO.
         info.base.futureKnockoutExposure=!threatened&&hp>0&&oneBasicCounterThreat(publicBoard,foe,enemy.active,active,hp)?-exposure/2:0;
+        // Discount a two-hit threat: the second attack requires another
+        // turn and the same matchup. A Bench offers an escape opportunity,
+        // not a guarantee of retreat. Never stack with a current/one-Basic KO
+        // or assume the attacker survives an available lethal counterattack.
+        const repeat=matchups[foe].repeatable;
+        info.base.twoHitExposure=hp>0&&threat<hp&&repeat>0&&2*repeat>=hp&&
+          !info.base.futureKnockoutExposure&&matchups[foe].hp>matchups[who].damage?
+          -Math.min(18,exposure*0.5)*(board.bench.length?0.5:1):0;
         info.base.matchPointExposure=printedMatchPoint(publicBoard,who,active)?(threatened?-48:info.base.futureKnockoutExposure<0?-24:0):0;
       }
-      add(o.viewer,a,enemySide,b);add(enemySide,b,o.viewer,a);
+      add(o.viewer,a,enemySide);add(enemySide,b,o.viewer);
     }
     const own=a.base,enemy=b.base,total=x=>Object.values(x).reduce((a,n)=>a+n,0);return freeze({score:total(own)-total(enemy),own,enemy,approximate:true});
   }
@@ -701,7 +714,15 @@
        (g.maxDamage==null||n<=g.maxDamage)&&(g.minDamage==null||reduced>=g.minDamage))return 0;
     return reduced;
   }
-  function directPublicDamage(board,who,slot,defender){
+  // A narrow repeatability hint, not a guarantee of future attack damage.
+  // Only plain attacks, with no attached Special Energy, transient modifiers,
+  // guard or damaging condition on the attacker. Real transitions determine
+  // whether the second attack actually happens and how much damage it deals.
+  function repeatablePublicAttack(board,slot,defender,attack){
+    return !attack.effect&&!slot.specialEnergy?.length&&!slot.conditions?.poison&&!slot.conditions?.burn&&
+      !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length;
+  }
+  function directPublicDamage(board,who,slot,defender,profile){
     if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion||slot.attackGate?.expiresTurn>=board.turnNumber)return 0;
     const c=data.cardById(slot.cardId);if(!c)return 0;
     if((c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return 0;
@@ -709,7 +730,9 @@
     for(const a of c.attacks||[]){
       if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||'')||effects.isLocked(board,slot,'attack',a.name))continue;
       const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
-      best=Math.max(best,publicMatchupDamage(board,who,slot,defender,a,available)||0);
+      const damage=publicMatchupDamage(board,who,slot,defender,a,available)||0;
+      best=Math.max(best,damage);
+      if(profile&&damage>profile.repeatable&&repeatablePublicAttack(board,slot,defender,a))profile.repeatable=damage;
     }
     return best;
   }
@@ -762,6 +785,7 @@
     return {board,
       potential:cached((who,slot)=>printedAttackPotential(board,who,slot,true)),
       damage:cached((who,slot,target)=>directPublicDamage(board,who,slot,target)),
+      repeatable:cached((who,slot,target)=>{const profile={repeatable:0};directPublicDamage(board,who,slot,target,profile);return profile.repeatable;}),
       replacement:cached((who,slot)=>replacementDamage(board,who,slot)),
       hp:cached((who,slot)=>Math.max(0,effects.maxHp(board,who,slot,data.cardById)-slot.damage)),
       possible:cached((who,slot,target,hp)=>oneBasicCounterThreat(board,who,slot,target,hp))};
@@ -928,7 +952,11 @@
         if(healed<=0)continue;
         value+=healed*(p===b.active?0.65:0.35);
         if(p===b.active&&enemy){const hp=context.hp(actor,p),threat=context.damage(foe,enemy,p);
-          if(hp>0&&threat>=hp&&threat<hp+healed)value+=55;}
+          if(hp>0&&threat>=hp&&threat<hp+healed)value+=55;
+          else if(hp>0&&threat<hp&&2*threat>=hp){
+            const repeat=context.repeatable(foe,enemy,p);
+            if(repeat>0&&2*repeat>=hp&&2*repeat<hp+healed&&context.damage(actor,p,enemy)<context.hp(foe,enemy))value+=25;
+          }}
       }
       return value>0?(ability?43:supporter?20:32)+Math.min(100,value):1;
     }
@@ -1221,7 +1249,15 @@
             trade=ko?30*(taken-given):0;
             if(ourFinish!==theirFinish)trade+=ourFinish?150:-150;
           }
-          return 1000+Math.min(500,damage)+(ko?250:0)-(resource?.penalty||0)+trade;}}
+          // A repeatable nonlethal hit crossing the two-hit threshold is
+          // more useful than equal chip damage that needs another turn.
+          // Keep this below an immediate KO and discount a possible escape.
+          let twoHit=0;
+          if(hp>0&&!ko&&2*damage>=hp&&!attack.gxAttack&&!attack.vstarPower&&!/\bGX\b/i.test(attack.name||'')&&repeatablePublicAttack(board,source,target,attack)){
+            const context=orderContext();
+            if(context.damage(actor,source,target)<hp&&context.hp(actor,source)>context.damage(foe,target,source))twoHit=board.sides[foe].bench.length?10:20;
+          }
+          return 1000+Math.min(500,damage)+(ko?250:0)-(resource?.penalty||0)+trade+twoHit;}}
       return 1000+Math.min(500,raw);
     }
     if(a.type==='attach'||a.type==='attachSpecial'){
