@@ -1461,10 +1461,10 @@
     const board=o.sides.player.bench.length+o.sides.opponent.bench.length;
     const complexity=rootCount<=3&&board===0?'small':rootCount<=8&&board<=2?'medium':'large';
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
-    const attempts=[];let expanded=0,chosen=null;const retained={};
+    const attempts=[];let expanded=0,chosen=null,selectedReducedBreadth=false;const retained={};
     function record(r,n,incremental=false,allocatedMs=null,reducedBreadth=false){expanded+=r.stats.expanded;
       attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{})});
-      if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns))chosen=r;
+      if(r.best&&(!chosen||r.best.achievedTurns>chosen.best.achievedTurns||!incremental&&r.best.achievedTurns===chosen.best.achievedTurns)){chosen=r;selectedReducedBreadth=reducedBreadth;}
     }
     function run(horizon,n,limit=Infinity,retain=null,reducedBreadth=false){const left=Math.min(remaining(),limit);if(left<1||n<horizon*worlds.length)return;
       const r=planAlternatingTurns(o,worlds,{...options,...(reducedBreadth?{beamWidth:1,maxLines:1}:{}),maxNodes:n,maxMs:left},horizon,retain,prepared);record(r,n,false,left,reducedBreadth);}
@@ -1501,7 +1501,7 @@
       }
     }
     const status=forced?'forced-root':chosen?(chosen.horizon===4?'four-turn-fallback':chosen.status):remaining()<1?'time-limit':'no-complete-plan';
-    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),attempts},offlineOnly:true});
+    return freeze({status,requestedHorizon:5,selectedHorizon:chosen?.horizon??null,achievedTurns:chosen?.best?.achievedTurns??0,action:forced?first:chosen?.best?.action??null,plan:chosen,diagnostics:{complexity,rootCount,publicBenchCount:board,nodeBudget:budget,expanded,timeBudgetMs:ms,elapsedMs:Math.max(0,Math.round(now()-start)),timeCut:remaining()<1||attempts.some(a=>a.timeCut),selectedReducedBreadth,attempts},offlineOnly:true});
   }
   // Shadow diagnostics are deliberately unable to return a playable action.
   // The adapter only compares stable, explicitly classified root-action fields.
@@ -1641,8 +1641,9 @@
       const raw=expert?r.action:r.best?.action, key=shadowActionKey(raw),unmapped={unmappedTypes:{}};
       if(raw&&!key)countUnmapped(unmapped,raw);
       const upgrades=expert?r.diagnostics.attempts.filter(a=>a.incremental):[];
+      const recovery=expert?r.diagnostics.attempts.filter(a=>a.reducedBreadth):[];
       // Serialize only whitelisted root selectors (including no synthetic UIDs).
-      return {reason:r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined};
+      return {reason:r.status,expanded:r.stats?.expanded??r.diagnostics.expanded,action:key?Object.fromEntries(JSON.parse(key)):null,hasProposal:!!(r.best||r.action),unmappedTypes:unmapped.unmappedTypes,depth:r.best?.achievedTurns??r.achievedTurns??0,extensionAttempts:upgrades.length,extensionExpanded:upgrades.reduce((n,a)=>n+a.expanded,0),extensionSelection:expert&&r.plan?.stats.priorExpanded!==undefined,recoveryAttempts:recovery.filter(a=>!a.incremental).length,recoveryExpanded:recovery.reduce((n,a)=>n+a.expanded,0),recoverySelection:expert&&r.diagnostics.selectedReducedBreadth,timeCut:expert&&r.diagnostics.timeCut};
     }catch(error){const diag={hypothesisFailures:{}};countHypothesisFailure(diag,reason,error);return {reason,expanded:0,hypothesisFailures:diag.hypothesisFailures};}
   }
   // Dedicated worker transport. The main-page API cannot reissue arbitrary
@@ -1697,7 +1698,7 @@
     const quick=options.offlineBenchmark==='quick';if(quick)config.maxNodes=128;
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,hypothesisFailures:{},unmappedTypes:{}};
+    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,timeCutSearches:0,hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -1719,9 +1720,9 @@
           const r=yield {observation:o,deck,next,difficulty,config:liveConfig};
           reason=r.reason;const expanded=r.expanded||0;stats.expanded+=expanded;turnNodes+=expanded;
           for(const [k,n] of Object.entries(r.hypothesisFailures||{}))stats.hypothesisFailures[k]=(stats.hypothesisFailures[k]||0)+n;
-          if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionExpanded+=r.extensionExpanded||0;}
+          if(expert){stats.extensionAttempts+=r.extensionAttempts||0;stats.extensionExpanded+=r.extensionExpanded||0;stats.recoveryAttempts+=r.recoveryAttempts||0;stats.recoveryExpanded+=r.recoveryExpanded||0;if(r.timeCut)stats.timeCutSearches++;}
           const chosen=mapLiveRoot(r.action,legal);
-          if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;return chosen;}
+          if(chosen){stats.selected++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;return chosen;}
           if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
         }
       }catch(error){countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}

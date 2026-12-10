@@ -1,0 +1,426 @@
+{
+  "schema": 3,
+  "scope": "Identical decks and Energy plan; four seat/start combinations per seed. Experimental tiers use actual time budget and same-tier legacy fallback. Same-tier mode compares experimental higher label to legacy lower label. Evaluation-ablation compares strategic Expert with baseline Expert, both using the same search and fallback. Node-only mode disables wall deadlines for offline evaluation; planner timings are zero, actual elapsedMs is diagnostic only. Wall-time outcomes may vary by machine. Optional coverage counts every policy decision; successful searches and Expert forced-root selections are separated from failed searches, skips, and non-battle phases. Quick profile is an offline reduced-work experiment (128 nodes, one search per turn on both sides); it is not full Expert. Turn limits and action caps are unresolved, not wins.",
+  "settings": {
+    "seed": 120,
+    "lower": "Beginner",
+    "higher": "Expert",
+    "mode": "experimental",
+    "name": "loaner",
+    "cards": [
+      "base1-7",
+      "base1-7",
+      "base1-7",
+      "base1-7",
+      "base1-52",
+      "base1-52",
+      "base1-52",
+      "base1-52",
+      "base1-26",
+      "base1-26",
+      "base1-26",
+      "base1-26",
+      "base1-61",
+      "base1-61",
+      "base1-61",
+      "base1-61",
+      "base1-67",
+      "base1-67",
+      "base1-67",
+      "base1-67",
+      "base1-60",
+      "base1-60",
+      "base1-60",
+      "base1-60",
+      "base1-28",
+      "base1-28",
+      "base1-28",
+      "base1-28",
+      "base1-96",
+      "base1-96"
+    ],
+    "energy": [
+      "Fire",
+      "Fighting"
+    ],
+    "nodeOnly": false,
+    "profile": "full",
+    "maxActions": 1200,
+    "coverage": true,
+    "diagnoseObservations": false
+  },
+  "summary": {
+    "attempted": 1,
+    "statuses": {
+      "finished": 1
+    },
+    "wins": {
+      "higher": 1,
+      "lower": 0,
+      "draw": 0
+    },
+    "unresolved": 0,
+    "turnLimit": 0,
+    "planner": {
+      "higher": {
+        "enabledGames": 1,
+        "battleDecisions": 28,
+        "attempted": 25,
+        "selected": 23,
+        "fallback": 2,
+        "expanded": 9210,
+        "maxMs": 2524,
+        "totalMs": 53035,
+        "achievedTurns": 5,
+        "depthCounts": {
+          "0": 3,
+          "3": 1,
+          "4": 6,
+          "5": 13
+        },
+        "reasons": {
+          "time-limit": 2
+        },
+        "forced": 1,
+        "fourTurnFallback": 9,
+        "replans": 13,
+        "budgetSkips": 3,
+        "capSkips": 0,
+        "maxTurnNodes": 1396,
+        "maxTurnMs": 5025,
+        "extensionAttempts": 19,
+        "extensionSelections": 13,
+        "extensionExpanded": 1790,
+        "recoveryAttempts": 2,
+        "recoveryExpanded": 102,
+        "recoverySelections": 0,
+        "timeCutSearches": 17,
+        "hypothesisFailures": {},
+        "unmappedTypes": {},
+        "observationFailures": {}
+      },
+      "lower": {
+        "enabledGames": 1,
+        "battleDecisions": 26,
+        "attempted": 26,
+        "selected": 26,
+        "fallback": 0,
+        "expanded": 996,
+        "maxMs": 556,
+        "totalMs": 5639,
+        "achievedTurns": 1,
+        "depthCounts": {
+          "0": 3,
+          "1": 23
+        },
+        "reasons": {},
+        "forced": 0,
+        "fourTurnFallback": 0,
+        "replans": 0,
+        "budgetSkips": 0,
+        "capSkips": 0,
+        "maxTurnNodes": 0,
+        "maxTurnMs": 0,
+        "extensionAttempts": 0,
+        "extensionSelections": 0,
+        "extensionExpanded": 0,
+        "recoveryAttempts": 0,
+        "recoveryExpanded": 0,
+        "recoverySelections": 0,
+        "timeCutSearches": 0,
+        "hypothesisFailures": {},
+        "unmappedTypes": {},
+        "observationFailures": {}
+      }
+    },
+    "coverage": {
+      "higher": {
+        "decisions": 34,
+        "battleDecisions": 28,
+        "counts": {
+          "planned": 22,
+          "forced": 1,
+          "failed-search": 2,
+          "cap-skip": 0,
+          "budget-skip": 3,
+          "session-skip": 0,
+          "policy-bypass": 0,
+          "legacy": 0,
+          "effect-choice": 5,
+          "promotion": 1,
+          "setup": 0,
+          "other-phase": 0
+        },
+        "depths": {
+          "0": 3,
+          "3": 1,
+          "4": 6,
+          "5": 13
+        },
+        "actions": {
+          "attachSpecial": 1,
+          "attach": 12,
+          "endTurn": 2,
+          "attack": 10,
+          "effectChoice": 5,
+          "promote": 1,
+          "bench": 1,
+          "retreat": 2
+        },
+        "fallbackReasons": {
+          "time-limit": 2
+        },
+        "attempts": 25,
+        "plannedShare": 0.7857142857142857,
+        "attemptSuccessShare": 0.92,
+        "targetTurns": 5,
+        "targetDepthCount": 13,
+        "targetDepthShare": 0.5909090909090909,
+        "fourOrFiveTurns": 19
+      },
+      "lower": {
+        "decisions": 30,
+        "battleDecisions": 26,
+        "counts": {
+          "planned": 26,
+          "forced": 0,
+          "failed-search": 0,
+          "cap-skip": 0,
+          "budget-skip": 0,
+          "session-skip": 0,
+          "policy-bypass": 0,
+          "legacy": 0,
+          "effect-choice": 0,
+          "promotion": 4,
+          "setup": 0,
+          "other-phase": 0
+        },
+        "depths": {
+          "0": 3,
+          "1": 23
+        },
+        "actions": {
+          "attach": 11,
+          "attack": 11,
+          "promote": 4,
+          "bench": 4
+        },
+        "fallbackReasons": {},
+        "attempts": 26,
+        "plannedShare": 1,
+        "attemptSuccessShare": 1,
+        "targetTurns": 1,
+        "targetDepthCount": 23,
+        "targetDepthShare": 0.8846153846153846,
+        "fourOrFiveTurns": null
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "loaner/experimental/Beginner-Expert/120/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 120,
+      "pairId": "loaner/experimental/Beginner-Expert",
+      "theme": "loaner",
+      "difficulty": null,
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 64,
+      "turnNumber": 23,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 3,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 10,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [],
+          "trainerPrintsSeenInHand": [],
+          "trainerPrintsSeenButNotPlayed": [],
+          "turns": 12,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 11,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 0,
+          "trainerPrintsPlayed": [],
+          "trainerPrintsNotPlayed": [],
+          "trainerPrintsSeenInHand": [],
+          "trainerPrintsSeenButNotPlayed": [],
+          "turns": 11,
+          "prizesRemaining": 4
+        }
+      },
+      "mode": "experimental",
+      "lower": "Beginner",
+      "higher": "Expert",
+      "clock": "wall-time",
+      "profile": "full",
+      "maxActions": 1200,
+      "elapsedMs": 60876.480164,
+      "tacticalTiers": {
+        "higher": "Expert",
+        "lower": "Beginner"
+      },
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 25,
+          "selected": 23,
+          "fallback": 2,
+          "expanded": 9210,
+          "maxMs": 2524,
+          "forced": 1,
+          "fourTurnFallback": 9,
+          "achievedTurns": 5,
+          "reasons": {
+            "time-limit": 2
+          },
+          "depthCounts": {
+            "0": 3,
+            "3": 1,
+            "4": 6,
+            "5": 13
+          },
+          "totalMs": 53035,
+          "replans": 13,
+          "budgetSkips": 3,
+          "capSkips": 0,
+          "maxTurnNodes": 1396,
+          "maxTurnMs": 5025,
+          "extensionAttempts": 19,
+          "extensionSelections": 13,
+          "extensionExpanded": 1790,
+          "recoveryAttempts": 2,
+          "recoveryExpanded": 102,
+          "recoverySelections": 0,
+          "timeCutSearches": 17,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 28
+        },
+        "lower": {
+          "attempted": 26,
+          "selected": 26,
+          "fallback": 0,
+          "expanded": 996,
+          "maxMs": 556,
+          "achievedTurns": 1,
+          "depthCounts": {
+            "0": 3,
+            "1": 23
+          },
+          "reasons": {},
+          "totalMs": 5639,
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 26
+        }
+      },
+      "winnerTier": "Expert",
+      "coverage": {
+        "higher": {
+          "decisions": 34,
+          "battleDecisions": 28,
+          "counts": {
+            "planned": 22,
+            "forced": 1,
+            "failed-search": 2,
+            "cap-skip": 0,
+            "budget-skip": 3,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "3": 1,
+            "4": 6,
+            "5": 13
+          },
+          "actions": {
+            "attachSpecial": 1,
+            "attach": 12,
+            "endTurn": 2,
+            "attack": 10,
+            "effectChoice": 5,
+            "promote": 1,
+            "bench": 1,
+            "retreat": 2
+          },
+          "fallbackReasons": {
+            "time-limit": 2
+          },
+          "attempts": 25,
+          "plannedShare": 0.7857142857142857,
+          "attemptSuccessShare": 0.92,
+          "targetTurns": 5,
+          "targetDepthCount": 13,
+          "targetDepthShare": 0.5909090909090909,
+          "fourOrFiveTurns": 19
+        },
+        "lower": {
+          "decisions": 30,
+          "battleDecisions": 26,
+          "counts": {
+            "planned": 26,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 4,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "1": 23
+          },
+          "actions": {
+            "attach": 11,
+            "attack": 11,
+            "promote": 4,
+            "bench": 4
+          },
+          "fallbackReasons": {},
+          "attempts": 26,
+          "plannedShare": 1,
+          "attemptSuccessShare": 1,
+          "targetTurns": 1,
+          "targetDepthCount": 23,
+          "targetDepthShare": 0.8846153846153846,
+          "fourOrFiveTurns": null
+        }
+      }
+    }
+  ]
+}
