@@ -924,6 +924,49 @@
   function lineSlots(b){return [b.active,...b.bench].filter(Boolean);}
   function heldLine(b,c){return b.hand.reduce((n,r)=>n+Number(nextInLine(c,data.cardById(r.cardId))),0);}
   function unservedLine(b,c){return Math.max(0,heldLine(b,c)-lineSlots(b).filter(p=>data.cardById(p.cardId)?.name===c.name).length);}
+  // Conservative repeatable resource engines. Recognise only unconditional
+  // printed modern Abilities with audited descriptors; not triggered effects,
+  // once-per-game powers, costs, conditional draw, or arbitrary sequences.
+  function resourceEngineAbilities(c){
+    if(!ordinaryLine(c)||!c.battleEnabled)return [];
+    return (c.abilities||[]).filter(a=>a.type==='activated'&&a.oncePerTurn===true&&a.printedPowerType==='ability'&&!a.disabledByStatus&&
+      Object.keys(a).every(k=>['name','text','type','printedPowerType','disabledByStatus','oncePerTurn','effect'].includes(k))).map(a=>a.effect).filter(Boolean);
+  }
+  function engineOpportunity(state,actor,source,hand,deck){
+    const b=state.sides[actor],c=data.cardById(source.cardId),abilities=resourceEngineAbilities(c);
+    if(!abilities.length||effects.isFossilDitto(source)||source.snap99TransformCard||Number(source.neoDestinyPowerLockUntil||0)>=state.turnNumber||effects.isLocked(state,source,'ability')||effects.abilitiesSuppressed(state,actor,source,data.cardById))return 0;
+    let best=0;
+    for(const e of abilities){
+      const only=keys=>Object.keys(e).every(k=>keys.includes(k));
+      if((e.type==='draw'&&only(['type','amount','side'])&&(!e.side||e.side==='self')&&Number.isInteger(e.amount)&&e.amount>0)||
+        (e.type==='drawToHandSize'&&only(['type','size'])&&Number.isInteger(e.size)&&e.size>0)){
+        const n=Math.min(e.type==='draw'?e.amount:Math.max(0,e.size-hand),Math.max(0,(b.handLimit??8)-hand),Math.max(0,deck));
+        if(n>0&&n<deck)best=Math.max(best,Math.min(35,10+n*5));
+        continue;
+      }
+      const plain=e.type==='attachEnergyFromDiscard'&&e.amount===1&&['selfBench','selfActive'].includes(e.target)&&only(['type','target','amount','energyType','basicEnergy']);
+      const legacy=e.type==='sm7Rule'&&e.rule==='sm12DiscardAttach'&&e.left===1&&e.benchOnly===true&&only(['type','rule','left','energyType','benchOnly','basicOnly','optional']);
+      const t=e.energyType;
+      if(!(plain||legacy)||!TYPES.includes(t)||!effects.effectOperationAllowed({state,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))continue;
+      if(!(Number(b.energyDiscard?.[t]||0)>0||b.discard.some(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)===t;})))continue;
+      const board=energyBoard(state),side=board.sides[actor];
+      for(const p of (plain&&e.target==='selfActive'?[b.active]:b.bench)){
+        // This is a team-development bonus, not another self-attack bonus.
+        if(!p||p===source)continue;
+        const before=printedAttackPotential(board,actor,p,true),preview={...p,energy:{...p.energy,[t]:Number(p.energy[t]||0)+1}};
+        const after={...board,sides:{...board.sides,[actor]:{...side,active:p===b.active?preview:side.active,bench:side.bench.map(q=>q===p?preview:q)}}};
+        const gain=printedAttackPotential(after,actor,preview,true)-before;
+        if(gain>0)best=Math.max(best,Math.min(40,12+gain*0.6));
+      }
+    }
+    return best;
+  }
+  function engineEvolutionBonus(state,actor,slot,c,hand,deck){
+    if(!resourceEngineAbilities(c).length||!slot||!nextInLine(data.cardById(slot.cardId),c)||effects.isFossilDitto(slot)||slot.snap99TransformCard)return 0;
+    const b=state.sides[actor],preview={...slot,cardId:c.id,stack:[...slot.stack,c.id],conditions:{}};
+    const after={...state,sides:{...state.sides,[actor]:{...b,active:slot===b.active?preview:b.active,bench:b.bench.map(p=>p===slot?preview:p)}}};
+    return Math.max(0,engineOpportunity(after,actor,preview,hand,deck)-engineOpportunity(state,actor,slot,hand,deck));
+  }
   function evolutionOrder(state,actor,a,slot){
     const b=state.sides[actor],c=data.cardById(a.cardId),base=data.cardById(slot?.cardId);
     if(!slot||!nextInLine(base,c)||effects.isFossilDitto(slot)||slot.snap99TransformCard)return null;
@@ -931,7 +974,7 @@
     if(slot===b.active)side.active=preview;else side.bench=side.bench.map(p=>p===slot?preview:p);
     const gain=printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,slot);
     const hp=effects.maxHp(after,actor,preview,data.cardById)-effects.maxHp(board,actor,slot,data.cardById);
-    return Math.max(5,Math.min(160,(slot===b.active?53:40)+Math.max(-55,Math.min(80,gain*(slot===b.active?1.1:0.8)))+Math.max(-20,Math.min(30,hp*0.35))+(heldLine(b,c)>0?12:0)));
+    return Math.max(5,Math.min(160,(slot===b.active?53:40)+Math.max(-55,Math.min(80,gain*(slot===b.active?1.1:0.8)))+Math.max(-20,Math.min(30,hp*0.35))+(heldLine(b,c)>0?12:0)+engineEvolutionBonus(state,actor,slot,c,Math.max(0,b.hand.length-1),b.deck.length)));
   }
   // Use only the acting side's hand and public board. Never scan a sampled
   // deck for future evolution partners before an actual search choice.
@@ -984,7 +1027,12 @@
       return Math.max(5,(b.bench.length===0?45:25)+Math.min(35,Math.max(0,unservedLine(b,c)-held)*35)-Math.min(20,(same+held)*10))+(held===0?benchAccelerationOrder(state,actor,c):0);
     }
     const targets=lineSlots(b).filter(p=>nextInLine(data.cardById(p.cardId),c));
-    if(targets.length>held)return 95+(targets.includes(b.active)?10:0);
+    if(targets.length>held){
+      // Only a revealed candidate; search adds a card and evolution spends
+      // it again. Respect deck depletion, and do not promise immediate use.
+      const engine=Math.max(0,...targets.map(p=>engineEvolutionBonus(state,actor,p,c,b.hand.length,Math.max(0,b.deck.length-1))));
+      return 95+(targets.includes(b.active)?10:0)+engine;
+    }
     if(targets.length)return 15;
     // An evolution for a held pre-evolution is a useful future option, but
     // never preferred to a currently uncovered board evolution.
