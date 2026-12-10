@@ -28,7 +28,7 @@
   function publicRef(r,uid,turn){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated',...(turn===undefined?[]:['pl2PlayedThisTurn','attachedTurn','sm10FromHand'])],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);if(r.pl2PlayedThisTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).trainerType!=='Supporter')fail('invalid public Supporter reference');o.pl2PlayedThisTurn=num(r.pl2PlayedThisTurn);if(o.pl2PlayedThisTurn>turn)fail('future Supporter reference');}if(r.attachedTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).kind!=='trainer')fail('invalid attachment history');o.attachedTurn=num(r.attachedTurn);if(o.attachedTurn>turn)fail('future attachment history');}if(r.sm10FromHand!==undefined){if(turn===undefined||!['Tool','Pokémon Tool'].includes(data.cardById(o.cardId).trainerType)||o.attachedTurn===undefined)fail('invalid Tool history');o.sm10FromHand=bool(r.sm10FromHand);}return o;}
   // Audited public Stadiums with no external state requirements. All other
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
-  const plainStadiums=new Set(['neo1-97','neo4-100','SNAPFOUNJA-078','sv4pt5-81','swsh10-155','swsh10-214','ex14-75']);
+  const plainStadiums=new Set(['neo1-97','neo4-100','SNAPFOUNJA-078','sv4pt5-81','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94']);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
@@ -210,15 +210,49 @@
     if(raw.attackCounts!==undefined){const counts=raw.attackCounts;if(!counts||typeof counts!=='object'||Array.isArray(counts))fail('invalid attack counts');out.attackCounts=Object.fromEntries(Object.keys(counts).map(k=>[publicAttackName(k),num(counts[k])]));}
     if(raw.neoObservedAttack!==undefined){const r=raw.neoObservedAttack;keys(r,['turn','cardId','attackIndex','witnesses'],'observed attack');const id=card(r.cardId),index=num(r.attackIndex),t=num(r.turn);if(t>turn||!data.cardById(id).attacks?.[index])fail('invalid observed attack');out.neoObservedAttack={turn:t,cardId:id,attackIndex:index,witnesses:list(r.witnesses).map(uid=>publicUid(refs,who,uid))};}
   }
-  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate',...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);return o;}
+  // Public, finite Energy and suppression state. Keep original physical
+  // counters and remap conversion endpoints, never hidden identities.
+  const energySlotTurns=['aquapolisIonCoatingUntil','expeditionBasicFireUntil','sm10AbilityLockUntil'];
+  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil'];
+  const energyBattleTurns=['xy7HexManiacUntil'];
+  function publicTurns(raw,out,fields,turn){
+    for(const k of fields)if(raw[k]!==undefined){const t=num(raw[k]);
+      const ahead=k==='sm10AbilityLockUntil'?2:['xy7HexManiacUntil','xy9ShadowStitchUntil'].includes(k)?1:0;
+      if(t>turn+ahead)fail('invalid public Energy timer');out[k]=t;}
+  }
+  function publicConversions(raw,refs,who,turn,used){
+    const out=[],sources=new Set();
+    for(const r of list(raw)){
+      keys(r,['turn','sourceUid','targetUid','from','to'],'Energy conversion');
+      const t=num(r.turn);if(t>turn)fail('future Energy conversion');if(t<turn)continue;
+      const source=refs[who].find(x=>x.live===r.sourceUid&&!x.departed);
+      if(!source||sources.has(source.public))fail('unsupported Energy conversion source');
+      sources.add(source.public);
+      const from=energy(r.from),to=energy(r.to);if(from===to||from==='Colorless'||to==='Colorless')fail('invalid Energy conversion types');
+      let target=null;
+      if(r.targetUid!==null){
+        const matches=SIDES.flatMap(w=>refs[w]).filter(x=>!x.departed&&x.live===r.targetUid);
+        if(matches.length!==1)fail('unsupported Energy conversion target');target=matches[0];
+        const k=target.public+':'+from;used[k]=(used[k]||0)+1;
+        if(used[k]>(target.slot.energy[from]||0))fail('Energy conversion exceeds physical Basic Energy');
+      }
+      // A consumed record with a null target still prevents another use of
+      // this converter in the same turn. Do not drop it before simulation.
+      out.push({turn:t,sourceUid:source.public,targetUid:target?.public??null,from,to});
+    }
+    return out;
+  }
+  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride',...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
+    if(p.energyTypeOverride!==undefined){const q=p.energyTypeOverride;keys(q,['type','duration','expiresTurn'],'Energy type override');const t=num(q.expiresTurn);if(t>turn||q.duration!==undefined&&q.duration!=='turn')fail('invalid public Energy override');o.energyTypeOverride={type:energy(q.type),expiresTurn:t,...(q.duration===undefined?{}:{duration:q.duration})};}
+    return o;}
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed','sm11LastGxTurn','snap99HandPlayTurn','snap99HandPlayCount'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed','gxAttackUsed','vstarPowerUsed','sm11GxLocked'];
-  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','dp7EmperorAuraUntil','bw10DiscardAbilityUsed','sm3RestorationUsed',...sideHistoryKeys,...counters,...flags];
+  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','dp7EmperorAuraUntil','bw10DiscardAbilityUsed','sm3RestorationUsed','neoEnergyConversions',...energySideTurns,...sideHistoryKeys,...counters,...flags];
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
-    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide','wpChainQueue','sm10GXAttack'],'battle');
+    keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide','wpChainQueue','sm10GXAttack',...energyBattleTurns],'battle');
     // Evolution initializes this queue even if no eligible Eevee exists.
     // Nonempty queues represent pending effects and remain unsupported.
     if(state.wpChainQueue!==undefined&&list(state.wpChainQueue).length)fail('unsupported pending Chain Reaction');
@@ -227,7 +261,7 @@
     if(state.openingToss&&state.openingToss.stage!=='done')fail('opening toss not completed');
     if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.lentalDamOverflow||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
     keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
-    const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),stadium:publicStadium(state.stadium),sides:{}};const refs={};
+    const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),stadium:publicStadium(state.stadium),sides:{}};const refs={};publicTurns(state,observation,energyBattleTurns,observation.turnNumber);
     for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Number(b.dp7EmperorAuraUntil||0)!==0||Object.keys(b.bw10DiscardAbilityUsed||{}).length||Object.keys(b.sm3RestorationUsed||{}).length)fail('unsupported side bookkeeping');
       // Birthday mechanics are private/unclassified for this first stage.
       if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
@@ -244,8 +278,9 @@
       // Only the observer sees its own Energy queue preview (current plus next two).
       if(own){o.hand=b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i,observation.turnNumber));o.energyTypes=list(b.energyTypes).map(energy);o.energyType=b.energyType===null?null:energy(b.energyType);o.energySupplyCount=list(b.energySupply).length;o.energyPreview=b.energySupply.slice(0,2).map(energy);}
       // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
-      observation.sides[who]=o;
+      publicTurns(b,o,energySideTurns,observation.turnNumber);observation.sides[who]=o;
     }
+    const usedConversions={};for(const who of SIDES)if(state.sides[who].neoEnergyConversions!==undefined)observation.sides[who].neoEnergyConversions=publicConversions(state.sides[who].neoEnergyConversions,refs,who,observation.turnNumber,usedConversions);
     if(state.snap99AttackSerial!==undefined)observation.snap99AttackSerial=num(state.snap99AttackSerial);
     // Force Guard only consults a GX declaration during that exact turn.
     // Expired markers have no effect and cannot become current again.
@@ -358,6 +393,7 @@
     if(!issued.has(observation))fail('requires an issued observation');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     keys(scenario,SIDES,'scenario');const state={schema:1,format:'classic',rules:{...RULES},rngState:seed,phase:'battle',winner:null,reason:null,setupSide:null,firstSide:observation.firstSide,activeSide:observation.activeSide,turnNumber:observation.turnNumber,log:[],stadium:clone(observation.stadium),modifiers:clone(observation.modifiers),sides:{}};
+    for(const k of energyBattleTurns)if(observation[k]!==undefined)state[k]=observation[k];
     if(observation.snap99AttackSerial!==undefined)state.snap99AttackSerial=observation.snap99AttackSerial;
     if(observation.sm10GXAttack!==undefined)state.sm10GXAttack=clone(observation.sm10GXAttack);
     if(observation.delayedEffects!==undefined)state.delayedEffects=clone(observation.delayedEffects);
@@ -370,7 +406,7 @@
       const types=own?[...o.energyTypes]:list(q.energyTypes).map(energy);if(!types.length||types.length>8||new Set(types).size!==types.length)fail('invalid scenario Energy types');
       const supply=own?[...o.energyPreview,...list(q.energyTail).map(energy)]:list(q.energySupply).map(energy);if(own&&supply.length!==o.energySupplyCount)fail('scenario Energy supply count mismatch');if(supply.some(t=>!types.includes(t)))fail('scenario Energy not in Zone types');
       const b={id:who,deck:refs(deck,'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:false,abilityUsed:clone(o.abilityUsed)};
-      if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];for(const k of sideHistoryKeys)if(o[k]!==undefined)b[k]=clone(o[k]);state.sides[who]=b;
+      if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];for(const k of [...sideHistoryKeys,...energySideTurns,'neoEnergyConversions'])if(o[k]!==undefined)b[k]=clone(o[k]);state.sides[who]=b;
     }
     return state;
   }
@@ -512,8 +548,8 @@
   // opponent's sampled hand and future deck order cannot influence this estimate.
   function energyBoard(o){
     const sides={};for(const who of SIDES){const b=o.sides[who],v={active:b.active,bench:b.bench,discard:b.discard||[],lostZone:b.lostZone||[],hand:[],deck:[],prizes:Array(b.prizes.length).fill(null)};
-      for(const k of [...counters,...flags,...sideHistoryKeys,'neoEnergyConversions'])if(b[k]!==undefined)v[k]=b[k];sides[who]=v;}
-    return {format:'classic',turnNumber:o.turnNumber,activeSide:o.activeSide,stadium:o.stadium||null,modifiers:o.modifiers||[],sides};
+      for(const k of [...counters,...flags,...sideHistoryKeys,...energySideTurns,'neoEnergyConversions'])if(b[k]!==undefined)v[k]=b[k];sides[who]=v;}
+    return {format:'classic',turnNumber:o.turnNumber,activeSide:o.activeSide,stadium:o.stadium||null,modifiers:o.modifiers||[],...Object.fromEntries(energyBattleTurns.filter(k=>o[k]!==undefined).map(k=>[k,o[k]])),sides};
   }
   // Exact cost matching, including separate flexible units. A printed readiness
   // estimate, not full attack legality (effects and costs resolve in simulation).
