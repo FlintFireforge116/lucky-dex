@@ -5195,7 +5195,13 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const [ref]=s.discard.splice(index,1);
       // deck[0] is the next draw. Prehistoric Call places the Restored
       // Pokémon on the *bottom*, while Propagation returns Exeggcute to hand.
-      if(propagation)s.hand.push(ref);else s.deck.push(ref);
+      if(propagation)s.hand.push(ref);else {
+        s.deck.push(ref);
+        // Explicit public movement: the discarded physical card is known, not
+        // any other card in the hidden deck. Verify journal order at commit.
+        const journal=knowledgeActions.get(state);
+        if(journal){journal.audited=true;const v=journal.sides[side];v.deck.push(ref);knowledgeEvent(journal,v,'returnBottom',{cards:[ref.cardId],usedOnTurn:Number(s.turnCount)});}
+      }
       s.bw10DiscardAbilityUsed[ref.uid]=Number(s.turnCount);
       state.log.push({type:'ability',side,cardId:ref.cardId,
         ability:propagation?'Propagation':'Prehistoric Call',fromDiscard:true});
