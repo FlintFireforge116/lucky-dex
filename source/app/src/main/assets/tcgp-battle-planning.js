@@ -138,7 +138,7 @@
       if(matches.length!==1){if(matches.length===0&&own&&field==='bw10DiscardAbilityUsed'){unresolved++;continue;}if(matches.length===0&&!own&&field!=='swsh11GateUsed')continue;fail('unsupported current '+label+' usage reference');}out[matches[0]]=used;
     }
     if(own&&field==='bw10DiscardAbilityUsed'){
-      const bottom=remembered?.bottomDeck||[],current=bottom.flatMap((r,i)=>r.usedOnTurn===turnCount?[projected.deckCount-bottom.length+i]:[]);
+      const bottom=remembered?.bottomDeck||[],current=bottom.flatMap((r,i)=>r.usedOnTurn===turnCount&&accepts(r.cardId)?[projected.deckCount-bottom.length+i]:[]);
       if(current.length!==unresolved)fail('unsupported current '+label+' usage reference');
       for(const i of current)out['hyp-'+live.id+'-deck-'+i]=turnCount;
     }
@@ -252,7 +252,7 @@
     if(raw.lastDamageSource!==undefined)out.lastDamageSource=publicDamageSource(raw.lastDamageSource,refs,turn);
     if(raw.lastAttackResult!==undefined)out.lastAttackResult=publicAttackResult(raw.lastAttackResult,turn);
     if(raw.locks!==undefined)out.locks=publicLocks(raw.locks);
-    if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate'].includes(k))fail('unsupported tracked attack effect');return k;});
+    if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate','weaknessOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','resistanceOverride','typeOverride'].includes(k))fail('unsupported tracked attack effect');return k;});
   }
   let knownSupporterNames=null;
   function publicSupporterTurns(raw,turn,allowed){
@@ -332,8 +332,21 @@
     if(p.legendHalfUids!==undefined){const ids=exactArray(p.legendHalfUids,2,'LEGEND references');if(o.stack.length!==2||o.stack[0]!==o.cardId||legendPairs.get(o.cardId)!==o.stack[1]||ids[0]!==p.uid||ids.some(x=>typeof x!=='string'||!x)||ids[0]===ids[1]||p.vUnionParts!==undefined)fail('unsupported LEGEND pair');o.legendHalfUids=[o.uid,o.uid+'-legend-1'];}
     if(p.vUnionParts!==undefined){const ids=unionParts(o.cardId),parts=exactArray(p.vUnionParts,4,'V-UNION parts');if(!ids||o.stack.length!==1||o.stack[0]!==o.cardId||parts.some((r,i)=>!r||r.cardId!==ids[i]||typeof r.uid!=='string'||!r.uid)||parts[0].uid!==p.uid||new Set(parts.map(r=>r.uid)).size!==4)fail('unsupported V-UNION parts');o.vUnionParts=parts.map((r,i)=>publicRef(r,i===0?o.uid:o.uid+'-union-'+i,turn));}
   }
-  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','legendHalfUids','vUnionParts','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride',...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
+  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','legendHalfUids','vUnionParts','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride','weaknessOverride','resistanceOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','typeOverride',...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
     if(p.energyTypeOverride!==undefined){const q=p.energyTypeOverride;keys(q,['type','duration','expiresTurn'],'Energy type override');const t=num(q.expiresTurn);if(t>turn||q.duration!==undefined&&q.duration!=='turn')fail('invalid public Energy override');o.energyTypeOverride={type:energy(q.type),expiresTurn:t,...(q.duration===undefined?{}:{duration:q.duration})};}
+    // Matchup overrides are public effects, not hidden card information.
+    // Preserve even expired type overrides: the resolver checks their timer.
+    for(const k of ['weaknessOverride','resistanceOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','typeOverride']){
+      if(Object.hasOwn(p,k)&&!Object.hasOwn(Object.getOwnPropertyDescriptor(p,k),'value'))fail('invalid public matchup field');
+    }
+    for(const k of ['weaknessOverride','resistanceOverride'])if(p[k]!==undefined)o[k]=energy(p[k]);
+    for(const k of ['weaknessOverrideExpiresTurn','xy4TrickStickerUntil'])if(p[k]!==undefined){const t=num(p[k]);if(t>turn+2)fail('invalid public matchup timer');o[k]=t;}
+    if(p.typeOverride!==undefined){const q=p.typeOverride;keys(q,['type','types','expiresTurn'],'type override');
+      for(const k of Object.keys(q))if(!Object.hasOwn(Object.getOwnPropertyDescriptor(q,k),'value'))fail('invalid public type override');
+      const t=num(q.expiresTurn);if(t>turn+2||Object.hasOwn(q,'type')===Object.hasOwn(q,'types'))fail('invalid public type override');
+      if(Object.hasOwn(q,'type'))o.typeOverride={type:energy(q.type),expiresTurn:t};
+      else {const ts=exactArray(q.types,q.types?.length,'type override').map(energy);if(!ts.length||ts.length>TYPES.length||new Set(ts).size!==ts.length)fail('invalid public type override');o.typeOverride={types:ts,expiresTurn:t};}
+    }
     publicAssembly(p,o,turn);return o;}
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed','sm11LastGxTurn','snap99HandPlayTurn','snap99HandPlayCount'];
@@ -412,7 +425,7 @@
       if(audience!=='public'&&!SIDES.includes(audience))fail('invalid event audience');
       if(audience!=='public'&&audience!==viewer)return false;
       const who=sideOf(event.side),kind=event.kind,next=clone(ledger),b=next.sides[who];
-      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[],returnBottom:['cards','usedOnTurn'],supplementalEnergy:['cardId','zoneGenerated','count']};
+      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[],returnBottom:['cards','usedOnTurn'],pitchBottom:['cards'],supplementalEnergy:['cardId','zoneGenerated','count']};
       if(!Object.hasOwn(allowed,kind))fail('unsupported knowledge event');
       keys(event,['audience','side','kind',...allowed[kind]],'knowledge event');
       const seen=event.cards===undefined?null:knownIds(event.cards);
@@ -432,6 +445,9 @@
           const turn=num(event.usedOnTurn);
           if(audience!=='public'||!seen||seen.length!==1||!['bw10-3','bw10-27','bw10-53'].includes(seen[0]))fail('invalid public bottom return');
           (b.bottomDeck||(b.bottomDeck=[])).push({cardId:seen[0],usedOnTurn:turn});b.deckCount++;break;}
+        case 'pitchBottom':{
+          if(audience!=='public'||!seen||seen.length!==1||(data.cardById(seen[0])?.reprintOf||seen[0])!=='swsh8-77')fail('invalid public Pitch return');
+          (b.bottomDeck||(b.bottomDeck=[])).push({cardId:seen[0]});b.deckCount++;break;}
         case 'revealTop':{
           if(!seen||seen.length>b.deckCount)fail('deck reveal count mismatch');
           const bottom=b.bottomDeck||[],start=b.deckCount-bottom.length;

@@ -5159,7 +5159,9 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Zip Up',fromHand:true});resolveKnockOut(state,null);return state;
     }
     if(matched.type==='swsh8Pitch'){
-      const [ref]=s.hand.splice(matched.handIndex,1);s.deck.push(ref);s.swsh8PitchTurn=state.turnNumber;state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Pitch a Pyukumuku',fromHand:true,cards:[ref.cardId]});effectContext(state,side,{}).drawCard(s);return state;
+      const [ref]=s.hand.splice(matched.handIndex,1);s.deck.push(ref);
+      const journal=knowledgeActions.get(state);if(journal){journal.audited=true;knowledgePublicHandRemoval(state,side,matched.handIndex,ref);const v=journal.sides[side];v.deck.push(ref);knowledgeEvent(journal,v,'pitchBottom',{cards:[ref.cardId]});}
+      s.swsh8PitchTurn=state.turnNumber;state.log.push({type:'ability',side,cardId:ref.cardId,ability:'Pitch a Pyukumuku',fromHand:true,cards:[ref.cardId]});effectContext(state,side,{}).drawCard(s);return state;
     }
     if(matched.type==='sm7FallingStar'){
       const [ref]=s.hand.splice(matched.handIndex,1),old=s.active,idx=emptyBenchSlots(s)[0];
