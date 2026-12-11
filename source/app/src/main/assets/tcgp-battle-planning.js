@@ -28,7 +28,9 @@
   function publicRef(r,uid,turn){keys(r,['uid','cardId','faceUp','ownerSide','zoneGenerated',...(turn===undefined?[]:['pl2PlayedThisTurn','attachedTurn','sm10FromHand'])],'visible card');const o={uid,cardId:card(r.cardId)};if(r.faceUp!==undefined)o.faceUp=bool(r.faceUp);if(r.ownerSide!==undefined)o.ownerSide=sideOf(r.ownerSide);if(r.zoneGenerated!==undefined)o.zoneGenerated=bool(r.zoneGenerated);if(r.pl2PlayedThisTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).trainerType!=='Supporter')fail('invalid public Supporter reference');o.pl2PlayedThisTurn=num(r.pl2PlayedThisTurn);if(o.pl2PlayedThisTurn>turn)fail('future Supporter reference');}if(r.attachedTurn!==undefined){if(turn===undefined||data.cardById(o.cardId).kind!=='trainer')fail('invalid attachment history');o.attachedTurn=num(r.attachedTurn);if(o.attachedTurn>turn)fail('future attachment history');}if(r.sm10FromHand!==undefined){if(turn===undefined||!['Tool','Pokémon Tool'].includes(data.cardById(o.cardId).trainerType)||o.attachedTurn===undefined)fail('invalid Tool history');o.sm10FromHand=bool(r.sm10FromHand);}return o;}
   // Audited public Stadiums with no external state requirements. All other
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
-  const plainStadiums=new Set(['neo1-97','neo4-100','SNAPFOUNJA-078','sv4pt5-81','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94']);
+  // Exact printed roots; no generic permission for unclassified Stadium choices.
+  const stadiumActionIds=new Set(['sv4pt5-81','neo4-100','neo3-61','neo4-99','dp1-114','bw4-90','swsh3-169','swsh7-144','swsh7-230','swsh2-169','swsh8-282','sm5-130','sv9-150','sv10-244','bwp-BW28','bwp-BW39']);
+  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76',...stadiumActionIds]);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
@@ -271,11 +273,11 @@
   // Public, finite Energy and suppression state. Keep original physical
   // counters and remap conversion endpoints, never hidden identities.
   const energySlotTurns=['aquapolisIonCoatingUntil','expeditionBasicFireUntil','sm10AbilityLockUntil'];
-  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn'];
-  const energyBattleTurns=['xy7HexManiacUntil'];
+  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn','bw4PokemonCenterUsed'];
+  const energyBattleTurns=['xy7HexManiacUntil','xy11WickedWindUntil'];
   function publicTurns(raw,out,fields,turn){
     for(const k of fields)if(raw[k]!==undefined){const t=num(raw[k]);
-      const ahead=k==='sm10AbilityLockUntil'?2:['xy7HexManiacUntil','xy9ShadowStitchUntil'].includes(k)?1:0;
+      const ahead=k==='sm10AbilityLockUntil'?2:['xy7HexManiacUntil','xy9ShadowStitchUntil','xy11WickedWindUntil'].includes(k)?1:0;
       if(t>turn+ahead)fail('invalid public Energy timer');out[k]=t;}
   }
   function publicConversions(raw,refs,who,turn,used){
@@ -826,7 +828,7 @@
     if(defender===board.sides[foe].active&&board.sides[who].swsh10GrantTurn===board.turnNumber&&types.includes('Fighting'))n+=30*board.sides[who].swsh10GrantCount;
     n=effects.outgoingAttackDamage(board,who,slot,foe,n,data.cardById);
     if(n<=0)return 0;
-    const tools=effects.activeToolsOf(board,defender,data.cardById),stadium=board.stadium?.cardId;
+    const tools=effects.activeToolsOf(board,defender,data.cardById),stadium=Number(board.xy11WickedWindUntil||0)>=board.turnNumber||effects.newMoonProtects(board,defender,data.cardById)?null:board.stadium?.cardId;
     const noWeakness=tools.some(r=>['xy5-142','xy5-164','sm3-126'].includes(r.cardId));
     if(!noWeakness&&types.includes(defender.weaknessOverride??d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))n*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))n+=Number(v.slice(1));}
     if(!['ex5-91','xy2-91','hgss3-76'].includes(stadium)&&types.includes(defender.resistanceOverride??d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))n-=Math.abs(Number(d.resistanceValue));
@@ -975,6 +977,9 @@
     if(a.type==='trainer'){
       if(a.swsh4Substitution||a.effectSelection||!c||c.kind!=='trainer')return null;
       e=c.effect;spent=1;
+    }else if(a.type==='stadiumAction'){
+      if(!stadiumActionIds.has(a.cardId)||state.stadium?.cardId!==a.cardId)return null;
+      e=c?.effect?.effect;
     }else if(a.type==='ability'){
       // Transformed/copied or injected moves may not use printed indices.
       const source=a.target==='active'?b.active:b.bench.find(p=>p.benchSlot===a.benchIndex);
@@ -1037,6 +1042,9 @@
     if(a.type==='trainer'){
       if(!c||c.kind!=='trainer'||a.swsh4Substitution||a.effectSelection||a.choiceLabel)return null;
       e=c.effect;
+    }else if(a.type==='stadiumAction'){
+      if(!stadiumActionIds.has(a.cardId)||state.stadium?.cardId!==a.cardId)return null;
+      e=c?.effect?.effect;
     }else if(a.type==='ability'){
       source=get(a.target,a.benchIndex);
       if(a.choiceLabel||!source||source.cardId!==c?.id||c.isLevelX||c.breakEvolution||source.snap99TransformCard||effects.isFossilDitto(source))return null;
@@ -1724,7 +1732,7 @@
       return projectedScore(observer,strategic);
     }
     function orderScore(a,riskAware=false){
-      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&(['ability','trainer','attach','attachSpecial','bw10DiscardAbility'].includes(a.type)||a.type==='effectChoice'&&['distributeDiscardCounters','multiTargetDamage'].includes(state.pendingChoice?.effect?.type))?menu(actor()).actions:[],orderContext);
+      const calculate=()=>tacticalOrderScore(state,actor(),a,riskAware,riskAware&&(['ability','trainer','stadiumAction','attach','attachSpecial','bw10DiscardAbility'].includes(a.type)||a.type==='effectChoice'&&['distributeDiscardCounters','multiTargetDamage'].includes(state.pendingChoice?.effect?.type))?menu(actor()).actions:[],orderContext);
       // Four-turn, narrow recovery and fifth-turn extension can rank the
       // same retained opening snapshots again. Cache only scalar menu
       // selectors, on early prefixes, with the exact same immutable memo.
@@ -2367,8 +2375,8 @@
       return JSON.stringify([['cardId',a.cardId],['discardIndex',a.discardIndex],['type',a.type]]);
     }
     if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability'].includes(a.type))return null;
-    // Only the already-audited Stadium action, with its exact public descriptor.
-    if(a.type==='stadiumAction'&&(a.cardId!=='sv4pt5-81'||Object.keys(a).some(k=>!['type','cardId'].includes(k))))return null;
+    // Only exact audited Stadium roots, never attached hidden selectors.
+    if(a.type==='stadiumAction'&&(Reflect.ownKeys(a).length!==2||Reflect.ownKeys(a).some(k=>!['type','cardId'].includes(k)||!Object.hasOwn(Object.getOwnPropertyDescriptor(a,k),'value')||!Object.getOwnPropertyDescriptor(a,k).enumerable)||!stadiumActionIds.has(a.cardId)||data.cardById(a.cardId)?.effect?.type!=='stadiumAction'))return null;
     const allowed=['type','target','benchIndex','handIndex','cardId','attackIndex','attackCardId'];
     // Mawile Wonder Bomb and Twin Grapple choose a public Basic Energy type.
     // Special Energy UID selections must not cross the live boundary.
