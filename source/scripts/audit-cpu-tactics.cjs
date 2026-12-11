@@ -41,7 +41,7 @@ function mergeCoverage(rows,tier){const r=coverageRow();for(const row of rows){r
  return {...r,attempts,plannedShare:r.battleDecisions?planned/r.battleDecisions:null,attemptSuccessShare:attempts?(planned+r.counts.forced)/attempts:null,targetTurns:target??null,targetDepthCount:target?depthAtLeast(target):null,targetDepthShare:target&&planned?depthAtLeast(target)/planned:null,fourOrFiveTurns:tier==='Expert'?depthAtLeast(4):null};
 }
 function tasks({cards=C.CLASSIC30_LOANER_DECK,energy=['Fire','Fighting'],seed=120,lower='Beginner',higher='Expert',mode='experimental',name='loaner'}={}){
- if(!C.validateDeck(cards).ok||!levels.includes(lower)||!levels.includes(higher)||!['experimental','legacy','same-tier','evaluation-ablation','breadth-ablation'].includes(mode)||!Number.isInteger(seed)||seed<1||seed>0xffffffff||mode==='same-tier'&&lower!==higher||['evaluation-ablation','breadth-ablation'].includes(mode)&&(lower!=='Expert'||higher!=='Expert'))throw Error('Invalid benchmark settings');
+ if(!C.validateDeck(cards).ok||!levels.includes(lower)||!levels.includes(higher)||!['experimental','legacy','same-tier','evaluation-ablation','breadth-ablation','tier-calibration'].includes(mode)||!Number.isInteger(seed)||seed<1||seed>0xffffffff||mode==='tier-calibration'&&levels.indexOf(lower)>=levels.indexOf(higher)||mode==='same-tier'&&lower!==higher||['evaluation-ablation','breadth-ablation'].includes(mode)&&(lower!=='Expert'||higher!=='Expert'))throw Error('Invalid benchmark settings');
  const r={selected:[...new Set(cards)].map(id=>({id,quantity:cards.filter(c=>c===id).length})),energy:[...energy],anchorId:null},pair={id:`${name}/${mode}/${lower}-${higher}`,conditions:{theme:name},competitive:r,random:r};
  return A.fixtures(pair,seed).map(fixture=>({pair,fixture,lower,higher,mode}));
 }
@@ -56,7 +56,7 @@ function play(task,opts={}){
  const maxActions=opts.maxActions??1200;if(!Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)throw Error('Invalid benchmark action cap');
  const start=process.hrtime.bigint();
  const policy={sameAction:AI.sameAction,chooseAction(state,side,_difficulty,n,legal){
-   if(!initialized){initialized=true;for(const w of sides){const tier=sideTier(w);if(mode==='legacy'||mode==='same-tier'&&w!==fixture.competitiveSide)continue;
+   if(!initialized){initialized=true;for(const w of sides){const tier=sideTier(w);if(mode==='legacy'||mode==='same-tier'&&w!==fixture.competitiveSide||mode==='tier-calibration'&&tier==='Beginner')continue;
      trackers.push(P.trackBattle(state,w));
      const seed=((fixture.seed^0x51ed270b^(w==='player'?0x12345678:0x76543210))>>>0)||1;
      sessions[w]=P.createTacticalSession(deck,seed,tier,w,mode==='evaluation-ablation'?{strategicEvaluation:w===fixture.competitiveSide,...(profile==='quick'?{offlineBenchmark:'quick'}:{})}:mode==='breadth-ablation'&&w===fixture.competitiveSide?{offlineExpertBreadth:3}:{});
