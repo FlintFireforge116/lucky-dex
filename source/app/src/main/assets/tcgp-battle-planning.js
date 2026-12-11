@@ -168,7 +168,8 @@
   const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount','lastHandEnergyAttachedTurn','lastRetreatedTurn','sm10ToolFromHandTurn','xy8HealedTurn'];
   const persistentSlotTimers=['healingBlockedUntil','sm1NoHealUntil','swsh7SparkTrapUntil','swsh7PrimevalUntil','swsh2NoHandEnergyUntil','ex5NoHandEnergyUntil','xy4NoHandEnergyUntil','gymEnergyLock'];
   const persistentSlotKeys=[...persistentSlotTimers,'retaliate','retreatRetaliation','nextAttackBonuses','stackedAttackBonuses','energyAttachStatusTrap'];
-  const slotHistoryKeys=[...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
+  const linkedAttackKeys=['swsh1Octolock','neoMeanLook','neoWebLock','neoJawClamp','neoScaryFace','neoAttackLock','neoAmnesia','neoScreech'];
+  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
   const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn','swsh10GrantTurn','swsh10GrantCount'];
@@ -243,6 +244,28 @@
       else {if(JSON.stringify(projected[k])===marker)fail('ambiguous stale Ability condition marker');out[k]=marker;}
     }return out;
   }
+  // These references are public attack aftermath, not card-zone identities.
+  // Resolve them only after both boards have detached UIDs. A departed source
+  // gets a nonmatching synthetic identity, never a lookup into a hidden zone.
+  function projectLinkedAttacks(raw,out,refs,who,turn){
+    const foe=who==='player'?'opponent':'player';
+    for(const k of linkedAttackKeys)if(Object.hasOwn(raw,k)){
+      const d=Object.getOwnPropertyDescriptor(raw,k);if(!Object.hasOwn(d,'value'))fail('invalid linked attack field');
+      const r=d.value;if(r===undefined)continue;
+      const fields=k==='swsh1Octolock'?['sourceUid','sourceSide','fromAttack']:
+        ['neoMeanLook','neoWebLock'].includes(k)?['sourceUid','side']:
+        k==='neoAttackLock'?['sourceUid']:k==='neoAmnesia'?['attackName','expiresTurn']:['sourceUid','expiresTurn'];
+      keys(r,fields,'linked attack effect');
+      for(const f of fields){const x=Object.getOwnPropertyDescriptor(r,f);if(!x||!Object.hasOwn(x,'value'))fail('invalid linked attack field');}
+      const v={};
+      if(fields.includes('sourceUid'))v.sourceUid=publicUid(refs,foe,r.sourceUid);
+      for(const f of ['sourceSide','side'])if(fields.includes(f)){if(r[f]!==foe)fail('invalid linked attack side');v[f]=foe;}
+      if(fields.includes('fromAttack')){if(r.fromAttack!==true)fail('invalid linked attack origin');v.fromAttack=true;}
+      if(fields.includes('expiresTurn')){const t=num(r.expiresTurn);if(t>turn+(k==='neoScreech'?2:1))fail('invalid linked attack timer');v.expiresTurn=t;}
+      if(fields.includes('attackName'))v.attackName=publicAttackName(r.attackName);
+      out[k]=v;
+    }
+  }
   function projectSlotHistory(raw,out,refs,turn){
     if(raw.sm10AbilityConditions!==undefined)out.sm10AbilityConditions=publicAbilityConditions(raw.sm10AbilityConditions,raw.conditions,out.conditions);
     if(raw.xy8DragonDance!==undefined)out.xy8DragonDance=bool(raw.xy8DragonDance);
@@ -254,7 +277,7 @@
     if(raw.lastDamageSource!==undefined)out.lastDamageSource=publicDamageSource(raw.lastDamageSource,refs,turn);
     if(raw.lastAttackResult!==undefined)out.lastAttackResult=publicAttackResult(raw.lastAttackResult,turn);
     if(raw.locks!==undefined)out.locks=publicLocks(raw.locks);
-    if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate','weaknessOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','resistanceOverride','typeOverride',...persistentSlotKeys].includes(k))fail('unsupported tracked attack effect');return k;});
+    if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate','weaknessOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','resistanceOverride','typeOverride',...persistentSlotKeys,...linkedAttackKeys].includes(k))fail('unsupported tracked attack effect');return k;});
   }
   let knownSupporterNames=null;
   function publicSupporterTurns(raw,turn,allowed){
@@ -432,7 +455,7 @@
     // Force Guard only consults a GX declaration during that exact turn.
     // Expired markers have no effect and cannot become current again.
     if(state.sm10GXAttack!==undefined){const r=state.sm10GXAttack;keys(r,['side','uid','turn'],'GX attack marker');const t=num(r.turn),who=sideOf(r.side);if(t>observation.turnNumber)fail('future GX attack marker');if(t===observation.turnNumber){const found=refs[who].find(x=>x.live===r.uid);if(!found||who!==viewer)fail('unsupported current GX attack reference');observation.sm10GXAttack={side:who,uid:found.public,turn:t};}}
-    for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);raw.bench.forEach((slot,i)=>projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber));}
+    for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);projectLinkedAttacks(raw.active,out.active,refs,who,observation.turnNumber);raw.bench.forEach((slot,i)=>{projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber);projectLinkedAttacks(slot,out.bench[i],refs,who,observation.turnNumber);});}
     observation.modifiers=publicModifiers(state.modifiers||[],Object.fromEntries(SIDES.map(w=>[w,refs[w].filter(r=>!r.departed)])));
     if(state.delayedEffects!==undefined)observation.delayedEffects=publicDelayed(state.delayedEffects,refs,observation.turnNumber);
     if(memory!==null)attachKnowledge(observation,memory);
@@ -805,7 +828,7 @@
     function slotValue(p,enemy,own,who){
       if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
       const total=effects.totalEnergy(available),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
-      let readiness=0,damage=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed)continue;const cost=Array.from(a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
+      let readiness=0,damage=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed||strategic&&linkedAttackLocked(publicBoard,p,a))continue;const cost=Array.from(strategic?linkedCost(publicBoard,who,p,a):a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
         if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,strategic?publicAttackDamage(publicBoard,who,p,a,available):Number(a.damage)||0);}}
       if(p.conditions.confusion)damage*=0.5;
       return {hp,energy:total,readiness,damage,setup:p.stack.length-1};
@@ -877,11 +900,16 @@
   // Risk-aware Energy allocation can use the same audited deterministic
   // public damage model as attack scoring. Keep the old printed estimate for
   // baseline ordering and unknown/compound effects; this is not a legal menu.
+  // Use shared cost calculation for Octolock, retaining previous printed-cost
+  // heuristics elsewhere. Legacy attack locks have distinct expiry semantics.
+  function linkedCost(board,who,slot,attack){return slot.swsh1Octolock?core.attackCost(board,who,attack,slot):attack.cost||'';}
+  function linkedAttackLocked(board,slot,attack){return !!(slot.neoAttackLock||slot.neoScaryFace&&board.turnNumber<=slot.neoScaryFace.expiresTurn||slot.neoAmnesia&&board.turnNumber<=slot.neoAmnesia.expiresTurn&&slot.neoAmnesia.attackName===attack.name);}
   function printedAttackPotential(board,who,slot,dynamicDamage=false){
     if(!slot)return 0;
     const available=core.effectiveEnergy(board,who,slot);let best=0;
     for(const a of data.cardById(slot.cardId)?.attacks||[]){
-      const cost=Array.from(a.cost||'');if(cost.some(c=>!energyCode[c]))continue;
+      if(linkedAttackLocked(board,slot,a))continue;
+      const cost=Array.from(linkedCost(board,who,slot,a));if(cost.some(c=>!energyCode[c]))continue;
       if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||''))continue;
       const missing=missingEnergy(available,cost.join(''));
       const printed=Math.max(0,Number(a.damage)||0);
@@ -909,6 +937,7 @@
     if(!noWeakness&&types.includes(defender.weaknessOverride??d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))n*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))n+=Number(v.slice(1));}
     if(!['ex5-91','xy2-91','hgss3-76'].includes(stadium)&&types.includes(defender.resistanceOverride??d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))n-=Math.abs(Number(d.resistanceValue));
     if(n<=0)return 0;
+    if(defender.neoScreech&&board.turnNumber<=defender.neoScreech.expiresTurn)n+=20;
     const reduced=Math.max(0,n-effects.modifierAmount(board,foe,defender,'damageReduction',data.cardById,slot));
     const g=defender.attackGuard;
     if(g&&board.turnNumber<=g.expiresTurn&&['preventDamage','preventAll','preventEx',undefined].includes(g.kind)&&!g.attackerFilter&&!g.attackerStatus&&
@@ -933,6 +962,7 @@
       !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length&&
       !(slot.nextAttackBonuses||[]).some(b=>b.turn>=board.turnNumber&&(b.attackName===attack.name||b.attackName==='*'))&&
       !activePublicRetaliation(board,who,slot,defender,1)&&
+      !(defender.neoScreech&&board.turnNumber<=defender.neoScreech.expiresTurn)&&
       !(board.sides[who].swsh10GrantTurn===board.turnNumber&&effects.effectiveTypes(board,who,slot,data.cardById).includes('Fighting'));
   }
   function directPublicDamage(board,who,slot,defender,profile){
@@ -941,8 +971,8 @@
     if((c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return 0;
     const available=core.effectiveEnergy(board,who,slot);let best=0;
     for(const a of c.attacks||[]){
-      if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||'')||effects.isLocked(board,slot,'attack',a.name))continue;
-      const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
+      if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||'')||effects.isLocked(board,slot,'attack',a.name)||linkedAttackLocked(board,slot,a))continue;
+      const cost=Array.from(linkedCost(board,who,slot,a));if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
       const damage=publicMatchupDamage(board,who,slot,defender,a,available)||0;
       best=Math.max(best,damage);
       if(profile&&damage>profile.repeatable&&repeatablePublicAttack(board,who,slot,defender,a))profile.repeatable=damage;
@@ -958,9 +988,9 @@
     const c=data.cardById(slot.cardId);if(!c||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return false;
     const pool=core.effectiveEnergy(board,who,slot),basic=slot.energy||{};
     if(TYPES.some(t=>Number(pool[t]||0)!==Number(basic[t]||0))||Object.keys(pool).some(k=>!TYPES.includes(k))||SIDES.some(w=>(board.sides[w].neoEnergyConversions||[]).some(r=>r.targetUid===slot.uid)))return false;
-    const candidates=(c.attacks||[]).filter(a=>!a.effect&&!a.gxAttack&&!a.vstarPower&&!/\bGX\b/i.test(a.name||'')&&Number(a.damage)>0&&!effects.isLocked(board,slot,'attack',a.name)&&Array.from(a.cost||'').every(x=>energyCode[x])&&missingEnergy(pool,a.cost||'')===1);
+    const candidates=(c.attacks||[]).filter(a=>!a.effect&&!a.gxAttack&&!a.vstarPower&&!/\bGX\b/i.test(a.name||'')&&Number(a.damage)>0&&!effects.isLocked(board,slot,'attack',a.name)&&!linkedAttackLocked(board,slot,a)&&Array.from(linkedCost(board,who,slot,a)).every(x=>energyCode[x])&&missingEnergy(pool,linkedCost(board,who,slot,a))===1);
     for(const a of candidates){
-      const counts={};for(const x of a.cost||'')if(x!=='C')counts[energyCode[x]]=(counts[energyCode[x]]||0)+1;
+      const counts={};for(const x of linkedCost(board,who,slot,a))if(x!=='C')counts[energyCode[x]]=(counts[energyCode[x]]||0)+1;
       const deficits=Object.keys(counts).filter(t=>counts[t]>Number(pool[t]||0));
       if(deficits.length>1)continue;
       // One representative Basic for a purely Colorless shortfall; do not
@@ -969,7 +999,7 @@
       if(type==='Colorless')continue;
       const preview={...slot,energy:{...basic,[type]:Number(basic[type]||0)+1}},side={...board.sides[who],active:preview};
       const after={...board,sides:{...board.sides,[who]:side}},available=core.effectiveEnergy(after,who,preview);
-      if(effects.canPayCost(available,a.cost||'')&&(publicMatchupDamage(after,who,preview,defender,a,available)||0)>=hp)return true;
+      if(effects.canPayCost(available,linkedCost(after,who,preview,a))&&(publicMatchupDamage(after,who,preview,defender,a,available)||0)>=hp)return true;
     }
     return false;
   }
