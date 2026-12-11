@@ -3267,7 +3267,8 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics'],'tactical session options');
+    if(options.offlineAdvancedTactics!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedTactics!==true||Object.keys(options).length!==1))fail('invalid offline Advanced tactics');
     if(options.offlineExpertBreadth!==undefined&&(difficulty!=='Expert'||options.offlineExpertBreadth!==3||options.offlineBenchmark!==undefined))fail('invalid offline Expert breadth');
     if(options.offlineBenchmark!==undefined&&(options.offlineBenchmark!=='quick'||difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid offline benchmark profile');
     if(options.strategicEvaluation!==undefined&&(difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid strategic evaluation override');
@@ -3280,6 +3281,9 @@
     if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
     // Explicit offline A/B experiment: widen only the beam, with all existing budgets intact.
     if(options.offlineExpertBreadth!==undefined)config.beamWidth=options.offlineExpertBreadth;
+    // Offline Advanced candidate: tactical action ordering only; retain the
+    // existing board evaluation, horizon, budgets and fallback.
+    if(options.offlineAdvancedTactics===true){config.prioritizeActions=true;config.riskAware=true;}
     // Reduced-work ablation only: not representative of the default live Expert.
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
