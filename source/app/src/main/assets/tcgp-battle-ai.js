@@ -762,6 +762,67 @@
     const remaining=position.format==='classic'?position.sides[side].prizes.length:Math.max(1,Number(position.rules?.winPoints||position.rules?.pointsToWin||3)-Number(position.sides[side].points||0));
     return next.winner===side||(!enemy.active&&!enemy.bench.some(Boolean))||awarded>0&&awarded>=remaining?1000:awarded;
   }
+  // Expert fallback: only admit ordinary direct attacks whose damage does
+  // not require a hidden card or an unresolved target selection. A public
+  // masked engine transition must demonstrate the finish, not a printed
+  // Prize-value estimate (extra Prize requirements and retaliation matter).
+  function visibleFinishAttack(position,side,a,next){
+    if(a.type!=='attack'||a.sourceUid)return false;
+    const active=position.sides[side].active,c=data.cardById(active?.cardId),attack=c?.attacks?.[a.attackIndex],e=attack?.effect;
+    if(!attack||active.snap99TransformCard||effects.isFossilDitto(active)||(a.attackCardId||a.cardId)!==active.cardId||
+       (e&&!(e.type==='energyDamage'&&e.source==='self'&&e.all===true)))return false;
+    if(!next)return false;
+    const log=(next.log||[]).slice(position.log.length);
+    if(!log.some(x=>x.type==='ko'&&x.side===foeOf(side))||log.some(x=>x.type==='coin'||x.type==='ko'&&x.side===side))return false;
+    const rng={rngState:position.rngState};
+    for(const x of log)if(x.type==='prize'&&x.side==='opponent')core.random(rng);
+    if(rng.rngState!==next.rngState)return false;
+    if(next.phase==='finished')return next.winner===side;
+    if(next.phase!=='effectChoice'||next.pendingChoice?.special!=='chooseClassicPrize'||next.choiceSide!==side)return false;
+    if(pendingPrizeWinner(next)===side)return true;
+    // The player-side manual Prize menu may precede board-elimination
+    // victory. An opposing claim or simultaneous loss is not a proof.
+    return slots(next.sides[side]).length>0&&!slots(next.sides[foeOf(side)]).length&&
+      !(next.pendingPrizeClaims||[]).some(x=>x.side===foeOf(side)&&x.remaining>0);
+  }
+  function visibleFinishSetup(a){
+    if(a.type==='attach'||a.type==='attachSpecial')return true;
+    if(a.type!=='trainer'||a.effectSelection||a.swsh4Substitution)return false;
+    const c=data.cardById(a.cardId),e=c?.effect;
+    return c?.name==='PlusPower'&&e?.type==='modifier'&&e.stat==='postWeaknessAttackDamage'&&e.amount===10&&a.target==='active'||
+      ['Gust of Wind','Switch'].includes(c?.name)&&e?.type==='switch'&&e.side===(c.name==='Switch'?'self':'opponent')&&Object.keys(e).every(k=>['type','side'].includes(k));
+  }
+  // A small breadth-first proof of a finish (at most two setup actions).
+  // No new speculative world, hidden draw, or unbounded follow-up search.
+  function expertVisibleFinish(position,side,ranked){
+    if(position.format!=='classic'||position.phase!=='battle'||position.activeSide!==side)return null;
+    const b=position.sides[side],foe=position.sides[foeOf(side)];
+    if(b.prizes.length>3&&foe.bench.length)return null;
+    for(const r of ranked)if(visibleFinishAttack(position,side,r.action,r.next))return r.action;
+    // Only explore Trainer combinations near match point or a possible
+    // board wipe. A failed proof falls through to the existing policy.
+    if(b.prizes.length>2&&foe.bench.length)return null;
+    const ready=(from,to)=>deterministicStep(from,to)&&to.phase==='battle'&&to.activeSide===side&&to.turnNumber===from.turnNumber;
+    const roots=ranked.filter(r=>visibleFinishSetup(r.action)&&ready(position,r.next)).slice(0,12);
+    let work=0;const limit=36;
+    function finishAt(s){
+      for(const a of core.legalActions(s,side))if(a.type==='attack'){
+        if(work>=limit)return false;work++;
+        if(visibleFinishAttack(s,side,a,evaluate(s,a,side,3).next))return true;
+      }
+      return false;
+    }
+    for(const r of roots)if(finishAt(r.next))return r.action;
+    for(const r of roots){
+      if(work>=limit)break;
+      for(const a of core.legalActions(r.next,side).filter(visibleFinishSetup)){
+        if(work>=limit)break;work++;
+        const n=evaluate(r.next,a,side,3).next;
+        if(ready(r.next,n)&&finishAt(n))return r.action;
+      }
+    }
+    return null;
+  }
   function preserveClassicKnockout(state,side,legal,selected,position,level){
     if(state.format!=='classic'||state.phase!=='battle'||selected.type!=='evolve'||selected.target!=='active')return null;
     const c=data.cardById(selected.cardId);
@@ -1902,6 +1963,12 @@
       return pocketSequenceSelection(state,side,legal,selected,null,level);
     }
     const position=publicPosition(state,side),ranked=legal.map(action=>evaluate(position,action,side,level));
+    // Once the advanced planner has handed control back, a demonstrated
+    // match finish must outrank unrelated setup, including free attachments.
+    if(level===3&&state.format==='classic'){
+      const win=expertVisibleFinish(position,side,ranked);
+      if(win)return win;
+    }
     // Prize selection may leave a lethal attack in effectChoice rather than
     // finished. Never let the setup bonus outrank a projected opposing KO.
     if(ranked.some(c=>c.action.type==='attack'&&c.next?.log?.slice(position.log.length).some(e=>e.type==='ko'&&e.side===foeOf(side)))){
