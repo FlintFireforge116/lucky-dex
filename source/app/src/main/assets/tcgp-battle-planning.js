@@ -3353,5 +3353,12 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,legacyAccelerationChoiceOrder,legacyAccelerationRootPriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  // Shared opt-in profile for the Classic Test Lab and its offline league.
+  // A null Beginner session deliberately selects the normal direct legal policy.
+  function createCalibratedTacticalSession(ownDeck,seed,difficulty,viewer='opponent'){
+    sideOf(viewer);
+    if(difficulty==='Beginner')return null;
+    return createTacticalSession(ownDeck,seed,difficulty,viewer,difficulty==='Intermediate'?{offlineIntermediateOwnTurn:true}:{});
+  }
+  return Object.freeze({createCalibratedTacticalSession,handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,legacyAccelerationChoiceOrder,legacyAccelerationRootPriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
