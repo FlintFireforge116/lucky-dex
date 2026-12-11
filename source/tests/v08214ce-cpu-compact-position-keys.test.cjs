@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),Module=require('node:module'),path=require('node:path');
 const A='../app/src/main/assets/',core=require(A+'tcgp-battle-core'),P=require(A+'tcgp-battle-planning'),M=require('../scripts/benchmark-cpu-archetypes.cjs');
 // Test-only access to private equality helper, without exporting synthetic keys in production.
-function helper(){const f=require.resolve(A+'tcgp-battle-planning'),m=new Module(f,module);m.filename=f;m.paths=Module._nodeModulePaths(path.dirname(f));const src=fs.readFileSync(f,'utf8');assert.ok(src.includes('function compactPositionKey()'));m._compile(src.replace('return Object.freeze({createWorkerSearch,','return Object.freeze({compactPositionKey,createWorkerSearch,'),f);return m.exports.compactPositionKey;}
+function helper(){const f=require.resolve(A+'tcgp-battle-planning'),m=new Module(f,module);m.filename=f;m.paths=Module._nodeModulePaths(path.dirname(f));const src=fs.readFileSync(f,'utf8');assert.ok(src.includes('function compactPositionKey()'));const exportAnchor=/return Object\.freeze\(\{(?=[^}\n]*\bcreateWorkerSearch,)/g;assert.equal([...src.matchAll(exportAnchor)].length,1,'expected exactly one planner export object');m._compile(src.replace(exportAnchor,'return Object.freeze({compactPositionKey,'),f);assert.equal(typeof m.exports.compactPositionKey,'function','test-only helper injection failed');return m.exports.compactPositionKey;}
 const world=(s,done=false)=>({done,sim:{positionKey:()=>JSON.stringify(s)}});
 const original=ws=>'['+ws.map(w=>'['+JSON.stringify(w.done)+','+w.sim.positionKey()+']').join(',')+']';
 test('ordered world tuple equality preserves RNG, pending choices, done bits and full serialization',()=>{
