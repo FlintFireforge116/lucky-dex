@@ -244,7 +244,7 @@
   // Public, finite Energy and suppression state. Keep original physical
   // counters and remap conversion endpoints, never hidden identities.
   const energySlotTurns=['aquapolisIonCoatingUntil','expeditionBasicFireUntil','sm10AbilityLockUntil'];
-  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil'];
+  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn'];
   const energyBattleTurns=['xy7HexManiacUntil'];
   function publicTurns(raw,out,fields,turn){
     for(const k of fields)if(raw[k]!==undefined){const t=num(raw[k]);
@@ -2208,8 +2208,8 @@
   // an exact ordinal and printed identity for audited discard abilities.
   // Prehistoric Call moves a used identity into the unknown deck and is not
   // yet a supported root. Propagation moves it into the observer's own hand.
-  function auditedDiscardCard(id,type){return typeof id==='string'&&(type==='bw10DiscardAbility'?['bw9-4','bw10-102'].includes(id):type==='abilityDiscard'&&(id==='swsh9-37'||discardLedgerKeys.some(k=>k!=='bw10DiscardAbilityUsed'&&discardFamilies[k](id))));}
-  const discardRootType=t=>t==='abilityDiscard'||t==='bw10DiscardAbility';
+  function auditedDiscardCard(id,type){return typeof id==='string'&&(type==='swsh10GrantRecover'?['swsh10-144','swsh10-185','swsh10-203'].includes(data.cardById(id)?.reprintOf||id)&&data.cardById(id)?.battleEnabled===true:type==='bw10DiscardAbility'?['bw9-4','bw10-102'].includes(id):type==='abilityDiscard'&&(id==='swsh9-37'||discardLedgerKeys.some(k=>k!=='bw10DiscardAbilityUsed'&&discardFamilies[k](id))));}
+  const discardRootType=t=>t==='abilityDiscard'||t==='bw10DiscardAbility'||t==='swsh10GrantRecover';
   function publicDiscardRoot(a,board,viewer){
     if(!discardRootType(a?.type)||!auditedDiscardCard(a.cardId,a.type)||!SIDES.includes(viewer)||typeof a.sourceUid!=='string'||Object.keys(a).some(k=>!['type','cardId','sourceUid'].includes(k)))return null;
     const refs=board?.sides?.[viewer]?.discard;if(!Array.isArray(refs))return null;
@@ -2217,8 +2217,27 @@
     if(indices.length!==1||refs[indices[0]].cardId!==a.cardId)return null;
     return {type:a.type,cardId:a.cardId,discardIndex:indices[0]};
   }
-  function publicLiveRoot(a,board,viewer){return publicEnergyRoot(a,board,viewer)||publicDiscardRoot(a,board,viewer);}
+  // Hand roots expose only the observer's own hand ordinal and printed card.
+  // Source UIDs never cross the worker boundary, even for a revealed card.
+  const handRootTypes=['bw7Busybody','swsh8Pitch','sm7FallingStar','sm11ElectricSwamp','sm8HandAbility'];
+  const uidHandRoot=t=>t==='sm11ElectricSwamp'||t==='sm8HandAbility';
+  function auditedHandRoot(a){
+    if(!a||!handRootTypes.includes(a.type)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0)return false;
+    const ids={bw7Busybody:'bw7-126',swsh8Pitch:'swsh8-77',sm7FallingStar:'sm7-83',sm11ElectricSwamp:'sm11-66',sm8HandAbility:'sm8-165'};
+    const id=a.type==='swsh8Pitch'?(data.cardById(a.cardId)?.reprintOf||a.cardId):a.cardId;
+    if(id!==ids[a.type]||!data.cardById(a.cardId)?.battleEnabled)return false;
+    const target=a.type==='sm7FallingStar';
+    return (target?a.target==='active':a.target===undefined)&&Object.keys(a).length===(target?4:3)&&Object.keys(a).every(k=>['type','cardId','handIndex',...(target?['target']:[])].includes(k));
+  }
+  function publicHandRoot(a,board,viewer){
+    if(!uidHandRoot(a?.type)||!SIDES.includes(viewer)||typeof a.sourceUid!=='string')return null;
+    const {sourceUid,...root}=a;if(!auditedHandRoot(root))return null;
+    const hand=board?.sides?.[viewer]?.hand;if(!Array.isArray(hand)||hand[a.handIndex]?.cardId!==a.cardId||hand[a.handIndex]?.uid!==sourceUid||hand.filter(r=>r.uid===sourceUid).length!==1)return null;
+    return root;
+  }
+  function publicLiveRoot(a,board,viewer){return publicEnergyRoot(a,board,viewer)||publicDiscardRoot(a,board,viewer)||publicHandRoot(a,board,viewer);}
   function shadowActionKey(a){
+    if(handRootTypes.includes(a?.type))return auditedHandRoot(a)?JSON.stringify(Object.keys(a).sort().map(k=>[k,a[k]])):null;
     if(discardRootType(a?.type)){
       if(!auditedDiscardCard(a.cardId,a.type)||!Number.isSafeInteger(a.discardIndex)||a.discardIndex<0||Object.keys(a).length!==3||Object.keys(a).some(k=>!['type','cardId','discardIndex'].includes(k)))return null;
       return JSON.stringify([['cardId',a.cardId],['discardIndex',a.discardIndex],['type',a.type]]);
@@ -2311,7 +2330,7 @@
     const issuedRoot=mappedEnergyRoots.get(action);
     if(issuedRoot){
       const b=issuedRoot.state;
-      if(b.turnNumber!==issuedRoot.turn||b.log?.length!==issuedRoot.logLength||b.phase!=='battle'||b.activeSide!==issuedRoot.viewer||shadowActionKey(publicLiveRoot(action,b,issuedRoot.viewer))!==shadowActionKey(issuedRoot.root))return null;
+      if(b.turnNumber!==issuedRoot.turn||b.log?.length!==issuedRoot.logLength||b.phase!=='battle'||b.activeSide!==issuedRoot.viewer||shadowActionKey(publicLiveRoot(action,b,issuedRoot.viewer)||action)!==shadowActionKey(issuedRoot.root))return null;
       return mapLiveRoot(issuedRoot.root,legal,b,issuedRoot.viewer);
     }
     const key=shadowActionKey(action);if(!key)return null;
@@ -2329,6 +2348,12 @@
       if(matches.length!==1)return null;
       const chosen=matches[0];mappedEnergyRoots.set(chosen,{state,viewer,turn:state.turnNumber,logLength:state.log?.length,root:freeze({...action})});return chosen;
     }
+    if(handRootTypes.includes(action.type)){
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||state.sides[viewer]?.hand?.[action.handIndex]?.cardId!==action.cardId)return null;
+      const matches=legal.filter(a=>shadowActionKey(uidHandRoot(action.type)?publicHandRoot(a,state,viewer):a)===key);
+      if(matches.length!==1)return null;
+      const chosen=matches[0];mappedEnergyRoots.set(chosen,{state,viewer,turn:state.turnNumber,logLength:state.log?.length,root:freeze({...action})});return chosen;
+    }
     const matches=legal.filter(a=>shadowActionKey(a)===key);
     return matches.length===1?matches[0]:null;
   }
@@ -2338,7 +2363,7 @@
     ['unsupported physical card provenance','physical-provenance'],['unsupported Pokémon stack','pokemon-stack'],['unsupported physical counts','physical-counts'],['ineligible evidence','ineligible-evidence'],['no public hypothesis could be constructed','no-legal-public-prior'],['own deck hypothesis contradicts observed cards or zone counts','own-list-contradiction'],['no opponent hypothesis matches observation','opponent-list-contradiction'],['invalid Classic candidate deck','invalid-candidate'],['invalid hypothesis Energy types','energy-types']
   ].map(([message,label])=>['Planning sandbox: '+message,label]));
   function countHypothesisFailure(stats,reason,error){if(reason!=='unsupported-hypothesis')return;const label=hypothesisFailureCategories.get(error?.message)||'other';stats.hypothesisFailures[label]=(stats.hypothesisFailures[label]||0)+1;}
-  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard','bw10DiscardAbility'].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
+  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard','bw10DiscardAbility','swsh10GrantRecover',...handRootTypes].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
   function createBeginnerSession(ownDeck,seed,viewer='opponent'){
     sideOf(viewer);
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
@@ -2358,7 +2383,7 @@
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
         const priors=publicHypotheses(o,next,2),worlds=samplePlanningWorlds(o,{ownDeck:deck,opponentHypotheses:priors},next,2);
         reason='search-error';const r=planUncertainCurrentTurn(o,worlds,{maxNodes:64,beamWidth:3,maxActions:5});stats.expanded+=r.stats.expanded;
-        const chosen=mapLiveRoot(publicDiscardRoot(r.best?.action,o,viewer)||r.best?.action,legal,state,viewer);
+        const chosen=mapLiveRoot(publicLiveRoot(r.best?.action,o,viewer)||r.best?.action,legal,state,viewer);
         if(chosen){stats.selected++;const depth=r.best?.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;return chosen;}
         reason=r.best?'unmapped':r.status;if(r.best)countUnmapped(stats,r.best.action);
       }catch(error){countHypothesisFailure(stats,reason,error);/* Fail closed; no speculative identities or raw errors. */}
@@ -2472,7 +2497,7 @@
         if(!key)continue;
         const equivalentCopy=a.cardId&&['attachSpecial','bench','evolve','trainer'].includes(a.type);
         roots.add(equivalentCopy?JSON.stringify(JSON.parse(key).filter(([k])=>k!=='handIndex')):key);
-        if(['attack','retreat','evolve','trainer','ability','stadiumAction','abilityDiscard','bw10DiscardAbility'].includes(a.type))tactical=true;
+        if(['attack','retreat','evolve','trainer','ability','stadiumAction','abilityDiscard','bw10DiscardAbility','swsh10GrantRecover',...handRootTypes].includes(a.type))tactical=true;
         if(tactical&&roots.size>=2)return true;
       }
     }catch(_){/* Unsupported menu or board: do not unlock extra speculation. */}
@@ -2511,7 +2536,7 @@
       try{
         const o=trackedObservation(state,viewer);
         // A single classified live legal action needs no speculative search.
-        if(expert&&legal.length===1&&shadowActionKey(legal[0])){stats.selected++;stats.forced++;stats.depthCounts[0]=(stats.depthCounts[0]||0)+1;return legal[0];}
+        if(expert&&legal.length===1&&shadowActionKey(legal[0])&&!handRootTypes.includes(legal[0].type)){stats.selected++;stats.forced++;stats.depthCounts[0]=(stats.depthCounts[0]||0)+1;return legal[0];}
         reason='unsupported-hypothesis';
         const next=((seed^Math.imul(o.turnNumber,0x9e3779b1)^Math.imul(attempts,0x85ebca6b))>>>0)||1;
         // Keep the original first three allocations exactly as before. A
