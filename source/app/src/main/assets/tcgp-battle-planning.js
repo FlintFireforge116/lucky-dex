@@ -761,10 +761,12 @@
     if(completed.includes(true)&&completed.includes(false))multipartPriorSets.set(result,[result.filter((_,i)=>completed[i]),result.filter((_,i)=>!completed[i])]);
     return freeze(result);
   }
-  // First shared static evaluator. Public board only; printed-cost readiness
+  // First shared static evaluator. Public board plus an optional observer-only
+  // hand adjustment for Expert; printed-cost readiness
   // is an estimate, not legalActions. No simulated opponent replies here.
   function evaluatePosition(o,strategic=false){
-    if(!issued.has(o))fail('requires an issued observation');return scorePublicPosition(o,bool(strategic));
+    if(!issued.has(o))fail('requires an issued observation');const useStrategy=bool(strategic),board=energyBoard(o),score=scorePublicPosition(o,useStrategy,board);
+    return useStrategy?withObserverHandQuality(score,o.viewer,o.viewer,board,o.sides[o.viewer].hand,o.sides[o.viewer].deckCount):score;
   }
   // This board contains only public resources. In particular, even a synthetic
   // opponent's sampled hand and future deck order cannot influence this estimate.
@@ -1030,6 +1032,68 @@
       add(o.viewer,a,enemySide);add(enemySide,b,o.viewer);
     }
     const own=a.base,enemy=b.base,total=x=>Object.values(x).reduce((a,n)=>a+n,0);return freeze({score:total(own)-total(enemy),own,enemy,approximate:true});
+  }
+  // Bounded adjustment to the existing hand-count score. This is exclusively
+  // the observer's own known hand (or its hypothetical future hand after a
+  // simulated draw). Never use the opponent's sampled or live hand identities.
+  // Group by compatible predecessor so multiple prints cannot claim the same
+  // evolution slot. A missing intermediary is still a possible future draw.
+  function observerHandQuality(board,who,hand,deckCount){
+    if(!hand.length)return 0;
+    const b=board.sides[who],field=lineSlots(b),fieldCards=field.map(p=>data.cardById(p.cardId)),held=hand.map(r=>data.cardById(r.cardId)),available=[...fieldCards,...held];
+    const lines=new Map(),items=new Map();let value=0;
+    for(const c of held){
+      if(!c?.battleEnabled)continue;
+      if(ordinaryLine(c)&&c.stage!=='Basic'){
+        const key=c.stage+'|'+c.evolvesFrom;
+        if(!lines.has(key))lines.set(key,[]);lines.get(key).push(c);
+      }else if(c.kind==='trainer'&&c.trainerType==='Item'&&c.effect){
+        const e=c.effect,only=ks=>Object.keys(e).every(k=>ks.includes(k));
+        const draw=e.type==='draw'&&only(['type','side','amount'])&&(!e.side||e.side==='self')&&Number.isInteger(e.amount)&&e.amount>0;
+        const heal=e.type==='heal'&&e.target==='selfPokemon'&&only(['type','target','amount'])&&Number.isInteger(e.amount)&&e.amount>0;
+        if(draw||heal){const key=c.name+'|'+e.type+'|'+e.amount;if(!items.has(key))items.set(key,{e,n:0});items.get(key).n++;}
+      }
+    }
+    for(const cards of lines.values()){
+      const c=cards[0];let capacity=available.filter(x=>nextInLine(x,c)).length;
+      if(c.stage==='Stage 2'){
+        const heldMiddle=held.filter(x=>nextInLine(x,c));
+        // A held Stage 1 needs its own Basic recipient; do not treat a pile
+        // of stranded intermediates as multiple established Stage 1 slots.
+        const basics=available.filter(x=>heldMiddle.some(y=>nextInLine(x,y))).length;
+        capacity=fieldCards.filter(x=>nextInLine(x,c)).length+Math.min(heldMiddle.length,basics);
+      }
+      const covered=Math.min(cards.length,capacity);
+      if(covered){value+=covered*0.25-(cards.length-covered);continue;}
+      // Same-set catalogue route only, never an assumption about deck contents.
+      const bridge=c.stage==='Stage 2'&&available.some(x=>ordinaryLine(x)&&x.stage==='Basic'&&investmentEvolutions(x).some(y=>cards.some(z=>y.stage==='Stage 2'&&y.name===z.name&&y.evolvesFrom===z.evolvesFrom)));
+      value-=cards.length*(bridge?0.5:1.25);
+    }
+    if(items.size){
+      const locked=core.classicItemPlayLocked(board,who);
+      for(const {e,n} of items.values()){
+        if(locked){value-=0.5*n;continue;}
+        if(e.type==='draw'){
+          // Count cards available, not their order or identities. Keep live
+          // refills neutral to avoid discouraging spending a useful draw Item.
+          value-=deckCount===0?n:0.5*Math.max(0,n-Math.ceil(deckCount/e.amount));
+        }else{
+          const damage=field.filter(p=>!effects.healingIsBlocked(board,p,data.cardById)).reduce((sum,p)=>sum+Math.max(0,p.damage||0),0);
+          // No damage or blocked healing is only a soft discount: it may be
+          // useful after an opposing attack. Do not value unknown effects.
+          value-=damage===0?0.75*n:0.5*Math.max(0,n-Math.ceil(damage/e.amount));
+        }
+      }
+    }
+    return Math.max(-6,Math.min(2,value));
+  }
+  function withObserverHandQuality(base,viewer,observer,board,hand,deckCount){
+    const quality=observerHandQuality(board,observer,hand,deckCount);
+    // Preserve the exact public score/cache and opposite-view antisymmetry.
+    // Do not expose hand identities in diagnostics or shared cache keys.
+    if(!quality)return base;
+    const own=viewer===observer;
+    return freeze({...base,score:base.score+(own?quality:-quality),own:{...base.own,...(own?{handQuality:quality}:{})},enemy:{...base.enemy,...(own?{}:{handQuality:quality})}});
   }
   // A session owns its state; actions are selected by index from its own legal list.
   // No callbacks to live UI, reward system or existing CPU. Diagnostics remain
@@ -2144,6 +2208,10 @@
         if(scoreCache.size>=512)scoreCache.delete(scoreCache.keys().next().value);
         scoreCache.set(signature,score);
       }
+      // The shared cache is public-only. Hand-sensitive scores are memoized
+      // solely on this exact synthetic snapshot and fixed observer. In
+      // particular a requested reverse perspective never reads that side's hand.
+      if(strategic)score=withObserverHandQuality(score,viewer,observer,board,state.sides[observer].hand,state.sides[observer].deck.length);
       scores.set(key,score);return score;
     }
     // A KO may finish our attack but await the opponent's mandatory promotion
