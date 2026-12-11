@@ -1163,6 +1163,13 @@
       const ranked=legal.map(a=>({a,value:planning.transferChargeChoicePriority(state,side,a)}));
       if(ranked.length&&ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value||x.value===best.value&&x.a.choiceSkip?x:best).a;
     }
+    // Older one-unit Bench acceleration (e.g. Dynamotor) has an optional
+    // source stage followed by a recipient. Keep the live menu consistent
+    // with Expert's search; other descriptors fall through unchanged.
+    if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sm12DiscardAttach'&&typeof planning?.legacyAccelerationChoiceOrder==='function'){
+      const ranked=legal.map(a=>({a,value:planning.legacyAccelerationChoiceOrder(state,side,a)}));
+      if(ranked.length&&ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value||x.value===best.value&&x.a.choiceSkip?x:best).a;
+    }
     if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function'){
       const ranked=legal.map(a=>({a,value:planning.psychicEmbracePriority(state,side,a)}));
       if(ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value?x:best).a;

@@ -1375,6 +1375,20 @@
 
       }
     }
+    // Classic Lillie's Determination: shuffle rather than discard; the
+    // opening five-Prize bonus is public. Preserve playable evolutions
+    // before a reset, and do not promote recycling a healthy large hand.
+    if(spent&&state.format==='classic'&&['me1-119','me1-169','me1-184','me2pt5-192'].includes(c.id)&&e?.type==='sequence'&&e.effects?.length===2){
+      const [shuffle,bonus]=e.effects;
+      if(shuffle.type==='handShuffle'&&shuffle.side==='self'&&shuffle.draw===6&&bonus.type==='draw'&&bonus.amount===2&&bonus.optionalCondition===true&&bonus.condition?.type==='sm6OwnPrizes'&&bonus.condition.values?.length===1&&bonus.condition.values[0]===5){
+        const held=Math.max(0,b.hand.length-1),pool=b.deck.length+held;
+        const draw=Math.min(b.handLimit??8,pool,b.prizes.length===5?8:6);
+        if(legal.some(x=>x.type==='evolve'&&(()=>{const slot=x.target==='active'?b.active:b.bench.find(p=>p.benchSlot===x.benchIndex);return (evolutionOrder(state,actor,x,slot)??0)>=45;})()))return 9;
+        if(draw<=held)return 12;
+        if(held<=2&&draw-held>=3)return 70+Math.min(24,(draw-held)*4);
+        return 35+Math.min(24,(draw-held)*4);
+      }
+    }
     if(!e||!['draw','drawToHandSize'].includes(e.type))return null;
     const allowed=e.type==='draw'?['type','side','amount','fromBottom']:['type','size','fieldFilter'];
     if(Object.keys(e).some(k=>!allowed.includes(k)))return null;
@@ -1561,9 +1575,9 @@
     const target=a.choiceTarget==='active'?b.active:a.choiceTarget==='bench'?b.bench.find(p=>p.benchSlot===a.choiceBenchIndex):null;
     return target&&target.cardId===a.choiceCardId&&q.allowedUids?.includes(target.uid)?value(target):null;
   }
-  function legacyAccelerationChoiceOrder(state,actor,a,orderContext){
+  function legacyAccelerationChoiceOrder(state,actor,a,orderContext=()=>attachmentOrderContext(state)){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor];
-    if(state.phase!=='effectChoice'||q?.side!==actor||q.originSide!==actor||q.resume!=='ability'||q.isAttack||q.trainerRef||
+    if(state.format!=='classic'||state.phase!=='effectChoice'||state.choiceSide!==actor||a?.type!=='effectChoice'||q?.side!==actor||q.originSide!==actor||q.resume!=='ability'||q.isAttack||q.trainerRef||
       e?.type!=='sm7Rule'||e.rule!=='sm12DiscardAttach'||e.left!==1||e.benchOnly!==true||!TYPES.includes(e.energyType))return null;
     const source=[b.active,...b.bench].find(p=>p?.uid===q.sourceUid);
     if(!source||effects.isFossilDitto(source)||source.snap99TransformCard||!resourceEngineAbilities(data.cardById(source.cardId)).some(x=>x.type==='sm7Rule'&&x.energyType===e.energyType))return null;
@@ -1576,7 +1590,7 @@
       return gain>0?25+gain:1;
     }
     if(e.stage!=='target'||q.kind!=='pokemon'||q.selectionSide!==actor||e.energyTypeChosen!==e.energyType||a.choiceTarget!=='bench')return null;
-    const p=b.bench.find(p=>p.benchSlot===a.choiceBenchIndex&&q.allowedUids?.includes(p.uid));
+    const p=b.bench.find(p=>p.benchSlot===a.choiceBenchIndex&&p.cardId===a.choiceCardId&&q.allowedUids?.includes(p.uid));
     return p?discardAccelerationOrder(state,actor,p,e.energyType,1,34,context):null;
   }
 
@@ -3317,5 +3331,5 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,legacyAccelerationChoiceOrder,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });
