@@ -1525,6 +1525,42 @@
     };
     return Math.max(a.type==='ability'?0:-100,...targets.map(value));
   }
+  // Transfer Charge spends the attack to recover up to two Basic Psychic
+  // Energy. Rank its actual source/recipient choices, including team-wide
+  // Photon Kinesis payoff. No damage is charged (unlike Psychic Embrace).
+  function transferChargeChoicePriority(state,actor,a,orderContext=()=>attachmentOrderContext(state)){
+    const q=state?.pendingChoice,e=q?.effect,b=state?.sides?.[actor];
+    if(state?.format!=='classic'||state.phase!=='effectChoice'||state.choiceSide!==actor||q?.side!==actor||q.originSide!==actor||q.resume!=='attack'||!q.isAttack||q.trainerRef||a?.type!=='effectChoice'||
+      e?.type!=='sm7Rule'||e.rule!=='sm12DiscardAttach'||e.energyType!=='Psychic'||e.basicOnly!==true||e.optional!==true||![1,2].includes(e.left)||
+      (e.requireFirst!==undefined&&e.requireFirst!==false)||e.fixedUid!==undefined||Object.keys(e).some(k=>!['type','rule','left','energyType','basicOnly','optional','stage','types','energyTypeChosen','requireFirst','fixedUid'].includes(k)))return null;
+    const source=b?.active,c=data.cardById(source?.cardId);
+    if(!source||source.uid!==q.sourceUid||source.snap99TransformCard||effects.isFossilDitto(source)||c?.name!=='Mewtwo ex'||!c.attacks?.some(x=>x.name==='Transfer Charge'&&x.effect?.rule==='sm12DiscardAttach'&&x.effect.left===2&&x.effect.energyType==='Psychic'))return null;
+    const context=orderContext(),board=context.board,foe=actor==='player'?'opponent':'player',enemy=board.sides[foe].active;
+    const available=Number(b.energyDiscard?.Psychic||0)+b.discard.filter(r=>{const d=data.cardById(r.cardId);return d?.basicEnergy&&(d.energyType||d.subtype)==='Psychic';}).length;
+    const canRecover=available>0&&effects.effectOperationAllowed({state:board,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'});
+    const value=p=>{
+      if(!p||!canRecover||context.hp(actor,p)<=0||p.gymEnergyLock)return 0;
+      const after=energyBoard(state),side=after.sides[actor],preview={...p,energy:{...p.energy,Psychic:Number(p.energy?.Psychic||0)+1}};
+      if(p===b.active)side.active=preview;else side.bench=side.bench.map(x=>x===p?preview:x);
+      const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-context.potential(actor,p));
+      const hp=enemy?context.hp(foe,enemy):0,oldHit=enemy?context.damage(actor,source,enemy):0,newHit=enemy?directPublicDamage(after,actor,side.active,enemy):0;
+      const hitGain=Math.max(0,Math.min(hp,newHit)-Math.min(hp,oldHit));
+      const exposed=enemy&&context.damage(foe,enemy,p)>=context.hp(actor,p);
+      // A threatened Active can still be the best target, but do not blindly
+      // stockpile recovered Energy there if a healthy reserve gains more.
+      const development=Math.max(gain,hitGain)+reserveAttachmentBonus(context,after,actor,p,preview);
+      const capacity=surplusEnergy(after,actor,preview,core.effectiveEnergy(after,actor,preview),investmentTeam(after,actor))<=surplusEnergy(board,actor,p,core.effectiveEnergy(board,actor,p),investmentTeam(board,actor));
+      return Math.min(140,development*(exposed?0.5:1)+(capacity?2:0));
+    };
+    if(e.stage==='source'&&q.kind==='option'){
+      if(a.choiceSkip)return 0;
+      if(!Number.isInteger(a.choiceOption)||e.types?.[a.choiceOption]!=='Psychic')return null;
+      const best=Math.max(0,...[b.active,...b.bench].map(value));return best>0?best:-1;
+    }
+    if(e.stage!=='target'||q.kind!=='pokemon'||q.selectionSide!==actor||e.energyTypeChosen!=='Psychic'||a.choiceSkip)return null;
+    const target=a.choiceTarget==='active'?b.active:a.choiceTarget==='bench'?b.bench.find(p=>p.benchSlot===a.choiceBenchIndex):null;
+    return target&&target.cardId===a.choiceCardId&&q.allowedUids?.includes(target.uid)?value(target):null;
+  }
   function legacyAccelerationChoiceOrder(state,actor,a,orderContext){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor];
     if(state.phase!=='effectChoice'||q?.side!==actor||q.originSide!==actor||q.resume!=='ability'||q.isAttack||q.trainerRef||
@@ -2167,7 +2203,7 @@
     if(riskAware&&(a.type==='legendBench'||a.type==='vUnionBench'))return 90;
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??psychicEmbracePriority(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??acquisitionChoicePriority(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??psychicEmbracePriority(state,actor,a,orderContext)??transferChargeChoicePriority(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??acquisitionChoicePriority(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(tacticalTrainerOrder(state,actor,a,legal,orderContext)??publicDrawOrder(state,actor,a,legal,orderContext)??(()=>{const v=psychicEmbracePriority(state,actor,a,orderContext);return v===null?null:v>0?35+v:1;})()??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
@@ -2593,6 +2629,10 @@
             }
             if(failed)continue;
             const candidate={ws,path:[...node.path,a],...aggregate(ws)};
+            // A productive Psychic Embrace activation opens a choice without
+            // changing the static score yet. Preserve at most one such setup
+            // in the existing opening beam, with room for selection + attack.
+            if(opening&&strategic&&level+2<depth&&a.type==='ability'&&psychicEmbraceSource(data.cardById(a.cardId),a.abilityIndex)&&ws.every(w=>!w.done&&w.sim.summary().phase==='effectChoice')&&active.every(w=>w.sim.orderScore(a,true)>35))candidate.accelerationSetup=true;
             const signature=position(ws);if(seen.has(signature)){stats.duplicates++;continue;}seen.add(signature);
             if(ws.every(w=>w.done)){complete.push(candidate);continue;}
             next.push(candidate);
@@ -2604,6 +2644,12 @@
           for(const c of next){if(selected.length>=width)break;const k=key(c.path[0]);if(!distinct.has(k)){distinct.add(k);selected.push(c);}}
           stats.openingDiversitySwaps+=selected.filter(c=>next.indexOf(c)>=width).length;
           for(const c of next)if(selected.length<width&&!selected.includes(c))selected.push(c);
+          if(!selected.some(c=>c.accelerationSetup)){
+            const setup=next.find(c=>c.accelerationSetup);
+            // Keep the highest-ranked existing candidate; use only a spare
+            // beam slot, never a completed line or a larger work allowance.
+            if(setup&&selected.length>1){selected[selected.length-1]=setup;stats.accelerationSetupRetained=(stats.accelerationSetupRetained||0)+1;}
+          }
           frontier=selected;
         }else frontier=next.slice(0,width);
       }
@@ -2770,7 +2816,7 @@
     const budget=Math.min(cap,complexity==='small'?Math.max(768,5*worlds.length):complexity==='medium'?2048:cap);
     const attempts=[];let expanded=0,chosen=null,selectedReducedBreadth=false;const retained={collectCheckpoint:checkpointRecovery&&riskAware&&reserveExtension&&openingCoverage};
     function record(r,n,incremental=false,allocatedMs=null,reducedBreadth=false){expanded+=r.stats.expanded;
-      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{}),...(openingCoverage?{comparedRoots:r.candidates.length,...(r.stats.openingCompletedRoots!==undefined?{completedRoots:r.stats.openingCompletedRoots,openingQuotaCuts:r.stats.openingQuotaCuts,openingDiversitySwaps:r.stats.openingDiversitySwaps}:{})}:{})});
+      attempts.push({horizon:r.horizon,status:r.status,expanded:r.stats.expanded,nodeBudget:n,...(reserveExtension?{allocatedMs}:{}),timeCut:!!r.stats.timeCut,budgetCut:r.stats.budgetCut,achievedTurns:r.best?.achievedTurns??0,...(incremental?{incremental:true,priorExpanded:r.stats.priorExpanded}:{}),...(reducedBreadth?{reducedBreadth:true}:{}),...(openingCoverage?{comparedRoots:r.candidates.length,...(r.stats.openingCompletedRoots!==undefined?{completedRoots:r.stats.openingCompletedRoots,openingQuotaCuts:r.stats.openingQuotaCuts,openingDiversitySwaps:r.stats.openingDiversitySwaps,...(r.stats.accelerationSetupRetained?{accelerationSetupRetained:r.stats.accelerationSetupRetained}:{})}:{})}:{})});
       // A fifth turn is useful only if the earlier comparison survives.
       // Keep the complete four-turn report intact; never mix horizon scores.
       const coverageRejected=incremental&&!!chosen&&!!r.best&&r.stats.extensionMissingRoots>0;
@@ -3271,5 +3317,5 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });

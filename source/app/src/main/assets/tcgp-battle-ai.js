@@ -1157,6 +1157,12 @@
     // any hidden deck/opposing hand. Optional declines and ties keep the
     // existing policy; no resolver or lower-tier changes.
     const q=state.pendingChoice,e=q?.effect;
+    // Transfer Charge's optional source choice is an attack, not an Ability.
+    // Reuse the sandbox's audited recipient ordering for the actual legal menu.
+    if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sm12DiscardAttach'&&typeof planning?.transferChargeChoicePriority==='function'){
+      const ranked=legal.map(a=>({a,value:planning.transferChargeChoicePriority(state,side,a)}));
+      if(ranked.length&&ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value||x.value===best.value&&x.a.choiceSkip?x:best).a;
+    }
     if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function'){
       const ranked=legal.map(a=>({a,value:planning.psychicEmbracePriority(state,side,a)}));
       if(ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value?x:best).a;
