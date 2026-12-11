@@ -11,7 +11,13 @@ for(const [sid,file,total,attacks,abilities,trainers,gx,tags] of sets){
   assert.equal(rows.reduce((n,r)=>n+r[7].length,0),attacks);assert.equal(rows.reduce((n,r)=>n+r[8].length,0),abilities);assert.equal(rows.filter(r=>r[2]==='Trainer').length,trainers);assert.equal(rows.filter(r=>r[3].includes('GX')).length,gx);assert.equal(rows.filter(r=>r[3].includes('TAG TEAM')).length,tags);
  });
  test(sid+' printed attacks, Abilities and Trainer rules preserved; all enabled descriptors valid',()=>{
-  for(const [i,r] of rows.entries()){const c=set.CARDS[i];assert.equal(c.name,r[1]);assert.equal(c.rarity,r[12]);assert.equal(c.battleEnabled,c.deckEligible);assert.equal(c.battleEnabled,c.support.status==='FULL');assert.equal(d.cardById(c.id),c);
+  for(const [i,r] of rows.entries()){const c=set.CARDS[i];assert.equal(c.name,r[1]);assert.equal(c.rarity,r[12]);assert.equal(c.battleEnabled,c.deckEligible);assert.equal(c.battleEnabled,c.support.status==='FULL');if(c.id==='sma-SV33'){
+    // Keep the original printed six-Prize descriptor pinned; only the playable
+    // Classic registry adapts Divine Paper to its five-Prize opening state.
+    const a=c.attacks[0];assert.equal(a.name,'Divine Paper');assert.equal(a.text,'If your opponent has exactly 6 Prize cards remaining, this attack does 90 more damage.');assert.deepEqual(a.effect,{type:'bonusDamage',amount:90,condition:{type:'opponentPrizesRemaining',amount:6}});
+    const expected={...c,attacks:[{...a,text:'If your opponent has exactly 5 Prize cards remaining, this attack does 90 more damage.',effect:{type:'bonusDamage',amount:90,condition:{type:'opponentPrizesRemaining',amount:5}}},...c.attacks.slice(1)]};
+    const playable=d.cardById(c.id);assert.deepEqual(playable,expected);assert.deepEqual(fx.validateEffect(playable.attacks[0].effect),[]);
+   }else assert.equal(d.cardById(c.id),c);
    if(c.kind==='pokemon'){assert.equal(c.hp,Number(r[4]));assert.equal(c.retreat,r[11]);assert.equal(c.prizeCards,r[3].includes('TAG TEAM')?3:r[3].includes('GX')?2:1);assert.deepEqual(c.attacks.map(a=>[a.name,Array.from(a.cost),a.damageText||'',a.text]),r[7]);assert.deepEqual(c.abilities.map(a=>[a.name,a.printedPowerType==='ability'?'Ability':a.printedPowerType,a.text]),r[8]);
     if(c.battleEnabled)for(const a of [...c.attacks,...c.abilities]){assert.notEqual(a.effect.type,'unsupported');assert.deepEqual(fx.validateEffect(a.effect),[],c.id+' '+a.name);if(a.text&&!/^\(You can.t use more than 1 GX attack/.test(a.text))assert.notEqual(a.effect.type,'noop',c.id+' '+a.name);}
    }else {assert.equal(c.text,r[13].join('\n'));if(c.battleEnabled){assert.notEqual(c.effect.type,'unsupported');assert.deepEqual(fx.validateEffect(c.effect),[],c.id);}}
