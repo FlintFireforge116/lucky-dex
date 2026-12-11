@@ -1,0 +1,6469 @@
+{
+  "schema": 1,
+  "scope": "Calibrated Advanced vs Expert only. Completed game traces; incomplete fixtures are not strength evidence. Terminal choices are attack/endTurn selections, not inferred end states. Attachments count observed normal attachment actions, not acceleration or an unused legal opportunity. Available evolution/Embrace/attack and low deck counts are diagnostic flags, not mistakes. Opening tracks first three observed battle turns per side; attacks include non-damaging attacks. Host timing is not device latency.",
+  "provenance": {
+    "source": "f97f294e5ef062bbb6801e13f2097f504ecfc4b1bb010deaa4051a111d80708b",
+    "runtime": {
+      "node": "v22.16.0",
+      "v8": "12.4.254.21-node.26",
+      "icu": "77.1",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "maxActions": 1200
+  },
+  "complete": true,
+  "pair": {
+    "pair": "Advanced:Expert",
+    "target": 0.65,
+    "expected": 24,
+    "attempted": 24,
+    "completed": 24,
+    "wins": 17,
+    "losses": 7,
+    "draws": 0,
+    "unresolved": 0,
+    "missing": 0,
+    "rate": 0.7083333333333334,
+    "balancedComplete": true,
+    "adequate": true,
+    "byStart": {
+      "higher": {
+        "games": 12,
+        "wins": 9
+      },
+      "lower": {
+        "games": 12,
+        "wins": 8
+      }
+    },
+    "status": "observed-target-met"
+  },
+  "planner": {
+    "higher": {
+      "enabledGames": 24,
+      "battleDecisions": 869,
+      "attempted": 630,
+      "selected": 628,
+      "fallback": 2,
+      "expanded": 282180,
+      "maxMs": 2279,
+      "totalMs": 823412,
+      "achievedTurns": 5,
+      "depthCounts": {
+        "0": 41,
+        "1": 22,
+        "2": 43,
+        "3": 60,
+        "4": 100,
+        "5": 362
+      },
+      "reasons": {
+        "uncontested-pass": 2
+      },
+      "forced": 6,
+      "fourTurnFallback": 229,
+      "replans": 397,
+      "budgetSkips": 239,
+      "capSkips": 0,
+      "extraAttempts": 16,
+      "extraSelections": 16,
+      "extraBudgetSkips": 239,
+      "extraPolicySkips": 0,
+      "maxTurnNodes": 1536,
+      "maxTurnMs": 5031,
+      "extensionAttempts": 488,
+      "extensionSelections": 362,
+      "extensionCoverageRejections": 26,
+      "extensionExpanded": 62631,
+      "recoveryAttempts": 6,
+      "recoveryExpanded": 461,
+      "recoverySelections": 0,
+      "checkpointSelections": 31,
+      "timeCutSearches": 72,
+      "allocatedMs": 1308714,
+      "budgetAllocations": {
+        "tactical": 126,
+        "final": 141,
+        "tactical-wide": 316,
+        "setup": 9,
+        "terminal": 15,
+        "extra-tactical-wide": 6,
+        "setup-simple": 1,
+        "extra-tactical": 5,
+        "extra-final": 5
+      },
+      "hypothesisFailures": {},
+      "unmappedTypes": {},
+      "observationFailures": {}
+    },
+    "lower": {
+      "enabledGames": 24,
+      "battleDecisions": 872,
+      "attempted": 454,
+      "selected": 451,
+      "fallback": 3,
+      "expanded": 203889,
+      "maxMs": 2651,
+      "totalMs": 456827,
+      "achievedTurns": 3,
+      "depthCounts": {
+        "0": 9,
+        "1": 35,
+        "2": 63,
+        "3": 344
+      },
+      "reasons": {
+        "no-complete-plan": 3
+      },
+      "forced": 0,
+      "fourTurnFallback": 0,
+      "replans": 226,
+      "budgetSkips": 0,
+      "capSkips": 395,
+      "extraAttempts": 0,
+      "extraSelections": 0,
+      "extraBudgetSkips": 0,
+      "extraPolicySkips": 0,
+      "maxTurnNodes": 1024,
+      "maxTurnMs": 4855,
+      "extensionAttempts": 0,
+      "extensionSelections": 0,
+      "extensionCoverageRejections": 0,
+      "extensionExpanded": 0,
+      "recoveryAttempts": 0,
+      "recoveryExpanded": 0,
+      "recoverySelections": 0,
+      "checkpointSelections": 0,
+      "timeCutSearches": 0,
+      "allocatedMs": 0,
+      "budgetAllocations": {},
+      "hypothesisFailures": {},
+      "unmappedTypes": {},
+      "observationFailures": {}
+    }
+  },
+  "resources": {
+    "higher": {
+      "games": 24,
+      "decisions": 869,
+      "terminalChoices": 233,
+      "attacks": 150,
+      "passesWithAttack": 8,
+      "passesByPath": {
+        "planned": 8
+      },
+      "terminalWithEvolution": 1,
+      "terminalWithPsychicEmbrace": 58,
+      "terminalWithLowDeck": 94,
+      "attachmentActions": 244,
+      "attachmentTargets": {
+        "active": 72,
+        "bench": 172
+      },
+      "evolutions": 16,
+      "psychicEmbraceLegalDecisions": 170,
+      "terminalWithoutObservedAttachment": 9,
+      "opening": {
+        "turns": 72,
+        "attacks": 30,
+        "passes": 42,
+        "firstAttackTurns": {
+          "1": 8,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 2,
+          "6": 1,
+          "7": 1
+        },
+        "noAttackGames": 0,
+        "delayedExamples": [
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+            "side": "player",
+            "firstAttackTurn": 6,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              },
+              {
+                "turn": 3,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              },
+              {
+                "turn": 5,
+                "kind": "forced",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              }
+            ]
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/player/player",
+            "side": "player",
+            "firstAttackTurn": 4,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "swsh1-140"
+              },
+              {
+                "turn": 3,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "swsh1-140"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "swsh1-140"
+              }
+            ]
+          },
+          {
+            "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+            "side": "opponent",
+            "firstAttackTurn": 7,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "base1-20"
+              },
+              {
+                "turn": 3,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "sv1-81"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "sv1-81"
+              }
+            ]
+          },
+          {
+            "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/player/player",
+            "side": "player",
+            "firstAttackTurn": 4,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "swsh9-48"
+              },
+              {
+                "turn": 3,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "swsh9-48"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "swsh9-48"
+              }
+            ]
+          },
+          {
+            "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "side": "opponent",
+            "firstAttackTurn": 5,
+            "openingPasses": [
+              {
+                "turn": 2,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "sv1-81"
+              },
+              {
+                "turn": 4,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "sv1-81"
+              },
+              {
+                "turn": 6,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "sv1-81"
+              }
+            ]
+          },
+          {
+            "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+            "side": "opponent",
+            "firstAttackTurn": 4,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "swsh9-48"
+              },
+              {
+                "turn": 3,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "swsh9-48"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "swsh9-48"
+              }
+            ]
+          },
+          {
+            "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+            "side": "opponent",
+            "firstAttackTurn": 4,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "sv1-84"
+              },
+              {
+                "turn": 3,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "sv1-85"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "sv1-85"
+              }
+            ]
+          },
+          {
+            "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "side": "opponent",
+            "firstAttackTurn": 5,
+            "openingPasses": [
+              {
+                "turn": 2,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "sv1-84"
+              },
+              {
+                "turn": 4,
+                "kind": "forced",
+                "legalAttacks": 0,
+                "active": "sv1-85"
+              },
+              {
+                "turn": 6,
+                "kind": "budget-skip",
+                "legalAttacks": 0,
+                "active": "sv1-86"
+              }
+            ]
+          }
+        ]
+      },
+      "depths": {
+        "0": 35,
+        "1": 22,
+        "2": 43,
+        "3": 60,
+        "4": 100,
+        "5": 362
+      },
+      "paths": {
+        "planned": 622,
+        "budget-skip": 239,
+        "forced": 6,
+        "failed-search": 2
+      },
+      "passExamples": [
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+          "turn": 9,
+          "side": "player",
+          "kind": "planned",
+          "depth": 2,
+          "active": "ex1-96",
+          "opponentActive": "base1-56"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/opponent",
+          "turn": 10,
+          "side": "player",
+          "kind": "planned",
+          "depth": 2,
+          "active": "ex1-96",
+          "opponentActive": "base1-56"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+          "turn": 10,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 5,
+          "active": "ex1-96",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+          "turn": 12,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 5,
+          "active": "ex1-96",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+          "turn": 14,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 5,
+          "active": "ex1-96",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+          "turn": 13,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 5,
+          "active": "ex1-96",
+          "opponentActive": "swsh1-140"
+        },
+        {
+          "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/player/player",
+          "turn": 5,
+          "side": "player",
+          "kind": "planned",
+          "depth": 5,
+          "active": "sv4-58",
+          "opponentActive": "sv1-86"
+        },
+        {
+          "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/player/player",
+          "turn": 13,
+          "side": "player",
+          "kind": "planned",
+          "depth": 5,
+          "active": "sv1-86",
+          "opponentActive": "sv4-58"
+        }
+      ]
+    },
+    "lower": {
+      "games": 24,
+      "decisions": 872,
+      "terminalChoices": 228,
+      "attacks": 147,
+      "passesWithAttack": 7,
+      "passesByPath": {
+        "planned": 7
+      },
+      "terminalWithEvolution": 1,
+      "terminalWithPsychicEmbrace": 46,
+      "terminalWithLowDeck": 82,
+      "attachmentActions": 243,
+      "attachmentTargets": {
+        "active": 109,
+        "bench": 134
+      },
+      "evolutions": 15,
+      "psychicEmbraceLegalDecisions": 177,
+      "terminalWithoutObservedAttachment": 3,
+      "opening": {
+        "turns": 72,
+        "attacks": 35,
+        "passes": 37,
+        "firstAttackTurns": {
+          "1": 6,
+          "2": 6,
+          "3": 9,
+          "5": 3
+        },
+        "noAttackGames": 0,
+        "delayedExamples": [
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/120/opponent/player",
+            "side": "player",
+            "firstAttackTurn": 5,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "cap-skip",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              },
+              {
+                "turn": 3,
+                "kind": "cap-skip",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              }
+            ]
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "side": "player",
+            "firstAttackTurn": 5,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "cap-skip",
+                "legalAttacks": 0,
+                "active": "ex1-96"
+              },
+              {
+                "turn": 3,
+                "kind": "cap-skip",
+                "legalAttacks": 0,
+                "active": "swsh1-140"
+              },
+              {
+                "turn": 5,
+                "kind": "cap-skip",
+                "legalAttacks": 0,
+                "active": "swsh1-140"
+              }
+            ]
+          },
+          {
+            "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/player/opponent",
+            "side": "opponent",
+            "firstAttackTurn": 5,
+            "openingPasses": [
+              {
+                "turn": 1,
+                "kind": "cap-skip",
+                "legalAttacks": 0,
+                "active": "sv1-84"
+              },
+              {
+                "turn": 3,
+                "kind": "policy-bypass",
+                "legalAttacks": 0,
+                "active": "sv1-86"
+              },
+              {
+                "turn": 5,
+                "kind": "planned",
+                "legalAttacks": 0,
+                "active": "sv1-86"
+              }
+            ]
+          }
+        ]
+      },
+      "depths": {
+        "0": 9,
+        "1": 35,
+        "2": 63,
+        "3": 344
+      },
+      "paths": {
+        "planned": 451,
+        "cap-skip": 395,
+        "failed-search": 3,
+        "policy-bypass": 23
+      },
+      "passExamples": [
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+          "turn": 12,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 2,
+          "active": "base1-56",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/opponent",
+          "turn": 11,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 2,
+          "active": "base1-56",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/player/player",
+          "turn": 8,
+          "side": "opponent",
+          "kind": "planned",
+          "depth": 3,
+          "active": "ex1-96",
+          "opponentActive": "swsh1-140"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+          "turn": 11,
+          "side": "player",
+          "kind": "planned",
+          "depth": 2,
+          "active": "ex1-96",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+          "turn": 13,
+          "side": "player",
+          "kind": "planned",
+          "depth": 2,
+          "active": "ex1-96",
+          "opponentActive": "ex1-96"
+        },
+        {
+          "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/opponent/player",
+          "turn": 15,
+          "side": "player",
+          "kind": "planned",
+          "depth": 3,
+          "active": "swsh9-48",
+          "opponentActive": "swsh9-48"
+        },
+        {
+          "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+          "turn": 2,
+          "side": "player",
+          "kind": "planned",
+          "depth": 3,
+          "active": "sv4-58",
+          "opponentActive": "sv1-84"
+        }
+      ]
+    }
+  },
+  "byDeck": {
+    "lightning-tempo": {
+      "higher": {
+        "games": 8,
+        "decisions": 291,
+        "terminalChoices": 71,
+        "attacks": 36,
+        "passesWithAttack": 0,
+        "passesByPath": {},
+        "terminalWithEvolution": 0,
+        "terminalWithPsychicEmbrace": 0,
+        "terminalWithLowDeck": 49,
+        "attachmentActions": 67,
+        "attachmentTargets": {
+          "bench": 48,
+          "active": 19
+        },
+        "evolutions": 0,
+        "psychicEmbraceLegalDecisions": 0,
+        "terminalWithoutObservedAttachment": 4,
+        "opening": {
+          "turns": 24,
+          "attacks": 8,
+          "passes": 16,
+          "firstAttackTurns": {
+            "1": 3,
+            "3": 1,
+            "4": 2,
+            "5": 1,
+            "7": 1
+          },
+          "noAttackGames": 0,
+          "delayedExamples": [
+            {
+              "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+              "side": "opponent",
+              "firstAttackTurn": 7,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "base1-20"
+                },
+                {
+                  "turn": 3,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "sv1-81"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "sv1-81"
+                }
+              ]
+            },
+            {
+              "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/player/player",
+              "side": "player",
+              "firstAttackTurn": 4,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "swsh9-48"
+                },
+                {
+                  "turn": 3,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "swsh9-48"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "swsh9-48"
+                }
+              ]
+            },
+            {
+              "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/opponent/player",
+              "side": "opponent",
+              "firstAttackTurn": 5,
+              "openingPasses": [
+                {
+                  "turn": 2,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "sv1-81"
+                },
+                {
+                  "turn": 4,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "sv1-81"
+                },
+                {
+                  "turn": 6,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "sv1-81"
+                }
+              ]
+            },
+            {
+              "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+              "side": "opponent",
+              "firstAttackTurn": 4,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "swsh9-48"
+                },
+                {
+                  "turn": 3,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "swsh9-48"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "swsh9-48"
+                }
+              ]
+            }
+          ]
+        },
+        "depths": {
+          "0": 8,
+          "1": 7,
+          "2": 6,
+          "3": 25,
+          "4": 34,
+          "5": 107
+        },
+        "paths": {
+          "planned": 187,
+          "budget-skip": 104
+        },
+        "passExamples": []
+      },
+      "lower": {
+        "games": 8,
+        "decisions": 272,
+        "terminalChoices": 71,
+        "attacks": 52,
+        "passesWithAttack": 1,
+        "passesByPath": {
+          "planned": 1
+        },
+        "terminalWithEvolution": 0,
+        "terminalWithPsychicEmbrace": 0,
+        "terminalWithLowDeck": 47,
+        "attachmentActions": 68,
+        "attachmentTargets": {
+          "active": 22,
+          "bench": 46
+        },
+        "evolutions": 0,
+        "psychicEmbraceLegalDecisions": 0,
+        "terminalWithoutObservedAttachment": 3,
+        "opening": {
+          "turns": 24,
+          "attacks": 16,
+          "passes": 8,
+          "firstAttackTurns": {
+            "1": 3,
+            "2": 2,
+            "3": 3
+          },
+          "noAttackGames": 0,
+          "delayedExamples": []
+        },
+        "depths": {
+          "0": 5,
+          "1": 9,
+          "2": 16,
+          "3": 109
+        },
+        "paths": {
+          "planned": 139,
+          "cap-skip": 132,
+          "failed-search": 1
+        },
+        "passExamples": [
+          {
+            "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/opponent/player",
+            "turn": 15,
+            "side": "player",
+            "kind": "planned",
+            "depth": 3,
+            "active": "swsh9-48",
+            "opponentActive": "swsh9-48"
+          }
+        ]
+      },
+      "outcomes": {
+        "expertWins": 4,
+        "advancedWins": 4,
+        "draws": 0
+      }
+    },
+    "psychic-evolution": {
+      "higher": {
+        "games": 8,
+        "decisions": 271,
+        "terminalChoices": 69,
+        "attacks": 54,
+        "passesWithAttack": 2,
+        "passesByPath": {
+          "planned": 2
+        },
+        "terminalWithEvolution": 1,
+        "terminalWithPsychicEmbrace": 58,
+        "terminalWithLowDeck": 41,
+        "attachmentActions": 66,
+        "attachmentTargets": {
+          "active": 17,
+          "bench": 49
+        },
+        "evolutions": 16,
+        "psychicEmbraceLegalDecisions": 170,
+        "terminalWithoutObservedAttachment": 3,
+        "opening": {
+          "turns": 24,
+          "attacks": 12,
+          "passes": 12,
+          "firstAttackTurns": {
+            "1": 2,
+            "2": 3,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "noAttackGames": 0,
+          "delayedExamples": [
+            {
+              "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+              "side": "opponent",
+              "firstAttackTurn": 4,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "sv1-84"
+                },
+                {
+                  "turn": 3,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "sv1-85"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "sv1-85"
+                }
+              ]
+            },
+            {
+              "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/opponent/player",
+              "side": "opponent",
+              "firstAttackTurn": 5,
+              "openingPasses": [
+                {
+                  "turn": 2,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "sv1-84"
+                },
+                {
+                  "turn": 4,
+                  "kind": "forced",
+                  "legalAttacks": 0,
+                  "active": "sv1-85"
+                },
+                {
+                  "turn": 6,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "sv1-86"
+                }
+              ]
+            }
+          ]
+        },
+        "depths": {
+          "0": 15,
+          "1": 7,
+          "2": 21,
+          "3": 27,
+          "4": 46,
+          "5": 72
+        },
+        "paths": {
+          "planned": 188,
+          "budget-skip": 80,
+          "forced": 1,
+          "failed-search": 2
+        },
+        "passExamples": [
+          {
+            "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/player/player",
+            "turn": 5,
+            "side": "player",
+            "kind": "planned",
+            "depth": 5,
+            "active": "sv4-58",
+            "opponentActive": "sv1-86"
+          },
+          {
+            "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/player/player",
+            "turn": 13,
+            "side": "player",
+            "kind": "planned",
+            "depth": 5,
+            "active": "sv1-86",
+            "opponentActive": "sv4-58"
+          }
+        ]
+      },
+      "lower": {
+        "games": 8,
+        "decisions": 300,
+        "terminalChoices": 66,
+        "attacks": 38,
+        "passesWithAttack": 1,
+        "passesByPath": {
+          "planned": 1
+        },
+        "terminalWithEvolution": 1,
+        "terminalWithPsychicEmbrace": 46,
+        "terminalWithLowDeck": 35,
+        "attachmentActions": 66,
+        "attachmentTargets": {
+          "active": 37,
+          "bench": 29
+        },
+        "evolutions": 15,
+        "psychicEmbraceLegalDecisions": 177,
+        "terminalWithoutObservedAttachment": 0,
+        "opening": {
+          "turns": 24,
+          "attacks": 10,
+          "passes": 14,
+          "firstAttackTurns": {
+            "2": 3,
+            "3": 4,
+            "5": 1
+          },
+          "noAttackGames": 0,
+          "delayedExamples": [
+            {
+              "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/player/opponent",
+              "side": "opponent",
+              "firstAttackTurn": 5,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "cap-skip",
+                  "legalAttacks": 0,
+                  "active": "sv1-84"
+                },
+                {
+                  "turn": 3,
+                  "kind": "policy-bypass",
+                  "legalAttacks": 0,
+                  "active": "sv1-86"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "sv1-86"
+                }
+              ]
+            }
+          ]
+        },
+        "depths": {
+          "1": 11,
+          "2": 19,
+          "3": 100
+        },
+        "paths": {
+          "planned": 130,
+          "cap-skip": 145,
+          "policy-bypass": 23,
+          "failed-search": 2
+        },
+        "passExamples": [
+          {
+            "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+            "turn": 2,
+            "side": "player",
+            "kind": "planned",
+            "depth": 3,
+            "active": "sv4-58",
+            "opponentActive": "sv1-84"
+          }
+        ]
+      },
+      "outcomes": {
+        "expertWins": 7,
+        "advancedWins": 1,
+        "draws": 0
+      }
+    },
+    "defensive-control": {
+      "higher": {
+        "games": 8,
+        "decisions": 307,
+        "terminalChoices": 93,
+        "attacks": 60,
+        "passesWithAttack": 6,
+        "passesByPath": {
+          "planned": 6
+        },
+        "terminalWithEvolution": 0,
+        "terminalWithPsychicEmbrace": 0,
+        "terminalWithLowDeck": 4,
+        "attachmentActions": 111,
+        "attachmentTargets": {
+          "active": 36,
+          "bench": 75
+        },
+        "evolutions": 0,
+        "psychicEmbraceLegalDecisions": 0,
+        "terminalWithoutObservedAttachment": 2,
+        "opening": {
+          "turns": 24,
+          "attacks": 10,
+          "passes": 14,
+          "firstAttackTurns": {
+            "1": 3,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "6": 1
+          },
+          "noAttackGames": 0,
+          "delayedExamples": [
+            {
+              "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+              "side": "player",
+              "firstAttackTurn": 6,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                },
+                {
+                  "turn": 3,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                },
+                {
+                  "turn": 5,
+                  "kind": "forced",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                }
+              ]
+            },
+            {
+              "id": "defensive-control/calibrated-preview/Advanced-Expert/121/player/player",
+              "side": "player",
+              "firstAttackTurn": 4,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "budget-skip",
+                  "legalAttacks": 0,
+                  "active": "swsh1-140"
+                },
+                {
+                  "turn": 3,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "swsh1-140"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "swsh1-140"
+                }
+              ]
+            }
+          ]
+        },
+        "depths": {
+          "0": 12,
+          "1": 8,
+          "2": 16,
+          "3": 8,
+          "4": 20,
+          "5": 183
+        },
+        "paths": {
+          "planned": 247,
+          "budget-skip": 55,
+          "forced": 5
+        },
+        "passExamples": [
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+            "turn": 9,
+            "side": "player",
+            "kind": "planned",
+            "depth": 2,
+            "active": "ex1-96",
+            "opponentActive": "base1-56"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/opponent",
+            "turn": 10,
+            "side": "player",
+            "kind": "planned",
+            "depth": 2,
+            "active": "ex1-96",
+            "opponentActive": "base1-56"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "turn": 10,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 5,
+            "active": "ex1-96",
+            "opponentActive": "ex1-96"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "turn": 12,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 5,
+            "active": "ex1-96",
+            "opponentActive": "ex1-96"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "turn": 14,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 5,
+            "active": "ex1-96",
+            "opponentActive": "ex1-96"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+            "turn": 13,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 5,
+            "active": "ex1-96",
+            "opponentActive": "swsh1-140"
+          }
+        ]
+      },
+      "lower": {
+        "games": 8,
+        "decisions": 300,
+        "terminalChoices": 91,
+        "attacks": 57,
+        "passesWithAttack": 5,
+        "passesByPath": {
+          "planned": 5
+        },
+        "terminalWithEvolution": 0,
+        "terminalWithPsychicEmbrace": 0,
+        "terminalWithLowDeck": 0,
+        "attachmentActions": 109,
+        "attachmentTargets": {
+          "active": 50,
+          "bench": 59
+        },
+        "evolutions": 0,
+        "psychicEmbraceLegalDecisions": 0,
+        "terminalWithoutObservedAttachment": 0,
+        "opening": {
+          "turns": 24,
+          "attacks": 9,
+          "passes": 15,
+          "firstAttackTurns": {
+            "1": 3,
+            "2": 1,
+            "3": 2,
+            "5": 2
+          },
+          "noAttackGames": 0,
+          "delayedExamples": [
+            {
+              "id": "defensive-control/calibrated-preview/Advanced-Expert/120/opponent/player",
+              "side": "player",
+              "firstAttackTurn": 5,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "cap-skip",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                },
+                {
+                  "turn": 3,
+                  "kind": "cap-skip",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                },
+                {
+                  "turn": 5,
+                  "kind": "planned",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                }
+              ]
+            },
+            {
+              "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+              "side": "player",
+              "firstAttackTurn": 5,
+              "openingPasses": [
+                {
+                  "turn": 1,
+                  "kind": "cap-skip",
+                  "legalAttacks": 0,
+                  "active": "ex1-96"
+                },
+                {
+                  "turn": 3,
+                  "kind": "cap-skip",
+                  "legalAttacks": 0,
+                  "active": "swsh1-140"
+                },
+                {
+                  "turn": 5,
+                  "kind": "cap-skip",
+                  "legalAttacks": 0,
+                  "active": "swsh1-140"
+                }
+              ]
+            }
+          ]
+        },
+        "depths": {
+          "0": 4,
+          "1": 15,
+          "2": 28,
+          "3": 135
+        },
+        "paths": {
+          "planned": 182,
+          "cap-skip": 118
+        },
+        "passExamples": [
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+            "turn": 12,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 2,
+            "active": "base1-56",
+            "opponentActive": "ex1-96"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/opponent",
+            "turn": 11,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 2,
+            "active": "base1-56",
+            "opponentActive": "ex1-96"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/player/player",
+            "turn": 8,
+            "side": "opponent",
+            "kind": "planned",
+            "depth": 3,
+            "active": "ex1-96",
+            "opponentActive": "swsh1-140"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "turn": 11,
+            "side": "player",
+            "kind": "planned",
+            "depth": 2,
+            "active": "ex1-96",
+            "opponentActive": "ex1-96"
+          },
+          {
+            "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+            "turn": 13,
+            "side": "player",
+            "kind": "planned",
+            "depth": 2,
+            "active": "ex1-96",
+            "opponentActive": "ex1-96"
+          }
+        ]
+      },
+      "outcomes": {
+        "expertWins": 6,
+        "advancedWins": 2,
+        "draws": 0
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 23,
+      "actions": 88,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 34,
+          "selected": 34,
+          "fallback": 0,
+          "expanded": 13703,
+          "maxMs": 2148,
+          "forced": 2,
+          "fourTurnFallback": 10,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 5,
+            "2": 5,
+            "3": 4,
+            "4": 3,
+            "5": 17
+          },
+          "totalMs": 46182,
+          "replans": 22,
+          "budgetSkips": 7,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 7,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5017,
+          "extensionAttempts": 25,
+          "extensionSelections": 17,
+          "extensionCoverageRejections": 2,
+          "extensionExpanded": 2994,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 5,
+          "timeCutSearches": 10,
+          "allocatedMs": 61521,
+          "budgetAllocations": {
+            "tactical": 5,
+            "final": 7,
+            "tactical-wide": 14,
+            "setup": 3,
+            "terminal": 2,
+            "extra-tactical-wide": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 23,
+          "remainingTurnMs": 3283,
+          "remainingTurnNodes": 880,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 41
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 22,
+          "selected": 22,
+          "fallback": 0,
+          "expanded": 8168,
+          "maxMs": 1898,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 3,
+            "2": 5,
+            "3": 14
+          },
+          "totalMs": 22077,
+          "replans": 11,
+          "budgetSkips": 0,
+          "capSkips": 17,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2911,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 39
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 46,
+          "battleDecisions": 41,
+          "counts": {
+            "planned": 32,
+            "forced": 2,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 7,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 5,
+            "2": 5,
+            "3": 4,
+            "4": 3,
+            "5": 17
+          },
+          "actions": {
+            "attachSpecial": 2,
+            "attach": 12,
+            "endTurn": 5,
+            "bench": 1,
+            "trainer": 13,
+            "attack": 7,
+            "retreat": 1,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 26,
+            "attacks": 7,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 34,
+          "plannedShare": 0.7804878048780488,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 17,
+          "targetDepthShare": 0.53125,
+          "fourOrFiveTurns": 20
+        },
+        "lower": {
+          "decisions": 42,
+          "battleDecisions": 39,
+          "counts": {
+            "planned": 22,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 17,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 3,
+            "2": 5,
+            "3": 14
+          },
+          "actions": {
+            "trainer": 8,
+            "bench": 5,
+            "attach": 11,
+            "attachSpecial": 3,
+            "attack": 9,
+            "endTurn": 2,
+            "promote": 3,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 31,
+            "attacks": 9,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 22,
+          "plannedShare": 0.5641025641025641,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 14,
+          "targetDepthShare": 0.6363636363636364,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/120/player/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 22,
+      "actions": 83,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 31,
+          "selected": 31,
+          "fallback": 0,
+          "expanded": 13041,
+          "maxMs": 2073,
+          "forced": 2,
+          "fourTurnFallback": 4,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 4,
+            "1": 1,
+            "2": 3,
+            "3": 1,
+            "4": 1,
+            "5": 21
+          },
+          "totalMs": 42378,
+          "replans": 20,
+          "budgetSkips": 6,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 6,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5015,
+          "extensionAttempts": 25,
+          "extensionSelections": 21,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 3364,
+          "recoveryAttempts": 1,
+          "recoveryExpanded": 70,
+          "recoverySelections": 0,
+          "checkpointSelections": 4,
+          "timeCutSearches": 5,
+          "allocatedMs": 56132,
+          "budgetAllocations": {
+            "tactical": 7,
+            "final": 6,
+            "setup": 2,
+            "setup-simple": 1,
+            "tactical-wide": 12,
+            "terminal": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 22,
+          "remainingTurnMs": 4622,
+          "remainingTurnNodes": 1420,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 37
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 22,
+          "selected": 22,
+          "fallback": 0,
+          "expanded": 6876,
+          "maxMs": 1551,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 4,
+            "2": 4,
+            "3": 14
+          },
+          "totalMs": 17965,
+          "replans": 11,
+          "budgetSkips": 0,
+          "capSkips": 16,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2873,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 38
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 42,
+          "battleDecisions": 37,
+          "counts": {
+            "planned": 29,
+            "forced": 2,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 6,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 4,
+            "1": 1,
+            "2": 3,
+            "3": 1,
+            "4": 1,
+            "5": 21
+          },
+          "actions": {
+            "trainer": 11,
+            "attachSpecial": 2,
+            "attach": 11,
+            "attack": 7,
+            "bench": 1,
+            "endTurn": 4,
+            "retreat": 1,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 26,
+            "attacks": 7,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 31,
+          "plannedShare": 0.7837837837837838,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 21,
+          "targetDepthShare": 0.7241379310344828,
+          "fourOrFiveTurns": 22
+        },
+        "lower": {
+          "decisions": 41,
+          "battleDecisions": 38,
+          "counts": {
+            "planned": 22,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 16,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 4,
+            "2": 4,
+            "3": 14
+          },
+          "actions": {
+            "bench": 5,
+            "attach": 11,
+            "trainer": 8,
+            "attachSpecial": 3,
+            "endTurn": 4,
+            "attack": 7,
+            "promote": 3
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 25,
+            "attacks": 7,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 22,
+          "plannedShare": 0.5789473684210527,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 14,
+          "targetDepthShare": 0.6363636363636364,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/120/opponent/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 29,
+      "actions": 103,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 30,
+          "selected": 30,
+          "fallback": 0,
+          "expanded": 12158,
+          "maxMs": 1526,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "2": 2,
+            "3": 26
+          },
+          "totalMs": 28287,
+          "replans": 15,
+          "budgetSkips": 0,
+          "capSkips": 15,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 3005,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 45
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 38,
+          "selected": 38,
+          "fallback": 0,
+          "expanded": 18092,
+          "maxMs": 2004,
+          "forced": 0,
+          "fourTurnFallback": 4,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "1": 4,
+            "2": 2,
+            "4": 1,
+            "5": 31
+          },
+          "totalMs": 56156,
+          "replans": 24,
+          "budgetSkips": 11,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 11,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5025,
+          "extensionAttempts": 35,
+          "extensionSelections": 31,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 4929,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 3,
+          "timeCutSearches": 4,
+          "allocatedMs": 78840,
+          "budgetAllocations": {
+            "tactical-wide": 11,
+            "final": 8,
+            "tactical": 14,
+            "terminal": 5
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 28,
+          "remainingTurnMs": 2883,
+          "remainingTurnNodes": 850,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 49
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 50,
+          "battleDecisions": 45,
+          "counts": {
+            "planned": 30,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 15,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "2": 2,
+            "3": 26
+          },
+          "actions": {
+            "attachSpecial": 2,
+            "attach": 15,
+            "trainer": 11,
+            "endTurn": 4,
+            "bench": 1,
+            "attack": 11,
+            "retreat": 1,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 31,
+            "attacks": 11,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 30,
+          "plannedShare": 0.6666666666666666,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 26,
+          "targetDepthShare": 0.8666666666666667,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 53,
+          "battleDecisions": 49,
+          "counts": {
+            "planned": 38,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 11,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 4,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 4,
+            "2": 2,
+            "4": 1,
+            "5": 31
+          },
+          "actions": {
+            "trainer": 10,
+            "bench": 6,
+            "attach": 14,
+            "attachSpecial": 3,
+            "attack": 8,
+            "promote": 4,
+            "retreat": 2,
+            "endTurn": 6
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 32,
+            "attacks": 8,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 6,
+            "passedByPath": {}
+          },
+          "attempts": 38,
+          "plannedShare": 0.7755102040816326,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 31,
+          "targetDepthShare": 0.8157894736842105,
+          "fourOrFiveTurns": 32
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 27,
+      "actions": 101,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 26,
+          "selected": 26,
+          "fallback": 0,
+          "expanded": 10718,
+          "maxMs": 1778,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "2": 2,
+            "3": 22
+          },
+          "totalMs": 26699,
+          "replans": 13,
+          "budgetSkips": 0,
+          "capSkips": 20,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 3358,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 46
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 37,
+          "selected": 37,
+          "fallback": 0,
+          "expanded": 17725,
+          "maxMs": 2259,
+          "forced": 0,
+          "fourTurnFallback": 8,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 1,
+            "2": 2,
+            "4": 7,
+            "5": 27
+          },
+          "totalMs": 53439,
+          "replans": 23,
+          "budgetSkips": 8,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 8,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5001,
+          "extensionAttempts": 36,
+          "extensionSelections": 27,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 5113,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 2,
+          "timeCutSearches": 6,
+          "allocatedMs": 76787,
+          "budgetAllocations": {
+            "tactical-wide": 16,
+            "tactical": 9,
+            "final": 8,
+            "terminal": 3,
+            "setup": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 27,
+          "remainingTurnMs": 4644,
+          "remainingTurnNodes": 1444,
+          "turnAttempts": 1,
+          "enabled": true,
+          "battleDecisions": 45
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 53,
+          "battleDecisions": 46,
+          "counts": {
+            "planned": 26,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 20,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 4,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "2": 2,
+            "3": 22
+          },
+          "actions": {
+            "attachSpecial": 3,
+            "attach": 13,
+            "trainer": 12,
+            "attack": 10,
+            "bench": 4,
+            "endTurn": 3,
+            "retreat": 1,
+            "effectChoice": 4,
+            "promote": 3
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 36,
+            "attacks": 10,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {}
+          },
+          "attempts": 26,
+          "plannedShare": 0.5652173913043478,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 22,
+          "targetDepthShare": 0.8461538461538461,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 48,
+          "battleDecisions": 45,
+          "counts": {
+            "planned": 37,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 8,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 1,
+            "2": 2,
+            "4": 7,
+            "5": 27
+          },
+          "actions": {
+            "bench": 4,
+            "attach": 13,
+            "trainer": 11,
+            "attachSpecial": 3,
+            "endTurn": 2,
+            "attack": 12,
+            "promote": 3
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 31,
+            "attacks": 12,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 2,
+            "passedByPath": {}
+          },
+          "attempts": 37,
+          "plannedShare": 0.8222222222222222,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 27,
+          "targetDepthShare": 0.7297297297297297,
+          "fourOrFiveTurns": 34
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/121/player/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 15,
+      "actions": 54,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 23,
+          "selected": 23,
+          "fallback": 0,
+          "expanded": 9862,
+          "maxMs": 2021,
+          "forced": 0,
+          "fourTurnFallback": 9,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 3,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 12
+          },
+          "totalMs": 32559,
+          "replans": 15,
+          "budgetSkips": 2,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 2,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5011,
+          "extensionAttempts": 17,
+          "extensionSelections": 12,
+          "extensionCoverageRejections": 3,
+          "extensionExpanded": 2414,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 2,
+          "timeCutSearches": 5,
+          "allocatedMs": 46209,
+          "budgetAllocations": {
+            "tactical": 9,
+            "final": 6,
+            "tactical-wide": 7,
+            "terminal": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 15,
+          "remainingTurnMs": 3366,
+          "remainingTurnNodes": 1004,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 25
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 14,
+          "selected": 14,
+          "fallback": 0,
+          "expanded": 5456,
+          "maxMs": 1270,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 12
+          },
+          "totalMs": 12208,
+          "replans": 7,
+          "budgetSkips": 0,
+          "capSkips": 8,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2395,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 22
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 30,
+          "battleDecisions": 25,
+          "counts": {
+            "planned": 23,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 2,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "2": 2,
+            "3": 3,
+            "4": 3,
+            "5": 12
+          },
+          "actions": {
+            "attachSpecial": 2,
+            "attach": 8,
+            "trainer": 5,
+            "endTurn": 3,
+            "bench": 2,
+            "attack": 5,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 13,
+            "attacks": 5,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {}
+          },
+          "attempts": 23,
+          "plannedShare": 0.92,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 12,
+          "targetDepthShare": 0.5217391304347826,
+          "fourOrFiveTurns": 15
+        },
+        "lower": {
+          "decisions": 24,
+          "battleDecisions": 22,
+          "counts": {
+            "planned": 14,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 8,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 12
+          },
+          "actions": {
+            "trainer": 4,
+            "attach": 7,
+            "endTurn": 4,
+            "bench": 3,
+            "attachSpecial": 1,
+            "attack": 3,
+            "promote": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 8,
+            "attacks": 3,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 14,
+          "plannedShare": 0.6363636363636364,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 12,
+          "targetDepthShare": 0.8571428571428571,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/121/player/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 14,
+      "actions": 53,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 19,
+          "selected": 19,
+          "fallback": 0,
+          "expanded": 8846,
+          "maxMs": 1810,
+          "forced": 0,
+          "fourTurnFallback": 2,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "5": 17
+          },
+          "totalMs": 23127,
+          "replans": 12,
+          "budgetSkips": 4,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 4,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4461,
+          "extensionAttempts": 17,
+          "extensionSelections": 17,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 2410,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 41571,
+          "budgetAllocations": {
+            "tactical": 5,
+            "final": 4,
+            "tactical-wide": 7,
+            "setup": 1,
+            "terminal": 2
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 14,
+          "remainingTurnMs": 4561,
+          "remainingTurnNodes": 1388,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 23
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 14,
+          "selected": 14,
+          "fallback": 0,
+          "expanded": 5395,
+          "maxMs": 1051,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 12
+          },
+          "totalMs": 9931,
+          "replans": 7,
+          "budgetSkips": 0,
+          "capSkips": 9,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 1762,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 23
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 28,
+          "battleDecisions": 23,
+          "counts": {
+            "planned": 19,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 4,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "5": 17
+          },
+          "actions": {
+            "attachSpecial": 2,
+            "attach": 7,
+            "trainer": 5,
+            "attack": 6,
+            "bench": 2,
+            "endTurn": 1,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 14,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 19,
+          "plannedShare": 0.8260869565217391,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 17,
+          "targetDepthShare": 0.8947368421052632,
+          "fourOrFiveTurns": 17
+        },
+        "lower": {
+          "decisions": 25,
+          "battleDecisions": 23,
+          "counts": {
+            "planned": 14,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 9,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 12
+          },
+          "actions": {
+            "attach": 7,
+            "endTurn": 4,
+            "trainer": 5,
+            "bench": 3,
+            "attachSpecial": 1,
+            "attack": 3,
+            "promote": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 7,
+            "attacks": 3,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 14,
+          "plannedShare": 0.6086956521739131,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 12,
+          "targetDepthShare": 0.8571428571428571,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 27,
+      "actions": 97,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 28,
+          "selected": 28,
+          "fallback": 0,
+          "expanded": 12012,
+          "maxMs": 1840,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "2": 11,
+            "3": 15
+          },
+          "totalMs": 28279,
+          "replans": 14,
+          "budgetSkips": 0,
+          "capSkips": 16,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 3336,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 44
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 36,
+          "selected": 36,
+          "fallback": 0,
+          "expanded": 17687,
+          "maxMs": 1980,
+          "forced": 0,
+          "fourTurnFallback": 2,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "4": 1,
+            "5": 33
+          },
+          "totalMs": 50687,
+          "replans": 23,
+          "budgetSkips": 7,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 7,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4729,
+          "extensionAttempts": 34,
+          "extensionSelections": 33,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 4372,
+          "recoveryAttempts": 1,
+          "recoveryExpanded": 52,
+          "recoverySelections": 0,
+          "checkpointSelections": 1,
+          "timeCutSearches": 1,
+          "allocatedMs": 75503,
+          "budgetAllocations": {
+            "tactical": 10,
+            "final": 9,
+            "tactical-wide": 16,
+            "extra-tactical": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 26,
+          "remainingTurnMs": 678,
+          "remainingTurnNodes": 230,
+          "turnAttempts": 4,
+          "enabled": true,
+          "battleDecisions": 43
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 51,
+          "battleDecisions": 44,
+          "counts": {
+            "planned": 28,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 16,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "2": 11,
+            "3": 15
+          },
+          "actions": {
+            "attachSpecial": 3,
+            "attach": 14,
+            "trainer": 9,
+            "endTurn": 6,
+            "bench": 4,
+            "promote": 2,
+            "attack": 8,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 31,
+            "attacks": 8,
+            "endTurnWithAttack": 2,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {
+              "planned": 2
+            }
+          },
+          "attempts": 28,
+          "plannedShare": 0.6363636363636364,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 15,
+          "targetDepthShare": 0.5357142857142857,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 46,
+          "battleDecisions": 43,
+          "counts": {
+            "planned": 36,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 7,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "4": 1,
+            "5": 33
+          },
+          "actions": {
+            "trainer": 9,
+            "attach": 13,
+            "endTurn": 8,
+            "bench": 4,
+            "attachSpecial": 3,
+            "attack": 5,
+            "promote": 3,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 19,
+            "attacks": 5,
+            "endTurnWithAttack": 3,
+            "endTurnWithoutAttack": 5,
+            "passedByPath": {
+              "planned": 3
+            }
+          },
+          "attempts": 36,
+          "plannedShare": 0.8372093023255814,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 33,
+          "targetDepthShare": 0.9166666666666666,
+          "fourOrFiveTurns": 34
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "defensive-control/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 27,
+      "actions": 94,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 26,
+          "selected": 26,
+          "fallback": 0,
+          "expanded": 9946,
+          "maxMs": 1597,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "2": 4,
+            "3": 20
+          },
+          "totalMs": 23520,
+          "replans": 13,
+          "budgetSkips": 0,
+          "capSkips": 17,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2924,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 43
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 34,
+          "selected": 34,
+          "fallback": 0,
+          "expanded": 16138,
+          "maxMs": 1986,
+          "forced": 1,
+          "fourTurnFallback": 6,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "1": 1,
+            "2": 2,
+            "4": 4,
+            "5": 25
+          },
+          "totalMs": 46246,
+          "replans": 20,
+          "budgetSkips": 10,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 10,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5001,
+          "extensionAttempts": 31,
+          "extensionSelections": 25,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 4307,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 2,
+          "timeCutSearches": 3,
+          "allocatedMs": 68665,
+          "budgetAllocations": {
+            "tactical": 7,
+            "tactical-wide": 18,
+            "final": 5,
+            "setup": 2,
+            "terminal": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 27,
+          "remainingTurnMs": 4738,
+          "remainingTurnNodes": 1442,
+          "turnAttempts": 1,
+          "enabled": true,
+          "battleDecisions": 44
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 48,
+          "battleDecisions": 43,
+          "counts": {
+            "planned": 26,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 17,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 2,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "2": 4,
+            "3": 20
+          },
+          "actions": {
+            "attachSpecial": 2,
+            "attach": 13,
+            "trainer": 10,
+            "attack": 6,
+            "bench": 5,
+            "endTurn": 7,
+            "promote": 3,
+            "effectChoice": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 16,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 7,
+            "passedByPath": {}
+          },
+          "attempts": 26,
+          "plannedShare": 0.6046511627906976,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 20,
+          "targetDepthShare": 0.7692307692307693,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 46,
+          "battleDecisions": 44,
+          "counts": {
+            "planned": 33,
+            "forced": 1,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 10,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "1": 1,
+            "2": 2,
+            "4": 4,
+            "5": 25
+          },
+          "actions": {
+            "attach": 13,
+            "endTurn": 4,
+            "trainer": 11,
+            "bench": 2,
+            "attachSpecial": 3,
+            "attack": 10,
+            "retreat": 1,
+            "promote": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 29,
+            "attacks": 10,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 34,
+          "plannedShare": 0.75,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 25,
+          "targetDepthShare": 0.7575757575757576,
+          "fourOrFiveTurns": 29
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/player/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 16,
+      "actions": 57,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 22,
+          "selected": 22,
+          "fallback": 0,
+          "expanded": 9738,
+          "maxMs": 2264,
+          "forced": 0,
+          "fourTurnFallback": 11,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "1": 3,
+            "2": 1,
+            "3": 5,
+            "4": 3,
+            "5": 10
+          },
+          "totalMs": 30068,
+          "replans": 14,
+          "budgetSkips": 9,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 9,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5000,
+          "extensionAttempts": 14,
+          "extensionSelections": 10,
+          "extensionCoverageRejections": 2,
+          "extensionExpanded": 1604,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 1,
+          "timeCutSearches": 4,
+          "allocatedMs": 44438,
+          "budgetAllocations": {
+            "tactical-wide": 5,
+            "tactical": 11,
+            "final": 6
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 15,
+          "remainingTurnMs": 2059,
+          "remainingTurnNodes": 384,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 31
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 15,
+          "selected": 15,
+          "fallback": 0,
+          "expanded": 7338,
+          "maxMs": 1424,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "0": 1,
+            "2": 2,
+            "3": 12
+          },
+          "totalMs": 16337,
+          "replans": 7,
+          "budgetSkips": 0,
+          "capSkips": 9,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2688,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 24
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 33,
+          "battleDecisions": 31,
+          "counts": {
+            "planned": 22,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 9,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 3,
+            "2": 1,
+            "3": 5,
+            "4": 3,
+            "5": 10
+          },
+          "actions": {
+            "attach": 8,
+            "ability": 2,
+            "trainer": 8,
+            "endTurn": 4,
+            "retreat": 3,
+            "attack": 4,
+            "promote": 2,
+            "bench": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 5,
+            "attacks": 4,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 22,
+          "plannedShare": 0.7096774193548387,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 10,
+          "targetDepthShare": 0.45454545454545453,
+          "fourOrFiveTurns": 13
+        },
+        "lower": {
+          "decisions": 24,
+          "battleDecisions": 24,
+          "counts": {
+            "planned": 15,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 9,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 1,
+            "2": 2,
+            "3": 12
+          },
+          "actions": {
+            "bench": 1,
+            "ability": 2,
+            "attach": 7,
+            "trainer": 6,
+            "attack": 7,
+            "endTurn": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 19,
+            "attacks": 7,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 15,
+          "plannedShare": 0.625,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 12,
+          "targetDepthShare": 0.8,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/player/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 18,
+      "actions": 86,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 22,
+          "selected": 22,
+          "fallback": 0,
+          "expanded": 10028,
+          "maxMs": 1527,
+          "forced": 0,
+          "fourTurnFallback": 8,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "3": 5,
+            "4": 1,
+            "5": 14
+          },
+          "totalMs": 25242,
+          "replans": 13,
+          "budgetSkips": 11,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 11,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4084,
+          "extensionAttempts": 15,
+          "extensionSelections": 14,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 1920,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 50056,
+          "budgetAllocations": {
+            "tactical-wide": 17,
+            "final": 4,
+            "tactical": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 18,
+          "remainingTurnMs": 3720,
+          "remainingTurnNodes": 1108,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 33
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 18,
+          "selected": 18,
+          "fallback": 0,
+          "expanded": 9200,
+          "maxMs": 1374,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "2": 4,
+            "3": 12
+          },
+          "totalMs": 20899,
+          "replans": 9,
+          "budgetSkips": 0,
+          "capSkips": 27,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2526,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 45
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 38,
+          "battleDecisions": 33,
+          "counts": {
+            "planned": 22,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 11,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "3": 5,
+            "4": 1,
+            "5": 14
+          },
+          "actions": {
+            "ability": 5,
+            "trainer": 10,
+            "attach": 8,
+            "attack": 7,
+            "endTurn": 2,
+            "retreat": 1,
+            "effectChoice": 5
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 13,
+            "attacks": 7,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 2,
+            "passedByPath": {}
+          },
+          "attempts": 22,
+          "plannedShare": 0.6666666666666666,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 14,
+          "targetDepthShare": 0.6363636363636364,
+          "fourOrFiveTurns": 15
+        },
+        "lower": {
+          "decisions": 48,
+          "battleDecisions": 45,
+          "counts": {
+            "planned": 18,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 27,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "2": 4,
+            "3": 12
+          },
+          "actions": {
+            "bench": 5,
+            "attach": 9,
+            "trainer": 12,
+            "ability": 8,
+            "endTurn": 5,
+            "retreat": 2,
+            "attack": 4,
+            "promote": 3
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 11,
+            "attacks": 4,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 5,
+            "passedByPath": {}
+          },
+          "attempts": 18,
+          "plannedShare": 0.4,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 12,
+          "targetDepthShare": 0.6666666666666666,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/opponent/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 20,
+      "actions": 90,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 20,
+          "selected": 19,
+          "fallback": 1,
+          "expanded": 9918,
+          "maxMs": 1302,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {
+            "no-complete-plan": 1
+          },
+          "depthCounts": {
+            "1": 2,
+            "3": 17
+          },
+          "totalMs": 20638,
+          "replans": 10,
+          "budgetSkips": 0,
+          "capSkips": 17,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2439,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 37
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 27,
+          "selected": 27,
+          "fallback": 0,
+          "expanded": 12872,
+          "maxMs": 1907,
+          "forced": 0,
+          "fourTurnFallback": 6,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "4": 4,
+            "5": 21
+          },
+          "totalMs": 34656,
+          "replans": 17,
+          "budgetSkips": 17,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 17,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5001,
+          "extensionAttempts": 25,
+          "extensionSelections": 21,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 3182,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 1,
+          "allocatedMs": 59703,
+          "budgetAllocations": {
+            "tactical-wide": 18,
+            "final": 7,
+            "tactical": 2
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 20,
+          "remainingTurnMs": 4360,
+          "remainingTurnNodes": 1346,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 44
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 43,
+          "battleDecisions": 37,
+          "counts": {
+            "planned": 19,
+            "forced": 0,
+            "failed-search": 1,
+            "cap-skip": 17,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 4,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 17
+          },
+          "actions": {
+            "ability": 4,
+            "attach": 10,
+            "trainer": 9,
+            "endTurn": 4,
+            "attack": 6,
+            "promote": 2,
+            "bench": 2,
+            "effectChoice": 4,
+            "retreat": 2
+          },
+          "fallbackReasons": {
+            "no-complete-plan": 1
+          },
+          "attackOpportunity": {
+            "available": 14,
+            "attacks": 6,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 20,
+          "plannedShare": 0.5135135135135135,
+          "attemptSuccessShare": 0.95,
+          "targetTurns": 3,
+          "targetDepthCount": 17,
+          "targetDepthShare": 0.8947368421052632,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 47,
+          "battleDecisions": 44,
+          "counts": {
+            "planned": 27,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 17,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "4": 4,
+            "5": 21
+          },
+          "actions": {
+            "bench": 3,
+            "attach": 9,
+            "ability": 7,
+            "trainer": 15,
+            "attack": 7,
+            "promote": 3,
+            "endTurn": 3
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 22,
+            "attacks": 7,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {}
+          },
+          "attempts": 27,
+          "plannedShare": 0.6136363636363636,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 21,
+          "targetDepthShare": 0.7777777777777778,
+          "fourOrFiveTurns": 25
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 22,
+      "actions": 91,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 22,
+          "selected": 22,
+          "fallback": 0,
+          "expanded": 11030,
+          "maxMs": 1305,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "0": 1,
+            "1": 1,
+            "3": 20
+          },
+          "totalMs": 22434,
+          "replans": 11,
+          "budgetSkips": 0,
+          "capSkips": 15,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2465,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 37
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 26,
+          "selected": 26,
+          "fallback": 0,
+          "expanded": 13270,
+          "maxMs": 1909,
+          "forced": 0,
+          "fourTurnFallback": 11,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "4": 11,
+            "5": 15
+          },
+          "totalMs": 35764,
+          "replans": 15,
+          "budgetSkips": 19,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 19,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5008,
+          "extensionAttempts": 26,
+          "extensionSelections": 15,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 3310,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 1,
+          "allocatedMs": 55980,
+          "budgetAllocations": {
+            "tactical-wide": 12,
+            "final": 4,
+            "tactical": 10
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 21,
+          "remainingTurnMs": 1245,
+          "remainingTurnNodes": 0,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 45
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 44,
+          "battleDecisions": 37,
+          "counts": {
+            "planned": 22,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 15,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 1,
+            "1": 1,
+            "3": 20
+          },
+          "actions": {
+            "trainer": 9,
+            "ability": 4,
+            "attach": 11,
+            "attack": 10,
+            "promote": 2,
+            "bench": 1,
+            "retreat": 1,
+            "effectChoice": 5,
+            "endTurn": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 25,
+            "attacks": 10,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 22,
+          "plannedShare": 0.5945945945945946,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 20,
+          "targetDepthShare": 0.9090909090909091,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 47,
+          "battleDecisions": 45,
+          "counts": {
+            "planned": 26,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 19,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "4": 11,
+            "5": 15
+          },
+          "actions": {
+            "bench": 3,
+            "ability": 4,
+            "attach": 11,
+            "trainer": 13,
+            "endTurn": 7,
+            "retreat": 3,
+            "attack": 4,
+            "promote": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 12,
+            "attacks": 4,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 7,
+            "passedByPath": {}
+          },
+          "attempts": 26,
+          "plannedShare": 0.5777777777777777,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 15,
+          "targetDepthShare": 0.5769230769230769,
+          "fourOrFiveTurns": 26
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/player/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 14,
+      "actions": 65,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 21,
+          "selected": 21,
+          "fallback": 0,
+          "expanded": 8550,
+          "maxMs": 2151,
+          "forced": 0,
+          "fourTurnFallback": 12,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "1": 1,
+            "3": 9,
+            "4": 2,
+            "5": 9
+          },
+          "totalMs": 24177,
+          "replans": 14,
+          "budgetSkips": 10,
+          "capSkips": 0,
+          "extraAttempts": 3,
+          "extraSelections": 3,
+          "extraBudgetSkips": 10,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5011,
+          "extensionAttempts": 11,
+          "extensionSelections": 9,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 1166,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 2,
+          "allocatedMs": 41969,
+          "budgetAllocations": {
+            "tactical-wide": 11,
+            "final": 5,
+            "tactical": 2,
+            "extra-tactical": 1,
+            "extra-tactical-wide": 1,
+            "extra-final": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 13,
+          "remainingTurnMs": 4054,
+          "remainingTurnNodes": 1152,
+          "turnAttempts": 1,
+          "enabled": true,
+          "battleDecisions": 31
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 13,
+          "selected": 13,
+          "fallback": 0,
+          "expanded": 6314,
+          "maxMs": 1291,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "0": 1,
+            "2": 6,
+            "3": 6
+          },
+          "totalMs": 13540,
+          "replans": 6,
+          "budgetSkips": 0,
+          "capSkips": 16,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2566,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 29
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 35,
+          "battleDecisions": 31,
+          "counts": {
+            "planned": 21,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 10,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 2,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 1,
+            "3": 9,
+            "4": 2,
+            "5": 9
+          },
+          "actions": {
+            "attach": 6,
+            "trainer": 9,
+            "bench": 4,
+            "ability": 5,
+            "endTurn": 4,
+            "promote": 2,
+            "attack": 3,
+            "effectChoice": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 8,
+            "attacks": 3,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 21,
+          "plannedShare": 0.6774193548387096,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 9,
+          "targetDepthShare": 0.42857142857142855,
+          "fourOrFiveTurns": 11
+        },
+        "lower": {
+          "decisions": 30,
+          "battleDecisions": 29,
+          "counts": {
+            "planned": 13,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 16,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 1,
+            "2": 6,
+            "3": 6
+          },
+          "actions": {
+            "ability": 4,
+            "attach": 6,
+            "trainer": 10,
+            "endTurn": 1,
+            "attack": 6,
+            "promote": 1,
+            "bench": 1,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 9,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 13,
+          "plannedShare": 0.4482758620689655,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 6,
+          "targetDepthShare": 0.46153846153846156,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/player/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 15,
+      "actions": 63,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 22,
+          "selected": 22,
+          "fallback": 0,
+          "expanded": 9760,
+          "maxMs": 1724,
+          "forced": 0,
+          "fourTurnFallback": 8,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 6,
+            "5": 14
+          },
+          "totalMs": 23966,
+          "replans": 15,
+          "budgetSkips": 5,
+          "capSkips": 0,
+          "extraAttempts": 2,
+          "extraSelections": 2,
+          "extraBudgetSkips": 5,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4623,
+          "extensionAttempts": 14,
+          "extensionSelections": 14,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 1696,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 47940,
+          "budgetAllocations": {
+            "tactical-wide": 12,
+            "final": 6,
+            "tactical": 2,
+            "extra-final": 1,
+            "extra-tactical": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 14,
+          "remainingTurnMs": 2182,
+          "remainingTurnNodes": 384,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 27
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 16,
+          "selected": 16,
+          "fallback": 0,
+          "expanded": 7716,
+          "maxMs": 1282,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "2": 4,
+            "3": 10
+          },
+          "totalMs": 15223,
+          "replans": 8,
+          "budgetSkips": 0,
+          "capSkips": 15,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2433,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 31
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 31,
+          "battleDecisions": 27,
+          "counts": {
+            "planned": 22,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 5,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 2,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 6,
+            "5": 14
+          },
+          "actions": {
+            "ability": 5,
+            "attach": 7,
+            "trainer": 5,
+            "attack": 3,
+            "promote": 2,
+            "bench": 2,
+            "endTurn": 4,
+            "retreat": 1,
+            "effectChoice": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 8,
+            "attacks": 3,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 22,
+          "plannedShare": 0.8148148148148148,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 14,
+          "targetDepthShare": 0.6363636363636364,
+          "fourOrFiveTurns": 14
+        },
+        "lower": {
+          "decisions": 32,
+          "battleDecisions": 31,
+          "counts": {
+            "planned": 16,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 15,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "2": 4,
+            "3": 10
+          },
+          "actions": {
+            "ability": 6,
+            "attach": 7,
+            "trainer": 10,
+            "endTurn": 3,
+            "attack": 5,
+            "promote": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 10,
+            "attacks": 5,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {}
+          },
+          "attempts": 16,
+          "plannedShare": 0.5161290322580645,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 10,
+          "targetDepthShare": 0.625,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/opponent/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 24,
+      "actions": 88,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 24,
+          "selected": 24,
+          "fallback": 0,
+          "expanded": 11834,
+          "maxMs": 2097,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 22
+          },
+          "totalMs": 27336,
+          "replans": 12,
+          "budgetSkips": 0,
+          "capSkips": 17,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 3627,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 41
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 28,
+          "selected": 28,
+          "fallback": 0,
+          "expanded": 13078,
+          "maxMs": 2013,
+          "forced": 0,
+          "fourTurnFallback": 13,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 1,
+            "1": 1,
+            "2": 5,
+            "4": 7,
+            "5": 14
+          },
+          "totalMs": 34936,
+          "replans": 16,
+          "budgetSkips": 13,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 13,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5000,
+          "extensionAttempts": 22,
+          "extensionSelections": 14,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 2790,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 1,
+          "timeCutSearches": 1,
+          "allocatedMs": 61452,
+          "budgetAllocations": {
+            "tactical-wide": 20,
+            "final": 5,
+            "tactical": 3
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 24,
+          "remainingTurnMs": 4676,
+          "remainingTurnNodes": 1442,
+          "turnAttempts": 1,
+          "enabled": true,
+          "battleDecisions": 41
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 46,
+          "battleDecisions": 41,
+          "counts": {
+            "planned": 24,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 17,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 2,
+            "promotion": 3,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 22
+          },
+          "actions": {
+            "ability": 5,
+            "attach": 12,
+            "trainer": 7,
+            "endTurn": 3,
+            "retreat": 2,
+            "attack": 9,
+            "promote": 3,
+            "bench": 3,
+            "effectChoice": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 20,
+            "attacks": 9,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {}
+          },
+          "attempts": 24,
+          "plannedShare": 0.5853658536585366,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 22,
+          "targetDepthShare": 0.9166666666666666,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 42,
+          "battleDecisions": 41,
+          "counts": {
+            "planned": 28,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 13,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 1,
+            "1": 1,
+            "2": 5,
+            "4": 7,
+            "5": 14
+          },
+          "actions": {
+            "ability": 5,
+            "attach": 11,
+            "trainer": 11,
+            "endTurn": 7,
+            "retreat": 2,
+            "attack": 5,
+            "promote": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 12,
+            "attacks": 5,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 7,
+            "passedByPath": {}
+          },
+          "attempts": 28,
+          "plannedShare": 0.6829268292682927,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 14,
+          "targetDepthShare": 0.5,
+          "fourOrFiveTurns": 21
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 13,
+      "actions": 72,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 12,
+          "selected": 12,
+          "fallback": 0,
+          "expanded": 6144,
+          "maxMs": 1252,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 10
+          },
+          "totalMs": 11912,
+          "replans": 6,
+          "budgetSkips": 0,
+          "capSkips": 16,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2445,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 28
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 19,
+          "selected": 19,
+          "fallback": 0,
+          "expanded": 8882,
+          "maxMs": 1621,
+          "forced": 0,
+          "fourTurnFallback": 9,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 3,
+            "4": 6,
+            "5": 10
+          },
+          "totalMs": 21975,
+          "replans": 12,
+          "budgetSkips": 20,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 20,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4451,
+          "extensionAttempts": 16,
+          "extensionSelections": 10,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 2048,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 42609,
+          "budgetAllocations": {
+            "tactical-wide": 11,
+            "final": 5,
+            "tactical": 3
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 13,
+          "remainingTurnMs": 3497,
+          "remainingTurnNodes": 846,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 39
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 32,
+          "battleDecisions": 28,
+          "counts": {
+            "planned": 12,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 16,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 2,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 10
+          },
+          "actions": {
+            "ability": 5,
+            "attach": 6,
+            "trainer": 9,
+            "attack": 5,
+            "promote": 2,
+            "bench": 2,
+            "effectChoice": 2,
+            "endTurn": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 11,
+            "attacks": 5,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 12,
+          "plannedShare": 0.42857142857142855,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 10,
+          "targetDepthShare": 0.8333333333333334,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 40,
+          "battleDecisions": 39,
+          "counts": {
+            "planned": 19,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 20,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 0,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "4": 6,
+            "5": 10
+          },
+          "actions": {
+            "ability": 7,
+            "attach": 7,
+            "trainer": 15,
+            "endTurn": 4,
+            "retreat": 2,
+            "attack": 3,
+            "promote": 1,
+            "bench": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 6,
+            "attacks": 3,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 19,
+          "plannedShare": 0.48717948717948717,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 10,
+          "targetDepthShare": 0.5263157894736842,
+          "fourOrFiveTurns": 16
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/player/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 19,
+      "actions": 108,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 27,
+          "selected": 27,
+          "fallback": 0,
+          "expanded": 11342,
+          "maxMs": 2259,
+          "forced": 0,
+          "fourTurnFallback": 10,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 3,
+            "1": 1,
+            "2": 2,
+            "3": 2,
+            "4": 4,
+            "5": 15
+          },
+          "totalMs": 37157,
+          "replans": 17,
+          "budgetSkips": 12,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 12,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5003,
+          "extensionAttempts": 20,
+          "extensionSelections": 15,
+          "extensionCoverageRejections": 3,
+          "extensionExpanded": 2454,
+          "recoveryAttempts": 1,
+          "recoveryExpanded": 64,
+          "recoverySelections": 0,
+          "checkpointSelections": 2,
+          "timeCutSearches": 5,
+          "allocatedMs": 54362,
+          "budgetAllocations": {
+            "tactical": 6,
+            "final": 6,
+            "extra-tactical": 1,
+            "tactical-wide": 14
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 19,
+          "remainingTurnMs": 4258,
+          "remainingTurnNodes": 1266,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 39
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 18,
+          "selected": 18,
+          "fallback": 0,
+          "expanded": 9110,
+          "maxMs": 1686,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "2": 4,
+            "3": 14
+          },
+          "totalMs": 20854,
+          "replans": 9,
+          "budgetSkips": 0,
+          "capSkips": 22,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 3211,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 45
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 51,
+          "battleDecisions": 39,
+          "counts": {
+            "planned": 27,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 12,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 11,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "1": 1,
+            "2": 2,
+            "3": 2,
+            "4": 4,
+            "5": 15
+          },
+          "actions": {
+            "attach": 10,
+            "trainer": 8,
+            "bench": 4,
+            "effectChoice": 11,
+            "endTurn": 3,
+            "evolve": 2,
+            "attack": 7,
+            "promote": 1,
+            "ability": 4,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 22,
+            "attacks": 7,
+            "endTurnWithAttack": 2,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {
+              "planned": 2
+            }
+          },
+          "attempts": 27,
+          "plannedShare": 0.6923076923076923,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 15,
+          "targetDepthShare": 0.5555555555555556,
+          "fourOrFiveTurns": 19
+        },
+        "lower": {
+          "decisions": 57,
+          "battleDecisions": 45,
+          "counts": {
+            "planned": 18,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 22,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 5,
+            "legacy": 0,
+            "effect-choice": 10,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "2": 4,
+            "3": 14
+          },
+          "actions": {
+            "trainer": 8,
+            "bench": 5,
+            "attach": 9,
+            "endTurn": 5,
+            "evolve": 2,
+            "ability": 11,
+            "attack": 4,
+            "promote": 2,
+            "effectChoice": 10,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 17,
+            "attacks": 4,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 5,
+            "passedByPath": {}
+          },
+          "attempts": 18,
+          "plannedShare": 0.4,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 14,
+          "targetDepthShare": 0.7777777777777778,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/player/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 14,
+      "actions": 79,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 19,
+          "selected": 19,
+          "fallback": 0,
+          "expanded": 7930,
+          "maxMs": 1451,
+          "forced": 0,
+          "fourTurnFallback": 10,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "3": 7,
+            "4": 1,
+            "5": 9
+          },
+          "totalMs": 21562,
+          "replans": 12,
+          "budgetSkips": 8,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 8,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4208,
+          "extensionAttempts": 10,
+          "extensionSelections": 9,
+          "extensionCoverageRejections": 1,
+          "extensionExpanded": 1198,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 1,
+          "allocatedMs": 41556,
+          "budgetAllocations": {
+            "tactical": 2,
+            "final": 4,
+            "tactical-wide": 12,
+            "extra-tactical-wide": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 14,
+          "remainingTurnMs": 3746,
+          "remainingTurnNodes": 1140,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 27
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 14,
+          "selected": 13,
+          "fallback": 1,
+          "expanded": 6818,
+          "maxMs": 1433,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {
+            "no-complete-plan": 1
+          },
+          "depthCounts": {
+            "2": 2,
+            "3": 11
+          },
+          "totalMs": 14058,
+          "replans": 7,
+          "budgetSkips": 0,
+          "capSkips": 19,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2654,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 36
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 36,
+          "battleDecisions": 27,
+          "counts": {
+            "planned": 19,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 8,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 8,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "3": 7,
+            "4": 1,
+            "5": 9
+          },
+          "actions": {
+            "attach": 7,
+            "trainer": 7,
+            "bench": 4,
+            "effectChoice": 8,
+            "attack": 7,
+            "evolve": 1,
+            "promote": 1,
+            "ability": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 26,
+            "attacks": 7,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 0,
+            "passedByPath": {}
+          },
+          "attempts": 19,
+          "plannedShare": 0.7037037037037037,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 9,
+          "targetDepthShare": 0.47368421052631576,
+          "fourOrFiveTurns": 10
+        },
+        "lower": {
+          "decisions": 43,
+          "battleDecisions": 36,
+          "counts": {
+            "planned": 13,
+            "forced": 0,
+            "failed-search": 1,
+            "cap-skip": 19,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 3,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "2": 2,
+            "3": 11
+          },
+          "actions": {
+            "attach": 7,
+            "trainer": 8,
+            "bench": 5,
+            "endTurn": 4,
+            "evolve": 2,
+            "ability": 6,
+            "retreat": 1,
+            "effectChoice": 5,
+            "attack": 3,
+            "promote": 2
+          },
+          "fallbackReasons": {
+            "no-complete-plan": 1
+          },
+          "attackOpportunity": {
+            "available": 7,
+            "attacks": 3,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 14,
+          "plannedShare": 0.3611111111111111,
+          "attemptSuccessShare": 0.9285714285714286,
+          "targetTurns": 3,
+          "targetDepthCount": 11,
+          "targetDepthShare": 0.8461538461538461,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/opponent/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Advanced",
+      "winnerStyle": "random",
+      "turnNumber": 13,
+      "actions": 61,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 14,
+          "selected": 14,
+          "fallback": 0,
+          "expanded": 6786,
+          "maxMs": 1482,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "2": 2,
+            "3": 12
+          },
+          "totalMs": 12896,
+          "replans": 7,
+          "budgetSkips": 0,
+          "capSkips": 6,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2426,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 20
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 17,
+          "selected": 17,
+          "fallback": 0,
+          "expanded": 7680,
+          "maxMs": 2139,
+          "forced": 0,
+          "fourTurnFallback": 9,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "1": 3,
+            "2": 1,
+            "3": 3,
+            "4": 4,
+            "5": 6
+          },
+          "totalMs": 21891,
+          "replans": 11,
+          "budgetSkips": 11,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 11,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5003,
+          "extensionAttempts": 11,
+          "extensionSelections": 6,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 1394,
+          "recoveryAttempts": 1,
+          "recoveryExpanded": 71,
+          "recoverySelections": 0,
+          "checkpointSelections": 2,
+          "timeCutSearches": 1,
+          "allocatedMs": 36400,
+          "budgetAllocations": {
+            "tactical": 2,
+            "tactical-wide": 9,
+            "final": 5,
+            "extra-tactical": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 12,
+          "remainingTurnMs": 1490,
+          "remainingTurnNodes": 296,
+          "turnAttempts": 3,
+          "enabled": true,
+          "battleDecisions": 28
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 26,
+          "battleDecisions": 20,
+          "counts": {
+            "planned": 14,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 6,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "2": 2,
+            "3": 12
+          },
+          "actions": {
+            "attach": 7,
+            "endTurn": 1,
+            "attack": 6,
+            "effectChoice": 5,
+            "bench": 3,
+            "evolve": 3,
+            "promote": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 16,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 14,
+          "plannedShare": 0.7,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 12,
+          "targetDepthShare": 0.8571428571428571,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 35,
+          "battleDecisions": 28,
+          "counts": {
+            "planned": 17,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 11,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 5,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 3,
+            "2": 1,
+            "3": 3,
+            "4": 4,
+            "5": 6
+          },
+          "actions": {
+            "trainer": 8,
+            "bench": 5,
+            "attach": 5,
+            "effectChoice": 5,
+            "endTurn": 2,
+            "promote": 2,
+            "ability": 3,
+            "attack": 4,
+            "evolve": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 9,
+            "attacks": 4,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 2,
+            "passedByPath": {}
+          },
+          "attempts": 17,
+          "plannedShare": 0.6071428571428571,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 6,
+          "targetDepthShare": 0.35294117647058826,
+          "fourOrFiveTurns": 10
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/120/opponent/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 17,
+      "actions": 80,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 16,
+          "selected": 16,
+          "fallback": 0,
+          "expanded": 7378,
+          "maxMs": 1187,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 4,
+            "2": 1,
+            "3": 11
+          },
+          "totalMs": 13976,
+          "replans": 8,
+          "budgetSkips": 0,
+          "capSkips": 20,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2361,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 39
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 23,
+          "selected": 23,
+          "fallback": 0,
+          "expanded": 9272,
+          "maxMs": 1638,
+          "forced": 0,
+          "fourTurnFallback": 20,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 1,
+            "2": 8,
+            "3": 3,
+            "4": 8,
+            "5": 3
+          },
+          "totalMs": 22576,
+          "replans": 14,
+          "budgetSkips": 7,
+          "capSkips": 0,
+          "extraAttempts": 2,
+          "extraSelections": 2,
+          "extraBudgetSkips": 7,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4712,
+          "extensionAttempts": 11,
+          "extensionSelections": 3,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 1362,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 51049,
+          "budgetAllocations": {
+            "tactical": 3,
+            "final": 5,
+            "extra-final": 1,
+            "tactical-wide": 13,
+            "extra-tactical-wide": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 17,
+          "remainingTurnMs": 4756,
+          "remainingTurnNodes": 1442,
+          "turnAttempts": 1,
+          "enabled": true,
+          "battleDecisions": 30
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 47,
+          "battleDecisions": 39,
+          "counts": {
+            "planned": 16,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 20,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 3,
+            "legacy": 0,
+            "effect-choice": 6,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 4,
+            "2": 1,
+            "3": 11
+          },
+          "actions": {
+            "attach": 8,
+            "endTurn": 4,
+            "attack": 4,
+            "effectChoice": 6,
+            "bench": 3,
+            "trainer": 10,
+            "evolve": 1,
+            "ability": 7,
+            "promote": 2,
+            "retreat": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 18,
+            "attacks": 4,
+            "endTurnWithAttack": 1,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {
+              "planned": 1
+            }
+          },
+          "attempts": 16,
+          "plannedShare": 0.41025641025641024,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 11,
+          "targetDepthShare": 0.6875,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 33,
+          "battleDecisions": 30,
+          "counts": {
+            "planned": 23,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 7,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 2,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 1,
+            "2": 8,
+            "3": 3,
+            "4": 8,
+            "5": 3
+          },
+          "actions": {
+            "attach": 7,
+            "trainer": 8,
+            "bench": 4,
+            "effectChoice": 2,
+            "endTurn": 3,
+            "evolve": 2,
+            "promote": 1,
+            "attack": 6
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 14,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 3,
+            "passedByPath": {}
+          },
+          "attempts": 23,
+          "plannedShare": 0.7666666666666667,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 3,
+          "targetDepthShare": 0.13043478260869565,
+          "fourOrFiveTurns": 11
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/player/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 13,
+      "actions": 73,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 19,
+          "selected": 19,
+          "fallback": 0,
+          "expanded": 7358,
+          "maxMs": 2252,
+          "forced": 0,
+          "fourTurnFallback": 11,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "2": 1,
+            "3": 5,
+            "4": 4,
+            "5": 7
+          },
+          "totalMs": 24929,
+          "replans": 12,
+          "budgetSkips": 9,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 9,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5002,
+          "extensionAttempts": 12,
+          "extensionSelections": 7,
+          "extensionCoverageRejections": 3,
+          "extensionExpanded": 1254,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 1,
+          "timeCutSearches": 6,
+          "allocatedMs": 38173,
+          "budgetAllocations": {
+            "tactical-wide": 13,
+            "tactical": 1,
+            "final": 4,
+            "extra-tactical-wide": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 13,
+          "remainingTurnMs": 4444,
+          "remainingTurnNodes": 1360,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 28
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 12,
+          "selected": 11,
+          "fallback": 1,
+          "expanded": 5610,
+          "maxMs": 1265,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {
+            "no-complete-plan": 1
+          },
+          "depthCounts": {
+            "2": 3,
+            "3": 8
+          },
+          "totalMs": 12635,
+          "replans": 6,
+          "budgetSkips": 0,
+          "capSkips": 15,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2451,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 29
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 35,
+          "battleDecisions": 28,
+          "counts": {
+            "planned": 19,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 9,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 7,
+            "promotion": 0,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "2": 1,
+            "3": 5,
+            "4": 4,
+            "5": 7
+          },
+          "actions": {
+            "bench": 2,
+            "attach": 7,
+            "trainer": 10,
+            "effectChoice": 7,
+            "endTurn": 1,
+            "evolve": 2,
+            "attack": 6
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 18,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 1,
+            "passedByPath": {}
+          },
+          "attempts": 19,
+          "plannedShare": 0.6785714285714286,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 7,
+          "targetDepthShare": 0.3684210526315789,
+          "fourOrFiveTurns": 11
+        },
+        "lower": {
+          "decisions": 38,
+          "battleDecisions": 29,
+          "counts": {
+            "planned": 11,
+            "forced": 0,
+            "failed-search": 1,
+            "cap-skip": 15,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 2,
+            "legacy": 0,
+            "effect-choice": 7,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "2": 3,
+            "3": 8
+          },
+          "actions": {
+            "attach": 6,
+            "trainer": 8,
+            "bench": 4,
+            "effectChoice": 7,
+            "endTurn": 2,
+            "promote": 2,
+            "attack": 4,
+            "evolve": 1,
+            "ability": 4
+          },
+          "fallbackReasons": {
+            "no-complete-plan": 1
+          },
+          "attackOpportunity": {
+            "available": 22,
+            "attacks": 4,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 2,
+            "passedByPath": {}
+          },
+          "attempts": 12,
+          "plannedShare": 0.3793103448275862,
+          "attemptSuccessShare": 0.9166666666666666,
+          "targetTurns": 3,
+          "targetDepthCount": 8,
+          "targetDepthShare": 0.7272727272727273,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/player/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 20,
+      "actions": 97,
+      "planner": {
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 30,
+          "selected": 30,
+          "fallback": 0,
+          "expanded": 11978,
+          "maxMs": 2279,
+          "forced": 0,
+          "fourTurnFallback": 17,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 2,
+            "1": 3,
+            "2": 2,
+            "3": 7,
+            "4": 8,
+            "5": 8
+          },
+          "totalMs": 45859,
+          "replans": 20,
+          "budgetSkips": 11,
+          "capSkips": 0,
+          "extraAttempts": 1,
+          "extraSelections": 1,
+          "extraBudgetSkips": 11,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 5031,
+          "extensionAttempts": 18,
+          "extensionSelections": 8,
+          "extensionCoverageRejections": 5,
+          "extensionExpanded": 1762,
+          "recoveryAttempts": 2,
+          "recoveryExpanded": 204,
+          "recoverySelections": 0,
+          "checkpointSelections": 5,
+          "timeCutSearches": 16,
+          "allocatedMs": 58413,
+          "budgetAllocations": {
+            "tactical-wide": 19,
+            "tactical": 1,
+            "final": 9,
+            "extra-final": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 20,
+          "remainingTurnMs": 98,
+          "remainingTurnNodes": 292,
+          "turnAttempts": 4,
+          "enabled": true,
+          "battleDecisions": 41
+        },
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 20,
+          "selected": 20,
+          "fallback": 0,
+          "expanded": 9076,
+          "maxMs": 1996,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 3,
+            "2": 7,
+            "3": 10
+          },
+          "totalMs": 22262,
+          "replans": 10,
+          "budgetSkips": 0,
+          "capSkips": 18,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 3267,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 39
+        }
+      },
+      "coverage": {
+        "higher": {
+          "decisions": 53,
+          "battleDecisions": 41,
+          "counts": {
+            "planned": 30,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 11,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 10,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 2,
+            "1": 3,
+            "2": 2,
+            "3": 7,
+            "4": 8,
+            "5": 8
+          },
+          "actions": {
+            "bench": 4,
+            "attach": 10,
+            "trainer": 10,
+            "effectChoice": 10,
+            "attack": 10,
+            "evolve": 4,
+            "promote": 2,
+            "ability": 3
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 38,
+            "attacks": 10,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 0,
+            "passedByPath": {}
+          },
+          "attempts": 30,
+          "plannedShare": 0.7317073170731707,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 8,
+          "targetDepthShare": 0.26666666666666666,
+          "fourOrFiveTurns": 16
+        },
+        "lower": {
+          "decisions": 44,
+          "battleDecisions": 39,
+          "counts": {
+            "planned": 20,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 18,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 1,
+            "legacy": 0,
+            "effect-choice": 3,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 3,
+            "2": 7,
+            "3": 10
+          },
+          "actions": {
+            "attach": 10,
+            "trainer": 10,
+            "bench": 4,
+            "effectChoice": 3,
+            "endTurn": 4,
+            "ability": 2,
+            "attack": 6,
+            "promote": 2,
+            "evolve": 2,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 17,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 20,
+          "plannedShare": 0.5128205128205128,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 10,
+          "targetDepthShare": 0.5,
+          "fourOrFiveTurns": null
+        }
+      },
+      "observationFailures": {
+        "higher": {},
+        "lower": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/opponent/player",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 20,
+      "actions": 103,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 20,
+          "selected": 20,
+          "fallback": 0,
+          "expanded": 9932,
+          "maxMs": 2651,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 18
+          },
+          "totalMs": 24574,
+          "replans": 10,
+          "budgetSkips": 0,
+          "capSkips": 21,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 4855,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 45
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 27,
+          "selected": 25,
+          "fallback": 2,
+          "expanded": 12094,
+          "maxMs": 1973,
+          "forced": 1,
+          "fourTurnFallback": 13,
+          "achievedTurns": 5,
+          "reasons": {
+            "uncontested-pass": 2
+          },
+          "depthCounts": {
+            "0": 3,
+            "2": 3,
+            "4": 8,
+            "5": 11
+          },
+          "totalMs": 34038,
+          "replans": 17,
+          "budgetSkips": 11,
+          "capSkips": 0,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 11,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4894,
+          "extensionAttempts": 21,
+          "extensionSelections": 11,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 2688,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 55978,
+          "budgetAllocations": {
+            "tactical": 7,
+            "final": 6,
+            "tactical-wide": 13
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 20,
+          "remainingTurnMs": 4492,
+          "remainingTurnNodes": 1346,
+          "turnAttempts": 2,
+          "enabled": true,
+          "battleDecisions": 38
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 55,
+          "battleDecisions": 45,
+          "counts": {
+            "planned": 20,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 21,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 4,
+            "legacy": 0,
+            "effect-choice": 8,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 18
+          },
+          "actions": {
+            "bench": 4,
+            "trainer": 10,
+            "attach": 10,
+            "effectChoice": 8,
+            "endTurn": 4,
+            "evolve": 2,
+            "ability": 8,
+            "attack": 6,
+            "promote": 2,
+            "retreat": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 18,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 20,
+          "plannedShare": 0.4444444444444444,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 18,
+          "targetDepthShare": 0.9,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 48,
+          "battleDecisions": 38,
+          "counts": {
+            "planned": 24,
+            "forced": 1,
+            "failed-search": 2,
+            "cap-skip": 0,
+            "budget-skip": 11,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 9,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "2": 3,
+            "4": 8,
+            "5": 11
+          },
+          "actions": {
+            "attach": 10,
+            "trainer": 9,
+            "bench": 3,
+            "effectChoice": 9,
+            "endTurn": 4,
+            "evolve": 2,
+            "retreat": 1,
+            "attack": 6,
+            "promote": 1,
+            "ability": 3
+          },
+          "fallbackReasons": {
+            "uncontested-pass": 2
+          },
+          "attackOpportunity": {
+            "available": 25,
+            "attacks": 6,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 27,
+          "plannedShare": 0.631578947368421,
+          "attemptSuccessShare": 0.9259259259259259,
+          "targetTurns": 5,
+          "targetDepthCount": 11,
+          "targetDepthShare": 0.4583333333333333,
+          "fourOrFiveTurns": 19
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    },
+    {
+      "id": "psychic-evolution/calibrated-preview/Advanced-Expert/121/opponent/opponent",
+      "status": "finished",
+      "reason": "prizes",
+      "winnerTier": "Expert",
+      "winnerStyle": "competitive",
+      "turnNumber": 19,
+      "actions": 112,
+      "planner": {
+        "lower": {
+          "difficulty": "Advanced",
+          "requestedHorizon": 3,
+          "attempted": 18,
+          "selected": 18,
+          "fallback": 0,
+          "expanded": 8956,
+          "maxMs": 1409,
+          "forced": 0,
+          "fourTurnFallback": 0,
+          "achievedTurns": 3,
+          "reasons": {},
+          "depthCounts": {
+            "1": 2,
+            "3": 16
+          },
+          "totalMs": 18287,
+          "replans": 9,
+          "budgetSkips": 0,
+          "capSkips": 24,
+          "extraAttempts": 0,
+          "extraSelections": 0,
+          "extraBudgetSkips": 0,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1024,
+          "maxTurnMs": 2755,
+          "extensionAttempts": 0,
+          "extensionSelections": 0,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 0,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 0,
+          "budgetAllocations": {},
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "enabled": true,
+          "battleDecisions": 47
+        },
+        "higher": {
+          "difficulty": "Expert",
+          "requestedHorizon": 5,
+          "attempted": 29,
+          "selected": 29,
+          "fallback": 0,
+          "expanded": 13254,
+          "maxMs": 1658,
+          "forced": 0,
+          "fourTurnFallback": 16,
+          "achievedTurns": 5,
+          "reasons": {},
+          "depthCounts": {
+            "0": 3,
+            "2": 4,
+            "4": 9,
+            "5": 13
+          },
+          "totalMs": 33842,
+          "replans": 19,
+          "budgetSkips": 11,
+          "capSkips": 0,
+          "extraAttempts": 2,
+          "extraSelections": 2,
+          "extraBudgetSkips": 11,
+          "extraPolicySkips": 0,
+          "maxTurnNodes": 1536,
+          "maxTurnMs": 4595,
+          "extensionAttempts": 22,
+          "extensionSelections": 13,
+          "extensionCoverageRejections": 0,
+          "extensionExpanded": 2900,
+          "recoveryAttempts": 0,
+          "recoveryExpanded": 0,
+          "recoverySelections": 0,
+          "checkpointSelections": 0,
+          "timeCutSearches": 0,
+          "allocatedMs": 63408,
+          "budgetAllocations": {
+            "tactical": 4,
+            "final": 7,
+            "tactical-wide": 16,
+            "extra-tactical-wide": 1,
+            "extra-final": 1
+          },
+          "hypothesisFailures": {},
+          "unmappedTypes": {},
+          "budgetTurn": 19,
+          "remainingTurnMs": 1733,
+          "remainingTurnNodes": 314,
+          "turnAttempts": 5,
+          "enabled": true,
+          "battleDecisions": 40
+        }
+      },
+      "coverage": {
+        "lower": {
+          "decisions": 62,
+          "battleDecisions": 47,
+          "counts": {
+            "planned": 18,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 24,
+            "budget-skip": 0,
+            "session-skip": 0,
+            "policy-bypass": 5,
+            "legacy": 0,
+            "effect-choice": 13,
+            "promotion": 2,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "1": 2,
+            "3": 16
+          },
+          "actions": {
+            "bench": 4,
+            "trainer": 10,
+            "attach": 9,
+            "effectChoice": 13,
+            "endTurn": 4,
+            "evolve": 2,
+            "ability": 11,
+            "attack": 5,
+            "promote": 2,
+            "retreat": 2
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 20,
+            "attacks": 5,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 4,
+            "passedByPath": {}
+          },
+          "attempts": 18,
+          "plannedShare": 0.3829787234042553,
+          "attemptSuccessShare": 1,
+          "targetTurns": 3,
+          "targetDepthCount": 16,
+          "targetDepthShare": 0.8888888888888888,
+          "fourOrFiveTurns": null
+        },
+        "higher": {
+          "decisions": 50,
+          "battleDecisions": 40,
+          "counts": {
+            "planned": 29,
+            "forced": 0,
+            "failed-search": 0,
+            "cap-skip": 0,
+            "budget-skip": 11,
+            "session-skip": 0,
+            "policy-bypass": 0,
+            "legacy": 0,
+            "effect-choice": 9,
+            "promotion": 1,
+            "setup": 0,
+            "other-phase": 0
+          },
+          "depths": {
+            "0": 3,
+            "2": 4,
+            "4": 9,
+            "5": 13
+          },
+          "actions": {
+            "attach": 10,
+            "trainer": 9,
+            "bench": 3,
+            "effectChoice": 9,
+            "endTurn": 2,
+            "evolve": 2,
+            "retreat": 1,
+            "ability": 5,
+            "attack": 8,
+            "promote": 1
+          },
+          "fallbackReasons": {},
+          "attackOpportunity": {
+            "available": 25,
+            "attacks": 8,
+            "endTurnWithAttack": 0,
+            "endTurnWithoutAttack": 2,
+            "passedByPath": {}
+          },
+          "attempts": 29,
+          "plannedShare": 0.725,
+          "attemptSuccessShare": 1,
+          "targetTurns": 5,
+          "targetDepthCount": 13,
+          "targetDepthShare": 0.4482758620689655,
+          "fourOrFiveTurns": 22
+        }
+      },
+      "observationFailures": {
+        "lower": {},
+        "higher": {}
+      }
+    }
+  ]
+}
