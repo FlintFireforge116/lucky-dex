@@ -1616,7 +1616,7 @@
           const healed=Math.min(p.damage,legendaryHealAmount(ctx.state,p,ctx.cardById,n*10));p.damage-=healed;draw(s,healed/10);
         }break;}
       case 'magicDarts':{if(ctx.resolvingChoice){const p=selected(foe);if(p)p.damage=Number(p.damage||0)+10*Number(e.heads||0);}else chooseTarget(foe,null,'dart');break;}
-      case 'pranks':if(foe.discard.length){if(ctx.resolvingChoice){const i=Number(a.choiceDiscardIndex);if(foe.discard[i])foe.deck.unshift(...foe.discard.splice(i,1));}else request({kind:'discardCard',side:'self',discardZone:'opponent'},{stage:'discard'});}break;
+      case 'pranks':if(foe.discard.length){if(ctx.resolvingChoice){const i=Number(a.choiceDiscardIndex);if(foe.discard[i]){const refs=foe.discard.splice(i,1);foe.deck.unshift(...refs);ctx.publicDeckInsert?.(foe,'top',refs);}}else{ctx.publicDeckInsert?.(foe,'top',[]);request({kind:'discardCard',side:'self',discardZone:'opponent'},{stage:'discard'});}}break;
       case 'callFire':{const n=Math.min(Number(e.heads||0),neoDiscardAvailable(ctx,s,'Fire'));if(n){const recovered=neoTakeDiscard(ctx,s,'Fire',n);neoRecoveredEnergyToHand(ctx,s,'Fire',recovered,'gym2-128');}break;}
       case 'groupAttack':{const space=Number(s.benchLimit||3)-s.bench.length;for(let i=0;i<space;i++){const ix=s.deck.findIndex(r=>ctx.canPutInPlay?.(s,r)!==false&&card(r)?.name==="Koga's Zubat");if(ix<0)break;ctx.benchCard?.(s,s.deck.splice(ix,1)[0]);}ctx.shuffle?.(ctx.state,s.deck);break;}
       case 'amnesia':{if(!ctx.defender)break;if(ctx.resolvingChoice){ctx.defender.locks=ctx.defender.locks||[];ctx.defender.locks.push({action:'attack',attackName:String(card(ctx.defender)?.attacks?.[Number(a.choiceAttackIndex)]?.name||''),expiresTurn:ctx.state.turnNumber+1});}else request({kind:'attack',side:'self',attackSide:ctx.foeSide,zone:'active'},{stage:'blockAttack'});break;}
@@ -2840,10 +2840,10 @@
         break;
       }
       case 'warpHoleChoose':{
-        if(!ctx.resolvingChoice){if(us.discard.length)ctx.requestChoice?.({kind:'discardCard',side:'self',optional:true,effect:e});break;}
-        if(ctx.action?.choiceSkip)break;
+        if(!ctx.resolvingChoice){if(us.discard.length){ctx.publicDeckInsert?.(us,'top',[]);ctx.requestChoice?.({kind:'discardCard',side:'self',optional:true,effect:e});}break;}
+        if(ctx.action?.choiceSkip){ctx.publicDeckInsert?.(us,'top',[]);break;}
         const index=Number(ctx.action?.choiceDiscardIndex);
-        if(Number.isInteger(index)&&index>=0&&index<us.discard.length){const [ref]=us.discard.splice(index,1);us.deck.unshift(ref);log({returned:ref.cardId});}
+        if(Number.isInteger(index)&&index>=0&&index<us.discard.length){const [ref]=us.discard.splice(index,1);us.deck.unshift(ref);ctx.publicDeckInsert?.(us,'top',[ref]);log({returned:ref.cardId});}
         break;
       }
       case 'strangeSpiral':{
@@ -8465,15 +8465,17 @@
         ...(d?.specialEnergy||[]).map(ref=>({ref,label:'Move '+unit(ref.cardId)+' to bottom of deck'}))];
       if(!e.stage){let tails=0,results=[];for(let i=0;i<60;i++){const heads=coin(ctx);results.push(heads);if(heads)break;tails++;}
         ctx.state.log.push({type:'coin',side:ctx.foeSide,reason:'Tail Influence',heads:results.filter(Boolean).length,results});
-        if(tails&&available().length)options(available().map(x=>x.label),'energy');
-        // Count is captured at the first choice instead of falsely moving only one.
-        ctx.state.dp2TailInfluenceRemaining=tails;return;
+        // Keep the count only while a real selection is pending. A completed
+        // attack must not leave transient choice metadata on the battle state.
+        if(tails&&available().length){ctx.state.dp2TailInfluenceRemaining=tails;ctx.publicDeckInsert?.(foe,'bottom',[]);options(available().map(x=>x.label),'energy');}
+        else delete ctx.state.dp2TailInfluenceRemaining;return;
       }
       if(e.stage==='energy'&&ctx.resolvingChoice){const item=available()[Number(ctx.action?.choiceOption||0)];if(!item)return;
-        if(item.ref){d.specialEnergy.splice(d.specialEnergy.indexOf(item.ref),1);foe.deck.push(item.ref);}
+        if(item.ref){d.specialEnergy.splice(d.specialEnergy.indexOf(item.ref),1);foe.deck.push(item.ref);ctx.publicDeckInsert?.(foe,'bottom',[item.ref]);}
         else if(!historicalRemoveBasic(ctx,foe,d,item.type,'deck',neoBasicIds,'dp2-tail-influence'))return;
-        const remain=Math.max(0,Number(ctx.state.dp2TailInfluenceRemaining||1)-1);ctx.state.dp2TailInfluenceRemaining=remain;
-        if(remain&&available().length)options(available().map(x=>x.label),'energy');return;
+        const remain=Math.max(0,Number(ctx.state.dp2TailInfluenceRemaining||1)-1);
+        if(remain&&available().length){ctx.state.dp2TailInfluenceRemaining=remain;options(available().map(x=>x.label),'energy');}
+        else delete ctx.state.dp2TailInfluenceRemaining;return;
       }return;
     }
     if(n===10&&rule==='darkWingFlaps'){
@@ -10911,9 +10913,9 @@
       ask(choices.map(x=>({label:'Evolve '+name(x.p)+' into '+name(x.ref),cardId:x.ref.cardId})),'evolve');return;
     }
     if(k==='51:serveTrash'){
-      const items=foe.discard;if(ctx.resolvingChoice&&Number(ctx.action?.choiceOption)>=Number(e.refUids?.length||0))return;
-      if(ctx.resolvingChoice){const ref=items.find(r=>r.uid===(e.refUids||[])[Number(ctx.action?.choiceOption)]);if(ref)foe.deck.unshift(...foe.discard.splice(foe.discard.indexOf(ref),1));return;}
-      ask([...items.map(r=>({label:'Place '+name(r)+' atop opponent deck',cardId:r.cardId})),{label:'Do not use Serve Trash'}],'top',{refUids:items.map(r=>r.uid)});return;
+      const items=foe.discard;if(ctx.resolvingChoice&&Number(ctx.action?.choiceOption)>=Number(e.refUids?.length||0)){ctx.publicDeckInsert?.(foe,'top',[]);return;}
+      if(ctx.resolvingChoice){const ref=items.find(r=>r.uid===(e.refUids||[])[Number(ctx.action?.choiceOption)]);if(ref){const refs=foe.discard.splice(foe.discard.indexOf(ref),1);foe.deck.unshift(...refs);ctx.publicDeckInsert?.(foe,'top',refs);}return;}
+      ctx.publicDeckInsert?.(foe,'top',[]);ask([...items.map(r=>({label:'Place '+name(r)+' atop opponent deck',cardId:r.cardId})),{label:'Do not use Serve Trash'}],'top',{refUids:items.map(r=>r.uid)});return;
     }
     if(k==='fossilReaction'){
       if(!ctx.resolvingChoice){

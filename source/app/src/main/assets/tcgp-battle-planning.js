@@ -484,7 +484,7 @@
       if(audience!=='public'&&!SIDES.includes(audience))fail('invalid event audience');
       if(audience!=='public'&&audience!==viewer)return false;
       const who=sideOf(event.side),kind=event.kind,next=clone(ledger),b=next.sides[who];
-      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[],returnBottom:['cards','usedOnTurn'],pitchBottom:['cards'],supplementalEnergy:['cardId','zoneGenerated','count']};
+      const allowed={revealHand:['cards'],revealTop:['cards'],handAdd:['count','cards'],handRemove:['count','cards'],draw:['count','cards'],shuffle:[],deckChange:['count'],handReset:['count'],forgetDeckOrder:[],returnBottom:['cards','usedOnTurn'],pitchBottom:['cards'],publicTopInsert:['cards'],publicBottomInsert:['cards'],supplementalEnergy:['cardId','zoneGenerated','count']};
       if(!Object.hasOwn(allowed,kind))fail('unsupported knowledge event');
       keys(event,['audience','side','kind',...allowed[kind]],'knowledge event');
       const seen=event.cards===undefined?null:knownIds(event.cards);
@@ -507,6 +507,11 @@
         case 'pitchBottom':{
           if(audience!=='public'||!seen||seen.length!==1||(data.cardById(seen[0])?.reprintOf||seen[0])!=='swsh8-77')fail('invalid public Pitch return');
           (b.bottomDeck||(b.bottomDeck=[])).push({cardId:seen[0]});b.deckCount++;break;}
+        case 'publicTopInsert':case 'publicBottomInsert':{
+          if(audience!=='public'||!seen||seen.length!==1||data.cardById(seen[0]).basicEnergy)fail('invalid public deck insertion');
+          if(kind==='publicTopInsert')b.topDeck.unshift(seen[0]);
+          else (b.bottomDeck||(b.bottomDeck=[])).push({cardId:seen[0]});
+          b.deckCount++;break;}
         case 'revealTop':{
           if(!seen||seen.length>b.deckCount)fail('deck reveal count mismatch');
           const bottom=b.bottomDeck||[],start=b.deckCount-bottom.length;
