@@ -828,10 +828,103 @@
     const foe=who==='player'?'opponent':'player',left=board.sides[foe].prizes.length;
     return !!slot&&left>0&&left<=data.CLASSIC.prizeValue(data.cardById(slot.cardId));
   }
+  // Energy saturation is a strategic-only heuristic. Keep raw effective
+  // Energy in the diagnostic breakdown, but offset units that cannot advance
+  // a printed attack, an ordinary evolution, or an audited reserve use.
+  // Never inspect a hand/deck to infer future evolutions or transfers.
+  const energyInvestmentProfiles=new WeakMap(),energyEvolutionProfiles=new WeakMap();
+  let energyEvolutionIndex;
+  function walkInvestmentEffect(e,visit){
+    if(!e||typeof e!=='object')return;
+    if(e.type)visit(e);
+    for(const v of Object.values(e))if(v&&typeof v==='object')walkInvestmentEffect(v,visit);
+  }
+  function investmentProfile(c){
+    if(!c)return {attacks:[],team:false};
+    if(energyInvestmentProfiles.has(c))return energyInvestmentProfiles.get(c);
+    const code=data.CLASSIC.ENERGY_CODE,valid=x=>typeof x==='string'&&Array.from(x).every(k=>energyCode[k]);
+    let team=false;
+    const attacks=(c.attacks||[]).filter(a=>valid(a.cost||'')).map(a=>{
+      let cost=String(a.cost||''),repeat='',unbounded=[],uncertain=false;
+      const atLeast=(k,n)=>{
+        if(!Number.isInteger(n)||n<0||n>20||!k)return;
+        if(k==='C'){cost+='C'.repeat(Math.max(0,n-cost.length));return;}
+        const missing=Math.max(0,n-Array.from(cost).filter(x=>x===k).length);
+        for(let i=0;i<missing;i++)cost=cost.includes('C')?cost.replace('C',k):cost+k;
+      };
+      walkInvestmentEffect(a.effect,e=>{
+        if(e.type==='energyDamage'&&e.source!=='opponent'){
+          if(e.all||e.allInPlay)team=true;
+          else if(e.specialCardsOnly){} // Special Energy has a conservative path below.
+          else if(e.energyTypes?.length||e.excludeCostColorless)uncertain=true;
+          else if(e.maxCount==null)unbounded.push(e.energyType||'*');
+          else atLeast(e.energyType?code[e.energyType]:'C',Number(e.extraAbove||0)+Number(e.maxCount));
+        }else if(e.type==='sm9ExtraEnergy'&&valid(e.cost)){
+          // Printed GX threshold is a complete cost, not seven extra copies
+          // of an already-expanded requirement.
+          for(const k of new Set(e.cost))if(k!=='C')atLeast(k,Array.from(e.cost).filter(x=>x===k).length);
+          atLeast('C',e.cost.length);
+        }else if(['discardEnergy','discardEnergyCard'].includes(e.type)&&e.target==='self'&&!e.specialOnly&&Number.isInteger(e.amount)&&e.amount>0&&e.amount<=8){
+          // One extra payment buffer for a subsequent attack. All-Energy
+          // discards do not benefit from a larger payment.
+          repeat+=(code[e.energyType]||'C').repeat(e.amount);
+        }else if(['selfEnergyAtLeast','sv5OwnEnergyAtLeast'].includes(e.type))atLeast(code[e.energyType]||'C',e.amount);
+        else if(e.type==='selfHasEnergyType')atLeast(code[e.energyType],1);
+        else if(['coinDamageByEnergy','energyTypeCountDamage','selfMoreEnergy','sv7MoreEnergy','equalEnergyCount','selfDistinctEnergyTypesAtLeast','dp6EnergySplit'].includes(e.type))uncertain=true;
+        else if(['teamEnergyAtLeast','swsh10FieldEnergyAtLeast','redistributeEnergy','moveEnergy'].includes(e.type))team=true;
+        // Legacy bespoke energy-dependent attacks are not safe to cap from
+        // printed costs alone. Only exempt when their text signals a scaling
+        // mechanic, not merely an all-Energy discard.
+        else if(e.rule&&/for each|times the number|more damage|extra energy|more energy|number of energy/i.test(a.text||'')&&/energy/i.test(a.text||''))uncertain=true;
+      });
+      return {attack:a,cost:cost+repeat,unbounded,uncertain};
+    });
+    for(const a of c.abilities||[])walkInvestmentEffect(a.effect,e=>{
+      if(['redistributeEnergy','moveEnergy','teamEnergyAtLeast','swsh10FieldEnergyAtLeast'].includes(e.type)||['ex1:energyTrans','bw6:darkTrance'].includes(e.rule)||e.rule&&/move (?:any|an?|as many|1|one).*energy/i.test(a.text||''))team=true;
+    });
+    const profile={attacks,team};energyInvestmentProfiles.set(c,profile);return profile;
+  }
+  function investmentEvolutions(c){
+    if(!ordinaryLine(c)||c.stage==='Stage 2')return [];
+    if(energyEvolutionProfiles.has(c))return energyEvolutionProfiles.get(c);
+    // Same-set ordinary evolutions are a public catalogue prior, not a claim
+    // that any of them is in the deck. This keeps the candidate set bounded.
+    if(!energyEvolutionIndex){energyEvolutionIndex=new Map();for(const x of data.CLASSIC.CARDS){if(!x.battleEnabled||!ordinaryLine(x)||!x.evolvesFrom)continue;const k=x.setId+'|'+x.evolvesFrom;if(!energyEvolutionIndex.has(k))energyEvolutionIndex.set(k,[]);energyEvolutionIndex.get(k).push(x);}}
+    const next=(energyEvolutionIndex.get(c.setId+'|'+c.name)||[]).filter(x=>nextInLine(c,x)),out=[...next];
+    for(const x of next)if(x.stage==='Stage 1')out.push(...(energyEvolutionIndex.get(x.setId+'|'+x.name)||[]).filter(y=>nextInLine(x,y)));
+    energyEvolutionProfiles.set(c,out);return out;
+  }
+  function investmentTeam(board,who){const b=board.sides[who];return [b.active,...b.bench].some(p=>p&&investmentProfile(data.cardById(p.cardId)).team);}
+  function surplusEnergy(board,who,p,available,shared){
+    if(!p||shared||p.specialEnergy?.length||effects.isFossilDitto(p)||p.snap99TransformCard)return 0;
+    const basic=p.energy||{},total=effects.totalEnergy(basic);
+    if(!total||effects.totalEnergy(available)!==total||Object.keys(available).some(k=>k.startsWith('__')||Number(available[k]||0)!==Number(basic[k]||0))||Object.keys(basic).some(k=>Number(basic[k]||0)!==Number(available[k]||0)))return 0;
+    const c=data.cardById(p.cardId),own=board.sides[who];if(!c)return 0;
+    const match=(cost,unbounded)=>{
+      const remaining={...basic};let used=0,wild=0;
+      for(const k of cost){if(k==='C'){wild++;continue;}const t=energyCode[k];if(remaining[t]>0){remaining[t]--;used++;}}
+      for(const t of new Set(unbounded)){if(t==='*')return total;used+=Number(remaining[t]||0);remaining[t]=0;}
+      return used+Math.min(wild,total-used);
+    };
+    // Retreatment can have value even on a non-attacker. Do not double count
+    // the same Energy for attacking and retreating.
+    let useful=Math.min(total,Math.max(0,Number(c.retreat)||0));
+    for(const candidate of [c,...investmentEvolutions(c)]){
+      for(const a of investmentProfile(candidate).attacks){
+        if((a.attack.gxAttack||/\bGX\b/i.test(a.attack.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.attack.vstarPower&&own.vstarPowerUsed)continue;
+        if(a.uncertain)return 0;
+        let cost=a.cost;
+        if(candidate===c&&p.swsh1Octolock)cost+='C'.repeat(Math.max(0,linkedCost(board,who,p,a.attack).length-String(a.attack.cost||'').length));
+        useful=Math.max(useful,match(cost,a.unbounded));if(useful>=total)return 0;
+      }
+    }
+    return Math.max(0,total-useful);
+  }
+  function saturationAdjustment(surplus){return surplus?-2*surplus-Math.min(1.5,surplus*0.25):0;}
   function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
     const code=energyCode;
-    function slotValue(p,enemy,own,who){
-      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0,development:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
+    function slotValue(p,enemy,own,who,shared){
+      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0,development:0,surplus:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
       const total=effects.totalEnergy(available),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
       let readiness=0,damage=0,development=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed||strategic&&linkedAttackLocked(publicBoard,p,a))continue;const cost=Array.from(strategic?linkedCost(publicBoard,who,p,a):a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
         if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,strategic?publicAttackDamage(publicBoard,who,p,a,available):Number(a.damage)||0);
@@ -843,9 +936,9 @@
             development=Math.max(development,Math.min(120,printed)/(1+missing)**2);
           }}}
       if(p.conditions.confusion){damage*=0.5;development*=0.5;}
-      return {hp,energy:total,readiness,damage,development,setup:p.stack.length-1};
+      return {hp,energy:total,readiness,damage,development,setup:p.stack.length-1,surplus:strategic?surplusEnergy(publicBoard,who,p,available,shared):0};
     }
-    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy,b,who),bench=b.bench.map(p=>slotValue(p,enemy,b,who));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {active,bench,base:{prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3}};}
+    function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],shared=strategic&&investmentTeam(publicBoard,who),active=slotValue(b.active,enemy,b,who,shared),bench=b.bench.map(p=>slotValue(p,enemy,b,who,shared));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {active,bench,base:{prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3,...(strategic?{energySaturation:saturationAdjustment(sum('surplus'))}:{})}};}
     const enemySide=o.viewer==='player'?'opponent':'player',a=side(o.viewer),b=side(enemySide);
     if(strategic){
       // Bounded, symmetric heuristics: a prepared replacement is useful,
@@ -1763,7 +1856,8 @@
       const trap=slot.energyAttachStatusTrap,trapOpen=riskAware&&slot===b.active&&trap?.expiresTurn===state.turnNumber&&(a.type==='attachSpecial'||trap.neo3TriggeredPoison);
       const trapDamage=trapOpen&&!effects.metalGogglesActive(board,actor,slot,data.cardById)?Number(trap.damageCounters||0):0;
       const trapPenalty=trapDamage?Math.min(100,trapDamage*0.5)+(trapDamage>=hp?120:0):trapOpen&&trap.status&&!effects.statusIsPrevented(board,slot,data.cardById,trap.status)?15:0;
-      return 10-trapPenalty+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0)+(riskAware&&slot===b.active&&weight===2&&TYPES.includes(t)?coordinatedBasicOrder(state,actor,a,t,gain,legal,context):0);
+      const saturation=riskAware&&t&&gain<=0&&!investmentTeam(board,actor)?Math.max(0,surplusEnergy(after,actor,preview,core.effectiveEnergy(after,actor,preview),false)-surplusEnergy(board,actor,slot,core.effectiveEnergy(board,actor,slot),false)):0;
+      return 10-trapPenalty-12*saturation+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0)+(riskAware&&slot===b.active&&weight===2&&TYPES.includes(t)?coordinatedBasicOrder(state,actor,a,t,gain,legal,context):0);
     }
     if(riskAware&&a.type==='bw10DiscardAbility'){
       const fossil={'bw10-3':'bw10-87','bw10-27':'bw10-79','bw10-53':'bw10-82'}[a.cardId];
