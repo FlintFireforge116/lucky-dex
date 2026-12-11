@@ -1576,16 +1576,53 @@
       return Math.max(5,(b.bench.length===0?45:25)+Math.min(35,Math.max(0,unservedLine(b,c)-held)*35)-Math.min(20,(same+held)*10))+(held===0?benchAccelerationOrder(state,actor,c):0);
     }
     const targets=lineSlots(b).filter(p=>nextInLine(data.cardById(p.cardId),c));
-    if(targets.length>held){
+    const alternatives=b.hand.filter(r=>targets.some(p=>nextInLine(data.cardById(p.cardId),data.cardById(r.cardId)))).length;
+    if(targets.length>alternatives){
       // Only a revealed candidate; search adds a card and evolution spends
       // it again. Respect deck depletion, and do not promise immediate use.
       const engine=Math.max(0,...targets.map(p=>engineEvolutionBonus(state,actor,p,c,b.hand.length,Math.max(0,b.deck.length-1))));
-      return 95+(targets.includes(b.active)?10:0)+engine;
+      const bridge=c.stage==='Stage 1'&&b.hand.some(r=>nextInLine(c,data.cardById(r.cardId)));
+      return 95+(targets.includes(b.active)?10:0)+engine+(bridge?18:0);
     }
     if(targets.length)return 15;
     // An evolution for a held pre-evolution is a useful future option, but
     // never preferred to a currently uncovered board evolution.
     return held===0&&b.hand.some(r=>nextInLine(data.cardById(r.cardId),c))?50:8;
+  }
+  // Only a legal own-deck search candidate is scored. The live caller passes
+  // the actual menu; the sandbox passes its hypothetical menu. Never read a
+  // different deck index or the identities of the opposing hand or deck.
+  function acquisitionChoicePriority(state,actor,a){
+    const q=state.pendingChoice,b=state.sides[actor],e=q?.effect;
+    if(state.format!=='classic'||state.phase!=='effectChoice'||state.choiceSide!==actor||q?.special||q?.kind!=='deckCard'||q.side!==actor||q.originSide!==actor||(q.selectionSide&&q.selectionSide!==actor)||e?.type!=='searchChosen'||(e.source||'deck')!=='deck'||!Number.isInteger(a.choiceDeckIndex)||a.choiceSkip||a.type!=='effectChoice')return null;
+    // Preserve exotic source-selection, distinct-name/type and other special
+    // searches on their existing policy. Ordinary multi-card searches re-rank
+    // after every selection, using the newly acquired card in hand.
+    if(Object.keys(e).some(k=>!['type','source','amount','remaining','filter','optional'].includes(k)))return null;
+    const c=data.cardById(a.choiceCardId);if(!c||!c.battleEnabled)return null;
+    if(ordinaryLine(c)){
+      const priority=searchPokemonOrder(state,actor,a);
+      return c.stage==='Basic'&&b.bench.length>=Number(b.benchLimit??3)?Math.min(18,priority):priority;
+    }
+    if(c.kind!=='trainer')return null;
+    const eff=c.effect,copies=b.hand.filter(r=>data.cardById(r.cardId)?.name===c.name).length;
+    // Unrecognised Trainers keep neutral value. Do not guess at complex costs,
+    // random effects or whether a future turn makes a locked Item playable.
+    if(!eff||c.trainerType!=='Item')return null;
+    const only=(obj,ks)=>Object.keys(obj).every(k=>ks.includes(k));
+    if(eff.type==='draw'&&only(eff,['type','side','amount'])&&(!eff.side||eff.side==='self')&&Number.isInteger(eff.amount)&&eff.amount>0){
+      if(core.classicItemPlayLocked(state,actor))return 12;
+      const deck=Math.max(0,b.deck.length-1),gain=Math.min(eff.amount,deck,Math.max(0,(b.handLimit??8)-b.hand.length));
+      if(!gain)return 5;
+      return Math.max(12,(b.hand.length<=1?58:b.hand.length<=3?42:22)+Math.min(10,gain*5)-copies*16-(deck<=2&&b.hand.length>=3?18:0));
+    }
+    if(eff.type==='heal'&&eff.target==='selfPokemon'&&only(eff,['type','target','amount'])&&Number.isInteger(eff.amount)&&eff.amount>0){
+      if(core.classicItemPlayLocked(state,actor))return 12;
+      const board=energyBoard(state);
+      const best=Math.max(0,...lineSlots(b).filter(p=>!effects.healingIsBlocked(board,p,data.cardById)).map(p=>Math.min(effects.legendaryHealAmount(board,p,data.cardById,eff.amount),p.damage||0)));
+      return best?Math.max(12,25+Math.min(30,best)-copies*15):8;
+    }
+    return null;
   }
   // Risk-aware switch ordering uses only the public board. The live resolver
   // still decides payment, triggers, KO resolution and subsequent legality.
@@ -2023,7 +2060,7 @@
     if(riskAware&&(a.type==='legendBench'||a.type==='vUnionBench'))return 90;
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??acquisitionChoicePriority(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(tacticalTrainerOrder(state,actor,a,legal,orderContext)??publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
@@ -3123,5 +3160,5 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({handRetentionPriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });

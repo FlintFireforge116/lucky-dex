@@ -1163,6 +1163,13 @@
         if(ranked.some(x=>x.value!==ranked[0].value))return ranked.reduce((best,x)=>x.value<best.value?x:best).a;
       }
     }
+    // Expert only: use the same acquisition ranking as the planning sandbox.
+    // A neutral candidate stays neutral; exceptional searches and ties keep
+    // the old policy. Only the actual engine menu can authorise a selection.
+    if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&typeof planning?.acquisitionChoicePriority==='function'&&legal.every(a=>a.type==='effectChoice'&&(a.choiceSkip||Number.isInteger(a.choiceDeckIndex)))){
+      const ranked=legal.filter(a=>!a.choiceSkip).map(a=>({a,value:planning.acquisitionChoicePriority(state,side,a)}));
+      if(ranked.length&&ranked.some(x=>x.value!==null)&&ranked.some(x=>(x.value??25)!==(ranked[0].value??25)))return ranked.reduce((best,x)=>(x.value??25)>(best.value??25)?x:best).a;
+    }
     const fairyChoice=fairyTransferChoice(state,side,legal);if(fairyChoice)return fairyChoice;
     const assemble=legal.find(a=>a.type==='vUnionBench');if(assemble)return assemble;
     // The deck-to-discard search is legitimately visible while resolving it.
