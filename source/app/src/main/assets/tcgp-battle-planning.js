@@ -3169,7 +3169,7 @@
       reason='search-error';
       const expert=difficulty==='Expert',liveConfig=expert?{...config,maxMs:Math.floor(config.maxMs-(now()-start))}:config;
       if(expert&&liveConfig.maxMs<1)return {reason:'time-limit',expanded:0};
-      const r=difficulty==='Intermediate'?planTwoTurns(o,worlds,config):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
+      const r=difficulty==='Intermediate'?(config.horizon===1?planUncertainCurrentTurn(o,worlds,{maxNodes:config.maxNodes,beamWidth:config.beamWidth,maxActions:config.maxActions}):planTwoTurns(o,worlds,config)):difficulty==='Advanced'?planThreeTurns(o,worlds,config):planAdaptiveExpert(o,worlds,liveConfig);
       // A deep line consisting only of the cheap pass root is not a
       // meaningful comparison when the budget excluded every alternative.
       // Use the existing same-tier fallback rather than repeatedly passing
@@ -3267,7 +3267,8 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn'],'tactical session options');
+    if(options.offlineIntermediateOwnTurn!==undefined&&(difficulty!=='Intermediate'||options.offlineIntermediateOwnTurn!==true||Object.keys(options).length!==1))fail('invalid offline Intermediate own-turn profile');
     if(options.offlineAdvancedTactics!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedTactics!==true||Object.keys(options).length!==1))fail('invalid offline Advanced tactics');
     if(options.offlineExpertBreadth!==undefined&&(difficulty!=='Expert'||options.offlineExpertBreadth!==3||options.offlineBenchmark!==undefined))fail('invalid offline Expert breadth');
     if(options.offlineBenchmark!==undefined&&(options.offlineBenchmark!=='quick'||difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid offline benchmark profile');
@@ -3277,6 +3278,8 @@
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     const {horizon,...config}=LIVE_TIERS[difficulty];
+    const ownTurn=options.offlineIntermediateOwnTurn===true;
+    if(ownTurn){config.horizon=1;delete config.maxLines;}
     // Explicit offline evaluation ablation; existing callers keep their default.
     if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
     // Explicit offline A/B experiment: widen only the beam, with all existing budgets intact.
@@ -3288,7 +3291,7 @@
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0,turnSearchSelections=0;
-    const stats={difficulty,requestedHorizon:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
+    const stats={difficulty,requestedHorizon:ownTurn?1:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
