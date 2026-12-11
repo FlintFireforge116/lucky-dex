@@ -166,6 +166,8 @@
   }
   // Public post-attack history: preserve engine semantics, not original UIDs.
   const slotHistoryCounters=['dp2AttackEnergyCountAtDeclaration','dp2AttackEnergyCountAtDeclarationTurn','pl1LastAttackTurn','attackUseCount','dp7DiscardedBasicAttackTurn','neoDestinyLastHitAmount','lastHandEnergyAttachedTurn','lastRetreatedTurn','sm10ToolFromHandTurn','xy8HealedTurn'];
+  const persistentSlotTimers=['healingBlockedUntil','sm1NoHealUntil','swsh7SparkTrapUntil','swsh7PrimevalUntil','swsh2NoHandEnergyUntil','ex5NoHandEnergyUntil','xy4NoHandEnergyUntil','gymEnergyLock'];
+  const persistentSlotKeys=[...persistentSlotTimers,'retaliate','retreatRetaliation','nextAttackBonuses','stackedAttackBonuses','energyAttachStatusTrap'];
   const slotHistoryKeys=[...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
@@ -252,7 +254,7 @@
     if(raw.lastDamageSource!==undefined)out.lastDamageSource=publicDamageSource(raw.lastDamageSource,refs,turn);
     if(raw.lastAttackResult!==undefined)out.lastAttackResult=publicAttackResult(raw.lastAttackResult,turn);
     if(raw.locks!==undefined)out.locks=publicLocks(raw.locks);
-    if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate','weaknessOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','resistanceOverride','typeOverride'].includes(k))fail('unsupported tracked attack effect');return k;});
+    if(raw.sm11AttackEffectKeys!==undefined)out.sm11AttackEffectKeys=list(raw.sm11AttackEffectKeys).map(k=>{if(!['attackGuard','attackGate','weaknessOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','resistanceOverride','typeOverride',...persistentSlotKeys].includes(k))fail('unsupported tracked attack effect');return k;});
   }
   let knownSupporterNames=null;
   function publicSupporterTurns(raw,turn,allowed){
@@ -290,11 +292,11 @@
   // Public, finite Energy and suppression state. Keep original physical
   // counters and remap conversion endpoints, never hidden identities.
   const energySlotTurns=['aquapolisIonCoatingUntil','expeditionBasicFireUntil','sm10AbilityLockUntil','neoDestinyPowerLockUntil','neoGazeUntil'];
-  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn','bw4PokemonCenterUsed','dp7EmperorAuraUntil','gym2PowerLockUntil','ex14PowerLockUntil'];
+  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn','bw4PokemonCenterUsed','dp7EmperorAuraUntil','gym2PowerLockUntil','ex14PowerLockUntil','founjaNoHealUntil'];
   const energyBattleTurns=['xy7HexManiacUntil','xy11WickedWindUntil','neoPowerLockUntil'];
   function publicTurns(raw,out,fields,turn){
     for(const k of fields)if(Object.hasOwn(raw,k)){const d=Object.getOwnPropertyDescriptor(raw,k);if(!Object.hasOwn(d,'value'))fail('invalid public Energy timer');if(d.value===undefined)continue;const t=num(d.value);
-      const ahead=['sm10AbilityLockUntil','neoDestinyPowerLockUntil','neoPowerLockUntil'].includes(k)?2:['xy7HexManiacUntil','xy9ShadowStitchUntil','xy11WickedWindUntil','dp7EmperorAuraUntil','gym2PowerLockUntil','ex14PowerLockUntil'].includes(k)?1:0;
+      const ahead=['sm10AbilityLockUntil','neoDestinyPowerLockUntil','neoPowerLockUntil'].includes(k)?2:['xy7HexManiacUntil','xy9ShadowStitchUntil','xy11WickedWindUntil','dp7EmperorAuraUntil','gym2PowerLockUntil','ex14PowerLockUntil','founjaNoHealUntil'].includes(k)?1:0;
       if(t>turn+ahead)fail('invalid public Energy timer');out[k]=t;}
   }
   function publicConversions(raw,refs,who,turn,used){
@@ -332,7 +334,41 @@
     if(p.legendHalfUids!==undefined){const ids=exactArray(p.legendHalfUids,2,'LEGEND references');if(o.stack.length!==2||o.stack[0]!==o.cardId||legendPairs.get(o.cardId)!==o.stack[1]||ids[0]!==p.uid||ids.some(x=>typeof x!=='string'||!x)||ids[0]===ids[1]||p.vUnionParts!==undefined)fail('unsupported LEGEND pair');o.legendHalfUids=[o.uid,o.uid+'-legend-1'];}
     if(p.vUnionParts!==undefined){const ids=unionParts(o.cardId),parts=exactArray(p.vUnionParts,4,'V-UNION parts');if(!ids||o.stack.length!==1||o.stack[0]!==o.cardId||parts.some((r,i)=>!r||r.cardId!==ids[i]||typeof r.uid!=='string'||!r.uid)||parts[0].uid!==p.uid||new Set(parts.map(r=>r.uid)).size!==4)fail('unsupported V-UNION parts');o.vUnionParts=parts.map((r,i)=>publicRef(r,i===0?o.uid:o.uid+'-union-'+i,turn));}
   }
-  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','legendHalfUids','vUnionParts','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride','weaknessOverride','resistanceOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','typeOverride',...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
+  // Audited public attack aftermath. Accept only engine-defined fields, finite
+  // timers and printed attack names; never copy arbitrary nested objects.
+  function publicPersistentEffects(p,o,turn){
+    const read=(r,k)=>{const d=Object.getOwnPropertyDescriptor(r,k);if(!d||!Object.hasOwn(d,'value'))fail('invalid persistent attack field');return d.value;};
+    const shape=(r,ks)=>{keys(r,ks,'persistent attack effect');for(const k of Object.keys(r))read(r,k);};
+    const timer=(n,ahead=1)=>{const t=num(n);if(t>turn+ahead)fail('invalid persistent attack timer');return t;};
+    const amount=n=>{const v=num(n);if(v%10||v>100000)fail('invalid persistent attack amount');return v;};
+    const name=n=>n==='*'?n:publicAttackName(n);
+    for(const k of persistentSlotKeys)if(Object.hasOwn(p,k)){
+      const r=read(p,k);if(r===undefined)continue;
+      if(persistentSlotTimers.includes(k)){o[k]=timer(r);continue;}
+      if(k==='retaliate'){
+        shape(r,['type','target','amount','duration','reflectActual','sm10Counters','sm9CounterPlacement','expiresTurn']);
+        if(r.type!=='retaliateDamage'||!['opponentTurn','whileActive'].includes(r.duration)||r.target!==undefined&&r.target!=='self')fail('invalid retaliation descriptor');
+        const expiresTurn=r.duration==='whileActive'&&r.expiresTurn===null?null:timer(r.expiresTurn);
+        if(r.duration==='whileActive'&&expiresTurn!==null)fail('invalid retaliation duration');
+        const v={type:r.type,amount:amount(r.amount),duration:r.duration,expiresTurn};
+        if(r.target!==undefined)v.target=r.target;
+        for(const f of ['reflectActual','sm10Counters','sm9CounterPlacement'])if(r[f]!==undefined)v[f]=bool(r[f]);o[k]=v;
+      }else if(k==='retreatRetaliation'){
+        shape(r,['amount','expiresTurn']);o[k]={amount:amount(r.amount),expiresTurn:timer(r.expiresTurn)};
+      }else if(k==='nextAttackBonuses'){
+        o[k]=exactArray(r,r?.length,'next attack bonuses').map(v=>{shape(v,['attackName','amount','turn']);return {attackName:name(v.attackName),amount:amount(v.amount),turn:timer(v.turn,2)};});
+      }else if(k==='stackedAttackBonuses'){
+        if(!r||typeof r!=='object'||Array.isArray(r))fail('invalid stacked attack bonuses');o[k]=Object.fromEntries(Object.keys(r).map(n=>[publicAttackName(n),amount(read(r,n))]));
+      }else if(k==='energyAttachStatusTrap'){
+        shape(r,['status','damageCounters','neo3TriggeredPoison','expiresTurn']);
+        const v={expiresTurn:timer(r.expiresTurn),neo3TriggeredPoison:bool(r.neo3TriggeredPoison)};
+        if(r.status!==undefined){if(!['sleep','confusion','paralysis','poison','burn'].includes(r.status))fail('invalid attachment trap status');v.status=r.status;}
+        if(r.damageCounters!==undefined)v.damageCounters=amount(r.damageCounters);
+        if(!v.status&&!v.damageCounters||v.neo3TriggeredPoison&&(v.status!=='poison'||v.damageCounters))fail('invalid attachment trap');o[k]=v;
+      }
+    }
+  }
+  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','legendHalfUids','vUnionParts','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride','weaknessOverride','resistanceOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','typeOverride',...persistentSlotKeys,...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
     if(p.energyTypeOverride!==undefined){const q=p.energyTypeOverride;keys(q,['type','duration','expiresTurn'],'Energy type override');const t=num(q.expiresTurn);if(t>turn||q.duration!==undefined&&q.duration!=='turn')fail('invalid public Energy override');o.energyTypeOverride={type:energy(q.type),expiresTurn:t,...(q.duration===undefined?{}:{duration:q.duration})};}
     // Matchup overrides are public effects, not hidden card information.
     // Preserve even expired type overrides: the resolver checks their timer.
@@ -347,7 +383,7 @@
       if(Object.hasOwn(q,'type'))o.typeOverride={type:energy(q.type),expiresTurn:t};
       else {const ts=exactArray(q.types,q.types?.length,'type override').map(energy);if(!ts.length||ts.length>TYPES.length||new Set(ts).size!==ts.length)fail('invalid public type override');o.typeOverride={types:ts,expiresTurn:t};}
     }
-    publicAssembly(p,o,turn);return o;}
+    publicPersistentEffects(p,o,turn);publicAssembly(p,o,turn);return o;}
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed','sm11LastGxTurn','snap99HandPlayTurn','snap99HandPlayCount'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed','gxAttackUsed','vstarPowerUsed','sm11GxLocked'];
@@ -728,9 +764,14 @@
   // effects. Never execute attacks, inspect hidden zones or sample coins here.
   // Other effects (including sequences, costs and conditional choices) keep
   // the previous printed estimate; actual outcomes are resolved by simulation.
+  const publicAftermathDamageFields={noop:['type'],nextAttackBonus:['type','attackName','amount'],stackAttackBonus:['type','attackName','amount'],retaliateDamage:['type','target','duration','amount','reflectActual','sm10Counters'],healingBlock:['type','target','duration'],energyAttachStatusTrap:['type','target','status','damageCounters','neo3TriggeredPoison'],retreatRetaliation:['type','target','amount']};
   function publicAttackDamage(board,who,slot,attack,available,auditedOnly=false){
     const base=Math.max(0,Number(attack?.damage)||0),e=attack?.effect;
     if(!e)return base;
+    // These effects change subsequent actions, not the attack's printed
+    // damage. Keep compound/conditional effects on the conservative path.
+
+    if(Object.hasOwn(publicAftermathDamageFields,e.type)&&Object.keys(e).every(k=>publicAftermathDamageFields[e.type].includes(k)))return base;
     if(!slot||!Number.isFinite(e.amount))return auditedOnly?null:base;
     const foe=who==='player'?'opponent':'player',own=board.sides[who],enemy=board.sides[foe],defender=enemy.active;
     const allowed=extra=>Object.keys(e).every(k=>['type','amount','mode',...extra].includes(k));
@@ -858,6 +899,7 @@
     const foe=who==='player'?'opponent':'player',c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);
     if(!c||!d)return null;
     let n=raw+effects.modifierAmount(board,who,slot,'attackDamage',data.cardById)+effects.modifierAmount(board,who,slot,'attackDamageAllTargets',data.cardById);
+    n+=effects.attackSpecificBonus(slot,attack.name)+ (slot.nextAttackBonuses||[]).filter(b=>b.turn===board.turnNumber&&(b.attackName===attack.name||b.attackName==='*')).reduce((sum,b)=>sum+b.amount,0);
     const types=effects.effectiveTypes(board,who,slot,data.cardById);
     if(defender===board.sides[foe].active&&board.sides[who].swsh10GrantTurn===board.turnNumber&&types.includes('Fighting'))n+=30*board.sides[who].swsh10GrantCount;
     n=effects.outgoingAttackDamage(board,who,slot,foe,n,data.cardById);
@@ -878,9 +920,19 @@
   // Only plain attacks, with no attached Special Energy, transient modifiers,
   // guard or damaging condition on the attacker. Real transitions determine
   // whether the second attack actually happens and how much damage it deals.
+  function activePublicRetaliation(board,who,slot,defender,damage){
+    if(damage<=0||!slot||!defender)return 0;
+    const r=defender.retaliate;if(!r&&defender.swsh7SparkTrapUntil!==board.turnNumber)return 0;
+    const metal=effects.metalGogglesActive(board,who,slot,data.cardById);
+    let n=r&&(r.expiresTurn===null||board.turnNumber<=r.expiresTurn)&&(!r.sm10Counters||!metal)?(r.reflectActual?damage:r.amount):0;
+    if(defender.swsh7SparkTrapUntil===board.turnNumber&&!metal&&!effects.attackEffectsPrevented(board,who,slot,defender,data.cardById))n+=120;
+    return n;
+  }
   function repeatablePublicAttack(board,who,slot,defender,attack){
     return !attack.effect&&!slot.specialEnergy?.length&&!slot.conditions?.poison&&!slot.conditions?.burn&&
       !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length&&
+      !(slot.nextAttackBonuses||[]).some(b=>b.turn>=board.turnNumber&&(b.attackName===attack.name||b.attackName==='*'))&&
+      !activePublicRetaliation(board,who,slot,defender,1)&&
       !(board.sides[who].swsh10GrantTurn===board.turnNumber&&effects.effectiveTypes(board,who,slot,data.cardById).includes('Fighting'));
   }
   function directPublicDamage(board,who,slot,defender,profile){
@@ -1331,12 +1383,15 @@
       leaving.benchSlot=incoming.benchSlot;effects.clearTemporaryEffects(after,leaving);side.active=side.bench[index];side.bench[index]=leaving;
     }else side.active=side.bench.splice(index,1)[0];
     side.active.benchSlot=null;side.active.movedToActiveTurn=after.turnNumber;
+    const trap=after.sides[foe].active?.retreatRetaliation;
+    const retreatDamage=a.type==='retreat'&&trap&&(trap.expiresTurn===null||after.turnNumber<=trap.expiresTurn)?trap.amount:0;
+    if(retreatDamage)side.active.damage+=retreatDamage;
     const next=profile(after,side.active);
     // Threat is a current-board estimate, not a promise about the next turn.
     // Penalise exposing a prepared or multi-Prize Pokémon, reward readiness,
     // and count actual cards paid rather than the nominal retreat cost.
     if(a.type==='promote')return 30+next.potential*0.55+next.damage*0.55+Math.min(150,next.hp)*0.2-next.exposure;
-    return 20+(next.potential-before.potential)*0.55+(next.damage-before.damage)*0.5+Math.max(-20,Math.min(20,(next.hp-before.hp)*0.15))+before.exposure-next.exposure-paidCards*10;
+    return 20+(next.potential-before.potential)*0.55+(next.damage-before.damage)*0.5+Math.max(-20,Math.min(20,(next.hp-before.hp)*0.15))+before.exposure-next.exposure-paidCards*10-Math.min(100,retreatDamage*0.5)-(retreatDamage&&next.hp===0?120:0);
   }
   // Coordinate one currently legal manual Basic attachment with a separate,
   // audited same-type Bench-only discard attachment. Do not presume a future
@@ -1605,7 +1660,9 @@
         if(damage!==null){const hp=target?Math.max(0,effects.maxHp(board,foe,target,data.cardById)-target.damage):0;
           const ko=hp>0&&damage>=hp;
           let trade=0;
-          if(resource?.selfKo){
+          const retaliation=activePublicRetaliation(board,actor,source,target,damage),sourceHp=Math.max(0,effects.maxHp(board,actor,source,data.cardById)-source.damage);
+          const retaliatoryKo=sourceHp>0&&retaliation>=sourceHp;
+          if(resource?.selfKo||retaliatoryKo){
             // Only deterministic recoil roots enter this estimate. A favorable
             // printed trade or match-point KO may justify losing our attacker;
             // never infer a terminal result here (actual awards can differ).
@@ -1625,7 +1682,7 @@
             const context=orderContext();
             if(context.damage(actor,source,target)<hp&&context.hp(actor,source)>context.damage(foe,target,source))twoHit=board.sides[foe].bench.length?10:20;
           }
-          return 1000+Math.min(500,damage)+(ko?250:0)-(resource?.penalty||0)+trade+twoHit;}}
+          return 1000+Math.min(500,damage)+(ko?250:0)-(resource?.penalty||0)-Math.min(120,retaliation*0.5)-(retaliatoryKo&&!resource?.selfKo?(board.sides[actor].bench.length?80:120):0)+trade+twoHit;}}
       return 1000+Math.min(500,raw);
     }
     if(a.type==='attach'||a.type==='attachSpecial'){
@@ -1651,7 +1708,10 @@
         const counter=directPublicDamage(after,actor,preview,foe),enemyHp=Math.max(0,effects.maxHp(after,enemy,foe,data.cardById)-foe.damage);
         if(!enemyHp||counter<enemyHp)weight=0.5;
       }
-      return 10+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0)+(riskAware&&slot===b.active&&weight===2&&TYPES.includes(t)?coordinatedBasicOrder(state,actor,a,t,gain,legal,context):0);
+      const trap=slot.energyAttachStatusTrap,trapOpen=riskAware&&slot===b.active&&trap?.expiresTurn===state.turnNumber&&(a.type==='attachSpecial'||trap.neo3TriggeredPoison);
+      const trapDamage=trapOpen&&!effects.metalGogglesActive(board,actor,slot,data.cardById)?Number(trap.damageCounters||0):0;
+      const trapPenalty=trapDamage?Math.min(100,trapDamage*0.5)+(trapDamage>=hp?120:0):trapOpen&&trap.status&&!effects.statusIsPrevented(board,slot,data.cardById,trap.status)?15:0;
+      return 10-trapPenalty+Math.max(0,gain)*weight+Math.min(5,hp/40)+(riskAware&&slot!==b.active?reserveAttachmentBonus(context,after,actor,slot,preview):0)+(riskAware&&slot===b.active&&weight===2&&TYPES.includes(t)?coordinatedBasicOrder(state,actor,a,t,gain,legal,context):0);
     }
     if(riskAware&&a.type==='bw10DiscardAbility'){
       const fossil={'bw10-3':'bw10-87','bw10-27':'bw10-79','bw10-53':'bw10-82'}[a.cardId];
