@@ -1208,7 +1208,12 @@
         const gain=planning.legacyAccelerationRootPriority(state,side,action);
         if(gain!==null&&gain<=0)return false;
       }
-      if(level===3&&power?.effect?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function')return planning.psychicEmbracePriority(state,side,action)>0;
+      // Avoid opening an empty or immediately declined menu at any direct tier.
+      // A no-op activation can exhaust the shared loop guard before attachment.
+      if(power?.effect?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function'){
+        const value=planning.psychicEmbracePriority(state,side,action);
+        if(value!==null||level===3)return value>0;
+      }
       if(power?.oncePerTurn===false&&state.sides[side].abilityUsed?.[source.uid+':'+index]===state.sides[side].turnCount){
         const spec=accelerationSpec(power.effect);
         // Repeat only finite, real hand attachments that advance a payable attack.
@@ -1235,7 +1240,7 @@
       const ranked=legal.map(a=>({a,value:planning.legacyAccelerationChoiceOrder(state,side,a)}));
       if(ranked.length&&ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value||x.value===best.value&&x.a.choiceSkip?x:best).a;
     }
-    if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function'){
+    if(state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function'){
       const ranked=legal.map(a=>({a,value:planning.psychicEmbracePriority(state,side,a)}));
       if(ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value?x:best).a;
     }
