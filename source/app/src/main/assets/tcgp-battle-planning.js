@@ -563,6 +563,23 @@
     if(who===o.viewer)for(const r of b.hand)ref(r);
     return out;
   }
+  // A visible assembly piece is evidence for that print only. Complete the
+  // matching package in some hypotheses, not in the observation or every
+  // world: incomplete manual decks are legal. Never substitute another print.
+  const multipartPriorSets=new WeakMap();
+  function assemblyHypothesisPackages(evidence,usedGroups){
+    const seen=new Set(evidence),packages=[],registered=new Set();
+    function consider(parts,group){
+      const signature=parts.join('|');if(registered.has(signature))return;
+      registered.add(signature);
+      if(group&&usedGroups?.includes(group))return;
+      const missing=parts.filter(id=>!seen.has(id));
+      if(missing.length&&missing.length<parts.length&&missing.every(id=>{const c=data.cardById(id);return c?.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy;}))packages.push({parts,missing,seen:parts.length-missing.length});
+    }
+    for(const id of seen){const c=data.cardById(id);if(c?.pokemonVUnion){const parts=unionParts(c.vUnionParts?.[0]);if(parts?.includes(id))consider(parts,c.vUnionGroup);}}
+    for(const [a,b] of legendPairs)if(seen.has(a)||seen.has(b))consider([a,b],null);
+    return packages.sort((a,b)=>b.seen-a.seen||a.parts[0].localeCompare(b.parts[0]));
+  }
   function publicHypotheses(o,seed,count=6){
     if(!issued.has(o))fail('requires an issued observation');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
@@ -573,6 +590,7 @@
     if(surplus>b.handCount-hand.length+b.deckCount-top.length||!supplementalPool(o,who,surplus,[...hand,...top]))fail('unsupported physical counts');
     const classic=data.CLASSIC,known=evidence.map(id=>classic.cardById(id));
     if(known.some(c=>!c||!c.battleEnabled||c.deckEligible===false||c.basicEnergy))fail('ineligible evidence');
+    const packages=assemblyHypothesisPackages(evidence,b.vUnionUsed);
     const code=Object.fromEntries(Object.entries(classic.ENERGY_CODE).map(([t,c])=>[c,t]));
     const inferred=new Set();for(const p of [b.active,...b.bench].filter(Boolean))for(const [t,n] of Object.entries(p.energy))if(n>0&&t!=='Colorless')inferred.add(t);
     for(const c of known)if(c.kind==='pokemon')for(const a of c.attacks||[])for(const x of a.cost||'')if(code[x]&&x!=='C')inferred.add(code[x]);
@@ -588,9 +606,25 @@
     // Candidate fill is bounded, with final canonical validation. Name limits
     // here are a conservative prefilter, not a replacement for the validator.
     const name=c=>String(c.name).replace(/^Imposter Professor Oak$/,'Impostor Professor Oak').replace(/[’]/g,"'").replace(/^Boss's Orders \([^)]*\)$/,"Boss's Orders").replace(/\s+(?=[♀♂])/g,'').replace(/\s*δ\s*$/u,'').trim();
+    const completed=[];
     for(let attempt=0;attempt<count*12&&result.length<count;attempt++){
       const deck=[...evidence],copies=new Map();for(const c of known)copies.set(name(c),(copies.get(name(c))||0)+1);
       function add(c){if(!c||deck.length>=30||(copies.get(name(c))||0)>=Math.min(4,c.maxDeckCopies||4)||c.pokemonVUnion||c.radiant||c.pokemonStar||c.prismStar||c.aceSpec||name(c).startsWith('Shining '))return false;deck.push(c.id);copies.set(name(c),(copies.get(name(c))||0)+1);return true;}
+      let addedPackage=false;
+      // Alternate completion and ordinary fill. Rotate competing exact
+      // print packages on subsequent completion attempts. Capacity and name
+      // limits apply atomically, so a speculative package cannot crowd out
+      // mandatory evidence or manufacture a duplicate physical piece.
+      if(packages.length&&attempt%2===0){
+        const start=Math.floor(attempt/2)%packages.length;
+        for(let j=0;j<packages.length;j++){
+          const pack=packages[(start+j)%packages.length],cards=pack.missing.map(id=>classic.cardById(id)),extra=new Map();
+          for(const c of cards)extra.set(name(c),(extra.get(name(c))||0)+1);
+          const reserveBasic=deck.some(id=>classic.cardById(id)?.stage==='Basic')?0:1;
+          if(deck.length+cards.length+reserveBasic>30||[...extra].some(([n,k])=>(copies.get(n)||0)+k>4))continue;
+          for(const c of cards){deck.push(c.id);copies.set(name(c),(copies.get(name(c))||0)+1);}addedPackage=true;
+        }
+      }
       const local=matching.filter(c=>sets.has(c.setId)),basicPool=matching.length?matching:basics,trainerLocal=trainers.filter(c=>sets.has(c.setId));
       const targets=[10,14,18][attempt%3];let tries=0;
       while(deck.length<30&&tries++<240){const n=deck.filter(id=>classic.cardById(id)?.kind==='pokemon').length,needBasic=!deck.some(id=>classic.cardById(id)?.stage==='Basic');let options;
@@ -605,9 +639,13 @@
       const costs=new Map();for(const id of deck){const c=classic.cardById(id);if(c.kind==='pokemon')for(const a of c.attacks||[])for(const x of a.cost||'')if(code[x]&&x!=='C')costs.set(code[x],(costs.get(code[x])||0)+1);}
       const ranked=[...costs].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([t])=>t);
       const energyTypes=[...new Set([...types,...ranked.slice(0,Math.max(2,types.length))])].slice(0,8);if(!energyTypes.length)energyTypes.push(pick(['Fire','Water','Fighting','Psychic','Lightning','Grass']));
-      result.push({deck,energyTypes,weight:1});
+      result.push({deck,energyTypes,weight:1});completed.push(addedPackage);
     }
-    if(!result.length)fail('no public hypothesis could be constructed');return freeze(result);
+    if(!result.length)fail('no public hypothesis could be constructed');
+    // Retain both generated interpretations in the two-world live search.
+    // Only internal equal-weight prior lists are stratified, not caller priors.
+    if(completed.includes(true)&&completed.includes(false))multipartPriorSets.set(result,[result.filter((_,i)=>completed[i]),result.filter((_,i)=>!completed[i])]);
+    return freeze(result);
   }
   // First shared static evaluator. Public board only; printed-cost readiness
   // is an estimate, not legalActions. No simulated opponent replies here.
@@ -1746,7 +1784,8 @@
     if(!Number.isInteger(count)||count<2||count>16)fail('world count must be 2–16');
     let x=seed>>>0;
     const next=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return x>>>0;};
-    return freeze(Array.from({length:count},()=>({scenario:sampleScenario(o,prior,next()),seed:next()})));
+    const stratified=multipartPriorSets.get(prior?.opponentHypotheses);
+    return freeze(Array.from({length:count},(_,i)=>({scenario:sampleScenario(o,stratified?{...prior,opponentHypotheses:[stratified[i%2][Math.floor(i/2)%stratified[i%2].length]]}:prior,next()),seed:next()})));
   }
   // Offline sample-average search. A single open-loop sequence must be legal
   // across every unfinished sample. Never choose a different continuation just
