@@ -41,7 +41,7 @@ function mergeCoverage(rows,tier){const r=coverageRow();for(const row of rows){r
  return {...r,attempts,plannedShare:r.battleDecisions?planned/r.battleDecisions:null,attemptSuccessShare:attempts?(planned+r.counts.forced)/attempts:null,targetTurns:target??null,targetDepthCount:target?depthAtLeast(target):null,targetDepthShare:target&&planned?depthAtLeast(target)/planned:null,fourOrFiveTurns:tier==='Expert'?depthAtLeast(4):null};
 }
 function tasks({cards=C.CLASSIC30_LOANER_DECK,energy=['Fire','Fighting'],seed=120,lower='Beginner',higher='Expert',mode='experimental',name='loaner'}={}){
- if(!C.validateDeck(cards).ok||!levels.includes(lower)||!levels.includes(higher)||!['experimental','legacy','same-tier','evaluation-ablation'].includes(mode)||!Number.isInteger(seed)||seed<1||seed>0xffffffff||mode==='same-tier'&&lower!==higher||mode==='evaluation-ablation'&&(lower!=='Expert'||higher!=='Expert'))throw Error('Invalid benchmark settings');
+ if(!C.validateDeck(cards).ok||!levels.includes(lower)||!levels.includes(higher)||!['experimental','legacy','same-tier','evaluation-ablation','breadth-ablation'].includes(mode)||!Number.isInteger(seed)||seed<1||seed>0xffffffff||mode==='same-tier'&&lower!==higher||['evaluation-ablation','breadth-ablation'].includes(mode)&&(lower!=='Expert'||higher!=='Expert'))throw Error('Invalid benchmark settings');
  const r={selected:[...new Set(cards)].map(id=>({id,quantity:cards.filter(c=>c===id).length})),energy:[...energy],anchorId:null},pair={id:`${name}/${mode}/${lower}-${higher}`,conditions:{theme:name},competitive:r,random:r};
  return A.fixtures(pair,seed).map(fixture=>({pair,fixture,lower,higher,mode}));
 }
@@ -59,7 +59,7 @@ function play(task,opts={}){
    if(!initialized){initialized=true;for(const w of sides){const tier=sideTier(w);if(mode==='legacy'||mode==='same-tier'&&w!==fixture.competitiveSide)continue;
      trackers.push(P.trackBattle(state,w));
      const seed=((fixture.seed^0x51ed270b^(w==='player'?0x12345678:0x76543210))>>>0)||1;
-     sessions[w]=P.createTacticalSession(deck,seed,tier,w,mode==='evaluation-ablation'?{strategicEvaluation:w===fixture.competitiveSide,...(profile==='quick'?{offlineBenchmark:'quick'}:{})}:{});
+     sessions[w]=P.createTacticalSession(deck,seed,tier,w,mode==='evaluation-ablation'?{strategicEvaluation:w===fixture.competitiveSide,...(profile==='quick'?{offlineBenchmark:'quick'}:{})}:mode==='breadth-ablation'&&w===fixture.competitiveSide?{offlineExpertBreadth:3}:{});
    }}
    if(state.phase==='battle'){
      opportunities[side]++;
@@ -81,7 +81,7 @@ function play(task,opts={}){
  }};
  let game;try{game=A.simulate(pair,fixture,{...opts,policy});}finally{for(const t of trackers)t.stop();}
  const label=w=>w===fixture.competitiveSide?'higher':'lower';
- return {...game,difficulty:null,mode,lower,higher,clock:nodeOnly?'node-only':'wall-time',profile,maxActions,elapsedMs:Number(process.hrtime.bigint()-start)/1e6,...(mode==='evaluation-ablation'?{evaluation:{higher:'strategic',lower:'baseline'}}:{}),tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner,...(opts.trace?{trace}:{}),...(opts.coverage?{coverage:Object.fromEntries(sides.map(w=>[label(w),mergeCoverage([coverage[w]],sideTier(w))]))}:{}),...(opts.diagnoseObservations?{observationFailures:Object.fromEntries(sides.map(w=>[label(w),observationFailures[w]]))}:{})};
+ return {...game,difficulty:null,mode,lower,higher,clock:nodeOnly?'node-only':'wall-time',profile,maxActions,elapsedMs:Number(process.hrtime.bigint()-start)/1e6,...(mode==='evaluation-ablation'?{evaluation:{higher:'strategic',lower:'baseline'}}:{}),...(mode==='breadth-ablation'?{breadth:{higher:3,lower:2}}:{}),tacticalTiers:Object.fromEntries(sides.map(w=>[label(w),sideTier(w)])),planner:Object.fromEntries(sides.map(w=>[label(w),{...sessions[w]?.summary(),enabled:!!sessions[w],battleDecisions:opportunities[w]}])),winnerTier:sides.includes(game.winner)?sideTier(game.winner):game.winner,...(opts.trace?{trace}:{}),...(opts.coverage?{coverage:Object.fromEntries(sides.map(w=>[label(w),mergeCoverage([coverage[w]],sideTier(w))]))}:{}),...(opts.diagnoseObservations?{observationFailures:Object.fromEntries(sides.map(w=>[label(w),observationFailures[w]]))}:{})};
 }
 function summarize(games){const r={attempted:games.length,statuses:{},wins:{higher:0,lower:0,draw:0},unresolved:0,turnLimit:0,planner:{}};
  for(const label of ['higher','lower'])r.planner[label]={enabledGames:0,battleDecisions:0,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,totalMs:0,achievedTurns:0,depthCounts:{},reasons:{},forced:0,fourTurnFallback:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{},observationFailures:{}};

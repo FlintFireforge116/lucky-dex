@@ -3267,7 +3267,8 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth'],'tactical session options');
+    if(options.offlineExpertBreadth!==undefined&&(difficulty!=='Expert'||options.offlineExpertBreadth!==3||options.offlineBenchmark!==undefined))fail('invalid offline Expert breadth');
     if(options.offlineBenchmark!==undefined&&(options.offlineBenchmark!=='quick'||difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid offline benchmark profile');
     if(options.strategicEvaluation!==undefined&&(difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid strategic evaluation override');
     sideOf(viewer);if(difficulty==='Beginner')return createBeginnerSession(ownDeck,seed,viewer);
@@ -3277,6 +3278,8 @@
     const {horizon,...config}=LIVE_TIERS[difficulty];
     // Explicit offline evaluation ablation; existing callers keep their default.
     if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
+    // Explicit offline A/B experiment: widen only the beam, with all existing budgets intact.
+    if(options.offlineExpertBreadth!==undefined)config.beamWidth=options.offlineExpertBreadth;
     // Reduced-work ablation only: not representative of the default live Expert.
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
