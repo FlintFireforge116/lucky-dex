@@ -831,12 +831,19 @@
   function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
     const code=energyCode;
     function slotValue(p,enemy,own,who){
-      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
+      if(!p)return {hp:0,energy:0,readiness:0,damage:0,setup:0,development:0};const c=data.cardById(p.cardId),hp=Math.max(0,Number(c.hp||0)-p.damage),available=core.effectiveEnergy(publicBoard,who,p);
       const total=effects.totalEnergy(available),blocked=p.conditions.sleep||p.conditions.paralysis||(c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'&&a.effect.condition?.type==='opponentPrizesAtMost'&&enemy.prizes.length>a.effect.condition.amount);
-      let readiness=0,damage=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed||strategic&&linkedAttackLocked(publicBoard,p,a))continue;const cost=Array.from(strategic?linkedCost(publicBoard,who,p,a):a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
-        if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,strategic?publicAttackDamage(publicBoard,who,p,a,available):Number(a.damage)||0);}}
-      if(p.conditions.confusion)damage*=0.5;
-      return {hp,energy:total,readiness,damage,setup:p.stack.length-1};
+      let readiness=0,damage=0,development=0;for(const a of c.attacks||[]){if((a.gxAttack||/\bGX\b/i.test(a.name||''))&&(own.gxAttackUsed||own.sm11GxLocked)||a.vstarPower&&own.vstarPowerUsed||strategic&&linkedAttackLocked(publicBoard,p,a))continue;const cost=Array.from(strategic?linkedCost(publicBoard,who,p,a):a.cost||'');if(cost.some(x=>!code[x]))continue;const missing=missingEnergy(available,cost.join(''));
+        if(!blocked){readiness=Math.max(readiness,1/(1+missing));if(!missing)damage=Math.max(damage,strategic?publicAttackDamage(publicBoard,who,p,a,available):Number(a.damage)||0);
+          // Reward partial progress toward a stronger non-GX/VSTAR attack, not
+          // simply the existence of any cheap payable attack. No extra
+          // simulated attachments or guesses at future Energy types.
+          if(strategic&&missing&&!a.gxAttack&&!a.vstarPower&&!/\bGX\b/i.test(a.name||'')){
+            const printed=Math.max(0,Number(a.damage)||0);
+            development=Math.max(development,Math.min(120,printed)/(1+missing)**2);
+          }}}
+      if(p.conditions.confusion){damage*=0.5;development*=0.5;}
+      return {hp,energy:total,readiness,damage,development,setup:p.stack.length-1};
     }
     function side(who){const b=o.sides[who],enemy=o.sides[who==='player'?'opponent':'player'],active=slotValue(b.active,enemy,b,who),bench=b.bench.map(p=>slotValue(p,enemy,b,who));const all=[active,...bench],sum=k=>all.reduce((n,p)=>n+p[k],0);return {active,bench,base:{prizes:b.prizesTaken*100,boardHp:sum('hp')*0.12,resources:b.handCount*3+b.deckCount*0.12,energy:sum('energy')*2,readiness:active.readiness*12+bench.reduce((n,p)=>n+p.readiness*4,0),attackPressure:active.damage*0.25,setup:sum('setup')*3}};}
     const enemySide=o.viewer==='player'?'opponent':'player',a=side(o.viewer),b=side(enemySide);
@@ -852,7 +859,13 @@
       }
       function add(who,info,foe){
         const board=o.sides[who],enemy=o.sides[foe],active=board.active;
-        info.base.reservePressure=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)*0.15));
+        const readyReserve=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)));
+        info.base.reservePressure=readyReserve*0.15;
+        // Same cap/weight as reservePressure: crossing the affordability
+        // threshold cannot lose the development credit. Only the best
+        // reserve contributes, so distributing redundant investments does
+        // not manufacture extra strategic value.
+        info.base.reserveDevelopment=Math.max(0,...info.bench.map(p=>p.development-readyReserve))*0.15;
         info.base.boardSecurity=active&&!board.bench.length?-12:0;
         // Low hand count matters more when neither the Active nor a reserve
         // has a payable printed attack. Use already-computed public readiness,
@@ -862,6 +875,10 @@
         info.base.resourceStarvation=stalled&&shortage>0?-5*shortage:0;
         const threat=matchups[foe].damage,hp=matchups[who].hp;
         const threatened=hp>0&&threat>=hp;
+        // Active damage already receives a larger payoff on completion.
+        // Discount unfinished investment when a known KO threatens it;
+        // actual resolved attacks and terminal results still dominate.
+        info.base.activeDevelopment=Math.max(0,info.active.development-Math.min(120,info.active.damage))*(threatened?0.075:0.15);
         // Printed prize value is only an estimate; modifiers and prevention
         // are resolved by the engine in simulated actions. Cap by prizes left.
         const prizeRisk=active?Math.min(enemy.prizes.length,data.CLASSIC.prizeValue(data.cardById(active.cardId))):0;
