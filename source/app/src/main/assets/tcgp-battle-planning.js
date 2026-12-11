@@ -79,17 +79,30 @@
   // card, even after that card has moved back to discard. Expired entries
   // cannot become active again. Never read hidden opponent zone identities.
   const isGateCard=id=>(data.cardById(id)?.reprintOf||id)==='swsh11-66';
-  function publicGateUses(raw,live,projected,turnCount,own){
-    if(!raw||typeof raw!=='object'||Array.isArray(raw))fail('invalid Gate usage ledger');
+  const discardFamilies={
+    swsh11GateUsed:isGateCard,
+    sm3RestorationUsed:id=>['sm3-88','sm3-88a','sm3-139','sm3-158','sma-SV70'].includes(id),
+    sm8DoorUsed:id=>['sm8-97','smp-SM151'].includes(id),
+    swsh12RevivingUsed:id=>['swsh12-140','swsh12-187'].includes(id),
+    bw6RebirthUsed:id=>['bw6-22','bw6-119'].includes(id),
+    bw10DiscardAbilityUsed:id=>['bw9-4','bw10-102','bw10-3','bw10-27','bw10-53'].includes(id)
+  };
+  const discardLedgerKeys=Object.keys(discardFamilies);
+  function publicDiscardUses(raw,live,projected,turnCount,own,field){
+    const accepts=discardFamilies[field],label=field==='swsh11GateUsed'?'Gate':field;
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))fail('invalid '+label+' usage ledger');
     const out={};
     for(const uid of Object.keys(raw)){
       const entry=Object.getOwnPropertyDescriptor(raw,uid);
-      if(!entry||!Object.hasOwn(entry,'value'))fail('invalid Gate usage entry');
-      const used=num(entry.value);if(used>turnCount)fail('future Gate usage');if(used<turnCount)continue;
+      if(!entry||!Object.hasOwn(entry,'value'))fail('invalid '+label+' usage entry');
+      const used=num(entry.value);if(used>turnCount)fail('future '+label+' usage');if(used<turnCount)continue;
       const matches=[];
-      [live.active,...live.bench].forEach((p,i)=>{if(p?.uid===uid&&p.stack.some(isGateCard))matches.push(i===0?projected.active.uid:projected.bench[i-1].uid);});
-      for(const zone of ['discard','lostZone',...(own?['hand']:[])])live[zone].forEach((r,i)=>{if(r.uid===uid&&isGateCard(r.cardId))matches.push(zone==='hand'?'obs-'+live.id+'-hand-'+i:projected[zone][i].uid);});
-      if(matches.length!==1)fail('unsupported current Gate usage reference');out[matches[0]]=used;
+      [live.active,...live.bench].forEach((p,i)=>{if(p?.uid===uid&&p.stack.some(accepts))matches.push(i===0?projected.active.uid:projected.bench[i-1].uid);});
+      for(const zone of ['discard','lostZone',...(own?['hand']:[])])live[zone].forEach((r,i)=>{if(r.uid===uid&&accepts(r.cardId))matches.push(zone==='hand'?'obs-'+live.id+'-hand-'+i:projected[zone][i].uid);});
+      // The inactive side's discard abilities cannot be used again before
+      // beginTurn increments its turnCount. Unobservable departed identities
+      // therefore need not be represented; retain CP's stricter Gate policy.
+      if(matches.length!==1){if(matches.length===0&&!own&&field!=='swsh11GateUsed')continue;fail('unsupported current '+label+' usage reference');}out[matches[0]]=used;
     }
     return out;
   }
@@ -266,7 +279,7 @@
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed','sm11LastGxTurn','snap99HandPlayTurn','snap99HandPlayCount'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed','gxAttackUsed','vstarPowerUsed','sm11GxLocked'];
-  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','dp7EmperorAuraUntil','bw10DiscardAbilityUsed','sm3RestorationUsed','swsh11GateUsed','neoEnergyConversions',...energySideTurns,...sideHistoryKeys,...counters,...flags];
+  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','dp7EmperorAuraUntil',...discardLedgerKeys,'neoEnergyConversions',...energySideTurns,...sideHistoryKeys,...counters,...flags];
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
@@ -280,7 +293,7 @@
     if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.lentalDamOverflow||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
     keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
     const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),stadium:publicStadium(state.stadium),sides:{}};const refs={};publicTurns(state,observation,energyBattleTurns,observation.turnNumber);
-    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Number(b.dp7EmperorAuraUntil||0)!==0||Object.keys(b.bw10DiscardAbilityUsed||{}).length||Object.keys(b.sm3RestorationUsed||{}).length)fail('unsupported side bookkeeping');
+    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Number(b.dp7EmperorAuraUntil||0)!==0)fail('unsupported side bookkeeping');
       // Birthday mechanics are private/unclassified for this first stage.
       if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
       const own=who===viewer,uid='obs-'+who;
@@ -293,7 +306,7 @@
         b[zone].forEach((r,i)=>{const pr=projected[i];if(data.cardById(pr.cardId)?.kind==='pokemon'&&typeof r.uid==='string'&&!visibleAbilityRefs.some(x=>x.live===r.uid))visibleAbilityRefs.push({live:r.uid,public:pr.uid,slot:{stack:[pr.cardId]}});});
       }
       o.abilityUsed=publicAbilityUses(b.abilityUsed||{},visibleAbilityRefs,num(b.turnCount??0));for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
-      if(b.swsh11GateUsed!==undefined)o.swsh11GateUsed=publicGateUses(b.swsh11GateUsed,b,o,o.turnCount,own);
+      for(const k of discardLedgerKeys)if(b[k]!==undefined)o[k]=publicDiscardUses(b[k],b,o,o.turnCount,own,k);
       // Only the observer sees its own Energy queue preview (current plus next two).
       if(own){o.hand=b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i,observation.turnNumber));o.energyTypes=list(b.energyTypes).map(energy);o.energyType=b.energyType===null?null:energy(b.energyType);o.energySupplyCount=list(b.energySupply).length;o.energyPreview=b.energySupply.slice(0,2).map(energy);}
       // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
@@ -425,7 +438,7 @@
       const types=own?[...o.energyTypes]:list(q.energyTypes).map(energy);if(!types.length||types.length>8||new Set(types).size!==types.length)fail('invalid scenario Energy types');
       const supply=own?[...o.energyPreview,...list(q.energyTail).map(energy)]:list(q.energySupply).map(energy);if(own&&supply.length!==o.energySupplyCount)fail('scenario Energy supply count mismatch');if(supply.some(t=>!types.includes(t)))fail('scenario Energy not in Zone types');
       const b={id:who,deck:refs(deck,'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:false,abilityUsed:clone(o.abilityUsed)};
-      if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];for(const k of [...sideHistoryKeys,...energySideTurns,'neoEnergyConversions','swsh11GateUsed'])if(o[k]!==undefined)b[k]=clone(o[k]);state.sides[who]=b;
+      if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];for(const k of [...sideHistoryKeys,...energySideTurns,'neoEnergyConversions',...discardLedgerKeys])if(o[k]!==undefined)b[k]=clone(o[k]);state.sides[who]=b;
     }
     return state;
   }
@@ -2192,19 +2205,22 @@
     const {effectSpecialEnergyUid,...root}=a;return {...root,effectSpecialEnergyIndex:i,effectSpecialEnergyCardId:id};
   }
   // Discard is public to both seats, but the live UID is not. Transport only
-  // an exact ordinal and printed identity for these two audited abilities.
-  function auditedDiscardCard(id){return typeof id==='string'&&(isGateCard(id)||id==='swsh9-37');}
+  // an exact ordinal and printed identity for audited discard abilities.
+  // Prehistoric Call moves a used identity into the unknown deck and is not
+  // yet a supported root. Propagation moves it into the observer's own hand.
+  function auditedDiscardCard(id,type){return typeof id==='string'&&(type==='bw10DiscardAbility'?['bw9-4','bw10-102'].includes(id):type==='abilityDiscard'&&(id==='swsh9-37'||discardLedgerKeys.some(k=>k!=='bw10DiscardAbilityUsed'&&discardFamilies[k](id))));}
+  const discardRootType=t=>t==='abilityDiscard'||t==='bw10DiscardAbility';
   function publicDiscardRoot(a,board,viewer){
-    if(a?.type!=='abilityDiscard'||!auditedDiscardCard(a.cardId)||!SIDES.includes(viewer)||typeof a.sourceUid!=='string'||Object.keys(a).some(k=>!['type','cardId','sourceUid'].includes(k)))return null;
+    if(!discardRootType(a?.type)||!auditedDiscardCard(a.cardId,a.type)||!SIDES.includes(viewer)||typeof a.sourceUid!=='string'||Object.keys(a).some(k=>!['type','cardId','sourceUid'].includes(k)))return null;
     const refs=board?.sides?.[viewer]?.discard;if(!Array.isArray(refs))return null;
     const indices=refs.map((r,i)=>r.uid===a.sourceUid?i:-1).filter(i=>i>=0);
     if(indices.length!==1||refs[indices[0]].cardId!==a.cardId)return null;
-    return {type:'abilityDiscard',cardId:a.cardId,discardIndex:indices[0]};
+    return {type:a.type,cardId:a.cardId,discardIndex:indices[0]};
   }
   function publicLiveRoot(a,board,viewer){return publicEnergyRoot(a,board,viewer)||publicDiscardRoot(a,board,viewer);}
   function shadowActionKey(a){
-    if(a?.type==='abilityDiscard'){
-      if(!auditedDiscardCard(a.cardId)||!Number.isSafeInteger(a.discardIndex)||a.discardIndex<0||Object.keys(a).length!==3||Object.keys(a).some(k=>!['type','cardId','discardIndex'].includes(k)))return null;
+    if(discardRootType(a?.type)){
+      if(!auditedDiscardCard(a.cardId,a.type)||!Number.isSafeInteger(a.discardIndex)||a.discardIndex<0||Object.keys(a).length!==3||Object.keys(a).some(k=>!['type','cardId','discardIndex'].includes(k)))return null;
       return JSON.stringify([['cardId',a.cardId],['discardIndex',a.discardIndex],['type',a.type]]);
     }
     if(!a||!['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability'].includes(a.type))return null;
@@ -2307,7 +2323,7 @@
       if(matches.length!==1)return null;
       const chosen=matches[0];mappedEnergyRoots.set(chosen,{state,viewer,turn:state.turnNumber,logLength:state.log?.length,root:freeze({...action})});return chosen;
     }
-    if(action.type==='abilityDiscard'){
+    if(discardRootType(action.type)){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||state.sides[viewer]?.discard?.[action.discardIndex]?.cardId!==action.cardId)return null;
       const matches=legal.filter(a=>shadowActionKey(publicDiscardRoot(a,state,viewer))===key);
       if(matches.length!==1)return null;
@@ -2322,7 +2338,7 @@
     ['unsupported physical card provenance','physical-provenance'],['unsupported Pokémon stack','pokemon-stack'],['unsupported physical counts','physical-counts'],['ineligible evidence','ineligible-evidence'],['no public hypothesis could be constructed','no-legal-public-prior'],['own deck hypothesis contradicts observed cards or zone counts','own-list-contradiction'],['no opponent hypothesis matches observation','opponent-list-contradiction'],['invalid Classic candidate deck','invalid-candidate'],['invalid hypothesis Energy types','energy-types']
   ].map(([message,label])=>['Planning sandbox: '+message,label]));
   function countHypothesisFailure(stats,reason,error){if(reason!=='unsupported-hypothesis')return;const label=hypothesisFailureCategories.get(error?.message)||'other';stats.hypothesisFailures[label]=(stats.hypothesisFailures[label]||0)+1;}
-  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard'].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
+  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard','bw10DiscardAbility'].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
   function createBeginnerSession(ownDeck,seed,viewer='opponent'){
     sideOf(viewer);
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
@@ -2452,11 +2468,11 @@
     const roots=new Set();let tactical=false;
     try{
       for(const a of legal){
-        const key=shadowActionKey(a)||shadowActionKey(publicEnergyRoot(a,state,viewer));
+        const key=shadowActionKey(a)||shadowActionKey(publicLiveRoot(a,state,viewer));
         if(!key)continue;
         const equivalentCopy=a.cardId&&['attachSpecial','bench','evolve','trainer'].includes(a.type);
         roots.add(equivalentCopy?JSON.stringify(JSON.parse(key).filter(([k])=>k!=='handIndex')):key);
-        if(['attack','retreat','evolve','trainer','ability','stadiumAction'].includes(a.type))tactical=true;
+        if(['attack','retreat','evolve','trainer','ability','stadiumAction','abilityDiscard','bw10DiscardAbility'].includes(a.type))tactical=true;
         if(tactical&&roots.size>=2)return true;
       }
     }catch(_){/* Unsupported menu or board: do not unlock extra speculation. */}
