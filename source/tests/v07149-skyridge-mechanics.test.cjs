@@ -101,10 +101,11 @@ test('Skyridge Good Neighbor offers each player independent healing choice after
  assert.ok(theirs);core.applyAction(s,'opponent',theirs);assert.equal(s.sides.opponent.active.damage,20);
 });
 
-test('Skyridge Eruption checks both top deck cards and Trample flips for both Benches',()=>{
+test('Skyridge Eruption samples both Energy Zones (v0.69.559) and Trample flips for both Benches',()=>{
  let s=init();s.sides.player.active=slot(17);s.sides.player.deck=[{uid:'pf',cardId:'ecard1-161'}];s.sides.opponent.deck=[{uid:'of',cardId:'ecard1-161'}];
- let out=fx.resolveAttack(card(17).attacks[0],context(s));assert.equal(out.damage,60);assert.equal(s.sides.player.discard.at(-1).cardId,'ecard1-161');
- assert.equal(s.sides.opponent.discard.at(-1).cardId,'ecard1-161');
+ for(const b of [s.sides.player,s.sides.opponent]){b.energySupply=['Fire','Water'];b.energyDiscard={};}
+ let out=fx.resolveAttack(card(17).attacks[0],context(s));assert.equal(out.damage,60);
+ for(const [b,uid] of [[s.sides.player,'pf'],[s.sides.opponent,'of']]){assert.equal(b.deck[0].uid,uid);assert.deepEqual(b.energySupply,['Water']);assert.equal(b.energyDiscard.Fire,1);assert.equal(b.discard.some(r=>r.uid===uid),false);}
  s=init();s.sides.player.active=slot(24);const p=slot(62);p.benchSlot=0;const o=slot(65);o.benchSlot=0;
  s.sides.player.bench=[p];s.sides.opponent.bench=[o];out=fx.resolveAttack(card(24).attacks[1],context(s,true));
  assert.equal(out.damage,40);assert.equal(p.damage,20);assert.equal(o.damage,20);
@@ -133,7 +134,7 @@ test('Skyridge card passives affect actual Energy payment, retreat and evolution
  s.sides.player.active=slot(51);s.sides.player.active.energy={Water:2,Fire:1};e=core.effectiveEnergy(s,'player',s.sides.player.active);
  assert.equal(e.Miracle,3);
  s.sides.player.active=slot(4);s.sides.player.hand=[{uid:'water',cardId:'ecard1-165'}];
- assert.ok(!core.legalActions(s,'player').some(x=>x.type==='attachSpecial'&&x.cardId==='ecard1-165'),'Water Immunity denies hand Water Energy');
+ assert.ok(!core.legalActions(s,'player').some(x=>x.type==='attachSpecial'&&x.cardId==='ecard1-165'&&x.target==='active'),'Water Immunity denies hand Water Energy');
  s.sides.player.active=slot(14);const pine=slot(85);pine.benchSlot=0;pine.playedOnSideTurn=0;s.sides.player.bench=[pine];
  s.sides.player.hand=[{uid:'f',cardId:'ecard3-9'}];
  assert.ok(!core.legalActions(s,'player').some(x=>x.type==='evolve'&&x.benchIndex===0),'Primal Aura locks Bench evolution');

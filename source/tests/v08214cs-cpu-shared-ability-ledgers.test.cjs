@@ -7,7 +7,7 @@ function scenario(o){const q={};for(const who of ['player','opponent']){const b=
 function simFor(s,w=s.activeSide){const o=P.observe(s,w);return P.simulate(o,scenario(o),71);}
 function token(id,i){return {type:'abilityDiscard',cardId:id,discardIndex:i};}
 function pick(sim,pred){const i=sim.options().findIndex(pred);assert.ok(i>=0,JSON.stringify(sim.options()));sim.step(i);}
-const sharedKeys=['duplicate','excitingStage','rapidStrikeSearch','direflameWings','Direflame Wings',"Dragon's Hoard",'snap99ZipUp','snap99MetalPull','snap99Rescue','sv2Squawk','sv3QuickSearch','sv65FlipTheScript','sv65SubjugatingChains','sv7FanCall','me1LunarCycle','me1RunErrand'];
+const sharedKeys=['ex10SnappyMove','duplicate','excitingStage','rapidStrikeSearch','direflameWings','Direflame Wings',"Dragon's Hoard",'snap99ZipUp','snap99MetalPull','snap99Rescue','sv2Squawk','sv3QuickSearch','sv65FlipTheScript','sv65SubjugatingChains','sv7FanCall','me1LunarCycle','me1RunErrand'];
 const zip='SNAP99-014',slot=(id,uid,i)=>({...core.makePokemonSlot(id,1,uid),benchSlot:i});
 test('audited shared usage keys cover registered printed Classic Ability families',()=>{
  const found=new Set(['duplicate']);for(const c of data.CLASSIC.CARDS)for(const a of c.abilities||[])if(a.sharedOncePerTurn)found.add(a.sharedOncePerTurn);assert.deepEqual([...found].sort(),[...sharedKeys].sort());

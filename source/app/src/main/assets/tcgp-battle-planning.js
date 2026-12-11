@@ -97,7 +97,7 @@
   // Shared usage is keyed by printed Ability family, never physical card UID.
   // The engine compares these counters with the owner's turnCount, not the
   // global turn. Keep current uses for BOTH sides; drop only expired uses.
-  const sharedAbilityKeys=['duplicate','excitingStage','rapidStrikeSearch','direflameWings','Direflame Wings',"Dragon's Hoard",'snap99ZipUp','snap99MetalPull','snap99Rescue','sv2Squawk','sv3QuickSearch','sv65FlipTheScript','sv65SubjugatingChains','sv7FanCall','me1LunarCycle','me1RunErrand'];
+  const sharedAbilityKeys=['ex10SnappyMove','duplicate','excitingStage','rapidStrikeSearch','direflameWings','Direflame Wings',"Dragon's Hoard",'snap99ZipUp','snap99MetalPull','snap99Rescue','sv2Squawk','sv3QuickSearch','sv65FlipTheScript','sv65SubjugatingChains','sv7FanCall','me1LunarCycle','me1RunErrand'];
   function publicSharedAbilityUses(raw,turnCount){
     keys(raw,sharedAbilityKeys,'shared Ability usage');
     const out={};for(const k of Reflect.ownKeys(raw)){

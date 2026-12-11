@@ -93,7 +93,7 @@ function parse(key){
    disabledByStatus:typePower&&!isUnown,text:description,effect:(!typePower&&passive[n])||rule('power:'+key),supportStatus:isImplemented?'FULL':'PARTIAL'}]:[];
   if(abilities.length&&[55,101,102,110,112].includes(n)){abilities[0].type='triggered';abilities[0].event=n===55?'energyAttached':'evolved';abilities[0].fromHandOnly=n===55;abilities[0].oncePerTurn=false;}
   if(abilities.length&&[11,104,105].includes(n)){abilities[0].type='triggered';abilities[0].effect=rule('power:'+key);abilities[0].event=n===105?'damaged':'knockedOut';abilities[0].activeOnly=n===11||n===105;abilities[0].oncePerTurn=false;}
-  if(abilities.length&&n===34){abilities[0].benchOnly=true;abilities[0].oncePerTurn=true;}
+  if(abilities.length&&n===34){abilities[0].benchOnly=true;abilities[0].oncePerTurn=true;abilities[0].sharedOncePerTurn='ex10SnappyMove';}
   const normalType=types.split('').map(s=>T[s]).filter(Boolean);
   Object.assign(card,{stage:stage==='0'?'Basic':'Stage '+stage,types:normalType,subtype:normalType[0]||'Colorless',hp:Number(hp),retreat:Number(retreat||0),
    weakness:T[weak]||null,weaknessValue:weak?'×2':null,resistance:T[resist]||null,resistanceValue:resist?'-30':null,evolvesFrom:from||null,

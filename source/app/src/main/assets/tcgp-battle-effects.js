@@ -7518,7 +7518,12 @@
         draw(1);
         for(const [type,count] of Object.entries(a.energy||{}))recordDiscardedEnergy(us,type,Number(count||0));
         us.discard.push(...(a.specialEnergy||[]),...toolRefs(a),...(a.temporaryTrainers||[]));
-        us.bench.splice(us.bench.indexOf(a),1);us.deck.push(...(a.stack||[a.cardId]).map((cardId,i)=>({uid:'ex10-aipom-'+turn+'-'+a.uid+'-'+i,cardId})));
+        us.bench.splice(us.bench.indexOf(a),1);
+        const returned=(a.stack||[a.cardId]).map((cardId,i)=>({uid:'ex10-aipom-'+turn+'-'+a.uid+'-'+i,cardId}));
+        us.deck.push(...returned);ctx.publicDeckInsert?.(us,'bottom',returned);
+        // The departed slot cannot use a Power again; Snappy Move's shared
+        // once-per-turn marker still prevents another copy (or a redraw).
+        if(a.cardId==='ex10-34'&&us.abilityUsed){delete us.abilityUsed[a.uid+':0'];delete us.abilityUsed[a.uid+':name:Snappy Move'];}
         return;
       }
       if(id===48){ // Smeargle: discard one attached basic Energy, recover a DIFFERENT card.

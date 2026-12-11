@@ -4242,6 +4242,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
        if(energyTextActive&&card.id==='ecard2-145'&&mon?.stage==='Basic')return false;
        if(energyTextActive&&card.id==='ecard2-145'&&mon?.stage==='Baby')return false;
        if(['ecard2-44','ecard2-H32'].includes(slot.cardId)&&card.basicEnergy&&energyType==='Lightning')return false;
+       // Skyridge Water Immunity prevents physical Water Energy from hand only.
+       if(fromHand&&card.basicEnergy&&energyType==='Water'&&['ecard3-4','ecard3-H3'].includes(slot.cardId)&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))return false;
        if(card.basicEnergy&&mon?.handEnergyBlocked===energyType&&!effects.abilitiesSuppressed(state,side,slot,data.cardById))return false;
        if(card.basicEnergy&&['ecard3-28','ecard3-H26'].includes(slot.cardId)&&energyType==='Lightning'&&
           !effects.abilitiesSuppressed(state,side,slot,data.cardById)&&
