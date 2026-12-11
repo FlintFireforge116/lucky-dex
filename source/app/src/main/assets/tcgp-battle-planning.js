@@ -921,6 +921,25 @@
     return Math.max(0,total-useful);
   }
   function saturationAdjustment(surplus){return surplus?-2*surplus-Math.min(1.5,surplus*0.25):0;}
+  // Public evolution value not captured by printed HP/damage alone. The
+  // audited Fossil coin guard is an expected benefit, not guaranteed survival.
+  // Use the actual passive query so status and Ability locks remove the bonus.
+  function transparencyValue(board,who,p){
+    if(!p||!['base3-6','base3-21','base6-46'].includes(p.cardId)||effects.isFossilDitto(p)||p.snap99TransformCard)return 0;
+    if(!effects.findPassiveRule(board,who,p,'fossilTransparency',data.cardById))return 0;
+    return Math.min(8,Math.max(0,effects.maxHp(board,who,p,data.cardById)-p.damage)*0.10);
+  }
+  // An ordinary Stage 1 with a stronger same-set Stage 2 is one turn closer
+  // to a useful attacker. Catalogue-only prior; never assume the card is held.
+  function evolutionRunway(board,who,p){
+    if(!p||effects.isFossilDitto(p)||p.snap99TransformCard)return 0;
+    const c=data.cardById(p.cardId);if(!ordinaryLine(c)||c.stage!=='Stage 1')return 0;
+    const candidates=investmentEvolutions(c);if(!candidates.length)return 0;
+    const available=core.effectiveEnergy(board,who,p);
+    const potential=x=>Math.max(0,...(x.attacks||[]).filter(a=>!a.gxAttack&&!a.vstarPower&&!/\bGX\b/i.test(a.name||'')&&Array.from(a.cost||'').every(k=>energyCode[k])).map(a=>Math.min(120,Math.max(0,Number(a.damage)||0))/(1+missingEnergy(available,a.cost||''))**2));
+    const before=potential(c);
+    return Math.max(0,...candidates.map(x=>{const gain=Math.max(0,potential(x)-before),hp=Math.max(0,Number(x.hp||0)-Number(c.hp||0));return Math.min(4,gain*0.10+hp*0.04); }));
+  }
   function scorePublicPosition(o,strategic=false,publicBoard=energyBoard(o)){
     const code=energyCode;
     function slotValue(p,enemy,own,who,shared){
@@ -954,6 +973,11 @@
         const board=o.sides[who],enemy=o.sides[foe],active=board.active;
         const readyReserve=Math.max(0,...info.bench.map(p=>Math.min(120,p.damage)));
         info.base.reservePressure=readyReserve*0.15;
+        // Active and best reserve only; don't reward a whole bench of
+        // identical chance guards or hypothetical future evolutions.
+        info.base.passiveProtection=transparencyValue(publicBoard,who,active)+Math.max(0,...board.bench.map(p=>transparencyValue(publicBoard,who,p)))*0.5;
+        info.base.evolutionRunway=Math.max(evolutionRunway(publicBoard,who,active),...board.bench.map(p=>evolutionRunway(publicBoard,who,p)*0.8));
+
         // Same cap/weight as reservePressure: crossing the affordability
         // threshold cannot lose the development credit. Only the best
         // reserve contributes, so distributing redundant investments does
@@ -1229,6 +1253,10 @@
         draw?.type==='draw'&&draw.side==='self'&&Number.isInteger(draw.amount)&&draw.amount>0&&Object.keys(draw).every(k=>['type','side','amount'].includes(k))){
         const gain=Math.min(draw.amount,b.handLimit??Infinity,b.deck.length);
         if(b.hand.length===1&&gain>=3&&gain<b.deck.length&&!legal.some(x=>x.type==='attack'))return 86+Math.min(24,gain*4);
+        // Do not burn a useful evolution that can be legally played now.
+        // Use only the acting side's legal menu; never inspect future draws.
+        if(legal.some(x=>x.type==='evolve'&&(()=>{const slot=x.target==='active'?b.active:b.bench.find(p=>p.benchSlot===x.benchIndex);return (evolutionOrder(state,actor,x,slot)??0)>=45;})()))return 9;
+
       }
     }
     if(!e||!['draw','drawToHandSize'].includes(e.type))return null;
@@ -1432,10 +1460,15 @@
     const b=state.sides[actor],c=data.cardById(a.cardId),base=data.cardById(slot?.cardId);
     if(!slot||!nextInLine(base,c)||effects.isFossilDitto(slot)||slot.snap99TransformCard)return null;
     const board=energyBoard(state),after=energyBoard(state),side=after.sides[actor],preview={...slot,cardId:c.id,stack:[...slot.stack,c.id]};
+    // Evolution clears Special Conditions; the preview reflects that for the
+    // audited passive only. Other temporary effects remain engine-resolved.
+    preview.conditions={};
     if(slot===b.active)side.active=preview;else side.bench=side.bench.map(p=>p===slot?preview:p);
+    const progress=Math.max(0,evolutionRunway(after,actor,preview)-evolutionRunway(board,actor,slot));
+    const protection=Math.max(0,transparencyValue(after,actor,preview)-transparencyValue(board,actor,slot));
     const gain=printedAttackPotential(after,actor,preview)-printedAttackPotential(board,actor,slot);
     const hp=effects.maxHp(after,actor,preview,data.cardById)-effects.maxHp(board,actor,slot,data.cardById);
-    return Math.max(5,Math.min(160,(slot===b.active?53:40)+Math.max(-55,Math.min(80,gain*(slot===b.active?1.1:0.8)))+Math.max(-20,Math.min(30,hp*0.35))+(heldLine(b,c)>0?12:0)+engineEvolutionBonus(state,actor,slot,c,Math.max(0,b.hand.length-1),b.deck.length)));
+    return Math.max(5,Math.min(160,(slot===b.active?53:40)+Math.max(-55,Math.min(80,gain*(slot===b.active?1.1:0.8)))+Math.max(-20,Math.min(30,hp*0.35))+(heldLine(b,c)>0?12:0)+progress*2+protection*2+engineEvolutionBonus(state,actor,slot,c,Math.max(0,b.hand.length-1),b.deck.length)));
   }
   // Use only the acting side's hand and public board. Never scan a sampled
   // deck for future evolution partners before an actual search choice.
