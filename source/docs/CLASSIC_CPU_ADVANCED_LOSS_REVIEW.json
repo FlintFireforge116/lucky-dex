@@ -1,0 +1,194 @@
+{
+  "source": "0df2e25cd6dd67a18a98d84681d3bd9927f87d9f18194f839f7a3e94da06fb35",
+  "games": [
+    {
+      "id": "lightning-tempo/calibrated-preview/Intermediate-Advanced/2654435769/player/player",
+      "won": true,
+      "decisions": 54,
+      "capSkips": 18,
+      "attacks": 10,
+      "capSkippedAttacks": 8,
+      "passesWithAttack": [],
+      "terminalAfterCap": [
+        {
+          "turn": 1,
+          "action": "endTurn",
+          "legalAttacks": 0
+        },
+        {
+          "turn": 3,
+          "action": "endTurn",
+          "legalAttacks": 0
+        },
+        {
+          "turn": 9,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 11,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 15,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 19,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 25,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 27,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 29,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 31,
+          "action": "attack",
+          "legalAttacks": 1
+        }
+      ]
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Intermediate-Advanced/2654435769/player/opponent",
+      "won": true,
+      "decisions": 33,
+      "capSkips": 11,
+      "attacks": 11,
+      "capSkippedAttacks": 5,
+      "passesWithAttack": [],
+      "terminalAfterCap": [
+        {
+          "turn": 2,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 6,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 10,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 12,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 22,
+          "action": "attack",
+          "legalAttacks": 1
+        }
+      ]
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Intermediate-Advanced/2654435769/opponent/player",
+      "won": false,
+      "decisions": 34,
+      "capSkips": 14,
+      "attacks": 9,
+      "capSkippedAttacks": 7,
+      "passesWithAttack": [],
+      "terminalAfterCap": [
+        {
+          "turn": 2,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 4,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 6,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 10,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 14,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 16,
+          "action": "attack",
+          "legalAttacks": 1
+        },
+        {
+          "turn": 18,
+          "action": "attack",
+          "legalAttacks": 1
+        }
+      ]
+    },
+    {
+      "id": "lightning-tempo/calibrated-preview/Intermediate-Advanced/2654435769/opponent/opponent",
+      "won": false,
+      "decisions": 34,
+      "capSkips": 16,
+      "attacks": 5,
+      "capSkippedAttacks": 5,
+      "passesWithAttack": [],
+      "terminalAfterCap": [
+        {
+          "turn": 1,
+          "action": "endTurn",
+          "legalAttacks": 0
+        },
+        {
+          "turn": 5,
+          "action": "endTurn",
+          "legalAttacks": 0
+        },
+        {
+          "turn": 9,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 11,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 13,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 15,
+          "action": "attack",
+          "legalAttacks": 2
+        },
+        {
+          "turn": 17,
+          "action": "attack",
+          "legalAttacks": 2
+        }
+      ]
+    }
+  ]
+}
