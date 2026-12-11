@@ -145,7 +145,7 @@
   const slotHistoryKeys=[...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
-  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn'];
+  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn','swsh10GrantTurn','swsh10GrantCount'];
   let knownAttackNames=null;
   function publicAttackName(name){
     if(!knownAttackNames)knownAttackNames=new Set([...(data.CARDS||[]),...(data.CLASSIC?.CARDS||[])].flatMap(c=>(c.attacks||[]).map(a=>a.name)));
@@ -236,6 +236,14 @@
     return Object.fromEntries(Object.keys(raw).map(k=>{if(!allowed.has(k))fail('unknown public Supporter history key');const t=num(raw[k]);if(t>turn)fail('future Supporter history');return [k,t];}));
   }
   function projectSideHistory(raw,out,refs,who,turn,stadium){
+    // Grant is a public, global-turn damage modifier. Preserve the exact
+    // accumulated count, not a guessed single use. Expired grants never recur.
+    if(Object.hasOwn(raw,'swsh10GrantTurn')||Object.hasOwn(raw,'swsh10GrantCount')){
+      const td=Object.getOwnPropertyDescriptor(raw,'swsh10GrantTurn'),cd=Object.getOwnPropertyDescriptor(raw,'swsh10GrantCount');
+      if(!td||!cd||!Object.hasOwn(td,'value')||!Object.hasOwn(cd,'value')||!td.enumerable||!cd.enumerable)fail('invalid Grant history');
+      const t=num(td.value),n=num(cd.value);if(t>turn||n<1||n>10000)fail('invalid Grant history');
+      if(t===turn){out.swsh10GrantTurn=t;out.swsh10GrantCount=n;}
+    }
     if(raw.smpWaterHealedTurn!==undefined){out.smpWaterHealedTurn=num(raw.smpWaterHealedTurn);if(out.smpWaterHealedTurn>turn)fail('future Water healing history');}
     if(raw.stadiumActionUsedTurn!==undefined||raw.stadiumActionUsedUid!==undefined){const t=num(raw.stadiumActionUsedTurn);if(t>turn||typeof raw.stadiumActionUsedUid!=='string')fail('invalid Stadium action history');out.stadiumActionUsedTurn=t;out.stadiumActionUsedUid=stadium&&raw.stadiumActionUsedUid===stadium.uid?'obs-stadium':'obs-departed-stadium';}
     for(const k of ['sm12FullForceTurn','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn'])if(raw[k]!==undefined){out[k]=num(raw[k]);if(out[k]>turn)fail('future Supporter history');}
@@ -762,9 +770,11 @@
     const foe=who==='player'?'opponent':'player',c=data.cardById(slot.cardId),d=data.cardById(defender.cardId);
     if(!c||!d)return null;
     let n=raw+effects.modifierAmount(board,who,slot,'attackDamage',data.cardById)+effects.modifierAmount(board,who,slot,'attackDamageAllTargets',data.cardById);
+    const types=effects.effectiveTypes(board,who,slot,data.cardById);
+    if(defender===board.sides[foe].active&&board.sides[who].swsh10GrantTurn===board.turnNumber&&types.includes('Fighting'))n+=30*board.sides[who].swsh10GrantCount;
     n=effects.outgoingAttackDamage(board,who,slot,foe,n,data.cardById);
     if(n<=0)return 0;
-    const types=effects.effectiveTypes(board,who,slot,data.cardById),tools=effects.activeToolsOf(board,defender,data.cardById),stadium=board.stadium?.cardId;
+    const tools=effects.activeToolsOf(board,defender,data.cardById),stadium=board.stadium?.cardId;
     const noWeakness=tools.some(r=>['xy5-142','xy5-164','sm3-126'].includes(r.cardId));
     if(!noWeakness&&types.includes(defender.weaknessOverride??d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))n*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))n+=Number(v.slice(1));}
     if(!['ex5-91','xy2-91','hgss3-76'].includes(stadium)&&types.includes(defender.resistanceOverride??d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))n-=Math.abs(Number(d.resistanceValue));
@@ -780,9 +790,10 @@
   // Only plain attacks, with no attached Special Energy, transient modifiers,
   // guard or damaging condition on the attacker. Real transitions determine
   // whether the second attack actually happens and how much damage it deals.
-  function repeatablePublicAttack(board,slot,defender,attack){
+  function repeatablePublicAttack(board,who,slot,defender,attack){
     return !attack.effect&&!slot.specialEnergy?.length&&!slot.conditions?.poison&&!slot.conditions?.burn&&
-      !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length;
+      !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length&&
+      !(board.sides[who].swsh10GrantTurn===board.turnNumber&&effects.effectiveTypes(board,who,slot,data.cardById).includes('Fighting'));
   }
   function directPublicDamage(board,who,slot,defender,profile){
     if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion||slot.attackGate?.expiresTurn>=board.turnNumber)return 0;
@@ -794,7 +805,7 @@
       const cost=Array.from(a.cost||'');if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
       const damage=publicMatchupDamage(board,who,slot,defender,a,available)||0;
       best=Math.max(best,damage);
-      if(profile&&damage>profile.repeatable&&repeatablePublicAttack(board,slot,defender,a))profile.repeatable=damage;
+      if(profile&&damage>profile.repeatable&&repeatablePublicAttack(board,who,slot,defender,a))profile.repeatable=damage;
     }
     return best;
   }
@@ -1516,7 +1527,7 @@
           // more useful than equal chip damage that needs another turn.
           // Keep this below an immediate KO and discount a possible escape.
           let twoHit=0;
-          if(hp>0&&!ko&&2*damage>=hp&&!attack.gxAttack&&!attack.vstarPower&&!/\bGX\b/i.test(attack.name||'')&&repeatablePublicAttack(board,source,target,attack)){
+          if(hp>0&&!ko&&2*damage>=hp&&!attack.gxAttack&&!attack.vstarPower&&!/\bGX\b/i.test(attack.name||'')&&repeatablePublicAttack(board,actor,source,target,attack)){
             const context=orderContext();
             if(context.damage(actor,source,target)<hp&&context.hp(actor,source)>context.damage(foe,target,source))twoHit=board.sides[foe].bench.length?10:20;
           }
@@ -2273,7 +2284,23 @@
     if(Object.keys(a).length!==fields.length||Reflect.ownKeys(a).length!==fields.length||fields.some(k=>!Object.hasOwn(a,k)||!Object.hasOwn(Object.getOwnPropertyDescriptor(a,k),'value'))||!(legend?legendPairs.has(a.cardId):unionParts(a.cardId))||!Number.isSafeInteger(a.benchIndex)||a.benchIndex<0||legend&&(!Number.isSafeInteger(a.handIndex)||a.handIndex<0||!Number.isSafeInteger(a.secondHandIndex)||a.secondHandIndex<0||a.handIndex===a.secondHandIndex))return null;
     return JSON.stringify(fields.sort().map(k=>[k,a[k]]));
   }
+  // Only the exact audited voluntary disposal roots. Active Fossil menus
+  // include benchIndex:undefined in the engine, but JSON transport omits it.
+  const disposalRootTypes=['discardFossil','xy4DiscardRoboSubstitute'];
+  function disposalKey(a){
+    const actual=Reflect.ownKeys(a);
+    if(actual.some(k=>typeof k!=='string'||!Object.hasOwn(Object.getOwnPropertyDescriptor(a,k),'value')||!Object.getOwnPropertyDescriptor(a,k).enumerable))return null;
+    const fossil=a.type==='discardFossil',fields=fossil?['type','target','cardId']:['type','target'];
+    if(a.target==='bench')fields.push('benchIndex');
+    else if(a.target!=='active')return null;
+    if(a.target==='active'&&fossil&&Object.hasOwn(a,'benchIndex')&&a.benchIndex===undefined)actual.splice(actual.indexOf('benchIndex'),1);
+    if(actual.length!==fields.length||fields.some(k=>!actual.includes(k))||a.target==='bench'&&(!Number.isSafeInteger(a.benchIndex)||a.benchIndex<0))return null;
+    if(fossil){const c=data.cardById(a.cardId);if(!c?.battleEnabled||c.effect?.type!=='playFossil'||c.effect.sm12Doll&&a.target!=='active')return null;}
+    else if(!data.cardById('xy4-102')?.battleEnabled)return null;
+    return JSON.stringify(fields.sort().map(k=>[k,a[k]]));
+  }
   function shadowActionKey(a){
+    if(disposalRootTypes.includes(a?.type))return disposalKey(a);
     if(assemblyRootTypes.includes(a?.type))return assemblyKey(a);
     if(handRootTypes.includes(a?.type))return auditedHandRoot(a)?JSON.stringify(Object.keys(a).sort().map(k=>[k,a[k]])):null;
     if(discardRootType(a?.type)){
@@ -2372,6 +2399,15 @@
       return mapLiveRoot(issuedRoot.root,legal,b,issuedRoot.viewer);
     }
     const key=shadowActionKey(action);if(!key)return null;
+    if(disposalRootTypes.includes(action.type)){
+      if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)return null;
+      const b=state.sides[viewer];if(!b)return null;
+      const slots=action.target==='active'?[b.active]:b.bench.filter(p=>p.benchSlot===action.benchIndex);
+      const id=action.type==='discardFossil'?action.cardId:'xy4-102';
+      if(slots.length!==1||slots[0]?.cardId!==id||action.type==='xy4DiscardRoboSubstitute'&&action.target==='active'&&!b.bench.length)return null;
+      const matches=legal.filter(a=>shadowActionKey(a)===key);if(matches.length!==1)return null;
+      const chosen=matches[0];mappedEnergyRoots.set(chosen,{state,viewer,turn:state.turnNumber,logLength:state.log?.length,root:freeze({...action})});return chosen;
+    }
     if(assemblyRootTypes.includes(action.type)){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)return null;
       const b=state.sides[viewer];if(!b||b.bench.some(p=>p.benchSlot===action.benchIndex))return null;
@@ -2409,7 +2445,7 @@
     ['unsupported physical card provenance','physical-provenance'],['unsupported Pokémon stack','pokemon-stack'],['unsupported physical counts','physical-counts'],['ineligible evidence','ineligible-evidence'],['no public hypothesis could be constructed','no-legal-public-prior'],['own deck hypothesis contradicts observed cards or zone counts','own-list-contradiction'],['no opponent hypothesis matches observation','opponent-list-contradiction'],['invalid Classic candidate deck','invalid-candidate'],['invalid hypothesis Energy types','energy-types']
   ].map(([message,label])=>['Planning sandbox: '+message,label]));
   function countHypothesisFailure(stats,reason,error){if(reason!=='unsupported-hypothesis')return;const label=hypothesisFailureCategories.get(error?.message)||'other';stats.hypothesisFailures[label]=(stats.hypothesisFailures[label]||0)+1;}
-  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard','bw10DiscardAbility','swsh10GrantRecover',...handRootTypes,...assemblyRootTypes].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
+  function countUnmapped(stats,action){const type=action?.type;const label=['attach','attachSpecial','attack','bench','evolve','trainer','retreat','endTurn','stadiumAction','ability','abilityHand','abilityDiscard','bw10DiscardAbility','swsh10GrantRecover',...handRootTypes,...assemblyRootTypes,...disposalRootTypes].includes(type)?type:'other';stats.unmappedTypes[label]=(stats.unmappedTypes[label]||0)+1;}
   function createBeginnerSession(ownDeck,seed,viewer='opponent'){
     sideOf(viewer);
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
@@ -2543,7 +2579,7 @@
         if(!key)continue;
         const equivalentCopy=a.cardId&&['attachSpecial','bench','evolve','trainer'].includes(a.type);
         roots.add(equivalentCopy?JSON.stringify(JSON.parse(key).filter(([k])=>k!=='handIndex')):key);
-        if(['attack','retreat','evolve','trainer','ability','stadiumAction','abilityDiscard','bw10DiscardAbility','swsh10GrantRecover',...handRootTypes,...assemblyRootTypes].includes(a.type))tactical=true;
+        if(['attack','retreat','evolve','trainer','ability','stadiumAction','abilityDiscard','bw10DiscardAbility','swsh10GrantRecover',...handRootTypes,...assemblyRootTypes,...disposalRootTypes].includes(a.type))tactical=true;
         if(tactical&&roots.size>=2)return true;
       }
     }catch(_){/* Unsupported menu or board: do not unlock extra speculation. */}

@@ -4523,7 +4523,8 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       // voluntarily discards an Item-as-Basic fossil from play.
       if(physicalFossil){const ref=s.discard.find(r=>r.uid===physicalUid+'-stack-0'&&r.cardId===fossilCardId);if(ref){ref.uid=physicalUid;if(data.cardById(fossilCardId)?.effect?.sm12Doll)s.deck.push(...s.discard.splice(s.discard.indexOf(ref),1));}}
       state.log.push({type:'ex16DiscardFossil',side,cardId:slot.cardId});
-      if(!s.active){if(s.bench.length){state.phase='promote';state.promotionSide=side;}else resolveKnockOut(state,null,'effect');}return state;
+      // Voluntary disposal is not an attack or end-of-turn Knock Out.
+      if(!s.active){if(s.bench.length){state.pendingAfterPromotion=null;state.phase='promote';state.promotionSide=side;}else resolveKnockOut(state,null,'effect');}return state;
   }
 
   function applyActionRaw(state, side, action, manualRetreat=null){
