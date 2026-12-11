@@ -744,7 +744,7 @@
     wickedFlock111:'Choose 1 opposing Pokémon. Put 4 damage counters on it for each Murkrow you have in play (including your Active Pokémon).',
     bidoofGnaw111:'This attack does 40 more damage if the opponent’s Active Pokémon is Fighting type.',
     hibernate114:'If this Pokémon has at least 3 Energy attached, prevent attack damage to it during your opponent’s next turn; discard its Energy when the protection expires.',
-    exactSixPrizes113:'This attack does 80 more damage when exactly 6 Prize cards remain.',
+    exactSixPrizes113:'This attack does 80 more damage when exactly 5 Prize cards remain.',
     flyOff114:'You may switch this Pokémon with one of your Benched Pokémon. If you switch, attach 1 Basic Energy from your Energy supply to the new Active Pokémon.',
     windStorm114:'Discard up to 2 attached Energy from this Pokémon, choosing each one separately.',
     voltSwitch112:'If this Pokémon has Lightning Energy attached, you may switch it with one of your Benched Pokémon.',

@@ -1448,8 +1448,8 @@
     // targeted roots. Rank its best legal public recipient using the same
     // estimate as the direct attachment descriptor.
     if(ability&&e?.type==='sm7Rule'&&resourceEngineAbilities(c).includes(e)){
-      const context=orderContext();
-      return Math.max(1,...b.bench.map(p=>discardAccelerationOrder(state,actor,p,e.energyType,1,34,context)));
+      const gain=legacyAccelerationRootPriority(state,actor,a,orderContext);
+      return gain>0?37+gain:1;
     }
     if(!e||!['heal','healSelf','attachEnergyFromDiscard'].includes(e.type)||!Number.isInteger(e.amount)||e.amount<=0)return null;
     const allowed=['type','amount','target','filter',...(e.type==='attachEnergyFromDiscard'?['energyType','basicEnergy']:[])];
@@ -1575,6 +1575,18 @@
     const target=a.choiceTarget==='active'?b.active:a.choiceTarget==='bench'?b.bench.find(p=>p.benchSlot===a.choiceBenchIndex):null;
     return target&&target.cardId===a.choiceCardId&&q.allowedUids?.includes(target.uid)?value(target):null;
   }
+  // Shared root/source test for audited one-unit discard acceleration. A
+  // saturated Bench must not waste a limited search attempt opening a menu
+  // that our own choice policy will immediately decline.
+  function legacyAccelerationRootPriority(state,actor,a,orderContext=()=>attachmentOrderContext(state)){
+    if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==actor||a?.type!=='ability')return null;
+    const b=state.sides[actor],source=a.target==='active'?b.active:a.target==='bench'?b.bench.find(p=>p.benchSlot===a.benchIndex):null;
+    const c=data.cardById(a.cardId),e=c?.abilities?.[a.abilityIndex]?.effect;
+    if(!source||source.cardId!==a.cardId||source.snap99TransformCard||effects.isFossilDitto(source)||e?.type!=='sm7Rule'||e.rule!=='sm12DiscardAttach'||!resourceEngineAbilities(c).includes(e))return null;
+    if(!effects.effectOperationAllowed({state,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'}))return 0;
+    const context=orderContext();
+    return Math.max(0,...b.bench.filter(p=>!p.gymEnergyLock).map(p=>discardAccelerationOrder(state,actor,p,e.energyType,1,0,context)-3));
+  }
   function legacyAccelerationChoiceOrder(state,actor,a,orderContext=()=>attachmentOrderContext(state)){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor];
     if(state.format!=='classic'||state.phase!=='effectChoice'||state.choiceSide!==actor||a?.type!=='effectChoice'||q?.side!==actor||q.originSide!==actor||q.resume!=='ability'||q.isAttack||q.trainerRef||
@@ -1586,7 +1598,7 @@
     if(e.stage==='source'&&q.kind==='option'){
       if(a.choiceSkip)return 25;
       if(!Number.isInteger(a.choiceOption)||e.types?.[a.choiceOption]!==e.energyType)return null;
-      const gain=Math.max(0,...b.bench.map(p=>discardAccelerationOrder(state,actor,p,e.energyType,1,0,context)-3));
+      const gain=Math.max(0,...b.bench.filter(p=>!p.gymEnergyLock).map(p=>discardAccelerationOrder(state,actor,p,e.energyType,1,0,context)-3));
       return gain>0?25+gain:1;
     }
     if(e.stage!=='target'||q.kind!=='pokemon'||q.selectionSide!==actor||e.energyTypeChosen!==e.energyType||a.choiceTarget!=='bench')return null;
@@ -3331,5 +3343,5 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,legacyAccelerationChoiceOrder,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,transferChargeChoicePriority,legacyAccelerationChoiceOrder,legacyAccelerationRootPriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });

@@ -1143,6 +1143,10 @@
         if(!board.bench.some(p=>Number(p.energy?.Metal)>0||(p.specialEnergy||[]).some(x=>effects.attachedSpecialProvidesType(x,'Metal',p,data.cardById,state))))return false;
       }
       if(power?.effect?.rule==='swsh2AppleDrop'&&source===state.sides[side].active&&!state.sides[side].bench.length)return false;
+      if(level===3&&typeof planning?.legacyAccelerationRootPriority==='function'){
+        const gain=planning.legacyAccelerationRootPriority(state,side,action);
+        if(gain!==null&&gain<=0)return false;
+      }
       if(level===3&&power?.effect?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function')return planning.psychicEmbracePriority(state,side,action)>0;
       if(power?.oncePerTurn===false&&state.sides[side].abilityUsed?.[source.uid+':'+index]===state.sides[side].turnCount){
         const spec=accelerationSpec(power.effect);
@@ -1941,6 +1945,16 @@
     if(level===3&&state.format==='classic'&&state.phase==='battle'&&['attack','endTurn'].includes(selected.type)&&typeof planning?.psychicEmbracePriority==='function'){
       const ranked=legal.filter(a=>a.type==='ability').map(a=>({a,value:planning.psychicEmbracePriority(state,side,a)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
       if(ranked.length)return ranked[0].a;
+    }
+    // When advanced search has spent its turn allowance, the live fallback
+    // can still finish productive public acceleration before a nonwinning
+    // attack. Re-evaluate each activation; never defer a certain match win.
+    if(level===3&&state.format==='classic'&&state.phase==='battle'&&['attack','endTurn'].includes(selected.type)&&typeof planning?.legacyAccelerationRootPriority==='function'){
+      const useful=legal.filter(a=>a.type==='ability').map(a=>({a,gain:planning.legacyAccelerationRootPriority(state,side,a)})).filter(x=>x.gain>0).sort((a,b)=>b.gain-a.gain);
+      if(useful.length){
+        if(selected.type==='attack'&&projectedKnockout(position,side,selected,level)>=1000)return selected;
+        return useful[0].a;
+      }
     }
     // The projected result of a multi-step ability may stop at its menu.
     // Give a simple, useful acceleration a chance before ending the turn;

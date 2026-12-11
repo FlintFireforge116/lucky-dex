@@ -32655,7 +32655,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           pending.push({type:'removeStatus',target:'opponentActive'});return;
         }
         if(rule==='exactSixPrizes113'){
-          if((own(ctx).prizes||[]).length===6)damage+=80;
+          if((own(ctx).prizes||[]).length===(ctx.state.format==='classic'?5:6))damage+=80;
           return;
         }
         if(rule==='furiousJab111'){
