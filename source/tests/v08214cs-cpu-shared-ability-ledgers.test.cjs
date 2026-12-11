@@ -1,0 +1,46 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',core=require(A+'tcgp-battle-core'),data=require(A+'tcgp-battle-data'),P=require(A+'tcgp-battle-planning');
+const deck=data.CLASSIC.CLASSIC30_LOANER_DECK,other=w=>w==='player'?'opponent':'player',ref=(cardId,uid)=>({cardId,uid}),gate='swsh11-66',empoleon='swsh9-37';
+function scene(w,id=gate){const s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:120,firstSide:w});s.phase='battle';s.activeSide=w;s.turnNumber=8;for(const who of ['player','opponent']){const b=s.sides[who];b.turnCount=4;b.active=core.makePokemonSlot('base1-60',1,who+'active');b.bench=[];b.hand=[];b.discard=[];b.deck=Array.from({length:5},(_,i)=>ref('base1-60',who+'deck'+i));b.prizes=Array.from({length:5},(_,i)=>ref('base1-60',who+'prize'+i));b.energyTypes=['Psychic'];b.energyType='Psychic';b.energySupply=Array(240).fill('Psychic');}const b=s.sides[w];b.discard=[ref(id,'live-private-card-01'),ref(id,'live-private-card-02')];return {s,b};}
+function scenario(o){const q={};for(const who of ['player','opponent']){const b=o.sides[who];q[who]={deck:Array(b.deckCount).fill('base1-60'),prizes:Array(b.prizes.filter(x=>x===null).length).fill('base1-60'),...(who===o.viewer?{energyTail:Array(b.energySupplyCount-b.energyPreview.length).fill('Psychic')}:{hand:Array(b.handCount).fill('base1-60'),energyTypes:['Psychic'],energyType:'Psychic',energySupply:Array(240).fill('Psychic')})};}return q;}
+function simFor(s,w=s.activeSide){const o=P.observe(s,w);return P.simulate(o,scenario(o),71);}
+function token(id,i){return {type:'abilityDiscard',cardId:id,discardIndex:i};}
+function pick(sim,pred){const i=sim.options().findIndex(pred);assert.ok(i>=0,JSON.stringify(sim.options()));sim.step(i);}
+const sharedKeys=['duplicate','excitingStage','rapidStrikeSearch','direflameWings','Direflame Wings',"Dragon's Hoard",'snap99ZipUp','snap99MetalPull','snap99Rescue','sv2Squawk','sv3QuickSearch','sv65FlipTheScript','sv65SubjugatingChains','sv7FanCall','me1LunarCycle','me1RunErrand'];
+const zip='SNAP99-014',slot=(id,uid,i)=>({...core.makePokemonSlot(id,1,uid),benchSlot:i});
+test('audited shared usage keys cover registered printed Classic Ability families',()=>{
+ const found=new Set(['duplicate']);for(const c of data.CLASSIC.CARDS)for(const a of c.abilities||[])if(a.sharedOncePerTurn)found.add(a.sharedOncePerTurn);assert.deepEqual([...found].sort(),[...sharedKeys].sort());
+});
+for(const w of ['player','opponent']){
+ test(w+' shared family counters preserve current own and opposing turn, drop only expired entries',()=>{
+  const {s,b}=scene(w),foe=s.sides[other(w)];b.discard=[];foe.turnCount=3;
+  b.sharedAbilityUsed=Object.fromEntries(sharedKeys.map(k=>[k,b.turnCount]));foe.sharedAbilityUsed={sv3QuickSearch:3,duplicate:2};
+  const o=P.observe(s,w);assert.deepEqual(o.sides[w].sharedAbilityUsed,b.sharedAbilityUsed);assert.deepEqual(o.sides[other(w)].sharedAbilityUsed,{sv3QuickSearch:3});assert.deepEqual(simFor(s).scenarioSnapshot().sides[w].sharedAbilityUsed,b.sharedAbilityUsed);assert.deepEqual(simFor(s).scenarioSnapshot().sides[other(w)].sharedAbilityUsed,{sv3QuickSearch:3});
+ });
+ test(w+' unknown future nonnumeric and accessor counters fail closed without reading secrets',()=>{
+  const {s,b}=scene(w),foe=s.sides[other(w)];b.discard=[];foe.hand=[new Proxy({}, {get(){throw Error('hidden hand read')}})];foe.deck=[new Proxy({}, {get(){throw Error('hidden deck read')}})];
+  b.sharedAbilityUsed={sv3QuickSearch:4};assert.deepEqual(P.observe(s,w).sides[w].sharedAbilityUsed,{sv3QuickSearch:4});
+  for(const raw of [{bogus:3},{sv3QuickSearch:5},{sv3QuickSearch:'4'},{sv3QuickSearch:-1},null,[],Object.defineProperty({},'sv3QuickSearch',{enumerable:true,get(){throw Error('secret getter invoked')}}),Object.defineProperty({},'sv3QuickSearch',{value:4}),{[Symbol('hidden')]:4}]){b.sharedAbilityUsed=raw;assert.throws(()=>P.observe(s,w),/Planning sandbox:/);}
+  Object.defineProperty(b,'sharedAbilityUsed',{enumerable:true,configurable:true,get(){throw Error('secret ledger getter invoked')}});assert.throws(()=>P.observe(s,w),/Planning sandbox:/);
+ });
+ test(w+' Zip Up hand root selects exact copy and persists shared lock',()=>{
+  const {s,b}=scene(w);b.discard=[];b.hand=[ref(zip,'private-zip-0'),ref(zip,'private-zip-1')];b.bench=[slot('base1-60','bench',0)];
+  const legal=core.legalActions(s,w),a=legal.find(x=>x.type==='snap99ZipHand'&&x.handIndex===1);assert.ok(a,JSON.stringify(legal));const r={...a};assert.equal(P.mapLiveRoot(r,legal,s,w),a);assert.equal(P.mapLiveRoot(a,core.legalActions(s,w))?.handIndex,1);assert.equal(P.mapLiveRoot({...r,target:'bench'},legal,s,w),null);assert.equal(P.mapLiveRoot({...r,handIndex:6},legal,s,w),null);assert.equal(P.mapLiveRoot({...r,sourceUid:'private-zip-1'},legal,s,w),null);assert.equal(P.mapLiveRoot(r,[...legal,a],s,w),null);
+  const sim=simFor(s);pick(sim,x=>x.type==='snap99ZipHand'&&x.handIndex===1);core.applyAction(s,w,a);const ss=sim.scenarioSnapshot().sides[w];assert.equal(ss.active.cardId,zip);assert.equal(b.active.uid,'private-zip-1');assert.deepEqual(ss.hand.map(x=>x.cardId),b.hand.map(x=>x.cardId));assert.equal(b.sharedAbilityUsed.snap99ZipUp,b.turnCount);assert.ok(!JSON.stringify(P.observe(s,w)).includes('private-zip'));assert.equal(P.mapLiveRoot(a,core.legalActions(s,w)),null);for(const x of [sim,simFor(s)])assert.ok(!x.options().some(a=>a.type==='snap99ZipHand'||a.type==='ability'&&a.cardId===zip));
+ });
+ test(w+' Active Zip Up cannot be followed by hand Zip Up in same turn',()=>{
+  const {s,b}=scene(w);b.discard=[];b.active=core.makePokemonSlot(zip,1,'active-kakuna');b.bench=[slot('base1-60','bench',0)];
+  const sim=simFor(s);pick(sim,x=>x.type==='ability'&&x.cardId===zip);pick(sim,x=>x.type==='effectChoice'&&x.choiceBenchIndex===0);const a=core.legalActions(s,w).find(x=>x.type==='ability'&&x.cardId===zip);core.applyAction(s,w,a);core.applyAction(s,w,core.legalActions(s,w).find(x=>x.type==='effectChoice'&&x.choiceBenchIndex===0));assert.equal(b.active.cardId,'base1-60');assert.ok(b.hand.some(r=>r.cardId===zip));assert.equal(P.observe(s,w).sides[w].sharedAbilityUsed.snap99ZipUp,b.turnCount);assert.ok(!sim.options().some(x=>x.type==='snap99ZipHand'));assert.ok(!simFor(s).options().some(x=>x.type==='snap99ZipHand'));
+ });
+ for(const [id,key] of [['sv3-164','sv3QuickSearch'],['swsh5-6','excitingStage'],['swsh6-97','direflameWings']])test(w+' '+key+' activation blocks another copy and expires on owner turn',()=>{
+  const {s,b}=scene(w);b.discard=[];b.active=core.makePokemonSlot(id,1,'a');b.bench=[slot(id,'b',0)];b.energyDiscard.Darkness=2;
+  const legal=core.legalActions(s,w);const a=legal.find(x=>x.type==='ability'&&x.cardId===id&&x.target==='active');assert.ok(a,JSON.stringify(legal));assert.ok(legal.some(x=>x.type==='ability'&&x.cardId===id&&x.target==='bench'));
+  core.applyAction(s,w,a);let n=0;while(s.phase==='effectChoice'&&n++<5){const c=core.legalActions(s,w).find(x=>x.type==='effectChoice'&&!x.choiceSkip);assert.ok(c);core.applyAction(s,w,c);}assert.equal(s.phase,'battle');assert.equal(b.sharedAbilityUsed[key],b.turnCount);const o=P.observe(s,w);assert.equal(o.sides[w].sharedAbilityUsed[key],b.turnCount);assert.ok(!simFor(s).options().some(x=>x.type==='ability'&&x.cardId===id));b.turnCount++;s.turnNumber+=2;b.hand=[];b.energyDiscard.Darkness=2;assert.deepEqual(P.observe(s,w).sides[w].sharedAbilityUsed,{});assert.ok(simFor(s).options().some(x=>x.type==='ability'&&x.cardId===id&&x.target==='bench'));
+ });
+}
+for(const w of ['player','opponent'])test(w+' legal opening Zip Up worker-style selection and subsequent Expert search',async()=>{
+ const list=Object.entries({'swsh11-64':4,'swsh11-65':4,[zip]:2,'sm2-56':2,'sv5-81':3,'base1-91':4,'base1-88':3,'base1-77':3,'swsh5-129':3,'base1-95':2}).flatMap(([id,n])=>Array(n).fill(id));assert.ok(data.CLASSIC.validateDeck(list).ok);let s,a,legal;
+ for(let seed=1;seed<=60&&!a;seed++){s=core.createBattle({format:'classic',playerDeck:list,opponentDeck:list,playerEnergyTypes:['Psychic'],opponentEnergyTypes:['Psychic'],seed,firstSide:w,manualPlayerSetup:false});legal=core.legalActions(s,w);a=legal.find(x=>x.type==='snap99ZipHand');}
+ assert.ok(a);const tr=P.trackBattle(s,w),clock=globalThis.performance;try{const h=P.createTacticalSession(list,42,'Expert',w);globalThis.performance={now:()=>0};const chosen=await h.chooseAsync(s,legal,0,async task=>{assert.equal(task.observation.sides[w].hand[a.handIndex].cardId,zip);assert.equal(task.observation.sides[other(w)].hand,undefined);return {reason:'complete',action:{...a},expanded:1,depth:4,hasProposal:true};});assert.equal(chosen,a);core.applyAction(s,w,chosen);assert.equal(s.phase,'battle');assert.equal(P.observe(s,w).sides[w].sharedAbilityUsed.snap99ZipUp,s.sides[w].turnCount);const next=P.createTacticalSession(list,42,'Expert',w),menu=core.legalActions(s,w),proposal=next.choose(s,menu,0);assert.ok(menu.includes(proposal),JSON.stringify(next.summary()));assert.ok(next.summary().achievedTurns>=1,JSON.stringify(next.summary()));assert.deepEqual(next.summary().unmappedTypes,{});console.log('actual subsequent horizon',w,next.summary().achievedTurns);}finally{globalThis.performance=clock;tr.stop();}
+});

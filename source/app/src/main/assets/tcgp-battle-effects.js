@@ -28309,6 +28309,12 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         if(!ctx.resolvingChoice){if(ss.bench.length)ctx.requestChoice?.({kind:'switchBench',side:'self',effect,prompt:'Zip Up — choose a new Active Pokémon'});break;}
         const q=ss.bench.find(x=>Number(x.benchSlot)===Number(ctx.action.choiceBenchIndex));if(!q)break;
         applyEffect({type:'returnToHand',target:'self',returnBasicEnergy:true},ctx);if(ss.active)break;
+        // returnToHand gives Kakuna a new physical ref UID. The old source
+        // cannot activate again; the shared family lock is what matters.
+        // Retire only these exact Zip Up entries, not unrelated powers.
+        if(p.cardId==='SNAP99-014'&&ss.sharedAbilityUsed?.snap99ZipUp===ss.turnCount&&ss.abilityUsed){
+          for(const k of [p.uid+':0',p.uid+':name:Zip Up'])if(ss.abilityUsed[k]===ss.turnCount)delete ss.abilityUsed[k];
+        }
         ss.bench.splice(ss.bench.indexOf(q),1);q.benchSlot=null;q.movedToActiveTurn=ctx.state.turnNumber;ss.active=q;snap99LavaEntry(ctx.state,ss);snap99WaterfallEntry(ctx.state,ss);break;
       }
       case 'snap99ShadowSlash':{
