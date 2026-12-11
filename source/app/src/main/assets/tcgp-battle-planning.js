@@ -3272,8 +3272,9 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity','offlineAdvancedStrategicEvaluation','offlineAdvancedOpeningCoverage'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity','offlineAdvancedStrategicEvaluation','offlineAdvancedOpeningCoverage','offlineAdvancedCombatReserve'],'tactical session options');
     if(options.offlineIntermediateOwnTurn!==undefined&&(difficulty!=='Intermediate'||options.offlineIntermediateOwnTurn!==true||Object.keys(options).length!==1))fail('invalid offline Intermediate own-turn profile');
+    if(options.offlineAdvancedCombatReserve!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedCombatReserve!==true||Object.keys(options).length!==1))fail('invalid offline Advanced combat reserve');
     if(options.offlineAdvancedOpeningCoverage!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedOpeningCoverage!==true||Object.keys(options).length!==1))fail('invalid offline Advanced opening coverage');
     if(options.offlineAdvancedStrategicEvaluation!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedStrategicEvaluation!==true||Object.keys(options).length!==1))fail('invalid offline Advanced strategic evaluation');
     if(options.offlineAdvancedReplyDiversity!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedReplyDiversity!==true||Object.keys(options).length!==1))fail('invalid offline Advanced reply diversity');
@@ -3286,7 +3287,7 @@
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
     const {horizon,...config}=LIVE_TIERS[difficulty];
-    const ownTurn=options.offlineIntermediateOwnTurn===true;
+    const ownTurn=options.offlineIntermediateOwnTurn===true,combatReserve=options.offlineAdvancedCombatReserve===true;
     if(ownTurn){config.horizon=1;delete config.maxLines;}
     // Explicit offline evaluation ablation; existing callers keep their default.
     if(options.strategicEvaluation!==undefined)config.strategicEvaluation=options.strategicEvaluation;
@@ -3304,6 +3305,7 @@
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0,turnSearchSelections=0;
     const stats={difficulty,requestedHorizon:ownTurn?1:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
+    if(combatReserve)stats.combatReserveSkips=0;
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -3315,6 +3317,13 @@
         if(!extra||attempts>=attemptCap+2){stats.capSkips++;return null;}
         if(turnNodeCap-turnNodes<128||turnMsCap-turnMs<500){stats.budgetSkips++;stats.extraBudgetSkips++;return null;}
         if(!turnSearchSelections||!extraTacticalMenu(state,viewer,legal)){stats.capSkips++;stats.extraPolicySkips++;return null;}
+      }
+      // Reserve only the second search. Normal attachments precede combat;
+      // a retreat-only terminal menu also merits comparison with passing.
+      if(combatReserve&&attempts===1){
+        const hasAttachment=legal.some(a=>a.type==='attach'||a.type==='attachSpecial');
+        const combat=legal.some(a=>a.type==='attack')||legal.some(a=>a.type==='retreat')&&legal.every(a=>a.type==='retreat'||a.type==='endTurn');
+        if(hasAttachment||!combat){stats.combatReserveSkips++;return null;}
       }
       if(expert&&(turnNodeCap-turnNodes<10||turnMsCap-turnMs<1)){stats.budgetSkips++;return null;}
       if(attempts>0)stats.replans++;attempts++;stats.attempted++;if(extra)stats.extraAttempts++;const start=now();let reason='unsupported-observation';
