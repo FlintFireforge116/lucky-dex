@@ -3269,8 +3269,9 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity','offlineAdvancedStrategicEvaluation'],'tactical session options');
     if(options.offlineIntermediateOwnTurn!==undefined&&(difficulty!=='Intermediate'||options.offlineIntermediateOwnTurn!==true||Object.keys(options).length!==1))fail('invalid offline Intermediate own-turn profile');
+    if(options.offlineAdvancedStrategicEvaluation!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedStrategicEvaluation!==true||Object.keys(options).length!==1))fail('invalid offline Advanced strategic evaluation');
     if(options.offlineAdvancedReplyDiversity!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedReplyDiversity!==true||Object.keys(options).length!==1))fail('invalid offline Advanced reply diversity');
     if(options.offlineAdvancedTactics!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedTactics!==true||Object.keys(options).length!==1))fail('invalid offline Advanced tactics');
     if(options.offlineExpertBreadth!==undefined&&(difficulty!=='Expert'||options.offlineExpertBreadth!==3||options.offlineBenchmark!==undefined))fail('invalid offline Expert breadth');
@@ -3291,6 +3292,8 @@
     // existing board evaluation, horizon, budgets and fallback.
     if(options.offlineAdvancedTactics===true){config.prioritizeActions=true;config.riskAware=true;}
     if(options.offlineAdvancedReplyDiversity===true)config.replyDiversity=true;
+    // Offline evaluator-only ablation: no Expert action ordering or deeper search.
+    if(options.offlineAdvancedStrategicEvaluation===true)config.strategicEvaluation=true;
     // Reduced-work ablation only: not representative of the default live Expert.
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
