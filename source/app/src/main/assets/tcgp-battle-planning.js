@@ -1225,6 +1225,32 @@
     return {penalty:Math.min(160,penalty)};
   }
   function remainingPrintedHp(slot){return slot?Math.max(0,(data.cardById(slot.cardId)?.hp||0)-(slot.damage||0)):0;}
+  // Marginal hand retention, for the acting side's own hand only. This is
+  // deliberately an ordering hint, not a claim that a stranded evolution is
+  // worthless: a subsequent draw or search may complete its line. Unknown
+  // Trainers, Energy and special evolution mechanics keep neutral value.
+  function handRetentionPriority(hand,field,index){
+    const c=data.cardById(hand[index]);
+    if(!ordinaryLine(c))return 3;
+    const rest=hand.filter((_,i)=>i!==index).map(id=>data.cardById(id));
+    const available=[...field.map(id=>data.cardById(id)),...rest];
+    if(c.stage==='Basic')return rest.some(x=>nextInLine(c,x))?6:3;
+    const direct=available.filter(x=>nextInLine(x,c)).length;
+    if(direct){
+      // Identical extra copies may be redundant; different printings are
+      // not interchangeable. Held predecessors count as future recipients.
+      return rest.filter(x=>x?.id===c.id).length>=direct?1:6;
+    }
+    if(c.stage==='Stage 2'&&available.some(x=>ordinaryLine(x)&&x.stage==='Basic'&&investmentEvolutions(x).some(y=>y.stage==='Stage 2'&&y.name===c.name&&y.evolvesFrom===c.evolvesFrom)))return 5;
+    return 0;
+  }
+  function heldCardRetention(b,index){return handRetentionPriority(b.hand.map(r=>r.cardId),lineSlots(b).map(p=>p.cardId),index);}
+  function ownHandPaymentOrder(state,actor,a){
+    const q=state.pendingChoice,b=state.sides[actor],e=q?.effect;
+    if(state.phase!=='effectChoice'||q?.kind!=='handCard'||q.optional||q.side!==actor||q.originSide!==actor||(q.selectionSide&&q.selectionSide!==actor)||!['discardChosenHand','shuffleChosenHand'].includes(e?.type)||e.side&&e.side!=='self'||!Number.isInteger(a.choiceHandIndex)||b.hand[a.choiceHandIndex]?.cardId!==a.choiceCardId)return null;
+    const value=heldCardRetention(b,a.choiceHandIndex);
+    return 25+(3-value)*8;
+  }
   // Ordering-only draw sequencing. Never inspect the identities or order of
   // unseen cards. Actual legal actions, draw limits and search remain authoritative.
   function publicDrawOrder(state,actor,a,legal,orderContext){
@@ -1256,6 +1282,13 @@
         // Do not burn a useful evolution that can be legally played now.
         // Use only the acting side's legal menu; never inspect future draws.
         if(legal.some(x=>x.type==='evolve'&&(()=>{const slot=x.target==='active'?b.active:b.bench.find(p=>p.benchSlot===x.benchIndex);return (evolutionOrder(state,actor,x,slot)??0)>=45;})()))return 9;
+        // Refill a hand consisting entirely of stranded evolutions.
+        // Marginally redundant copies are NOT all expendable together. Do not inspect a single deck identity,
+        // reward deck-out, or sacrifice unknown Trainers/Energy. Require a
+        // meaningful net gain, not just cycling a nearly full hand.
+        const spentIndex=a.handIndex;
+        if(Number.isInteger(spentIndex)&&b.hand[spentIndex]?.cardId===c.id&&b.hand.length>1&&gain>=b.hand.length+1&&gain<b.deck.length&&
+          b.hand.every((_,i)=>i===spentIndex||heldCardRetention(b,i)===0))return 78+Math.min(16,gain*2);
 
       }
     }
@@ -1902,7 +1935,7 @@
     if(riskAware&&(a.type==='legendBench'||a.type==='vUnionBench'))return 90;
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
     if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
@@ -3002,5 +3035,5 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({handRetentionPriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });

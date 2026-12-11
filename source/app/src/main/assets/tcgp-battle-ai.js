@@ -1,7 +1,7 @@
 (function(root,factory){
-  if(typeof module==='object'&&module.exports)module.exports=factory(require('./tcgp-battle-core.js'),require('./tcgp-battle-data.js'),require('./tcgp-battle-effects.js'));
-  else root.LuckyDexTCGPBattleAI=factory(root.LuckyDexTCGPBattleCore,root.LuckyDexTCGPBattleData,root.LuckyDexTCGPBattleEffects);
-})(typeof globalThis!=='undefined'?globalThis:this,function(core,data,effects){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./tcgp-battle-core.js'),require('./tcgp-battle-data.js'),require('./tcgp-battle-effects.js'),require('./tcgp-battle-planning.js'));
+  else root.LuckyDexTCGPBattleAI=factory(root.LuckyDexTCGPBattleCore,root.LuckyDexTCGPBattleData,root.LuckyDexTCGPBattleEffects,root.LuckyDexTCGPBattlePlanning);
+})(typeof globalThis!=='undefined'?globalThis:this,function(core,data,effects,planning){
   'use strict';
   const DIFFICULTIES=['Beginner','Intermediate','Advanced','Expert'];
   const ACTION_KEYS=['type','handIndex','cardId','target','benchIndex','attackIndex','attackCardId','sourceUid','abilityIndex','effectTarget','effectBenchIndex','choiceTarget','choiceBenchIndex','choiceHandIndex','choiceDiscardIndex','choiceDeckIndex','choiceCardId','choiceAttackIndex','choiceToolIndex','choicePrizeIndex','choiceOption','choiceSkip','effectEnergyType','effectSpecialEnergyUid','effectSelection','copiedEffectSelection'];
@@ -1151,6 +1151,18 @@
       return true;
     });
     if(!legal.length)return null;
+    // Match Expert's simulated mandatory hand-payment preferences in live
+    // choices. Supply only the actor's visible cards, never the battle or
+    // any hidden deck/opposing hand. Optional declines and ties keep the
+    // existing policy; no resolver or lower-tier changes.
+    const q=state.pendingChoice,e=q?.effect;
+    if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&state.choiceSide===side&&q?.kind==='handCard'&&!q.optional&&q.originSide===side&&q.side===side&&(!q.selectionSide||q.selectionSide===side)&&['discardChosenHand','shuffleChosenHand'].includes(e?.type)&&(!e.side||e.side==='self')&&typeof planning?.handRetentionPriority==='function'){
+      const b=state.sides[side],hand=b.hand.map(r=>r.cardId),field=slots(b).map(p=>p.cardId);
+      if(legal.every(a=>a.type==='effectChoice'&&!a.choiceSkip&&Number.isInteger(a.choiceHandIndex)&&hand[a.choiceHandIndex]===a.choiceCardId)){
+        const ranked=legal.map(a=>({a,value:planning.handRetentionPriority(hand,field,a.choiceHandIndex)}));
+        if(ranked.some(x=>x.value!==ranked[0].value))return ranked.reduce((best,x)=>x.value<best.value?x:best).a;
+      }
+    }
     const fairyChoice=fairyTransferChoice(state,side,legal);if(fairyChoice)return fairyChoice;
     const assemble=legal.find(a=>a.type==='vUnionBench');if(assemble)return assemble;
     // The deck-to-discard search is legitimately visible while resolving it.
