@@ -2586,12 +2586,14 @@
   }
   function planAlternatingTurns(o,worlds,config,horizon,retain=null,prepared=null){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','replyDiversity'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','replyDiversity','advancedOpeningCoverage'],'alternating search config');
     const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const strategic=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
     const openingCoverage=config.openingCoverage===undefined?false:bool(config.openingCoverage);
     const replyDiversity=config.replyDiversity===undefined?false:bool(config.replyDiversity);
+    const advancedOpeningCoverage=config.advancedOpeningCoverage===undefined?false:bool(config.advancedOpeningCoverage);
+    if(advancedOpeningCoverage&&horizon!==3)fail('Advanced opening coverage requires three turns');
     if(replyDiversity&&horizon!==3)fail('reply diversity candidate requires three turns');
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
@@ -2610,9 +2612,10 @@
     function search(start,stage,allowance){
       const position=compactPositionKey();
       const actor=stage%2?enemy:o.viewer,sort=order(stage),complete=[],seen=new Set([position(start)]);
-      // Only strategic Expert's broad opening gets protected breadth. Leave
-      // narrow recovery and every other turn/tier on their existing policy.
-      const opening=stage===0&&expert&&riskAware&&openingCoverage&&prioritize&&width>1&&lineLimit>1;
+      // Strategic Expert retains its existing protected opening breadth. The
+      // offline Advanced experiment uses it only on its first three turns.
+      const earlyAdvanced=advancedOpeningCoverage&&o.sides[o.viewer].turnCount<=3;
+      const opening=stage===0&&((expert&&riskAware&&openingCoverage&&prioritize)||earlyAdvanced)&&width>1&&lineLimit>1;
       if(opening){stats.openingQuotaCuts=0;stats.openingDiversitySwaps=0;}
       let used=0,frontier=[{ws:start,path:[],...aggregate(start)}];
       if(start.every(w=>w.done))return {complete:frontier,used};
@@ -3214,7 +3217,7 @@
       try{keys(task,['observation','deck','next','difficulty','config'],'worker task');if(!issued.has(task.observation))fail('requires an issued observation');
         const deck=list(task.deck).map(card);if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,task.difficulty))fail('invalid worker tier');
         if(!Number.isInteger(task.next)||task.next<1||task.next>0xffffffff)fail('invalid worker seed');
-        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','checkpointRecovery','replyDiversity'],'worker config');
+        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','checkpointRecovery','replyDiversity','advancedOpeningCoverage'],'worker config');
         const config={};for(const [k,v] of Object.entries(task.config)){if(typeof v!=='boolean'&&(!Number.isSafeInteger(v)||v<1))fail('invalid worker config value');config[k]=v;}
         payload={observation:task.observation,deck,next:task.next,difficulty:task.difficulty,config};
       }catch(_){return Promise.resolve(failure('worker-invalid-task'));}
@@ -3269,8 +3272,9 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity','offlineAdvancedStrategicEvaluation'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity','offlineAdvancedStrategicEvaluation','offlineAdvancedOpeningCoverage'],'tactical session options');
     if(options.offlineIntermediateOwnTurn!==undefined&&(difficulty!=='Intermediate'||options.offlineIntermediateOwnTurn!==true||Object.keys(options).length!==1))fail('invalid offline Intermediate own-turn profile');
+    if(options.offlineAdvancedOpeningCoverage!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedOpeningCoverage!==true||Object.keys(options).length!==1))fail('invalid offline Advanced opening coverage');
     if(options.offlineAdvancedStrategicEvaluation!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedStrategicEvaluation!==true||Object.keys(options).length!==1))fail('invalid offline Advanced strategic evaluation');
     if(options.offlineAdvancedReplyDiversity!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedReplyDiversity!==true||Object.keys(options).length!==1))fail('invalid offline Advanced reply diversity');
     if(options.offlineAdvancedTactics!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedTactics!==true||Object.keys(options).length!==1))fail('invalid offline Advanced tactics');
@@ -3293,6 +3297,7 @@
     if(options.offlineAdvancedTactics===true){config.prioritizeActions=true;config.riskAware=true;}
     if(options.offlineAdvancedReplyDiversity===true)config.replyDiversity=true;
     // Offline evaluator-only ablation: no Expert action ordering or deeper search.
+    if(options.offlineAdvancedOpeningCoverage===true)config.advancedOpeningCoverage=true;
     if(options.offlineAdvancedStrategicEvaluation===true)config.strategicEvaluation=true;
     // Reduced-work ablation only: not representative of the default live Expert.
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
