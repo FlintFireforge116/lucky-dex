@@ -30,19 +30,36 @@
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
   // Exact printed roots; no generic permission for unclassified Stadium choices.
   const stadiumActionIds=new Set(['sv4pt5-81','neo4-100','neo3-61','neo4-99','dp1-114','bw4-90','swsh3-169','swsh7-144','swsh7-230','swsh2-169','swsh8-282','sm5-130','sv9-150','sv10-244','bwp-BW28','bwp-BW39']);
-  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76',...stadiumActionIds]);
+  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76','xy5-140','sv3-192','sv1-167','swsh3-170',...stadiumActionIds]);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
     if(c.kind!=='trainer'||c.trainerType!=='Stadium')fail('unsupported Stadium card');
     const orient=id==='xy9-110'?['xy9DownSide']:id==='xy8-145'?['xy8BenchSide','xy8DamageSide']:id==='xy10-94'?['xy10ChaosSide','xy10ChaosMode']:null;
     if(!orient&&!plainStadiums.has(id))fail('unsupported Stadium effect');
-    keys(r,['uid','cardId','ownerSide',...(orient||[])],'Stadium');
+    keys(r,['uid','cardId','ownerSide','newMoonBefore',...(orient||[])],'Stadium');
+    if(Object.hasOwn(r,'newMoonBefore')&&!Object.hasOwn(Object.getOwnPropertyDescriptor(r,'newMoonBefore'),'value'))fail('unsupported Stadium field: newMoonBefore');
     const out={uid:'obs-stadium',cardId:id,ownerSide:sideOf(r.ownerSide)};
     if(orient)for(const k of orient){if(k==='xy10ChaosMode'){if(!['sp','cp'].includes(r[k]))fail('invalid Chaos Tower mode');out[k]=r[k];}else out[k]=sideOf(r[k]);}
     if(id==='xy8-145'&&out.xy8BenchSide===out.xy8DamageSide)fail('invalid Parallel City orientation');
     if(id==='xy10-94'&&out.xy10ChaosSide!==out.ownerSide)fail('invalid Chaos Tower controller');
     return out;
+  }
+  // Silent Lab's exception is tied to individual Lunatone already in play.
+  // Never copy live UIDs; only current public board references can be mapped.
+  function projectStadiumHistory(raw,out,refs){
+    if(!raw||!Object.hasOwn(raw,'newMoonBefore'))return;
+    const xs=raw.newMoonBefore;
+    if(!Array.isArray(xs)||xs.length>8)fail('invalid New Moon history');
+    const ids=exactArray(xs,xs.length,'New Moon history');
+    if(ids.some(id=>typeof id!=='string'||!id)||new Set(ids).size!==ids.length)fail('invalid New Moon history');
+    // Only Silent Lab consumes this history. Other Stadiums receive a fresh
+    // list on replacement, so dropping irrelevant history is safe.
+    if(out.cardId!=='xy5-140')return;
+    out.newMoonBefore=ids.map(id=>{
+      const found=SIDES.flatMap(w=>refs[w]).filter(x=>x.live===id&&x.slot.cardId==='sv3-92');
+      if(found.length!==1)fail('unsupported New Moon reference');return found[0].public;
+    });
   }
   // Only public, finite, structurally audited effects. Unknown references and
   // effect fields fail closed; live UIDs never leave this observation boundary.
@@ -272,12 +289,12 @@
   }
   // Public, finite Energy and suppression state. Keep original physical
   // counters and remap conversion endpoints, never hidden identities.
-  const energySlotTurns=['aquapolisIonCoatingUntil','expeditionBasicFireUntil','sm10AbilityLockUntil'];
-  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn','bw4PokemonCenterUsed'];
-  const energyBattleTurns=['xy7HexManiacUntil','xy11WickedWindUntil'];
+  const energySlotTurns=['aquapolisIonCoatingUntil','expeditionBasicFireUntil','sm10AbilityLockUntil','neoDestinyPowerLockUntil','neoGazeUntil'];
+  const energySideTurns=['sm8BlazingTurn','swsh10CologneTurn','xy9ShadowStitchUntil','swsh8PitchTurn','bw4PokemonCenterUsed','dp7EmperorAuraUntil','gym2PowerLockUntil','ex14PowerLockUntil'];
+  const energyBattleTurns=['xy7HexManiacUntil','xy11WickedWindUntil','neoPowerLockUntil'];
   function publicTurns(raw,out,fields,turn){
-    for(const k of fields)if(raw[k]!==undefined){const t=num(raw[k]);
-      const ahead=k==='sm10AbilityLockUntil'?2:['xy7HexManiacUntil','xy9ShadowStitchUntil','xy11WickedWindUntil'].includes(k)?1:0;
+    for(const k of fields)if(Object.hasOwn(raw,k)){const d=Object.getOwnPropertyDescriptor(raw,k);if(!Object.hasOwn(d,'value'))fail('invalid public Energy timer');if(d.value===undefined)continue;const t=num(d.value);
+      const ahead=['sm10AbilityLockUntil','neoDestinyPowerLockUntil','neoPowerLockUntil'].includes(k)?2:['xy7HexManiacUntil','xy9ShadowStitchUntil','xy11WickedWindUntil','dp7EmperorAuraUntil','gym2PowerLockUntil','ex14PowerLockUntil'].includes(k)?1:0;
       if(t>turn+ahead)fail('invalid public Energy timer');out[k]=t;}
   }
   function publicConversions(raw,refs,who,turn,used){
@@ -321,7 +338,7 @@
   const RULES={id:'classic',deckSize:30,openingHand:7,prizeCount:5,winMode:'prizes',winPoints:null,handLimit:8,benchSize:3,firstTurnEnergy:true};
   const counters=['benchLimit','points','prizesTaken','turnCount','pointsGainedThisTurn','pointsGainedLastTurn','knockoutsTaken','bw8SupportersPlayed','sm11LastGxTurn','snap99HandPlayTurn','snap99HandPlayCount'];
   const flags=['energyAvailable','energyUsed','handEnergyUsed','retreated','supporterUsed','stadiumUsed','gxAttackUsed','vstarPowerUsed','sm11GxLocked'];
-  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','sharedAbilityUsed','vUnionUsed','dp7EmperorAuraUntil',...discardLedgerKeys,'neoEnergyConversions',...energySideTurns,...sideHistoryKeys,...counters,...flags];
+  const sideKeys=['id','deck','hand','discard','lostZone','energyDiscard','energySupply','active','bench','prizes','handLimit','energyTypes','energyType','nextEnergyType','lastKnockedOutCardIds','birthdayDeclared','birthdayVirtual','abilityUsed','sharedAbilityUsed','vUnionUsed',...discardLedgerKeys,'neoEnergyConversions',...energySideTurns,...sideHistoryKeys,...counters,...flags];
   function observe(state,viewer='opponent',memory=null){
     sideOf(viewer);
     const memoryData=memory===null?null:memories.get(memory)?.();
@@ -338,7 +355,7 @@
     if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.lentalDamOverflow||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
     keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
     const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),stadium:publicStadium(state.stadium),sides:{}};const refs={};publicTurns(state,observation,energyBattleTurns,observation.turnNumber);
-    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8||Number(b.dp7EmperorAuraUntil||0)!==0)fail('unsupported side bookkeeping');
+    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8)fail('unsupported side bookkeeping');
       // Birthday mechanics are private/unclassified for this first stage.
       if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
       const own=who===viewer,uid='obs-'+who;
@@ -360,6 +377,7 @@
       // The opponent Energy supply, hand, deck and unseen Prize identities are never read.
       publicTurns(b,o,energySideTurns,observation.turnNumber);observation.sides[who]=o;
     }
+    projectStadiumHistory(state.stadium,observation.stadium,refs);
     const usedConversions={};for(const who of SIDES)if(state.sides[who].neoEnergyConversions!==undefined)observation.sides[who].neoEnergyConversions=publicConversions(state.sides[who].neoEnergyConversions,refs,who,observation.turnNumber,usedConversions);
     if(state.snap99AttackSerial!==undefined)observation.snap99AttackSerial=num(state.snap99AttackSerial);
     // Force Guard only consults a GX declaration during that exact turn.
