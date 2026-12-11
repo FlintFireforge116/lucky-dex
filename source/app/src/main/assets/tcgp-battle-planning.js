@@ -2586,11 +2586,13 @@
   }
   function planAlternatingTurns(o,worlds,config,horizon,retain=null,prepared=null){
     if(!issued.has(o))fail('requires an issued observation');
-    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation','openingCoverage'],'alternating search config');
+    keys(config,['beamWidth','maxActions','maxNodes','maxLines','maxMs','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','replyDiversity'],'alternating search config');
     const prioritize=config.prioritizeActions===undefined?false:bool(config.prioritizeActions);
     const riskAware=config.riskAware===undefined?false:bool(config.riskAware);
     const strategic=config.strategicEvaluation===undefined?false:bool(config.strategicEvaluation);
     const openingCoverage=config.openingCoverage===undefined?false:bool(config.openingCoverage);
+    const replyDiversity=config.replyDiversity===undefined?false:bool(config.replyDiversity);
+    if(replyDiversity&&horizon!==3)fail('reply diversity candidate requires three turns');
     const bounded=(n,lo,hi,label)=>{if(!Number.isInteger(n)||n<lo||n>hi)fail('invalid '+label);return n;};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     let deadline=config.maxMs===undefined?Infinity:now()+bounded(config.maxMs,1,30000,'time budget');
@@ -2688,7 +2690,7 @@
       // attached Energy or played a Trainer first. Keep the worst immediate
       // reply, then prioritize distinct attacks/targets over setup permutations.
       // This operates only on legal sampled lines, never on live hidden cards.
-      if(riskAware&&stage%2===1){
+      if((riskAware||replyDiversity)&&stage%2===1){
         const tactics=new Set();
         for(const c of complete){
           if(lines.length>=lineLimit)break;
@@ -3212,7 +3214,7 @@
       try{keys(task,['observation','deck','next','difficulty','config'],'worker task');if(!issued.has(task.observation))fail('requires an issued observation');
         const deck=list(task.deck).map(card);if(!Object.prototype.hasOwnProperty.call(LIVE_TIERS,task.difficulty))fail('invalid worker tier');
         if(!Number.isInteger(task.next)||task.next<1||task.next>0xffffffff)fail('invalid worker seed');
-        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','checkpointRecovery'],'worker config');
+        keys(task.config,['horizon','maxNodes','maxMs','beamWidth','maxActions','maxLines','reserveExtension','prioritizeActions','riskAware','strategicEvaluation','openingCoverage','checkpointRecovery','replyDiversity'],'worker config');
         const config={};for(const [k,v] of Object.entries(task.config)){if(typeof v!=='boolean'&&(!Number.isSafeInteger(v)||v<1))fail('invalid worker config value');config[k]=v;}
         payload={observation:task.observation,deck,next:task.next,difficulty:task.difficulty,config};
       }catch(_){return Promise.resolve(failure('worker-invalid-task'));}
@@ -3267,8 +3269,9 @@
     return false;
   }
   function createTacticalSession(ownDeck,seed,difficulty,viewer='opponent',options={}){
-    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn'],'tactical session options');
+    keys(options,['strategicEvaluation','offlineBenchmark','offlineExpertBreadth','offlineAdvancedTactics','offlineIntermediateOwnTurn','offlineAdvancedReplyDiversity'],'tactical session options');
     if(options.offlineIntermediateOwnTurn!==undefined&&(difficulty!=='Intermediate'||options.offlineIntermediateOwnTurn!==true||Object.keys(options).length!==1))fail('invalid offline Intermediate own-turn profile');
+    if(options.offlineAdvancedReplyDiversity!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedReplyDiversity!==true||Object.keys(options).length!==1))fail('invalid offline Advanced reply diversity');
     if(options.offlineAdvancedTactics!==undefined&&(difficulty!=='Advanced'||options.offlineAdvancedTactics!==true||Object.keys(options).length!==1))fail('invalid offline Advanced tactics');
     if(options.offlineExpertBreadth!==undefined&&(difficulty!=='Expert'||options.offlineExpertBreadth!==3||options.offlineBenchmark!==undefined))fail('invalid offline Expert breadth');
     if(options.offlineBenchmark!==undefined&&(options.offlineBenchmark!=='quick'||difficulty!=='Expert'||typeof options.strategicEvaluation!=='boolean'))fail('invalid offline benchmark profile');
@@ -3287,6 +3290,7 @@
     // Offline Advanced candidate: tactical action ordering only; retain the
     // existing board evaluation, horizon, budgets and fallback.
     if(options.offlineAdvancedTactics===true){config.prioritizeActions=true;config.riskAware=true;}
+    if(options.offlineAdvancedReplyDiversity===true)config.replyDiversity=true;
     // Reduced-work ablation only: not representative of the default live Expert.
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
