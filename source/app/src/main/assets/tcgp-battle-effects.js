@@ -11949,8 +11949,8 @@
     if(key==='35:pullOut'){
       const entries=validDiscard();
       if(ctx.resolvingChoice){const pick=selectedDiscard(entries,i);if(moveDiscardToDeck(pick)){// Pull Out sets the returned card on TOP, not bottom.
-          const r=ss.deck.pop();ss.deck.unshift(r);}return;}
-      if(entries.length)opt('pick',entries.map(r=>'Put '+r.label+' on top of your deck'));return;
+          const r=ss.deck.pop();ss.deck.unshift(r);ctx.publicDeckInsert?.(ss,'top',[r]);}return;}
+      if(entries.length){ctx.publicDeckInsert?.(ss,'top',[]);opt('pick',entries.map(r=>'Put '+r.label+' on top of your deck'));}return;
     }
     if(key==='35:darkHand'){if(ss.hand.length>foe.hand.length)bonus(20,30);return;}
     if(key==='36:afterimageStrike'){if(source)source.hgss3AfterimageUntil=ctx.state.turnNumber+1;return;}
@@ -13077,8 +13077,8 @@
     }
     if(key==='pullOut'){
       const opts=[...us.discard.map(ref=>({uid:ref.uid,label:name(ref)})),...discardedBasic().filter(x=>x.ledger)];
-      if(phase==='pick'&&ctx.resolvingChoice){const pick=opts[Number(act.choiceOption)];if(!pick)return;if(pick.ledger){us.energyDiscard[pick.ledger]--;us.deck.unshift({uid:'bw6-recycle-'+turn,cardId:ids[pick.ledger]});}else{const i=us.discard.findIndex(r=>r.uid===pick.uid);if(i>=0)us.deck.unshift(...us.discard.splice(i,1));}return;}
-      if(opts.length)choice('pick',opts.map(x=>'Put '+x.label+' on top of deck'));return;
+      if(phase==='pick'&&ctx.resolvingChoice){const pick=opts[Number(act.choiceOption)];if(!pick)return;if(pick.ledger){us.energyDiscard[pick.ledger]--;us.deck.unshift({uid:'bw6-recycle-'+turn,cardId:ids[pick.ledger]});}else{const i=us.discard.findIndex(r=>r.uid===pick.uid);if(i>=0){const refs=us.discard.splice(i,1);us.deck.unshift(...refs);ctx.publicDeckInsert?.(us,'top',refs);}}return;}
+      if(opts.length){ctx.publicDeckInsert?.(us,'top',[]);choice('pick',opts.map(x=>'Put '+x.label+' on top of deck'));}return;
     }
     if(key==='replace')return applyEffect({type:'redistributeEnergy',source:'self',amount:'all'},ctx);
     if(key==='cursedDrop'){
@@ -17688,11 +17688,11 @@
       }
       if(k==='91:hiddenPower'){
         const eligible=(who)=>!neoAllergicPollenBlocks(ctx)&&(who.discard||[]).length>0;
-        if(e.stage==='side'&&ctx.resolvingChoice){const who=Number(ctx.action?.choiceOption)===1?'opponent':'self',target=who==='self'?ss:foe;if(eligible(target))ctx.requestChoice?.({kind:'discardCard',side:'self',discardZone:who,effect:{...e,stage:'card',deckSide:who,remaining:2},optional:true});return;}
-        if(e.stage==='card'&&ctx.resolvingChoice){if(ctx.action?.choiceSkip)return;const who=e.deckSide==='opponent'?foe:ss,i=Number(ctx.action?.choiceDiscardIndex),ref=who.discard?.[i];if(!ref)return;
-          if(!effectTakeDiscardCard(ctx,who,i))return;who.deck.unshift(ref);log({event:'unownLTop',targetSide:e.deckSide,cardId:ref.cardId,remaining:Number(e.remaining||1)-1});
+        if(e.stage==='side'&&ctx.resolvingChoice){const who=Number(ctx.action?.choiceOption)===1?'opponent':'self',target=who==='self'?ss:foe;ctx.publicDeckInsert?.(target,'top',[]);if(eligible(target))ctx.requestChoice?.({kind:'discardCard',side:'self',discardZone:who,effect:{...e,stage:'card',deckSide:who,remaining:2},optional:true});return;}
+        if(e.stage==='card'&&ctx.resolvingChoice){const who=e.deckSide==='opponent'?foe:ss;ctx.publicDeckInsert?.(who,'top',[]);if(ctx.action?.choiceSkip)return;const i=Number(ctx.action?.choiceDiscardIndex),ref=who.discard?.[i];if(!ref)return;
+          if(!effectTakeDiscardCard(ctx,who,i))return;who.deck.unshift(ref);ctx.publicDeckInsert?.(who,'top',[ref]);log({event:'unownLTop',targetSide:e.deckSide,cardId:ref.cardId,remaining:Number(e.remaining||1)-1});
           if(Number(e.remaining||0)>1&&who.discard?.length)ctx.requestChoice?.({kind:'discardCard',side:'self',discardZone:e.deckSide,effect:{...e,stage:'card',remaining:Number(e.remaining)-1},optional:true});return;}
-        if(eligible(ss)||eligible(foe)){const labels=[...(eligible(ss)?['Return cards from your discard']:[]),...(eligible(foe)?['Return cards from opponent discard']:[])];
+        if(eligible(ss)||eligible(foe)){ctx.publicDeckInsert?.(ss,'top',[]);const labels=[...(eligible(ss)?['Return cards from your discard']:[]),...(eligible(foe)?['Return cards from opponent discard']:[])];
           if(eligible(ss)&&eligible(foe))opts('side',labels);else{const who=eligible(ss)?'self':'opponent';ctx.requestChoice?.({kind:'discardCard',side:'self',discardZone:who,effect:{...e,stage:'card',deckSide:who,remaining:2},optional:true});}}return;
       }
       if(k==='105:timeSkip'){
@@ -18147,7 +18147,7 @@
       // physical discard array. 'Any 1 card' must see both discard sources.
       const types=Object.entries(ss.energyDiscard||{}).filter(([type,n])=>
         Number(n)>0&&neoBasicIds[type]).map(([type])=>type);
-      const cardChoice=()=>ctx.requestChoice?.({kind:'discardCard',side:'self',effect:{...e,stage:'card'}});
+      const cardChoice=()=>{ctx.publicDeckInsert?.(ss,'top',[]);ctx.requestChoice?.({kind:'discardCard',side:'self',effect:{...e,stage:'card'}});};
       const energyChoice=()=>ctx.requestChoice?.({kind:'option',side:'self',
         options:types.map(type=>'Return discarded '+type+' Energy to the deck top'),
         optionCardIds:types.map(type=>neoBasicIds[type]),
@@ -18168,11 +18168,11 @@
       }
       if(e.stage==='card'&&ctx.resolvingChoice){
         const i=Number(ctx.action?.choiceDiscardIndex),ref=ss.discard[i];
-        if(ref){ss.discard.splice(i,1);ss.deck.unshift(ref);log({returnedToTop:ref.cardId});}
+        if(ref){ss.discard.splice(i,1);ss.deck.unshift(ref);ctx.publicDeckInsert?.(ss,'top',[ref]);log({returnedToTop:ref.cardId});}
         return;
       }
-      if(ss.discard.length&&types.length)
-        ctx.requestChoice?.({kind:'option',side:'self',options:['Choose a card from discard pile','Choose a discarded Basic Energy'],effect:{...e,stage:'source'}});
+      if(ss.discard.length&&types.length){ctx.publicDeckInsert?.(ss,'top',[]);
+        ctx.requestChoice?.({kind:'option',side:'self',options:['Choose a card from discard pile','Choose a discarded Basic Energy'],effect:{...e,stage:'source'}});}
       else if(ss.discard.length)cardChoice();else if(types.length)energyChoice();
       return;
     }
