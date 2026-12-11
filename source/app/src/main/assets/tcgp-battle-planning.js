@@ -796,6 +796,10 @@
   function publicAttackDamage(board,who,slot,attack,available,auditedOnly=false){
     const base=Math.max(0,Number(attack?.damage)||0),e=attack?.effect;
     if(!e)return base;
+    // These simple secondary effects do not change the printed Active hit.
+    // In particular Dark Mind still deals its printed damage if no Bench exists.
+    if(e.type==='benchDamage'&&e.side==='opponent'&&Number.isInteger(e.amount)&&e.amount>0&&Object.keys(e).every(k=>['type','side','amount','all'].includes(k)))return base;
+    if(e.type==='status'&&e.target==='opponentActive'&&Object.keys(e).every(k=>['type','target','status','amount'].includes(k)))return base;
     // These effects change subsequent actions, not the attack's printed
     // damage. Keep compound/conditional effects on the conservative path.
 
@@ -1076,6 +1080,9 @@
     if(!noWeakness&&types.includes(defender.weaknessOverride??d.weakness)){const v=String(d.weaknessValue||'');if(/^×[0-9]+$/.test(v))n*=Number(v.slice(1));else if(/^\+[0-9]+$/.test(v))n+=Number(v.slice(1));}
     if(!['ex5-91','xy2-91','hgss3-76'].includes(stadium)&&types.includes(defender.resistanceOverride??d.resistance)&&/^-[0-9]+$/.test(String(d.resistanceValue)))n-=Math.abs(Number(d.resistanceValue));
     if(n<=0)return 0;
+    // The live engine applies PlusPower AFTER Weakness and Resistance,
+    // only when a positive hit survives the matchup calculation.
+    n+=effects.modifierAmount(board,who,slot,'postWeaknessAttackDamage',data.cardById);
     if(defender.neoScreech&&board.turnNumber<=defender.neoScreech.expiresTurn)n+=20;
     const reduced=Math.max(0,n-effects.modifierAmount(board,foe,defender,'damageReduction',data.cardById,slot));
     const g=defender.attackGuard;
@@ -1098,18 +1105,19 @@
   }
   function repeatablePublicAttack(board,who,slot,defender,attack){
     return !attack.effect&&!slot.specialEnergy?.length&&!slot.conditions?.poison&&!slot.conditions?.burn&&
-      !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length&&
+      !slot.snap99TransformCard&&!effects.isFossilDitto(slot)&&!defender.attackGuard&&!board.modifiers?.length&&!slot.temporaryTrainers?.length&&
       !(slot.nextAttackBonuses||[]).some(b=>b.turn>=board.turnNumber&&(b.attackName===attack.name||b.attackName==='*'))&&
       !activePublicRetaliation(board,who,slot,defender,1)&&
       !(defender.neoScreech&&board.turnNumber<=defender.neoScreech.expiresTurn)&&
       !(board.sides[who].swsh10GrantTurn===board.turnNumber&&effects.effectiveTypes(board,who,slot,data.cardById).includes('Fighting'));
   }
-  function directPublicDamage(board,who,slot,defender,profile){
+  function directPublicDamage(board,who,slot,defender,profile,allowedIndices=null){
     if(!slot||!defender||slot.conditions?.sleep||slot.conditions?.paralysis||slot.conditions?.confusion||slot.attackGate?.expiresTurn>=board.turnNumber)return 0;
     const c=data.cardById(slot.cardId);if(!c)return 0;
     if((c.abilities||[]).some(a=>a.effect?.type==='attackRequirement'))return 0;
     const available=core.effectiveEnergy(board,who,slot);let best=0;
-    for(const a of c.attacks||[]){
+    for(const [i,a] of (c.attacks||[]).entries()){
+      if(allowedIndices&&!allowedIndices.has(i))continue;
       if(a.gxAttack||a.vstarPower||/\bGX\b/i.test(a.name||'')||effects.isLocked(board,slot,'attack',a.name)||linkedAttackLocked(board,slot,a))continue;
       const cost=Array.from(linkedCost(board,who,slot,a));if(cost.some(x=>!energyCode[x])||!effects.canPayCost(available,cost.join('')))continue;
       const damage=publicMatchupDamage(board,who,slot,defender,a,available)||0;
@@ -1716,9 +1724,15 @@
       if(n>=hp){knocked.push(target);prizes+=data.CLASSIC.prizeValue(data.cardById(target.cardId));}
       else if(hp<=2*n)value+=15;
     }
+    // Count the primary hit too: a PlusPower-assisted Active KO is not
+    // merely a Bench snipe. Combine printed Prize values before checking
+    // match point; the real engine still resolves prevention and prizes.
+    const mainDamage=publicMatchupDamage(board,actor,source,enemy.active,attack)??Math.max(0,Number(attack.damage)||0);
+    const mainHp=enemy.active?context.hp(foe,enemy.active):0,mainKo=mainHp>0&&mainDamage>=mainHp;
+    const mainPrizes=mainKo?data.CLASSIC.prizeValue(data.cardById(enemy.active.cardId)):0;
+    const remaining=b.prizes.length;
     if(knocked.length){
-      const remaining=b.prizes.length;
-      value+=180*Math.min(3,knocked.length)+45*Math.min(remaining,prizes)+(remaining>0&&prizes>=remaining?150:0);
+      value+=180*Math.min(3,knocked.length)+45*Math.min(remaining,prizes);
       // Evaluate removal jointly, so two identical engines knocked out at
       // once are not each treated as having a surviving redundant copy.
       if(knocked.some(p=>resourceEngineAbilities(data.cardById(p.cardId)).length)){
@@ -1726,7 +1740,7 @@
         value+=Math.max(0,publicResourceEngineValue(board,foe,enemy.hand.length,enemy.deck.length).total-publicResourceEngineValue(after,foe,enemy.hand.length,enemy.deck.length).total);
       }
     }
-    return 1000+Math.min(500,Math.max(0,Number(attack.damage)||0))+Math.min(850,value);
+    return 1000+Math.min(500,mainDamage)+(mainKo?250:0)+Math.min(850,value)+(remaining>0&&prizes+mainPrizes>=remaining?150:0);
   }
   // Free counter pools allow the same recipient repeatedly. Rank each legal
   // first choice by the best bounded allocation of the entire remaining pool,
@@ -1854,6 +1868,66 @@
     const kind=q.isAttack?'attack':q.isAbility||q.resume==='ability'?'ability':'other';
     return 25+counterTargetOrder(state,actor,source,target,e.amount,kind,orderContext);
   }
+  // Tactical Trainer ordering is deliberately narrow: use the currently legal
+  // acting-side menu and public board, never simulate a draw or assume that a
+  // switch/boost must succeed. Full engine transitions decide outcomes.
+  function tacticalTrainerOrder(state,actor,a,legal,orderContext){
+    if(a.type!=='trainer'||a.effectSelection||a.swsh4Substitution||a.choiceLabel||state.turnNumber<=1)return null;
+    const c=data.cardById(a.cardId),e=c?.effect,foe=actor==='player'?'opponent':'player';
+    const plus=x=>{const t=data.cardById(x.cardId),m=t?.effect;return x.type==='trainer'&&t?.trainerType==='AttachedTrainer'&&t.name==='PlusPower'&&m?.type==='modifier'&&m.stat==='postWeaknessAttackDamage'&&m.amount===10&&m.scope==='self'&&m.duration==='whileInPlay'&&Object.keys(m).every(k=>['type','stat','amount','scope','duration'].includes(k));};
+    const boost=plus(a),switching=c?.trainerType==='Item'&&['Gust of Wind','Switch'].includes(c.name)&&e?.type==='switch'&&Object.keys(e).every(k=>['type','side'].includes(k))&&e.side===(c.name==='Switch'?'self':'opponent');
+    if(!boost&&!switching)return null;
+    const context=orderContext(),board=context.board,own=board.sides[actor],enemy=board.sides[foe];
+    if(!own.active||!enemy.active)return null;
+    // Use actual root attacks for the unchanged Active, and only printed
+    // audited attacks for the hypothetical switch. No copied/extra attacks.
+    if(own.active.snap99TransformCard||effects.isFossilDitto(own.active))return null;
+    const legalIndices=new Set(legal.filter(x=>x.type==='attack'&&!x.sourceUid&&(x.attackCardId||x.cardId)===own.active.cardId&&Number.isInteger(x.attackIndex)).map(x=>x.attackIndex));
+    const legalAttack=legalIndices.size>0;
+    const best=legalAttack?directPublicDamage(board,actor,own.active,enemy.active,undefined,legalIndices):0;
+    const afterDamage=(field,unchanged=true)=>directPublicDamage(field,actor,field.sides[actor].active,field.sides[foe].active,undefined,unchanged?legalIndices:null);
+    const oldHp=context.hp(foe,enemy.active),oldKo=oldHp>0&&best>=oldHp;
+    const prize=p=>Math.min(own.prizes.length,data.CLASSIC.prizeValue(data.cardById(p.cardId)));
+    const oldPrize=oldKo?prize(enemy.active):0;
+    const addBoost=(field,n,cardId)=>{const p=field.sides[actor].active;p.temporaryTrainers=[...(p.temporaryTrainers||[]),...Array.from({length:n},(_,i)=>({uid:'planning-pluspower-'+i,cardId,ownerSide:actor,attachedTurn:field.turnNumber}))];};
+    const countBoost=target=>{const picks=legal.filter(x=>plus(x)&&x.target===target.target&&x.benchIndex===target.benchIndex);return {count:Math.min(2,new Set(picks.map(x=>x.handIndex)).size),id:picks[0]?.cardId};};
+    if(boost){
+      if(a.target!=='active'||!legalAttack||!best||oldKo)return 8;
+      const after=clone(board);addBoost(after,1,a.cardId);
+      const next=afterDamage(after);
+      if(next>=oldHp&&oldHp>0)return 160;
+      // Two legal copies may together cross the threshold. Do not reward
+      // spending one when even the bounded combination cannot reach it.
+      const more=countBoost({target:'active'});
+      if(more.count===2){addBoost(after,1,more.id);if(afterDamage(after)>=oldHp)return 125;}
+      return next>best?30:8;
+    }
+    const targetSide=e.side==='self'?actor:foe,side=board.sides[targetSide],out=side.active;
+    if(a.target!==(targetSide===actor?'bench':'opponentBench'))return null;
+    const incoming=side.bench.find(p=>p.benchSlot===a.benchIndex);
+    if(!incoming)return null;
+    // Exceptional switch blockers and triggered Stadium entries are not
+    // covered by a static switch preview; defer to the ordinary search.
+    if(['neo3-17','neo3-22','neo3-27','SNAP99-115','bw8-104'].includes(out.cardId)||incoming.cardId==='SNAP99-149'||data.cardById(out.cardId)?.abilities?.some(x=>x.name==='Ninja Body')||['swsh3-170','SNAP99-waterfall','SNAP99-lava'].includes(board.stadium?.cardId))return null;
+    if([out,incoming].some(p=>p.snap99TransformCard||effects.isFossilDitto(p)))return null;
+    const after=clone(board),b=after.sides[targetSide],index=b.bench.findIndex(p=>p.uid===incoming.uid),leaving=b.active;
+    leaving.benchSlot=incoming.benchSlot;b.active=b.bench[index];b.bench[index]=leaving;b.active.benchSlot=null;b.active.movedToActiveTurn=after.turnNumber;effects.clearTemporaryEffects(after,leaving);
+    const source=after.sides[actor].active,defender=after.sides[foe].active;
+    const hp=Math.max(0,effects.maxHp(after,foe,defender,data.cardById)-defender.damage);
+    const next=afterDamage(after,targetSide===foe);
+    const ko=hp>0&&next>=hp;
+    if(ko&&prize(defender)>oldPrize)return 150+Math.min(3,prize(defender))*15;
+    if(!ko&&next>0&&!oldKo&&hp>0){
+      const available=countBoost(targetSide===actor?{target:'bench',benchIndex:a.benchIndex}:{target:'active'});
+      if(available.count){addBoost(after,available.count,available.id);if(afterDamage(after,targetSide===foe)>=hp)return 130;}
+    }
+    if(targetSide===actor){
+      const oldThreat=context.damage(foe,enemy.active,own.active),oldOwnHp=context.hp(actor,own.active),newOwnHp=Math.max(0,effects.maxHp(after,actor,source,data.cardById)-source.damage),newThreat=directPublicDamage(after,foe,defender,source);
+      if(oldOwnHp>0&&oldThreat>=oldOwnHp&&newOwnHp>newThreat&&!oldKo)return 90+Math.min(35,next);
+      if(!oldKo&&next>best)return 45+Math.min(60,next-best);
+    }
+    return 12;
+  }
   function tacticalOrderScore(state,actor,a,riskAware=false,legal=[],orderContext=()=>attachmentOrderContext(state)){
     const b=state.sides[actor];if(!b)return 0;
     const bench=b.bench.find(p=>p.benchSlot===a.benchIndex),slot=a.target==='active'?b.active:bench;
@@ -1936,7 +2010,7 @@
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
     if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
-    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(tacticalTrainerOrder(state,actor,a,legal,orderContext)??publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
