@@ -994,6 +994,13 @@
         const stalled=active&&info.active.readiness<1&&info.bench.every(p=>p.readiness<1);
         const shortage=board.deckCount===0?3:Math.max(0,3-board.handCount);
         info.base.resourceStarvation=stalled&&shortage>0?-5*shortage:0;
+        // Classic has no deck-out loss. Remaining cards are future draw
+        // opportunities, not life points. Give the last few cards a modest
+        // scarcity premium and discount crowded hands; keep emergency access
+        // to the first four cards more valuable than stockpiling the deck.
+        const deckCount=board.deckCount,handCount=board.handCount;
+        info.base.deckRunway=1.8*Math.min(3,deckCount)+0.8*Math.min(4,Math.max(0,deckCount-3));
+        info.base.handCrowding=handCount>4?-1.5*(handCount-4):0;
         const threat=matchups[foe].damage,hp=matchups[who].hp;
         const threatened=hp>0&&threat>=hp;
         // Active damage already receives a larger payoff on completion.
@@ -1297,6 +1304,10 @@
         const spentIndex=a.handIndex;
         if(Number.isInteger(spentIndex)&&b.hand[spentIndex]?.cardId===c.id&&b.hand.length>1&&gain>=b.hand.length+1&&gain<b.deck.length&&
           b.hand.every((_,i)=>i===spentIndex||heldCardRetention(b,i)===0))return 78+Math.min(16,gain*2);
+        // A late reset that replaces a reasonably stocked hand with at
+        // most four cards is usually a poor use of scarce future draws.
+        // Keep it legal: the search can still discover a winning reset.
+        if(b.deck.length<=4&&b.hand.length>=4&&gain<=b.hand.length)return 12;
 
       }
     }
@@ -1320,6 +1331,9 @@
     // Drawing the final card may still be correct if it enables a win, but
     // do not order it ahead of ordinary setup. Leave the action legal.
     if(gain===deck)return 5;
+    // Prefer spending useful held resources before consuming the last few
+    // draws. A low-hand emergency keeps its original priority.
+    if(spent&&e.type==='draw'&&deck<=4&&deck-gain<=2&&hand>=3)return 18+Math.min(8,gain*4);
     if(e.type==='drawToHandSize'){
       // If a real hand-consuming setup action is available, a one-card draw
       // can be deferred to refill a larger gap. Never force this sequence.
