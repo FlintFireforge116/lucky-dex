@@ -1482,6 +1482,49 @@
     const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-context.potential(actor,p));
     return base+Math.min(130,gain*(p===b.active?1.5:1.1)+reserveAttachmentBonus(context,after,actor,p,preview))+n*3;
   }
+  // Psychic Embrace is a finite discard-funded repeatable Ability, with a
+  // real 20-damage cost. Use only public resources and the actual legal menu.
+  function psychicEmbraceSource(c,index){
+    const a=c?.abilities?.[index];return c?.name==='Gardevoir ex'&&a?.type==='activated'&&a.oncePerTurn===false&&a.effect?.type==='lentalRule'&&a.effect.rule==='sv1:psychicEmbrace';
+  }
+  function psychicEmbracePriority(state,actor,a,orderContext=()=>attachmentOrderContext(state)){
+    if(state?.format!=='classic'||!a)return null;
+    const b=state.sides[actor],q=state.pendingChoice;
+    if(!b)return null;
+    let source,targets;
+    if(a.type==='ability'&&state.phase==='battle'){
+      source=a.target==='active'?b.active:b.bench.find(p=>p.benchSlot===a.benchIndex);
+      if(!psychicEmbraceSource(data.cardById(a.cardId),a.abilityIndex)||source?.cardId!==a.cardId)return null;
+      targets=[b.active,...b.bench];
+    }else if(a.type==='effectChoice'&&state.phase==='effectChoice'&&q?.kind==='energyTarget'&&q.side===actor&&q.originSide===actor&&q.resume==='ability'&&!q.isAttack&&!q.trainerRef&&q.effect?.type==='lentalRule'&&q.effect.rule==='sv1:psychicEmbrace'&&q.effect.remaining===1){
+      source=[b.active,...b.bench].find(p=>p?.uid===q.sourceUid);
+      if(!source||!data.cardById(source.cardId)?.abilities?.some((_,i)=>psychicEmbraceSource(data.cardById(source.cardId),i)))return null;
+      if(a.choiceSkip)return 0;
+      if(a.effectEnergyType!=='Psychic')return null;
+      const p=a.choiceTarget==='active'?b.active:a.choiceTarget==='bench'?b.bench.find(p=>p.benchSlot===a.choiceBenchIndex):null;
+      if(!p||p.cardId!==a.choiceCardId)return null;
+      targets=[p];
+    }else return null;
+    if(source.snap99TransformCard||effects.isFossilDitto(source))return null;
+    const context=orderContext(),board=context.board,foe=actor==='player'?'opponent':'player',enemy=board.sides[foe].active;
+    if(!effects.effectOperationAllowed({state:board,side:actor,cardById:data.cardById},{kind:'takeDiscardEnergy'})||
+       !(Number(b.energyDiscard?.Psychic||0)>0||b.discard.some(r=>{const c=data.cardById(r.cardId);return c?.basicEnergy&&(c.energyType||c.subtype)==='Psychic';})))return 0;
+    const value=p=>{
+      if(!p||!effects.matchesFilter(data.cardById(p.cardId),{kind:'pokemon',subtype:'Psychic'},p,board,data.cardById)||context.hp(actor,p)<=20)return -100;
+      const after=energyBoard(state),side=after.sides[actor],preview={...p,damage:Number(p.damage||0)+20,energy:{...p.energy,Psychic:Number(p.energy?.Psychic||0)+1}};
+      if(p===b.active)side.active=preview;else side.bench=side.bench.map(x=>x===p?preview:x);
+      const gain=Math.max(0,printedAttackPotential(after,actor,preview,true)-context.potential(actor,p));
+      const hp=enemy?context.hp(foe,enemy):0,oldHit=enemy?context.damage(actor,b.active,enemy):0,newHit=enemy?directPublicDamage(after,actor,side.active,enemy):0;
+      const hitGain=Math.max(0,Math.min(hp,newHit)-Math.min(hp,oldHit));
+      // Includes team-wide scaling (Photon Kinesis) even when the recipient
+      // is not the attacker. Cap overkill and price the damage on the target.
+      const ownHp=context.hp(actor,p),threat=enemy?context.damage(foe,enemy,p):0;
+      const exposure=threat>=ownHp-20&&threat<ownHp?(p===b.active?65:25):0;
+      const finish=hp>0&&oldHit<hp&&newHit>=hp;
+      return Math.min(140,Math.max(gain*(p===b.active?1.15:0.7),hitGain*1.15)+(finish?65:0)+reserveAttachmentBonus(context,after,actor,p,preview))-10-exposure;
+    };
+    return Math.max(a.type==='ability'?0:-100,...targets.map(value));
+  }
   function legacyAccelerationChoiceOrder(state,actor,a,orderContext){
     const q=state.pendingChoice,e=q?.effect,b=state.sides[actor];
     if(state.phase!=='effectChoice'||q?.side!==actor||q.originSide!==actor||q.resume!=='ability'||q.isAttack||q.trainerRef||
@@ -2124,8 +2167,8 @@
     if(riskAware&&(a.type==='legendBench'||a.type==='vUnionBench'))return 90;
     if(a.type==='evolve')return (riskAware?evolutionOrder(state,actor,a,slot):null)??(a.target==='active'?65:48);
     if(a.type==='bench'){const c=data.cardById(a.cardId),base=riskAware?basicSetupOrder(b,c):null;return base===null?(b.bench.length===0?70:20):base+benchAccelerationOrder(state,actor,c);}
-    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??acquisitionChoicePriority(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
-    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(tacticalTrainerOrder(state,actor,a,legal,orderContext)??publicDrawOrder(state,actor,a,legal,orderContext)??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
+    if(a.type==='effectChoice'&&riskAware)return freeCounterChoiceOrder(state,actor,a,legal,orderContext)??multiDamageChoiceOrder(state,actor,a,legal,orderContext)??counterChoiceOrder(state,actor,a,orderContext)??psychicEmbracePriority(state,actor,a,orderContext)??legacyAccelerationChoiceOrder(state,actor,a,orderContext)??ownHandPaymentOrder(state,actor,a)??acquisitionChoicePriority(state,actor,a)??searchPokemonOrder(state,actor,a)??25;
+    if(a.type==='trainer'||a.type==='ability'||a.type==='stadiumAction')return riskAware?(tacticalTrainerOrder(state,actor,a,legal,orderContext)??publicDrawOrder(state,actor,a,legal,orderContext)??(()=>{const v=psychicEmbracePriority(state,actor,a,orderContext);return v===null?null:v>0?35+v:1;})()??publicRecoveryOrder(state,actor,a,orderContext)??40):40;
     if(a.type==='retreat'&&bench){const strategic=riskAware?publicSwitchOrder(state,actor,a,bench):null;if(strategic!==null)return strategic;const board=energyBoard(state);return 20+Math.max(0,printedAttackPotential(board,actor,bench)-printedAttackPotential(board,actor,b.active));}
     if(a.type==='promote'&&bench)return (riskAware?publicSwitchOrder(state,actor,a,bench):null)??(30+printedAttackPotential(energyBoard(state),actor,bench));
     return 25;
@@ -3228,5 +3271,5 @@
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
     return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
-  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
+  return Object.freeze({handRetentionPriority,acquisitionChoicePriority,psychicEmbracePriority,createWorkerSearch,createTacticalSession,createBeginnerSession,mapLiveRoot,createShadowSession,observe,simulate,createKnowledge,trackBattle,trackedObservation,sampleScenario,publicHypotheses,evaluatePosition,planCurrentTurn,samplePlanningWorlds,planUncertainCurrentTurn,planTwoTurns,planThreeTurns,planExpert,planAdaptiveExpert});
 });

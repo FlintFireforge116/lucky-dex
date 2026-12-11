@@ -1143,6 +1143,7 @@
         if(!board.bench.some(p=>Number(p.energy?.Metal)>0||(p.specialEnergy||[]).some(x=>effects.attachedSpecialProvidesType(x,'Metal',p,data.cardById,state))))return false;
       }
       if(power?.effect?.rule==='swsh2AppleDrop'&&source===state.sides[side].active&&!state.sides[side].bench.length)return false;
+      if(level===3&&power?.effect?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function')return planning.psychicEmbracePriority(state,side,action)>0;
       if(power?.oncePerTurn===false&&state.sides[side].abilityUsed?.[source.uid+':'+index]===state.sides[side].turnCount){
         const spec=accelerationSpec(power.effect);
         // Repeat only finite, real hand attachments that advance a payable attack.
@@ -1156,6 +1157,10 @@
     // any hidden deck/opposing hand. Optional declines and ties keep the
     // existing policy; no resolver or lower-tier changes.
     const q=state.pendingChoice,e=q?.effect;
+    if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&e?.rule==='sv1:psychicEmbrace'&&typeof planning?.psychicEmbracePriority==='function'){
+      const ranked=legal.map(a=>({a,value:planning.psychicEmbracePriority(state,side,a)}));
+      if(ranked.every(x=>x.value!==null))return ranked.reduce((best,x)=>x.value>best.value?x:best).a;
+    }
     if(level===3&&state.format==='classic'&&state.phase==='effectChoice'&&state.choiceSide===side&&q?.kind==='handCard'&&!q.optional&&q.originSide===side&&q.side===side&&(!q.selectionSide||q.selectionSide===side)&&['discardChosenHand','shuffleChosenHand'].includes(e?.type)&&(!e.side||e.side==='self')&&typeof planning?.handRetentionPriority==='function'){
       const b=state.sides[side],hand=b.hand.map(r=>r.cardId),field=slots(b).map(p=>p.cardId);
       if(legal.every(a=>a.type==='effectChoice'&&!a.choiceSkip&&Number.isInteger(a.choiceHandIndex)&&hand[a.choiceHandIndex]===a.choiceCardId)){
@@ -1919,6 +1924,10 @@
     if(state.format==='classic'&&state.phase==='battle'&&['attack','endTurn'].includes(selected.type)){
       const transfer=legal.find(a=>a.type==='ability'&&abilityEffect(data.cardById(a.cardId),a.abilityIndex)?.rule==='xy1:fairyTransfer');
       if(transfer)return transfer; // already filtered for positive payment progress
+    }
+    if(level===3&&state.format==='classic'&&state.phase==='battle'&&['attack','endTurn'].includes(selected.type)&&typeof planning?.psychicEmbracePriority==='function'){
+      const ranked=legal.filter(a=>a.type==='ability').map(a=>({a,value:planning.psychicEmbracePriority(state,side,a)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+      if(ranked.length)return ranked[0].a;
     }
     // The projected result of a multi-step ability may stop at its menu.
     // Give a simple, useful acceleration a chance before ending the turn;
