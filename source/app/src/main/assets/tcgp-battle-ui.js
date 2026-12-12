@@ -28,7 +28,9 @@
   const {layout,data,decks,core,ai,solo,progress,classicDecks,classicOpponents,effects,cosmetics,uiAssets,labDecks}=deps;
   const tournamentBridge=root?.LuckyDexClassicTournamentBattle||(typeof module==='object'&&module.exports?require('./tcg-classic-tournament-battle.js'):null);
   const tournaments=root?.LuckyDexClassicTCGTournaments||(typeof module==='object'&&module.exports?require('./tcg-classic-tournaments.js'):null);
+  const tournamentRules=root?.LuckyDexClassicTCGRulesets||(typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):null);
   let tournamentState=null,tournamentTicket=null,tournamentSaveError=null,tournamentSavePending=false;
+  let cupSelection={preset:'builtin-vintage',deck:null,type:null},cupPreview=null,cupError=null;
   const setPicker=root?.LuckyDexClassicSetPicker||(typeof module==='object'&&module.exports?require('./tcg-classic-set-picker.js'):null);
   const energyIconHtml=(type,options)=>uiAssets?.energyIconHtml?.(type,options)||`<span class="tcgp-energy-icon" data-energy="${esc(type)}"><i>${esc(String(type||'?').slice(0,1))}</i></span>`;
 
@@ -49,7 +51,7 @@
   const sandboxState={cards:{},tcgpBattle:{decks:[],activeDeckId:null},tcgClassicBattle:{decks:[],activeDeckId:null}};
   let sandboxPocketRows=null,sandboxClassicRows=null;
   function workingState(){return sandboxMode?sandboxState:(root?.state||{});}
-  function enterSandbox(){labDecks.restore(root?.state,sandboxState);sandboxMode=true;restoreTournamentProgress();}
+  function enterSandbox(){labDecks.restore(root?.state,sandboxState);sandboxMode=true;cupSelection={preset:'builtin-vintage',deck:null,type:null};cupPreview=null;cupError=null;restoreTournamentProgress();}
   function sandboxPocketCards(){if(!sandboxPocketRows)sandboxPocketRows=data.CARDS.filter(c=>c&&c.kind!=='energy'&&c.battleEnabled&&!c.loaner).map(c=>({gameplayId:c.id,name:c.name,card:c,quantity:2,battleEnabled:true,variants:[]}));return sandboxPocketRows;}
   function sandboxClassicCards(){if(!sandboxClassicRows)sandboxClassicRows=(root.LuckyDexClassicTCGBattleData?.CARDS||[]).filter(c=>c.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy).map(c=>({gameplayId:c.id,name:c.name,card:c,quantity:4,battleEnabled:true,variants:[]}));return sandboxClassicRows;}
   function sandboxBanner(){return sandboxMode?'<section class="tcgp-battle-panel" style="margin:8px 0;padding:10px 12px"><strong>TEST LAB · ALL CARDS</strong><p style="margin:4px 0">All battle-ready cards are available. Use Build Deck → Filter cards for the card catalogue, or CPU DECK FILTERS below for your opponent. Decks and opponent filters save separately from normal play. No rewards or battle records.</p><div class="tcgp-battle-actions-row"><button type="button" class="tcgp-battle-action" data-tcgp-action="open-opponent-filters">CPU DECK FILTERS</button><button type="button" class="tcgp-battle-action secondary" data-tcgp-action="exit-sandbox">EXIT TEST LAB</button></div></section>':'';}
@@ -650,7 +652,7 @@
 
   function renderClassicHome(){
     const state=classicState(),stats=state.stats,rows=classicOwnedRows().filter(row=>row.card?.deckEligible!==false),saved=classicSavedDeck(),ready=saved?classicDecks.readiness(saved,classicOwnedRows()):null,deck=ready?.ok?saved:null,totalCopies=rows.reduce((n,row)=>n+Math.min(4,Number(row.quantity||0)),0);
-    setContent(`<div class="format-classic">${formatSwitchHtml()}${sandboxBanner()}${tournamentResumeHtml()}<section class="tcgp-battle-hero tcgp-battle-hero-compact"><div><div class="eyebrow">BASE • JUNGLE • FOSSIL • ROCKET • GYM • NEO • E-CARD • EX • SNAP • MODERN</div><h2>Classic TCG Battle</h2><p>Build a 30-card deck using the supported Classic, New Pokémon Snap and Scarlet & Violet cards, then face a CPU deck from the sets, archetype and deck difficulty you select. Basic Energy comes from the Energy Zone; Double Colorless remains a deck card.</p></div><div class="tcgp-battle-stat-grid"><div class="tcgp-battle-stat"><small>MATCHES</small><b>${Number(stats.matches||0)}</b></div><div class="tcgp-battle-stat"><small>WINS</small><b>${Number(stats.wins||0)}</b></div><div class="tcgp-battle-stat"><small>${sandboxMode?'AVAILABLE':'OWNED'}</small><b>${totalCopies}</b></div></div></section><section class="tcgp-battle-challenge tcgp-battle-ready-card"><div class="tcgp-battle-challenge-head"><div><div class="eyebrow">YOUR CLASSIC DECK</div><h3>${saved?esc(saved.name):'No Classic deck saved'}</h3></div><span class="tcgp-battle-difficulty">${saved?`${saved.cards.length}/30`:'30 CARDS'}</span></div><p>${deck?'Battle-ready.':saved?(ready?.errors?.[0]||'Finish the deck to battle.'):'Use cards from your physical Classic sets, including Florio Nature Park.'}</p><div class="tcgp-battle-actions-row tcgp-battle-start-actions"><button class="tcgp-battle-action" data-tcgp-action="classic-build">${saved?'EDIT CLASSIC DECK':'BUILD CLASSIC DECK'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-quick">AUTO BUILD</button><button class="tcgp-battle-action ${deck?'':'secondary'}" data-tcgp-action="classic-battle" ${deck?'':'disabled'}>${deck?(classicOpponentConfig().type==='random'?'BATTLE RANDOM TYPE':'BATTLE '+classicOpponentConfig().type.toUpperCase()):'DECK NOT READY'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-practice">PRACTICE WITH LOANER</button><button class="tcgp-battle-action secondary" data-tcgp-action="open-sandbox">${sandboxMode?'TEST LAB ENABLED':'TEST LAB · ALL CARDS'}</button></div></section>${classicOpponentPickerHtml()}${birthdaySettingsHtml()}${shadowPanel()}<details class="tcgp-battle-panel" open><summary>Classic rules in LuckyDex</summary><p>30 deck cards · maximum 4 copies of a card · 7-card opening hand · 5 Prize cards · first player can generate Energy on turn one.</p><p>The Classic catalogue includes Base through Neo Destiny, Legendary Collection, Expedition, Aquapolis, New Pokémon Snap and Scarlet & Violet. Cards with unsupported effects stay unavailable for battle. Basic Energy, including Darkness and Metal, is supplied by the Energy Zone and does not occupy deck slots.</p></details></div>`);
+    setContent(`<div class="format-classic">${formatSwitchHtml()}${sandboxBanner()}${tournamentResumeHtml()}${tournamentEntryHtml()}<section class="tcgp-battle-hero tcgp-battle-hero-compact"><div><div class="eyebrow">BASE • JUNGLE • FOSSIL • ROCKET • GYM • NEO • E-CARD • EX • SNAP • MODERN</div><h2>Classic TCG Battle</h2><p>Build a 30-card deck using the supported Classic, New Pokémon Snap and Scarlet & Violet cards, then face a CPU deck from the sets, archetype and deck difficulty you select. Basic Energy comes from the Energy Zone; Double Colorless remains a deck card.</p></div><div class="tcgp-battle-stat-grid"><div class="tcgp-battle-stat"><small>MATCHES</small><b>${Number(stats.matches||0)}</b></div><div class="tcgp-battle-stat"><small>WINS</small><b>${Number(stats.wins||0)}</b></div><div class="tcgp-battle-stat"><small>${sandboxMode?'AVAILABLE':'OWNED'}</small><b>${totalCopies}</b></div></div></section><section class="tcgp-battle-challenge tcgp-battle-ready-card"><div class="tcgp-battle-challenge-head"><div><div class="eyebrow">YOUR CLASSIC DECK</div><h3>${saved?esc(saved.name):'No Classic deck saved'}</h3></div><span class="tcgp-battle-difficulty">${saved?`${saved.cards.length}/30`:'30 CARDS'}</span></div><p>${deck?'Battle-ready.':saved?(ready?.errors?.[0]||'Finish the deck to battle.'):'Use cards from your physical Classic sets, including Florio Nature Park.'}</p><div class="tcgp-battle-actions-row tcgp-battle-start-actions"><button class="tcgp-battle-action" data-tcgp-action="classic-build">${saved?'EDIT CLASSIC DECK':'BUILD CLASSIC DECK'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-quick">AUTO BUILD</button><button class="tcgp-battle-action ${deck?'':'secondary'}" data-tcgp-action="classic-battle" ${deck?'':'disabled'}>${deck?(classicOpponentConfig().type==='random'?'BATTLE RANDOM TYPE':'BATTLE '+classicOpponentConfig().type.toUpperCase()):'DECK NOT READY'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-practice">PRACTICE WITH LOANER</button><button class="tcgp-battle-action secondary" data-tcgp-action="open-sandbox">${sandboxMode?'TEST LAB ENABLED':'TEST LAB · ALL CARDS'}</button></div></section>${classicOpponentPickerHtml()}${birthdaySettingsHtml()}${shadowPanel()}<details class="tcgp-battle-panel" open><summary>Classic rules in LuckyDex</summary><p>30 deck cards · maximum 4 copies of a card · 7-card opening hand · 5 Prize cards · first player can generate Energy on turn one.</p><p>The Classic catalogue includes Base through Neo Destiny, Legendary Collection, Expedition, Aquapolis, New Pokémon Snap and Scarlet & Violet. Cards with unsupported effects stay unavailable for battle. Basic Energy, including Darkness and Metal, is supplied by the Energy Zone and does not occupy deck slots.</p></details></div>`);
   }
   function renderClassicBuilder(){
     setBattleLive(false);setScreen('classic-builder');
@@ -1650,7 +1652,52 @@
     if(tournamentSaveError)return `<section class="tcgp-battle-panel"><strong>Saved tournament could not be restored</strong><p>${esc(tournamentSaveError)}</p><p>The saved data has been preserved.</p></section>`;
     if(!tournamentState)return '';
     const p=tournaments.view(tournamentState);
-    return `<section class="tcgp-battle-panel"><strong>${esc(tournamentState.name)} · ${p.wins}/4 wins</strong><p>${esc(p.status==='ready'?`Round ${p.round} · ${p.difficulty}`:p.status.toUpperCase())}</p>${tournamentSavePending?'<p>Progress not saved. <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-save">RETRY SAVE</button></p>':''}${p.status==='ready'?'<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-resume">RESUME TOURNAMENT</button>':''}</section>`;
+    return `<section class="tcgp-battle-panel"><strong>${esc(tournamentState.name)} · ${p.wins}/4 wins</strong><p>${esc(p.status==='ready'?`Round ${p.round} · ${p.difficulty}`:p.status.toUpperCase())}</p>${tournamentSavePending?'<p>Progress not saved. <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-save">RETRY SAVE</button></p>':''}${p.status==='ready'?'<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-resume">RESUME TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-abandon">ABANDON CUP</button>':''}</section>`;
+  }
+  function cupEntryAllowed(){return sandboxMode&&battleFormat==='classic'&&screen==='home'&&!tournamentSaveError&&!tournamentSavePending&&(!tournamentState||!['ready','in-match'].includes(tournaments.view(tournamentState).status));}
+  function cupPresets(){return [...(tournamentRules?.BUILTIN_PRESETS||[]),...(tournamentRules?.copyPresets(classicState().rulePresets)||[])];}
+  function cupDeck(){const library=classicState().decks;return library.find(d=>d.id===cupSelection.deck)||classicSavedDeck();}
+  function cupPreset(){return cupPresets().find(p=>p.id===cupSelection.preset);}
+  function cupScope(preset){return preset.ruleset.allowedSets?.slice()||classicOpponentConfig().sets.slice();}
+  function cupPlayer(deck){return {cards:deck.cards.slice(),energyTypes:classicDecks.deckEnergyTypes(deck).slice()};}
+  function cupType(deck){return cupSelection.type||classicDecks.deckEnergyTypes(deck)[0]||null;}
+  function cupSelectionChanged(){cupPreview=null;cupError=null;}
+  function tournamentEntryHtml(){
+    if(!cupEntryAllowed()||!tournamentRules)return '';
+    const deck=cupDeck(),preset=cupPreset(),presets=cupPresets(),scope=preset?cupScope(preset):[],type=deck?cupType(deck):null;
+    const chip=(action,id,label,selected)=>`<button type="button" data-tcgp-action="${action}" data-id="${esc(id)}" aria-pressed="${selected}">${esc(label)}</button>`;
+    const choices=classicState().decks.map(d=>chip('classic-cup-deck',d.id,d.name||'Unnamed deck',d.id===deck?.id)).join('');
+    const formats=presets.map(p=>chip('classic-cup-preset',p.id,p.name,p.id===preset?.id)).join('');
+    const types=classicOpponents.TYPES.map(t=>chip('classic-cup-type',t,t,t===type)).join('');
+    const labels={allowedEras:'Expansion eras',allowedRarities:'Rarity',allowedEnergyTypes:'Energy Zone',pokemonTypes:'Pokémon types',pokemonStages:'Evolution stages',pokemonGenerations:'Generations',bannedMechanics:'Banned mechanics',bannedCardIds:'Banned cards',minHP:'Minimum HP',maxHP:'Maximum HP',maxPrizeValue:'Maximum Prizes',minPokemon:'Minimum Pokémon',maxPokemon:'Maximum Pokémon',minTrainers:'Minimum Trainers',maxTrainers:'Maximum Trainers',minSpecialEnergy:'Minimum Special Energy',maxSpecialEnergy:'Maximum Special Energy'};
+    const rules=preset?Object.entries(preset.ruleset).filter(([k])=>k!=='schema'&&k!=='allowedSets').map(([k,v])=>`${labels[k]||k}: ${Array.isArray(v)?v.join(', '):v}`).join(' · '):'';
+    const preview=cupPreview?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(cupPreview.state.name)}</div><p>Locked preview: ${esc(cupPreview.deckName)} · ${esc(cupPreview.state.player.energyTypes.join(' / '))} Energy · ${esc(cupPreview.state.opponentType)} opponents · ${cupPreview.state.ruleset.allowedSets.length} expansions.</p>${cupPreview.state.opponents.map(o=>`<p>${esc(o.difficulty)} · ${o.cards.length} cards · ${esc(o.energyTypes.join(' / '))} Energy</p>`).join('')}<p>Starting replaces any completed tournament record. Your selected deck and rules are locked for the entire cup.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
+    return `<section class="tcgp-battle-panel" aria-label="Classic tournaments"><h3>Classic tournaments</h3><p>Four rounds · single elimination · Test Lab only · no rewards. Choose a saved deck and challenge preset, then verify all four opponents before entering. Large expansion pools may take longer to generate.</p><div class="tcgp-classic-choice-label">Your saved deck</div><div class="tcgp-classic-match-chips">${choices||'No saved Classic decks. Build and save one first.'}</div><div class="tcgp-classic-choice-label">Challenge preset</div><div class="tcgp-classic-match-chips">${formats}</div><p>${esc(rules||'Standard Classic composition')}</p><p>${scope.length} permitted expansions${preset?.ruleset.allowedSets?' (locked preset)':' (from opponent expansion selection)'}${scope.length<=8?': '+esc(scope.join(', ')):''}.</p><div class="tcgp-classic-choice-label">Opponent type (all four rounds)</div><div class="tcgp-classic-match-chips">${types}</div>${cupError?`<p role="alert">${esc(cupError)}</p>`:''}<button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-preview" ${deck&&preset&&scope.length&&type?'':'disabled'}>VERIFY AND PREVIEW ROSTER</button>${preview}</section>`;
+  }
+  function previewCup(){
+    cupPreview=null;cupError=null;
+    try{
+      const deck=cupDeck(),preset=cupPreset();if(!deck||!preset)throw Error('Choose a saved deck and preset.');
+      const ruleset=tournamentRules.normalize({...preset.ruleset,allowedSets:cupScope(preset)}),player=cupPlayer(deck),seed=Math.floor(Math.random()*0x100000000)>>>0;
+      const result=tournaments.create({id:`cup-${Date.now()}-${seed}`,name:preset.name,seed,ruleset,player,ownedRows:classicOwnedRows(),opponentType:cupType(deck)});
+      if(!result.ok)throw Error(`${result.stage}: ${result.errors.join(' ')}`);
+      cupPreview={state:result.state,deckId:deck.id,deckName:deck.name||'Unnamed deck'};
+    }catch(error){cupError=error.message;}
+    return renderHome(true);
+  }
+  function launchCup(){
+    if(!cupPreview)return;
+    try{
+      const deck=classicState().decks.find(d=>d.id===cupPreview.deckId),preset=cupPreset();
+      if(!preset||JSON.stringify(tournamentRules.normalize({...preset.ruleset,allowedSets:cupScope(preset)}))!==JSON.stringify(cupPreview.state.ruleset))throw Error('Challenge restrictions changed. Verify a new roster.');
+      if(!deck||JSON.stringify(cupPlayer(deck))!==JSON.stringify(cupPreview.state.player))throw Error('Saved deck changed. Verify a new roster.');
+      const state=cupPreview.state;startTournamentRound(state);cupSelectionChanged();
+    }catch(error){cupError=error.message;return renderHome(true);}
+  }
+  function abandonCup(){
+    if(!tournamentState||tournamentSaveError||!['ready','in-match'].includes(tournaments.view(tournamentState).status))return;
+    if(typeof root?.confirm!=='function'||!root.confirm('Abandon this tournament? Your current progress will be lost.'))return;
+    try{const next=tournaments.abandon(tournamentState);persistTournamentProgress(next,true);tournamentState=next;cupSelectionChanged();return renderHome(true);}catch(error){toast(error.message);}
   }
   // Record terminal engine outcomes before delayed presentation callbacks.
   function recordTournamentTerminal(){
@@ -1668,6 +1715,7 @@
   function startTournamentRound(state){
     if(!sandboxMode||battleFormat!=='classic'||!['home','result'].includes(screen))throw Error('Tournament battle preview requires the Classic Test Lab home or result screen.');
     if(tournamentSaveError)throw Error('Saved tournament could not be restored; existing data preserved.');
+    if(tournamentSavePending&&tournamentState!==state)throw Error('Save the previous tournament before replacing it.');
     if(tournamentState?.id===state?.id&&tournamentState!==state)throw Error('Use the latest tournament state.');
     if(tournamentState&&tournamentState!==state&&['ready','in-match'].includes(tournaments.view(tournamentState).status))throw Error('Resume the active tournament before starting another.');
     const ticket=tournamentBridge.begin(state,classicOwnedRows()); // validates before replacing the screen
@@ -1938,6 +1986,18 @@
     if(action==='battle-owned')return startOwned();
     if(action==='practice'){currentDeckAppearance=null;return startBattle(decks.LOANER_PLAYER_DECK,true);}
     if(action==='home')return renderHome();
+    if(action==='classic-tournament-abandon'&&sandboxMode&&battleFormat==='classic'&&screen==='home')return abandonCup();
+    if(action.startsWith('classic-cup-')){
+      if(!cupEntryAllowed()||!tournamentRules)return;
+      const id=btn.dataset.id;
+      if(action==='classic-cup-deck'&&classicState().decks.some(d=>d.id===id)){cupSelection.deck=id;cupSelection.type=null;cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-preset'&&cupPresets().some(p=>p.id===id)){cupSelection.preset=id;cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-type'&&classicOpponents.TYPES.includes(id)){cupSelection.type=id;cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-preview')return previewCup();
+      if(action==='classic-cup-cancel'){cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-start')return launchCup();
+      return;
+    }
     if(action==='classic-tournament-save'&&sandboxMode&&battleFormat==='classic'&&screen==='home'&&tournamentState){persistTournamentProgress(tournamentState);return renderHome(true);}
     if(action==='classic-tournament-resume'&&sandboxMode&&battleFormat==='classic'&&screen==='home'&&tournamentState){try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
     if(action==='classic-tournament-next'&&screen==='result'&&tournamentTicket&&tournamentState){try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
