@@ -369,6 +369,27 @@ function standaloneScore(card){
  return Number(card.hp||0)*0.5 + (early?30:0) + (utility?12:0) + (retreat===0?12:0) - Math.max(0,retreat-1)*6;
 }
 function pokemonScore(card,pool){const line=familyLine(card,pool);return Number(card.hp||0)+damageValue(card)*1.7+(STAGE_RANK[card.stage]||0)*24+(line.length===3?18:line.length===2?10:0)-Math.max(0,Number(card.retreat||0)-2)*4;}
+// Rank optional generic partners by their complementary role, not simply
+// the largest printed HP/damage. This is a composition estimate, not a
+// battle-strength prediction; named/required engine paths are separate.
+function competitivePartnerProfile(card,anchor,line,types,roster=[]){
+ const meta=synergy.metadata(card),prizes=Math.max(1,classic.prizeValue(card));
+ const independent=!meta.requiredPartnerNames.length&&!meta.requiredTrainerNames.length&&!meta.requiredTeams.length&&!meta.requiresTools.length&&
+   !card.pokemonVUnion&&!card.legendCall&&!(card.abilities||[]).some(a=>a.effect?.type==='attackRequirement');
+ const early=independent&&earlyBackupAttack(card,types);
+ const needsEarly=!roster.some(c=>earlyBackupAttack(c,types));
+ const team=synergy.teamSupport(card,anchor,line),defense=synergy.defensiveSupport(card,anchor,types),mobility=synergy.mobilitySupport(card,anchor,false);
+ const role=Math.min(48,team.length*30+defense.length*20+mobility.length*18);
+ let pressure=0;
+ if(independent)for(const a of card.attacks||[]){
+  const cost=String(a.cost||'');
+  if(a.gxAttack||a.vstarPower||a.implemented===false||!Number(a.damage)||!(!a.effect||a.effect.type==='noop')||![...cost].every(k=>k==='C'||types.includes(CODE_TO_TYPE[k])))continue;
+  pressure=Math.max(pressure,Math.min(150,Number(a.damage))/(Math.max(1,cost.length)+(card.stage==='Basic'?0:0.75)));
+ }
+ const durability=Math.min(110,Number(card.hp||0)/prizes);
+ const score=role+(early?(needsEarly?36:18):0)+Math.min(35,pressure)*0.8+durability*0.35-Math.max(0,Number(card.retreat||0)-1)*5-(prizes-1)*12;
+ return {score,early,needsEarly,role,pressure,prizes,independent};
+}
 function typeCompatible(card,types){if(!types?.length)return true;const needs=attackTypes(card);return !needs.length||needs.every(type=>types.includes(type));}
 // Mix the seed before the first draw. A small sequential seed must not
 // always pick the first candidate (the old xorshift did exactly that).
@@ -2021,6 +2042,28 @@ function buildDeckInternal(rows,options={},attempt={}){
  }
  // Prefer an entire compatible evolution partner; never add an isolated Basic
  // whose strength depends upon an unavailable evolution (e.g. Base Set Koffing).
+ const contextualCompetitive=variedTrainerPlan&&scope.length>=20&&theme==='any'&&rarityFocus==='any'&&!basicOnly&&!options.opponentDeckDifficulty;
+ const partnerRoster=cards.map(classic.cardById).filter(Boolean),partnerRanks=new Map();
+ const partnerProfile=c=>{if(!partnerRanks.has(c.id))partnerRanks.set(c.id,competitivePartnerProfile(c,main,mainLine,plannedEnergy,partnerRoster));return partnerRanks.get(c.id);};
+ const partnerRank=c=>partnerProfile(c).score;
+ // Only rotate between near-ranked distinct names with the same demonstrated
+ // role, Prize exposure, and Energy/type relationship as the best candidate.
+ // Use a separate deterministic hash so this doesn't consume other lotteries.
+ const contextualPartner=(candidates,phase)=>{
+   if(!contextualCompetitive||!candidates.length)return chooseCandidate(candidates);
+   const top=candidates[0],profile=partnerProfile(top);
+   const relation=c=>JSON.stringify([attackTypes(c).filter(t=>!(phase==='basic'?neededTypes():selectedTypes).includes(t)).length,effectiveTypes(c).some(t=>effectiveTypes(main).includes(t)),synergy.pokemonThemeScore(c,theme)]);
+   const key=relation(top),band=[],seen=new Set();
+   for(const c of candidates){
+     const p=partnerProfile(c),name=classicCardName(familyRoot(c,evolutionPool));
+     if(seen.has(name)||relation(c)!==key||p.score<profile.score-12||p.early!==profile.early||p.role!==profile.role||p.prizes!==profile.prizes||p.independent!==profile.independent)continue;
+     if(!familyLine(c,evolutionPool).every(member=>room(member)>0))continue;
+     seen.add(name);band.push(c);if(band.length>=4)break;
+   }
+   let h=(2166136261^supportSeed)>>>0;for(const ch of `${main.id}/${phase}`)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
+   h=Math.imul(h^(h>>>16),0x45d9f3b)>>>0;h=Math.imul(h^(h>>>16),0x45d9f3b)>>>0;h=(h^(h>>>16))>>>0;
+   return band.length?band[h%band.length]:top;
+ };
  const partnerCandidates=endpoints.filter(c=>
    c.id!=='dp6-143'&& // handled as a complete three-LV.X combo, not isolated filler
    !basicOnly&&matchesRarity(c,rarityFocus,false)&&
@@ -2033,7 +2076,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    // Within the same playable Energy type, prefer actual same-type partners
    // unless the user has explicitly requested a themed synergy deck.
    const cohesion=theme==='any'?matchingB-matchingA:0;
-   return newA-newB||cohesion||synergy.pokemonThemeScore(b,theme)-synergy.pokemonThemeScore(a,theme)||matchingB-matchingA||pokemonScore(b,evolutionPool)-pokemonScore(a,evolutionPool)||Number(a.number)-Number(b.number);
+   return newA-newB||cohesion||synergy.pokemonThemeScore(b,theme)-synergy.pokemonThemeScore(a,theme)||matchingB-matchingA||(contextualCompetitive?partnerRank(b)-partnerRank(a):0)||pokemonScore(b,evolutionPool)-pokemonScore(a,evolutionPool)||Number(a.number)-Number(b.number);
  });
  if(pokemonCount()<=11){
    // A named synergy in a printed attack is stronger evidence of a partner
@@ -2041,7 +2084,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    const namedEffects=[...(main.attacks||[]),...(main.abilities||[])].map(x=>String(x.text||'')).join(' ').toLowerCase();
    const namedPartners=endpoints.filter(c=>c.id!==main.id&&c.stage!=='Basic'&&
       namedEffects.includes(c.name.toLowerCase())&&familyLine(c,evolutionPool).length>=2&&canFitEnergy(c));
-   const partner=chooseCandidate(namedPartners.length?namedPartners:partnerCandidates,!!namedPartners.length);
+   const partner=namedPartners.length?chooseCandidate(namedPartners,true):contextualPartner(partnerCandidates,'evolution');
    if(partner)addLine(familyLine(partner,evolutionPool),(namedPartners.length||compactTrainerCore)?1:2);
  }
  // Printed in-play partner effects are optional support plans. A Water
@@ -2079,8 +2122,9 @@ function buildDeckInternal(rows,options={},attempt={}){
  // No arbitrary 14-Pokémon quota: extra Trainers are often more valuable.
  const evolvingNames=new Set(classic.CARDS.filter(c=>c.kind==='pokemon'&&c.evolvesFrom).map(c=>classicCardName(c.evolvesFrom)));
  const supportRequiredTypes=neededTypes(),mainEffectiveTypes=effectiveTypes(main);
+ partnerRanks.clear();partnerRoster.splice(0,partnerRoster.length,...cards.map(classic.cardById).filter(Boolean));
  const usefulBasics=pokemonPool.filter(c=>matchesRarity(c,rarityFocus,true)&&c.stage==='Basic'&&
-   !evolvingNames.has(classicCardName(c.name))&&familyRoot(c,evolutionPool)!==mainRoot&&canFitEnergy(c)&&standaloneScore(c)>=70
+   !evolvingNames.has(classicCardName(c.name))&&familyRoot(c,evolutionPool)!==mainRoot&&canFitEnergy(c)&&(standaloneScore(c)>=70||contextualCompetitive&&partnerProfile(c).independent&&(partnerProfile(c).early||partnerProfile(c).role>0))
  ).sort((a,b)=>{
    // Do not splash an unrelated Fire attacker into every Water/Psychic/Fighting
    // deck simply because it has high HP or efficient opening damage.
@@ -2088,10 +2132,10 @@ function buildDeckInternal(rows,options={},attempt={}){
    const extraB=attackTypes(b).filter(t=>!supportRequiredTypes.includes(t)).length;
    const sameTypeA=effectiveTypes(a).some(t=>mainEffectiveTypes.includes(t))?1:0;
    const sameTypeB=effectiveTypes(b).some(t=>mainEffectiveTypes.includes(t))?1:0;
-   return extraA-extraB||(theme==='any'?sameTypeB-sameTypeA:0)||synergy.pokemonThemeScore(b,theme)-synergy.pokemonThemeScore(a,theme)||standaloneScore(b)-standaloneScore(a)||Number(a.number)-Number(b.number);
+   return extraA-extraB||(theme==='any'?sameTypeB-sameTypeA:0)||synergy.pokemonThemeScore(b,theme)-synergy.pokemonThemeScore(a,theme)||(contextualCompetitive?partnerRank(b)-partnerRank(a):0)||standaloneScore(b)-standaloneScore(a)||Number(a.number)-Number(b.number);
  });
  if(pokemonCount()<12){
-   const support=chooseCandidate(usefulBasics);
+   const support=contextualPartner(usefulBasics,'basic');
    if(support)add(support,Math.min(compactTrainerCore?1:2,room(support)));
  }
  // Legends Awakened: these Powers require physically distinct form prints
@@ -3022,5 +3066,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,archetypeKey,selectionReport,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,archetypeKey,selectionReport,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
