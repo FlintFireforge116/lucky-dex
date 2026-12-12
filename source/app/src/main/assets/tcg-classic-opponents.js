@@ -405,7 +405,7 @@
    if(!deckMatchesDifficulty(result.cards,policy.difficulty))return {ok:false,error:`No legal ${policy.difficulty} opponent matches the selected filters.`};
    if(options.ruleset!==undefined){
      const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
-     const check=rules.validate(result.cards,options.ruleset);
+     const check=rules.validate(result.cards,options.ruleset,result.energyTypes);
      if(!check.ok)return {ok:false,error:'Opponent does not satisfy the requested ruleset.',errors:check.errors};
      result={...result,ruleset:check.ruleset};
    }

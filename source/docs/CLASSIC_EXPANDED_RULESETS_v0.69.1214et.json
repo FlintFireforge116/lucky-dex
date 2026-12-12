@@ -1,0 +1,599 @@
+{
+  "version": "1214et",
+  "audit": [
+    {
+      "fixture": "Base Grass",
+      "seed": 17,
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 17,
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 17,
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 6,
+        "Trainers": 24,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 17,
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 17,
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 17,
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 97,
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 97,
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 97,
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 6,
+        "Trainers": 24,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 97,
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 97,
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "Base Grass",
+      "seed": 97,
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Grass"
+      ],
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 17,
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 17,
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 17,
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 6,
+        "Trainers": 24,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 17,
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 17,
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 17,
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 97,
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 97,
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 97,
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 6,
+        "Trainers": 24,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 97,
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 97,
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "EX Water",
+      "seed": 97,
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Water"
+      ],
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 19,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 17,
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 17,
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 17,
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 6,
+        "Trainers": 24,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 17,
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 17,
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 10,
+        "Trainers": 20,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 17,
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 97,
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 16,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 97,
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 97,
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 6,
+        "Trainers": 24,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 97,
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 97,
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 13,
+        "Trainers": 17,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "fixture": "SV Psychic",
+      "seed": 97,
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "energy": [
+        "Psychic"
+      ],
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 16,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    }
+  ],
+  "speciesResolution": {
+    "resolved": 17027,
+    "eligible": 17035,
+    "unresolvedIds": [
+      "ecard3-47",
+      "xy12-109",
+      "sm1-24",
+      "sm1-52",
+      "SNAP99-mystery-magnemite",
+      "SNAP99-mystery-vileplume",
+      "SNAP99-mystery-porygon",
+      "SNAP99-mystery-ditto"
+    ]
+  },
+  "tests": {
+    "focusedAndCompatibility": 21,
+    "releaseParityContracts": 30
+  }
+}

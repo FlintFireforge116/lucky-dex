@@ -10,17 +10,71 @@
  const KINDS=['pokemon','trainer','energy'];
  const MECHANICS=['ex','GX','V','VMAX','VSTAR','V-UNION','Mega','Tag Team','Radiant','Prism Star','Star','Level-Up','BREAK','LEGEND','Rule Box'];
  const SETS=new Set(classic.SETS.map(s=>s.id));
- const FIELDS=['schema','allowedSets','pokemonTypes','pokemonStages','bannedMechanics','bannedCardIds','maxHP','minHP','maxPrizeValue','minPokemon','maxPokemon','minTrainers','maxTrainers','minSpecialEnergy','maxSpecialEnergy'];
+ // Era means the catalogue's exact series, not a Pokémon's debut generation.
+ const ERAS=new Set(classic.SETS.map(s=>s.series));
+ const SET_ERAS=new Map(classic.SETS.map(s=>[s.id,s.series]));
+ const ZONE_TYPES=new Set(Object.keys(classic.ENERGY_CODE).filter(t=>t!=='Colorless'));
+ // English species names / debut generations from docs/adventure/data-sources/
+ // pokemon_species.csv and pokemon_species_names.csv (language 9).
+ const SPECIES_BY_GENERATION={"1":["Abra","Aerodactyl","Alakazam","Arbok","Arcanine","Articuno","Beedrill","Bellsprout","Blastoise","Bulbasaur","Butterfree","Caterpie","Chansey","Charizard","Charmander","Charmeleon","Clefable","Clefairy","Cloyster","Cubone","Dewgong","Diglett","Ditto","Dodrio","Doduo","Dragonair","Dragonite","Dratini","Drowzee","Dugtrio","Eevee","Ekans","Electabuzz","Electrode","Exeggcute","Exeggutor","Farfetch’d","Fearow","Flareon","Gastly","Gengar","Geodude","Gloom","Golbat","Goldeen","Golduck","Golem","Graveler","Grimer","Growlithe","Gyarados","Haunter","Hitmonchan","Hitmonlee","Horsea","Hypno","Ivysaur","Jigglypuff","Jolteon","Jynx","Kabuto","Kabutops","Kadabra","Kakuna","Kangaskhan","Kingler","Koffing","Krabby","Lapras","Lickitung","Machamp","Machoke","Machop","Magikarp","Magmar","Magnemite","Magneton","Mankey","Marowak","Meowth","Metapod","Mew","Mewtwo","Moltres","Mr. Mime","Muk","Nidoking","Nidoqueen","Nidoran♀","Nidoran♂","Nidorina","Nidorino","Ninetales","Oddish","Omanyte","Omastar","Onix","Paras","Parasect","Persian","Pidgeot","Pidgeotto","Pidgey","Pikachu","Pinsir","Poliwag","Poliwhirl","Poliwrath","Ponyta","Porygon","Primeape","Psyduck","Raichu","Rapidash","Raticate","Rattata","Rhydon","Rhyhorn","Sandshrew","Sandslash","Scyther","Seadra","Seaking","Seel","Shellder","Slowbro","Slowpoke","Snorlax","Spearow","Squirtle","Starmie","Staryu","Tangela","Tauros","Tentacool","Tentacruel","Vaporeon","Venomoth","Venonat","Venusaur","Victreebel","Vileplume","Voltorb","Vulpix","Wartortle","Weedle","Weepinbell","Weezing","Wigglytuff","Zapdos","Zubat"],"2":["Aipom","Ampharos","Ariados","Azumarill","Bayleef","Bellossom","Blissey","Celebi","Chikorita","Chinchou","Cleffa","Corsola","Crobat","Croconaw","Cyndaquil","Delibird","Donphan","Dunsparce","Elekid","Entei","Espeon","Feraligatr","Flaaffy","Forretress","Furret","Girafarig","Gligar","Granbull","Heracross","Hitmontop","Ho-Oh","Hoothoot","Hoppip","Houndoom","Houndour","Igglybuff","Jumpluff","Kingdra","Lanturn","Larvitar","Ledian","Ledyba","Lugia","Magby","Magcargo","Mantine","Mareep","Marill","Meganium","Miltank","Misdreavus","Murkrow","Natu","Noctowl","Octillery","Phanpy","Pichu","Piloswine","Pineco","Politoed","Porygon2","Pupitar","Quagsire","Quilava","Qwilfish","Raikou","Remoraid","Scizor","Sentret","Shuckle","Skarmory","Skiploom","Slowking","Slugma","Smeargle","Smoochum","Sneasel","Snubbull","Spinarak","Stantler","Steelix","Sudowoodo","Suicune","Sunflora","Sunkern","Swinub","Teddiursa","Togepi","Togetic","Totodile","Typhlosion","Tyranitar","Tyrogue","Umbreon","Unown","Ursaring","Wobbuffet","Wooper","Xatu","Yanma"],"3":["Absol","Aggron","Altaria","Anorith","Armaldo","Aron","Azurill","Bagon","Baltoy","Banette","Barboach","Beautifly","Beldum","Blaziken","Breloom","Cacnea","Cacturne","Camerupt","Carvanha","Cascoon","Castform","Chimecho","Clamperl","Claydol","Combusken","Corphish","Cradily","Crawdaunt","Delcatty","Deoxys","Dusclops","Duskull","Dustox","Electrike","Exploud","Feebas","Flygon","Gardevoir","Glalie","Gorebyss","Groudon","Grovyle","Grumpig","Gulpin","Hariyama","Huntail","Illumise","Jirachi","Kecleon","Kirlia","Kyogre","Lairon","Latias","Latios","Lileep","Linoone","Lombre","Lotad","Loudred","Ludicolo","Lunatone","Luvdisc","Makuhita","Manectric","Marshtomp","Masquerain","Mawile","Medicham","Meditite","Metagross","Metang","Mightyena","Milotic","Minun","Mudkip","Nincada","Ninjask","Nosepass","Numel","Nuzleaf","Pelipper","Plusle","Poochyena","Ralts","Rayquaza","Regice","Regirock","Registeel","Relicanth","Roselia","Sableye","Salamence","Sceptile","Sealeo","Seedot","Seviper","Sharpedo","Shedinja","Shelgon","Shiftry","Shroomish","Shuppet","Silcoon","Skitty","Slaking","Slakoth","Snorunt","Solrock","Spheal","Spinda","Spoink","Surskit","Swablu","Swalot","Swampert","Swellow","Taillow","Torchic","Torkoal","Trapinch","Treecko","Tropius","Vibrava","Vigoroth","Volbeat","Wailmer","Wailord","Walrein","Whiscash","Whismur","Wingull","Wurmple","Wynaut","Zangoose","Zigzagoon"],"4":["Abomasnow","Ambipom","Arceus","Azelf","Bastiodon","Bibarel","Bidoof","Bonsly","Bronzong","Bronzor","Budew","Buizel","Buneary","Burmy","Carnivine","Chatot","Cherrim","Cherubi","Chimchar","Chingling","Combee","Cranidos","Cresselia","Croagunk","Darkrai","Dialga","Drapion","Drifblim","Drifloon","Dusknoir","Electivire","Empoleon","Finneon","Floatzel","Froslass","Gabite","Gallade","Garchomp","Gastrodon","Gible","Giratina","Glaceon","Glameow","Gliscor","Grotle","Happiny","Heatran","Hippopotas","Hippowdon","Honchkrow","Infernape","Kricketot","Kricketune","Leafeon","Lickilicky","Lopunny","Lucario","Lumineon","Luxio","Luxray","Magmortar","Magnezone","Mamoswine","Manaphy","Mantyke","Mesprit","Mime Jr.","Mismagius","Monferno","Mothim","Munchlax","Pachirisu","Palkia","Phione","Piplup","Porygon-Z","Prinplup","Probopass","Purugly","Rampardos","Regigigas","Rhyperior","Riolu","Roserade","Rotom","Shaymin","Shellos","Shieldon","Shinx","Skorupi","Skuntank","Snover","Spiritomb","Staraptor","Staravia","Starly","Stunky","Tangrowth","Togekiss","Torterra","Toxicroak","Turtwig","Uxie","Vespiquen","Weavile","Wormadam","Yanmega"],"5":["Accelgor","Alomomola","Amoonguss","Archen","Archeops","Audino","Axew","Basculin","Beartic","Beheeyem","Bisharp","Blitzle","Boldore","Bouffalant","Braviary","Carracosta","Chandelure","Cinccino","Cobalion","Cofagrigus","Conkeldurr","Cottonee","Crustle","Cryogonal","Cubchoo","Darmanitan","Darumaka","Deerling","Deino","Dewott","Drilbur","Druddigon","Ducklett","Duosion","Durant","Dwebble","Eelektrik","Eelektross","Elgyem","Emboar","Emolga","Escavalier","Excadrill","Ferroseed","Ferrothorn","Foongus","Fraxure","Frillish","Galvantula","Garbodor","Genesect","Gigalith","Golett","Golurk","Gothita","Gothitelle","Gothorita","Gurdurr","Haxorus","Heatmor","Herdier","Hydreigon","Jellicent","Joltik","Karrablast","Keldeo","Klang","Klink","Klinklang","Krokorok","Krookodile","Kyurem","Lampent","Landorus","Larvesta","Leavanny","Liepard","Lilligant","Lillipup","Litwick","Mandibuzz","Maractus","Meloetta","Mienfoo","Mienshao","Minccino","Munna","Musharna","Oshawott","Palpitoad","Panpour","Pansage","Pansear","Patrat","Pawniard","Petilil","Pidove","Pignite","Purrloin","Reshiram","Reuniclus","Roggenrola","Rufflet","Samurott","Sandile","Sawk","Sawsbuck","Scolipede","Scrafty","Scraggy","Seismitoad","Serperior","Servine","Sewaddle","Shelmet","Sigilyph","Simipour","Simisage","Simisear","Snivy","Solosis","Stoutland","Stunfisk","Swadloon","Swanna","Swoobat","Tepig","Terrakion","Throh","Thundurus","Timburr","Tirtouga","Tornadus","Tranquill","Trubbish","Tympole","Tynamo","Unfezant","Vanillish","Vanillite","Vanilluxe","Venipede","Victini","Virizion","Volcarona","Vullaby","Watchog","Whimsicott","Whirlipede","Woobat","Yamask","Zebstrika","Zekrom","Zoroark","Zorua","Zweilous"],"6":["Aegislash","Amaura","Aromatisse","Aurorus","Avalugg","Barbaracle","Bergmite","Binacle","Braixen","Bunnelby","Carbink","Chesnaught","Chespin","Clauncher","Clawitzer","Dedenne","Delphox","Diancie","Diggersby","Doublade","Dragalge","Espurr","Fennekin","Flabébé","Fletchinder","Fletchling","Floette","Florges","Froakie","Frogadier","Furfrou","Gogoat","Goodra","Goomy","Gourgeist","Greninja","Hawlucha","Heliolisk","Helioptile","Honedge","Hoopa","Inkay","Klefki","Litleo","Malamar","Meowstic","Noibat","Noivern","Pancham","Pangoro","Phantump","Pumpkaboo","Pyroar","Quilladin","Scatterbug","Skiddo","Skrelp","Sliggoo","Slurpuff","Spewpa","Spritzee","Swirlix","Sylveon","Talonflame","Trevenant","Tyrantrum","Tyrunt","Vivillon","Volcanion","Xerneas","Yveltal","Zygarde"],"7":["Araquanid","Bewear","Blacephalon","Bounsweet","Brionne","Bruxish","Buzzwole","Celesteela","Charjabug","Comfey","Cosmoem","Cosmog","Crabominable","Crabrawler","Cutiefly","Dartrix","Decidueye","Dewpider","Dhelmise","Drampa","Fomantis","Golisopod","Grubbin","Gumshoos","Guzzlord","Hakamo-o","Incineroar","Jangmo-o","Kartana","Komala","Kommo-o","Litten","Lunala","Lurantis","Lycanroc","Magearna","Mareanie","Marshadow","Melmetal","Meltan","Mimikyu","Minior","Morelull","Mudbray","Mudsdale","Naganadel","Necrozma","Nihilego","Oranguru","Oricorio","Palossand","Passimian","Pheromosa","Pikipek","Poipole","Popplio","Primarina","Pyukumuku","Ribombee","Rockruff","Rowlet","Salandit","Salazzle","Sandygast","Shiinotic","Silvally","Solgaleo","Stakataka","Steenee","Stufful","Tapu Bulu","Tapu Fini","Tapu Koko","Tapu Lele","Togedemaru","Torracat","Toucannon","Toxapex","Trumbeak","Tsareena","Turtonator","Type: Null","Vikavolt","Wimpod","Wishiwashi","Xurkitree","Yungoos","Zeraora"],"8":["Alcremie","Appletun","Applin","Arctovish","Arctozolt","Arrokuda","Barraskewda","Basculegion","Blipbug","Boltund","Calyrex","Carkol","Centiskorch","Chewtle","Cinderace","Clobbopus","Coalossal","Copperajah","Corviknight","Corvisquire","Cramorant","Cufant","Cursola","Dottler","Dracovish","Dracozolt","Dragapult","Drakloak","Drednaw","Dreepy","Drizzile","Dubwool","Duraludon","Eiscue","Eldegoss","Enamorus","Eternatus","Falinks","Flapple","Frosmoth","Glastrier","Gossifleur","Grapploct","Greedent","Grimmsnarl","Grookey","Hatenna","Hatterene","Hattrem","Impidimp","Indeedee","Inteleon","Kleavor","Kubfu","Milcery","Morgrem","Morpeko","Mr. Rime","Nickit","Obstagoon","Orbeetle","Overqwil","Perrserker","Pincurchin","Polteageist","Raboot","Regidrago","Regieleki","Rillaboom","Rolycoly","Rookidee","Runerigus","Sandaconda","Scorbunny","Silicobra","Sinistea","Sirfetch’d","Sizzlipede","Skwovet","Sneasler","Snom","Sobble","Spectrier","Stonjourner","Thievul","Thwackey","Toxel","Toxtricity","Ursaluna","Urshifu","Wooloo","Wyrdeer","Yamper","Zacian","Zamazenta","Zarude"],"9":["Annihilape","Arboliva","Archaludon","Arctibax","Armarouge","Baxcalibur","Bellibolt","Bombirdier","Brambleghast","Bramblin","Brute Bonnet","Capsakid","Ceruledge","Cetitan","Cetoddle","Charcadet","Chi-Yu","Chien-Pao","Clodsire","Crocalor","Cyclizar","Dachsbun","Dipplin","Dolliv","Dondozo","Dudunsparce","Espathra","Farigiraf","Fezandipiti","Fidough","Finizen","Flamigo","Flittle","Floragato","Flutter Mane","Frigibax","Fuecoco","Garganacl","Gholdengo","Gimmighoul","Glimmet","Glimmora","Gouging Fire","Grafaiai","Great Tusk","Greavard","Houndstone","Hydrapple","Iron Boulder","Iron Bundle","Iron Crown","Iron Hands","Iron Jugulis","Iron Leaves","Iron Moth","Iron Thorns","Iron Treads","Iron Valiant","Kilowattrel","Kingambit","Klawf","Koraidon","Lechonk","Lokix","Mabosstiff","Maschiff","Maushold","Meowscarada","Miraidon","Munkidori","Nacli","Naclstack","Nymble","Ogerpon","Oinkologne","Okidogi","Orthworm","Palafin","Pawmi","Pawmo","Pawmot","Pecharunt","Poltchageist","Quaquaval","Quaxly","Quaxwell","Rabsca","Raging Bolt","Rellor","Revavroom","Roaring Moon","Sandy Shocks","Scovillain","Scream Tail","Shroodle","Sinistcha","Skeledirge","Slither Wing","Smoliv","Spidops","Sprigatito","Squawkabilly","Tadbulb","Tandemaus","Tarountula","Tatsugiri","Terapagos","Ting-Lu","Tinkatink","Tinkaton","Tinkatuff","Toedscool","Toedscruel","Varoom","Veluza","Walking Wake","Wattrel","Wiglett","Wo-Chien","Wugtrio"]};
+ const speciesKey=n=>String(n||'').normalize('NFKC').replace(/[’‘]/g,"'").toLowerCase().trim();
+ const SPECIES=new Map(Object.entries(SPECIES_BY_GENERATION).flatMap(([g,names])=>names.map(n=>[speciesKey(n),Number(g)])));
+ const FORM_ALIASES=new Map(Object.entries({
+  'nidoran ♀':'nidoran♀','nidoran ♂':'nidoran♂','rain castform':'castform','snow-cloud castform':'castform','sunny castform':'castform',
+  'gastrodon east sea':'gastrodon','gastrodon west sea':'gastrodon','shellos east sea':'shellos','shellos west sea':'shellos',
+  'wormadam plant cloak':'wormadam','wormadam sandy cloak':'wormadam','wormadam trash cloak':'wormadam','burmy plant cloak':'burmy','burmy sandy cloak':'burmy','burmy trash cloak':'burmy',
+  'deoxys normal forme':'deoxys','deoxys attack forme':'deoxys','deoxys defense forme':'deoxys','deoxys speed forme':'deoxys',
+  'castform rain form':'castform','castform snow-cloud form':'castform','castform sunny form':'castform','castform rainy form':'castform','castform snowy form':'castform',
+  'flying pikachu':'pikachu','surfing pikachu':'pikachu','fan rotom':'rotom','frost rotom':'rotom','heat rotom':'rotom','mow rotom':'rotom','wash rotom':'rotom',
+  'black kyurem':'kyurem','white kyurem':'kyurem','dawn wings necrozma':'necrozma','dusk mane necrozma':'necrozma',
+  'single strike urshifu':'urshifu','rapid strike urshifu':'urshifu','ice rider calyrex':'calyrex','shadow rider calyrex':'calyrex',
+  'teal mask ogerpon':'ogerpon','hearthflame mask ogerpon':'ogerpon','wellspring mask ogerpon':'ogerpon','cornerstone mask ogerpon':'ogerpon','bloodmoon ursaluna':'ursaluna',
+  'detective pikachu':'pikachu','cool porygon':'porygon','ash-greninja':'greninja','armored mewtwo':'mewtwo','special delivery pikachu':'pikachu','special delivery charizard':'charizard','special delivery bidoof':'bidoof',
+  'pikachu with grey felt hat':'pikachu','pichu bros.':'pichu','pikachu on a ball':'pikachu','pikachu on the ball':'pikachu','eevee on the ball':'eevee','grookey on the ball':'grookey','scorbunny on the ball':'scorbunny','sobble on the ball':'sobble',
+  'stump pikachu':'pikachu','speed pikachu':'pikachu','balloon pikachu':'pikachu','ball chansey':'chansey',
+ }));
+ const DEX_GEN=[151,251,386,493,649,721,809,905,1025];
+ function speciesGeneration(name){
+  let n=speciesKey(name);
+  if(SPECIES.has(n))return SPECIES.get(n);
+  // Only recognised decorations are removed. Unknown or custom names fail closed.
+  n=n.replace(/^(?:mega |m |dark |light |shining |radiant |alolan |galarian |hisuian |paldean |primal |origin forme |ultra |ancient |illumina )/g,'');
+  n=n.replace(/^[\w .?\-]+'s /,'').replace(/^(?:alolan |galarian |hisuian |paldean |mega |dark |light )/,'');
+  n=n.replace(/(?:\s+(?:ex|gx|vmax|vstar|v-union|v|lv\.x|break|legend|prism star|tag team|prime|sp|c|g|gl|fb|e4|x|y)|-(?:gx|ex)|\s*[δ★☆◇]|\s*\[[a-z!?]\]|\s+\([^)]+\))$/i,'').trim();
+  n=n.replace(/(?:\s+(?:ex|gx|vmax|vstar|v-union|v|lv\.x|break|legend|prism star|tag team|c|g|gl|fb|e4|x|y)|-(?:gx|ex)|\s*[δ★☆◇])$/i,'').trim();
+  return SPECIES.get(FORM_ALIASES.get(n)||n)??null;
+ }
+ function pokemonGenerations(card){
+  if(card?.kind!=='pokemon')return [];
+  const parts=String(card.name||'').split(/\s*&\s*|\s+and\s+/i);
+  if(parts.length>1){const found=parts.map(speciesGeneration);return found.every(Boolean)?[...new Set(found)]:null;}
+  const n=Number(card.dex);if(Number.isInteger(n)&&n>=1&&n<=1025)return [DEX_GEN.findIndex(max=>n<=max)+1];
+  const g=speciesGeneration(card.name);return g?[g]:null;
+ }
+ function printedRarity(card){
+  if(typeof card?.rarity==='string'&&card.rarity.trim())return card.rarity.trim();
+  if(card?.setId==='base1'){
+   const n=Number(card.number);if(Number.isInteger(n)&&n>=1&&n<=96)return n<=16?'Rare Holo':n<=22?'Rare':n<=42?'Uncommon':n<=69?'Common':n<=79?'Rare':n<=90||n===96?'Uncommon':'Common';
+  }
+  if(card?.id==='base2-64')return 'Common';
+  return null;
+ }
+ const RARITIES=new Set(classic.CARDS.map(printedRarity).filter(Boolean));
+ const FIELDS=['schema','allowedSets','allowedEras','pokemonGenerations','allowedRarities','allowedEnergyTypes','pokemonTypes','pokemonStages','bannedMechanics','bannedCardIds','maxHP','minHP','maxPrizeValue','minPokemon','maxPokemon','minTrainers','maxTrainers','minSpecialEnergy','maxSpecialEnergy'];
  function normalize(input={}){
   if(!input||typeof input!=='object'||Array.isArray(input))throw new TypeError('Ruleset must be an object.');
   for(const key of Object.keys(input))if(!FIELDS.includes(key))throw new Error('Unknown ruleset field: '+key);
   if(input.schema!==undefined&&input.schema!==1)throw new Error('Unsupported ruleset schema.');
   const out={schema:1};
-  for(const [key,valid] of [['allowedSets',SETS],['pokemonTypes',new Set(TYPES)],['pokemonStages',new Set(STAGES)],['bannedMechanics',new Set(MECHANICS)],['bannedCardIds',null]]){
+  for(const [key,valid] of [['allowedSets',SETS],['allowedEras',ERAS],['allowedRarities',RARITIES],['allowedEnergyTypes',ZONE_TYPES],['pokemonTypes',new Set(TYPES)],['pokemonStages',new Set(STAGES)],['bannedMechanics',new Set(MECHANICS)],['bannedCardIds',null]]){
    if(input[key]===undefined)continue;
    if(!Array.isArray(input[key])||input[key].some(v=>typeof v!=='string'||!(valid?valid.has(v):classic.cardById(v))))throw new Error('Invalid '+key+'.');
    if(key.startsWith('allowed')||key.startsWith('pokemon'))if(!input[key].length)throw new Error(key+' cannot be empty.');
    out[key]=Object.freeze([...new Set(input[key].map(v=>key==='bannedCardIds'?classic.cardById(v).id:v))].sort());
+  }
+  if(input.pokemonGenerations!==undefined){
+   if(!Array.isArray(input.pokemonGenerations)||!input.pokemonGenerations.length||input.pokemonGenerations.some(g=>!Number.isInteger(g)||g<1||g>9))throw new Error('Invalid pokemonGenerations.');
+   out.pokemonGenerations=Object.freeze([...new Set(input.pokemonGenerations)].sort((a,b)=>a-b));
   }
   for(const [key,max,min] of [['minHP',1000,1],['maxHP',1000,1],['maxPrizeValue',3,1],...['Pokemon','Trainers','SpecialEnergy'].flatMap(k=>[['min'+k,30,0],['max'+k,30,0]])]){
    if(input[key]===undefined)continue;
@@ -53,8 +107,11 @@
   const issues=[];
   if(!card.battleEnabled||card.deckEligible===false||card.basicEnergy||!KINDS.includes(card.kind))issues.push('Not a playable Classic deck card');
   if(r.allowedSets&&!r.allowedSets.includes(card.setId))issues.push('Expansion not permitted');
+  if(r.allowedEras&&!r.allowedEras.includes(SET_ERAS.get(card.setId)))issues.push('Expansion era not permitted');
+  if(r.allowedRarities&&!r.allowedRarities.includes(printedRarity(card)))issues.push('Printed rarity not permitted or unknown');
   if(r.bannedCardIds?.includes(card.id))issues.push('Card is banned');
   if(card.kind==='pokemon'){
+   if(r.pokemonGenerations){const gens=pokemonGenerations(card);if(!gens||!gens.length||gens.some(g=>!r.pokemonGenerations.includes(g)))issues.push('Pokémon species generation not permitted or unknown');}
    // All printed types must be permitted, not merely one. No implicit Colorless exemption.
    if(r.pokemonTypes&&(!(card.types||[]).length||card.types.some(t=>!r.pokemonTypes.includes(t))))issues.push('Printed Pokémon type not permitted');
    if(r.pokemonStages&&!r.pokemonStages.includes(card.stage))issues.push('Evolution stage not permitted');
@@ -92,7 +149,12 @@
   const remaining=30-ids.length-additions.length;
   return remaining>=0&&Object.keys(counts).every(k=>counts[k]<=(r['max'+k]??30))&&Object.keys(counts).reduce((n,k)=>n+Math.max(0,Math.max(k==='Pokemon'?1:0,r['min'+k]??0)-counts[k]),0)<=remaining;
  }
- function validate(ids,input){
+ function energyIssues(energyTypes,r){
+  if(!r.allowedEnergyTypes)return [];
+  if(!Array.isArray(energyTypes)||!energyTypes.length||energyTypes.length>8||new Set(energyTypes).size!==energyTypes.length||energyTypes.some(t=>!ZONE_TYPES.has(t)||!r.allowedEnergyTypes.includes(t)))return ['Energy Zone missing, invalid or contains a prohibited type.'];
+  return [];
+ }
+ function validate(ids,input,energyTypes){
   const r=normalize(input),list=Array.isArray(ids)?ids:[],base=classic.validateDeck(list),violations=[],counts={Pokemon:0,Trainers:0,SpecialEnergy:0};
   for(const [index,id] of list.entries()){
    const c=classic.cardById(id);
@@ -100,8 +162,9 @@
    for(const reason of cardIssues(c,r))violations.push({code:'CARD_RESTRICTION',index,id:c?.id||id,message:(c?.name||id)+': '+reason+'.'});
   }
   for(const [k,count] of Object.entries(counts))for(const [side,invalid] of [['min',count<(r['min'+k]??0)],['max',count>(r['max'+k]??30)]])if(invalid)violations.push({code:'COMPOSITION_LIMIT',kind:k,message:`${k}: ${count}; ${side}imum ${r[side+k]}.`});
+  for(const message of energyIssues(energyTypes,r))violations.push({code:'ENERGY_ZONE_RESTRICTION',message});
   const errors=[...base.errors,...new Set(violations.map(v=>v.message))];
   return {ok:errors.length===0,errors,violations,counts,ruleset:r};
  }
- return Object.freeze({normalize,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,MECHANICS:Object.freeze(MECHANICS.slice())});
+ return Object.freeze({normalize,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,energyIssues,pokemonGenerations,printedRarity,ERAS:Object.freeze([...ERAS].sort()),RARITIES:Object.freeze([...RARITIES].sort()),ZONE_TYPES:Object.freeze([...ZONE_TYPES]),MECHANICS:Object.freeze(MECHANICS.slice())});
 });

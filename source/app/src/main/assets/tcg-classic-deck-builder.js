@@ -933,14 +933,23 @@ function buildDeck(rows,options={}){
    const filtered=rules.filterRows(rows,normalized),opts={...options};delete opts.ruleset;
    const poolErrors=rules.poolIssues(filtered,normalized);if(poolErrors.length)return {...fail(poolErrors[0]),errors:poolErrors};
    const composition=['Pokemon','Trainers','SpecialEnergy'].some(k=>(normalized['min'+k]??0)>0||(normalized['max'+k]??30)<30);
-   if(composition){
-     if((opts.cards||[]).some(id=>rules.cardIssues(classic.cardById(id),normalized).length)||!rules.compositionRoom(opts.cards||[],[],normalized))return fail('Existing draft conflicts with the requested ruleset.');
-     opts._compositionRules=normalized;
+   const constrained=Object.keys(normalized).length>1;
+   if(constrained&&((opts.cards||[]).some(id=>rules.cardIssues(classic.cardById(id),normalized).length)||!rules.compositionRoom(opts.cards||[],[],normalized)))return fail('Existing draft conflicts with the requested ruleset.');
+   if(composition)opts._compositionRules=normalized;
+   if(normalized.allowedEnergyTypes){
+     opts._rulesetEnergyTypes=normalized.allowedEnergyTypes;
    }
-   const result=buildDeck(filtered,opts);
+   const typeAttempts=normalized.allowedEnergyTypes&&!opts.types?.length&&!opts.focusCardId&&!opts.cards?.length
+     ? [...normalized.allowedEnergyTypes.filter(t=>!normalized.pokemonTypes||normalized.pokemonTypes.includes(t)),...normalized.allowedEnergyTypes.filter(t=>normalized.pokemonTypes&&!normalized.pokemonTypes.includes(t))].map(t=>[t])
+     : [opts.types];
+   let result;
+   for(const types of typeAttempts){
+     result=buildDeck(filtered,{...opts,types});
+     if(result?.ok&&!rules.energyIssues(result.energyTypes,normalized).length)break;
+   }
    if(!result?.ok)return {...result,errors:[...(result?.errors||[]),'No deck generated within the requested ruleset; restrictions were not relaxed.']};
-   const check=rules.validate(result.cards,normalized);
-   if(composition&&(opts.cards||[]).some(id=>result.cards.filter(x=>x===id).length<opts.cards.filter(x=>x===id).length))return fail('Cannot retain every existing draft card within the requested ruleset.');
+   const check=rules.validate(result.cards,normalized,result.energyTypes);
+   if(constrained&&(opts.cards||[]).some(id=>result.cards.filter(x=>x===id).length<opts.cards.filter(x=>x===id).length))return fail('Cannot retain every existing draft card within the requested ruleset.');
    if(!check.ok)return {...fail('Generated candidate does not satisfy the requested ruleset.'),errors:check.errors,rulesetValidation:check};
    return {...result,ruleset:normalized};
  }
@@ -974,6 +983,7 @@ function buildDeck(rows,options={}){
      const gated=mons.filter(latePrizeGate);
      if(gated.length&&!mons.some(c=>earlyBackupAttack(c,result.energyTypes||[])))result=fail(`Missing compatible early attacker for ${[...new Set(gated.map(c=>c.name))].join(', ')}; its attack is gated by opposing Prizes.`);
    }
+   if(result?.ok&&options._rulesetEnergyTypes&&(!result.energyTypes?.length||result.energyTypes.some(t=>!options._rulesetEnergyTypes.includes(t))))result=fail('Generated Energy Zone conflicts with the requested ruleset.');
    if(result?.ok&&explicit.length){
      const mons=result.cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
      const missing=explicit.filter(t=>!mons.some(c=>(c.types||[]).includes(t)));
