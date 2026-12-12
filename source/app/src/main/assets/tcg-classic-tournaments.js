@@ -1,4 +1,4 @@
-// Classic30 four-round cup state. UI, storage and battle-result adapter are separate.
+// Classic30 tournament format and cup state. UI, storage and battle-result adapter are separate.
 (function(root,factory){
  const node=typeof module==='object'&&module.exports;
  const api=factory(node?require('./tcg-classic-battle-data.js'):root.LuckyDexClassicTCGBattleData,node?require('./tcg-classic-decks.js'):root.LuckyDexClassicTCGDecks,node?require('./tcg-classic-rulesets.js'):root.LuckyDexClassicTCGRulesets,node?require('./tcg-classic-opponents.js'):root.LuckyDexClassicTCGOpponents);
@@ -7,6 +7,13 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(D,K,R,O){
  'use strict';
  const TIERS=Object.freeze(['Beginner','Intermediate','Advanced','Expert']);
+ const FORMATS=Object.freeze([
+  Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),
+  Object.freeze({id:'expert-gauntlet',name:'Expert Gauntlet',tiers:Object.freeze(['Expert','Expert','Expert'])}),
+  Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])})
+ ]);
+ // A missing format is the legacy four-round cup. Never accept caller-supplied round counts or schedules.
+ function formatFor(input){const id=input.formatId===undefined?'classic':input.formatId;const format=FORMATS.find(f=>f.id===id);requireThat(format,'Unknown tournament format.');return format;}
  const trusted=new WeakSet();
  const TEST_SAVE_KEY="tcgClassicTournamentTestLab";
  let cpuRows;
@@ -34,11 +41,12 @@
   const ruleset=R.normalize(input.ruleset);
   requireThat(ruleset.allowedSets?.length,'Tournament rules must lock an explicit expansion pool.');
   requireThat(O.TYPES.includes(input.opponentType),'Invalid opponent type.');
-  return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType};
+  return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:formatFor(input).id};
  }
  // The event log is the single source of progression. A restored save is replayed,
  // never trusted to supply its own round, winner, or active match pointer.
- function replay(id,events){
+ function replay(base,events){
+  const id=base.id,tiers=formatFor(base).tiers;
   requireThat(Array.isArray(events)&&events.length<=2048,'Invalid tournament event log.');
   let status='ready',wins=0,attempt=0,active=null;
   const history=[];
@@ -55,7 +63,7 @@
     else{
      requireThat(['player','opponent','draw'].includes(e.winner),'Invalid match winner.');
      history.push({kind:'result',matchId:active,winner:e.winner});
-     if(e.winner==='player'){wins++;status=wins===TIERS.length?'champion':'ready';}
+     if(e.winner==='player'){wins++;status=wins===tiers.length?'champion':'ready';}
      else status=e.winner==='opponent'?'eliminated':'ready';
     }
     active=null;
@@ -67,7 +75,7 @@
   return {status,wins,attempt,active,history};
  }
  function seal(base,events){
-  const p=replay(base.id,events),state=freeze({...base,events:p.history});trusted.add(state);return state;
+  const p=replay(base,events),state=freeze({...base,events:p.history});trusted.add(state);return state;
  }
  function create(input,generate=O.generate){
   let stage='entry';
@@ -75,7 +83,7 @@
    const h=header({...input,schema:1,opponentType:input?.opponentType??input?.player?.energyTypes?.[0]});
    const player=checkDeck(input.player,h.ruleset,input.ownedRows);
    const opponents=[];
-   for(const [i,difficulty] of TIERS.entries()){
+   for(const [i,difficulty] of formatFor(h).tiers.entries()){
     stage=difficulty;
     const result=generate({difficulty,type:h.opponentType,sets:h.ruleset.allowedSets.slice(),ruleset:h.ruleset,seed:(h.seed+104729*i)>>>0});
     requireThat(result?.ok,result?.error||result?.errors?.join(' ')||'No legal opponent deck found.');
@@ -86,24 +94,25 @@
  }
  function restore(raw,ownedRows){
   const h=header(raw),player=checkDeck(raw.player,h.ruleset,ownedRows);
-  requireThat(Array.isArray(raw.opponents)&&raw.opponents.length===TIERS.length,'Complete four-tier roster required.');
+  const tiers=formatFor(h).tiers;
+  requireThat(Array.isArray(raw.opponents)&&raw.opponents.length===tiers.length,'Complete format roster required.');
   const opponents=raw.opponents.map((deck,i)=>{
-   const difficulty=TIERS[i];requireThat(deck?.difficulty===difficulty,'Incorrect opponent tier order.');
+   const difficulty=tiers[i];requireThat(deck?.difficulty===difficulty,'Incorrect opponent tier order.');
    return freeze({difficulty,...checkDeck(deck,h.ruleset,cpuInventory(),difficulty)});
   });
   return seal({...h,player,opponents:freeze(opponents)},raw.events);
  }
  function requireState(state){requireThat(trusted.has(state),'Restore and validate tournament state first.');}
  function view(state){
-  requireState(state);const p=replay(state.id,state.events);
-  return freeze({status:p.status,wins:p.wins,round:p.wins<TIERS.length?p.wins+1:null,difficulty:TIERS[p.wins]??null,activeMatchId:p.active});
+  requireState(state);const p=replay(state,state.events),tiers=formatFor(state).tiers;
+  return freeze({status:p.status,wins:p.wins,round:p.wins<tiers.length?p.wins+1:null,difficulty:tiers[p.wins]??null,activeMatchId:p.active});
  }
  function append(state,event){requireState(state);const {events,...base}=state;return seal(base,[...events,event]);}
  function startRound(state,ownedRows){
-  requireState(state);const p=replay(state.id,state.events);requireThat(p.status==='ready','Tournament is not ready for a round.');
+  requireState(state);const p=replay(state,state.events);requireThat(p.status==='ready','Tournament is not ready for a round.');
   checkDeck(state.player,state.ruleset,ownedRows);
   const matchId=`${state.id}:r${p.wins+1}:a${p.attempt+1}`,next=append(state,{kind:'begin',matchId});
-  return {state:next,match:freeze({matchId,round:p.wins+1,difficulty:TIERS[p.wins],ruleset:state.ruleset,player:state.player,opponent:state.opponents[p.wins]})};
+  return {state:next,match:freeze({matchId,round:p.wins+1,difficulty:formatFor(state).tiers[p.wins],ruleset:state.ruleset,player:state.player,opponent:state.opponents[p.wins]})};
  }
  // Only a trusted future battle adapter should call recordResult with a terminal
  // engine outcome. The ID guards duplicate/stale callbacks, not save tampering.
@@ -113,7 +122,7 @@
  // Archive only terminal event logs, without copying full decks into history.
  const terminal=new Set(['champion','eliminated','abandoned']);
  function archiveRecord(state){
-  const p=replay(state.id,state.events);requireThat(terminal.has(p.status),'Only completed tournaments can be archived.');
+  const p=replay(state,state.events);requireThat(terminal.has(p.status),'Only completed tournaments can be archived.');
   return freeze({...header(state),events:p.history});
  }
  function readHistory(stored){
@@ -137,12 +146,12 @@
   let championships=0,eliminations=0,abandoned=0,roundsWon=0,roundLosses=0,draws=0,interruptions=0,currentStreak=0,bestStreak=0;
   const conquered=new Set();
   const runs=records.map(r=>{
-   const p=replay(r.id,r.events);roundsWon+=p.wins;
+   const p=replay(r,r.events);roundsWon+=p.wins;
    draws+=r.events.filter(e=>e.kind==='result'&&e.winner==='draw').length;
    interruptions+=r.events.filter(e=>e.kind==='interrupt').length;
    if(p.status==='champion'){championships++;currentStreak++;bestStreak=Math.max(bestStreak,currentStreak);conquered.add(JSON.stringify(r.ruleset));}
    else{currentStreak=0;if(p.status==='eliminated'){eliminations++;roundLosses++;}else abandoned++;}
-   return {id:r.id,name:r.name,status:p.status,wins:p.wins,opponentType:r.opponentType};
+   return {id:r.id,name:r.name,status:p.status,wins:p.wins,opponentType:r.opponentType,formatId:r.formatId,totalRounds:formatFor(r).tiers.length};
   });
   return freeze({total:runs.length,championships,eliminations,abandoned,roundsWon,roundLosses,draws,interruptions,currentStreak,bestStreak,conqueredFormats:conquered.size,runs});
  }
@@ -154,7 +163,7 @@
   // Older saves may contain a completed run not yet archived. Preserve it even
   // when a caller directly replaces it with a new tournament.
   if(stored?.tournament&&stored.tournament.id!==state.id){
-   const old=stored.tournament,p=replay(old.id,old.events);
+   const old=stored.tournament,p=replay(old,old.events);
    requireThat(terminal.has(p.status),'Cannot replace an active saved tournament.');
    const record=archiveRecord(old),prior=history.find(r=>r.id===record.id);
    if(prior)requireThat(JSON.stringify(prior)===JSON.stringify(record),'Conflicting archived tournament result.');
@@ -173,5 +182,5 @@
    return {ok:true,state,interrupted,historyPending};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
+ return Object.freeze({TIERS,FORMATS,formatFor,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
 });
