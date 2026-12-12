@@ -169,8 +169,8 @@
   const persistentSlotTimers=['healingBlockedUntil','sm1NoHealUntil','swsh7SparkTrapUntil','swsh7PrimevalUntil','swsh2NoHandEnergyUntil','ex5NoHandEnergyUntil','xy4NoHandEnergyUntil','gymEnergyLock'];
   const persistentSlotKeys=[...persistentSlotTimers,'retaliate','retreatRetaliation','nextAttackBonuses','stackedAttackBonuses','energyAttachStatusTrap'];
   const linkedAttackKeys=['swsh1Octolock','neoMeanLook','neoWebLock','neoJawClamp','neoScaryFace','neoAttackLock','neoAmnesia','neoScreech'];
-  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
-  const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn'];
+  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'snap99BenchedOnSideTurn','lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
+  const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn','pl1GrassKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
   const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn','swsh10GrantTurn','swsh10GrantCount'];
   let knownAttackNames=null;
@@ -266,7 +266,15 @@
       out[k]=v;
     }
   }
-  function projectSlotHistory(raw,out,refs,turn){
+  function projectSlotHistory(raw,out,refs,turn,ownerTurn){
+    // Joyful Jump uses the owner's turn counter, NOT the global battle turn.
+    // The marker can remain on evolved slots; preserve its timing while live.
+    if(Object.hasOwn(raw,'snap99BenchedOnSideTurn')){
+      const d=Object.getOwnPropertyDescriptor(raw,'snap99BenchedOnSideTurn');
+      if(!d||!Object.hasOwn(d,'value')||!d.enumerable)fail('invalid Chansey bench history');
+      const t=num(d.value);if(t>ownerTurn)fail('future Chansey bench history');
+      if(t>=ownerTurn-1)out.snap99BenchedOnSideTurn=t;
+    }
     if(raw.sm10AbilityConditions!==undefined)out.sm10AbilityConditions=publicAbilityConditions(raw.sm10AbilityConditions,raw.conditions,out.conditions);
     if(raw.xy8DragonDance!==undefined)out.xy8DragonDance=bool(raw.xy8DragonDance);
     if(raw.cpuDenialTurns!==undefined){const ts=list(raw.cpuDenialTurns).map(num);if(ts.length>3||ts.some((t,i)=>t>turn||i>0&&t<=ts[i-1]))fail('invalid public denial history');out.cpuDenialTurns=ts;}
@@ -299,7 +307,13 @@
     if(raw.sm10SupporterTurns!==undefined){if(!knownSupporterNames)knownSupporterNames=new Set([...(data.CARDS||[]),...(data.CLASSIC?.CARDS||[])].filter(c=>c.trainerType==='Supporter').map(c=>c.name));out.sm10SupporterTurns=publicSupporterTurns(raw.sm10SupporterTurns,turn,knownSupporterNames);}
     if(raw.swsh6StrikeSupporterTurns!==undefined)out.swsh6StrikeSupporterTurns=publicSupporterTurns(raw.swsh6StrikeSupporterTurns,turn,new Set(['single','rapid']));
     if(raw.snap99OakPlayedTurn!==undefined){out.snap99OakPlayedTurn=num(raw.snap99OakPlayedTurn);if(out.snap99OakPlayedTurn>turn)fail('future Oak history');}
-    for(const k of koHistoryTurns)if(raw[k]!==undefined){out[k]=num(raw[k]);if(out[k]>turn)fail('future knockout history');}
+    for(const k of koHistoryTurns){
+      if(k==='pl1GrassKoTurn'){
+        // Shaymin LV.X checks the preceding global attack turn. Keep the
+        // current turn too: it becomes the preceding turn after endTurn.
+        if(Object.hasOwn(raw,k)){const d=Object.getOwnPropertyDescriptor(raw,k);if(!d||!Object.hasOwn(d,'value')||!d.enumerable)fail('invalid Grass knockout history');const t=num(d.value);if(t>turn)fail('future knockout history');if(t>=turn-1)out[k]=t;}
+      }else if(raw[k]!==undefined){out[k]=num(raw[k]);if(out[k]>turn)fail('future knockout history');}
+    }
     for(const k of koHistoryCards)if(raw[k]!==undefined)out[k]=list(raw[k]).map(card);
     const last=['lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid'];
     if(last.some(k=>raw[k]!==undefined)){
@@ -456,7 +470,7 @@
     // Force Guard only consults a GX declaration during that exact turn.
     // Expired markers have no effect and cannot become current again.
     if(state.sm10GXAttack!==undefined){const r=state.sm10GXAttack;keys(r,['side','uid','turn'],'GX attack marker');const t=num(r.turn),who=sideOf(r.side);if(t>observation.turnNumber)fail('future GX attack marker');if(t===observation.turnNumber){const found=refs[who].find(x=>x.live===r.uid);if(!found||who!==viewer)fail('unsupported current GX attack reference');observation.sm10GXAttack={side:who,uid:found.public,turn:t};}}
-    for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber);projectLinkedAttacks(raw.active,out.active,refs,who,observation.turnNumber);raw.bench.forEach((slot,i)=>{projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber);projectLinkedAttacks(slot,out.bench[i],refs,who,observation.turnNumber);});}
+    for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber,out.turnCount);projectLinkedAttacks(raw.active,out.active,refs,who,observation.turnNumber);raw.bench.forEach((slot,i)=>{projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber,out.turnCount);projectLinkedAttacks(slot,out.bench[i],refs,who,observation.turnNumber);});}
     observation.modifiers=publicModifiers(state.modifiers||[],Object.fromEntries(SIDES.map(w=>[w,refs[w].filter(r=>!r.departed)])));
     if(state.delayedEffects!==undefined)observation.delayedEffects=publicDelayed(state.delayedEffects,refs,observation.turnNumber);
     if(memory!==null)attachKnowledge(observation,memory);
