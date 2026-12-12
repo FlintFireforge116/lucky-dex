@@ -22,9 +22,10 @@ test('UI opt-in is confined to Classic Test Lab and mutually exclusive with shad
  }
  for(const tier of [null,'Off','invalid'])for(const profile of ['standard','calibrated'])assert.equal(U.selectedTacticalProfile(true,tier,profile),null);
  assert.match(ui,/const matchProfile=selectedTacticalProfile\(sandboxMode,plannerTier,plannerProfile\);\s*if\(matchProfile\)try\{plannerSession=matchProfile==='calibrated'\?/);
- // Tournament tickets are only installed by the guarded Classic Test Lab entry.
+ // Tournament tickets require guarded Classic entry; owned play additionally requires a verified preview or current saved state.
  // The ordinary preview must still require both sandboxMode and currentClassic.
- assert.match(ui,/function startTournamentRound\(state\)\{\s*if\(!sandboxMode\|\|battleFormat!=='classic'\|\|!\['home','result'\]\.includes\(screen\)\)throw Error/);
+ assert.match(ui,/function startTournamentRound\(state\)\{\s*if\(battleFormat!=='classic'\|\|!\['home','result'\]\.includes\(screen\)\)throw Error/);
+ assert.match(ui,/if\(!sandboxMode&&state!==tournamentState&&state!==cupPreview\?\.state\)throw Error/);
  assert.match(ui,/const ticket=tournamentBridge\.begin\(state,classicOwnedRows\(\)\);[^]*?tournamentTicket=ticket;tournamentState=ticket\.state;currentBattle=ticket\.battle;/);
  assert.match(ui,/function leaveTournamentBattle\(\)\{[^]*?tournamentTicket=null;\s*\}/);
  assert.match(ui,/shadowSession=null;plannerSession=null;\s*try\{root\.LuckyDexTCGPBattlePlanning\?\.trackBattle/);

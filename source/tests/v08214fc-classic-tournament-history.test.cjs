@@ -55,7 +55,7 @@ test('terminal archive is idempotent and survives replacement; statistics are de
 test('old terminal save migrates without losing the completed run, including direct replacement',()=>{
  const a=champ(distinct('legacy'));const initial={...saved(),[T.TEST_SAVE_KEY]:{schema:1,tournament:structuredClone(a)}};
  const direct=structuredClone(initial);T.checkpoint(direct,distinct('replacement'));assert.equal(summary(direct).championships,1);
- assert.equal(T.recover(initial,rows).historyPending,true);const x=browser(initial);assert.match(x.html(),/Tournament history/);assert.match(x.html(),/Cup &lt;legacy&gt;/);assert.equal(summary(x.disk()).championships,1);assert.equal(T.recover(x.disk(),rows).historyPending,false);assert.doesNotMatch(x.normalHtml,/Tournament history/);
+ assert.equal(T.recover(initial,rows).historyPending,true);const x=browser(initial);assert.match(x.html(),/Tournament history/);assert.match(x.html(),/Cup &lt;legacy&gt;/);assert.equal(summary(x.disk()).championships,1);assert.equal(T.recover(x.disk(),rows).historyPending,false);assert.match(x.normalHtml,/Owned-play records only/);assert.doesNotMatch(x.normalHtml,/Cup &lt;legacy&gt;/);
  const y=browser(x.disk());assert.equal(summary(y.disk()).championships,1);
 });
 test('conflicting IDs, active replacement and corrupt archive fail without mutating save',()=>{

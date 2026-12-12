@@ -72,5 +72,5 @@ test('mock browser UI launches the locked round, interrupts safely, records a re
  // Re-enter the normal hand-reveal completion path with the real terminal engine state.
  click('close-hand-reveal');const won=ui.getTournamentState();assert.equal(T.view(won).wins,1);assert.match(elements.tcgpBattleContent.innerHTML,/NEXT ROUND/);assert.doesNotMatch(elements.tcgpBattleContent.innerHTML,/data-tcgp-action="rematch"/);assert.match(elements.tcgpBattleContent.innerHTML,/TOURNAMENT TEST · NO REWARDS/);
  click('close-hand-reveal');assert.equal(ui.getTournamentState(),won);click('classic-tournament-next');assert.equal(T.view(ui.getTournamentState()).round,2);assert.equal(ticket.battle.classicOpponent.tacticalDifficulty,'Intermediate');assert.equal(ticket.battle.classicOpponent.tacticalProfile,'calibrated');
- ui.close();assert.equal(T.view(ui.getTournamentState()).status,'ready');assert.equal(real.profile.coins,100);assert.equal(Number(real.tcgClassicBattle.stats?.matches||0),0);
+ ui.close();assert.equal(ui.getTournamentState(),null);assert.equal(T.view(T.recover(real,rows).state).status,'ready');assert.equal(real.profile.coins,100);assert.equal(Number(real.tcgClassicBattle.stats?.matches||0),0);
 });

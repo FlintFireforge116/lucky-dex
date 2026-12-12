@@ -29,7 +29,8 @@
   return R.normalize({...rules,pokemonTypes:[type]});
  }
  const trusted=new WeakSet();
- const TEST_SAVE_KEY="tcgClassicTournamentTestLab";
+ const TEST_SAVE_KEY="tcgClassicTournamentTestLab",OWNED_SAVE_KEY="tcgClassicTournamentOwned";
+ function saveKey(key){requireThat(key===TEST_SAVE_KEY||key===OWNED_SAVE_KEY,'Unknown tournament save scope.');return key;}
  let cpuRows;
  function cpuInventory(){return cpuRows??=D.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4}));}
  function freeze(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;}
@@ -219,8 +220,8 @@
   if(prior){requireThat(JSON.stringify(prior)===JSON.stringify(record),'Conflicting archived tournament result.');return history;}
   return [...history,record];
  }
- function historySummary(save){
-  const records=readHistory(save?.[TEST_SAVE_KEY]);
+ function historySummary(save,key=TEST_SAVE_KEY){
+  const records=readHistory(save?.[saveKey(key)]);
   let championships=0,eliminations=0,abandoned=0,roundsWon=0,roundLosses=0,draws=0,interruptions=0,currentStreak=0,bestStreak=0;
   const conquered=new Set();
   const runs=records.map(r=>{
@@ -235,9 +236,10 @@
  }
  // The terminal archive and current run share a single checkpoint, so a failed
  // required write can restore the entire previous envelope, including history.
- function checkpoint(save,state){
+ function checkpoint(save,state,key=TEST_SAVE_KEY){
+  key=saveKey(key);
   requireState(state);requireThat(save&&typeof save==='object'&&!Array.isArray(save),'Missing tournament save container.');
-  const stored=save[TEST_SAVE_KEY];let history=readHistory(stored);
+  const stored=save[key];let history=readHistory(stored);
   // Older saves may contain a completed run not yet archived. Preserve it even
   // when a caller directly replaces it with a new tournament.
   if(stored?.tournament&&stored.tournament.id!==state.id){
@@ -248,17 +250,20 @@
    else history=[...history,record];
   }
   history=withRecord(history,state);
-  const raw=JSON.parse(JSON.stringify(state));save[TEST_SAVE_KEY]={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};return save[TEST_SAVE_KEY];
+  const raw=JSON.parse(JSON.stringify(state));save[key]={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};return save[key];
  }
- function recover(save,ownedRows){
-  const stored=save?.[TEST_SAVE_KEY];if(stored===undefined)return {ok:true,state:null,interrupted:false};
+ function recover(save,ownedRows,key=TEST_SAVE_KEY){
+  key=saveKey(key);
+  const stored=save?.[key];if(stored===undefined)return {ok:true,state:null,interrupted:false};
   try{
    const history=readHistory(stored);
-   let state=restore(stored.tournament,ownedRows);const p=view(state),interrupted=p.status==='in-match';
+   // Recover the locked owned snapshot even after a collection change, so a
+   // player can abandon it or reacquire cards. startRound checks real ownership.
+   let state=restore(stored.tournament,key===OWNED_SAVE_KEY?cpuInventory():ownedRows);const p=view(state),interrupted=p.status==='in-match';
    const historyPending=withRecord(history,state).length!==history.length;
    if(interrupted)state=interrupt(state,p.activeMatchId);
    return {ok:true,state,interrupted,historyPending};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary});
 });
