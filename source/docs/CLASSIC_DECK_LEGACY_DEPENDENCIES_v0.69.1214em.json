@@ -1,0 +1,4033 @@
+{
+  "baseline": [
+    {
+      "case": {
+        "id": "broad/Grass/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Grass"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sv1-223",
+      "energy": [
+        "Grass"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 15,
+        "energy": 2,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 2,
+        "basic": 2,
+        "evolved": 1,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh10-16"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh7-6"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ecard2-124"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sv1-18",
+          "quantity": 4,
+          "name": "Tarountula",
+          "key": "Tarountula",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv1-223",
+          "quantity": 3,
+          "name": "Spidops ex",
+          "key": "Spidops ex",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw3-4",
+          "quantity": 2,
+          "name": "Petilil",
+          "key": "Petilil",
+          "set": "bw3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh10-16",
+          "quantity": 2,
+          "name": "Hisuian Lilligant",
+          "key": "Hisuian Lilligant",
+          "set": "swsh10",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh7-6",
+          "quantity": 2,
+          "name": "Tropius",
+          "key": "Tropius",
+          "set": "swsh7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-143",
+          "quantity": 2,
+          "name": "Gardenia's Vigor",
+          "key": "Gardenia's Vigor",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "sm8-187",
+          "quantity": 2,
+          "name": "Net Ball",
+          "key": "Net Ball",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-180",
+          "quantity": 1,
+          "name": "Life Forest ◇",
+          "key": "Life Forest ◇",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm5-124",
+          "quantity": 1,
+          "name": "Gardenia",
+          "key": "Gardenia",
+          "set": "sm5",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "g1-62",
+          "quantity": 1,
+          "name": "Evosoda",
+          "key": "Evosoda",
+          "set": "g1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv1-194",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "sv1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh7-163",
+          "quantity": 1,
+          "name": "Toy Catcher",
+          "key": "Toy Catcher",
+          "set": "swsh7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard2-124",
+          "quantity": 1,
+          "name": "Grass Cube 01",
+          "key": "Grass Cube 01",
+          "set": "ecard2",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 5,
+      "fingerprint": "[[\"base1-91\",\"bw3-4\",\"bw3-4\",\"ecard2-124\",\"ex14-88\",\"ex14-88\",\"g1-62\",\"sm5-124\",\"sm6-109\",\"sm8-180\",\"sm8-187\",\"sm8-187\",\"sv1-18\",\"sv1-18\",\"sv1-18\",\"sv1-18\",\"sv1-194\",\"sv1-223\",\"sv1-223\",\"sv1-223\",\"sv3-194\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh10-16\",\"swsh10-16\",\"swsh7-163\",\"swsh7-6\",\"swsh7-6\"],[\"Grass\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Evolution Incense\",\"Evosoda\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Grass Cube 01\",\"Hisuian Lilligant\",\"Hisuian Lilligant\",\"Lady\",\"Life Forest ◇\",\"Net Ball\",\"Net Ball\",\"Petilil\",\"Petilil\",\"Ryme\",\"Spidops ex\",\"Spidops ex\",\"Spidops ex\",\"Switch\",\"Switch Cart\",\"Tarountula\",\"Tarountula\",\"Tarountula\",\"Tarountula\",\"Toy Catcher\",\"Tropius\",\"Tropius\"],[\"Grass\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "sv1-18",
+        "sv1-223",
+        "sv1-18",
+        "sv1-223",
+        "sv1-18",
+        "sv1-223",
+        "sv1-18",
+        "bw3-4",
+        "swsh10-16",
+        "bw3-4",
+        "swsh10-16",
+        "swsh7-6",
+        "swsh7-6",
+        "sm6-109",
+        "swsh10-143",
+        "swsh10-143",
+        "ex14-88",
+        "ex14-88",
+        "sm8-187",
+        "sm8-180",
+        "sm5-124",
+        "sm8-187",
+        "sv3-194",
+        "swsh1-163",
+        "swsh10-154",
+        "base1-91",
+        "g1-62",
+        "sv1-194",
+        "swsh7-163",
+        "ecard2-124"
+      ],
+      "elapsedMs": 8008,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Fire/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Fire"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "pgo-10",
+      "energy": [
+        "Fire"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 14,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 1,
+        "basic": 1,
+        "evolved": 1,
+        "earlySlots": 2,
+        "reliableEarlySlots": 2
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "gym2-124"
+        }
+      ],
+      "selected": [
+        {
+          "id": "swsh4-23",
+          "quantity": 4,
+          "name": "Charmander",
+          "key": "Charmander",
+          "set": "swsh4",
+          "kind": "pokemon"
+        },
+        {
+          "id": "base1-24",
+          "quantity": 2,
+          "name": "Charmeleon",
+          "key": "Charmeleon",
+          "set": "base1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "pgo-10",
+          "quantity": 2,
+          "name": "Charizard",
+          "key": "Charizard",
+          "set": "pgo",
+          "kind": "pokemon"
+        },
+        {
+          "id": "me2pt5-29",
+          "quantity": 3,
+          "name": "Tepig",
+          "key": "Tepig",
+          "set": "me2pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw1-17",
+          "quantity": 1,
+          "name": "Pignite",
+          "key": "Pignite",
+          "set": "bw1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "rsv10pt5-13",
+          "quantity": 1,
+          "name": "Emboar",
+          "key": "Emboar",
+          "set": "rsv10pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "me2-119",
+          "quantity": 2,
+          "name": "Firebreather",
+          "key": "Firebreather",
+          "set": "me2",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm10-189",
+          "quantity": 2,
+          "name": "Welder",
+          "key": "Welder",
+          "set": "sm10",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex11-104",
+          "quantity": 1,
+          "name": "Holon Energy FF",
+          "key": "Holon Energy FF",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "gym2-124",
+          "quantity": 1,
+          "name": "Fervor",
+          "key": "Fervor",
+          "set": "gym2",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2pt5-198",
+          "quantity": 1,
+          "name": "Poké Pad",
+          "key": "Poké Pad",
+          "set": "me2pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "pgo-65",
+          "quantity": 1,
+          "name": "Candela",
+          "key": "Candela",
+          "set": "pgo",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv4-167",
+          "quantity": 1,
+          "name": "Mela",
+          "key": "Mela",
+          "set": "sv4",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex3-85",
+          "quantity": 1,
+          "name": "High Pressure System",
+          "key": "High Pressure System",
+          "set": "ex3",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv10-165",
+          "quantity": 1,
+          "name": "Ethan's Adventure",
+          "key": "Ethan's Adventure",
+          "set": "sv10",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 1,
+      "fingerprint": "[[\"base1-24\",\"base1-24\",\"base1-76\",\"base1-76\",\"base1-91\",\"base1-96\",\"base1-96\",\"bw1-17\",\"ex11-104\",\"ex3-85\",\"gym2-124\",\"me2-119\",\"me2-119\",\"me2pt5-198\",\"me2pt5-29\",\"me2pt5-29\",\"me2pt5-29\",\"pgo-10\",\"pgo-10\",\"pgo-65\",\"rsv10pt5-13\",\"sm10-189\",\"sm10-189\",\"sm6-109\",\"sv10-165\",\"sv4-167\",\"swsh4-23\",\"swsh4-23\",\"swsh4-23\",\"swsh4-23\"],[\"Fire\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Candela\",\"Charizard\",\"Charizard\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Emboar\",\"Ethan's Adventure\",\"Fervor\",\"Firebreather\",\"Firebreather\",\"High Pressure System\",\"Holon Energy FF\",\"Lady\",\"Mela\",\"Pignite\",\"Poké Pad\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Tepig\",\"Tepig\",\"Tepig\",\"Welder\",\"Welder\"],[\"Fire\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "swsh4-23",
+        "base1-24",
+        "pgo-10",
+        "swsh4-23",
+        "base1-24",
+        "pgo-10",
+        "swsh4-23",
+        "me2pt5-29",
+        "bw1-17",
+        "rsv10pt5-13",
+        "me2-119",
+        "me2-119",
+        "sm6-109",
+        "swsh4-23",
+        "sm10-189",
+        "sm10-189",
+        "ex11-104",
+        "base1-76",
+        "base1-76",
+        "base1-96",
+        "base1-96",
+        "gym2-124",
+        "me2pt5-29",
+        "me2pt5-29",
+        "me2pt5-198",
+        "pgo-65",
+        "sv4-167",
+        "ex3-85",
+        "base1-91",
+        "sv10-165"
+      ],
+      "elapsedMs": 2893,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Water/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Water"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sm9-25",
+      "energy": [
+        "Water"
+      ],
+      "profile": {
+        "pokemon": 14,
+        "trainer": 13,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 2,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh3-39"
+        }
+      ],
+      "selected": [
+        {
+          "id": "pgo-15",
+          "quantity": 4,
+          "name": "Squirtle",
+          "key": "Squirtle",
+          "set": "pgo",
+          "kind": "pokemon"
+        },
+        {
+          "id": "base1-42",
+          "quantity": 2,
+          "name": "Wartortle",
+          "key": "Wartortle",
+          "set": "base1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm9-25",
+          "quantity": 3,
+          "name": "Blastoise",
+          "key": "Blastoise",
+          "set": "sm9",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex5-61",
+          "quantity": 3,
+          "name": "Feebas",
+          "key": "Feebas",
+          "set": "ex5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh3-39",
+          "quantity": 2,
+          "name": "Milotic",
+          "key": "Milotic",
+          "set": "swsh3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "SNAPFOUNJA-075",
+          "quantity": 1,
+          "name": "Water Lily",
+          "key": "Water Lily",
+          "set": "SNAPFOUNJA",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm2-119",
+          "quantity": 2,
+          "name": "Aqua Patch",
+          "key": "Aqua Patch",
+          "set": "sm2",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex11-106",
+          "quantity": 1,
+          "name": "Holon Energy WP",
+          "key": "Holon Energy WP",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "pgo-64",
+          "quantity": 2,
+          "name": "Blanche",
+          "key": "Blanche",
+          "set": "pgo",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-147",
+          "quantity": 1,
+          "name": "Irida",
+          "key": "Irida",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "SNAPFOUNJA-078",
+          "quantity": 1,
+          "name": "Founja Waterfall",
+          "key": "Founja Waterfall",
+          "set": "SNAPFOUNJA",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm6-104",
+          "quantity": 1,
+          "name": "Crasher Wake",
+          "key": "Crasher Wake",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 2,
+      "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-42\",\"base1-42\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-91\",\"ex11-106\",\"ex14-88\",\"ex14-88\",\"ex5-61\",\"ex5-61\",\"ex5-61\",\"pgo-15\",\"pgo-15\",\"pgo-15\",\"pgo-15\",\"pgo-64\",\"pgo-64\",\"sm2-119\",\"sm2-119\",\"sm6-104\",\"sm9-25\",\"sm9-25\",\"sm9-25\",\"sv3-194\",\"swsh10-147\",\"swsh3-39\",\"swsh3-39\"],[\"Water\"]]",
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Blanche\",\"Blanche\",\"Blastoise\",\"Blastoise\",\"Blastoise\",\"Computer Search\",\"Crasher Wake\",\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Feebas\",\"Feebas\",\"Feebas\",\"Founja Waterfall\",\"Holon Energy WP\",\"Irida\",\"Milotic\",\"Milotic\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Wartortle\",\"Wartortle\",\"Water Lily\"],[\"Water\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "pgo-15",
+        "base1-42",
+        "sm9-25",
+        "pgo-15",
+        "base1-42",
+        "sm9-25",
+        "pgo-15",
+        "sm9-25",
+        "pgo-15",
+        "ex5-61",
+        "swsh3-39",
+        "ex5-61",
+        "swsh3-39",
+        "SNAPFOUNJA-075",
+        "base1-71",
+        "sm2-119",
+        "sm2-119",
+        "ex11-106",
+        "base1-76",
+        "base1-76",
+        "ex14-88",
+        "ex14-88",
+        "ex5-61",
+        "pgo-64",
+        "swsh10-147",
+        "SNAPFOUNJA-078",
+        "pgo-64",
+        "sm6-104",
+        "sv3-194",
+        "base1-91"
+      ],
+      "elapsedMs": 3424,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Lightning/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Lightning"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "me2pt5-276",
+      "energy": [
+        "Lightning"
+      ],
+      "profile": {
+        "pokemon": 10,
+        "trainer": 20,
+        "energy": 0,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 3,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv8-63"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sm11-69"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ecard3-131"
+        }
+      ],
+      "selected": [
+        {
+          "id": "me2pt5-276",
+          "quantity": 4,
+          "name": "Pikachu ex",
+          "key": "Pikachu ex",
+          "set": "me2pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv8-62",
+          "quantity": 2,
+          "name": "Blitzle",
+          "key": "Blitzle",
+          "set": "sv8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv8-63",
+          "quantity": 2,
+          "name": "Zebstrika",
+          "key": "Zebstrika",
+          "set": "sv8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm11-69",
+          "quantity": 2,
+          "name": "Tapu Koko",
+          "key": "Tapu Koko",
+          "set": "sm11",
+          "kind": "pokemon"
+        },
+        {
+          "id": "pgo-70",
+          "quantity": 2,
+          "name": "Spark",
+          "key": "Spark",
+          "set": "pgo",
+          "kind": "trainer"
+        },
+        {
+          "id": "SNAP99-cosmic-2",
+          "quantity": 2,
+          "name": "Pinsir Shadow",
+          "key": "Pinsir Shadow",
+          "set": "SNAP99",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv4pt5-79",
+          "quantity": 2,
+          "name": "Electric Generator",
+          "key": "Electric Generator",
+          "set": "sv4pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "hgss1-97",
+          "quantity": 1,
+          "name": "Pokémon Collector",
+          "key": "Pokémon Collector",
+          "set": "hgss1",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2pt5-258",
+          "quantity": 1,
+          "name": "Cheren",
+          "key": "Cheren",
+          "set": "me2pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm11-192",
+          "quantity": 1,
+          "name": "Coach Trainer",
+          "key": "Coach Trainer",
+          "set": "sm11",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2pt5-198",
+          "quantity": 1,
+          "name": "Poké Pad",
+          "key": "Poké Pad",
+          "set": "me2pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard2-127",
+          "quantity": 1,
+          "name": "Lightning Cube 01",
+          "key": "Lightning Cube 01",
+          "set": "ecard2",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "g1-59",
+          "quantity": 1,
+          "name": "Clemont",
+          "key": "Clemont",
+          "set": "g1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-172",
+          "quantity": 1,
+          "name": "Electropower",
+          "key": "Electropower",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex6-101",
+          "quantity": 1,
+          "name": "Potion",
+          "key": "Potion",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "me6-126",
+          "quantity": 1,
+          "name": "Adventure Lantern",
+          "key": "Adventure Lantern",
+          "set": "me6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard3-131",
+          "quantity": 1,
+          "name": "Miracle Sphere γ",
+          "key": "Miracle Sphere γ",
+          "set": "ecard3",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-95",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "base1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 5,
+      "fingerprint": "[[\"SNAP99-cosmic-2\",\"SNAP99-cosmic-2\",\"base1-91\",\"base1-95\",\"ecard2-127\",\"ecard3-131\",\"ex6-101\",\"g1-59\",\"hgss1-97\",\"me2pt5-198\",\"me2pt5-258\",\"me2pt5-276\",\"me2pt5-276\",\"me2pt5-276\",\"me2pt5-276\",\"me6-126\",\"pgo-70\",\"pgo-70\",\"sm11-192\",\"sm11-69\",\"sm11-69\",\"sm8-172\",\"sv4pt5-79\",\"sv4pt5-79\",\"sv8-62\",\"sv8-62\",\"sv8-63\",\"sv8-63\",\"swsh1-163\",\"swsh10-154\"],[\"Lightning\"]]",
+      "nameFingerprint": "[[\"Adventure Lantern\",\"Bill\",\"Blitzle\",\"Blitzle\",\"Cheren\",\"Clemont\",\"Coach Trainer\",\"Electric Generator\",\"Electric Generator\",\"Electropower\",\"Evolution Incense\",\"Lightning Cube 01\",\"Miracle Sphere γ\",\"Pikachu ex\",\"Pikachu ex\",\"Pikachu ex\",\"Pikachu ex\",\"Pinsir Shadow\",\"Pinsir Shadow\",\"Poké Pad\",\"Pokémon Collector\",\"Potion\",\"Spark\",\"Spark\",\"Switch\",\"Switch Cart\",\"Tapu Koko\",\"Tapu Koko\",\"Zebstrika\",\"Zebstrika\"],[\"Lightning\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "me2pt5-276",
+        "me2pt5-276",
+        "me2pt5-276",
+        "me2pt5-276",
+        "sv8-62",
+        "sv8-63",
+        "sv8-62",
+        "sv8-63",
+        "sm11-69",
+        "sm11-69",
+        "pgo-70",
+        "SNAP99-cosmic-2",
+        "sv4pt5-79",
+        "hgss1-97",
+        "SNAP99-cosmic-2",
+        "me2pt5-258",
+        "pgo-70",
+        "sv4pt5-79",
+        "sm11-192",
+        "me2pt5-198",
+        "ecard2-127",
+        "swsh10-154",
+        "g1-59",
+        "swsh1-163",
+        "sm8-172",
+        "ex6-101",
+        "me6-126",
+        "base1-91",
+        "ecard3-131",
+        "base1-95"
+      ],
+      "elapsedMs": 4290,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Psychic/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Psychic"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "swshp-SWSH132",
+      "energy": [
+        "Psychic"
+      ],
+      "profile": {
+        "pokemon": 14,
+        "trainer": 13,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 2,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv7-69"
+        }
+      ],
+      "selected": [
+        {
+          "id": "swsh2-89",
+          "quantity": 4,
+          "name": "Dreepy",
+          "key": "Dreepy",
+          "set": "swsh2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh2-90",
+          "quantity": 2,
+          "name": "Drakloak",
+          "key": "Drakloak",
+          "set": "swsh2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swshp-SWSH132",
+          "quantity": 3,
+          "name": "Dragapult",
+          "key": "Dragapult",
+          "set": "swshp",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv7-68",
+          "quantity": 3,
+          "name": "Flittle",
+          "key": "Flittle",
+          "set": "sv7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv7-69",
+          "quantity": 2,
+          "name": "Espathra",
+          "key": "Espathra",
+          "set": "sv7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex11-106",
+          "quantity": 1,
+          "name": "Holon Energy WP",
+          "key": "Holon Energy WP",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "swsh6-140",
+          "quantity": 2,
+          "name": "Fog Crystal",
+          "key": "Fog Crystal",
+          "set": "swsh6",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex16-79",
+          "quantity": 2,
+          "name": "Phoebe's Stadium",
+          "key": "Phoebe's Stadium",
+          "set": "ex16",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh35-66",
+          "quantity": 2,
+          "name": "Suspicious Food Tin",
+          "key": "Suspicious Food Tin",
+          "set": "swsh35",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-128",
+          "quantity": 1,
+          "name": "Professor Kukui",
+          "key": "Professor Kukui",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "rsv10pt5-164",
+          "quantity": 1,
+          "name": "Hilda",
+          "key": "Hilda",
+          "set": "rsv10pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swshp-SWSH120",
+          "quantity": 1,
+          "name": "Marnie",
+          "key": "Marnie",
+          "set": "swshp",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 2,
+      "fingerprint": "[[\"base1-76\",\"base1-76\",\"ex11-106\",\"ex14-88\",\"ex14-88\",\"ex16-79\",\"ex16-79\",\"rsv10pt5-164\",\"sm1-128\",\"sv3-194\",\"sv7-68\",\"sv7-68\",\"sv7-68\",\"sv7-69\",\"sv7-69\",\"swsh1-163\",\"swsh2-89\",\"swsh2-89\",\"swsh2-89\",\"swsh2-89\",\"swsh2-90\",\"swsh2-90\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\",\"swshp-SWSH120\",\"swshp-SWSH132\",\"swshp-SWSH132\",\"swshp-SWSH132\"],[\"Psychic\"]]",
+      "nameFingerprint": "[[\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Dragapult\",\"Dragapult\",\"Dragapult\",\"Drakloak\",\"Drakloak\",\"Dreepy\",\"Dreepy\",\"Dreepy\",\"Dreepy\",\"Espathra\",\"Espathra\",\"Evolution Incense\",\"Flittle\",\"Flittle\",\"Flittle\",\"Fog Crystal\",\"Fog Crystal\",\"Hilda\",\"Holon Energy WP\",\"Marnie\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Professor Kukui\",\"Ryme\",\"Suspicious Food Tin\",\"Suspicious Food Tin\"],[\"Psychic\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "swsh2-89",
+        "swsh2-90",
+        "swshp-SWSH132",
+        "swsh2-89",
+        "swsh2-90",
+        "swshp-SWSH132",
+        "swsh2-89",
+        "swshp-SWSH132",
+        "swsh2-89",
+        "sv7-68",
+        "sv7-69",
+        "sv7-68",
+        "sv7-69",
+        "ex11-106",
+        "base1-76",
+        "base1-76",
+        "ex14-88",
+        "ex14-88",
+        "sv7-68",
+        "swsh6-140",
+        "ex16-79",
+        "sv3-194",
+        "swsh6-140",
+        "swsh35-66",
+        "swsh1-163",
+        "sm1-128",
+        "rsv10pt5-164",
+        "swsh35-66",
+        "ex16-79",
+        "swshp-SWSH120"
+      ],
+      "elapsedMs": 3178,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Fighting/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Fighting"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "dp6-126",
+      "energy": [
+        "Fighting"
+      ],
+      "profile": {
+        "pokemon": 12,
+        "trainer": 15,
+        "energy": 3,
+        "basicPokemon": 10
+      },
+      "opening": {
+        "basicSlots": 10,
+        "naturalTwoBasicChance": 0.771529619805482
+      },
+      "setup": {
+        "draw": 2.3,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv2-113"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv7-86"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "xy10-115"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "sm10-179"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ecard3-129"
+        }
+      ],
+      "selected": [
+        {
+          "id": "dp6-126",
+          "quantity": 4,
+          "name": "Tyrogue",
+          "key": "Tyrogue",
+          "set": "dp6",
+          "kind": "pokemon"
+        },
+        {
+          "id": "dp6-100",
+          "quantity": 2,
+          "name": "Hitmonlee",
+          "key": "Hitmonlee",
+          "set": "dp6",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh8-142",
+          "quantity": 2,
+          "name": "Makuhita",
+          "key": "Makuhita",
+          "set": "swsh8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv2-113",
+          "quantity": 2,
+          "name": "Hariyama",
+          "key": "Hariyama",
+          "set": "sv2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv7-86",
+          "quantity": 2,
+          "name": "Diancie",
+          "key": "Diancie",
+          "set": "sv7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex11-104",
+          "quantity": 1,
+          "name": "Holon Energy FF",
+          "key": "Holon Energy FF",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "xy10-115",
+          "quantity": 2,
+          "name": "Strong Energy",
+          "key": "Strong Energy",
+          "set": "xy10",
+          "kind": "energy"
+        },
+        {
+          "id": "me1-116",
+          "quantity": 2,
+          "name": "Fighting Gong",
+          "key": "Fighting Gong",
+          "set": "me1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm10-179",
+          "quantity": 2,
+          "name": "Martial Arts Dojo",
+          "key": "Martial Arts Dojo",
+          "set": "sm10",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh8-240",
+          "quantity": 1,
+          "name": "Shauna",
+          "key": "Shauna",
+          "set": "swsh8",
+          "kind": "trainer"
+        },
+        {
+          "id": "dp6-131",
+          "quantity": 1,
+          "name": "Cynthia's Feelings",
+          "key": "Cynthia's Feelings",
+          "set": "dp6",
+          "kind": "trainer"
+        },
+        {
+          "id": "rsv10pt5-164",
+          "quantity": 1,
+          "name": "Hilda",
+          "key": "Hilda",
+          "set": "rsv10pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-145",
+          "quantity": 1,
+          "name": "Gutsy Pickaxe",
+          "key": "Gutsy Pickaxe",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard3-129",
+          "quantity": 1,
+          "name": "Miracle Sphere α",
+          "key": "Miracle Sphere α",
+          "set": "ecard3",
+          "kind": "trainer"
+        },
+        {
+          "id": "dp6-133",
+          "quantity": 1,
+          "name": "Poké Radar",
+          "key": "Poké Radar",
+          "set": "dp6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-95",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh7-163",
+          "quantity": 1,
+          "name": "Toy Catcher",
+          "key": "Toy Catcher",
+          "set": "swsh7",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 9,
+      "fingerprint": "[[\"base1-95\",\"dp6-100\",\"dp6-100\",\"dp6-126\",\"dp6-126\",\"dp6-126\",\"dp6-126\",\"dp6-131\",\"dp6-133\",\"ecard3-129\",\"ex11-104\",\"me1-116\",\"me1-116\",\"rsv10pt5-164\",\"sm10-179\",\"sm10-179\",\"sm7-148\",\"sv2-113\",\"sv2-113\",\"sv3-194\",\"sv7-86\",\"sv7-86\",\"swsh1-163\",\"swsh10-145\",\"swsh7-163\",\"swsh8-142\",\"swsh8-142\",\"swsh8-240\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
+      "nameFingerprint": "[[\"Cynthia's Feelings\",\"Diancie\",\"Diancie\",\"Evolution Incense\",\"Fighting Gong\",\"Fighting Gong\",\"Gutsy Pickaxe\",\"Hariyama\",\"Hariyama\",\"Hilda\",\"Hitmonlee\",\"Hitmonlee\",\"Holon Energy FF\",\"Makuhita\",\"Makuhita\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Miracle Sphere α\",\"Poké Radar\",\"Ryme\",\"Shauna\",\"Strong Energy\",\"Strong Energy\",\"Switch\",\"Tate & Liza\",\"Toy Catcher\",\"Tyrogue\",\"Tyrogue\",\"Tyrogue\",\"Tyrogue\"],[\"Fighting\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "dp6-126",
+        "dp6-126",
+        "dp6-126",
+        "dp6-126",
+        "dp6-100",
+        "dp6-100",
+        "swsh8-142",
+        "sv2-113",
+        "swsh8-142",
+        "sv2-113",
+        "sv7-86",
+        "sv7-86",
+        "ex11-104",
+        "xy10-115",
+        "xy10-115",
+        "me1-116",
+        "sv3-194",
+        "sm10-179",
+        "me1-116",
+        "sm7-148",
+        "sm10-179",
+        "swsh1-163",
+        "swsh8-240",
+        "dp6-131",
+        "rsv10pt5-164",
+        "swsh10-145",
+        "ecard3-129",
+        "dp6-133",
+        "base1-95",
+        "swsh7-163"
+      ],
+      "elapsedMs": 3724,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Darkness/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Darkness"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sv1-134",
+      "energy": [
+        "Darkness"
+      ],
+      "profile": {
+        "pokemon": 14,
+        "trainer": 12,
+        "energy": 4,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 1,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 3,
+        "reliableEarlySlots": 3
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv4pt5-61"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "col1-86"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "bw5-92"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "me2-120"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sv1-132",
+          "quantity": 4,
+          "name": "Pawniard",
+          "key": "Pawniard",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw3-76",
+          "quantity": 2,
+          "name": "Bisharp",
+          "key": "Bisharp",
+          "set": "bw3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv1-134",
+          "quantity": 3,
+          "name": "Kingambit",
+          "key": "Kingambit",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm35-50",
+          "quantity": 3,
+          "name": "Scraggy",
+          "key": "Scraggy",
+          "set": "sm35",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv4pt5-61",
+          "quantity": 2,
+          "name": "Scrafty",
+          "key": "Scrafty",
+          "set": "sv4pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw5-93",
+          "quantity": 2,
+          "name": "Dark Patch",
+          "key": "Dark Patch",
+          "set": "bw5",
+          "kind": "trainer"
+        },
+        {
+          "id": "col1-86",
+          "quantity": 2,
+          "name": "Darkness Energy",
+          "key": "Darkness Energy",
+          "set": "col1",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "swsh10tg-TG28",
+          "quantity": 1,
+          "name": "Piers",
+          "key": "Piers",
+          "set": "swsh10tg",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm11-193",
+          "quantity": 1,
+          "name": "Dark City",
+          "key": "Dark City",
+          "set": "sm11",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm35-61",
+          "quantity": 1,
+          "name": "Hau",
+          "key": "Hau",
+          "set": "sm35",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw5-92",
+          "quantity": 1,
+          "name": "Dark Claw",
+          "key": "Dark Claw",
+          "set": "bw5",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2-120",
+          "quantity": 1,
+          "name": "Grimsley's Move",
+          "key": "Grimsley's Move",
+          "set": "me2",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv4pt5-235",
+          "quantity": 1,
+          "name": "Arven",
+          "key": "Arven",
+          "set": "sv4pt5",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 6,
+      "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"bw3-76\",\"bw3-76\",\"bw5-92\",\"bw5-93\",\"bw5-93\",\"col1-86\",\"col1-86\",\"me2-120\",\"sm11-193\",\"sm35-50\",\"sm35-50\",\"sm35-50\",\"sm35-61\",\"sm6-109\",\"sv1-132\",\"sv1-132\",\"sv1-132\",\"sv1-132\",\"sv1-134\",\"sv1-134\",\"sv1-134\",\"sv4pt5-235\",\"sv4pt5-61\",\"sv4pt5-61\",\"swsh10tg-TG28\"],[\"Darkness\"]]",
+      "nameFingerprint": "[[\"Arven\",\"Bisharp\",\"Bisharp\",\"Computer Search\",\"Dark City\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Grimsley's Move\",\"Hau\",\"Kingambit\",\"Kingambit\",\"Kingambit\",\"Lady\",\"Pawniard\",\"Pawniard\",\"Pawniard\",\"Pawniard\",\"Piers\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Scrafty\",\"Scrafty\",\"Scraggy\",\"Scraggy\",\"Scraggy\"],[\"Darkness\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "sv1-132",
+        "bw3-76",
+        "sv1-134",
+        "sv1-132",
+        "bw3-76",
+        "sv1-134",
+        "sv1-132",
+        "sv1-134",
+        "sv1-132",
+        "sm35-50",
+        "sv4pt5-61",
+        "sm35-50",
+        "sv4pt5-61",
+        "sm6-109",
+        "base1-71",
+        "bw5-93",
+        "bw5-93",
+        "col1-86",
+        "col1-86",
+        "base1-76",
+        "base1-76",
+        "base1-96",
+        "base1-96",
+        "sm35-50",
+        "swsh10tg-TG28",
+        "sm11-193",
+        "sm35-61",
+        "bw5-92",
+        "me2-120",
+        "sv4pt5-235"
+      ],
+      "elapsedMs": 1844,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Metal/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Metal"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sv3-143",
+      "energy": [
+        "Metal"
+      ],
+      "profile": {
+        "pokemon": 10,
+        "trainer": 15,
+        "energy": 5,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 2.3,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "rsv10pt5-70"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ex13-95"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "col1-87"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sv3-143",
+          "quantity": 4,
+          "name": "Mawile",
+          "key": "Mawile",
+          "set": "sv3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "me55-101",
+          "quantity": 2,
+          "name": "Galarian Meowth",
+          "key": "Galarian Meowth",
+          "set": "me55",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh1-128",
+          "quantity": 2,
+          "name": "Galarian Perrserker",
+          "key": "Galarian Perrserker",
+          "set": "swsh1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "rsv10pt5-70",
+          "quantity": 2,
+          "name": "Durant",
+          "key": "Durant",
+          "set": "rsv10pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-170",
+          "quantity": 2,
+          "name": "Metal Saucer",
+          "key": "Metal Saucer",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex13-95",
+          "quantity": 1,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "ex13",
+          "kind": "energy"
+        },
+        {
+          "id": "col1-87",
+          "quantity": 2,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "col1",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "ex11-95",
+          "quantity": 2,
+          "name": "Holon Researcher",
+          "key": "Holon Researcher",
+          "set": "ex11",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm9-145",
+          "quantity": 1,
+          "name": "Jasmine",
+          "key": "Jasmine",
+          "set": "sm9",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh7-144",
+          "quantity": 2,
+          "name": "Crystal Cave",
+          "key": "Crystal Cave",
+          "set": "swsh7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm9-148",
+          "quantity": 1,
+          "name": "Metal Goggles",
+          "key": "Metal Goggles",
+          "set": "sm9",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm6-112",
+          "quantity": 1,
+          "name": "Metal Frying Pan",
+          "key": "Metal Frying Pan",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "me55-126",
+          "quantity": 1,
+          "name": "Poké Pad",
+          "key": "Poké Pad",
+          "set": "me55",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-181",
+          "quantity": 1,
+          "name": "Rotom Bike",
+          "key": "Rotom Bike",
+          "set": "swsh1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 5,
+      "fingerprint": "[[\"base1-71\",\"base1-91\",\"base1-96\",\"base1-96\",\"col1-87\",\"col1-87\",\"ex11-95\",\"ex11-95\",\"ex13-95\",\"me55-101\",\"me55-101\",\"me55-126\",\"rsv10pt5-70\",\"rsv10pt5-70\",\"sm6-109\",\"sm6-112\",\"sm7-148\",\"sm9-145\",\"sm9-148\",\"sv3-143\",\"sv3-143\",\"sv3-143\",\"sv3-143\",\"swsh1-128\",\"swsh1-128\",\"swsh1-170\",\"swsh1-170\",\"swsh1-181\",\"swsh7-144\",\"swsh7-144\"],[\"Metal\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Computer Search\",\"Crystal Cave\",\"Crystal Cave\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Durant\",\"Durant\",\"Galarian Meowth\",\"Galarian Meowth\",\"Galarian Perrserker\",\"Galarian Perrserker\",\"Holon Researcher\",\"Holon Researcher\",\"Jasmine\",\"Lady\",\"Mawile\",\"Mawile\",\"Mawile\",\"Mawile\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Frying Pan\",\"Metal Goggles\",\"Metal Saucer\",\"Metal Saucer\",\"Poké Pad\",\"Rotom Bike\",\"Tate & Liza\"],[\"Metal\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "sv3-143",
+        "sv3-143",
+        "sv3-143",
+        "sv3-143",
+        "me55-101",
+        "swsh1-128",
+        "me55-101",
+        "swsh1-128",
+        "rsv10pt5-70",
+        "rsv10pt5-70",
+        "sm6-109",
+        "base1-71",
+        "swsh1-170",
+        "swsh1-170",
+        "ex13-95",
+        "col1-87",
+        "col1-87",
+        "base1-96",
+        "base1-96",
+        "ex11-95",
+        "sm9-145",
+        "sm7-148",
+        "swsh7-144",
+        "ex11-95",
+        "sm9-148",
+        "swsh7-144",
+        "base1-91",
+        "sm6-112",
+        "me55-126",
+        "swsh1-181"
+      ],
+      "elapsedMs": 1559,
+      "inventoryPrints": 20001
+    },
+    {
+      "case": {
+        "id": "broad/Fairy/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Fairy"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sm8-132",
+      "energy": [
+        "Fairy"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 15,
+        "energy": 2,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 2.65,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sm8-138"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "smp-SM163"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sm2-21",
+          "quantity": 4,
+          "name": "Alolan Vulpix",
+          "key": "Alolan Vulpix",
+          "set": "sm2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm8-132",
+          "quantity": 3,
+          "name": "Alolan Ninetales-GX",
+          "key": "Alolan Ninetales-GX",
+          "set": "sm8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm1-90",
+          "quantity": 2,
+          "name": "Snubbull",
+          "key": "Snubbull",
+          "set": "sm1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm8-138",
+          "quantity": 2,
+          "name": "Granbull",
+          "key": "Granbull",
+          "set": "sm8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "smp-SM163",
+          "quantity": 2,
+          "name": "Mimikyu",
+          "key": "Mimikyu",
+          "set": "smp",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "hgss1-97",
+          "quantity": 1,
+          "name": "Pokémon Collector",
+          "key": "Pokémon Collector",
+          "set": "hgss1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-128",
+          "quantity": 1,
+          "name": "Professor Kukui",
+          "key": "Professor Kukui",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-123",
+          "quantity": 1,
+          "name": "Nest Ball",
+          "key": "Nest Ball",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-120",
+          "quantity": 1,
+          "name": "Hau",
+          "key": "Hau",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "rsv10pt5-164",
+          "quantity": 1,
+          "name": "Hilda",
+          "key": "Hilda",
+          "set": "rsv10pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-132",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base5-76",
+          "quantity": 1,
+          "name": "Imposter Oak’s Revenge",
+          "key": "Imposter Oak's Revenge",
+          "set": "base5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm2-129",
+          "quantity": 1,
+          "name": "Multi Switch",
+          "key": "Multi Switch",
+          "set": "sm2",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm3-128",
+          "quantity": 1,
+          "name": "Wishful Baton",
+          "key": "Wishful Baton",
+          "set": "sm3",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex6-101",
+          "quantity": 1,
+          "name": "Potion",
+          "key": "Potion",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "g1-62",
+          "quantity": 1,
+          "name": "Evosoda",
+          "key": "Evosoda",
+          "set": "g1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-185",
+          "quantity": 1,
+          "name": "Moomoo Milk",
+          "key": "Moomoo Milk",
+          "set": "sm8",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 4,
+      "fingerprint": "[[\"base5-76\",\"ex14-88\",\"ex14-88\",\"ex6-101\",\"g1-62\",\"hgss1-97\",\"rsv10pt5-164\",\"sm1-120\",\"sm1-123\",\"sm1-128\",\"sm1-132\",\"sm1-90\",\"sm1-90\",\"sm2-129\",\"sm2-21\",\"sm2-21\",\"sm2-21\",\"sm2-21\",\"sm3-128\",\"sm7-148\",\"sm8-132\",\"sm8-132\",\"sm8-132\",\"sm8-138\",\"sm8-138\",\"sm8-185\",\"smp-SM163\",\"smp-SM163\",\"swsh1-163\",\"swsh10-154\"],[\"Fairy\"]]",
+      "nameFingerprint": "[[\"Alolan Ninetales-GX\",\"Alolan Ninetales-GX\",\"Alolan Ninetales-GX\",\"Alolan Vulpix\",\"Alolan Vulpix\",\"Alolan Vulpix\",\"Alolan Vulpix\",\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Evolution Incense\",\"Evosoda\",\"Granbull\",\"Granbull\",\"Hau\",\"Hilda\",\"Imposter Oak's Revenge\",\"Mimikyu\",\"Mimikyu\",\"Moomoo Milk\",\"Multi Switch\",\"Nest Ball\",\"Pokémon Collector\",\"Potion\",\"Professor Kukui\",\"Snubbull\",\"Snubbull\",\"Switch\",\"Switch Cart\",\"Tate & Liza\",\"Wishful Baton\"],[\"Fairy\"]]",
+      "planWarnings": [],
+      "orderedCards": [
+        "sm2-21",
+        "sm8-132",
+        "sm2-21",
+        "sm8-132",
+        "sm2-21",
+        "sm8-132",
+        "sm2-21",
+        "sm1-90",
+        "sm8-138",
+        "sm1-90",
+        "sm8-138",
+        "smp-SM163",
+        "smp-SM163",
+        "ex14-88",
+        "ex14-88",
+        "hgss1-97",
+        "sm1-128",
+        "sm7-148",
+        "sm1-123",
+        "swsh1-163",
+        "sm1-120",
+        "rsv10pt5-164",
+        "sm1-132",
+        "base5-76",
+        "swsh10-154",
+        "sm2-129",
+        "sm3-128",
+        "ex6-101",
+        "g1-62",
+        "sm8-185"
+      ],
+      "elapsedMs": 1798,
+      "inventoryPrints": 20001
+    }
+  ],
+  "candidate": [
+    {
+      "case": {
+        "id": "broad/Grass/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Grass"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sv1-223",
+      "energy": [
+        "Grass"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 15,
+        "energy": 2,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 2,
+        "basic": 2,
+        "evolved": 1,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh10-16"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh7-6"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sv1-18",
+          "quantity": 4,
+          "name": "Tarountula",
+          "key": "Tarountula",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv1-223",
+          "quantity": 3,
+          "name": "Spidops ex",
+          "key": "Spidops ex",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw3-4",
+          "quantity": 2,
+          "name": "Petilil",
+          "key": "Petilil",
+          "set": "bw3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh10-16",
+          "quantity": 2,
+          "name": "Hisuian Lilligant",
+          "key": "Hisuian Lilligant",
+          "set": "swsh10",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh7-6",
+          "quantity": 2,
+          "name": "Tropius",
+          "key": "Tropius",
+          "set": "swsh7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-143",
+          "quantity": 2,
+          "name": "Gardenia's Vigor",
+          "key": "Gardenia's Vigor",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "sm8-187",
+          "quantity": 2,
+          "name": "Net Ball",
+          "key": "Net Ball",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-180",
+          "quantity": 1,
+          "name": "Life Forest ◇",
+          "key": "Life Forest ◇",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm5-124",
+          "quantity": 1,
+          "name": "Gardenia",
+          "key": "Gardenia",
+          "set": "sm5",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "g1-62",
+          "quantity": 1,
+          "name": "Evosoda",
+          "key": "Evosoda",
+          "set": "g1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv1-194",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "sv1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh7-163",
+          "quantity": 1,
+          "name": "Toy Catcher",
+          "key": "Toy Catcher",
+          "set": "swsh7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard2-124",
+          "quantity": 1,
+          "name": "Grass Cube 01",
+          "key": "Grass Cube 01",
+          "set": "ecard2",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 4,
+      "fingerprint": "[[\"base1-91\",\"bw3-4\",\"bw3-4\",\"ecard2-124\",\"ex14-88\",\"ex14-88\",\"g1-62\",\"sm5-124\",\"sm6-109\",\"sm8-180\",\"sm8-187\",\"sm8-187\",\"sv1-18\",\"sv1-18\",\"sv1-18\",\"sv1-18\",\"sv1-194\",\"sv1-223\",\"sv1-223\",\"sv1-223\",\"sv3-194\",\"swsh1-163\",\"swsh10-143\",\"swsh10-143\",\"swsh10-154\",\"swsh10-16\",\"swsh10-16\",\"swsh7-163\",\"swsh7-6\",\"swsh7-6\"],[\"Grass\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Evolution Incense\",\"Evosoda\",\"Gardenia\",\"Gardenia's Vigor\",\"Gardenia's Vigor\",\"Grass Cube 01\",\"Hisuian Lilligant\",\"Hisuian Lilligant\",\"Lady\",\"Life Forest ◇\",\"Net Ball\",\"Net Ball\",\"Petilil\",\"Petilil\",\"Ryme\",\"Spidops ex\",\"Spidops ex\",\"Spidops ex\",\"Switch\",\"Switch Cart\",\"Tarountula\",\"Tarountula\",\"Tarountula\",\"Tarountula\",\"Toy Catcher\",\"Tropius\",\"Tropius\"],[\"Grass\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Fire/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Fire"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "pgo-10",
+      "energy": [
+        "Fire"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 14,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 1,
+        "basic": 1,
+        "evolved": 1,
+        "earlySlots": 2,
+        "reliableEarlySlots": 2
+      },
+      "issues": [],
+      "flags": [],
+      "selected": [
+        {
+          "id": "swsh4-23",
+          "quantity": 4,
+          "name": "Charmander",
+          "key": "Charmander",
+          "set": "swsh4",
+          "kind": "pokemon"
+        },
+        {
+          "id": "base1-24",
+          "quantity": 2,
+          "name": "Charmeleon",
+          "key": "Charmeleon",
+          "set": "base1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "pgo-10",
+          "quantity": 2,
+          "name": "Charizard",
+          "key": "Charizard",
+          "set": "pgo",
+          "kind": "pokemon"
+        },
+        {
+          "id": "me2pt5-29",
+          "quantity": 3,
+          "name": "Tepig",
+          "key": "Tepig",
+          "set": "me2pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw1-17",
+          "quantity": 1,
+          "name": "Pignite",
+          "key": "Pignite",
+          "set": "bw1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "rsv10pt5-13",
+          "quantity": 1,
+          "name": "Emboar",
+          "key": "Emboar",
+          "set": "rsv10pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "me2-119",
+          "quantity": 2,
+          "name": "Firebreather",
+          "key": "Firebreather",
+          "set": "me2",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm10-189",
+          "quantity": 2,
+          "name": "Welder",
+          "key": "Welder",
+          "set": "sm10",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex11-104",
+          "quantity": 1,
+          "name": "Holon Energy FF",
+          "key": "Holon Energy FF",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "gym2-124",
+          "quantity": 1,
+          "name": "Fervor",
+          "key": "Fervor",
+          "set": "gym2",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2pt5-198",
+          "quantity": 1,
+          "name": "Poké Pad",
+          "key": "Poké Pad",
+          "set": "me2pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "pgo-65",
+          "quantity": 1,
+          "name": "Candela",
+          "key": "Candela",
+          "set": "pgo",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv4-167",
+          "quantity": 1,
+          "name": "Mela",
+          "key": "Mela",
+          "set": "sv4",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex3-85",
+          "quantity": 1,
+          "name": "High Pressure System",
+          "key": "High Pressure System",
+          "set": "ex3",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv10-165",
+          "quantity": 1,
+          "name": "Ethan's Adventure",
+          "key": "Ethan's Adventure",
+          "set": "sv10",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 0,
+      "fingerprint": "[[\"base1-24\",\"base1-24\",\"base1-76\",\"base1-76\",\"base1-91\",\"base1-96\",\"base1-96\",\"bw1-17\",\"ex11-104\",\"ex3-85\",\"gym2-124\",\"me2-119\",\"me2-119\",\"me2pt5-198\",\"me2pt5-29\",\"me2pt5-29\",\"me2pt5-29\",\"pgo-10\",\"pgo-10\",\"pgo-65\",\"rsv10pt5-13\",\"sm10-189\",\"sm10-189\",\"sm6-109\",\"sv10-165\",\"sv4-167\",\"swsh4-23\",\"swsh4-23\",\"swsh4-23\",\"swsh4-23\"],[\"Fire\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Candela\",\"Charizard\",\"Charizard\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Emboar\",\"Ethan's Adventure\",\"Fervor\",\"Firebreather\",\"Firebreather\",\"High Pressure System\",\"Holon Energy FF\",\"Lady\",\"Mela\",\"Pignite\",\"Poké Pad\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Tepig\",\"Tepig\",\"Tepig\",\"Welder\",\"Welder\"],[\"Fire\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Water/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Water"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sm9-25",
+      "energy": [
+        "Water"
+      ],
+      "profile": {
+        "pokemon": 14,
+        "trainer": 13,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 2,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "swsh3-39"
+        }
+      ],
+      "selected": [
+        {
+          "id": "pgo-15",
+          "quantity": 4,
+          "name": "Squirtle",
+          "key": "Squirtle",
+          "set": "pgo",
+          "kind": "pokemon"
+        },
+        {
+          "id": "base1-42",
+          "quantity": 2,
+          "name": "Wartortle",
+          "key": "Wartortle",
+          "set": "base1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm9-25",
+          "quantity": 3,
+          "name": "Blastoise",
+          "key": "Blastoise",
+          "set": "sm9",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex5-61",
+          "quantity": 3,
+          "name": "Feebas",
+          "key": "Feebas",
+          "set": "ex5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh3-39",
+          "quantity": 2,
+          "name": "Milotic",
+          "key": "Milotic",
+          "set": "swsh3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "SNAPFOUNJA-075",
+          "quantity": 1,
+          "name": "Water Lily",
+          "key": "Water Lily",
+          "set": "SNAPFOUNJA",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm2-119",
+          "quantity": 2,
+          "name": "Aqua Patch",
+          "key": "Aqua Patch",
+          "set": "sm2",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex11-106",
+          "quantity": 1,
+          "name": "Holon Energy WP",
+          "key": "Holon Energy WP",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "pgo-64",
+          "quantity": 2,
+          "name": "Blanche",
+          "key": "Blanche",
+          "set": "pgo",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-147",
+          "quantity": 1,
+          "name": "Irida",
+          "key": "Irida",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "SNAPFOUNJA-078",
+          "quantity": 1,
+          "name": "Founja Waterfall",
+          "key": "Founja Waterfall",
+          "set": "SNAPFOUNJA",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm6-104",
+          "quantity": 1,
+          "name": "Crasher Wake",
+          "key": "Crasher Wake",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 2,
+      "fingerprint": "[[\"SNAPFOUNJA-075\",\"SNAPFOUNJA-078\",\"base1-42\",\"base1-42\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-91\",\"ex11-106\",\"ex14-88\",\"ex14-88\",\"ex5-61\",\"ex5-61\",\"ex5-61\",\"pgo-15\",\"pgo-15\",\"pgo-15\",\"pgo-15\",\"pgo-64\",\"pgo-64\",\"sm2-119\",\"sm2-119\",\"sm6-104\",\"sm9-25\",\"sm9-25\",\"sm9-25\",\"sv3-194\",\"swsh10-147\",\"swsh3-39\",\"swsh3-39\"],[\"Water\"]]",
+      "nameFingerprint": "[[\"Aqua Patch\",\"Aqua Patch\",\"Bill\",\"Blanche\",\"Blanche\",\"Blastoise\",\"Blastoise\",\"Blastoise\",\"Computer Search\",\"Crasher Wake\",\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Feebas\",\"Feebas\",\"Feebas\",\"Founja Waterfall\",\"Holon Energy WP\",\"Irida\",\"Milotic\",\"Milotic\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Ryme\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Wartortle\",\"Wartortle\",\"Water Lily\"],[\"Water\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Lightning/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Lightning"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "me2pt5-276",
+      "energy": [
+        "Lightning"
+      ],
+      "profile": {
+        "pokemon": 10,
+        "trainer": 20,
+        "energy": 0,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 3,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv8-63"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sm11-69"
+        }
+      ],
+      "selected": [
+        {
+          "id": "me2pt5-276",
+          "quantity": 4,
+          "name": "Pikachu ex",
+          "key": "Pikachu ex",
+          "set": "me2pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv8-62",
+          "quantity": 2,
+          "name": "Blitzle",
+          "key": "Blitzle",
+          "set": "sv8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv8-63",
+          "quantity": 2,
+          "name": "Zebstrika",
+          "key": "Zebstrika",
+          "set": "sv8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm11-69",
+          "quantity": 2,
+          "name": "Tapu Koko",
+          "key": "Tapu Koko",
+          "set": "sm11",
+          "kind": "pokemon"
+        },
+        {
+          "id": "pgo-70",
+          "quantity": 2,
+          "name": "Spark",
+          "key": "Spark",
+          "set": "pgo",
+          "kind": "trainer"
+        },
+        {
+          "id": "SNAP99-cosmic-2",
+          "quantity": 2,
+          "name": "Pinsir Shadow",
+          "key": "Pinsir Shadow",
+          "set": "SNAP99",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv4pt5-79",
+          "quantity": 2,
+          "name": "Electric Generator",
+          "key": "Electric Generator",
+          "set": "sv4pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "hgss1-97",
+          "quantity": 1,
+          "name": "Pokémon Collector",
+          "key": "Pokémon Collector",
+          "set": "hgss1",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2pt5-258",
+          "quantity": 1,
+          "name": "Cheren",
+          "key": "Cheren",
+          "set": "me2pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm11-192",
+          "quantity": 1,
+          "name": "Coach Trainer",
+          "key": "Coach Trainer",
+          "set": "sm11",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2pt5-198",
+          "quantity": 1,
+          "name": "Poké Pad",
+          "key": "Poké Pad",
+          "set": "me2pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard2-127",
+          "quantity": 1,
+          "name": "Lightning Cube 01",
+          "key": "Lightning Cube 01",
+          "set": "ecard2",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "g1-59",
+          "quantity": 1,
+          "name": "Clemont",
+          "key": "Clemont",
+          "set": "g1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-172",
+          "quantity": 1,
+          "name": "Electropower",
+          "key": "Electropower",
+          "set": "sm8",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex6-101",
+          "quantity": 1,
+          "name": "Potion",
+          "key": "Potion",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "me6-126",
+          "quantity": 1,
+          "name": "Adventure Lantern",
+          "key": "Adventure Lantern",
+          "set": "me6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard3-131",
+          "quantity": 1,
+          "name": "Miracle Sphere γ",
+          "key": "Miracle Sphere γ",
+          "set": "ecard3",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-95",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "base1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 4,
+      "fingerprint": "[[\"SNAP99-cosmic-2\",\"SNAP99-cosmic-2\",\"base1-91\",\"base1-95\",\"ecard2-127\",\"ecard3-131\",\"ex6-101\",\"g1-59\",\"hgss1-97\",\"me2pt5-198\",\"me2pt5-258\",\"me2pt5-276\",\"me2pt5-276\",\"me2pt5-276\",\"me2pt5-276\",\"me6-126\",\"pgo-70\",\"pgo-70\",\"sm11-192\",\"sm11-69\",\"sm11-69\",\"sm8-172\",\"sv4pt5-79\",\"sv4pt5-79\",\"sv8-62\",\"sv8-62\",\"sv8-63\",\"sv8-63\",\"swsh1-163\",\"swsh10-154\"],[\"Lightning\"]]",
+      "nameFingerprint": "[[\"Adventure Lantern\",\"Bill\",\"Blitzle\",\"Blitzle\",\"Cheren\",\"Clemont\",\"Coach Trainer\",\"Electric Generator\",\"Electric Generator\",\"Electropower\",\"Evolution Incense\",\"Lightning Cube 01\",\"Miracle Sphere γ\",\"Pikachu ex\",\"Pikachu ex\",\"Pikachu ex\",\"Pikachu ex\",\"Pinsir Shadow\",\"Pinsir Shadow\",\"Poké Pad\",\"Pokémon Collector\",\"Potion\",\"Spark\",\"Spark\",\"Switch\",\"Switch Cart\",\"Tapu Koko\",\"Tapu Koko\",\"Zebstrika\",\"Zebstrika\"],[\"Lightning\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Psychic/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Psychic"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "swshp-SWSH132",
+      "energy": [
+        "Psychic"
+      ],
+      "profile": {
+        "pokemon": 14,
+        "trainer": 13,
+        "energy": 3,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 2,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 4,
+        "reliableEarlySlots": 4
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv7-69"
+        }
+      ],
+      "selected": [
+        {
+          "id": "swsh2-89",
+          "quantity": 4,
+          "name": "Dreepy",
+          "key": "Dreepy",
+          "set": "swsh2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh2-90",
+          "quantity": 2,
+          "name": "Drakloak",
+          "key": "Drakloak",
+          "set": "swsh2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swshp-SWSH132",
+          "quantity": 3,
+          "name": "Dragapult",
+          "key": "Dragapult",
+          "set": "swshp",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv7-68",
+          "quantity": 3,
+          "name": "Flittle",
+          "key": "Flittle",
+          "set": "sv7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv7-69",
+          "quantity": 2,
+          "name": "Espathra",
+          "key": "Espathra",
+          "set": "sv7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex11-106",
+          "quantity": 1,
+          "name": "Holon Energy WP",
+          "key": "Holon Energy WP",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "swsh6-140",
+          "quantity": 2,
+          "name": "Fog Crystal",
+          "key": "Fog Crystal",
+          "set": "swsh6",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex16-79",
+          "quantity": 2,
+          "name": "Phoebe's Stadium",
+          "key": "Phoebe's Stadium",
+          "set": "ex16",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh35-66",
+          "quantity": 2,
+          "name": "Suspicious Food Tin",
+          "key": "Suspicious Food Tin",
+          "set": "swsh35",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-128",
+          "quantity": 1,
+          "name": "Professor Kukui",
+          "key": "Professor Kukui",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "rsv10pt5-164",
+          "quantity": 1,
+          "name": "Hilda",
+          "key": "Hilda",
+          "set": "rsv10pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swshp-SWSH120",
+          "quantity": 1,
+          "name": "Marnie",
+          "key": "Marnie",
+          "set": "swshp",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 2,
+      "fingerprint": "[[\"base1-76\",\"base1-76\",\"ex11-106\",\"ex14-88\",\"ex14-88\",\"ex16-79\",\"ex16-79\",\"rsv10pt5-164\",\"sm1-128\",\"sv3-194\",\"sv7-68\",\"sv7-68\",\"sv7-68\",\"sv7-69\",\"sv7-69\",\"swsh1-163\",\"swsh2-89\",\"swsh2-89\",\"swsh2-89\",\"swsh2-89\",\"swsh2-90\",\"swsh2-90\",\"swsh35-66\",\"swsh35-66\",\"swsh6-140\",\"swsh6-140\",\"swshp-SWSH120\",\"swshp-SWSH132\",\"swshp-SWSH132\",\"swshp-SWSH132\"],[\"Psychic\"]]",
+      "nameFingerprint": "[[\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Dragapult\",\"Dragapult\",\"Dragapult\",\"Drakloak\",\"Drakloak\",\"Dreepy\",\"Dreepy\",\"Dreepy\",\"Dreepy\",\"Espathra\",\"Espathra\",\"Evolution Incense\",\"Flittle\",\"Flittle\",\"Flittle\",\"Fog Crystal\",\"Fog Crystal\",\"Hilda\",\"Holon Energy WP\",\"Marnie\",\"Phoebe's Stadium\",\"Phoebe's Stadium\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Professor Kukui\",\"Ryme\",\"Suspicious Food Tin\",\"Suspicious Food Tin\"],[\"Psychic\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Fighting/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Fighting"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "dp6-126",
+      "energy": [
+        "Fighting"
+      ],
+      "profile": {
+        "pokemon": 12,
+        "trainer": 15,
+        "energy": 3,
+        "basicPokemon": 10
+      },
+      "opening": {
+        "basicSlots": 10,
+        "naturalTwoBasicChance": 0.771529619805482
+      },
+      "setup": {
+        "draw": 2.3,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv2-113"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv7-86"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "xy10-115"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "sm10-179"
+        }
+      ],
+      "selected": [
+        {
+          "id": "dp6-126",
+          "quantity": 4,
+          "name": "Tyrogue",
+          "key": "Tyrogue",
+          "set": "dp6",
+          "kind": "pokemon"
+        },
+        {
+          "id": "dp6-100",
+          "quantity": 2,
+          "name": "Hitmonlee",
+          "key": "Hitmonlee",
+          "set": "dp6",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh8-142",
+          "quantity": 2,
+          "name": "Makuhita",
+          "key": "Makuhita",
+          "set": "swsh8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv2-113",
+          "quantity": 2,
+          "name": "Hariyama",
+          "key": "Hariyama",
+          "set": "sv2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv7-86",
+          "quantity": 2,
+          "name": "Diancie",
+          "key": "Diancie",
+          "set": "sv7",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex11-104",
+          "quantity": 1,
+          "name": "Holon Energy FF",
+          "key": "Holon Energy FF",
+          "set": "ex11",
+          "kind": "energy"
+        },
+        {
+          "id": "xy10-115",
+          "quantity": 2,
+          "name": "Strong Energy",
+          "key": "Strong Energy",
+          "set": "xy10",
+          "kind": "energy"
+        },
+        {
+          "id": "me1-116",
+          "quantity": 2,
+          "name": "Fighting Gong",
+          "key": "Fighting Gong",
+          "set": "me1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv3-194",
+          "quantity": 1,
+          "name": "Ryme",
+          "key": "Ryme",
+          "set": "sv3",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm10-179",
+          "quantity": 2,
+          "name": "Martial Arts Dojo",
+          "key": "Martial Arts Dojo",
+          "set": "sm10",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh8-240",
+          "quantity": 1,
+          "name": "Shauna",
+          "key": "Shauna",
+          "set": "swsh8",
+          "kind": "trainer"
+        },
+        {
+          "id": "dp6-131",
+          "quantity": 1,
+          "name": "Cynthia's Feelings",
+          "key": "Cynthia's Feelings",
+          "set": "dp6",
+          "kind": "trainer"
+        },
+        {
+          "id": "rsv10pt5-164",
+          "quantity": 1,
+          "name": "Hilda",
+          "key": "Hilda",
+          "set": "rsv10pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-145",
+          "quantity": 1,
+          "name": "Gutsy Pickaxe",
+          "key": "Gutsy Pickaxe",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "dp6-133",
+          "quantity": 1,
+          "name": "Poké Radar",
+          "key": "Poké Radar",
+          "set": "dp6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-95",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh7-163",
+          "quantity": 1,
+          "name": "Toy Catcher",
+          "key": "Toy Catcher",
+          "set": "swsh7",
+          "kind": "trainer"
+        },
+        {
+          "id": "ecard2-121",
+          "quantity": 1,
+          "name": "Fighting Cube 01",
+          "key": "Fighting Cube 01",
+          "set": "ecard2",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 8,
+      "fingerprint": "[[\"base1-95\",\"dp6-100\",\"dp6-100\",\"dp6-126\",\"dp6-126\",\"dp6-126\",\"dp6-126\",\"dp6-131\",\"dp6-133\",\"ecard2-121\",\"ex11-104\",\"me1-116\",\"me1-116\",\"rsv10pt5-164\",\"sm10-179\",\"sm10-179\",\"sm7-148\",\"sv2-113\",\"sv2-113\",\"sv3-194\",\"sv7-86\",\"sv7-86\",\"swsh1-163\",\"swsh10-145\",\"swsh7-163\",\"swsh8-142\",\"swsh8-142\",\"swsh8-240\",\"xy10-115\",\"xy10-115\"],[\"Fighting\"]]",
+      "nameFingerprint": "[[\"Cynthia's Feelings\",\"Diancie\",\"Diancie\",\"Evolution Incense\",\"Fighting Cube 01\",\"Fighting Gong\",\"Fighting Gong\",\"Gutsy Pickaxe\",\"Hariyama\",\"Hariyama\",\"Hilda\",\"Hitmonlee\",\"Hitmonlee\",\"Holon Energy FF\",\"Makuhita\",\"Makuhita\",\"Martial Arts Dojo\",\"Martial Arts Dojo\",\"Poké Radar\",\"Ryme\",\"Shauna\",\"Strong Energy\",\"Strong Energy\",\"Switch\",\"Tate & Liza\",\"Toy Catcher\",\"Tyrogue\",\"Tyrogue\",\"Tyrogue\",\"Tyrogue\"],[\"Fighting\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Darkness/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Darkness"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sv1-134",
+      "energy": [
+        "Darkness"
+      ],
+      "profile": {
+        "pokemon": 14,
+        "trainer": 12,
+        "energy": 4,
+        "basicPokemon": 7
+      },
+      "opening": {
+        "basicSlots": 7,
+        "naturalTwoBasicChance": 0.532475685234306
+      },
+      "setup": {
+        "draw": 1,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 3,
+        "reliableEarlySlots": 3
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sv4pt5-61"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "col1-86"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "bw5-92"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "me2-120"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sv1-132",
+          "quantity": 4,
+          "name": "Pawniard",
+          "key": "Pawniard",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "bw3-76",
+          "quantity": 2,
+          "name": "Bisharp",
+          "key": "Bisharp",
+          "set": "bw3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv1-134",
+          "quantity": 3,
+          "name": "Kingambit",
+          "key": "Kingambit",
+          "set": "sv1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm35-50",
+          "quantity": 3,
+          "name": "Scraggy",
+          "key": "Scraggy",
+          "set": "sm35",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sv4pt5-61",
+          "quantity": 2,
+          "name": "Scrafty",
+          "key": "Scrafty",
+          "set": "sv4pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw5-93",
+          "quantity": 2,
+          "name": "Dark Patch",
+          "key": "Dark Patch",
+          "set": "bw5",
+          "kind": "trainer"
+        },
+        {
+          "id": "col1-86",
+          "quantity": 2,
+          "name": "Darkness Energy",
+          "key": "Darkness Energy",
+          "set": "col1",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-76",
+          "quantity": 2,
+          "name": "Pokémon Breeder",
+          "key": "Pokémon Breeder",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "swsh10tg-TG28",
+          "quantity": 1,
+          "name": "Piers",
+          "key": "Piers",
+          "set": "swsh10tg",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm11-193",
+          "quantity": 1,
+          "name": "Dark City",
+          "key": "Dark City",
+          "set": "sm11",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm35-61",
+          "quantity": 1,
+          "name": "Hau",
+          "key": "Hau",
+          "set": "sm35",
+          "kind": "trainer"
+        },
+        {
+          "id": "bw5-92",
+          "quantity": 1,
+          "name": "Dark Claw",
+          "key": "Dark Claw",
+          "set": "bw5",
+          "kind": "trainer"
+        },
+        {
+          "id": "me2-120",
+          "quantity": 1,
+          "name": "Grimsley's Move",
+          "key": "Grimsley's Move",
+          "set": "me2",
+          "kind": "trainer"
+        },
+        {
+          "id": "sv4pt5-235",
+          "quantity": 1,
+          "name": "Arven",
+          "key": "Arven",
+          "set": "sv4pt5",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 6,
+      "fingerprint": "[[\"base1-71\",\"base1-76\",\"base1-76\",\"base1-96\",\"base1-96\",\"bw3-76\",\"bw3-76\",\"bw5-92\",\"bw5-93\",\"bw5-93\",\"col1-86\",\"col1-86\",\"me2-120\",\"sm11-193\",\"sm35-50\",\"sm35-50\",\"sm35-50\",\"sm35-61\",\"sm6-109\",\"sv1-132\",\"sv1-132\",\"sv1-132\",\"sv1-132\",\"sv1-134\",\"sv1-134\",\"sv1-134\",\"sv4pt5-235\",\"sv4pt5-61\",\"sv4pt5-61\",\"swsh10tg-TG28\"],[\"Darkness\"]]",
+      "nameFingerprint": "[[\"Arven\",\"Bisharp\",\"Bisharp\",\"Computer Search\",\"Dark City\",\"Dark Claw\",\"Dark Patch\",\"Dark Patch\",\"Darkness Energy\",\"Darkness Energy\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Grimsley's Move\",\"Hau\",\"Kingambit\",\"Kingambit\",\"Kingambit\",\"Lady\",\"Pawniard\",\"Pawniard\",\"Pawniard\",\"Pawniard\",\"Piers\",\"Pokémon Breeder\",\"Pokémon Breeder\",\"Scrafty\",\"Scrafty\",\"Scraggy\",\"Scraggy\",\"Scraggy\"],[\"Darkness\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Metal/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Metal"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sv3-143",
+      "energy": [
+        "Metal"
+      ],
+      "profile": {
+        "pokemon": 10,
+        "trainer": 15,
+        "energy": 5,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 2.3,
+        "basic": 1.65,
+        "evolved": 1.65,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "rsv10pt5-70"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "ex13-95"
+        },
+        {
+          "code": "unclassified",
+          "detail": "No verified selection relationship recorded yet; review this card.",
+          "cardId": "col1-87"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sv3-143",
+          "quantity": 4,
+          "name": "Mawile",
+          "key": "Mawile",
+          "set": "sv3",
+          "kind": "pokemon"
+        },
+        {
+          "id": "me55-101",
+          "quantity": 2,
+          "name": "Galarian Meowth",
+          "key": "Galarian Meowth",
+          "set": "me55",
+          "kind": "pokemon"
+        },
+        {
+          "id": "swsh1-128",
+          "quantity": 2,
+          "name": "Galarian Perrserker",
+          "key": "Galarian Perrserker",
+          "set": "swsh1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "rsv10pt5-70",
+          "quantity": 2,
+          "name": "Durant",
+          "key": "Durant",
+          "set": "rsv10pt5",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm6-109",
+          "quantity": 1,
+          "name": "Lady",
+          "key": "Lady",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-71",
+          "quantity": 1,
+          "name": "Computer Search",
+          "key": "Computer Search",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-170",
+          "quantity": 2,
+          "name": "Metal Saucer",
+          "key": "Metal Saucer",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex13-95",
+          "quantity": 1,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "ex13",
+          "kind": "energy"
+        },
+        {
+          "id": "col1-87",
+          "quantity": 2,
+          "name": "Metal Energy",
+          "key": "Metal Energy",
+          "set": "col1",
+          "kind": "energy"
+        },
+        {
+          "id": "base1-96",
+          "quantity": 2,
+          "name": "Double Colorless Energy",
+          "key": "Double Colorless Energy",
+          "set": "base1",
+          "kind": "energy"
+        },
+        {
+          "id": "ex11-95",
+          "quantity": 2,
+          "name": "Holon Researcher",
+          "key": "Holon Researcher",
+          "set": "ex11",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm9-145",
+          "quantity": 1,
+          "name": "Jasmine",
+          "key": "Jasmine",
+          "set": "sm9",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh7-144",
+          "quantity": 2,
+          "name": "Crystal Cave",
+          "key": "Crystal Cave",
+          "set": "swsh7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm9-148",
+          "quantity": 1,
+          "name": "Metal Goggles",
+          "key": "Metal Goggles",
+          "set": "sm9",
+          "kind": "trainer"
+        },
+        {
+          "id": "base1-91",
+          "quantity": 1,
+          "name": "Bill",
+          "key": "Bill",
+          "set": "base1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm6-112",
+          "quantity": 1,
+          "name": "Metal Frying Pan",
+          "key": "Metal Frying Pan",
+          "set": "sm6",
+          "kind": "trainer"
+        },
+        {
+          "id": "me55-126",
+          "quantity": 1,
+          "name": "Poké Pad",
+          "key": "Poké Pad",
+          "set": "me55",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-181",
+          "quantity": 1,
+          "name": "Rotom Bike",
+          "key": "Rotom Bike",
+          "set": "swsh1",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 5,
+      "fingerprint": "[[\"base1-71\",\"base1-91\",\"base1-96\",\"base1-96\",\"col1-87\",\"col1-87\",\"ex11-95\",\"ex11-95\",\"ex13-95\",\"me55-101\",\"me55-101\",\"me55-126\",\"rsv10pt5-70\",\"rsv10pt5-70\",\"sm6-109\",\"sm6-112\",\"sm7-148\",\"sm9-145\",\"sm9-148\",\"sv3-143\",\"sv3-143\",\"sv3-143\",\"sv3-143\",\"swsh1-128\",\"swsh1-128\",\"swsh1-170\",\"swsh1-170\",\"swsh1-181\",\"swsh7-144\",\"swsh7-144\"],[\"Metal\"]]",
+      "nameFingerprint": "[[\"Bill\",\"Computer Search\",\"Crystal Cave\",\"Crystal Cave\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Durant\",\"Durant\",\"Galarian Meowth\",\"Galarian Meowth\",\"Galarian Perrserker\",\"Galarian Perrserker\",\"Holon Researcher\",\"Holon Researcher\",\"Jasmine\",\"Lady\",\"Mawile\",\"Mawile\",\"Mawile\",\"Mawile\",\"Metal Energy\",\"Metal Energy\",\"Metal Energy\",\"Metal Frying Pan\",\"Metal Goggles\",\"Metal Saucer\",\"Metal Saucer\",\"Poké Pad\",\"Rotom Bike\",\"Tate & Liza\"],[\"Metal\"]]"
+    },
+    {
+      "case": {
+        "id": "broad/Fairy/competitive/41731",
+        "mode": "player",
+        "scope": "all",
+        "theme": "any",
+        "types": [
+          "Fairy"
+        ],
+        "style": "competitive",
+        "seed": 41731
+      },
+      "generated": true,
+      "anchorId": "sm8-132",
+      "energy": [
+        "Fairy"
+      ],
+      "profile": {
+        "pokemon": 13,
+        "trainer": 15,
+        "energy": 2,
+        "basicPokemon": 8
+      },
+      "opening": {
+        "basicSlots": 8,
+        "naturalTwoBasicChance": 0.6230238726790451
+      },
+      "setup": {
+        "draw": 2.65,
+        "basic": 2,
+        "evolved": 2,
+        "earlySlots": 5,
+        "reliableEarlySlots": 5
+      },
+      "issues": [],
+      "flags": [
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "sm8-138"
+        },
+        {
+          "code": "compatible-attacker",
+          "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+          "cardId": "smp-SM163"
+        }
+      ],
+      "selected": [
+        {
+          "id": "sm2-21",
+          "quantity": 4,
+          "name": "Alolan Vulpix",
+          "key": "Alolan Vulpix",
+          "set": "sm2",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm8-132",
+          "quantity": 3,
+          "name": "Alolan Ninetales-GX",
+          "key": "Alolan Ninetales-GX",
+          "set": "sm8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm1-90",
+          "quantity": 2,
+          "name": "Snubbull",
+          "key": "Snubbull",
+          "set": "sm1",
+          "kind": "pokemon"
+        },
+        {
+          "id": "sm8-138",
+          "quantity": 2,
+          "name": "Granbull",
+          "key": "Granbull",
+          "set": "sm8",
+          "kind": "pokemon"
+        },
+        {
+          "id": "smp-SM163",
+          "quantity": 2,
+          "name": "Mimikyu",
+          "key": "Mimikyu",
+          "set": "smp",
+          "kind": "pokemon"
+        },
+        {
+          "id": "ex14-88",
+          "quantity": 2,
+          "name": "Double Rainbow Energy",
+          "key": "Double Rainbow Energy",
+          "set": "ex14",
+          "kind": "energy"
+        },
+        {
+          "id": "hgss1-97",
+          "quantity": 1,
+          "name": "Pokémon Collector",
+          "key": "Pokémon Collector",
+          "set": "hgss1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-128",
+          "quantity": 1,
+          "name": "Professor Kukui",
+          "key": "Professor Kukui",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm7-148",
+          "quantity": 1,
+          "name": "Tate & Liza",
+          "key": "Tate & Liza",
+          "set": "sm7",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-123",
+          "quantity": 1,
+          "name": "Nest Ball",
+          "key": "Nest Ball",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh1-163",
+          "quantity": 1,
+          "name": "Evolution Incense",
+          "key": "Evolution Incense",
+          "set": "swsh1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-120",
+          "quantity": 1,
+          "name": "Hau",
+          "key": "Hau",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "rsv10pt5-164",
+          "quantity": 1,
+          "name": "Hilda",
+          "key": "Hilda",
+          "set": "rsv10pt5",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm1-132",
+          "quantity": 1,
+          "name": "Switch",
+          "key": "Switch",
+          "set": "sm1",
+          "kind": "trainer"
+        },
+        {
+          "id": "base5-76",
+          "quantity": 1,
+          "name": "Imposter Oak’s Revenge",
+          "key": "Imposter Oak's Revenge",
+          "set": "base5",
+          "kind": "trainer"
+        },
+        {
+          "id": "swsh10-154",
+          "quantity": 1,
+          "name": "Switch Cart",
+          "key": "Switch Cart",
+          "set": "swsh10",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm2-129",
+          "quantity": 1,
+          "name": "Multi Switch",
+          "key": "Multi Switch",
+          "set": "sm2",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm3-128",
+          "quantity": 1,
+          "name": "Wishful Baton",
+          "key": "Wishful Baton",
+          "set": "sm3",
+          "kind": "trainer"
+        },
+        {
+          "id": "ex6-101",
+          "quantity": 1,
+          "name": "Potion",
+          "key": "Potion",
+          "set": "ex6",
+          "kind": "trainer"
+        },
+        {
+          "id": "g1-62",
+          "quantity": 1,
+          "name": "Evosoda",
+          "key": "Evosoda",
+          "set": "g1",
+          "kind": "trainer"
+        },
+        {
+          "id": "sm8-185",
+          "quantity": 1,
+          "name": "Moomoo Milk",
+          "key": "Moomoo Milk",
+          "set": "sm8",
+          "kind": "trainer"
+        }
+      ],
+      "reviewSlots": 4,
+      "fingerprint": "[[\"base5-76\",\"ex14-88\",\"ex14-88\",\"ex6-101\",\"g1-62\",\"hgss1-97\",\"rsv10pt5-164\",\"sm1-120\",\"sm1-123\",\"sm1-128\",\"sm1-132\",\"sm1-90\",\"sm1-90\",\"sm2-129\",\"sm2-21\",\"sm2-21\",\"sm2-21\",\"sm2-21\",\"sm3-128\",\"sm7-148\",\"sm8-132\",\"sm8-132\",\"sm8-132\",\"sm8-138\",\"sm8-138\",\"sm8-185\",\"smp-SM163\",\"smp-SM163\",\"swsh1-163\",\"swsh10-154\"],[\"Fairy\"]]",
+      "nameFingerprint": "[[\"Alolan Ninetales-GX\",\"Alolan Ninetales-GX\",\"Alolan Ninetales-GX\",\"Alolan Vulpix\",\"Alolan Vulpix\",\"Alolan Vulpix\",\"Alolan Vulpix\",\"Double Rainbow Energy\",\"Double Rainbow Energy\",\"Evolution Incense\",\"Evosoda\",\"Granbull\",\"Granbull\",\"Hau\",\"Hilda\",\"Imposter Oak's Revenge\",\"Mimikyu\",\"Mimikyu\",\"Moomoo Milk\",\"Multi Switch\",\"Nest Ball\",\"Pokémon Collector\",\"Potion\",\"Professor Kukui\",\"Snubbull\",\"Snubbull\",\"Switch\",\"Switch Cart\",\"Tate & Liza\",\"Wishful Baton\"],[\"Fairy\"]]"
+    }
+  ],
+  "schema": 1,
+  "scope": "Matched static composition audit; not battle strength or comprehensive dependency certification",
+  "baselineVersion": "1214el",
+  "candidateVersion": "1214em",
+  "hashes": {
+    "source/app/src/main/assets/tcg-deck-synergy.js": {
+      "before": "79b531ba74b6f701185f90980739983c7d33770d648cb09c7329b21d7d6396e2",
+      "after": "b783722a8cbefb3c5f82da3d75efee811f6f250c8b20cf4e8d25e3be5fc28fd0"
+    },
+    "source/app/src/main/assets/tcg-classic-deck-builder.js": {
+      "before": "9267490c44ff8c0b17bbc388ff1772cba218f015111bf5b349f15c26599341b7",
+      "after": "003676d4eaf608cbc91553250d4fe613a6c6286d126d381722c60d9c9655f37d"
+    }
+  },
+  "checks": {
+    "focusedAndCompatibility": 30,
+    "releaseContracts": 30,
+    "copyGeneratorParity": true,
+    "gradleSource": true
+  },
+  "limitations": [
+    "One seed per type; existing audit is not full semantic certification.",
+    "Unmodelled Special Energy providers remain possible rather than certified.",
+    "No full regression suite, APK, device or battle strength testing."
+  ]
+}

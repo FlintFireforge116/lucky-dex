@@ -504,9 +504,31 @@
    'sv6-159':['sv6OgreMask','ogreExchange','board-exchange'],
    'sv8pt5-118':['sv6OgreMask','ogreExchange','board-exchange']
  });
+ // Exact legacy Technical Machine attachment contracts from core.toolTargetLegal.
+ // Automatic construction requires a plausible printed attack payment route;
+ // this is not a battle legality restriction (opponent effects can change it).
+ const legacyMachineTargets=Object.freeze({
+  'ecard2-119':['Darkness'],'ecard2-121':['Fighting'],'ecard2-122':['Fire'],'ecard2-124':['Grass'],
+  'ecard2-127':['Lightning'],'ecard2-129':['Metal'],'ecard2-132':['Psychic'],'ecard2-140':['Water'],
+  'ecard3-129':['Fire','Lightning','Fighting'],'ecard3-130':['Fire','Water','Psychic'],'ecard3-131':['Grass','Water','Lightning']
+ });
+ function legacyMachinePlan(card,ctx){
+  const types=legacyMachineTargets[card?.id];if(!types||!card.technicalMachine)return null;
+  const sphere=card.id.startsWith('ecard3-'),crystal=p=>['ecard3-35','ecard3-H32'].includes(p.id);
+  const recipients=ctx.pokemon.filter(p=>(!sphere||['Stage 1','Stage 2'].includes(p.stage))&&(crystal(p)||p.types?.some(t=>types.includes(t))));
+  const required=[...new Set(metadata(card).attackCosts.flatMap(a=>Object.keys(a.units)).filter(t=>t!=='Colorless'))];
+  const direct=required.every(t=>ctx.energy.has(t)||(ctx.physicalBasicEnergy||[]).some(e=>e.subtype===t||e.energyType===t));
+  // Do not discard a potentially payable machine when a physical Special
+  // Energy has an unmodelled provider. Only rule out known fixed providers.
+  const fixedNames=new Set(['Holon Energy FF','Holon Energy GL','Holon Energy WP','Strong Energy','Double Colorless Energy','Triple Acceleration Energy','Twin Energy','Darkness Energy','Metal Energy']);
+  const alternate=required.every(t=>ctx.energy.has(t)||(ctx.physicalBasicEnergy||[]).some(e=>e.subtype===t||e.energyType===t)||(ctx.selectedEnergy||[]).some(e=>e.specialEnergy&&specialEnergyRecipientMet(e,recipients)&&(Number(e.effect?.provides?.[t])>0||!fixedNames.has(e.name))));
+  return {recipientIds:[...new Set(recipients.map(p=>p.id))],required,direct,possible:recipients.length>0&&(direct||alternate)};
+ }
  function trainerTargetRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect;if(!e)return null;
+  if(legacyMachineTargets[card.id]&&card.technicalMachine)return {legacyMachine:true,roles:['attack-support'],source:'legacy-machine'};
+  if(card.id==='gym2-124'&&e.type==='gymRule'&&e.rule==='challenge:fervor')return {fervor:true,roles:['energy'],source:e.rule};
   const partnership=partnerships[card.id];
   if(partnership&&e.type==='sm7Rule'&&e.rule===partnership[0])return {partnership:partnership[1],roles:[partnership[2]],source:e.rule};
   const pick=selectionRoutes(card).find(r=>r.mode==='topPick');
@@ -596,6 +618,8 @@
  }
  function targetRequirementMet(req,ctx,card){
   const mons=ctx.pokemon;
+  if(req.legacyMachine)return !!legacyMachinePlan(card,ctx)?.possible;
+  if(req.fervor)return ctx.energy.has('Fire')||(ctx.physicalBasicEnergy||[]).some(e=>e.subtype==='Fire'||e.energyType==='Fire');
   if(req.partnership){
    switch(req.partnership){
     case 'memory':return mons.some(p=>p.name==='Silvally-GX');
@@ -800,7 +824,7 @@
   const selection=selectionRoutes(card);
   if(selection.length){roles.add('selection');if(selection.some(r=>r.mode==='deckSearch'))roles.delete('search');}
   const targetRequirement=trainerTargetRequirement(card);
-  if(targetRequirement){roles.clear();energyTypes.clear();stages.clear();for(const role of targetRequirement.roles)roles.add(role);}
+  if(targetRequirement&&!targetRequirement.legacyMachine&&!targetRequirement.fervor){roles.clear();energyTypes.clear();stages.clear();for(const role of targetRequirement.roles)roles.add(role);}
   const owner=ownerRequirement(card);
   if(owner){roles.clear();energyTypes.clear();stages.clear();for(const role of owner.roles)roles.add(role);}
   const modifiers=modifierRoutes(card),tradeoffs=tradeoffRoutes(card),preservation=preservationRoutes(card);
@@ -1055,7 +1079,7 @@
   // types and evolution stages absent from the target deck. This is separate
   // from their generic usefulness and does not force a matching type in the
   // Energy Zone when the card explicitly affects a Pokémon type.
-  if(p.energyTypes.length&&!p.energyTypes.some(t=>ctx.types.has(t)))return -Infinity;
+  if(!p.trainerTargetRequirement?.legacyMachine&&p.energyTypes.length&&!p.energyTypes.some(t=>ctx.types.has(t)))return -Infinity;
   if(p.stages.length&&!p.stages.some(s=>ctx.stages.has(s)))return -Infinity;
   // Conditional payoff without any source is usually dead. A Sleep-themed deck
   // can take a Sleep enabler even before its other attackers have been chosen.
@@ -1497,5 +1521,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':(theme==='attack-copy'?'Attack copying':theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,conditionalEnergyRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,legacyMachinePlan,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,conditionalEnergyRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });

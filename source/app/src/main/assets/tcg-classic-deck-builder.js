@@ -779,7 +779,12 @@ function selectionReport(result,options={}){
    if(entry.retainedQuantity)reason(c.id,'retained',entry.retainedQuantity+' copy/copies matched the existing draft; not necessarily newly chosen.');
    if(c.kind==='trainer'&&!isEvolutionFossil(c)){
      if(synergy.trainerScore(c,ctx)===-Infinity)reason(c.id,'unsupported','Shared final-deck scoring rejects this Trainer; review its requirements.');
-     else if(m.roles.length)reason(c.id,'trainer-role','Recognised Trainer roles: '+m.roles.join(', ')+'. Potential support, not an activation guarantee.');
+     else {
+       const machine=synergy.legacyMachinePlan(c,ctx);
+       if(machine?.possible)reason(c.id,'technical-machine','Compatible holder and '+(machine.direct?'direct':'potential Special')+' Energy route for '+(c.attacks||[]).map(a=>a.name).join(' / ')+'. Attack readiness is not guaranteed.',machine.recipientIds);
+       if(m.trainerTargetRequirement?.fervor)reason(c.id,'energy-supply','Fire Energy from the physical deck or Classic Energy supply; discards other revealed cards.');
+       if(m.roles.length)reason(c.id,'trainer-role','Recognised Trainer roles: '+m.roles.join(', ')+'. Potential support, not an activation guarantee.');
+     }
    }
    if(c.specialEnergy){const recipients=selected.filter(p=>p.kind==='pokemon'&&synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&Number.isFinite(synergy.generalSpecialEnergyScore(c,p)));if(recipients.length)reason(c.id,'special-energy-payoff','Compatible physical Special Energy for an audited payoff.',recipients.map(p=>p.id));}
    if(c.specialEnergy){
