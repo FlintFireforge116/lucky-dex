@@ -1219,3 +1219,42 @@ html.android-native-inset body.tcgp-battle-live .tcgp-live-arena:not(.format-cla
 .tcgp-cup-round{display:grid;place-items:center;width:25px;height:25px;background:#253850;border-radius:8px;color:#e3efff;font-weight:800;font-size:12px}.tcgp-cup-roster strong,.tcgp-cup-roster small{display:block;overflow-wrap:anywhere}.tcgp-cup-roster strong{font-size:13px}.tcgp-cup-roster small{font-size:11px;color:#aab9cc;margin-top:2px}.tcgp-cup-verified{color:#8be5ac;font-weight:800;text-align:center}
 @media(max-width:340px){.tcgp-cup-progress button{flex-direction:column;gap:2px}.tcgp-hub .tcgp-cup-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tcgp-cup-rules{list-style:disc;padding-left:19px;margin:5px 0;color:#c3d2e4;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+
+/* 1214fo — readable live turn lane, shared by Classic and Pocket.
+   Do not change card positions, touch targets, drag/drop, or effect overlays. */
+.tcgp-live-arena.has-turn-guide.format-classic,.tcgp-live-arena.has-turn-guide:not(.format-classic){grid-template-rows:56px var(--tcgp-mat-h) 64px minmax(0,1fr) 118px!important}
+.tcgp-live-mid.is-normal-turn{height:64px!important;min-height:64px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)!important;grid-template-rows:39px minmax(0,1fr);gap:0 6px!important;padding:0 5px!important;background:#14283b!important;border-color:#466176!important;color:#edf6ff}
+.tcgp-live-mid.is-normal-turn .tcgp-live-score{color:#bed4e5;gap:4px;min-width:0}
+.tcgp-live-mid.is-normal-turn .tcgp-live-score b{color:#f4f8fc;font-size:15px}
+.tcgp-live-mid.is-normal-turn .tcgp-classic-score-numbers{gap:3px;max-width:100%;flex-wrap:wrap;line-height:1}
+.tcgp-live-mid.is-normal-turn .tcgp-classic-score-label{color:#b6cedf;font-size:8px}
+.tcgp-live-mid.is-normal-turn .tcgp-live-mid-controls{visibility:visible;align-content:center;min-width:0;gap:1px 3px;grid-template-rows:auto auto}
+.tcgp-live-mid.is-normal-turn .tcgp-live-mid-controls>span{font-size:9px;color:#b9cbde}
+.tcgp-live-mid.is-normal-turn .tcgp-live-mid-controls>b{font-size:12px;line-height:1.15;color:#eaf4ff}
+.tcgp-live-mid.is-normal-turn .tcgp-live-mid-controls.turn-player>b{color:#8be5bc}
+.tcgp-live-mid.is-normal-turn .tcgp-live-mid-controls.turn-cpu>b{color:#ffd28d}
+.tcgp-live-mid.is-normal-turn .tcgp-live-end-turn{min-width:56px!important;max-width:72px!important;min-height:32px!important;font-size:9px!important;background:#245c89;color:#fff}
+.tcgp-live-mid.is-normal-turn .tcgp-live-turn-hint,.tcgp-live-mid.is-normal-turn .tcgp-live-turn-hint.tcgp-live-action-event{grid-column:1/-1;grid-row:2;position:static!important;transform:none!important;width:100%!important;min-height:0!important;max-height:none!important;box-shadow:none!important;display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#20394e!important;border:0!important;border-radius:5px!important;color:#edf5fc!important;font-size:11px!important;font-weight:650!important;text-align:left;padding:4px 6px!important;line-height:1.2;pointer-events:none}
+.tcgp-live-mid.is-normal-turn.is-reporting .tcgp-live-score{opacity:1}
+.tcgp-live-action-event{pointer-events:none}
+.tcgp-live-arena .tcgp-live-card:not(.compact) .tcgp-live-hp{font-size:10px!important;white-space:nowrap;line-height:1.1}
+.tcgp-live-card:not(.compact) .tcgp-live-hp::after{content:'/' attr(data-max-hp);font-size:.78em;opacity:.85}
+.tcgp-live-pokemon-action-sheet .tcgp-live-pokemon-health{margin:-7px 0 8px;font-size:12px;color:#b8d9e8;font-weight:700}
+.tcgp-live-pokemon-actions>.tcgp-live-card-actions{grid-template-columns:minmax(0,1fr)!important}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.attack{min-height:64px!important;padding:9px 12px;row-gap:4px;background:#233f37;color:#e5f9ed;border-color:#599477}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.attack b{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.attack small{font-size:11px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.attack strong{font-size:15px;white-space:nowrap}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.attack[aria-disabled="true"]{background:#263344;color:#b9c9d8;border-color:#586b7e;opacity:1}
+@media(max-width:380px){.tcgp-live-arena.has-turn-guide.format-classic,.tcgp-live-arena.has-turn-guide:not(.format-classic){grid-template-rows:52px var(--tcgp-mat-h) 62px minmax(0,1fr) 108px!important}.tcgp-live-mid.is-normal-turn{height:62px!important;min-height:62px!important;grid-template-rows:38px minmax(0,1fr)}.tcgp-live-mid.is-normal-turn .tcgp-live-mid-controls>b{font-size:11px}.tcgp-live-mid.is-normal-turn .tcgp-live-turn-hint,.tcgp-live-mid.is-normal-turn .tcgp-live-turn-hint.tcgp-live-action-event{font-size:10px!important}}
+.tcgp-live-mid.is-normal-turn .tcgp-live-prize-pile b{color:#165778;font-size:12px}
+/* Keep Classic's scores, remaining-Prize shortcut and opponent name on two
+   predictable lines instead of letting a third line overflow the turn rail. */
+.tcgp-live-mid.is-normal-turn .tcgp-live-score.tcgp-classic-score{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:16px 22px;align-items:center;justify-items:start;gap:0 4px}
+.tcgp-live-mid.is-normal-turn .tcgp-classic-score-numbers{display:contents}
+.tcgp-live-mid.is-normal-turn .tcgp-classic-score-numbers>span{grid-row:1;white-space:nowrap;gap:2px;font-size:9px;align-items:baseline}
+.tcgp-live-mid.is-normal-turn .tcgp-classic-score-numbers>i{display:none}
+.tcgp-live-mid.is-normal-turn .tcgp-live-prize-pile{grid-column:1;grid-row:2;min-height:20px;padding:2px 4px}
+.tcgp-live-mid.is-normal-turn .tcgp-classic-score-label{grid-column:2;grid-row:2;max-width:100%;min-width:0;font-size:8px}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.retreat,.tcgp-live-pokemon-actions .tcgp-live-context-action.ability,.tcgp-live-pokemon-actions .tcgp-live-context-action.promote{background:#263c53;color:#e0efff;border-color:#55738e;font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;padding:8px 10px}
+.tcgp-live-pokemon-actions .tcgp-live-context-action.retreat[aria-disabled="true"]{background:#27313f;color:#b9c9d8;border-color:#586b7e}
