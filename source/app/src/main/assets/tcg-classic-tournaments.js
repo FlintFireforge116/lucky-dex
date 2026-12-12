@@ -9,6 +9,7 @@
  const TIERS=Object.freeze(['Beginner','Intermediate','Advanced','Expert']);
  const FORMATS=Object.freeze([
   Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),
+  Object.freeze({id:'mixed-type',name:'Mixed-Type Cup',tiers:TIERS,mixedTypes:true}),
   Object.freeze({id:'expert-gauntlet',name:'Expert Gauntlet',tiers:Object.freeze(['Expert','Expert','Expert'])}),
   Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])})
  ]);
@@ -40,8 +41,9 @@
   requireThat(Number.isInteger(input.seed)&&input.seed>=0&&input.seed<=0xffffffff,'Invalid tournament seed.');
   const ruleset=R.normalize(input.ruleset);
   requireThat(ruleset.allowedSets?.length,'Tournament rules must lock an explicit expansion pool.');
-  requireThat(O.TYPES.includes(input.opponentType),'Invalid opponent type.');
-  return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:formatFor(input).id};
+  const format=formatFor(input);
+  requireThat(format.mixedTypes?input.opponentType==='Mixed':O.TYPES.includes(input.opponentType),'Invalid opponent type.');
+  return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:format.id};
  }
  // The event log is the single source of progression. A restored save is replayed,
  // never trusted to supply its own round, winner, or active match pointer.
@@ -77,17 +79,48 @@
  function seal(base,events){
   const p=replay(base,events),state=freeze({...base,events:p.history});trusted.add(state);return state;
  }
+ // Mixed cups use distinct primary Energy types, not monotype deck bans.
+ // Preflight only types with permitted printed Pokemon and Energy Zone access.
+ function mixedTypes(rules,seed){
+  const found=new Set();
+  for(const card of D.CARDS)if(card.kind==='pokemon'&&!R.cardIssues(card,rules).length)for(const t of card.types||[])found.add(t);
+  const pool=R.ZONE_TYPES.filter(t=>O.TYPES.includes(t)&&found.has(t)&&(!rules.allowedEnergyTypes||rules.allowedEnergyTypes.includes(t)));
+  let x=seed>>>0;
+  for(let i=pool.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+  return pool;
+ }
+ function checkMixedType(deck,type,pool,used){
+  requireThat(pool.includes(type)&&!used.has(type),'Mixed-Type Cup requires distinct permitted opponent types.');
+  requireThat(deck.energyTypes.includes(type)&&deck.cards.some(id=>{const c=D.cardById(id);return c?.kind==='pokemon'&&c.types?.includes(type);}), 'Opponent deck does not support its declared primary type.');
+  return freeze({type,...deck});
+ }
  function create(input,generate=O.generate){
   let stage='entry';
   try{
-   const h=header({...input,schema:1,opponentType:input?.opponentType??input?.player?.energyTypes?.[0]});
+   const format=formatFor(input||{});
+   const h=header({...input,schema:1,opponentType:input?.opponentType??(format.mixedTypes?'Mixed':input?.player?.energyTypes?.[0])});
    const player=checkDeck(input.player,h.ruleset,input.ownedRows);
    const opponents=[];
-   for(const [i,difficulty] of formatFor(h).tiers.entries()){
+   const pool=format.mixedTypes?mixedTypes(h.ruleset,h.seed):[],used=new Set();
+   if(format.mixedTypes)requireThat(pool.length>=format.tiers.length,'Mixed-Type Cup requires at least four permitted Pokémon and Energy Zone types.');
+   for(const [i,difficulty] of format.tiers.entries()){
     stage=difficulty;
-    const result=generate({difficulty,type:h.opponentType,sets:h.ruleset.allowedSets.slice(),ruleset:h.ruleset,seed:(h.seed+104729*i)>>>0});
-    requireThat(result?.ok,result?.error||result?.errors?.join(' ')||'No legal opponent deck found.');
-    opponents.push(freeze({difficulty,...checkDeck(result,h.ruleset,cpuInventory(),difficulty)}));
+    if(!format.mixedTypes){
+     const result=generate({difficulty,type:h.opponentType,sets:h.ruleset.allowedSets.slice(),ruleset:h.ruleset,seed:(h.seed+104729*i)>>>0});
+     requireThat(result?.ok,result?.error||result?.errors?.join(' ')||'No legal opponent deck found.');
+     opponents.push(freeze({difficulty,...checkDeck(result,h.ruleset,cpuInventory(),difficulty)}));
+     continue;
+    }
+    let selected=null;const errors=[];
+    for(const type of pool.filter(t=>!used.has(t))){
+     try{
+      const result=generate({difficulty,type,sets:h.ruleset.allowedSets.slice(),ruleset:h.ruleset,seed:(h.seed+104729*i+8191*pool.indexOf(type))>>>0});
+      requireThat(result?.ok,result?.error||result?.errors?.join(' ')||'No legal opponent deck found.');
+      selected=checkMixedType({difficulty,...checkDeck(result,h.ruleset,cpuInventory(),difficulty)},type,pool,used);break;
+     }catch(e){errors.push(type+': '+e.message);}
+    }
+    requireThat(selected,'No distinct legal opponent type for '+difficulty+'. '+errors.join(' '));
+    used.add(selected.type);opponents.push(selected);
    }
    return {ok:true,state:seal({...h,player,opponents:freeze(opponents)},[])};
   }catch(e){return {ok:false,stage,errors:[e.message]};}
@@ -96,9 +129,12 @@
   const h=header(raw),player=checkDeck(raw.player,h.ruleset,ownedRows);
   const tiers=formatFor(h).tiers;
   requireThat(Array.isArray(raw.opponents)&&raw.opponents.length===tiers.length,'Complete format roster required.');
+  const mixed=formatFor(h).mixedTypes,pool=mixed?mixedTypes(h.ruleset,h.seed):[],used=new Set();
   const opponents=raw.opponents.map((deck,i)=>{
    const difficulty=tiers[i];requireThat(deck?.difficulty===difficulty,'Incorrect opponent tier order.');
-   return freeze({difficulty,...checkDeck(deck,h.ruleset,cpuInventory(),difficulty)});
+   const checked={difficulty,...checkDeck(deck,h.ruleset,cpuInventory(),difficulty)};
+   if(!mixed)return freeze(checked);
+   const result=checkMixedType(checked,deck.type,pool,used);used.add(result.type);return result;
   });
   return seal({...h,player,opponents:freeze(opponents)},raw.events);
  }
