@@ -26,6 +26,9 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(root,deps){
   'use strict';
   const {layout,data,decks,core,ai,solo,progress,classicDecks,classicOpponents,effects,cosmetics,uiAssets,labDecks}=deps;
+  const tournamentBridge=root?.LuckyDexClassicTournamentBattle||(typeof module==='object'&&module.exports?require('./tcg-classic-tournament-battle.js'):null);
+  const tournaments=root?.LuckyDexClassicTCGTournaments||(typeof module==='object'&&module.exports?require('./tcg-classic-tournaments.js'):null);
+  let tournamentState=null,tournamentTicket=null;
   const setPicker=root?.LuckyDexClassicSetPicker||(typeof module==='object'&&module.exports?require('./tcg-classic-set-picker.js'):null);
   const energyIconHtml=(type,options)=>uiAssets?.energyIconHtml?.(type,options)||`<span class="tcgp-energy-icon" data-energy="${esc(type)}"><i>${esc(String(type||'?').slice(0,1))}</i></span>`;
 
@@ -671,6 +674,7 @@
   function pocketOpponentPickerHtml(){const cfg=pocketOpponentConfig();const themes=decks.THEMES.map(r=>`<button type="button" class="tcgp-battle-action ${cfg.theme===r.id?'':'secondary'}" data-tcgp-action="pocket-opponent-theme" data-id="${r.id}" aria-pressed="${cfg.theme===r.id}">${esc(r.label)}</button>`).join('');const choices=decks.FOCUS_RARITIES.map(r=>`<button type="button" class="tcgp-battle-action ${cfg.rarityFocus===r.rank?'':'secondary'}" data-tcgp-action="pocket-opponent-rarity" data-id="${r.rank}" aria-pressed="${cfg.rarityFocus===r.rank}">${esc(r.label)}</button>`).join('');return `<details class="tcgp-battle-panel tcgp-pocket-opponent-filters" ${sandboxMode?'open':''}><summary>CPU deck filters · rarity, strategy and Pokémon</summary><p>Choose the Pokémon rarity for <b>Random Battle</b> opponents. Official named Solo decks are unchanged. Evolution prerequisites and Trainers may be lower rarity. Generated Beginner decks use single-point Pokémon and prefer Basics; Intermediate permits ordinary ex but not Mega ex. Advanced and Expert use the full eligible pool. Unfiltered normal Random Battle retains official recipes. All Random Battle tiers use the same Expert tactical AI; tier restrictions affect deck construction, not CPU intelligence.</p><div class="tcgp-battle-actions-row">${themes}</div><div class="tcgp-battle-actions-row">${choices}<button type="button" class="tcgp-battle-action ${cfg.basicOnly?'':'secondary'}" data-tcgp-action="pocket-opponent-basic" aria-pressed="${cfg.basicOnly}">Basic Pokémon only</button></div></details>`;}
   function renderHome(skipGuard){
     if((screen==='builder'||screen==='classic-builder')&&skipGuard!==true)return requestLeave(()=>renderHome(true));
+    leaveTournamentBattle();
     clearBattleEvent();finishBattlePresentation(false);
     cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;
     setBattleLive(false);battleOverlay=null;battleInspect=null;battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;setScreen('home');
@@ -1538,6 +1542,10 @@
 
   function finishBattle(){
     if(!currentBattle||currentBattle.phase!=='finished')return;
+    if(tournamentTicket){
+      if(tournamentState===tournamentTicket.state)tournamentState=tournamentBridge.complete(tournamentState,tournamentTicket,currentBattle);
+      resultInfo={classic:true,practice:true,tournament:true,firstClear:false,reward:{coins:0,dust:0}};renderResult();return;
+    }
     if(currentClassic){if(!currentPractice)classicDecks.recordResult(root.state,currentBattle);resultInfo={classic:true,practice:currentPractice,firstClear:false,reward:{coins:0,dust:0}};}
     else if(currentPractice)resultInfo={practice:true,firstClear:false,reward:{coins:0,dust:0}};
     else resultInfo=progress.recordResult(root.state,currentBattle,currentChallenge);
@@ -1553,12 +1561,16 @@
     if(battle?.reason==='turn-limit')return {title,message:classic?(won?'The 100-turn Classic safety limit was reached. You were ahead on Prize cards.':'The 100-turn Classic safety limit was reached. The CPU was ahead on Prize cards.'):'The 50-turn Solo limit expired.'};
     return {title,message:won?'You won the match.':'The CPU won the match.'};
   }
-  function resultActionsModel(challenge,practice){return {canRematch:!(challenge?.randomPool===true),canHome:true,practice:!!practice};}
+  function resultActionsModel(challenge,practice){return {canRematch:!(challenge?.randomPool===true||challenge?.tournament===true),canHome:true,practice:!!practice};}
+  function tournamentResultHtml(state){
+    const p=tournaments.view(state),label=p.status==='champion'?'TOURNAMENT CHAMPION':p.status==='eliminated'?'TOURNAMENT ELIMINATED':p.status==='ready'?`ROUND ${p.round} · ${p.difficulty}`:'TOURNAMENT IN PROGRESS';
+    return `<div class="tcgp-battle-reward">${esc(state.name)} · ${p.wins}/4 wins · ${esc(label)}</div>${p.status==='ready'?`<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-next">${state.events.at(-1)?.winner==='draw'?'RETRY ROUND':'NEXT ROUND'}</button>`:''}`;
+  }
   function renderResult(){
     clearBattleEvent();finishBattlePresentation(false);
     setBattleLive(false);battleOverlay=null;battleInspect=null;setScreen('result');
     const won=currentBattle?.winner==='player',practice=!!resultInfo?.practice,classic=currentBattle?.format==='classic',reward=resultInfo?.reward||{coins:0,dust:0},stats=battleSummaryStats(currentBattle),coinText=stats.coinTotal?`${stats.coinHeads}H · ${stats.coinTails}T`:'—',bigHit=stats.biggestHit?`${stats.biggestHit}`:'—',bigHitDetail=stats.biggestHit?`${stats.biggestAttacker} · ${stats.biggestAttack}`:'No damaging attack recorded',resultActions=resultActionsModel(currentChallenge,practice),scoreLabel=classic?'PRIZES':'POINTS',rewardText=classic?(practice?'CLASSIC PRACTICE · NO REWARDS':'CLASSIC TCG · NO REWARDS'):(practice?'PRACTICE · NO REWARDS':won?(resultInfo.firstClear?`FIRST CLEAR · ◉ ${reward.coins} + ✦ ${reward.dust}`:'REPEAT CLEAR'):'NO REWARD');
-    setContent(`<section class="tcgp-battle-result tcgp-battle-result-detailed ${classic?'format-classic':''}"><div class="eyebrow">${classic?'CLASSIC TCG':'SOLO BATTLE'} · SUMMARY</div><h2>${esc(resultSummary(currentBattle).title)}</h2><p>${esc(resultSummary(currentBattle).message)}</p>${classic&&currentClassicOpponent?`<p class="tcgp-classic-end-reason">CPU DECK · ${esc(classicOpponentLabel(currentClassicOpponent))}</p>${tacticalMatchLabel(currentBattle)?`<p class="tcgp-classic-end-reason">TACTICS · ${esc(tacticalMatchLabel(currentBattle))}</p>`: ''}`:''}${classic?tacticalDiagnosticsHtml(currentBattle,plannerSession?.summary()):''}${classic&&currentBattle?.reason?`<p class="tcgp-classic-end-reason">END CONDITION · ${esc(String(currentBattle.reason).replace(/-/g,' ').toUpperCase())}</p>`:''}<div class="tcgp-battle-stat-grid tcgp-battle-score-grid"><div class="tcgp-battle-stat"><small>YOU · ${scoreLabel}</small><b>${stats.playerPoints}${classic?'/5':''}</b></div><div class="tcgp-battle-stat"><small>CPU · ${scoreLabel}</small><b>${stats.opponentPoints}${classic?'/5':''}</b></div><div class="tcgp-battle-stat"><small>TURNS</small><b>${stats.turns}</b></div></div><div class="tcgp-battle-summary-grid"><div class="tcgp-battle-stat"><small>DAMAGE DEALT</small><b>${stats.damageDealt}</b></div><div class="tcgp-battle-stat"><small>DAMAGE TAKEN</small><b>${stats.damageTaken}</b></div><div class="tcgp-battle-stat"><small>BIGGEST HIT</small><b>${bigHit}</b></div><div class="tcgp-battle-stat"><small>KNOCKOUTS</small><b>${stats.knockouts}</b></div><div class="tcgp-battle-stat"><small>ATTACKS</small><b>${stats.attacksUsed}</b></div><div class="tcgp-battle-stat"><small>TRAINERS</small><b>${stats.trainersPlayed}</b></div><div class="tcgp-battle-stat"><small>ENERGY</small><b>${stats.energyAttached}</b></div><div class="tcgp-battle-stat"><small>COIN FLIPS</small><b>${esc(coinText)}</b></div></div><div class="tcgp-battle-highlight"><small>BIGGEST ATTACK</small><b>${esc(bigHitDetail)}</b></div><div class="tcgp-battle-reward">${rewardText}</div><div class="tcgp-battle-actions-row">${resultActions.canRematch?`<button class="tcgp-battle-action" data-tcgp-action="rematch">${classic&&!currentPractice?'NEW RANDOM MATCH':'REMATCH'}</button>`:''}<button class="tcgp-battle-action secondary" data-tcgp-action="home">BATTLE HOME</button></div></section>`);
+    setContent(`<section class="tcgp-battle-result tcgp-battle-result-detailed ${classic?'format-classic':''}"><div class="eyebrow">${classic?'CLASSIC TCG':'SOLO BATTLE'} · SUMMARY</div><h2>${esc(resultSummary(currentBattle).title)}</h2><p>${esc(resultSummary(currentBattle).message)}</p>${classic&&currentClassicOpponent?`<p class="tcgp-classic-end-reason">CPU DECK · ${esc(classicOpponentLabel(currentClassicOpponent))}</p>${tacticalMatchLabel(currentBattle)?`<p class="tcgp-classic-end-reason">TACTICS · ${esc(tacticalMatchLabel(currentBattle))}</p>`: ''}`:''}${classic?tacticalDiagnosticsHtml(currentBattle,plannerSession?.summary()):''}${classic&&currentBattle?.reason?`<p class="tcgp-classic-end-reason">END CONDITION · ${esc(String(currentBattle.reason).replace(/-/g,' ').toUpperCase())}</p>`:''}<div class="tcgp-battle-stat-grid tcgp-battle-score-grid"><div class="tcgp-battle-stat"><small>YOU · ${scoreLabel}</small><b>${stats.playerPoints}${classic?'/5':''}</b></div><div class="tcgp-battle-stat"><small>CPU · ${scoreLabel}</small><b>${stats.opponentPoints}${classic?'/5':''}</b></div><div class="tcgp-battle-stat"><small>TURNS</small><b>${stats.turns}</b></div></div><div class="tcgp-battle-summary-grid"><div class="tcgp-battle-stat"><small>DAMAGE DEALT</small><b>${stats.damageDealt}</b></div><div class="tcgp-battle-stat"><small>DAMAGE TAKEN</small><b>${stats.damageTaken}</b></div><div class="tcgp-battle-stat"><small>BIGGEST HIT</small><b>${bigHit}</b></div><div class="tcgp-battle-stat"><small>KNOCKOUTS</small><b>${stats.knockouts}</b></div><div class="tcgp-battle-stat"><small>ATTACKS</small><b>${stats.attacksUsed}</b></div><div class="tcgp-battle-stat"><small>TRAINERS</small><b>${stats.trainersPlayed}</b></div><div class="tcgp-battle-stat"><small>ENERGY</small><b>${stats.energyAttached}</b></div><div class="tcgp-battle-stat"><small>COIN FLIPS</small><b>${esc(coinText)}</b></div></div><div class="tcgp-battle-highlight"><small>BIGGEST ATTACK</small><b>${esc(bigHitDetail)}</b></div><div class="tcgp-battle-reward">${resultInfo?.tournament?'TOURNAMENT TEST · NO REWARDS':rewardText}</div>${resultInfo?.tournament&&tournamentState?tournamentResultHtml(tournamentState):''}<div class="tcgp-battle-actions-row">${resultActions.canRematch?`<button class="tcgp-battle-action" data-tcgp-action="rematch">${classic&&!currentPractice?'NEW RANDOM MATCH':'REMATCH'}</button>`:''}<button class="tcgp-battle-action secondary" data-tcgp-action="home">BATTLE HOME</button></div></section>`);
   }
 
   let currentTestSetup=null;
@@ -1612,6 +1624,28 @@
     if(!practice){recentClassicOpponentTypes.push(opponent.type);if(recentClassicOpponentTypes.length>=classicOpponents.TYPES.length)recentClassicOpponentTypes.length=0;}
     renderBattle();maybeCpu();
   }
+  // Test Lab integration entry point for the future tournament selector. No
+  // persistent state or rewards until the tournament storage/UI pass.
+  function leaveTournamentBattle(){
+    if(!tournamentTicket)return;
+    if(tournamentState===tournamentTicket.state)tournamentState=tournamentBridge.leave(tournamentState,tournamentTicket,currentBattle);
+    tournamentTicket=null;
+  }
+  function startTournamentRound(state){
+    if(!sandboxMode||battleFormat!=='classic'||!['home','result'].includes(screen))throw Error('Tournament battle preview requires the Classic Test Lab home or result screen.');
+    if(tournamentState?.id===state?.id&&tournamentState!==state)throw Error('Use the latest tournament state.');
+    const ticket=tournamentBridge.begin(state,classicOwnedRows()); // validates before replacing the screen
+    leaveTournamentBattle();stopPlannerWorker();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
+    tournamentTicket=ticket;tournamentState=ticket.state;currentBattle=ticket.battle;
+    const m=ticket.match,tier=m.difficulty,opponentCards=m.opponent.cards;
+    currentClassicOpponent={name:state.name,type:state.opponentType,deckDifficulty:tier,sets:state.ruleset.allowedSets};
+    currentChallenge={id:m.matchId,name:state.name,difficulty:tier,deckDifficulty:tier,tournament:true,format:'classic'};
+    currentPractice=true;currentClassic=true;currentPlayerDeck=m.player.cards.slice();currentPlayerEnergyTypes=m.player.energyTypes.slice();currentDeckAppearance=null;currentTestSetup=null;resultInfo=null;cpuPending=false;battleInspect=null;battleOverlay=null;battleHandReveal=null;battleEvent='';classicBirthday={player:false,opponent:false};
+    shadowSession=null;plannerSession=null;
+    try{root.LuckyDexTCGPBattlePlanning?.trackBattle(currentBattle,'opponent');plannerSession=root.LuckyDexTCGPBattlePlanning?.createCalibratedTacticalSession(opponentCards,0x51ed270b,tier,'opponent')||null;if(plannerSession?.chooseAsync)plannerWorker=root.LuckyDexTCGPBattlePlanning.createWorkerSearch();}catch(_){/* Fall back to the same tier's direct policy. */}
+    currentBattle.classicOpponent={...currentClassicOpponent,tacticalDifficulty:tier,tacticalProfile:'calibrated',tacticalFallback:!plannerSession&&tier!=='Beginner'};
+    renderBattle();maybeCpu();return tournamentState;
+  }
   // Human-readable CPU actions in both formats: a short animation is not a
   // readable turn. Hold each meaningful action on screen before the next one,
   // while allowing longer animations to finish without an unnecessary pause.
@@ -1655,8 +1689,9 @@
     if(battleOverlay==='evaluation'){cpuPending=false;return;}
     if(!currentBattle||!cpuOwnsNextAction()){cpuPending=false;renderBattle();return;}
     let chosen=null,anchors=null,before=currentBattle.log.length;const started=Date.now();
-    const experimental=sandboxMode&&currentClassic&&plannerTier&&plannerSession;
-    const tacticalTier=sandboxMode&&currentClassic&&plannerTier?plannerTier:currentBattle.format==='classic'?classicOpponents.TACTICAL_LEVEL:(currentChallenge?.difficulty||'Beginner');
+    const previewTier=tournamentTicket?.match.difficulty||(sandboxMode&&currentClassic?plannerTier:null);
+    const experimental=previewTier&&plannerSession;
+    const tacticalTier=previewTier||(currentBattle.format==='classic'?classicOpponents.TACTICAL_LEVEL:(currentChallenge?.difficulty||'Beginner'));
     let policy=experimental?plannerSession.choose:undefined;
     if(experimental&&plannerSession.chooseAsync&&currentBattle.phase==='battle'){
       const battle=currentBattle,session=plannerSession,worker=plannerWorker,turn=battle.turnNumber,count=cpuActions,phase=battle.phase;
@@ -1674,7 +1709,7 @@
       console.warn('[TCGP Battle] CPU search failed; using legal fallback',error);
       // Shared Random Battle tactics must not silently downgrade to Beginner.
       if(currentBattle.opponentTacticalDifficulty==='Expert')chosen=null;
-      else try{chosen=ai.chooseAction(currentBattle,'opponent',sandboxMode&&currentClassic&&plannerTier?tacticalTier:'Beginner',99);}catch(_){chosen=null;}
+      else try{chosen=ai.chooseAction(currentBattle,'opponent',previewTier?tacticalTier:'Beginner',99);}catch(_){chosen=null;}
     }
     if(!chosen&&ai.cpuSafetyBlocked?.(currentBattle,'opponent')){cpuPending=false;setBattleEvent('CPU paused: repeated mandatory choice · tap Resume CPU');renderBattle();return;}
     if(!chosen){
@@ -1715,13 +1750,13 @@
   function openSubstituteLab(){
     const lab=root?.LuckyDexSubstituteLab;
     if(!lab)return toast('Substitute Test Lab is not installed.');
-    stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;
+    leaveTournamentBattle();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;
     finishBattlePresentation(false);setBattleLive(true);setScreen('substitute-lab');
     try{lab.open({container:el('tcgpBattleContent'),art:cardArtUrl,onBack:()=>renderHome(true)});}
     catch(error){console.error('[LuckyDex Test Lab] failed',error);toast(error.message||'Could not open lab');renderHome(true);}
   }
   function requestLeave(callback){if(screen==='builder'&&root?.LuckyDexTCGPDeckEditor?.requestLeave)return root.LuckyDexTCGPDeckEditor.requestLeave(callback);if(screen==='classic-builder'&&root?.LuckyDexClassicTCGDeckEditor?.requestLeave)return root.LuckyDexClassicTCGDeckEditor.requestLeave(callback);callback();return true;}
-  function close(force){root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;setScreen('home');}
+  function close(force){root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));leaveTournamentBattle();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;setScreen('home');}
   function showHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=false;}
   function hideHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=true;}
   function back(){
@@ -1731,9 +1766,9 @@
     if(screen==='builder')return requestLeave(()=>renderHome(true));
     if(screen==='classic-builder')return requestLeave(()=>renderHome(true));
     if(screen==='home'){close();return true;}
-    if(screen==='battle'&&['setup','battle','promote'].includes(currentBattle?.phase)){
-      if(root&&typeof root.confirm==='function'&&!root.confirm('Leave this battle? The current match will be abandoned.'))return;
-      clearTimeout(cpuTimer);currentBattle=null;cpuPending=false;battleInspect=null;battleOverlay=null;
+    if(screen==='battle'&&(tournamentTicket&&currentBattle?.phase!=='finished'||['setup','battle','promote'].includes(currentBattle?.phase))){
+      if(root&&typeof root.confirm==='function'&&!root.confirm(tournamentTicket?'Leave this round? You can retry the same opponent.':'Leave this battle? The current match will be abandoned.'))return;
+      leaveTournamentBattle();clearTimeout(cpuTimer);currentBattle=null;cpuPending=false;battleInspect=null;battleOverlay=null;
     }
     renderHome();return true;
   }
@@ -1865,7 +1900,8 @@
     if(action==='battle-owned')return startOwned();
     if(action==='practice'){currentDeckAppearance=null;return startBattle(decks.LOANER_PLAYER_DECK,true);}
     if(action==='home')return renderHome();
-    if(action==='rematch'){if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode,currentPlayerEnergyTypes);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
+    if(action==='classic-tournament-next'&&screen==='result'&&tournamentTicket&&tournamentState){try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
+    if(action==='rematch'){if(tournamentTicket)return;if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode,currentPlayerEnergyTypes);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
     if(action==='inspect-card'){
       battlePokemonActionSpec=null;battleInspect=buildInspectSpec(btn.dataset.side,btn.dataset.zone,btn.dataset.index,btn.dataset.toolIndex);battleOverlay='inspect';
       return renderBattle();
@@ -2059,5 +2095,5 @@
   }
   if(root&&root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
 
-  return{actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{calibratedProfileControls,selectedTacticalProfile,tacticalMatchLabel,tacticalDiagnosticsHtml,bespokeAttackEnergyModel,energyOptionModel,retreatPaymentLabel,reversibleStadiumActionModel,reversibleStadiumInPlayModel,reversibleStadiumChoicesHtml,stadiumFacingHtml,applyHandCenterDrop,liveHandAndEnergyOverlayHtml,attachedEnergyChoiceModel,hpInfo,birthdaySettingsHtml,birthdayMatchOptions,birthdayCelebration,evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,typedDiscardItemHint,dragPreviewTransform},back};
+  return{startTournamentRound,getTournamentState:()=>tournamentState,actionLabel,actionEventText,cardArtUrl,cardRulesHtml,supportText,filterBuilderRows,resultSummary,coverageForOwnedCards,centerHandActionIndices,directHandDropActionIndex,open,close,renderHome,requestLeave,isEditing:()=>screen==='builder',_test:{calibratedProfileControls,selectedTacticalProfile,tacticalMatchLabel,tacticalDiagnosticsHtml,bespokeAttackEnergyModel,energyOptionModel,retreatPaymentLabel,reversibleStadiumActionModel,reversibleStadiumInPlayModel,reversibleStadiumChoicesHtml,stadiumFacingHtml,applyHandCenterDrop,liveHandAndEnergyOverlayHtml,attachedEnergyChoiceModel,hpInfo,birthdaySettingsHtml,birthdayMatchOptions,birthdayCelebration,evaluationScreenHtml,evaluationReportFromLogs,applyActionIndex,applyHandDrop,copiedAttackOption,copiedAttackLabel,shouldHoldPrizePresentation,setPrizePresentationHeldForTests:value=>{battlePrizePresentationHeld=!!value;},liveMidControlsHtml,cpuActionDwellMs,cpuRemainingDwellMs,slotTools,buildInspectSpec,resolveInspect,attachedToolLinksHtml,liveToolMiniCardsHtml,liveCardHtml,attackPresentationMeta,coinSequence,battleSummaryStats,tournamentResultHtml,capturePresentationAnchors,targetKeyForAction,benchDamagePresentationEntry,stadiumSlotModel,resultActionsModel,choiceBoardActions,contextualBoardActions,canChooseBoardDirect,boardTargetForAction,boardTargetOnlyActions,classicTrainerRestriction,liveContextActionsOverlayHtml,liveMidControlsHtml,livePrizePileHtml,livePrizeOverlayHtml,liveHandRevealOverlayHtml,tellRevealFromLogs,setHandRevealForTests:value=>{battleHandReveal=value;},livePokemonActionsOverlayHtml,setPokemonActionSpecForTests:value=>{battlePokemonActionSpec=value;},liveEffectChoiceCenterHtml,prizeCardButton,choiceCardTileHtml,choiceCardModel,handChoiceActionIndices,cpuActionCardId,setCurrentBattleForTests:(state,actions)=>{currentBattle=state;battleActionCache=actions||[];battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;},setBattleOverlayForTests:(overlay,indices)=>{battleOverlay=overlay;battleContextActionIndices=indices||battleActionCache.map((_,i)=>i);},playmatArtPath,coinArtPath,coinPresentationHtml,energyCostHtml,liveAttachedEnergyHtml,liveEnergySourceHtml,liveBenchReadOnlyMovesHtml,handActionIndices,attackDescription,zoomArtworkButtonHtml,cardZoomOverlayHtml,openHandActions,openEnergyActions,pokemonActionIndices,pokemonInteractionAttrs,benchSwitchActionIndices,classicOpponentConfig,classicOpponentPickerHtml,classicOpponentStartError,classicOpponentLabel,pocketOpponentConfig,pocketOpponentPickerHtml,classicOpponentHandRevealed,handDropErrorMessage,typedDiscardItemHint,dragPreviewTransform},back};
 });
