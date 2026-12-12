@@ -935,6 +935,22 @@
  function specialEnergyTypeBonusMet(card,pokemon){
   const bonus=specialEnergyTypeBonus(card);return !bonus||(pokemon||[]).some(p=>p?.kind==='pokemon'&&p.types?.includes(bonus.type));
  }
+ // Exact audited legacy bonuses. Potential benefits, not attachment restrictions.
+ const legacyEnergyBonuses=Object.freeze({
+  'ex13-95':{type:'Metal',role:'damage-reduction',amount:10},
+  'col1-87':{type:'Metal',role:'damage-reduction',amount:10},
+  'hgss3-80':{type:'Metal',role:'damage-reduction',amount:10},
+  'col1-86':{type:'Darkness',role:'active-damage',amount:10},
+  'hgss3-79':{type:'Darkness',role:'active-damage',amount:10},
+  'xy3-104':{type:'Fighting',role:'active-damage',amount:20},
+  'xy10-115':{type:'Fighting',role:'active-damage',amount:20}
+ });
+ function legacyEnergyBonusPlan(card,pokemon){
+  const bonus=card?.specialEnergy&&legacyEnergyBonuses[card.id];if(!bonus)return null;
+  const recipients=(pokemon||[]).filter(p=>p?.kind==='pokemon'&&p.types?.includes(bonus.type)&&
+   (bonus.role==='damage-reduction'||(p.attacks||[]).some(a=>a.implemented!==false&&a.effect?.type!=='unimplemented'&&Number(a.damage)>0)));
+  return {...bonus,recipientIds:[...new Set(recipients.map(p=>p.id))]};
+ }
  // Score Special Energy separately from Trainers. Basic Energy triggers only
  // count if the shared Basic Energy Zone supplies that type; this prevents a
  // Metal-only deck from pretending it has Grass to activate Holon Energy GL.
@@ -1521,5 +1537,5 @@
   return {theme,enablers,payoffs,support,dead,warnings,complementaryRoles:statusPressureThemes.includes(theme)&&statusPressureSource(selected,theme)?uniq(selected).flatMap(c=>metadata(c).retreatPressure.filter(r=>(r.bench||r.source==='trainer'||pokemonThemeScore(c,theme)>0)&&(!r.status||r.status===theme)).map(r=>({cardId:c.id,role:'retreat-denial',...r}))):[],
     summary:theme==='any'?'Balanced support':(theme==='attack-copy'?'Attack copying':theme==='mill'?'Mill / deck depletion':theme==='hand-disruption'?'Hand disruption':theme==='energy-denial'?'Energy denial':theme==='spread'?'Spread / damage counters':THEMES.find(t=>t.id===theme)?.label)+' · '+(enablers.length?'Enablers: '+enablers.slice(0,3).join(', '):'Theme role: '+uniq(pokemon.filter(c=>pokemonThemeScore(c,theme)>0).map(c=>c.name)).slice(0,3).join(', '))+(payoffs.length?' · Payoffs: '+payoffs.slice(0,3).join(', '):'')};
  }
- return {THEMES,metadata,legacyMachinePlan,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,conditionalEnergyRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
+ return {THEMES,metadata,legacyMachinePlan,legacyEnergyBonusPlan,preservationRoutes,tradeoffRoutes,lostPayoffThresholds,modifierRoutes,selectionRoutes,ownerRequirement,trainerTargetRequirement,boardRequirement,boardRequirementMet,knockoutRoutes,knockoutSupport,mobilityRoutes,mobilitySupport,teamSupportRoutes,teamSupport,context,energyDemand,resourceMatch,discardResourceMatch,seedsDiscard,supplies,trainerResourceRequirement,trainerResourceTypes,trainerEngineOutlet,trainerEngineSupply,trainerResourcePlan,doubleColorlessRoutes,conditionalEnergyRoutes,generalSpecialEnergyScore,specialEnergyRecipientRequirement,specialEnergyRecipientMet,specialEnergyTypeBonus,specialEnergyTypeBonusMet,trainerScore,specialEnergyScore,pokemonThemeScore,complementaryStatusScore,statusPressureSource,defensiveAnchor,defensiveSupport,defensiveReport,denialEdges,denialReport,denialScore,copyRoutes,copyDonorAttacks,copyDonorScore,copyDiscardPriority,copyDiscardOutlet,copyReport,exhaustionEdges,exhaustionReport,exhaustionEligible,exhaustionScore,spreadEdges,spreadCompatible,spreadReport,matchesTheme,report};
 });

@@ -788,6 +788,9 @@ function selectionReport(result,options={}){
    }
    if(c.specialEnergy){const recipients=selected.filter(p=>p.kind==='pokemon'&&synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&Number.isFinite(synergy.generalSpecialEnergyScore(c,p)));if(recipients.length)reason(c.id,'special-energy-payoff','Compatible physical Special Energy for an audited payoff.',recipients.map(p=>p.id));}
    if(c.specialEnergy){
+     const bonus=synergy.legacyEnergyBonusPlan(c,ctx.pokemon);
+     if(bonus?.recipientIds.length)reason(c.id,'special-energy-'+bonus.role,
+       'Potential '+bonus.amount+(bonus.role==='damage-reduction'?' damage reduction':' extra Active damage')+' on a matching '+bonus.type+' Pokémon; attachment and battle conditions still required.',bonus.recipientIds);
      const routes=synergy.doubleColorlessRoutes(c,anchor,energy);
      if(routes.length)reason(c.id,'special-energy-acceleration','Supplies two Colorless units toward '+routes.map(r=>r.attack).join(' / ')+' on the featured attacker.',[anchor.id]);
      const conditional=synergy.conditionalEnergyRoutes(c,anchor,energy,ctx.pokemon);
@@ -2449,8 +2452,16 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(holonLakeUseful&&holonLake&&allowedInSetPool(holonLake,scope)&&!
    cards.some(id=>classic.cardById(id)?.trainerType==='Stadium'))add(holonLake,1);
  const mainMetal=(mainLine||[]).some(c=>(c.types||[]).includes('Metal')||(c.deckMeta?.requiredEnergyTypes||[]).includes('Metal'));
+ // Broad automatic player decks share a two-slot optional reservation for
+ // equivalent typed Metal reduction prints. Preserve manual and narrow paths.
+ const broadMetalBudget=contextualCompetitive||variedRandomSupport&&!basicOnly&&!options.opponentDeckDifficulty;
+ const metalBonusRoom=()=>broadMetalBudget?Math.max(0,2-cards.filter(id=>{
+   const b=synergy.legacyEnergyBonusPlan(classic.cardById(id),selectedMons);
+   return b?.type==='Metal'&&b.role==='damage-reduction';
+ }).length):4;
  const defensiveMetal=classic.cardById('ex13-95');
- if(mainMetal&&selectedTypes.includes('Metal')&&defensiveMetal&&allowedInSetPool(defensiveMetal,scope))add(defensiveMetal,Math.min(1,room(defensiveMetal)));
+ if(mainMetal&&selectedTypes.includes('Metal')&&defensiveMetal&&allowedInSetPool(defensiveMetal,scope)&&
+   (!broadMetalBudget||synergy.legacyEnergyBonusPlan(defensiveMetal,selectedMons)?.recipientIds.length))add(defensiveMetal,Math.min(1,room(defensiveMetal),metalBonusRoom()));
  // Call of Legends has two *physical* Special Energy prints. Reserve them
  // before Trainer filler when matching Pokémon are actually in the deck: this
  // lets Skarmory's Steel Coat search a real Metal Energy card and gives Dark/
@@ -2461,7 +2472,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    for(const [id,type] of [['col1-86','Darkness'],['col1-87','Metal']]){
      if(!pokemon.some(c=>(c.types||[]).includes(type)))continue;
      const physical=classic.cardById(id);
-     if(physical&&allowedInSetPool(physical,scope))add(physical,Math.min(2,room(physical)));
+     if(physical&&allowedInSetPool(physical,scope))add(physical,Math.min(2,room(physical),type==='Metal'?metalBonusRoom():4));
    }
  }
  // v0.69.314 Plasma Freeze / Storm physical Plasma Energy. The Zone's
