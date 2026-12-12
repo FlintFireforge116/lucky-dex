@@ -240,6 +240,22 @@
    if(y.oneUnitChance<x.oneUnitChance-.08||y.oneUnitChance*1.5+y.twoUnitChance<x.oneUnitChance*1.5+x.twoUnitChance-.08||y.score<x.score-2)return false;
    return y.score>=x.score+5||(level==='Intermediate'&&preferTierRoster(level,a,b));
  }
+ // Restricted Advanced only: a substantial whole-roster gain can justify
+ // an alternative even when the natural opening is already as good as before.
+ // Keep this stricter than the normal readiness route; do not loosen legality,
+ // sacrifice setup or treat raw multi-Prize damage as a sufficient improvement.
+ function preferRestrictedAdvancedQuality(first,alternative){
+   if(!first||!alternative)return false;
+   const a=first.strength,b=alternative.strength,x=first.readiness,y=alternative.readiness;
+   const fields=['score','basicSlots','readySlots','earlyPressure','basicHP','retreat','naturalTwoBasicChance','reliableEarlySlots','openingPrizeRisk','prizeAdjustedPeakPressure'];
+   const opening=['score','oneUnitChance','twoUnitChance','oneUnitPressure','twoUnitPressure'];
+   if(!fields.every(k=>Number.isFinite(a?.[k])&&Number.isFinite(b?.[k]))||!opening.every(k=>Number.isFinite(x?.[k])&&Number.isFinite(y?.[k])))return false;
+   return b.score>=a.score+15&&b.prizeAdjustedPeakPressure>=a.prizeAdjustedPeakPressure+12&&
+     b.basicSlots>=a.basicSlots&&b.readySlots>=a.readySlots&&b.reliableEarlySlots>=a.reliableEarlySlots&&
+     b.naturalTwoBasicChance>=a.naturalTwoBasicChance&&b.earlyPressure>=a.earlyPressure&&b.basicHP>=a.basicHP&&
+     b.retreat<=a.retreat+1&&b.openingPrizeRisk<=Math.min(.30,a.openingPrizeRisk+.25)&&
+     opening.every(k=>y[k]>=x[k]);
+ }
  // Narrow-pool Expert selection uses the same legal builder as other tiers,
  // but compares a bounded number of alternatives. No simulated win claim.
  function restrictedRosterEvidence(deck){
@@ -360,9 +376,11 @@
      const initialAnchor=result.selectionReport?.anchorId??null,first=evidence(result);
      const next=generateWithPolicy({...options,type:result.type,policy,basicOnly:false,comparison:true,seed:((Number(options.seed)||0)+104729)>>>0});
      const alternative=next.ok?evidence(next):null;
-     const accepted=preferReadyRoster(policy.difficulty,first,alternative);
+     const readinessAccepted=preferReadyRoster(policy.difficulty,first,alternative);
+     const qualityAccepted=!readinessAccepted&&policy.difficulty==='Advanced'&&preferRestrictedAdvancedQuality(first,alternative);
+     const accepted=readinessAccepted||qualityAccepted;
      if(accepted)result=next;
-     result={...result,restrictedMiddleComparison:{initialAnchor,alternativeAnchor:next.selectionReport?.anchorId??null,first,alternative,accepted}};
+     result={...result,restrictedMiddleComparison:{initialAnchor,alternativeAnchor:next.selectionReport?.anchorId??null,first,alternative,accepted,...(qualityAccepted?{acceptance:'advanced-quality-rescue'}:{})}};
    }
    // Previously every restricted Expert pool skipped roster comparison.
    // Only automatic Balanced requests: preserve explicit Basic/rarity/theme
@@ -498,5 +516,5 @@
    }
    return {ok:false,error:`No legal ${policy.difficulty} Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.`};
  }
- return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,EXPERT_SWSHP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster,restrictedRosterEvidence,preferRestrictedExpert};
+ return {generate,pickType,TYPES,SETS,EXPERT_SVP_REVIEW_IDS,EXPERT_SWSHP_REVIEW_IDS,useStableExpertPool,expertPoolRows,THEMES:builder.THEMES,DECK_LEVELS,deckPolicy,allowedForDifficulty,deckMatchesDifficulty,TACTICAL_LEVEL,rosterStrength,synergyPayoff,preferRoster,preferTierRoster,shouldDiversifyExpertRoster,needsExpertPressureSearch,preferExpertPressureCandidate,improveExpertPressure,expertPressureExclusions,expertPromoComparisonPool,openingReadiness,preferReadyRoster,preferRestrictedAdvancedQuality,restrictedRosterEvidence,preferRestrictedExpert};
 });

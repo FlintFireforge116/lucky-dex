@@ -1,0 +1,5885 @@
+{
+  "scope": "Restricted automatic Advanced, matched EP baseline; first four seeds previously audited, last four held-out. Composition metrics only.",
+  "matched": [
+    {
+      "baseline": {
+        "opts": {
+          "type": "Fire",
+          "seed": 93,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-46",
+          "base1-24",
+          "sv3pt5-199",
+          "base1-46",
+          "base1-24",
+          "sv3pt5-199",
+          "base1-46",
+          "sv3pt5-199",
+          "base1-46",
+          "base1-28",
+          "sv3pt5-59",
+          "base1-28",
+          "sv3pt5-59",
+          "base1-76",
+          "base1-76",
+          "gym2-124",
+          "base1-28",
+          "base1-91",
+          "sv8-185",
+          "base1-93",
+          "base1-88",
+          "base1-71",
+          "sv3pt5-156",
+          "sv3pt5-158",
+          "sv8-187",
+          "base1-87",
+          "base1-95",
+          "sv8-190",
+          "base1-79",
+          "base1-92"
+        ],
+        "energy": [
+          "Fire"
+        ],
+        "anchor": "sv3pt5-199",
+        "middle": {
+          "initialAnchor": "sv3pt5-199",
+          "alternativeAnchor": "sv8-31",
+          "first": {
+            "strength": {
+              "score": 100.62,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 15.58,
+              "basicHP": 54.29,
+              "retreat": 1,
+              "peakPressure": 55.93,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0.42,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 24.3604,
+              "score": 26.6625
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 96.8,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 12.12,
+              "basicHP": 71.43,
+              "retreat": 1.57,
+              "peakPressure": 54.24,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 0,
+              "twoUnitPressure": 17.5915,
+              "score": 15.8324
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 100.62,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 15.58,
+          "basicHP": 54.29,
+          "retreat": 1,
+          "peakPressure": 55.93,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 54.24,
+          "prizePenalty": 0.42,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.8796,
+          "oneUnitPressure": 6.7688,
+          "twoUnitPressure": 24.3604,
+          "score": 26.6625
+        },
+        "audit": {
+          "case": {
+            "type": "Fire",
+            "seed": 93,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv3pt5-199",
+          "energy": [
+            "Fire"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 16,
+            "energy": 0,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.5,
+            "basic": 1.65,
+            "evolved": 0.65,
+            "earlySlots": 6,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-59"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "base1-87"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-46",
+              "quantity": 4,
+              "name": "Charmander",
+              "key": "Charmander",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-24",
+              "quantity": 2,
+              "name": "Charmeleon",
+              "key": "Charmeleon",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-199",
+              "quantity": 3,
+              "name": "Charizard ex",
+              "key": "Charizard ex",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-28",
+              "quantity": 3,
+              "name": "Growlithe",
+              "key": "Growlithe",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-59",
+              "quantity": 2,
+              "name": "Arcanine",
+              "key": "Arcanine",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-124",
+              "quantity": 1,
+              "name": "Fervor",
+              "key": "Fervor",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-71",
+              "quantity": 1,
+              "name": "Computer Search",
+              "key": "Computer Search",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-87",
+              "quantity": 1,
+              "name": "Pok\u00e9dex",
+              "key": "Pok\u00e9dex",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-79",
+              "quantity": 1,
+              "name": "Super Energy Removal",
+              "key": "Super Energy Removal",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-92",
+              "quantity": 1,
+              "name": "Energy Removal",
+              "key": "Energy Removal",
+              "set": "base1",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 3,
+          "fingerprint": "[[\"base1-24\",\"base1-24\",\"base1-28\",\"base1-28\",\"base1-28\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-79\",\"base1-87\",\"base1-88\",\"base1-91\",\"base1-92\",\"base1-93\",\"base1-95\",\"gym2-124\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-199\",\"sv3pt5-199\",\"sv3pt5-199\",\"sv3pt5-59\",\"sv3pt5-59\",\"sv8-185\",\"sv8-187\",\"sv8-190\"],[\"Fire\"]]",
+          "nameFingerprint": "[[\"Arcanine\",\"Arcanine\",\"Bill\",\"Bill's Transfer\",\"Charizard ex\",\"Charizard ex\",\"Charizard ex\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Computer Search\",\"Daisy's Help\",\"Energy Removal\",\"Fervor\",\"Growlithe\",\"Growlithe\",\"Growlithe\",\"Gust of Wind\",\"Pok\u00e9dex\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Professor Oak\",\"Super Energy Removal\",\"Surfer\",\"Switch\",\"Tyme\"],[\"Fire\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Fire",
+          "seed": 93,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-46",
+          "base1-24",
+          "sv3pt5-199",
+          "base1-46",
+          "base1-24",
+          "sv3pt5-199",
+          "base1-46",
+          "sv3pt5-199",
+          "base1-46",
+          "base1-28",
+          "sv3pt5-59",
+          "base1-28",
+          "sv3pt5-59",
+          "base1-76",
+          "base1-76",
+          "gym2-124",
+          "base1-28",
+          "base1-91",
+          "sv8-185",
+          "base1-93",
+          "base1-88",
+          "base1-71",
+          "sv3pt5-156",
+          "sv3pt5-158",
+          "sv8-187",
+          "base1-87",
+          "base1-95",
+          "sv8-190",
+          "base1-79",
+          "base1-92"
+        ],
+        "energy": [
+          "Fire"
+        ],
+        "anchor": "sv3pt5-199",
+        "middle": {
+          "initialAnchor": "sv3pt5-199",
+          "alternativeAnchor": "sv8-31",
+          "first": {
+            "strength": {
+              "score": 100.62,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 15.58,
+              "basicHP": 54.29,
+              "retreat": 1,
+              "peakPressure": 55.93,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0.42,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 24.3604,
+              "score": 26.6625
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 96.8,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 12.12,
+              "basicHP": 71.43,
+              "retreat": 1.57,
+              "peakPressure": 54.24,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 0,
+              "twoUnitPressure": 17.5915,
+              "score": 15.8324
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 100.62,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 15.58,
+          "basicHP": 54.29,
+          "retreat": 1,
+          "peakPressure": 55.93,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 54.24,
+          "prizePenalty": 0.42,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.8796,
+          "oneUnitPressure": 6.7688,
+          "twoUnitPressure": 24.3604,
+          "score": 26.6625
+        },
+        "audit": {
+          "case": {
+            "type": "Fire",
+            "seed": 93,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv3pt5-199",
+          "energy": [
+            "Fire"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 16,
+            "energy": 0,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.5,
+            "basic": 1.65,
+            "evolved": 0.65,
+            "earlySlots": 6,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-59"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "base1-87"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-46",
+              "quantity": 4,
+              "name": "Charmander",
+              "key": "Charmander",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-24",
+              "quantity": 2,
+              "name": "Charmeleon",
+              "key": "Charmeleon",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-199",
+              "quantity": 3,
+              "name": "Charizard ex",
+              "key": "Charizard ex",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-28",
+              "quantity": 3,
+              "name": "Growlithe",
+              "key": "Growlithe",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-59",
+              "quantity": 2,
+              "name": "Arcanine",
+              "key": "Arcanine",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-124",
+              "quantity": 1,
+              "name": "Fervor",
+              "key": "Fervor",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-71",
+              "quantity": 1,
+              "name": "Computer Search",
+              "key": "Computer Search",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-87",
+              "quantity": 1,
+              "name": "Pok\u00e9dex",
+              "key": "Pok\u00e9dex",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-79",
+              "quantity": 1,
+              "name": "Super Energy Removal",
+              "key": "Super Energy Removal",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-92",
+              "quantity": 1,
+              "name": "Energy Removal",
+              "key": "Energy Removal",
+              "set": "base1",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 3,
+          "fingerprint": "[[\"base1-24\",\"base1-24\",\"base1-28\",\"base1-28\",\"base1-28\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-46\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-79\",\"base1-87\",\"base1-88\",\"base1-91\",\"base1-92\",\"base1-93\",\"base1-95\",\"gym2-124\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-199\",\"sv3pt5-199\",\"sv3pt5-199\",\"sv3pt5-59\",\"sv3pt5-59\",\"sv8-185\",\"sv8-187\",\"sv8-190\"],[\"Fire\"]]",
+          "nameFingerprint": "[[\"Arcanine\",\"Arcanine\",\"Bill\",\"Bill's Transfer\",\"Charizard ex\",\"Charizard ex\",\"Charizard ex\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmander\",\"Charmeleon\",\"Charmeleon\",\"Computer Search\",\"Daisy's Help\",\"Energy Removal\",\"Fervor\",\"Growlithe\",\"Growlithe\",\"Growlithe\",\"Gust of Wind\",\"Pok\u00e9dex\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Professor Oak\",\"Super Energy Removal\",\"Surfer\",\"Switch\",\"Tyme\"],[\"Fire\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Lightning",
+          "seed": 173,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "sv8-60",
+          "base1-53",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "base1-58",
+          "base1-91",
+          "sv8-185",
+          "base1-95",
+          "base5-76",
+          "sv3pt5-158",
+          "sv8-187",
+          "sv8-174",
+          "base1-87",
+          "sv8-179",
+          "sv8-171",
+          "sv8-190",
+          "sv8-181"
+        ],
+        "energy": [
+          "Lightning"
+        ],
+        "anchor": "sv8-60",
+        "middle": {
+          "initialAnchor": "sv8-60",
+          "alternativeAnchor": "base1-21",
+          "first": {
+            "strength": {
+              "score": 102.58,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 21.65,
+              "basicHP": 40,
+              "retreat": 1,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 3,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 52.17,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 8.7958,
+              "twoUnitPressure": 33.1561,
+              "score": 33.9669
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 88.24,
+              "basicSlots": 7,
+              "readySlots": 4,
+              "earlyPressure": 5.71,
+              "basicHP": 108.57,
+              "retreat": 1.43,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 6,
+              "openingPrizeRisk": 0.26,
+              "prizeAdjustedPeakPressure": 36.89,
+              "prizePenalty": 5.88,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 102.58,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 21.65,
+          "basicHP": 40,
+          "retreat": 1,
+          "peakPressure": 52.17,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 3,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 52.17,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.8796,
+          "oneUnitPressure": 8.7958,
+          "twoUnitPressure": 33.1561,
+          "score": 33.9669
+        },
+        "audit": {
+          "case": {
+            "type": "Lightning",
+            "seed": 173,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-60",
+          "energy": [
+            "Lightning"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 14,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.15,
+            "basic": 1,
+            "evolved": 0,
+            "earlySlots": 4,
+            "reliableEarlySlots": 3
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-26"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "base1-87"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-181"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-53",
+              "quantity": 4,
+              "name": "Magnemite",
+              "key": "Magnemite",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-9",
+              "quantity": 2,
+              "name": "Magneton",
+              "key": "Magneton",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-60",
+              "quantity": 3,
+              "name": "Magnezone",
+              "key": "Magnezone",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-58",
+              "quantity": 3,
+              "name": "Pikachu",
+              "key": "Pikachu",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-26",
+              "quantity": 2,
+              "name": "Raichu",
+              "key": "Raichu",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-76",
+              "quantity": 1,
+              "name": "Imposter Oak\u2019s Revenge",
+              "key": "Imposter Oak's Revenge",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-87",
+              "quantity": 1,
+              "name": "Pok\u00e9dex",
+              "key": "Pok\u00e9dex",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-181",
+              "quantity": 1,
+              "name": "Meddling Memo",
+              "key": "Meddling Memo",
+              "set": "sv8",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 5,
+          "fingerprint": "[[\"base1-53\",\"base1-53\",\"base1-53\",\"base1-53\",\"base1-58\",\"base1-58\",\"base1-58\",\"base1-76\",\"base1-76\",\"base1-87\",\"base1-9\",\"base1-9\",\"base1-91\",\"base1-95\",\"base1-96\",\"base1-96\",\"base5-76\",\"sv3pt5-158\",\"sv3pt5-26\",\"sv3pt5-26\",\"sv8-171\",\"sv8-174\",\"sv8-179\",\"sv8-181\",\"sv8-185\",\"sv8-187\",\"sv8-190\",\"sv8-60\",\"sv8-60\",\"sv8-60\"],[\"Lightning\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Daisy's Help\",\"Deduction Kit\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drayton\",\"Imposter Oak's Revenge\",\"Lisia's Appeal\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magneton\",\"Magnezone\",\"Magnezone\",\"Magnezone\",\"Meddling Memo\",\"Pikachu\",\"Pikachu\",\"Pikachu\",\"Pok\u00e9dex\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Raichu\",\"Raichu\",\"Surfer\",\"Switch\",\"Tyme\"],[\"Lightning\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Lightning",
+          "seed": 173,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "sv8-60",
+          "base1-53",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "base1-58",
+          "base1-91",
+          "sv8-185",
+          "base1-95",
+          "base5-76",
+          "sv3pt5-158",
+          "sv8-187",
+          "sv8-174",
+          "base1-87",
+          "sv8-179",
+          "sv8-171",
+          "sv8-190",
+          "sv8-181"
+        ],
+        "energy": [
+          "Lightning"
+        ],
+        "anchor": "sv8-60",
+        "middle": {
+          "initialAnchor": "sv8-60",
+          "alternativeAnchor": "base1-21",
+          "first": {
+            "strength": {
+              "score": 102.58,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 21.65,
+              "basicHP": 40,
+              "retreat": 1,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 3,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 52.17,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 8.7958,
+              "twoUnitPressure": 33.1561,
+              "score": 33.9669
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 88.24,
+              "basicSlots": 7,
+              "readySlots": 4,
+              "earlyPressure": 5.71,
+              "basicHP": 108.57,
+              "retreat": 1.43,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 6,
+              "openingPrizeRisk": 0.26,
+              "prizeAdjustedPeakPressure": 36.89,
+              "prizePenalty": 5.88,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 102.58,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 21.65,
+          "basicHP": 40,
+          "retreat": 1,
+          "peakPressure": 52.17,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 3,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 52.17,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.8796,
+          "oneUnitPressure": 8.7958,
+          "twoUnitPressure": 33.1561,
+          "score": 33.9669
+        },
+        "audit": {
+          "case": {
+            "type": "Lightning",
+            "seed": 173,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-60",
+          "energy": [
+            "Lightning"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 14,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.15,
+            "basic": 1,
+            "evolved": 0,
+            "earlySlots": 4,
+            "reliableEarlySlots": 3
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-26"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "base1-87"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-181"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-53",
+              "quantity": 4,
+              "name": "Magnemite",
+              "key": "Magnemite",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-9",
+              "quantity": 2,
+              "name": "Magneton",
+              "key": "Magneton",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-60",
+              "quantity": 3,
+              "name": "Magnezone",
+              "key": "Magnezone",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-58",
+              "quantity": 3,
+              "name": "Pikachu",
+              "key": "Pikachu",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-26",
+              "quantity": 2,
+              "name": "Raichu",
+              "key": "Raichu",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-76",
+              "quantity": 1,
+              "name": "Imposter Oak\u2019s Revenge",
+              "key": "Imposter Oak's Revenge",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-87",
+              "quantity": 1,
+              "name": "Pok\u00e9dex",
+              "key": "Pok\u00e9dex",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-181",
+              "quantity": 1,
+              "name": "Meddling Memo",
+              "key": "Meddling Memo",
+              "set": "sv8",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 5,
+          "fingerprint": "[[\"base1-53\",\"base1-53\",\"base1-53\",\"base1-53\",\"base1-58\",\"base1-58\",\"base1-58\",\"base1-76\",\"base1-76\",\"base1-87\",\"base1-9\",\"base1-9\",\"base1-91\",\"base1-95\",\"base1-96\",\"base1-96\",\"base5-76\",\"sv3pt5-158\",\"sv3pt5-26\",\"sv3pt5-26\",\"sv8-171\",\"sv8-174\",\"sv8-179\",\"sv8-181\",\"sv8-185\",\"sv8-187\",\"sv8-190\",\"sv8-60\",\"sv8-60\",\"sv8-60\"],[\"Lightning\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Daisy's Help\",\"Deduction Kit\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drayton\",\"Imposter Oak's Revenge\",\"Lisia's Appeal\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magneton\",\"Magnezone\",\"Magnezone\",\"Magnezone\",\"Meddling Memo\",\"Pikachu\",\"Pikachu\",\"Pikachu\",\"Pok\u00e9dex\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Raichu\",\"Raichu\",\"Surfer\",\"Switch\",\"Tyme\"],[\"Lightning\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Psychic",
+          "seed": 149,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "sv8-94",
+          "sv8-95",
+          "sv8-94",
+          "sv8-95",
+          "sv8-94",
+          "sv8-95",
+          "sv8-94",
+          "sv8-73",
+          "sv8-74",
+          "sv8-73",
+          "sv8-74",
+          "sv3pt5-151",
+          "sv3pt5-151",
+          "sv8-185",
+          "base1-91",
+          "sv3pt5-158",
+          "sv8-187",
+          "sv8-170",
+          "base5-76",
+          "sv3pt5-206",
+          "sv8-174",
+          "sv3pt5-156",
+          "base1-93",
+          "sv8-181",
+          "sv3pt5-159",
+          "sv8-251",
+          "sv3pt5-165",
+          "sv8-171",
+          "gym1-15",
+          "base5-74"
+        ],
+        "energy": [
+          "Psychic"
+        ],
+        "anchor": "sv8-95",
+        "middle": {
+          "initialAnchor": "sv8-203",
+          "alternativeAnchor": "sv8-95",
+          "first": {
+            "strength": {
+              "score": 90.61,
+              "basicSlots": 8,
+              "readySlots": 2,
+              "earlyPressure": 5,
+              "basicHP": 120,
+              "retreat": 1.25,
+              "peakPressure": 51.98,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 5,
+              "openingPrizeRisk": 0.17,
+              "prizeAdjustedPeakPressure": 51.98,
+              "prizePenalty": 1.33,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.4184,
+              "twoUnitChance": 0.4184,
+              "oneUnitPressure": 8.3678,
+              "twoUnitPressure": 8.3678,
+              "score": 20.9195
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 96.61,
+              "basicSlots": 8,
+              "readySlots": 6,
+              "earlyPressure": 10,
+              "basicHP": 80,
+              "retreat": 0.75,
+              "peakPressure": 51.98,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.17,
+              "prizeAdjustedPeakPressure": 51.98,
+              "prizePenalty": 1.33,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.4184,
+              "twoUnitChance": 0.4184,
+              "oneUnitPressure": 12.4838,
+              "twoUnitPressure": 12.4838,
+              "score": 27.5051
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 96.61,
+          "basicSlots": 8,
+          "readySlots": 6,
+          "earlyPressure": 10,
+          "basicHP": 80,
+          "retreat": 0.75,
+          "peakPressure": 51.98,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.17,
+          "prizeAdjustedPeakPressure": 51.98,
+          "prizePenalty": 1.33,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.4184,
+          "twoUnitChance": 0.4184,
+          "oneUnitPressure": 12.4838,
+          "twoUnitPressure": 12.4838,
+          "score": 27.5051
+        },
+        "audit": {
+          "case": {
+            "type": "Psychic",
+            "seed": 149,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-95",
+          "energy": [
+            "Psychic"
+          ],
+          "profile": {
+            "pokemon": 13,
+            "trainer": 17,
+            "energy": 0,
+            "basicPokemon": 8
+          },
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.15,
+            "basic": 2,
+            "evolved": 0,
+            "earlySlots": 5,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-74"
+            },
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-151"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-181"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            }
+          ],
+          "selected": [
+            {
+              "id": "sv8-94",
+              "quantity": 4,
+              "name": "Flittle",
+              "key": "Flittle",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-95",
+              "quantity": 3,
+              "name": "Espathra",
+              "key": "Espathra",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-73",
+              "quantity": 2,
+              "name": "Marill",
+              "key": "Marill",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-74",
+              "quantity": 2,
+              "name": "Azumarill",
+              "key": "Azumarill",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-151",
+              "quantity": 2,
+              "name": "Mew ex",
+              "key": "Mew ex",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-170",
+              "quantity": 1,
+              "name": "Cyrano",
+              "key": "Cyrano",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-76",
+              "quantity": 1,
+              "name": "Imposter Oak\u2019s Revenge",
+              "key": "Imposter Oak's Revenge",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-206",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-181",
+              "quantity": 1,
+              "name": "Meddling Memo",
+              "key": "Meddling Memo",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-159",
+              "quantity": 1,
+              "name": "Energy Sticker",
+              "key": "Energy Sticker",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-251",
+              "quantity": 1,
+              "name": "Night Stretcher",
+              "key": "Night Stretcher",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-165",
+              "quantity": 1,
+              "name": "Rigid Band",
+              "key": "Rigid Band",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-15",
+              "quantity": 1,
+              "name": "Brock",
+              "key": "Brock",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-74",
+              "quantity": 1,
+              "name": "Challenge!",
+              "key": "Challenge!",
+              "set": "base5",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 6,
+          "fingerprint": "[[\"base1-91\",\"base1-93\",\"base5-74\",\"base5-76\",\"gym1-15\",\"sv3pt5-151\",\"sv3pt5-151\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-159\",\"sv3pt5-165\",\"sv3pt5-206\",\"sv8-170\",\"sv8-171\",\"sv8-174\",\"sv8-181\",\"sv8-185\",\"sv8-187\",\"sv8-251\",\"sv8-73\",\"sv8-73\",\"sv8-74\",\"sv8-74\",\"sv8-94\",\"sv8-94\",\"sv8-94\",\"sv8-94\",\"sv8-95\",\"sv8-95\",\"sv8-95\"],[\"Psychic\"]]",
+          "nameFingerprint": "[[\"Azumarill\",\"Azumarill\",\"Bill\",\"Bill's Transfer\",\"Brock\",\"Challenge!\",\"Cyrano\",\"Daisy's Help\",\"Deduction Kit\",\"Drayton\",\"Energy Sticker\",\"Espathra\",\"Espathra\",\"Espathra\",\"Flittle\",\"Flittle\",\"Flittle\",\"Flittle\",\"Gust of Wind\",\"Imposter Oak's Revenge\",\"Marill\",\"Marill\",\"Meddling Memo\",\"Mew ex\",\"Mew ex\",\"Night Stretcher\",\"Precious Trolley\",\"Rigid Band\",\"Surfer\",\"Switch\"],[\"Psychic\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Psychic",
+          "seed": 149,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "sv8-94",
+          "sv8-95",
+          "sv8-94",
+          "sv8-95",
+          "sv8-94",
+          "sv8-95",
+          "sv8-94",
+          "sv8-73",
+          "sv8-74",
+          "sv8-73",
+          "sv8-74",
+          "sv3pt5-151",
+          "sv3pt5-151",
+          "sv8-185",
+          "base1-91",
+          "sv3pt5-158",
+          "sv8-187",
+          "sv8-170",
+          "base5-76",
+          "sv3pt5-206",
+          "sv8-174",
+          "sv3pt5-156",
+          "base1-93",
+          "sv8-181",
+          "sv3pt5-159",
+          "sv8-251",
+          "sv3pt5-165",
+          "sv8-171",
+          "gym1-15",
+          "base5-74"
+        ],
+        "energy": [
+          "Psychic"
+        ],
+        "anchor": "sv8-95",
+        "middle": {
+          "initialAnchor": "sv8-203",
+          "alternativeAnchor": "sv8-95",
+          "first": {
+            "strength": {
+              "score": 90.61,
+              "basicSlots": 8,
+              "readySlots": 2,
+              "earlyPressure": 5,
+              "basicHP": 120,
+              "retreat": 1.25,
+              "peakPressure": 51.98,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 5,
+              "openingPrizeRisk": 0.17,
+              "prizeAdjustedPeakPressure": 51.98,
+              "prizePenalty": 1.33,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.4184,
+              "twoUnitChance": 0.4184,
+              "oneUnitPressure": 8.3678,
+              "twoUnitPressure": 8.3678,
+              "score": 20.9195
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 96.61,
+              "basicSlots": 8,
+              "readySlots": 6,
+              "earlyPressure": 10,
+              "basicHP": 80,
+              "retreat": 0.75,
+              "peakPressure": 51.98,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.17,
+              "prizeAdjustedPeakPressure": 51.98,
+              "prizePenalty": 1.33,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.4184,
+              "twoUnitChance": 0.4184,
+              "oneUnitPressure": 12.4838,
+              "twoUnitPressure": 12.4838,
+              "score": 27.5051
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 96.61,
+          "basicSlots": 8,
+          "readySlots": 6,
+          "earlyPressure": 10,
+          "basicHP": 80,
+          "retreat": 0.75,
+          "peakPressure": 51.98,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.17,
+          "prizeAdjustedPeakPressure": 51.98,
+          "prizePenalty": 1.33,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.4184,
+          "twoUnitChance": 0.4184,
+          "oneUnitPressure": 12.4838,
+          "twoUnitPressure": 12.4838,
+          "score": 27.5051
+        },
+        "audit": {
+          "case": {
+            "type": "Psychic",
+            "seed": 149,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-95",
+          "energy": [
+            "Psychic"
+          ],
+          "profile": {
+            "pokemon": 13,
+            "trainer": 17,
+            "energy": 0,
+            "basicPokemon": 8
+          },
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.15,
+            "basic": 2,
+            "evolved": 0,
+            "earlySlots": 5,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-74"
+            },
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-151"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-181"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            }
+          ],
+          "selected": [
+            {
+              "id": "sv8-94",
+              "quantity": 4,
+              "name": "Flittle",
+              "key": "Flittle",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-95",
+              "quantity": 3,
+              "name": "Espathra",
+              "key": "Espathra",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-73",
+              "quantity": 2,
+              "name": "Marill",
+              "key": "Marill",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-74",
+              "quantity": 2,
+              "name": "Azumarill",
+              "key": "Azumarill",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-151",
+              "quantity": 2,
+              "name": "Mew ex",
+              "key": "Mew ex",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-170",
+              "quantity": 1,
+              "name": "Cyrano",
+              "key": "Cyrano",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-76",
+              "quantity": 1,
+              "name": "Imposter Oak\u2019s Revenge",
+              "key": "Imposter Oak's Revenge",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-206",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-181",
+              "quantity": 1,
+              "name": "Meddling Memo",
+              "key": "Meddling Memo",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-159",
+              "quantity": 1,
+              "name": "Energy Sticker",
+              "key": "Energy Sticker",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-251",
+              "quantity": 1,
+              "name": "Night Stretcher",
+              "key": "Night Stretcher",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-165",
+              "quantity": 1,
+              "name": "Rigid Band",
+              "key": "Rigid Band",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-15",
+              "quantity": 1,
+              "name": "Brock",
+              "key": "Brock",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-74",
+              "quantity": 1,
+              "name": "Challenge!",
+              "key": "Challenge!",
+              "set": "base5",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 6,
+          "fingerprint": "[[\"base1-91\",\"base1-93\",\"base5-74\",\"base5-76\",\"gym1-15\",\"sv3pt5-151\",\"sv3pt5-151\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-159\",\"sv3pt5-165\",\"sv3pt5-206\",\"sv8-170\",\"sv8-171\",\"sv8-174\",\"sv8-181\",\"sv8-185\",\"sv8-187\",\"sv8-251\",\"sv8-73\",\"sv8-73\",\"sv8-74\",\"sv8-74\",\"sv8-94\",\"sv8-94\",\"sv8-94\",\"sv8-94\",\"sv8-95\",\"sv8-95\",\"sv8-95\"],[\"Psychic\"]]",
+          "nameFingerprint": "[[\"Azumarill\",\"Azumarill\",\"Bill\",\"Bill's Transfer\",\"Brock\",\"Challenge!\",\"Cyrano\",\"Daisy's Help\",\"Deduction Kit\",\"Drayton\",\"Energy Sticker\",\"Espathra\",\"Espathra\",\"Espathra\",\"Flittle\",\"Flittle\",\"Flittle\",\"Flittle\",\"Gust of Wind\",\"Imposter Oak's Revenge\",\"Marill\",\"Marill\",\"Meddling Memo\",\"Mew ex\",\"Mew ex\",\"Night Stretcher\",\"Precious Trolley\",\"Rigid Band\",\"Surfer\",\"Switch\"],[\"Psychic\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Water",
+          "seed": 17,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "neo1-80",
+          "neo1-31",
+          "neo1-5",
+          "neo1-80",
+          "neo1-31",
+          "neo1-5",
+          "neo1-80",
+          "neo1-5",
+          "neo1-80",
+          "sv8-41",
+          "sv8-42",
+          "sv8-41",
+          "sv8-42",
+          "base1-76",
+          "base1-76",
+          "sv8-41",
+          "sv8-185",
+          "base1-91",
+          "sv8-179",
+          "sv8-174",
+          "sv8-190",
+          "sv8-170",
+          "sv3pt5-158",
+          "base1-88",
+          "gym2-118",
+          "sv8-171",
+          "base1-95",
+          "neo1-87",
+          "base1-93",
+          "base1-94"
+        ],
+        "energy": [
+          "Water"
+        ],
+        "anchor": "neo1-5",
+        "middle": {
+          "initialAnchor": "neo1-5",
+          "alternativeAnchor": "base5-3",
+          "first": {
+            "strength": {
+              "score": 65.82,
+              "basicSlots": 7,
+              "readySlots": 4,
+              "earlyPressure": 5.71,
+              "basicHP": 35.71,
+              "retreat": 1,
+              "peakPressure": 46.38,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 3,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 32.79,
+              "prizePenalty": 3.4,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 93.49,
+              "basicSlots": 7,
+              "readySlots": 4,
+              "earlyPressure": 5.71,
+              "basicHP": 108.57,
+              "retreat": 1.86,
+              "peakPressure": 84.75,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.22,
+              "prizeAdjustedPeakPressure": 59.92,
+              "prizePenalty": 7.99,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 65.82,
+          "basicSlots": 7,
+          "readySlots": 4,
+          "earlyPressure": 5.71,
+          "basicHP": 35.71,
+          "retreat": 1,
+          "peakPressure": 46.38,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 3,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 32.79,
+          "prizePenalty": 3.4,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0,
+          "oneUnitPressure": 6.7688,
+          "twoUnitPressure": 6.7688,
+          "score": 10.8301
+        },
+        "audit": {
+          "case": {
+            "type": "Water",
+            "seed": 17,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "neo1-5",
+          "energy": [
+            "Water"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 16,
+            "energy": 0,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.35,
+            "basic": 1,
+            "evolved": 1,
+            "earlySlots": 4,
+            "reliableEarlySlots": 3
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-42"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym2-118"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            }
+          ],
+          "selected": [
+            {
+              "id": "neo1-80",
+              "quantity": 4,
+              "name": "Totodile",
+              "key": "Totodile",
+              "set": "neo1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "neo1-31",
+              "quantity": 2,
+              "name": "Croconaw",
+              "key": "Croconaw",
+              "set": "neo1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "neo1-5",
+              "quantity": 3,
+              "name": "Feraligatr",
+              "key": "Feraligatr",
+              "set": "neo1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-41",
+              "quantity": 3,
+              "name": "Feebas",
+              "key": "Feebas",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-42",
+              "quantity": 2,
+              "name": "Milotic ex",
+              "key": "Milotic ex",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-170",
+              "quantity": 1,
+              "name": "Cyrano",
+              "key": "Cyrano",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-118",
+              "quantity": 1,
+              "name": "Misty's Tears",
+              "key": "Misty's Tears",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "neo1-87",
+              "quantity": 1,
+              "name": "Mary",
+              "key": "Mary",
+              "set": "neo1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-94",
+              "quantity": 1,
+              "name": "Potion",
+              "key": "Potion",
+              "set": "base1",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 4,
+          "fingerprint": "[[\"base1-76\",\"base1-76\",\"base1-88\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"gym2-118\",\"neo1-31\",\"neo1-31\",\"neo1-5\",\"neo1-5\",\"neo1-5\",\"neo1-80\",\"neo1-80\",\"neo1-80\",\"neo1-80\",\"neo1-87\",\"sv3pt5-158\",\"sv8-170\",\"sv8-171\",\"sv8-174\",\"sv8-179\",\"sv8-185\",\"sv8-190\",\"sv8-41\",\"sv8-41\",\"sv8-41\",\"sv8-42\",\"sv8-42\"],[\"Water\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Croconaw\",\"Croconaw\",\"Cyrano\",\"Daisy's Help\",\"Deduction Kit\",\"Drayton\",\"Feebas\",\"Feebas\",\"Feebas\",\"Feraligatr\",\"Feraligatr\",\"Feraligatr\",\"Gust of Wind\",\"Lisia's Appeal\",\"Mary\",\"Milotic ex\",\"Milotic ex\",\"Misty's Tears\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Switch\",\"Totodile\",\"Totodile\",\"Totodile\",\"Totodile\",\"Tyme\"],[\"Water\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Water",
+          "seed": 17,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-63",
+          "base5-46",
+          "base5-3",
+          "base1-63",
+          "base5-46",
+          "base5-3",
+          "base1-63",
+          "base5-3",
+          "base1-63",
+          "sv8-48",
+          "sv8-48",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "sv8-48",
+          "base1-91",
+          "sv8-185",
+          "base1-93",
+          "base5-73",
+          "base1-88",
+          "sv8-170",
+          "sv8-174",
+          "sv8-190",
+          "base1-91",
+          "base1-95",
+          "gym2-118",
+          "base5-74",
+          "base1-73",
+          "base1-77"
+        ],
+        "energy": [
+          "Water"
+        ],
+        "anchor": "base5-3",
+        "middle": {
+          "initialAnchor": "neo1-5",
+          "alternativeAnchor": "base5-3",
+          "first": {
+            "strength": {
+              "score": 65.82,
+              "basicSlots": 7,
+              "readySlots": 4,
+              "earlyPressure": 5.71,
+              "basicHP": 35.71,
+              "retreat": 1,
+              "peakPressure": 46.38,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 3,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 32.79,
+              "prizePenalty": 3.4,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 93.49,
+              "basicSlots": 7,
+              "readySlots": 4,
+              "earlyPressure": 5.71,
+              "basicHP": 108.57,
+              "retreat": 1.86,
+              "peakPressure": 84.75,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.22,
+              "prizeAdjustedPeakPressure": 59.92,
+              "prizePenalty": 7.99,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "accepted": true,
+          "acceptance": "advanced-quality-rescue"
+        },
+        "strength": {
+          "score": 93.49,
+          "basicSlots": 7,
+          "readySlots": 4,
+          "earlyPressure": 5.71,
+          "basicHP": 108.57,
+          "retreat": 1.86,
+          "peakPressure": 84.75,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.22,
+          "prizeAdjustedPeakPressure": 59.92,
+          "prizePenalty": 7.99,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0,
+          "oneUnitPressure": 6.7688,
+          "twoUnitPressure": 6.7688,
+          "score": 10.8301
+        },
+        "audit": {
+          "case": {
+            "type": "Water",
+            "seed": 17,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "base5-3",
+          "energy": [
+            "Water"
+          ],
+          "profile": {
+            "pokemon": 12,
+            "trainer": 16,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.35,
+            "basic": 2,
+            "evolved": 1,
+            "earlySlots": 5,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-48"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym2-118"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-63",
+              "quantity": 4,
+              "name": "Squirtle",
+              "key": "Squirtle",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base5-46",
+              "quantity": 2,
+              "name": "Dark Wartortle",
+              "key": "Dark Wartortle",
+              "set": "base5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base5-3",
+              "quantity": 3,
+              "name": "Dark Blastoise",
+              "key": "Dark Blastoise",
+              "set": "base5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-48",
+              "quantity": 3,
+              "name": "Black Kyurem ex",
+              "key": "Black Kyurem ex",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 2,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-73",
+              "quantity": 1,
+              "name": "The Boss\u2019s Way",
+              "key": "The Boss's Way",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-170",
+              "quantity": 1,
+              "name": "Cyrano",
+              "key": "Cyrano",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-118",
+              "quantity": 1,
+              "name": "Misty's Tears",
+              "key": "Misty's Tears",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-74",
+              "quantity": 1,
+              "name": "Challenge!",
+              "key": "Challenge!",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-73",
+              "quantity": 1,
+              "name": "Impostor Professor Oak",
+              "key": "Impostor Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-77",
+              "quantity": 1,
+              "name": "Pok\u00e9mon Trader",
+              "key": "Pok\u00e9mon Trader",
+              "set": "base1",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 4,
+          "fingerprint": "[[\"base1-63\",\"base1-63\",\"base1-63\",\"base1-63\",\"base1-73\",\"base1-76\",\"base1-76\",\"base1-77\",\"base1-88\",\"base1-91\",\"base1-91\",\"base1-93\",\"base1-95\",\"base1-96\",\"base1-96\",\"base5-3\",\"base5-3\",\"base5-3\",\"base5-46\",\"base5-46\",\"base5-73\",\"base5-74\",\"gym2-118\",\"sv8-170\",\"sv8-174\",\"sv8-185\",\"sv8-190\",\"sv8-48\",\"sv8-48\",\"sv8-48\"],[\"Water\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Bill\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Challenge!\",\"Cyrano\",\"Dark Blastoise\",\"Dark Blastoise\",\"Dark Blastoise\",\"Dark Wartortle\",\"Dark Wartortle\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drayton\",\"Gust of Wind\",\"Impostor Professor Oak\",\"Misty's Tears\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Trader\",\"Precious Trolley\",\"Professor Oak\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Squirtle\",\"Switch\",\"The Boss's Way\",\"Tyme\"],[\"Water\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Water",
+          "seed": 41731,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "gym2-99",
+          "gym2-30",
+          "gym2-99",
+          "gym2-30",
+          "gym2-99",
+          "gym2-30",
+          "gym2-99",
+          "sv8-41",
+          "sv8-42",
+          "sv8-41",
+          "sv8-42",
+          "sv8-48",
+          "sv8-48",
+          "base1-96",
+          "base1-96",
+          "gym2-20",
+          "gym1-117",
+          "sv8-185",
+          "base1-91",
+          "sv8-187",
+          "gym2-118",
+          "sv8-190",
+          "sv8-170",
+          "sv3pt5-158",
+          "sv8-179",
+          "base1-95",
+          "gym2-116",
+          "gym2-120",
+          "gym2-118",
+          "gym2-103"
+        ],
+        "energy": [
+          "Water",
+          "Psychic"
+        ],
+        "anchor": "gym2-30",
+        "middle": {
+          "initialAnchor": "sv3pt5-55",
+          "alternativeAnchor": "gym2-30",
+          "first": {
+            "strength": {
+              "score": 94.19,
+              "basicSlots": 8,
+              "readySlots": 4,
+              "earlyPressure": 5,
+              "basicHP": 92.5,
+              "retreat": 1.5,
+              "peakPressure": 84.75,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.13,
+              "prizeAdjustedPeakPressure": 59.92,
+              "prizePenalty": 7.25,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 99.69,
+              "basicSlots": 8,
+              "readySlots": 4,
+              "earlyPressure": 10,
+              "basicHP": 82.5,
+              "retreat": 1.5,
+              "peakPressure": 84.75,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.13,
+              "prizeAdjustedPeakPressure": 59.92,
+              "prizePenalty": 7.25,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.3384,
+              "twoUnitChance": 0.5084,
+              "oneUnitPressure": 10.1533,
+              "twoUnitPressure": 11.8525,
+              "score": 24.3763
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 99.69,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 10,
+          "basicHP": 82.5,
+          "retreat": 1.5,
+          "peakPressure": 84.75,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.13,
+          "prizeAdjustedPeakPressure": 59.92,
+          "prizePenalty": 7.25,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.3384,
+          "twoUnitChance": 0.5084,
+          "oneUnitPressure": 10.1533,
+          "twoUnitPressure": 11.8525,
+          "score": 24.3763
+        },
+        "audit": {
+          "case": {
+            "type": "Water",
+            "seed": 41731,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "gym2-30",
+          "energy": [
+            "Water",
+            "Psychic"
+          ],
+          "profile": {
+            "pokemon": 13,
+            "trainer": 15,
+            "energy": 2,
+            "basicPokemon": 8
+          },
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.15,
+            "basic": 2.35,
+            "evolved": 1.35,
+            "earlySlots": 6,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-42"
+            },
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-48"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym2-118"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym2-116"
+            }
+          ],
+          "selected": [
+            {
+              "id": "gym2-99",
+              "quantity": 4,
+              "name": "Sabrina's Psyduck",
+              "key": "Sabrina's Psyduck",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-30",
+              "quantity": 3,
+              "name": "Sabrina's Golduck",
+              "key": "Sabrina's Golduck",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-41",
+              "quantity": 2,
+              "name": "Feebas",
+              "key": "Feebas",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-42",
+              "quantity": 2,
+              "name": "Milotic ex",
+              "key": "Milotic ex",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-48",
+              "quantity": 2,
+              "name": "Black Kyurem ex",
+              "key": "Black Kyurem ex",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "gym2-20",
+              "quantity": 1,
+              "name": "Sabrina",
+              "key": "Sabrina",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-117",
+              "quantity": 1,
+              "name": "Sabrina's ESP",
+              "key": "Sabrina's ESP",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-118",
+              "quantity": 2,
+              "name": "Misty's Tears",
+              "key": "Misty's Tears",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-170",
+              "quantity": 1,
+              "name": "Cyrano",
+              "key": "Cyrano",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-116",
+              "quantity": 1,
+              "name": "Master Ball",
+              "key": "Master Ball",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-120",
+              "quantity": 1,
+              "name": "Rocket's Secret Experiment",
+              "key": "Rocket's Secret Experiment",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-103",
+              "quantity": 1,
+              "name": "Erika's Kindness",
+              "key": "Erika's Kindness",
+              "set": "gym2",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 7,
+          "fingerprint": "[[\"base1-91\",\"base1-95\",\"base1-96\",\"base1-96\",\"gym1-117\",\"gym2-103\",\"gym2-116\",\"gym2-118\",\"gym2-118\",\"gym2-120\",\"gym2-20\",\"gym2-30\",\"gym2-30\",\"gym2-30\",\"gym2-99\",\"gym2-99\",\"gym2-99\",\"gym2-99\",\"sv3pt5-158\",\"sv8-170\",\"sv8-179\",\"sv8-185\",\"sv8-187\",\"sv8-190\",\"sv8-41\",\"sv8-41\",\"sv8-42\",\"sv8-42\",\"sv8-48\",\"sv8-48\"],[\"Psychic\",\"Water\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Cyrano\",\"Daisy's Help\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Erika's Kindness\",\"Feebas\",\"Feebas\",\"Lisia's Appeal\",\"Master Ball\",\"Milotic ex\",\"Milotic ex\",\"Misty's Tears\",\"Misty's Tears\",\"Precious Trolley\",\"Rocket's Secret Experiment\",\"Sabrina\",\"Sabrina's ESP\",\"Sabrina's Golduck\",\"Sabrina's Golduck\",\"Sabrina's Golduck\",\"Sabrina's Psyduck\",\"Sabrina's Psyduck\",\"Sabrina's Psyduck\",\"Sabrina's Psyduck\",\"Surfer\",\"Switch\",\"Tyme\"],[\"Psychic\",\"Water\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Water",
+          "seed": 41731,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "gym2-99",
+          "gym2-30",
+          "gym2-99",
+          "gym2-30",
+          "gym2-99",
+          "gym2-30",
+          "gym2-99",
+          "sv8-41",
+          "sv8-42",
+          "sv8-41",
+          "sv8-42",
+          "sv8-48",
+          "sv8-48",
+          "base1-96",
+          "base1-96",
+          "gym2-20",
+          "gym1-117",
+          "sv8-185",
+          "base1-91",
+          "sv8-187",
+          "gym2-118",
+          "sv8-190",
+          "sv8-170",
+          "sv3pt5-158",
+          "sv8-179",
+          "base1-95",
+          "gym2-116",
+          "gym2-120",
+          "gym2-118",
+          "gym2-103"
+        ],
+        "energy": [
+          "Water",
+          "Psychic"
+        ],
+        "anchor": "gym2-30",
+        "middle": {
+          "initialAnchor": "sv3pt5-55",
+          "alternativeAnchor": "gym2-30",
+          "first": {
+            "strength": {
+              "score": 94.19,
+              "basicSlots": 8,
+              "readySlots": 4,
+              "earlyPressure": 5,
+              "basicHP": 92.5,
+              "retreat": 1.5,
+              "peakPressure": 84.75,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.13,
+              "prizeAdjustedPeakPressure": 59.92,
+              "prizePenalty": 7.25,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 6.7688,
+              "twoUnitPressure": 6.7688,
+              "score": 10.8301
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 99.69,
+              "basicSlots": 8,
+              "readySlots": 4,
+              "earlyPressure": 10,
+              "basicHP": 82.5,
+              "retreat": 1.5,
+              "peakPressure": 84.75,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.13,
+              "prizeAdjustedPeakPressure": 59.92,
+              "prizePenalty": 7.25,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.3384,
+              "twoUnitChance": 0.5084,
+              "oneUnitPressure": 10.1533,
+              "twoUnitPressure": 11.8525,
+              "score": 24.3763
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 99.69,
+          "basicSlots": 8,
+          "readySlots": 4,
+          "earlyPressure": 10,
+          "basicHP": 82.5,
+          "retreat": 1.5,
+          "peakPressure": 84.75,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0.13,
+          "prizeAdjustedPeakPressure": 59.92,
+          "prizePenalty": 7.25,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.3384,
+          "twoUnitChance": 0.5084,
+          "oneUnitPressure": 10.1533,
+          "twoUnitPressure": 11.8525,
+          "score": 24.3763
+        },
+        "audit": {
+          "case": {
+            "type": "Water",
+            "seed": 41731,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "gym2-30",
+          "energy": [
+            "Water",
+            "Psychic"
+          ],
+          "profile": {
+            "pokemon": 13,
+            "trainer": 15,
+            "energy": 2,
+            "basicPokemon": 8
+          },
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.15,
+            "basic": 2.35,
+            "evolved": 1.35,
+            "earlySlots": 6,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-42"
+            },
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-48"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym2-118"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym2-116"
+            }
+          ],
+          "selected": [
+            {
+              "id": "gym2-99",
+              "quantity": 4,
+              "name": "Sabrina's Psyduck",
+              "key": "Sabrina's Psyduck",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-30",
+              "quantity": 3,
+              "name": "Sabrina's Golduck",
+              "key": "Sabrina's Golduck",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-41",
+              "quantity": 2,
+              "name": "Feebas",
+              "key": "Feebas",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-42",
+              "quantity": 2,
+              "name": "Milotic ex",
+              "key": "Milotic ex",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-48",
+              "quantity": 2,
+              "name": "Black Kyurem ex",
+              "key": "Black Kyurem ex",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "gym2-20",
+              "quantity": 1,
+              "name": "Sabrina",
+              "key": "Sabrina",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-117",
+              "quantity": 1,
+              "name": "Sabrina's ESP",
+              "key": "Sabrina's ESP",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-118",
+              "quantity": 2,
+              "name": "Misty's Tears",
+              "key": "Misty's Tears",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-170",
+              "quantity": 1,
+              "name": "Cyrano",
+              "key": "Cyrano",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-116",
+              "quantity": 1,
+              "name": "Master Ball",
+              "key": "Master Ball",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-120",
+              "quantity": 1,
+              "name": "Rocket's Secret Experiment",
+              "key": "Rocket's Secret Experiment",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-103",
+              "quantity": 1,
+              "name": "Erika's Kindness",
+              "key": "Erika's Kindness",
+              "set": "gym2",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 7,
+          "fingerprint": "[[\"base1-91\",\"base1-95\",\"base1-96\",\"base1-96\",\"gym1-117\",\"gym2-103\",\"gym2-116\",\"gym2-118\",\"gym2-118\",\"gym2-120\",\"gym2-20\",\"gym2-30\",\"gym2-30\",\"gym2-30\",\"gym2-99\",\"gym2-99\",\"gym2-99\",\"gym2-99\",\"sv3pt5-158\",\"sv8-170\",\"sv8-179\",\"sv8-185\",\"sv8-187\",\"sv8-190\",\"sv8-41\",\"sv8-41\",\"sv8-42\",\"sv8-42\",\"sv8-48\",\"sv8-48\"],[\"Psychic\",\"Water\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Black Kyurem ex\",\"Black Kyurem ex\",\"Cyrano\",\"Daisy's Help\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Erika's Kindness\",\"Feebas\",\"Feebas\",\"Lisia's Appeal\",\"Master Ball\",\"Milotic ex\",\"Milotic ex\",\"Misty's Tears\",\"Misty's Tears\",\"Precious Trolley\",\"Rocket's Secret Experiment\",\"Sabrina\",\"Sabrina's ESP\",\"Sabrina's Golduck\",\"Sabrina's Golduck\",\"Sabrina's Golduck\",\"Sabrina's Psyduck\",\"Sabrina's Psyduck\",\"Sabrina's Psyduck\",\"Sabrina's Psyduck\",\"Surfer\",\"Switch\",\"Tyme\"],[\"Psychic\",\"Water\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Fire",
+          "seed": 271,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "sv8-38",
+          "sv8-38",
+          "sv8-38",
+          "sv8-38",
+          "base1-28",
+          "sv3pt5-59",
+          "base1-28",
+          "sv3pt5-59",
+          "sv8-18",
+          "sv8-18",
+          "gym2-124",
+          "base1-91",
+          "sv8-185",
+          "sv3pt5-158",
+          "base1-93",
+          "base1-88",
+          "sv3pt5-156",
+          "sv8-187",
+          "base1-95",
+          "base1-71",
+          "sv8-174",
+          "base1-85",
+          "base1-94",
+          "base1-73",
+          "base1-82",
+          "base5-76",
+          "sv3pt5-159",
+          "gym2-124",
+          "base1-89",
+          "sv8-171"
+        ],
+        "energy": [
+          "Fire"
+        ],
+        "anchor": "sv8-38",
+        "middle": {
+          "initialAnchor": "sv8-35",
+          "alternativeAnchor": "sv8-38",
+          "first": {
+            "strength": {
+              "score": 117.76,
+              "basicSlots": 8,
+              "readySlots": 8,
+              "earlyPressure": 20.53,
+              "basicHP": 82.5,
+              "retreat": 1.25,
+              "peakPressure": 54.24,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.83,
+              "twoUnitChance": 0.9162,
+              "oneUnitPressure": 20.7837,
+              "twoUnitPressure": 22.5085,
+              "score": 49.7461
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 129.76,
+              "basicSlots": 8,
+              "readySlots": 8,
+              "earlyPressure": 25.53,
+              "basicHP": 112.5,
+              "retreat": 1.75,
+              "peakPressure": 54.24,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.83,
+              "twoUnitChance": 0.9162,
+              "oneUnitPressure": 24.8997,
+              "twoUnitPressure": 26.6245,
+              "score": 56.3317
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 129.76,
+          "basicSlots": 8,
+          "readySlots": 8,
+          "earlyPressure": 25.53,
+          "basicHP": 112.5,
+          "retreat": 1.75,
+          "peakPressure": 54.24,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 54.24,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.83,
+          "twoUnitChance": 0.9162,
+          "oneUnitPressure": 24.8997,
+          "twoUnitPressure": 26.6245,
+          "score": 56.3317
+        },
+        "audit": {
+          "case": {
+            "type": "Fire",
+            "seed": 271,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-38",
+          "energy": [
+            "Fire"
+          ],
+          "profile": {
+            "pokemon": 10,
+            "trainer": 20,
+            "energy": 0,
+            "basicPokemon": 8
+          },
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.5,
+            "basic": 1.65,
+            "evolved": 0.65,
+            "earlySlots": 6,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-59"
+            },
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-18"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "base1-82"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            }
+          ],
+          "selected": [
+            {
+              "id": "sv8-38",
+              "quantity": 4,
+              "name": "Gouging Fire",
+              "key": "Gouging Fire",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-28",
+              "quantity": 2,
+              "name": "Growlithe",
+              "key": "Growlithe",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-59",
+              "quantity": 2,
+              "name": "Arcanine",
+              "key": "Arcanine",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-18",
+              "quantity": 2,
+              "name": "Paldean Tauros",
+              "key": "Paldean Tauros",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-124",
+              "quantity": 2,
+              "name": "Fervor",
+              "key": "Fervor",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-71",
+              "quantity": 1,
+              "name": "Computer Search",
+              "key": "Computer Search",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-85",
+              "quantity": 1,
+              "name": "Pok\u00e9mon Center",
+              "key": "Pok\u00e9mon Center",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-94",
+              "quantity": 1,
+              "name": "Potion",
+              "key": "Potion",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-73",
+              "quantity": 1,
+              "name": "Impostor Professor Oak",
+              "key": "Impostor Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-82",
+              "quantity": 1,
+              "name": "Full Heal",
+              "key": "Full Heal",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-76",
+              "quantity": 1,
+              "name": "Imposter Oak\u2019s Revenge",
+              "key": "Imposter Oak's Revenge",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-159",
+              "quantity": 1,
+              "name": "Energy Sticker",
+              "key": "Energy Sticker",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-89",
+              "quantity": 1,
+              "name": "Revive",
+              "key": "Revive",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 6,
+          "fingerprint": "[[\"base1-28\",\"base1-28\",\"base1-71\",\"base1-73\",\"base1-82\",\"base1-85\",\"base1-88\",\"base1-89\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"base5-76\",\"gym2-124\",\"gym2-124\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-159\",\"sv3pt5-59\",\"sv3pt5-59\",\"sv8-171\",\"sv8-174\",\"sv8-18\",\"sv8-18\",\"sv8-185\",\"sv8-187\",\"sv8-38\",\"sv8-38\",\"sv8-38\",\"sv8-38\"],[\"Fire\"]]",
+          "nameFingerprint": "[[\"Arcanine\",\"Arcanine\",\"Bill\",\"Bill's Transfer\",\"Computer Search\",\"Daisy's Help\",\"Deduction Kit\",\"Drayton\",\"Energy Sticker\",\"Fervor\",\"Fervor\",\"Full Heal\",\"Gouging Fire\",\"Gouging Fire\",\"Gouging Fire\",\"Gouging Fire\",\"Growlithe\",\"Growlithe\",\"Gust of Wind\",\"Imposter Oak's Revenge\",\"Impostor Professor Oak\",\"Paldean Tauros\",\"Paldean Tauros\",\"Pok\u00e9mon Center\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Revive\",\"Surfer\",\"Switch\"],[\"Fire\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Fire",
+          "seed": 271,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "sv8-38",
+          "sv8-38",
+          "sv8-38",
+          "sv8-38",
+          "base1-28",
+          "sv3pt5-59",
+          "base1-28",
+          "sv3pt5-59",
+          "sv8-18",
+          "sv8-18",
+          "gym2-124",
+          "base1-91",
+          "sv8-185",
+          "sv3pt5-158",
+          "base1-93",
+          "base1-88",
+          "sv3pt5-156",
+          "sv8-187",
+          "base1-95",
+          "base1-71",
+          "sv8-174",
+          "base1-85",
+          "base1-94",
+          "base1-73",
+          "base1-82",
+          "base5-76",
+          "sv3pt5-159",
+          "gym2-124",
+          "base1-89",
+          "sv8-171"
+        ],
+        "energy": [
+          "Fire"
+        ],
+        "anchor": "sv8-38",
+        "middle": {
+          "initialAnchor": "sv8-35",
+          "alternativeAnchor": "sv8-38",
+          "first": {
+            "strength": {
+              "score": 117.76,
+              "basicSlots": 8,
+              "readySlots": 8,
+              "earlyPressure": 20.53,
+              "basicHP": 82.5,
+              "retreat": 1.25,
+              "peakPressure": 54.24,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.83,
+              "twoUnitChance": 0.9162,
+              "oneUnitPressure": 20.7837,
+              "twoUnitPressure": 22.5085,
+              "score": 49.7461
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 129.76,
+              "basicSlots": 8,
+              "readySlots": 8,
+              "earlyPressure": 25.53,
+              "basicHP": 112.5,
+              "retreat": 1.75,
+              "peakPressure": 54.24,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 54.24,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.83,
+              "twoUnitChance": 0.9162,
+              "oneUnitPressure": 24.8997,
+              "twoUnitPressure": 26.6245,
+              "score": 56.3317
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 129.76,
+          "basicSlots": 8,
+          "readySlots": 8,
+          "earlyPressure": 25.53,
+          "basicHP": 112.5,
+          "retreat": 1.75,
+          "peakPressure": 54.24,
+          "naturalTwoBasicChance": 0.62,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 54.24,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.83,
+          "twoUnitChance": 0.9162,
+          "oneUnitPressure": 24.8997,
+          "twoUnitPressure": 26.6245,
+          "score": 56.3317
+        },
+        "audit": {
+          "case": {
+            "type": "Fire",
+            "seed": 271,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-38",
+          "energy": [
+            "Fire"
+          ],
+          "profile": {
+            "pokemon": 10,
+            "trainer": 20,
+            "energy": 0,
+            "basicPokemon": 8
+          },
+          "opening": {
+            "basicSlots": 8,
+            "naturalTwoBasicChance": 0.6230238726790451
+          },
+          "setup": {
+            "draw": 2.5,
+            "basic": 1.65,
+            "evolved": 0.65,
+            "earlySlots": 6,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-59"
+            },
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv8-18"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "base1-82"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "sv8-171"
+            }
+          ],
+          "selected": [
+            {
+              "id": "sv8-38",
+              "quantity": 4,
+              "name": "Gouging Fire",
+              "key": "Gouging Fire",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-28",
+              "quantity": 2,
+              "name": "Growlithe",
+              "key": "Growlithe",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-59",
+              "quantity": 2,
+              "name": "Arcanine",
+              "key": "Arcanine",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-18",
+              "quantity": 2,
+              "name": "Paldean Tauros",
+              "key": "Paldean Tauros",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-124",
+              "quantity": 2,
+              "name": "Fervor",
+              "key": "Fervor",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-71",
+              "quantity": 1,
+              "name": "Computer Search",
+              "key": "Computer Search",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-85",
+              "quantity": 1,
+              "name": "Pok\u00e9mon Center",
+              "key": "Pok\u00e9mon Center",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-94",
+              "quantity": 1,
+              "name": "Potion",
+              "key": "Potion",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-73",
+              "quantity": 1,
+              "name": "Impostor Professor Oak",
+              "key": "Impostor Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-82",
+              "quantity": 1,
+              "name": "Full Heal",
+              "key": "Full Heal",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base5-76",
+              "quantity": 1,
+              "name": "Imposter Oak\u2019s Revenge",
+              "key": "Imposter Oak's Revenge",
+              "set": "base5",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-159",
+              "quantity": 1,
+              "name": "Energy Sticker",
+              "key": "Energy Sticker",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-89",
+              "quantity": 1,
+              "name": "Revive",
+              "key": "Revive",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-171",
+              "quantity": 1,
+              "name": "Deduction Kit",
+              "key": "Deduction Kit",
+              "set": "sv8",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 6,
+          "fingerprint": "[[\"base1-28\",\"base1-28\",\"base1-71\",\"base1-73\",\"base1-82\",\"base1-85\",\"base1-88\",\"base1-89\",\"base1-91\",\"base1-93\",\"base1-94\",\"base1-95\",\"base5-76\",\"gym2-124\",\"gym2-124\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-159\",\"sv3pt5-59\",\"sv3pt5-59\",\"sv8-171\",\"sv8-174\",\"sv8-18\",\"sv8-18\",\"sv8-185\",\"sv8-187\",\"sv8-38\",\"sv8-38\",\"sv8-38\",\"sv8-38\"],[\"Fire\"]]",
+          "nameFingerprint": "[[\"Arcanine\",\"Arcanine\",\"Bill\",\"Bill's Transfer\",\"Computer Search\",\"Daisy's Help\",\"Deduction Kit\",\"Drayton\",\"Energy Sticker\",\"Fervor\",\"Fervor\",\"Full Heal\",\"Gouging Fire\",\"Gouging Fire\",\"Gouging Fire\",\"Gouging Fire\",\"Growlithe\",\"Growlithe\",\"Gust of Wind\",\"Imposter Oak's Revenge\",\"Impostor Professor Oak\",\"Paldean Tauros\",\"Paldean Tauros\",\"Pok\u00e9mon Center\",\"Potion\",\"Precious Trolley\",\"Professor Oak\",\"Revive\",\"Surfer\",\"Switch\"],[\"Fire\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Lightning",
+          "seed": 337,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "sv8-60",
+          "base1-53",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "base1-58",
+          "sv8-185",
+          "base1-91",
+          "sv8-179",
+          "sv3pt5-158",
+          "base1-71",
+          "base1-88",
+          "sv8-190",
+          "sv8-174",
+          "sv3pt5-156",
+          "base1-93",
+          "base1-95",
+          "base1-77"
+        ],
+        "energy": [
+          "Lightning"
+        ],
+        "anchor": "sv8-60",
+        "middle": {
+          "initialAnchor": "sv8-60",
+          "alternativeAnchor": "neo3-22",
+          "first": {
+            "strength": {
+              "score": 105.58,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 21.65,
+              "basicHP": 40,
+              "retreat": 1,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 52.17,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 8.7958,
+              "twoUnitPressure": 33.1561,
+              "score": 33.9669
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 88.65,
+              "basicSlots": 8,
+              "readySlots": 2,
+              "earlyPressure": 4.55,
+              "basicHP": 90,
+              "retreat": 0.75,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 6,
+              "openingPrizeRisk": 0.15,
+              "prizeAdjustedPeakPressure": 52.17,
+              "prizePenalty": 1.2,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.4184,
+              "oneUnitPressure": 4.1839,
+              "twoUnitPressure": 12.5517,
+              "score": 14.2253
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 105.58,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 21.65,
+          "basicHP": 40,
+          "retreat": 1,
+          "peakPressure": 52.17,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 52.17,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.8796,
+          "oneUnitPressure": 8.7958,
+          "twoUnitPressure": 33.1561,
+          "score": 33.9669
+        },
+        "audit": {
+          "case": {
+            "type": "Lightning",
+            "seed": 337,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-60",
+          "energy": [
+            "Lightning"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 14,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.35,
+            "basic": 1.65,
+            "evolved": 0.65,
+            "earlySlots": 5,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-26"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-53",
+              "quantity": 4,
+              "name": "Magnemite",
+              "key": "Magnemite",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-9",
+              "quantity": 2,
+              "name": "Magneton",
+              "key": "Magneton",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-60",
+              "quantity": 3,
+              "name": "Magnezone",
+              "key": "Magnezone",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-58",
+              "quantity": 3,
+              "name": "Pikachu",
+              "key": "Pikachu",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-26",
+              "quantity": 2,
+              "name": "Raichu",
+              "key": "Raichu",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-71",
+              "quantity": 1,
+              "name": "Computer Search",
+              "key": "Computer Search",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-77",
+              "quantity": 1,
+              "name": "Pok\u00e9mon Trader",
+              "key": "Pok\u00e9mon Trader",
+              "set": "base1",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 2,
+          "fingerprint": "[[\"base1-53\",\"base1-53\",\"base1-53\",\"base1-53\",\"base1-58\",\"base1-58\",\"base1-58\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-77\",\"base1-88\",\"base1-9\",\"base1-9\",\"base1-91\",\"base1-93\",\"base1-95\",\"base1-96\",\"base1-96\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-26\",\"sv3pt5-26\",\"sv8-174\",\"sv8-179\",\"sv8-185\",\"sv8-190\",\"sv8-60\",\"sv8-60\",\"sv8-60\"],[\"Lightning\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Bill's Transfer\",\"Computer Search\",\"Daisy's Help\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drayton\",\"Gust of Wind\",\"Lisia's Appeal\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magneton\",\"Magnezone\",\"Magnezone\",\"Magnezone\",\"Pikachu\",\"Pikachu\",\"Pikachu\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Trader\",\"Precious Trolley\",\"Professor Oak\",\"Raichu\",\"Raichu\",\"Switch\",\"Tyme\"],[\"Lightning\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Lightning",
+          "seed": 337,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "base1-9",
+          "sv8-60",
+          "base1-53",
+          "sv8-60",
+          "base1-53",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-58",
+          "sv3pt5-26",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "base1-58",
+          "sv8-185",
+          "base1-91",
+          "sv8-179",
+          "sv3pt5-158",
+          "base1-71",
+          "base1-88",
+          "sv8-190",
+          "sv8-174",
+          "sv3pt5-156",
+          "base1-93",
+          "base1-95",
+          "base1-77"
+        ],
+        "energy": [
+          "Lightning"
+        ],
+        "anchor": "sv8-60",
+        "middle": {
+          "initialAnchor": "sv8-60",
+          "alternativeAnchor": "neo3-22",
+          "first": {
+            "strength": {
+              "score": 105.58,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 21.65,
+              "basicHP": 40,
+              "retreat": 1,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 52.17,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.8796,
+              "oneUnitPressure": 8.7958,
+              "twoUnitPressure": 33.1561,
+              "score": 33.9669
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 88.65,
+              "basicSlots": 8,
+              "readySlots": 2,
+              "earlyPressure": 4.55,
+              "basicHP": 90,
+              "retreat": 0.75,
+              "peakPressure": 52.17,
+              "naturalTwoBasicChance": 0.62,
+              "reliableEarlySlots": 6,
+              "openingPrizeRisk": 0.15,
+              "prizeAdjustedPeakPressure": 52.17,
+              "prizePenalty": 1.2,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0.4184,
+              "oneUnitPressure": 4.1839,
+              "twoUnitPressure": 12.5517,
+              "score": 14.2253
+            }
+          },
+          "accepted": false
+        },
+        "strength": {
+          "score": 105.58,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 21.65,
+          "basicHP": 40,
+          "retreat": 1,
+          "peakPressure": 52.17,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 4,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 52.17,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0,
+          "twoUnitChance": 0.8796,
+          "oneUnitPressure": 8.7958,
+          "twoUnitPressure": 33.1561,
+          "score": 33.9669
+        },
+        "audit": {
+          "case": {
+            "type": "Lightning",
+            "seed": 337,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "sv8-60",
+          "energy": [
+            "Lightning"
+          ],
+          "profile": {
+            "pokemon": 14,
+            "trainer": 14,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.35,
+            "basic": 1.65,
+            "evolved": 0.65,
+            "earlySlots": 5,
+            "reliableEarlySlots": 4
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "sv3pt5-26"
+            }
+          ],
+          "selected": [
+            {
+              "id": "base1-53",
+              "quantity": 4,
+              "name": "Magnemite",
+              "key": "Magnemite",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-9",
+              "quantity": 2,
+              "name": "Magneton",
+              "key": "Magneton",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv8-60",
+              "quantity": 3,
+              "name": "Magnezone",
+              "key": "Magnezone",
+              "set": "sv8",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-58",
+              "quantity": 3,
+              "name": "Pikachu",
+              "key": "Pikachu",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "sv3pt5-26",
+              "quantity": 2,
+              "name": "Raichu",
+              "key": "Raichu",
+              "set": "sv3pt5",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-179",
+              "quantity": 1,
+              "name": "Lisia's Appeal",
+              "key": "Lisia's Appeal",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-71",
+              "quantity": 1,
+              "name": "Computer Search",
+              "key": "Computer Search",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-190",
+              "quantity": 1,
+              "name": "Tyme",
+              "key": "Tyme",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-174",
+              "quantity": 1,
+              "name": "Drayton",
+              "key": "Drayton",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-77",
+              "quantity": 1,
+              "name": "Pok\u00e9mon Trader",
+              "key": "Pok\u00e9mon Trader",
+              "set": "base1",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 2,
+          "fingerprint": "[[\"base1-53\",\"base1-53\",\"base1-53\",\"base1-53\",\"base1-58\",\"base1-58\",\"base1-58\",\"base1-71\",\"base1-76\",\"base1-76\",\"base1-77\",\"base1-88\",\"base1-9\",\"base1-9\",\"base1-91\",\"base1-93\",\"base1-95\",\"base1-96\",\"base1-96\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv3pt5-26\",\"sv3pt5-26\",\"sv8-174\",\"sv8-179\",\"sv8-185\",\"sv8-190\",\"sv8-60\",\"sv8-60\",\"sv8-60\"],[\"Lightning\"]]",
+          "nameFingerprint": "[[\"Bill\",\"Bill's Transfer\",\"Computer Search\",\"Daisy's Help\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Drayton\",\"Gust of Wind\",\"Lisia's Appeal\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magnemite\",\"Magneton\",\"Magneton\",\"Magnezone\",\"Magnezone\",\"Magnezone\",\"Pikachu\",\"Pikachu\",\"Pikachu\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Trader\",\"Precious Trolley\",\"Professor Oak\",\"Raichu\",\"Raichu\",\"Switch\",\"Tyme\"],[\"Lightning\"]]"
+        }
+      }
+    },
+    {
+      "baseline": {
+        "opts": {
+          "type": "Psychic",
+          "seed": 421,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "gym1-91",
+          "gym2-58",
+          "gym2-16",
+          "gym1-91",
+          "gym2-58",
+          "gym2-16",
+          "gym1-91",
+          "gym1-91",
+          "base1-43",
+          "base1-32",
+          "base1-1",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "gym2-20",
+          "gym1-117",
+          "base1-43",
+          "base1-43",
+          "sv8-185",
+          "base1-91",
+          "base1-93",
+          "sv3pt5-158",
+          "gym2-120",
+          "base1-88",
+          "base1-95",
+          "sv8-187",
+          "sv3pt5-156",
+          "gym1-114",
+          "gym2-121"
+        ],
+        "energy": [
+          "Psychic"
+        ],
+        "anchor": "gym2-16",
+        "middle": {
+          "initialAnchor": "base3-43",
+          "alternativeAnchor": "gym2-16",
+          "first": {
+            "strength": {
+              "score": 51.42,
+              "basicSlots": 7,
+              "readySlots": 0,
+              "earlyPressure": 0,
+              "basicHP": 105.71,
+              "retreat": 0.57,
+              "peakPressure": 8.08,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.29,
+              "prizeAdjustedPeakPressure": 8.08,
+              "prizePenalty": 2.29,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 0,
+              "twoUnitPressure": 0,
+              "score": 0
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 81.35,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 15.71,
+              "basicHP": 35.71,
+              "retreat": 0,
+              "peakPressure": 20,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 3,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 20,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.6769,
+              "twoUnitChance": 0.6769,
+              "oneUnitPressure": 15.5646,
+              "twoUnitPressure": 15.5646,
+              "score": 37.0873
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 81.35,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 15.71,
+          "basicHP": 35.71,
+          "retreat": 0,
+          "peakPressure": 20,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 3,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 20,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.6769,
+          "twoUnitChance": 0.6769,
+          "oneUnitPressure": 15.5646,
+          "twoUnitPressure": 15.5646,
+          "score": 37.0873
+        },
+        "audit": {
+          "case": {
+            "type": "Psychic",
+            "seed": 421,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "gym2-16",
+          "energy": [
+            "Psychic"
+          ],
+          "profile": {
+            "pokemon": 13,
+            "trainer": 15,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.5,
+            "basic": 1.35,
+            "evolved": 0.35,
+            "earlySlots": 6,
+            "reliableEarlySlots": 3
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "base1-1"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym1-114"
+            }
+          ],
+          "selected": [
+            {
+              "id": "gym1-91",
+              "quantity": 4,
+              "name": "Sabrina's Abra",
+              "key": "Sabrina's Abra",
+              "set": "gym1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-58",
+              "quantity": 2,
+              "name": "Sabrina's Kadabra",
+              "key": "Sabrina's Kadabra",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-16",
+              "quantity": 2,
+              "name": "Sabrina's Alakazam",
+              "key": "Sabrina's Alakazam",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-43",
+              "quantity": 3,
+              "name": "Abra",
+              "key": "Abra",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-32",
+              "quantity": 1,
+              "name": "Kadabra",
+              "key": "Kadabra",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-1",
+              "quantity": 1,
+              "name": "Alakazam",
+              "key": "Alakazam",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "gym2-20",
+              "quantity": 1,
+              "name": "Sabrina",
+              "key": "Sabrina",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-117",
+              "quantity": 1,
+              "name": "Sabrina's ESP",
+              "key": "Sabrina's ESP",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-120",
+              "quantity": 1,
+              "name": "Rocket's Secret Experiment",
+              "key": "Rocket's Secret Experiment",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-114",
+              "quantity": 1,
+              "name": "Misty's Wrath",
+              "key": "Misty's Wrath",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-121",
+              "quantity": 1,
+              "name": "Sabrina's Psychic Control",
+              "key": "Sabrina's Psychic Control",
+              "set": "gym2",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 2,
+          "fingerprint": "[[\"base1-1\",\"base1-32\",\"base1-43\",\"base1-43\",\"base1-43\",\"base1-76\",\"base1-76\",\"base1-88\",\"base1-91\",\"base1-93\",\"base1-95\",\"base1-96\",\"base1-96\",\"gym1-114\",\"gym1-117\",\"gym1-91\",\"gym1-91\",\"gym1-91\",\"gym1-91\",\"gym2-120\",\"gym2-121\",\"gym2-16\",\"gym2-16\",\"gym2-20\",\"gym2-58\",\"gym2-58\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv8-185\",\"sv8-187\"],[\"Psychic\"]]",
+          "nameFingerprint": "[[\"Abra\",\"Abra\",\"Abra\",\"Alakazam\",\"Bill\",\"Bill's Transfer\",\"Daisy's Help\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gust of Wind\",\"Kadabra\",\"Misty's Wrath\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Professor Oak\",\"Rocket's Secret Experiment\",\"Sabrina\",\"Sabrina's Abra\",\"Sabrina's Abra\",\"Sabrina's Abra\",\"Sabrina's Abra\",\"Sabrina's Alakazam\",\"Sabrina's Alakazam\",\"Sabrina's ESP\",\"Sabrina's Kadabra\",\"Sabrina's Kadabra\",\"Sabrina's Psychic Control\",\"Surfer\",\"Switch\"],[\"Psychic\"]]"
+        }
+      },
+      "candidate": {
+        "opts": {
+          "type": "Psychic",
+          "seed": 421,
+          "difficulty": "Advanced",
+          "sets": [
+            "base1",
+            "base2",
+            "base3",
+            "base5",
+            "gym1",
+            "gym2",
+            "neo1",
+            "neo2",
+            "neo3",
+            "neo4",
+            "sv3pt5",
+            "sv8"
+          ]
+        },
+        "ok": true,
+        "cards": [
+          "gym1-91",
+          "gym2-58",
+          "gym2-16",
+          "gym1-91",
+          "gym2-58",
+          "gym2-16",
+          "gym1-91",
+          "gym1-91",
+          "base1-43",
+          "base1-32",
+          "base1-1",
+          "base1-76",
+          "base1-76",
+          "base1-96",
+          "base1-96",
+          "gym2-20",
+          "gym1-117",
+          "base1-43",
+          "base1-43",
+          "sv8-185",
+          "base1-91",
+          "base1-93",
+          "sv3pt5-158",
+          "gym2-120",
+          "base1-88",
+          "base1-95",
+          "sv8-187",
+          "sv3pt5-156",
+          "gym1-114",
+          "gym2-121"
+        ],
+        "energy": [
+          "Psychic"
+        ],
+        "anchor": "gym2-16",
+        "middle": {
+          "initialAnchor": "base3-43",
+          "alternativeAnchor": "gym2-16",
+          "first": {
+            "strength": {
+              "score": 51.42,
+              "basicSlots": 7,
+              "readySlots": 0,
+              "earlyPressure": 0,
+              "basicHP": 105.71,
+              "retreat": 0.57,
+              "peakPressure": 8.08,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 4,
+              "openingPrizeRisk": 0.29,
+              "prizeAdjustedPeakPressure": 8.08,
+              "prizePenalty": 2.29,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0,
+              "twoUnitChance": 0,
+              "oneUnitPressure": 0,
+              "twoUnitPressure": 0,
+              "score": 0
+            }
+          },
+          "alternative": {
+            "strength": {
+              "score": 81.35,
+              "basicSlots": 7,
+              "readySlots": 7,
+              "earlyPressure": 15.71,
+              "basicHP": 35.71,
+              "retreat": 0,
+              "peakPressure": 20,
+              "naturalTwoBasicChance": 0.53,
+              "reliableEarlySlots": 3,
+              "openingPrizeRisk": 0,
+              "prizeAdjustedPeakPressure": 20,
+              "prizePenalty": 0,
+              "synergyBonus": 0,
+              "synergyRoutes": {}
+            },
+            "readiness": {
+              "oneUnitChance": 0.6769,
+              "twoUnitChance": 0.6769,
+              "oneUnitPressure": 15.5646,
+              "twoUnitPressure": 15.5646,
+              "score": 37.0873
+            }
+          },
+          "accepted": true
+        },
+        "strength": {
+          "score": 81.35,
+          "basicSlots": 7,
+          "readySlots": 7,
+          "earlyPressure": 15.71,
+          "basicHP": 35.71,
+          "retreat": 0,
+          "peakPressure": 20,
+          "naturalTwoBasicChance": 0.53,
+          "reliableEarlySlots": 3,
+          "openingPrizeRisk": 0,
+          "prizeAdjustedPeakPressure": 20,
+          "prizePenalty": 0,
+          "synergyBonus": 0,
+          "synergyRoutes": {}
+        },
+        "readiness": {
+          "oneUnitChance": 0.6769,
+          "twoUnitChance": 0.6769,
+          "oneUnitPressure": 15.5646,
+          "twoUnitPressure": 15.5646,
+          "score": 37.0873
+        },
+        "audit": {
+          "case": {
+            "type": "Psychic",
+            "seed": 421,
+            "difficulty": "Advanced",
+            "sets": [
+              "base1",
+              "base2",
+              "base3",
+              "base5",
+              "gym1",
+              "gym2",
+              "neo1",
+              "neo2",
+              "neo3",
+              "neo4",
+              "sv3pt5",
+              "sv8"
+            ],
+            "theme": "any"
+          },
+          "generated": true,
+          "anchorId": "gym2-16",
+          "energy": [
+            "Psychic"
+          ],
+          "profile": {
+            "pokemon": 13,
+            "trainer": 15,
+            "energy": 2,
+            "basicPokemon": 7
+          },
+          "opening": {
+            "basicSlots": 7,
+            "naturalTwoBasicChance": 0.532475685234306
+          },
+          "setup": {
+            "draw": 2.5,
+            "basic": 1.35,
+            "evolved": 0.35,
+            "earlySlots": 6,
+            "reliableEarlySlots": 3
+          },
+          "issues": [],
+          "flags": [
+            {
+              "code": "compatible-attacker",
+              "detail": "At least one ordinary printed attack cost fits the Energy Zone; strategic contribution not yet classified.",
+              "cardId": "base1-1"
+            },
+            {
+              "code": "unclassified",
+              "detail": "No verified selection relationship recorded yet; review this card.",
+              "cardId": "gym1-114"
+            }
+          ],
+          "selected": [
+            {
+              "id": "gym1-91",
+              "quantity": 4,
+              "name": "Sabrina's Abra",
+              "key": "Sabrina's Abra",
+              "set": "gym1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-58",
+              "quantity": 2,
+              "name": "Sabrina's Kadabra",
+              "key": "Sabrina's Kadabra",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "gym2-16",
+              "quantity": 2,
+              "name": "Sabrina's Alakazam",
+              "key": "Sabrina's Alakazam",
+              "set": "gym2",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-43",
+              "quantity": 3,
+              "name": "Abra",
+              "key": "Abra",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-32",
+              "quantity": 1,
+              "name": "Kadabra",
+              "key": "Kadabra",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-1",
+              "quantity": 1,
+              "name": "Alakazam",
+              "key": "Alakazam",
+              "set": "base1",
+              "kind": "pokemon"
+            },
+            {
+              "id": "base1-76",
+              "quantity": 2,
+              "name": "Pok\u00e9mon Breeder",
+              "key": "Pok\u00e9mon Breeder",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-96",
+              "quantity": 2,
+              "name": "Double Colorless Energy",
+              "key": "Double Colorless Energy",
+              "set": "base1",
+              "kind": "energy"
+            },
+            {
+              "id": "gym2-20",
+              "quantity": 1,
+              "name": "Sabrina",
+              "key": "Sabrina",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-117",
+              "quantity": 1,
+              "name": "Sabrina's ESP",
+              "key": "Sabrina's ESP",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-185",
+              "quantity": 1,
+              "name": "Precious Trolley",
+              "key": "Precious Trolley",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-91",
+              "quantity": 1,
+              "name": "Bill",
+              "key": "Bill",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-93",
+              "quantity": 1,
+              "name": "Gust of Wind",
+              "key": "Gust of Wind",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-158",
+              "quantity": 1,
+              "name": "Daisy's Help",
+              "key": "Daisy's Help",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-120",
+              "quantity": 1,
+              "name": "Rocket's Secret Experiment",
+              "key": "Rocket's Secret Experiment",
+              "set": "gym2",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-88",
+              "quantity": 1,
+              "name": "Professor Oak",
+              "key": "Professor Oak",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "base1-95",
+              "quantity": 1,
+              "name": "Switch",
+              "key": "Switch",
+              "set": "base1",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv8-187",
+              "quantity": 1,
+              "name": "Surfer",
+              "key": "Surfer",
+              "set": "sv8",
+              "kind": "trainer"
+            },
+            {
+              "id": "sv3pt5-156",
+              "quantity": 1,
+              "name": "Bill's Transfer",
+              "key": "Bill's Transfer",
+              "set": "sv3pt5",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym1-114",
+              "quantity": 1,
+              "name": "Misty's Wrath",
+              "key": "Misty's Wrath",
+              "set": "gym1",
+              "kind": "trainer"
+            },
+            {
+              "id": "gym2-121",
+              "quantity": 1,
+              "name": "Sabrina's Psychic Control",
+              "key": "Sabrina's Psychic Control",
+              "set": "gym2",
+              "kind": "trainer"
+            }
+          ],
+          "reviewSlots": 2,
+          "fingerprint": "[[\"base1-1\",\"base1-32\",\"base1-43\",\"base1-43\",\"base1-43\",\"base1-76\",\"base1-76\",\"base1-88\",\"base1-91\",\"base1-93\",\"base1-95\",\"base1-96\",\"base1-96\",\"gym1-114\",\"gym1-117\",\"gym1-91\",\"gym1-91\",\"gym1-91\",\"gym1-91\",\"gym2-120\",\"gym2-121\",\"gym2-16\",\"gym2-16\",\"gym2-20\",\"gym2-58\",\"gym2-58\",\"sv3pt5-156\",\"sv3pt5-158\",\"sv8-185\",\"sv8-187\"],[\"Psychic\"]]",
+          "nameFingerprint": "[[\"Abra\",\"Abra\",\"Abra\",\"Alakazam\",\"Bill\",\"Bill's Transfer\",\"Daisy's Help\",\"Double Colorless Energy\",\"Double Colorless Energy\",\"Gust of Wind\",\"Kadabra\",\"Misty's Wrath\",\"Pok\u00e9mon Breeder\",\"Pok\u00e9mon Breeder\",\"Precious Trolley\",\"Professor Oak\",\"Rocket's Secret Experiment\",\"Sabrina\",\"Sabrina's Abra\",\"Sabrina's Abra\",\"Sabrina's Abra\",\"Sabrina's Abra\",\"Sabrina's Alakazam\",\"Sabrina's Alakazam\",\"Sabrina's ESP\",\"Sabrina's Kadabra\",\"Sabrina's Kadabra\",\"Sabrina's Psychic Control\",\"Surfer\",\"Switch\"],[\"Psychic\"]]"
+        }
+      }
+    }
+  ]
+}
