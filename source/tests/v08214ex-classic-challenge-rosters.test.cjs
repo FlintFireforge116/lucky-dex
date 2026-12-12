@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',D=require(A+'tcg-classic-battle-data'),R=require(A+'tcg-classic-rulesets');
+const {check,summarize,TIERS,runFixture}=require('../scripts/audit-classic-challenge-rosters.cjs');
+const f=require('../docs/CLASSIC_RANDOM_CHALLENGES_v0.69.1214ew.json').results[0];
+const rows=D.CARDS.filter(c=>c.setId==='base1'&&c.battleEnabled&&c.deckEligible&&!c.basicEnergy).map(c=>({gameplayId:c.id,quantity:4}));
+const result={ok:true,...f.witness};
+test('legal player witness passes independent readiness and ownership checks',()=>{assert.equal(check(result,f.ruleset,rows).status,'legal');});
+test('generation failure and invalid returned deck are distinct',()=>{assert.equal(check({ok:false,error:'no deck'},f.ruleset,rows).status,'generation-failed');assert.equal(check(result,f.ruleset,[]).status,'invalid');assert.equal(check({...result,energyTypes:[]},f.ruleset,rows).status,'invalid');assert.equal(check(result,{...f.ruleset,bannedCardIds:[result.cards[0]]},rows).status,'invalid');});
+test('roster summary requires player and all four tiers; duplicate rows rejected',()=>{const r=['player',...TIERS].map(mode=>({fixture:0,mode,status:'legal'}));assert.equal(summarize(r.slice(0,4)).completeLegalRosters,0);assert.equal(summarize(r).completeLegalRosters,1);assert.equal(summarize([...r.slice(0,4),{...r[4],status:'generation-failed'}]).completeLegalRosters,0);assert.throws(()=>summarize([...r,r[0]]),/Duplicate/);});
+test('real Base Set roster uses identical restrictions for all tiers',()=>{const out=[];runFixture(f,0,r=>out.push(r));assert.equal(out.length,5);assert.equal(summarize(out).completeLegalRosters,1);for(const r of out)assert.ok(R.validate(r.cards,f.ruleset,r.energyTypes).ok);});
