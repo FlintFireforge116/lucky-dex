@@ -1143,3 +1143,54 @@ html.android-native-inset body.tcgp-battle-live .tcgp-live-arena:not(.format-cla
 
 /* Reversible Stadium selection: both halves remain legible on a narrow screen. */
 .tcgp-stadium-orientation{display:grid;gap:10px;width:100%}.tcgp-stadium-orientation .tcgp-battle-action{white-space:normal;text-align:left;line-height:1.35;padding:12px}.tcgp-stadium-orientation .tcgp-battle-action[aria-pressed="true"]{outline:2px solid #9ad8ff;outline-offset:2px}.tcgp-stadium-opposing{display:block;font-size:.86em;margin-top:5px;opacity:.9}.tcgp-stadium-facing{display:grid;gap:1px;border:1px solid #56778c;border-radius:12px;overflow:hidden;margin:8px 0}.tcgp-stadium-facing>div{padding:10px;background:rgba(110,153,181,.12)}.tcgp-stadium-facing small{font-weight:700;letter-spacing:.07em}.tcgp-stadium-facing p{margin:4px 0 0;line-height:1.35}
+
+/* 1214fk: shared Pocket / Classic home hub. Strictly scoped to menu screens. */
+.tcgp-hub{display:grid;gap:10px;min-width:0;max-width:680px;width:100%;margin:0 auto;color:#f0f4fa;scroll-margin-top:60px;--hub-edge:#304159;--hub-soft:#aab9cc;--hub-panel:#182233;--hub-blue:#76c6ff}
+.tcgp-hub *{box-sizing:border-box;min-width:0}
+.tcgp-hub .tcgp-battle-format-switch{margin:0;gap:6px}
+.tcgp-hub .tcgp-battle-format-switch button{min-height:42px;font-size:12px;letter-spacing:.04em;border-radius:10px}
+.tcgp-hub-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--hub-edge);border-radius:12px;background:#121c2a;padding:8px 10px}
+.tcgp-hub-mode.is-lab{border-color:#786137;background:#29251f}
+.tcgp-hub-mode strong,.tcgp-hub-mode small{display:block}.tcgp-hub-mode strong{font-size:13px}.tcgp-hub-mode small{font-size:11px;line-height:1.35;color:var(--hub-soft);margin-top:2px}
+.tcgp-hub-mode .tcgp-battle-action{flex:0 0 auto;min-height:36px;font-size:12px;padding:6px 10px}
+.tcgp-hub-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--hub-edge);border-radius:12px;background:#101927}
+.tcgp-hub-nav button{min-height:44px;border-radius:8px;background:transparent;color:var(--hub-soft);border:1px solid transparent;padding:5px 2px;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.tcgp-hub-nav button[aria-pressed="true"]{background:#203b54;color:#e5f4ff;border-color:#4779a0}
+.tcgp-hub-nav button[data-id="lab"]{grid-column:1/-1;min-height:35px;border-top:1px solid #3e3c3b;color:#f0d19b;font-size:11px}
+.tcgp-hub-pane{display:grid;gap:10px;align-content:start;min-width:0}
+.tcgp-hub-pane[hidden]{display:none!important}
+.tcgp-hub .tcgp-battle-panel,.tcgp-hub .tcgp-battle-challenge,.tcgp-hub .tcgp-classic-match-settings{background:var(--hub-panel);border:1px solid var(--hub-edge);border-radius:14px;color:#f0f4fa;padding:12px;margin:0;box-shadow:none}
+.tcgp-hub h3,.tcgp-hub .tcgp-classic-match-settings h3{font-size:17px;line-height:1.25;color:#f0f4fa;margin:3px 0 5px;overflow-wrap:anywhere}
+.tcgp-hub p,.tcgp-hub .tcgp-classic-match-settings p{font-size:13px;line-height:1.45;color:var(--hub-soft);margin:4px 0 7px;overflow-wrap:anywhere}
+.tcgp-hub .eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:#8bc8f4}
+.tcgp-hub .tcgp-battle-action{font-size:13px;line-height:1.2;min-height:42px;border-radius:10px;padding:9px 10px;white-space:normal;overflow-wrap:anywhere}
+.tcgp-hub .tcgp-hub-primary{width:100%;min-height:48px;margin-top:8px;font-size:15px}
+.tcgp-hub-deck-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.tcgp-hub-event-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tcgp-hub-event-card>button{flex:0 0 auto;max-width:43%}
+.tcgp-hub .tcgp-battle-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.tcgp-hub .tcgp-battle-stat{padding:9px 5px;border-radius:10px;background:#202c3e}
+.tcgp-hub .tcgp-battle-stat small{font-size:9px;letter-spacing:.045em;line-height:1.25;overflow-wrap:anywhere}
+.tcgp-hub .tcgp-battle-stat b{font-size:18px;line-height:1.4}
+.tcgp-hub .tcgp-battle-actions-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.tcgp-hub .tcgp-battle-start-actions .tcgp-hub-primary{grid-column:1/-1;margin:0}
+.tcgp-hub .tcgp-classic-choice-label{font-size:11px;letter-spacing:.05em;color:#b9cee4;margin:14px 0 6px}
+.tcgp-hub .tcgp-classic-match-chips{gap:6px}
+.tcgp-hub .tcgp-classic-match-chips>button,.tcgp-hub .tcg-set-selector button{font:700 12px/1.2 system-ui,sans-serif;background:#222f43;color:#e0ebf8;border:1px solid #40546e;border-radius:9px;min-height:38px;padding:7px 9px;white-space:normal;overflow-wrap:anywhere}
+.tcgp-hub button[aria-pressed="true"]{background:#224e70;color:#fff;border-color:#6199bf}
+.tcgp-hub .tcgp-hub-format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcgp-hub .tcgp-hub-format-grid button{text-align:left;min-height:47px}
+.tcgp-hub .tcgp-hub-fold{border:1px solid var(--hub-edge);border-radius:10px;margin:12px 0 0;padding:9px;background:#141e2e}
+.tcgp-hub summary{cursor:pointer;color:#e3eefa;font-size:13px;font-weight:750;line-height:1.4}
+.tcgp-hub summary:focus-visible,.tcgp-hub button:focus-visible{outline:2px solid var(--hub-blue);outline-offset:2px}
+.tcgp-hub .tcgp-classic-match-settings small{display:block;color:var(--hub-soft);font-size:11px;line-height:1.45;margin-top:7px}
+.tcgp-hub .tcg-set-selector{background:#141e2e;color:#e3eefa;border-color:#3a4c64;margin:8px 0 0;padding:8px}
+.tcgp-hub .tcg-set-controls input,.tcgp-hub .tcg-set-controls select{background:#202c3e;color:#e3eefa;border-color:#40546e;font-size:12px}
+.tcgp-hub .tcg-set-controls input::placeholder{color:#aab9cc}
+.tcgp-hub .tcg-set-eras details{background:#202c3e;border-color:#40546e}
+.tcgp-hub .tcg-set-heading small,.tcgp-hub .tcg-set-eras summary small{color:#b1c4db;margin:0}
+.tcgp-hub .tcg-set-warning{color:#ffd49a}
+.tcgp-hub .tcgp-hub-hint{font-size:11px;margin-top:10px}
+.tcgp-hub [data-tcgp-action="classic-cup-preview"],.tcgp-hub [data-tcgp-action="classic-cup-start"],.tcgp-hub [data-tcgp-action="classic-tournament-resume"]{width:100%;margin:10px 0 4px}
+.tcgp-hub [role="alert"]{color:#ffc0bb;background:#442d34;border-radius:8px;padding:8px}
+@media(max-width:340px){.tcgp-hub-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tcgp-hub-event-card{flex-wrap:wrap}.tcgp-hub-event-card>button{max-width:100%}.tcgp-hub .tcgp-battle-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
