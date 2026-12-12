@@ -95,3 +95,11 @@ test('first format bonus is independent of other format championships, not prese
  const save={profile:{coins:0,dust:0}};champion(save,newCup('classic-first'));const before=structuredClone(save.profile);const s=champion(save,newCup('expert-first','expert-gauntlet'));
  assert.equal(save.profile.coins-before.coins,440);assert.equal(save.profile.dust-before.dust,150);assert.equal(T.rewardForResult(save,s,s.events.at(-1).matchId,key).firstFormat,true);
 });
+
+test('result-screen Retry save refreshes the same reward receipt without paying twice or advancing the round',()=>{
+ const x=browser(ownedSave());preview(x);x.click('classic-cup-start');assert.equal(play(x.ticket().battle,'player').winner,'player');
+ x.fail(true);x.click('close-hand-reveal');assert.match(x.html(),/SAVE PENDING/);assert.equal(x.disk().profile.coins,100);assert.match(x.html(),/\+25/);const state=x.ui.getTournamentState();
+ x.click('classic-tournament-save');assert.match(x.html(),/SAVE PENDING/);assert.equal(x.real.profile.coins,125);
+ x.fail(false);x.click('classic-tournament-save');assert.doesNotMatch(x.html(),/SAVE PENDING/);assert.match(x.html(),/\+25/);assert.equal(x.disk().profile.coins,125);assert.equal(x.disk()[key].payouts.length,1);assert.equal(x.ui.getTournamentState(),state);assert.match(x.html(),/NEXT ROUND/);
+ x.click('classic-tournament-next');assert.equal(x.ticket().match.round,2);assert.equal(x.disk().profile.coins,125);
+});
