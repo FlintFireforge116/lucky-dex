@@ -81,14 +81,14 @@ test('battle UI save wiring writes only Test Lab decks to the full profile; exit
  assert.equal(state.tcgTestLabDecks.pocket.decks[0].name,'Test Pocket');
  assert.equal(state.tcgTestLabDecks.classic.decks[0].name,'Test Classic');
  assert.equal(saveCalls>=2,true);
- click('exit-sandbox');click('classic-build');
+ context.LuckyDexTCGPBattleUI.back();click('exit-sandbox');click('classic-build');
  assert.equal(currentOptions.state(),state);
  assert.deepEqual(state.tcgpBattle.decks,JSON.parse(original.p).decks);
  assert.equal(state.tcgpBattle.activeDeckId,'ownedp');
  assert.deepEqual(state.tcgClassicBattle.decks,JSON.parse(original.c).decks);
  assert.equal(state.tcgClassicBattle.activeDeckId,'ownedc');
  assert.equal(state.profile.coins,500);
- click('open-sandbox');click('classic-build');
+ context.LuckyDexTCGPBattleUI.back();click('open-sandbox');click('classic-build');
  assert.equal(currentOptions.state().tcgClassicBattle.decks[0].name,'Test Classic');
  click('format-pocket');click('build');
  assert.equal(currentOptions.state().tcgpBattle.decks[0].name,'Test Pocket');

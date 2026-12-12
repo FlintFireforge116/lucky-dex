@@ -77,3 +77,36 @@ body.tcgp-deck-editing #tcgpDeckResults,body.tcgp-deck-editing #classicDeckResul
 
 /* Physical V-UNION deck pieces must remain distinguishable even in compact tiles. */
 .tcgp-editor-art[data-union-piece]::before{content:attr(data-union-piece);position:absolute;right:2px;bottom:2px;z-index:1;background:#152334;color:#fff;font-size:9px;font-weight:700;padding:2px 4px;border-radius:4px;pointer-events:none}.tcgp-editor-art .tcgp-editor-fallback:not([hidden]){display:grid;place-content:center;height:100%;padding:4px;color:#fff;font-size:10px;overflow-wrap:anywhere}.tcgp-editor-art .tcgp-editor-fallback[hidden]{display:none}
+
+/* 1214fm: shared deck workspace, aligned with the dark TCG hub. */
+body.tcgp-deck-editing .tcgp-battle-view{background:#101824}
+.tcgp-editor{--ink:#eaf1fa;--muted:#a3b4c9;--line:#35465e;background:#101824;color:var(--ink)}
+.tcgp-editor .tcgp-editor-mode{margin:0;padding:5px 10px;font-size:11px;line-height:1.35;color:#b6cbe0;background:#182638;flex:none}
+.tcgp-editor button{background:#243247;color:var(--ink);border-color:#40536e;font-size:12px}
+.tcgp-editor button[aria-pressed=true],.tcgp-editor .tcgp-editor-primary{background:#2869a4;color:#fff;border-color:#5192c5}
+.tcgp-editor-top{background:#182536;padding:9px 10px;gap:7px}
+.tcgp-editor-top input,.tcgp-editor-tools input,.tcgp-editor-sheet input,.tcgp-editor-sheet select{background:#101b2a;color:var(--ink);border:1px solid var(--line);border-radius:9px;min-height:38px}
+.tcgp-editor-top input{font-size:16px;font-weight:750}.tcgp-editor input::placeholder{color:#9cacc1}
+.tcgp-editor .tcgp-editor-view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px 10px;background:#182536;flex:none;border-bottom:1px solid var(--line)}
+.tcgp-editor-view-tabs button{min-height:37px}.tcgp-editor-mydeck{background:#172334;border-color:var(--line);box-shadow:none;padding:8px 10px}
+.tcgp-editor-mydeck h2{font-size:12px}.tcgp-editor-composition{font-size:11px;color:var(--muted);line-height:1.35}
+.tcgp-editor-progress{height:5px;background:#344156;border-radius:6px;overflow:hidden;margin:5px 0 7px}.tcgp-editor-progress span{display:block;height:100%;background:#5ab997;border-radius:6px}
+.tcgp-editor-card{background:#1b293b;border-color:#35465e;color:var(--ink)}.tcgp-editor-card small{color:var(--muted)}
+.tcgp-editor-card-name{font-size:11px}.tcgp-editor .tcgp-editor-stepper button{background:#293b52;color:#f4f8fe;border-color:#465c78}
+.tcgp-editor .tcgp-editor-status{color:#bcd7f1;background:#152234;padding:6px 10px;margin:0;font-size:12px;line-height:1.35;flex:none}.tcgp-editor-status:has(>span:empty):not(:has(button)){display:none}
+.tcgp-editor[data-editor-view=deck] .tcgp-editor-tools,.tcgp-editor[data-editor-view=deck] #tcgpDeckResults,.tcgp-editor[data-editor-view=deck] #classicDeckResults{display:none}
+body.tcgp-deck-editing .tcgp-editor[data-editor-view=deck] .tcgp-editor-mydeck{flex:1;min-height:0;overflow:auto;position:relative;top:auto;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.tcgp-editor[data-editor-view=deck] .tcgp-editor-deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:none;overflow:visible;min-height:0;padding:4px 0}
+.tcgp-editor[data-editor-view=deck] .tcgp-editor-deck-grid>p{grid-column:1/-1}
+.tcgp-editor[data-editor-view=deck] .tcgp-editor-card.in-deck{min-width:0;max-width:none;width:100%;padding:5px}
+.tcgp-editor[data-editor-view=deck] .in-deck .tcgp-editor-art{max-height:none}.tcgp-editor[data-editor-view=deck] .in-deck .tcgp-editor-card-name{font-size:11px}.tcgp-editor[data-editor-view=deck] .in-deck small{display:block;font-size:10px}.tcgp-editor[data-editor-view=deck] .in-deck .tcgp-editor-stepper button{min-height:36px;width:34px;font-size:20px}
+.tcgp-editor[data-editor-view=deck] .tcgp-editor-mydeck header{flex-wrap:wrap;gap:7px}.tcgp-editor[data-editor-view=deck] .tcgp-editor-mydeck h2{font-size:15px}
+.tcgp-editor .tcgp-editor-sheet,.tcgp-editor .tcgp-editor-sheet header,.tcgp-editor .tcgp-editor-sheet footer{background:#172334;color:var(--ink);border-color:var(--line)}
+.tcgp-editor .tcgp-editor-sheet h2{font-size:19px}.tcgp-editor .tcgp-editor-sheet h3{font-size:15px}.tcgp-editor .tcgp-editor-sheet p,.tcgp-editor .tcgp-editor-sheet li{font-size:13px;color:var(--muted)}
+.tcgp-editor .tcgp-editor-inspect .tcgp-live-sheet-attacks article{background:#1d2b3d}.tcgp-editor .tcgp-editor-inspect pre{background:#101b2a;color:var(--ink)}
+.tcgp-editor .tcgp-editor-mydeck header .tcgp-editor-deck-actions [data-deck=clear-deck],.tcgp-editor .tcgp-editor-mydeck header .tcgp-editor-deck-actions [data-classic-deck=clear-deck]{background:#402c35;color:#ffc0bd;border-color:#81515a}
+.tcgp-editor-library-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}.tcgp-editor-saved article{border:1px solid var(--line);background:#1d2b3e;padding:11px}.tcgp-editor-saved article.active-deck{background:#21394c;border-color:#6197b3}.tcgp-editor-saved article h3{margin:0 0 7px}.tcgp-editor-saved article p{margin:5px 0}.tcgp-editor-saved small{display:block;color:var(--muted);line-height:1.4}.tcgp-editor-saved nav{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.tcgp-editor-saved nav button{min-height:36px}
+.tcgp-editor-saved nav :is([data-deck=edit-saved],[data-classic-deck=edit-saved]){background:#2869a4;border-color:#5192c5}.tcgp-editor-saved nav :is([data-deck=delete],[data-classic-deck=delete]){color:#ffc0bd}
+.tcgp-editor .tcgp-auto-section{border-color:var(--line)}
+.tcgp-hub-library-link{grid-column:1/-1}
+@media(max-width:360px){.tcgp-editor-top nav button{padding:5px 4px;font-size:11px}.tcgp-editor-mydeck header .tcgp-editor-deck-actions button{font-size:10px}.tcgp-editor[data-editor-view=deck] .tcgp-editor-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

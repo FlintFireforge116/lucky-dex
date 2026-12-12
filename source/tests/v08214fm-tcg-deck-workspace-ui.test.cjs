@@ -1,0 +1,73 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const assets=path.resolve(__dirname,'../app/src/main/assets');
+
+function editorHarness(kind,entry={}){
+ const classic=kind==='classic';
+ const prefix=classic?'classic':'tcgp';
+ const factory=require(path.join(assets,classic?'tcg-classic-deck-editor.js':'tcgp-deck-editor.js'));
+ const D=require(path.join(assets,classic?'tcg-classic-battle-data.js':'tcgp-battle-data.js'));
+ const K=require(path.join(assets,classic?'tcg-classic-decks.js':'tcgp-battle-decks.js'));
+ const W=require(path.join(assets,classic?'tcg-classic-deck-workspace.js':'tcgp-deck-workspace.js'));
+ const state={};
+ const id=classic?'base1-4':'A1-001';
+ assert.ok(D.cardById(id),'Test card '+id+' exists');
+ const saved={id:classic?'classic-1':'pocket-1',name:'My saved deck',cards:[id],energyMode:'manual',energyTypes:['Fire'],preferredPrints:{[id]:id}};
+ const b=classic?K.ensureState(state):K.ensureBattleState(state);
+ b.decks=[{...saved,cards:saved.cards.slice()}];b.activeDeckId=saved.id;
+ const savedBefore=JSON.stringify(b.decks[0]);
+ const elements=new Map();
+ const sheet={scrollTop:0,getAttribute:()=>null,querySelector:sel=>sel.includes('close-sheet')?{focus(){}}:null,querySelectorAll:()=>[]};
+ class FakeElement{
+  constructor(){this.innerHTML='';this.scrollTop=0;this.scrollLeft=0;this.hidden=false;this.listeners={};this.dataset={};this.textContent='';this.attrs={};}
+  addEventListener(type,callback){this.listeners[type]=callback;}
+  setAttribute(k,v){this.attrs[k]=v;}
+  querySelector(selector){
+   if(selector==='.tcgp-editor-deck-grid')return new FakeElement();
+   if(selector==='.tcgp-editor-sheet')return this.innerHTML.includes('tcgp-editor-sheet')?sheet:null;
+   if(selector.includes('clear-filters')||selector.includes('filters'))return new FakeElement();
+   if(selector.includes('close-sheet'))return {focus(){}};
+   return null;
+  }
+ }
+ const document={activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,new FakeElement());return elements.get(id);}};
+ const root={document,clearTimeout,setTimeout};
+ root[classic?'LuckyDexClassicTCGBattleData':'LuckyDexTCGPBattleData']=D;
+ if(classic){root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
+ else{root.LuckyDexTCGPBattleDecks=K;root.LuckyDexTCGPDeckWorkspace=W;}
+ const editor=factory(root);
+ const container=new FakeElement();
+ const host={container,sandbox:false,deck:saved,state:()=>state,owned:()=>[],art:()=>'',save:()=>{},rules:()=>''};
+ editor.open({...host,...entry});
+ const actionName=classic?'classicDeckWorkspace':'tcgpDeckWorkspace',attr=classic?'data-classic-deck':'data-deck';
+ function act(action){const button={dataset:{[classic?'classicDeck':'deck']:action}};const event={target:{closest(selector){return selector===`[${attr}]`?button:null;}},stopPropagation(){}};elements.get(actionName).listeners.click(event);}
+ return {editor,saved,b,savedBefore,act,elements,prefix,kind,attr,container,actionName};
+}
+for(const kind of ['classic','pocket']){
+ test(`${kind}: review/browse navigation does not mutate the draft`,()=>{
+  const h=editorHarness(kind),node=h.elements.get(h.actionName);
+  assert.match(h.container.innerHTML,/data-editor-view="cards"/);
+  assert.match(h.container.innerHTML,/Browse cards/);assert.match(h.container.innerHTML,/Review deck/);
+  assert.match(h.container.innerHTML,/aria-valuenow="1"/);
+  h.act('view-deck');assert.equal(node.attrs['data-editor-view'],'deck');assert.equal(h.editor.isDirty(),false);
+  h.act('view-cards');assert.equal(node.attrs['data-editor-view'],'cards');assert.equal(h.editor.isDirty(),false);
+  assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
+ });
+ test(`${kind}: library and auto-build entry are separate, non-destructive paths`,()=>{
+  let h=editorHarness(kind,{library:true});const modal=h.elements.get(kind==='classic'?'classicEditorModal':'tcgpEditorModal');
+  assert.match(modal.innerHTML,/My decks/);assert.match(modal.innerHTML,/New deck/);assert.match(modal.innerHTML,/Auto build new/);assert.match(modal.innerHTML,/My saved deck/);
+  assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
+  h=editorHarness(kind,{configure:true});const sheet=h.elements.get(kind==='classic'?'classicEditorModal':'tcgpEditorModal');
+  assert.match(sheet.innerHTML,/Auto build/);assert.match(sheet.innerHTML,/run-auto/);assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
+ });
+}
+test('shared home exposes distinct edit, library and configuration entry actions for both formats',()=>{
+ const ui=fs.readFileSync(path.join(assets,'tcgp-battle-ui.js'),'utf8');
+ for(const [id,fn,arg] of [['classic-library','openClassicBuilder','library'],['classic-auto-config','openClassicBuilder','configure'],['pocket-library','openBuilder','library'],['pocket-auto-config','openBuilder','configure']]){
+  assert.ok(ui.includes(`data-tcgp-action="${id}"`));assert.ok(ui.includes(`if(action==='${id}')return ${fn}('${arg}')`));
+ }
+ assert.match(ui,/library:prefill==='library',configure:prefill==='configure'/);
+});
