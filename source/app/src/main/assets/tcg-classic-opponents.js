@@ -352,6 +352,18 @@
      if(accepted)result=alternative;
      result={...result,rosterComparison:{initialAnchor,alternativeAnchor:alternative.selectionReport?.anchorId??null,first,alternative:second,accepted:!!accepted,...(readiness?{readiness}:{})}};
    }
+   // Restricted automatic Balanced middle tiers previously accepted the first
+   // legal deck. Compare one additional seed without widening any filter.
+   // Keep explicit Basic-only, theme and rarity paths on their existing policy.
+   if(['Intermediate','Advanced'].includes(policy.difficulty)&&result.sets.length<20&&!options.basicOnly&&!result.basicOnly&&(options.theme||'any')==='any'&&(options.rarityFocus||'any')==='any'){
+     const evidence=deck=>({strength:rosterStrength(deck.cards,deck.energyTypes,deck.selectionReport),readiness:openingReadiness(deck.cards,deck.energyTypes)});
+     const initialAnchor=result.selectionReport?.anchorId??null,first=evidence(result);
+     const next=generateWithPolicy({...options,type:result.type,policy,basicOnly:false,comparison:true,seed:((Number(options.seed)||0)+104729)>>>0});
+     const alternative=next.ok?evidence(next):null;
+     const accepted=preferReadyRoster(policy.difficulty,first,alternative);
+     if(accepted)result=next;
+     result={...result,restrictedMiddleComparison:{initialAnchor,alternativeAnchor:next.selectionReport?.anchorId??null,first,alternative,accepted}};
+   }
    // Previously every restricted Expert pool skipped roster comparison.
    // Only automatic Balanced requests: preserve explicit Basic/rarity/theme
    // paths and the existing broad-catalogue pressure calibration.
