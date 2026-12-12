@@ -9,6 +9,7 @@
  const TIERS=Object.freeze(['Beginner','Intermediate','Advanced','Expert']);
  const FORMATS=Object.freeze([
   Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),
+  Object.freeze({id:'second-chance',name:'Second Chance',tiers:TIERS,lossLimit:2}),
   Object.freeze({id:'mixed-type',name:'Mixed-Type Cup',tiers:TIERS,mixedTypes:true}),
   Object.freeze({id:'monotype',name:'Monotype Cup',tiers:TIERS,monotype:true}),
   Object.freeze({id:'expert-gauntlet',name:'Expert Gauntlet',tiers:Object.freeze(['Expert','Expert','Expert'])}),
@@ -60,9 +61,9 @@
  // The event log is the single source of progression. A restored save is replayed,
  // never trusted to supply its own round, winner, or active match pointer.
  function replay(base,events){
-  const id=base.id,tiers=formatFor(base).tiers;
+  const id=base.id,format=formatFor(base),tiers=format.tiers,lossLimit=format.lossLimit??1;
   requireThat(Array.isArray(events)&&events.length<=2048,'Invalid tournament event log.');
-  let status='ready',wins=0,attempt=0,active=null;
+  let status='ready',wins=0,losses=0,attempt=0,active=null;
   const history=[];
   for(const e of events){
    requireThat(e&&typeof e==='object'&&!Array.isArray(e),'Invalid tournament event.');
@@ -78,7 +79,8 @@
      requireThat(['player','opponent','draw'].includes(e.winner),'Invalid match winner.');
      history.push({kind:'result',matchId:active,winner:e.winner});
      if(e.winner==='player'){wins++;status=wins===tiers.length?'champion':'ready';}
-     else status=e.winner==='opponent'?'eliminated':'ready';
+     else if(e.winner==='opponent'){losses++;status=losses>=lossLimit?'eliminated':'ready';}
+     else status='ready';
     }
     active=null;
    }else if(e.kind==='abandon'){
@@ -86,7 +88,7 @@
     status='abandoned';active=null;history.push({kind:'abandon'});
    }else throw Error('Unknown tournament event.');
   }
-  return {status,wins,attempt,active,history};
+  return {status,wins,losses,attempt,active,history};
  }
  function seal(base,events){
   const p=replay(base,events),state=freeze({...base,events:p.history});trusted.add(state);return state;
@@ -154,7 +156,8 @@
  function requireState(state){requireThat(trusted.has(state),'Restore and validate tournament state first.');}
  function view(state){
   requireState(state);const p=replay(state,state.events),tiers=formatFor(state).tiers;
-  return freeze({status:p.status,wins:p.wins,round:p.wins<tiers.length?p.wins+1:null,difficulty:tiers[p.wins]??null,activeMatchId:p.active});
+  const lossLimit=formatFor(state).lossLimit;
+  return freeze({status:p.status,wins:p.wins,round:p.wins<tiers.length?p.wins+1:null,difficulty:tiers[p.wins]??null,activeMatchId:p.active,...(lossLimit?{losses:p.losses,livesRemaining:Math.max(0,lossLimit-p.losses)}:{})});
  }
  function append(state,event){requireState(state);const {events,...base}=state;return seal(base,[...events,event]);}
  function startRound(state,ownedRows){
@@ -195,12 +198,12 @@
   let championships=0,eliminations=0,abandoned=0,roundsWon=0,roundLosses=0,draws=0,interruptions=0,currentStreak=0,bestStreak=0;
   const conquered=new Set();
   const runs=records.map(r=>{
-   const p=replay(r,r.events);roundsWon+=p.wins;
+   const p=replay(r,r.events);roundsWon+=p.wins;roundLosses+=p.losses;
    draws+=r.events.filter(e=>e.kind==='result'&&e.winner==='draw').length;
    interruptions+=r.events.filter(e=>e.kind==='interrupt').length;
    if(p.status==='champion'){championships++;currentStreak++;bestStreak=Math.max(bestStreak,currentStreak);conquered.add(JSON.stringify(r.ruleset));}
-   else{currentStreak=0;if(p.status==='eliminated'){eliminations++;roundLosses++;}else abandoned++;}
-   return {id:r.id,name:r.name,status:p.status,wins:p.wins,opponentType:r.opponentType,formatId:r.formatId,totalRounds:formatFor(r).tiers.length};
+   else{currentStreak=0;if(p.status==='eliminated')eliminations++;else abandoned++;}
+   return {id:r.id,name:r.name,status:p.status,wins:p.wins,opponentType:r.opponentType,formatId:r.formatId,totalRounds:formatFor(r).tiers.length, ...(formatFor(r).lossLimit?{losses:p.losses}:{})};
   });
   return freeze({total:runs.length,championships,eliminations,abandoned,roundsWon,roundLosses,draws,interruptions,currentStreak,bestStreak,conqueredFormats:conquered.size,runs});
  }

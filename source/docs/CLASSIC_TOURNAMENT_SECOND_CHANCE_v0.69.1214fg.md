@@ -1,0 +1,7 @@
+# 1214fg — Classic Second Chance Cup
+
+Adds a sixth Test Lab format: four tiers (Beginner, Intermediate, Advanced, Expert), with two lives for the entire cup. The first defeat keeps the same round ready; the second eliminates. Winning does not replenish lives. Draws and interrupted attempts do not consume lives. Opponent and player snapshots remain locked, while a retry uses a new match ID and corresponding battle seed.
+
+Loss count is derived from the canonical event log, not mutable save counters. Previous formats retain single elimination and their prior view shape. Save schema is unchanged; history now counts actual defeated matches rather than equating defeat count with eliminations. The UI shows lives on the home and result screens, retry after a nonterminal defeat, two-life format description, and loss totals in history. Test Lab only; no economy effects.
+
+Validation: one Base Set restricted fixture generated four legal opponent decks; the browser harness generated and entered a second roster. Five focused tests passed, including two real core defeats against an active scripted opponent and passive player, restart, stale match protection, championship following a loss via scripted results, draw/interrupt handling, abandonment, and Classic compatibility. 113 combined tests passed across ER–FG and the older CPU live gate. All 30 shared release contracts and copy-generator parity passed. No full APK, competitive balance or Android device testing. Next: Mystery Cup, then owned-play integration and rewards.
