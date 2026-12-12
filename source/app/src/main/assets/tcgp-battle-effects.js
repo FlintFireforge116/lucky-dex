@@ -1634,6 +1634,7 @@
           const results=Array.from({length:3},()=>coin(ctx)),heads=results.filter(Boolean).length;
           ctx.state.log.push({type:'coin',side:ctx.side,reason:'challenge:fervor',heads,results});
           const gained=neoEnergyToHand({...ctx,basicEnergyDeckSearch:false},s,'Fire',heads,'gym2-128');
+          if(gained)ctx.publicSupplement?.(s,'gym2-128',true,gained);
           const discarded=mill(ctx,s,0,3-heads).length;
           log({energyType:'Fire',amount:gained,discarded,adaptation:'Energy Supply',heads,tails:3-heads});
           break;

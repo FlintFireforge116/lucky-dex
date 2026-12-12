@@ -29,7 +29,7 @@
   // Audited public Stadiums with no external state requirements. All other
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
   // Exact printed roots; no generic permission for unclassified Stadium choices.
-  const stadiumActionIds=new Set(['sv4pt5-81','neo4-100','neo3-61','neo4-99','dp1-114','bw4-90','swsh3-169','swsh7-144','swsh7-230','swsh2-169','swsh8-282','sm5-130','sv9-150','sv10-244','bwp-BW28','bwp-BW39']);
+  const stadiumActionIds=new Set(['sv4pt5-81','neo4-100','neo3-61','neo4-99','dp1-114','bw4-90','swsh3-169','swsh7-144','swsh7-230','swsh2-169','swsh8-282','sm5-130','sv9-150','sv10-244','bwp-BW28','bwp-BW39','SNAP99-sign-2','SNAP99-cosmic-2']);
   const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76','xy5-140','sv3-192','sv1-167','swsh3-170','sm11-193','sm10-179','ex3-85','pop3-10',...stadiumActionIds]);
   function publicStadium(r){
     if(r==null)return null;
@@ -169,10 +169,10 @@
   const persistentSlotTimers=['healingBlockedUntil','sm1NoHealUntil','swsh7SparkTrapUntil','swsh7PrimevalUntil','swsh2NoHandEnergyUntil','ex5NoHandEnergyUntil','xy4NoHandEnergyUntil','gymEnergyLock'];
   const persistentSlotKeys=[...persistentSlotTimers,'retaliate','retreatRetaliation','nextAttackBonuses','stackedAttackBonuses','energyAttachStatusTrap'];
   const linkedAttackKeys=['swsh1Octolock','neoMeanLook','neoWebLock','neoJawClamp','neoScaryFace','neoAttackLock','neoAmnesia','neoScreech'];
-  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'snap99BenchedOnSideTurn','lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
+  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'snap99BenchedOnSideTurn','snap99PinsirBonusTurn','lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn','pl1GrassKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
-  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn','swsh10GrantTurn','swsh10GrantCount'];
+  const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','snap99TrainerTurns','snap99StadiumUsed','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn','swsh10GrantTurn','swsh10GrantCount'];
   let knownAttackNames=null;
   function publicAttackName(name){
     if(!knownAttackNames)knownAttackNames=new Set([...(data.CARDS||[]),...(data.CLASSIC?.CARDS||[])].flatMap(c=>(c.attacks||[]).map(a=>a.name)));
@@ -275,6 +275,13 @@
       const t=num(d.value);if(t>ownerTurn)fail('future Chansey bench history');
       if(t>=ownerTurn-1)out.snap99BenchedOnSideTurn=t;
     }
+    // Pinsir Shadow's bonus belongs to the recipient, even after Stadium replacement.
+    if(Object.hasOwn(raw,'snap99PinsirBonusTurn')){
+      const d=Object.getOwnPropertyDescriptor(raw,'snap99PinsirBonusTurn');
+      if(!d||!Object.hasOwn(d,'value')||!d.enumerable)fail('invalid Pinsir bonus history');
+      const t=num(d.value);if(t>turn)fail('future Pinsir bonus history');
+      if(t===turn)out.snap99PinsirBonusTurn=t;
+    }
     if(raw.sm10AbilityConditions!==undefined)out.sm10AbilityConditions=publicAbilityConditions(raw.sm10AbilityConditions,raw.conditions,out.conditions);
     if(raw.xy8DragonDance!==undefined)out.xy8DragonDance=bool(raw.xy8DragonDance);
     if(raw.cpuDenialTurns!==undefined){const ts=list(raw.cpuDenialTurns).map(num);if(ts.length>3||ts.some((t,i)=>t>turn||i>0&&t<=ts[i-1]))fail('invalid public denial history');out.cpuDenialTurns=ts;}
@@ -292,7 +299,30 @@
     if(!raw||typeof raw!=='object'||Array.isArray(raw))fail('invalid Supporter history');
     return Object.fromEntries(Object.keys(raw).map(k=>{if(!allowed.has(k))fail('unknown public Supporter history key');const t=num(raw[k]);if(t>turn)fail('future Supporter history');return [k,t];}));
   }
+  // Publicly played Trainer IDs and used Stadium actions, never hidden refs.
+  // Pester Ball protects the Bench for one additional turn; other consumers
+  // consult only the current global turn.
+  function projectSnapHistory(raw,out,turn){
+    for(const field of ['snap99TrainerTurns','snap99StadiumUsed']){
+      if(!Object.hasOwn(raw,field))continue;
+      const d=Object.getOwnPropertyDescriptor(raw,field);
+      if(!d||!Object.hasOwn(d,'value')||!d.enumerable)fail('invalid Snap history');
+      const history=d.value;
+      if(!history||typeof history!=='object'||Array.isArray(history)||![Object.prototype,null].includes(Object.getPrototypeOf(history)))fail('invalid Snap history');
+      const projected={};
+      for(const id of Reflect.ownKeys(history)){
+        const entry=Object.getOwnPropertyDescriptor(history,id);
+        if(typeof id!=='string'||!id.startsWith('SNAP99-')||!entry.enumerable||!Object.hasOwn(entry,'value'))fail('invalid Snap history entry');
+        const c=data.cardById(id);
+        if(c?.kind!=='trainer'||(field==='snap99StadiumUsed'&&(c.trainerType!=='Stadium'||c.effect?.type!=='stadiumAction'||c.reprintOf)))fail('unknown Snap history card');
+        const t=num(entry.value);if(t>turn)fail('future Snap history');
+        if(t===turn||(field==='snap99TrainerTurns'&&id==='SNAP99-pester'&&t===turn-1))projected[id]=t;
+      }
+      if(Object.keys(projected).length)out[field]=projected;
+    }
+  }
   function projectSideHistory(raw,out,refs,who,turn,stadium){
+    projectSnapHistory(raw,out,turn);
     // Grant is a public, global-turn damage modifier. Preserve the exact
     // accumulated count, not a guessed single use. Expired grants never recur.
     if(Object.hasOwn(raw,'swsh10GrantTurn')||Object.hasOwn(raw,'swsh10GrantCount')){
