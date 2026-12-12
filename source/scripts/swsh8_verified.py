@@ -150,7 +150,8 @@ def ability(row,a):
 def trainer(row):
  t=row[13][0] if row[13] else ''
  if t=='You can use this card only if you discard another Item card from your hand. Flip a coin. If heads, search your deck for a card and put it into your hand. Then, shuffle your deck.':return 'Item',E('sm7Rule',rule='sm10Pay',amount=1,filter={'kind':'trainer','trainerType':'Item'},after=coin(E('searchChosen',amount=1,filter={})),trainer=True)
- for values,word in [([1,3,5],'1, 3, or 5'),([2,4,6],'2, 4, or 6')]:
+ # Classic starts with five Prizes: preserve the opening-turn bonus for Schoolgirl.
+ for values,word in [([2,4],'1, 3, or 5'),([1,3,5],'2, 4, or 6')]:
   if t==f'Draw 2 cards. If your opponent has exactly {word} Prize cards remaining, draw 2 more cards.':return 'Supporter',seq(E('draw',amount=2),*[E('draw',amount=2,condition=cond('opponentPrizesRemaining',amount=n),optionalCondition=True) for n in values])
  return _stage2_trainer(row)
 

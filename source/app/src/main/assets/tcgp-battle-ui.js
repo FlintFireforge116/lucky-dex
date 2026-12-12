@@ -849,7 +849,7 @@
     const florioAdaptation=card.id==='SNAPFLORIO-119'?'<p><b>Classic Energy Zone adaptation:</b> Each player attaches the next Basic Energy from their ordered Energy Zone to their Active Pokémon (in addition to their normal once-per-turn Energy attachment). If a supply is empty, generated Basic Energy already in hand can be used instead.</p>':'';
     const classicAdaptation=card.id==='gym2-124'?'<p><b>Classic 30 adaptation:</b> Basic Energy is not in your deck. Discard up to three cards from the top of your deck and add one Fire Energy card from the Energy Zone to your hand. You can attach it to a Pokémon without using your normal Energy Zone attachment.</p>':'';
     const discoveryAdaptation=card.id==='neo2-48'||card.id==='neo2-51'?'<p><b>Classic compact-board adaptation:</b> This game has three Bench slots. Count the four named Unown across your Active Pokémon and Bench rather than requiring four Benched Unown.</p>':card.id==='neo2-44'||card.id==='neo2-75'?'<p><b>Classic Energy Zone adaptation:</b> Basic Energy is generated separately, so this effect supplies the corresponding Basic Energy directly from the Energy Zone.</p>':'';
-    const trainer=card.kind==='trainer'?`<article><div><b>${esc(card.name)}</b><strong>${esc(subtype)}</strong></div>${paragraph(text(card.text)||text(card.printedRules)||summarizeEffect(card.effect))}${classicAdaptation}${florioAdaptation}${paragraph(text(card.timing)||defaultTiming)}</article>`:'';
+    const trainer=card.kind==='trainer'?`<article><div><b>${esc(card.name)}</b><strong>${esc(subtype)}</strong></div>${card.printedText&&['Schoolgirl','Schoolboy'].includes(card.name)?'<p><b>LuckyDex five-Prize rule</b></p>':''}${paragraph(text(card.text)||text(card.printedRules)||summarizeEffect(card.effect))}${classicAdaptation}${florioAdaptation}${paragraph(text(card.timing)||defaultTiming)}</article>`:'';
     const energy=card.kind==='energy'?`<article><div><b>${esc(card.name)}</b><strong>${card.specialEnergy?'Special Energy':'Basic Energy'}</strong></div>${paragraph(text(card.text)||summarizeEffect(card.effect))}</article>`:'';
     const unionRule=card.pokemonVUnion?`<article><div><b>V-UNION rule · Piece ${Number(card.vUnionPart)} of 4</b></div>${paragraph(text(card.text))}${paragraph('Open your discard pile to assemble the four pieces.')}</article>`:'';
     const heldItem=card.heldItem?`<article><div><b>Held item · ${esc(card.heldItem)}</b></div>${paragraph(text(card.heldItemText))}</article>`:'';
@@ -940,13 +940,29 @@
     // effectSelection alternative to UID-backed Bench targets.
     if(action.type==='attack'&&(uid===''||uid==null)&&/^(?:(?:target|attack) (?:the )?(?:opposing |current )?(?:active|defender|defending pok[eé]mon)|keep current (?:opposing )?active)$/i.test(String(action.choiceLabel||'').trim()))
       return state.sides?.opponent?.active?{side:'opponent',zone:'active',index:0}:null;
-    if(action.type==='attack'&&action.target==='opponentBench')return {side:'opponent',zone:'bench',index:Number(action.benchIndex)};
-    if(action.type==='attack'&&action.target==='opponentActive')return {side:'opponent',zone:'active',index:0};
-    return null;
+    // Standard effect choices use target/benchIndex for attacks and Trainers,
+    // but effectTarget/effectBenchIndex for abilities (target is their source).
+    // Resolve only occupied physical slots, including friendly heal targets.
+    let target,index;
+    if(action.type==='ability'){target=action.effectTarget;index=action.effectBenchIndex;}
+    else if(['attack','trainer'].includes(action.type)){target=action.effectTarget||action.target;index=action.effectTarget?action.effectBenchIndex:action.benchIndex;}
+    else if(['retreat','promote'].includes(action.type)){target='bench';index=action.benchIndex;}
+    if(!['active','bench','opponentActive','opponentBench'].includes(target))return null;
+    const side=target.startsWith('opponent')?'opponent':'player',zone=target.toLowerCase().endsWith('bench')?'bench':'active';
+    const ss=state.sides?.[side],i=zone==='bench'?Number(index):0;
+    if(zone==='bench'&&(!Number.isInteger(i)||i<0))return null;
+    const slot=zone==='active'?ss?.active:core.benchSlotAt(ss,i);
+    return slot?{side,zone,index:i}:null;
   }
   function boardTargetOnlyActions(state,actions,indices){
     if(!Array.isArray(indices)||indices.length<2)return false;
-    const places=indices.map(i=>boardTargetForAction(state,actions[i]));
+    const rows=indices.map(i=>actions[i]);
+    if(rows.some(a=>!a))return false;
+    // Do not hide distinct attacks, abilities, copied moves or Energy options
+    // behind a generic board tap just because their targets happen to differ.
+    const identity=a=>JSON.stringify([a.type,a.cardId,a.attackCardId,a.attackIndex,a.abilityIndex,a.sourceUid,a.handIndex,a.choiceAttackIndex,a.choiceCardId,a.effectEnergyType,a.effectSpecialEnergyUid,a.evolutionCardId,a.copiedEffectSelection,a.type==='ability'?a.target:null,a.type==='ability'?a.benchIndex:null]);
+    if(new Set(rows.map(identity)).size!==1)return false;
+    const places=rows.map(a=>boardTargetForAction(state,a));
     return places.every(Boolean)&&new Set(places.map(p=>`${p.side}:${p.zone}:${p.index}`)).size===places.length;
   }
   function classicTrainerRestriction(state,side='player'){
@@ -994,6 +1010,7 @@
   }
   function contextualBoardActions(actions,side,zone,index){
     if(!['context-actions','energy-actions'].includes(battleOverlay))return [];
+    if(battleOverlay==='context-actions'&&!boardTargetOnlyActions(currentBattle,actions,battleContextActionIndices))return [];
     return battleContextActionIndices.filter(i=>{
       const a=actions?.[i],target=boardTargetForAction(currentBattle,a);
       if(target)return target.side===side&&target.zone===zone&&(zone!=='bench'||target.index===Number(index));
@@ -1081,7 +1098,7 @@
       const slot=core.benchSlotAt(currentBattle.sides.player,index);
       for(const opt of (core.benchAttackOptions?.(currentBattle,'player')||[]).filter(o=>o.sourceUid===slot?.uid)){
         const indices=actionIndicesFor(a=>a.type==='attack'&&a.sourceUid===opt.sourceUid&&a.attackIndex===opt.attackIndex),availability=core.attackAvailability(currentBattle,'player',opt.attackIndex,opt.cardId,opt.sourceUid),preview=core.attackDamagePreview(currentBattle,'player',opt.attackIndex,opt.cardId,true,opt.sourceUid);
-        const attrs=indices.length?`data-tcgp-action="battle-action" data-action-index="${indices[0]}"`:`data-tcgp-action="explain-unavailable" data-reason="${esc(availability.reason)}" aria-disabled="true"`;
+        const attrs=indices.length>1?`data-tcgp-action="open-context-actions" data-action-indices="${indices.join(',')}"`:indices.length?`data-tcgp-action="battle-action" data-action-index="${indices[0]}"`:`data-tcgp-action="explain-unavailable" data-reason="${esc(availability.reason)}" aria-disabled="true"`;
         parts.push(`<button type="button" class="tcgp-live-context-action attack" ${attrs}><b>${esc(opt.attack.name)}</b><small>BENCH ATTACK · ${esc(indices.length?'Ready · '+core.energyCostLabel(availability.cost):'Unavailable · '+availability.reason)}</small><em class="tcgp-live-attack-description">${esc(attackDescription(opt.attack))}</em><strong>${esc(preview.text)} DMG</strong></button>`);
       }
       const abilities=actionIndicesFor(action=>action.type==='ability'&&action.target==='bench'&&Number(action.benchIndex)===Number(index||0));
@@ -1390,13 +1407,19 @@
   function liveContextActionsOverlayHtml(){
     if(battleOverlay!=='context-actions')return'';
     const rows=battleContextActionIndices.map(index=>({index,action:battleActionCache[index]})).filter(({action})=>!!action);
-    const boardRows=rows.filter(({action})=>action.type==='retreat'||action.type==='promote'||action.type==='trainer'&&action.target==='bench');
-    const directTargets=boardTargetOnlyActions(currentBattle,battleActionCache,rows.map(row=>row.index));
-    const boardOnly=directTargets||(boardRows.length===rows.length&&rows.length>0);
+    const boardOnly=boardTargetOnlyActions(currentBattle,battleActionCache,rows.map(row=>row.index));
     // Board-target actions use a non-modal hint; the actual Pokémon is selected
     // in its original slot rather than through duplicate labels in a sheet.
-    if(boardOnly)return `<div class="tcgp-live-board-target-hint" role="status"><span>${directTargets?'Tap the Pokémon you want to target on the board.':`Tap a highlighted Bench Pokémon to ${rows.some(r=>r.action.type==='retreat')?'RETREAT':'SELECT'}. ${rows.some(r=>r.action.type==='retreat')?esc(retreatPaymentLabel(currentBattle,'player')):''}`}</span><button type="button" data-tcgp-action="close-overlay">CANCEL</button></div>`;
-    const buttons=rows.map(({index,action})=>{const copy=copiedAttackOption(action,currentBattle,'player'),energy=attachedEnergyChoiceModel(action,currentBattle,'player')||bespokeAttackEnergyModel(action,currentBattle,'player')||energyOptionModel(action,currentBattle,'player'),id=copy?.source?.id||action.cardId||action.choiceCardId||(action.target==='bench'?core.benchSlotAt(currentBattle.sides.player,action.benchIndex)?.cardId:null),art=energy?energy.art:id?cardArtUrl(id,copy?.sourceSide||'player'):'';return `<button class="tcgp-live-context-card${copy?' is-copy-attack':''}" type="button" data-tcgp-action="battle-action" data-action-index="${index}">${art?`<img src="${esc(art)}" alt="">`:''}<span>${esc(actionLabel(action,currentBattle,'player'))}</span></button>`;}).join('');
+    if(boardOnly)return `<div class="tcgp-live-board-target-hint" role="status"><span>${rows.every(r=>r.action.type==='retreat')?`Tap a highlighted Bench Pokémon to RETREAT. ${esc(retreatPaymentLabel(currentBattle,'player'))}`:'Tap the Pokémon you want to target on the board.'}</span><button type="button" data-tcgp-action="close-overlay">CANCEL</button></div>`;
+    const buttons=rows.map(({index,action})=>{
+      const copy=copiedAttackOption(action,currentBattle,'player'),energy=attachedEnergyChoiceModel(action,currentBattle,'player')||bespokeAttackEnergyModel(action,currentBattle,'player')||energyOptionModel(action,currentBattle,'player');
+      const target=boardTargetForAction(currentBattle,action),ss=target&&currentBattle.sides[target.side],slot=target&&(target.zone==='active'?ss.active:core.benchSlotAt(ss,target.index));
+      const id=copy?.source?.id||(!energy&&slot?.cardId)||action.cardId||action.choiceCardId;
+      const art=energy?energy.art:id?cardArtUrl(id,copy?.sourceSide||target?.side||'player'):'';
+      const targetName=slot?`${cardName(slot.cardId)} · ${target.side==='player'?'Your':'CPU'} ${target.zone==='active'?'Active':`Bench ${target.index+1}`}`:'';
+      const extraArt=slot&&(copy||energy)?cardArtUrl(slot.cardId,target.side):'';
+      return `<button class="tcgp-live-context-card${copy?' is-copy-attack':''}" type="button" data-tcgp-action="battle-action" data-action-index="${index}">${art?`<img src="${esc(art)}" alt="${esc(slot&&!copy&&!energy?cardName(slot.cardId):'')}">`:''}<span>${esc(actionLabel(action,currentBattle,'player'))}</span>${targetName?`<small class="tcgp-live-context-target">${extraArt?`<img src="${esc(extraArt)}" alt="">`:''}Target: ${esc(targetName)} · ${Number(slot.damage||0)} damage</small>`:''}</button>`;
+    }).join('');
     return `<div class="tcgp-live-context-centre" role="dialog" aria-label="Choose a play"><div class="tcgp-live-context-head"><b>Choose a play</b><button type="button" data-tcgp-action="close-overlay">×</button></div><div class="tcgp-live-context-rail">${buttons}</div></div>`;
   }
   function handActionIndices(handIndex){return battleActionCache.map((action,index)=>({action,index})).filter(({action})=>Number(action.handIndex)===Number(handIndex)&&['setupActive','setupBench','bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','swsh8Pitch','bw7Busybody','sm7FallingStar','sm8HandAbility','sm11ElectricSwamp'].includes(action.type)).map(({index})=>index);}

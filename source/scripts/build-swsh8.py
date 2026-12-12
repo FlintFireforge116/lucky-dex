@@ -89,6 +89,10 @@ def generate(rows):
    if trainer and trainer[1].get('type')=='playFossil':c.update(hp=trainer[1]['hp'],stage='Basic',types=['Colorless'],subtype='Colorless',retreat=0,prizeCards=1)
    c.update(trainerType=trainer[0] if trainer else next((s for s in subs if s in ('Item','Supporter','Stadium','Pokémon Tool')),'Item'),
     attacks=attack_objs,text='\n'.join(rules),effect=trainer[1] if trainer else {'type':'unsupported'},aceSpec=False)
+   if name in ('Schoolboy','Schoolgirl'):
+    c['printedText']=c['text']
+    old,new=('1, 3, or 5','2 or 4') if name=='Schoolboy' else ('2, 4, or 6','1, 3, or 5')
+    c['text']=c['text'].replace(old,new)
    
   elif kind=='energy' and 'Basic' in subs:
    c.update(basicEnergy=True,specialEnergy=False,energyType=name.removesuffix(' Energy'),subtype=name.removesuffix(' Energy'),effect={'type':'noop'},text='\n'.join(rules))
