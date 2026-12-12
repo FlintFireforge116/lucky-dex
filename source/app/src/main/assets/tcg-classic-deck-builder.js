@@ -932,9 +932,15 @@ function buildDeck(rows,options={}){
    let normalized;try{normalized=rules.normalize(options.ruleset);}catch(e){return fail(e.message);}
    const filtered=rules.filterRows(rows,normalized),opts={...options};delete opts.ruleset;
    const poolErrors=rules.poolIssues(filtered,normalized);if(poolErrors.length)return {...fail(poolErrors[0]),errors:poolErrors};
+   const composition=['Pokemon','Trainers','SpecialEnergy'].some(k=>(normalized['min'+k]??0)>0||(normalized['max'+k]??30)<30);
+   if(composition){
+     if((opts.cards||[]).some(id=>rules.cardIssues(classic.cardById(id),normalized).length)||!rules.compositionRoom(opts.cards||[],[],normalized))return fail('Existing draft conflicts with the requested ruleset.');
+     opts._compositionRules=normalized;
+   }
    const result=buildDeck(filtered,opts);
    if(!result?.ok)return {...result,errors:[...(result?.errors||[]),'No deck generated within the requested ruleset; restrictions were not relaxed.']};
    const check=rules.validate(result.cards,normalized);
+   if(composition&&(opts.cards||[]).some(id=>result.cards.filter(x=>x===id).length<opts.cards.filter(x=>x===id).length))return fail('Cannot retain every existing draft card within the requested ruleset.');
    if(!check.ok)return {...fail('Generated candidate does not satisfy the requested ruleset.'),errors:check.errors,rulesetValidation:check};
    return {...result,ruleset:normalized};
  }
@@ -945,7 +951,7 @@ function buildDeck(rows,options={}){
  // Fresh Random only: a bounded opportunity for a complete union package.
  // Ordinary/Competitive paths remain unchanged; a failed package falls back
  // to normal generation without relaxing the requested filters.
- if(options.style==='random'&&!options._coreRecoveryChild&&!options.focusCardId&&!options.cards?.length&&!options.basicOnly&&(!options.theme||options.theme==='any')&&(!options.rarityFocus||options.rarityFocus==='any')&&!['Beginner','Intermediate'].includes(options.opponentDeckDifficulty)&&rng(options.randomSeed)()<0.08){
+ if(options.style==='random'&&!options._compositionRules&&!options._coreRecoveryChild&&!options.focusCardId&&!options.cards?.length&&!options.basicOnly&&(!options.theme||options.theme==='any')&&(!options.rarityFocus||options.rarityFocus==='any')&&!['Beginner','Intermediate'].includes(options.opponentDeckDifficulty)&&rng(options.randomSeed)()<0.08){
    const owned=ownedMap(rows),types=options.types||[],sets=options.sets||SET_IDS;
    const groups=classic.CARDS.filter(c=>c.pokemonVUnion&&c.vUnionParts?.[0]===c.id&&c.vUnionParts.every(id=>owned.get(id)>0)&&sets.includes(c.setId)&&(!types.length||c.types.some(t=>types.includes(t)))&&!(options.excludeArchetypes||[]).includes(archetypeKey(c)));
    if(groups.length){const c=groups[Math.floor(rng((Number(options.randomSeed)||0)+17)()*groups.length)],r=buildUnionDeck(rows,options,c);if(r.ok)return r;}
@@ -1270,6 +1276,10 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(strictCopy)copyAnchor=main;
  if(theme==='healing'&&focus&&!existing.length&&synergy.defensiveAnchor(main,selectedTypes))defenseAnchor=main;
  const cards=[],counts=new Map(),nameCounts=new Map();
+ const composition=options._compositionRules;
+ const compositionRules=composition&&(typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets);
+ const fitsComposition=members=>!composition||compositionRules.compositionRoom(cards,members.map(c=>c.id),composition);
+ const minimumPokemon=composition?Math.max(composition.minPokemon??1,30-(composition.maxTrainers??30)-(composition.maxSpecialEnergy??30)):0;
  const ownedTrainerPool=pool.filter(c=>c.kind==='trainer'&&!isEvolutionFossil(c));
  const adaptiveSupport=new Set(ownedTrainerPool.map(c=>c.setId)).size>=4&&new Set(ownedTrainerPool.map(c=>classicCardName(c.name))).size>=24;
  // Broad, automatic competitive builds have enough choices to aim for a
@@ -1655,6 +1665,17 @@ function buildDeckInternal(rows,options={},attempt={}){
  // for real draw/search and Pokémon lines. Explicit player copies still win.
  const xy10SituationalCaps={'xy10-94':1,'xy10-95':1,'xy10-97':1,'xy10-98':1,'xy10-101':2};
  function room(card){
+   let compositionCap=30;
+   if(composition){
+     // Return the real remaining copy allowance, not merely whether one
+     // copy fits: atomic two-copy reservations rely on room(card)>=2.
+     compositionCap=0;
+     for(let n=1;n<=Math.min(4,30-cards.length);n++){
+       if(!fitsComposition(Array(n).fill(card)))break;
+       compositionCap=n;
+     }
+     if(!compositionCap)return 0;
+   }
    if(card?.specialEnergy&&!existing.includes(card.id)&&supportContext().selectedTrainers.some(t=>synergy.boardRequirement(t)?.blocks==='specialEnergy'))return 0;
    if(strictCopy&&copyDonorIds.has(card?.id)&&synergy.copyRoutes(copyAnchor).some(r=>r.source==='discard')&&(counts.get(card.id)||0)>=1)return 0;
    const arceusUnlimited=card.setId==='pl4'&&(/^AR[1-9]$/.test(String(card.number))||['94','95','96'].includes(String(card.number)));
@@ -1682,7 +1703,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      const strategicCap=namedDependency?Math.min(4,autoTrainerCap+1):autoTrainerCap;
      allowedCopies=Math.min(allowedCopies,Math.max(saved,strategicCap));
    }
-   return Math.max(0,Math.min(starSlots,aceSlots,miracleSlots,radiantSlots,(card.name.startsWith('Shining ')?1:allowedCopies)-copiesOfName,Number(owned.get(card.id)||0)-(counts.get(card.id)||0)));
+   return Math.max(0,Math.min(compositionCap,starSlots,aceSlots,miracleSlots,radiantSlots,(card.name.startsWith('Shining ')?1:allowedCopies)-copiesOfName,Number(owned.get(card.id)||0)-(counts.get(card.id)||0)));
  }
  function hasBabyPartner(card){
    const names=babyEvolutionTargets(card);
@@ -1751,7 +1772,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(support)dependencyTransaction=true;
    let success=false;
    try{
-     for(let copy=0;copy<copies;copy++){if(line.some(c=>room(c)<1)||cards.length+line.length>30)break;for(const c of line)add(c,1,true);}
+     for(let copy=0;copy<copies;copy++){if(line.some(c=>room(c)<1)||cards.length+line.length>30||!fitsComposition(line))break;for(const c of line)add(c,1,true);}
      success=line.every(c=>(counts.get(c.id)||0)>0)&&(!support||(reserveNamed(line)&&reserveSpecial(line)));
      return success;
    }finally{
@@ -2834,6 +2855,32 @@ function buildDeckInternal(rows,options={},attempt={}){
   if(options._allowSecondType===true&&!requestedEnergy.length)return true;
   return effectiveTypes(c).some(t=>t==='Colorless'||effectiveTypes(main).includes(t)||selectedTypes.includes(t));
  };
+ // Restriction-specific roster expansion. Use the established core, complete
+ // compatible lines and independent, payable Basic attackers. Do not add
+ // arbitrary off-type cards or bypass dependency/copy/ownership checks.
+ if(composition&&theme==='any'&&cards.length<30){
+   const target=Math.min(composition.maxPokemon??30,pokemonCount()+30-cards.length);
+   const goal=Math.min(target,Math.max(minimumPokemon,composition.maxTrainers!==undefined?30-composition.maxTrainers-Math.max(composition.minSpecialEnergy??0,cards.filter(id=>classic.cardById(id)?.kind==='energy').length):0));
+   autoPokemonCap=Math.max(autoPokemonCap,goal);
+   const supportValue=c=>{
+     const a=(c.abilities||[]).map(x=>String(x.text||x.description||'')).join(' ');
+     return Math.min(30,Number(/draw|search your deck/i.test(a))*15+Number(/heal|switch|attach.*energy/i.test(a))*15);
+   };
+   const families=basicOnly?[]:endpoints.filter(c=>canFitEnergy(c)&&familyLine(c,evolutionPool).length>1&&familyLine(c,evolutionPool).every(p=>p.kind==='pokemon'&&canFitEnergy(p))&&familyRoot(c,evolutionPool)!==mainRoot)
+     .sort((a,b)=>pokemonScore(b,evolutionPool)+supportValue(b)-pokemonScore(a,evolutionPool)-supportValue(a)||a.id.localeCompare(b.id));
+   for(const endpoint of families){
+     if(pokemonCount()>=goal)break;
+     const line=familyLine(endpoint,evolutionPool);
+     if(line.length>goal-pokemonCount()||!fitsComposition(line))continue;
+     addLine(line,1);
+   }
+   const basics=pokemonPool.filter(c=>openingBasic(c)&&canFitEnergy(c)&&cohesiveBasic(c)&&!babyEvolutionTargets(c).length&&earlyBackupAttack(c,plannedEnergy))
+     .sort((a,b)=>standaloneScore(b)+supportValue(b)-standaloneScore(a)-supportValue(a)||a.id.localeCompare(b.id));
+   while(cards.length<30&&pokemonCount()<goal){
+     const ranked=basics.filter(c=>room(c)>0).sort((a,b)=>(nameCounts.get(classicCardName(a.name))||0)-(nameCounts.get(classicCardName(b.name))||0)||standaloneScore(b)+supportValue(b)-standaloneScore(a)-supportValue(a)||a.id.localeCompare(b.id));
+     if(!ranked.some(c=>add(c,1)))break;
+   }
+ }
  const fallbackBasics=pokemonPool.filter(c=>c.stage==='Basic'&&canFitEnergy(c)&&cohesiveBasic(c)&&
    (basicOnly||familyRoot(c,evolutionPool)===mainRoot||!hasKnownEvolutionInEra(c))).sort((a,b)=>Number(matchesRarity(b,rarityFocus,basicOnly))-Number(matchesRarity(a,rarityFocus,basicOnly))||standaloneScore(b)-standaloneScore(a));
  for(const c of fallbackBasics){while(cards.length<30&&pokemonCount()<18&&room(c)>0&&canFitEnergy(c)){if(!add(c,1))break;}if(cards.length>=30)break;}

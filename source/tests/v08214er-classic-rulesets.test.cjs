@@ -30,7 +30,7 @@ test('available inventory filters retain quantities and identify impossible capa
 test('player generator applies shared restrictions and preserves owned quantities',()=>{
  const r=B.buildDeck(rows,{...opts,ruleset:rules});assert.ok(r.ok,r.errors?.join('; '));assert.ok(R.validate(r.cards,rules).ok);assert.ok(C.validateDeck(r.cards).ok);assert.ok(r.cards.every(id=>r.cards.filter(x=>x===id).length<=4));assert.deepEqual(r.ruleset,R.normalize(rules));
  const invalid=B.buildDeck(rows,{...opts,ruleset:{maxTrainer:5}});assert.equal(invalid.ok,false);
- const impossible=B.buildDeck(rows,{...opts,ruleset:{...rules,maxTrainers:5}});assert.equal(impossible.ok,false);assert.ok(impossible.errors.length);
+ const constrained=B.buildDeck(rows,{...opts,ruleset:{...rules,maxTrainers:5}});assert.ok(constrained.ok,constrained.errors?.join('; '));assert.ok(R.validate(constrained.cards,{...rules,maxTrainers:5}).ok);
 });
 test('CPU generator applies identical restriction validation, keeps tier and rejects malformed inputs',()=>{
  const r=O.generate({...opp,ruleset:rules});assert.ok(r.ok,r.error);assert.ok(R.validate(r.cards,rules).ok);assert.ok(O.deckMatchesDifficulty(r.cards,'Beginner'));assert.deepEqual(r.ruleset,R.normalize(rules));

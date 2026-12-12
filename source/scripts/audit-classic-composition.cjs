@@ -1,0 +1,6 @@
+const root=require('node:path').join(__dirname,'../app/src/main/assets/');const C=require(root+'tcg-classic-battle-data'),R=require(root+'tcg-classic-rulesets'),B=require(root+'tcg-classic-deck-builder'),O=require(root+'tcg-classic-opponents');
+for(const [set,type] of [['base1','Grass'],['base1','Water'],['sv1','Psychic']])for(const [format,limits] of [['five',{maxTrainers:5,maxSpecialEnergy:0}],['zero',{maxTrainers:0,maxSpecialEnergy:0}],['exact',{minPokemon:20,maxPokemon:20,minTrainers:10,maxTrainers:10,maxSpecialEnergy:0}]]){
+const rules={allowedSets:[set],pokemonTypes:[type,'Colorless'],maxPrizeValue:1,...limits};const rows=C.CARDS.filter(c=>c.setId===set&&c.deckEligible&&c.battleEnabled).map(c=>({gameplayId:c.id,quantity:4}));
+for(const mode of ['random','competitive','Beginner','Intermediate','Advanced','Expert']){
+const t=Date.now();const r=mode===mode.toLowerCase()?B.buildDeck(rows,{style:mode,types:[type],sets:[set],randomSeed:17,ruleset:rules}):O.generate({difficulty:mode,type,sets:[set],seed:17,ruleset:rules});const v=r.ok?R.validate(r.cards,rules):null;
+console.log(JSON.stringify({set,type,format,mode,ok:r.ok,valid:v?.ok??false,counts:v?.counts??null,energy:r.energyTypes??[],error:r.ok?undefined:(r.errors??r.error),ms:Date.now()-t}));}}

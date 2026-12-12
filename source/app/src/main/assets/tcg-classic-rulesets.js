@@ -84,6 +84,14 @@
   if(Object.entries(counts).reduce((n,[k,v])=>n+Math.min(v,r['max'+k]??30),0)<30)issues.push('Available cards and composition limits cannot fill 30 slots.');
   return issues;
  }
+ // A partial draft must leave room for each remaining minimum and respect
+ // each maximum, including the implicit requirement for a Pokémon.
+ function compositionRoom(ids, additions, r){
+  const counts={Pokemon:0,Trainers:0,SpecialEnergy:0};
+  for(const id of [...ids,...additions]){const c=classic.cardById(id);if(!c)return false;const k=c.kind==='pokemon'?'Pokemon':c.kind==='trainer'?'Trainers':c.kind==='energy'&&!c.basicEnergy?'SpecialEnergy':null;if(!k)return false;counts[k]++;}
+  const remaining=30-ids.length-additions.length;
+  return remaining>=0&&Object.keys(counts).every(k=>counts[k]<=(r['max'+k]??30))&&Object.keys(counts).reduce((n,k)=>n+Math.max(0,Math.max(k==='Pokemon'?1:0,r['min'+k]??0)-counts[k]),0)<=remaining;
+ }
  function validate(ids,input){
   const r=normalize(input),list=Array.isArray(ids)?ids:[],base=classic.validateDeck(list),violations=[],counts={Pokemon:0,Trainers:0,SpecialEnergy:0};
   for(const [index,id] of list.entries()){
@@ -95,5 +103,5 @@
   const errors=[...base.errors,...new Set(violations.map(v=>v.message))];
   return {ok:errors.length===0,errors,violations,counts,ruleset:r};
  }
- return Object.freeze({normalize,mechanics,cardIssues,filterRows,poolIssues,validate,MECHANICS:Object.freeze(MECHANICS.slice())});
+ return Object.freeze({normalize,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,MECHANICS:Object.freeze(MECHANICS.slice())});
 });

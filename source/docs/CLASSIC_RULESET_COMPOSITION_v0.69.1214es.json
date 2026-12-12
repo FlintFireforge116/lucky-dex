@@ -1,0 +1,1695 @@
+{
+  "scope": "Matched restricted generation; seed 17; three set/type pairs, three compositions, two player styles and four CPU tiers. Each successful candidate revalidated with shared core/ruleset validator. Not a feasibility or battle-strength proof.",
+  "baseline": "1214er",
+  "candidate": "1214es",
+  "before": [
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "random",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Trainers: 22; maximum 5."
+      ],
+      "ms": 74
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "competitive",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Trainers: 16; maximum 5."
+      ],
+      "ms": 13
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Beginner",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Beginner Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 511
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Intermediate",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Intermediate Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 519
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Advanced",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Advanced Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 393
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Expert",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Expert Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 414
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 12
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 12
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 105
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 63
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 48
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 77
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "random",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Pokemon: 8; minimum 20.",
+        "Trainers: 22; maximum 10."
+      ],
+      "ms": 8
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "competitive",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Pokemon: 14; minimum 20.",
+        "Trainers: 16; maximum 10."
+      ],
+      "ms": 8
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Beginner",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Beginner Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 428
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Intermediate",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Intermediate Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 421
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Advanced",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Advanced Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 359
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Expert",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Expert Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 360
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "random",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Trainers: 16; maximum 5."
+      ],
+      "ms": 15
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "competitive",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Trainers: 19; maximum 5."
+      ],
+      "ms": 9
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Beginner",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Beginner Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 448
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Intermediate",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Intermediate Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 485
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Advanced",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Advanced Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 388
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Expert",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Expert Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 385
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 10
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 11
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 95
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 67
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 60
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 84
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "random",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Pokemon: 14; minimum 20.",
+        "Trainers: 16; maximum 10."
+      ],
+      "ms": 9
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "competitive",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Pokemon: 11; minimum 20.",
+        "Trainers: 19; maximum 10."
+      ],
+      "ms": 8
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Beginner",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Beginner Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 413
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Intermediate",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Intermediate Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 397
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Advanced",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Advanced Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 361
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Expert",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Expert Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 350
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "random",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Trainers: 17; maximum 5."
+      ],
+      "ms": 52
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "competitive",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Trainers: 17; maximum 5."
+      ],
+      "ms": 25
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Beginner",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Beginner Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 833
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Intermediate",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Intermediate Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 794
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Advanced",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Advanced Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 714
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Expert",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Expert Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 606
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 17
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 23
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 150
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 80
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 67
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 102
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "random",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Pokemon: 13; minimum 20.",
+        "Trainers: 17; maximum 10."
+      ],
+      "ms": 21
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "competitive",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": [
+        "Pokemon: 13; minimum 20.",
+        "Trainers: 17; maximum 10."
+      ],
+      "ms": 21
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Beginner",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Beginner Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 703
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Intermediate",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Intermediate Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 704
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Advanced",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Advanced Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 619
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Expert",
+      "ok": false,
+      "valid": false,
+      "counts": null,
+      "energy": [],
+      "error": "No legal Expert Classic CPU deck matches those filters. Try another rarity, more sets or a higher deck difficulty.",
+      "ms": 581
+    }
+  ],
+  "after": [
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 68
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 16
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 56
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 71
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 62
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "five",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 84
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 12
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 11
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 34
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 58
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 43
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "zero",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 107
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 12
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 11
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 35
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 56
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 48
+    },
+    {
+      "set": "base1",
+      "type": "Grass",
+      "format": "exact",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Grass"
+      ],
+      "ms": 72
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 18
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 9
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 32
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 58
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 52
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "five",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 78
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 10
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 10
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 32
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 63
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 50
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "zero",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 83
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 11
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 13
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 36
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 71
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 56
+    },
+    {
+      "set": "base1",
+      "type": "Water",
+      "format": "exact",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Water"
+      ],
+      "ms": 85
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 39
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 19
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 42
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 81
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 67
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "five",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 25,
+        "Trainers": 5,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 88
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 16
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 13
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 36
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 77
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 55
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "zero",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 30,
+        "Trainers": 0,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 81
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "random",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 17
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "competitive",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 18
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Beginner",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 44
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Intermediate",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 74
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Advanced",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 69
+    },
+    {
+      "set": "sv1",
+      "type": "Psychic",
+      "format": "exact",
+      "mode": "Expert",
+      "ok": true,
+      "valid": true,
+      "counts": {
+        "Pokemon": 20,
+        "Trainers": 10,
+        "SpecialEnergy": 0
+      },
+      "energy": [
+        "Psychic"
+      ],
+      "ms": 107
+    }
+  ]
+}
