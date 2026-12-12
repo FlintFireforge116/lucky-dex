@@ -166,5 +166,40 @@
   const errors=[...base.errors,...new Set(violations.map(v=>v.message))];
   return {ok:errors.length===0,errors,violations,counts,ruleset:r};
  }
- return Object.freeze({normalize,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,energyIssues,pokemonGenerations,printedRarity,ERAS:Object.freeze([...ERAS].sort()),RARITIES:Object.freeze([...RARITIES].sort()),ZONE_TYPES:Object.freeze([...ZONE_TYPES]),MECHANICS:Object.freeze(MECHANICS.slice())});
+ // Reusable restriction snapshots, independent of saved decks and build style.
+ const MAX_PRESETS=40;
+ function presetName(name){
+  if(typeof name!=='string'||!name.trim()||name.trim().length>40||/[\x00-\x1f\x7f]/.test(name))throw new Error('Enter a preset name of 1–40 characters.');
+  return name.trim();
+ }
+ function normalizePreset(input){
+  if(!input||typeof input!=='object'||Array.isArray(input)||input.schema!==1||typeof input.id!=='string'||!/^custom-[1-9]\d{0,8}$/.test(input.id))throw new Error('Invalid saved preset.');
+  const ruleset=normalize(input.ruleset);
+  // These snapshots must contain the exact expansion selection; missing fields
+  // cannot silently restore a less restrictive challenge.
+  if(!input.ruleset||!ruleset.allowedSets?.length)throw new Error('Preset must specify permitted expansions.');
+  return Object.freeze({schema:1,id:input.id,name:presetName(input.name),ruleset});
+ }
+ function copyPresets(input){
+  const out=[],ids=new Set(),names=new Set();
+  for(const item of Array.isArray(input)?input:[]){
+   try{const p=normalizePreset(item),key=p.name.toLowerCase();if(ids.has(p.id)||names.has(key))continue;ids.add(p.id);names.add(key);out.push(p);if(out.length===MAX_PRESETS)break;}catch(_){} // malformed entries never become active
+  }return out;
+ }
+ function savePreset(input,name,ruleset,id){
+  const list=copyPresets(input),label=presetName(name),existing=id?list.find(p=>p.id===id):null;
+  if(id&&!existing)throw new Error('Saved preset not found.');
+  if(list.some(p=>p.id!==id&&p.name.toLowerCase()===label.toLowerCase()))throw new Error('A preset with that name already exists.');
+  if(!existing&&list.length>=MAX_PRESETS)throw new Error('Preset library is full (40).');
+  let next=1;while(list.some(p=>p.id==='custom-'+next))next++;
+  const saved=normalizePreset({schema:1,id:existing?.id||'custom-'+next,name:label,ruleset});
+  return existing?list.map(p=>p.id===id?saved:p):[...list,saved];
+ }
+ const BUILTIN_PRESETS=Object.freeze([
+  ['builtin-purist','Pokémon Purist',{maxTrainers:0,maxSpecialEnergy:0,minPokemon:30}],
+  ['builtin-underdog','Underdog Cup',{maxHP:100,maxPrizeValue:1,bannedMechanics:['Rule Box'],maxTrainers:5,maxSpecialEnergy:0}],
+  ['builtin-vintage','Base Set Classic',{allowedSets:['base1'],maxSpecialEnergy:0}],
+  ['builtin-basics','Basic Basics',{pokemonStages:['Basic'],maxPrizeValue:1,bannedMechanics:['Rule Box']}]
+ ].map(([id,name,rules])=>Object.freeze({schema:1,id,name,ruleset:normalize(rules)})));
+ return Object.freeze({normalize,normalizePreset,copyPresets,savePreset,MAX_PRESETS,BUILTIN_PRESETS,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,energyIssues,pokemonGenerations,printedRarity,ERAS:Object.freeze([...ERAS].sort()),RARITIES:Object.freeze([...RARITIES].sort()),ZONE_TYPES:Object.freeze([...ZONE_TYPES]),MECHANICS:Object.freeze(MECHANICS.slice())});
 });

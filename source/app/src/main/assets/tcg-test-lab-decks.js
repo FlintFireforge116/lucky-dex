@@ -1,10 +1,10 @@
 // Separate, persistent Test Lab deck libraries and CPU opponent filters.
 // Collection ownership, progress, rewards and match records remain untouched.
 (function(root,factory){
-  const api=factory();
+  const api=factory(typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):root.LuckyDexClassicTCGRulesets);
   if(typeof module==='object'&&module.exports)module.exports=api;
   if(root)root.LuckyDexTCGTestLabDecks=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(){
+})(typeof globalThis!=='undefined'?globalThis:this,function(rules){
 'use strict';
 const SAVE_KEY='tcgTestLabDecks';
 const POCKET_OPPONENT_KEYS=['opponentRarityFocus','opponentBasicOnly','opponentTheme'];
@@ -40,14 +40,14 @@ function restore(realState,session){
   const stored=realState?.[SAVE_KEY];
   const pocket=libraryCopy(stored?.pocket),classic=libraryCopy(stored?.classic);
   session.tcgpBattle={...session.tcgpBattle,...pocket,...opponentCopy(stored?.pocket?.opponent,POCKET_OPPONENT_KEYS)};
-  session.tcgClassicBattle={...session.tcgClassicBattle,...classic,...opponentCopy(stored?.classic?.opponent,CLASSIC_OPPONENT_KEYS),...(autoOptionsCopy(stored?.classic?.autoBuildOptions)?{autoBuildOptions:autoOptionsCopy(stored?.classic?.autoBuildOptions)}:{})};
+  session.tcgClassicBattle={...session.tcgClassicBattle,...classic,rulePresets:rules?.copyPresets(stored?.classic?.rulePresets)||[],...opponentCopy(stored?.classic?.opponent,CLASSIC_OPPONENT_KEYS),...(autoOptionsCopy(stored?.classic?.autoBuildOptions)?{autoBuildOptions:autoOptionsCopy(stored?.classic?.autoBuildOptions)}:{})};
   return session;
 }
 function persist(realState,session){
   if(!realState||typeof realState!=='object')return false;
   realState[SAVE_KEY]={schema:2,
     pocket:{...libraryCopy(session?.tcgpBattle),opponent:opponentCopy(session?.tcgpBattle,POCKET_OPPONENT_KEYS)},
-    classic:{...libraryCopy(session?.tcgClassicBattle),opponent:opponentCopy(session?.tcgClassicBattle,CLASSIC_OPPONENT_KEYS),autoBuildOptions:autoOptionsCopy(session?.tcgClassicBattle?.autoBuildOptions)}
+    classic:{...libraryCopy(session?.tcgClassicBattle),rulePresets:rules?.copyPresets(session?.tcgClassicBattle?.rulePresets)||[],opponent:opponentCopy(session?.tcgClassicBattle,CLASSIC_OPPONENT_KEYS),autoBuildOptions:autoOptionsCopy(session?.tcgClassicBattle?.autoBuildOptions)}
   };
   return true;
 }
