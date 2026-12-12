@@ -2221,11 +2221,18 @@
   }
   function neoRecoveredToDeck(ctx,ss,type,amount=1,preferredCardId){
     if(!neoBasicIds[type])return 0;
-    const count=Math.max(0,Number(amount)||0);
+    const count=Math.max(0,Number(amount)||0),cardId=preferredCardId||neoBasicIds[type];
+    const start=ss.deck.length;
     for(let i=0;i<count;i++)ss.deck.push({
       uid:`classic-energy-deck-${ctx.state.turnNumber}-${ctx.state.rngState}-${ss.deck.length}-${i}`,
-      cardId:preferredCardId||neoBasicIds[type],zoneGenerated:false
+      cardId,zoneGenerated:false
     });
+    // A public Basic Energy ledger unit becomes a physical card outside the
+    // original thirty. Record only newly materialized cards, not existing
+    // physical refs returned alongside them. The core commits this evidence
+    // for both observers without exposing deck order or card UIDs.
+    const added=ss.deck.length-start;
+    if(added)ctx.publicSupplement?.(ss,cardId,false,added);
     return count;
   }
   function neoDiscardedEnergyToDeck(ctx,ss,type,amount=1){
