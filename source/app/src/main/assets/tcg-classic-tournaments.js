@@ -10,11 +10,22 @@
  const FORMATS=Object.freeze([
   Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),
   Object.freeze({id:'mixed-type',name:'Mixed-Type Cup',tiers:TIERS,mixedTypes:true}),
+  Object.freeze({id:'monotype',name:'Monotype Cup',tiers:TIERS,monotype:true}),
   Object.freeze({id:'expert-gauntlet',name:'Expert Gauntlet',tiers:Object.freeze(['Expert','Expert','Expert'])}),
   Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])})
  ]);
  // A missing format is the legacy four-round cup. Never accept caller-supplied round counts or schedules.
  function formatFor(input){const id=input.formatId===undefined?'classic':input.formatId;const format=FORMATS.find(f=>f.id===id);requireThat(format,'Unknown tournament format.');return format;}
+ // The type is an extra restriction, never a replacement for an incompatible preset.
+ // Energy Zone types remain independently controlled by the original ruleset.
+ function effectiveRuleset(input){
+  const rules=R.normalize(input.ruleset),format=formatFor(input);
+  if(!format.monotype)return rules;
+  const type=input.opponentType;
+  requireThat(O.TYPES.includes(type),'Invalid Monotype Cup Pokémon type.');
+  requireThat(!rules.pokemonTypes||rules.pokemonTypes.includes(type),'Monotype Cup type conflicts with the selected Pokémon type restriction.');
+  return R.normalize({...rules,pokemonTypes:[type]});
+ }
  const trusted=new WeakSet();
  const TEST_SAVE_KEY="tcgClassicTournamentTestLab";
  let cpuRows;
@@ -42,6 +53,7 @@
   const ruleset=R.normalize(input.ruleset);
   requireThat(ruleset.allowedSets?.length,'Tournament rules must lock an explicit expansion pool.');
   const format=formatFor(input);
+  if(format.monotype)requireThat(ruleset.pokemonTypes?.length===1&&ruleset.pokemonTypes[0]===input.opponentType,'Monotype Cup rules must lock the selected Pokémon type.');
   requireThat(format.mixedTypes?input.opponentType==='Mixed':O.TYPES.includes(input.opponentType),'Invalid opponent type.');
   return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:format.id};
  }
@@ -98,7 +110,8 @@
   let stage='entry';
   try{
    const format=formatFor(input||{});
-   const h=header({...input,schema:1,opponentType:input?.opponentType??(format.mixedTypes?'Mixed':input?.player?.energyTypes?.[0])});
+   const config={...input,schema:1,opponentType:input?.opponentType??(format.mixedTypes?'Mixed':input?.player?.energyTypes?.[0])};
+   const h=header({...config,ruleset:effectiveRuleset(config)});
    const player=checkDeck(input.player,h.ruleset,input.ownedRows);
    const opponents=[];
    const pool=format.mixedTypes?mixedTypes(h.ruleset,h.seed):[],used=new Set();
@@ -218,5 +231,5 @@
    return {ok:true,state,interrupted,historyPending};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
 });
