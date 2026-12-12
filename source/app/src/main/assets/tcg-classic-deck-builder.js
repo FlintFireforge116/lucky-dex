@@ -926,6 +926,19 @@ function buildUnionDeck(rows,options,focus){
  result.selectionReport=selectionReport(result,options);return result;
 }
 function buildDeck(rows,options={}){
+ if(options.ruleset!==undefined){
+   const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
+   if(!rules)return fail('Classic ruleset module unavailable.');
+   let normalized;try{normalized=rules.normalize(options.ruleset);}catch(e){return fail(e.message);}
+   const filtered=rules.filterRows(rows,normalized),opts={...options};delete opts.ruleset;
+   const poolErrors=rules.poolIssues(filtered,normalized);if(poolErrors.length)return {...fail(poolErrors[0]),errors:poolErrors};
+   const result=buildDeck(filtered,opts);
+   if(!result?.ok)return {...result,errors:[...(result?.errors||[]),'No deck generated within the requested ruleset; restrictions were not relaxed.']};
+   const check=rules.validate(result.cards,normalized);
+   if(!check.ok)return {...fail('Generated candidate does not satisfy the requested ruleset.'),errors:check.errors,rulesetValidation:check};
+   return {...result,ruleset:normalized};
+ }
+
  const unionFocus=classic.cardById(options.focusCardId);
  if(unionFocus?.pokemonVUnion)return buildUnionDeck(rows,options,unionFocus);
  if(options.cards?.some(id=>classic.cardById(id)?.pokemonVUnion))return fail('To build a V-UNION deck, select Build around this card on one matching piece; existing draft completion is not yet supported.');

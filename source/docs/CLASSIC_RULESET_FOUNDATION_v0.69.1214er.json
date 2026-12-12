@@ -1,0 +1,161 @@
+{
+  "scope": "Base Set restricted opt-in generation smoke test; not exhaustive feasibility or battle strength",
+  "records": [
+    {
+      "type": "Grass",
+      "seed": 17,
+      "mode": "random",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Grass",
+      "seed": 17,
+      "mode": "competitive",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 14,
+        "SpecialEnergy": 2
+      },
+      "errors": []
+    },
+    {
+      "type": "Grass",
+      "seed": 17,
+      "mode": "Beginner",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 4,
+        "Trainers": 26,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Grass",
+      "seed": 17,
+      "mode": "Intermediate",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 8,
+        "Trainers": 22,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Grass",
+      "seed": 17,
+      "mode": "Advanced",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 14,
+        "SpecialEnergy": 2
+      },
+      "errors": []
+    },
+    {
+      "type": "Grass",
+      "seed": 17,
+      "mode": "Expert",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 16,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Water",
+      "seed": 93,
+      "mode": "random",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 17,
+        "SpecialEnergy": 2
+      },
+      "errors": []
+    },
+    {
+      "type": "Water",
+      "seed": 93,
+      "mode": "competitive",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 16,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Water",
+      "seed": 93,
+      "mode": "Beginner",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 4,
+        "Trainers": 26,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Water",
+      "seed": 93,
+      "mode": "Intermediate",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 11,
+        "Trainers": 17,
+        "SpecialEnergy": 2
+      },
+      "errors": []
+    },
+    {
+      "type": "Water",
+      "seed": 93,
+      "mode": "Advanced",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 16,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    },
+    {
+      "type": "Water",
+      "seed": 93,
+      "mode": "Expert",
+      "ok": true,
+      "check": true,
+      "counts": {
+        "Pokemon": 14,
+        "Trainers": 16,
+        "SpecialEnergy": 0
+      },
+      "errors": []
+    }
+  ]
+}
