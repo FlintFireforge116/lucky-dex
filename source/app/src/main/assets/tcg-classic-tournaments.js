@@ -8,6 +8,7 @@
  'use strict';
  const TIERS=Object.freeze(['Beginner','Intermediate','Advanced','Expert']);
  const trusted=new WeakSet();
+ const TEST_SAVE_KEY="tcgClassicTournamentTestLab";
  let cpuRows;
  function cpuInventory(){return cpuRows??=D.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false).map(c=>({gameplayId:c.id,quantity:c.setId==='pl4'&&(/^AR[1-9]$/.test(String(c.number))||['94','95','96'].includes(String(c.number)))?30:4}));}
  function freeze(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;}
@@ -109,5 +110,19 @@
  function recordResult(state,{matchId,winner}={}){return append(state,{kind:'result',matchId,winner});}
  function interrupt(state,matchId){return append(state,{kind:'interrupt',matchId});}
  function abandon(state){return append(state,{kind:'abandon'});}
- return Object.freeze({TIERS,create,restore,view,startRound,recordResult,interrupt,abandon});
+ // Persist only the locked entry and event history, never a live battle or a ticket.
+ function checkpoint(save,state){
+  requireState(state);requireThat(save&&typeof save==='object'&&!Array.isArray(save),'Missing tournament save container.');
+  const raw=JSON.parse(JSON.stringify(state));save[TEST_SAVE_KEY]={schema:1,tournament:raw};return save[TEST_SAVE_KEY];
+ }
+ function recover(save,ownedRows){
+  const stored=save?.[TEST_SAVE_KEY];if(stored===undefined)return {ok:true,state:null,interrupted:false};
+  try{
+   requireThat(stored?.schema===1,'Unsupported tournament save schema.');
+   let state=restore(stored.tournament,ownedRows);const p=view(state),interrupted=p.status==='in-match';
+   if(interrupted)state=interrupt(state,p.activeMatchId);
+   return {ok:true,state,interrupted};
+  }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
+ }
+ return Object.freeze({TIERS,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover});
 });

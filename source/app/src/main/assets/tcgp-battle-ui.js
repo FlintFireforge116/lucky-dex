@@ -28,7 +28,7 @@
   const {layout,data,decks,core,ai,solo,progress,classicDecks,classicOpponents,effects,cosmetics,uiAssets,labDecks}=deps;
   const tournamentBridge=root?.LuckyDexClassicTournamentBattle||(typeof module==='object'&&module.exports?require('./tcg-classic-tournament-battle.js'):null);
   const tournaments=root?.LuckyDexClassicTCGTournaments||(typeof module==='object'&&module.exports?require('./tcg-classic-tournaments.js'):null);
-  let tournamentState=null,tournamentTicket=null;
+  let tournamentState=null,tournamentTicket=null,tournamentSaveError=null,tournamentSavePending=false;
   const setPicker=root?.LuckyDexClassicSetPicker||(typeof module==='object'&&module.exports?require('./tcg-classic-set-picker.js'):null);
   const energyIconHtml=(type,options)=>uiAssets?.energyIconHtml?.(type,options)||`<span class="tcgp-energy-icon" data-energy="${esc(type)}"><i>${esc(String(type||'?').slice(0,1))}</i></span>`;
 
@@ -49,7 +49,7 @@
   const sandboxState={cards:{},tcgpBattle:{decks:[],activeDeckId:null},tcgClassicBattle:{decks:[],activeDeckId:null}};
   let sandboxPocketRows=null,sandboxClassicRows=null;
   function workingState(){return sandboxMode?sandboxState:(root?.state||{});}
-  function enterSandbox(){labDecks.restore(root?.state,sandboxState);sandboxMode=true;}
+  function enterSandbox(){labDecks.restore(root?.state,sandboxState);sandboxMode=true;restoreTournamentProgress();}
   function sandboxPocketCards(){if(!sandboxPocketRows)sandboxPocketRows=data.CARDS.filter(c=>c&&c.kind!=='energy'&&c.battleEnabled&&!c.loaner).map(c=>({gameplayId:c.id,name:c.name,card:c,quantity:2,battleEnabled:true,variants:[]}));return sandboxPocketRows;}
   function sandboxClassicCards(){if(!sandboxClassicRows)sandboxClassicRows=(root.LuckyDexClassicTCGBattleData?.CARDS||[]).filter(c=>c.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy).map(c=>({gameplayId:c.id,name:c.name,card:c,quantity:4,battleEnabled:true,variants:[]}));return sandboxClassicRows;}
   function sandboxBanner(){return sandboxMode?'<section class="tcgp-battle-panel" style="margin:8px 0;padding:10px 12px"><strong>TEST LAB · ALL CARDS</strong><p style="margin:4px 0">All battle-ready cards are available. Use Build Deck → Filter cards for the card catalogue, or CPU DECK FILTERS below for your opponent. Decks and opponent filters save separately from normal play. No rewards or battle records.</p><div class="tcgp-battle-actions-row"><button type="button" class="tcgp-battle-action" data-tcgp-action="open-opponent-filters">CPU DECK FILTERS</button><button type="button" class="tcgp-battle-action secondary" data-tcgp-action="exit-sandbox">EXIT TEST LAB</button></div></section>':'';}
@@ -650,7 +650,7 @@
 
   function renderClassicHome(){
     const state=classicState(),stats=state.stats,rows=classicOwnedRows().filter(row=>row.card?.deckEligible!==false),saved=classicSavedDeck(),ready=saved?classicDecks.readiness(saved,classicOwnedRows()):null,deck=ready?.ok?saved:null,totalCopies=rows.reduce((n,row)=>n+Math.min(4,Number(row.quantity||0)),0);
-    setContent(`<div class="format-classic">${formatSwitchHtml()}${sandboxBanner()}<section class="tcgp-battle-hero tcgp-battle-hero-compact"><div><div class="eyebrow">BASE • JUNGLE • FOSSIL • ROCKET • GYM • NEO • E-CARD • EX • SNAP • MODERN</div><h2>Classic TCG Battle</h2><p>Build a 30-card deck using the supported Classic, New Pokémon Snap and Scarlet & Violet cards, then face a CPU deck from the sets, archetype and deck difficulty you select. Basic Energy comes from the Energy Zone; Double Colorless remains a deck card.</p></div><div class="tcgp-battle-stat-grid"><div class="tcgp-battle-stat"><small>MATCHES</small><b>${Number(stats.matches||0)}</b></div><div class="tcgp-battle-stat"><small>WINS</small><b>${Number(stats.wins||0)}</b></div><div class="tcgp-battle-stat"><small>${sandboxMode?'AVAILABLE':'OWNED'}</small><b>${totalCopies}</b></div></div></section><section class="tcgp-battle-challenge tcgp-battle-ready-card"><div class="tcgp-battle-challenge-head"><div><div class="eyebrow">YOUR CLASSIC DECK</div><h3>${saved?esc(saved.name):'No Classic deck saved'}</h3></div><span class="tcgp-battle-difficulty">${saved?`${saved.cards.length}/30`:'30 CARDS'}</span></div><p>${deck?'Battle-ready.':saved?(ready?.errors?.[0]||'Finish the deck to battle.'):'Use cards from your physical Classic sets, including Florio Nature Park.'}</p><div class="tcgp-battle-actions-row tcgp-battle-start-actions"><button class="tcgp-battle-action" data-tcgp-action="classic-build">${saved?'EDIT CLASSIC DECK':'BUILD CLASSIC DECK'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-quick">AUTO BUILD</button><button class="tcgp-battle-action ${deck?'':'secondary'}" data-tcgp-action="classic-battle" ${deck?'':'disabled'}>${deck?(classicOpponentConfig().type==='random'?'BATTLE RANDOM TYPE':'BATTLE '+classicOpponentConfig().type.toUpperCase()):'DECK NOT READY'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-practice">PRACTICE WITH LOANER</button><button class="tcgp-battle-action secondary" data-tcgp-action="open-sandbox">${sandboxMode?'TEST LAB ENABLED':'TEST LAB · ALL CARDS'}</button></div></section>${classicOpponentPickerHtml()}${birthdaySettingsHtml()}${shadowPanel()}<details class="tcgp-battle-panel" open><summary>Classic rules in LuckyDex</summary><p>30 deck cards · maximum 4 copies of a card · 7-card opening hand · 5 Prize cards · first player can generate Energy on turn one.</p><p>The Classic catalogue includes Base through Neo Destiny, Legendary Collection, Expedition, Aquapolis, New Pokémon Snap and Scarlet & Violet. Cards with unsupported effects stay unavailable for battle. Basic Energy, including Darkness and Metal, is supplied by the Energy Zone and does not occupy deck slots.</p></details></div>`);
+    setContent(`<div class="format-classic">${formatSwitchHtml()}${sandboxBanner()}${tournamentResumeHtml()}<section class="tcgp-battle-hero tcgp-battle-hero-compact"><div><div class="eyebrow">BASE • JUNGLE • FOSSIL • ROCKET • GYM • NEO • E-CARD • EX • SNAP • MODERN</div><h2>Classic TCG Battle</h2><p>Build a 30-card deck using the supported Classic, New Pokémon Snap and Scarlet & Violet cards, then face a CPU deck from the sets, archetype and deck difficulty you select. Basic Energy comes from the Energy Zone; Double Colorless remains a deck card.</p></div><div class="tcgp-battle-stat-grid"><div class="tcgp-battle-stat"><small>MATCHES</small><b>${Number(stats.matches||0)}</b></div><div class="tcgp-battle-stat"><small>WINS</small><b>${Number(stats.wins||0)}</b></div><div class="tcgp-battle-stat"><small>${sandboxMode?'AVAILABLE':'OWNED'}</small><b>${totalCopies}</b></div></div></section><section class="tcgp-battle-challenge tcgp-battle-ready-card"><div class="tcgp-battle-challenge-head"><div><div class="eyebrow">YOUR CLASSIC DECK</div><h3>${saved?esc(saved.name):'No Classic deck saved'}</h3></div><span class="tcgp-battle-difficulty">${saved?`${saved.cards.length}/30`:'30 CARDS'}</span></div><p>${deck?'Battle-ready.':saved?(ready?.errors?.[0]||'Finish the deck to battle.'):'Use cards from your physical Classic sets, including Florio Nature Park.'}</p><div class="tcgp-battle-actions-row tcgp-battle-start-actions"><button class="tcgp-battle-action" data-tcgp-action="classic-build">${saved?'EDIT CLASSIC DECK':'BUILD CLASSIC DECK'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-quick">AUTO BUILD</button><button class="tcgp-battle-action ${deck?'':'secondary'}" data-tcgp-action="classic-battle" ${deck?'':'disabled'}>${deck?(classicOpponentConfig().type==='random'?'BATTLE RANDOM TYPE':'BATTLE '+classicOpponentConfig().type.toUpperCase()):'DECK NOT READY'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="classic-practice">PRACTICE WITH LOANER</button><button class="tcgp-battle-action secondary" data-tcgp-action="open-sandbox">${sandboxMode?'TEST LAB ENABLED':'TEST LAB · ALL CARDS'}</button></div></section>${classicOpponentPickerHtml()}${birthdaySettingsHtml()}${shadowPanel()}<details class="tcgp-battle-panel" open><summary>Classic rules in LuckyDex</summary><p>30 deck cards · maximum 4 copies of a card · 7-card opening hand · 5 Prize cards · first player can generate Energy on turn one.</p><p>The Classic catalogue includes Base through Neo Destiny, Legendary Collection, Expedition, Aquapolis, New Pokémon Snap and Scarlet & Violet. Cards with unsupported effects stay unavailable for battle. Basic Energy, including Darkness and Metal, is supplied by the Energy Zone and does not occupy deck slots.</p></details></div>`);
   }
   function renderClassicBuilder(){
     setBattleLive(false);setScreen('classic-builder');
@@ -1543,7 +1543,8 @@
   function finishBattle(){
     if(!currentBattle||currentBattle.phase!=='finished')return;
     if(tournamentTicket){
-      if(tournamentState===tournamentTicket.state)tournamentState=tournamentBridge.complete(tournamentState,tournamentTicket,currentBattle);
+      recordTournamentTerminal();
+      if(tournamentSavePending)persistTournamentProgress(tournamentState);
       resultInfo={classic:true,practice:true,tournament:true,firstClear:false,reward:{coins:0,dust:0}};renderResult();return;
     }
     if(currentClassic){if(!currentPractice)classicDecks.recordResult(root.state,currentBattle);resultInfo={classic:true,practice:currentPractice,firstClear:false,reward:{coins:0,dust:0}};}
@@ -1564,7 +1565,7 @@
   function resultActionsModel(challenge,practice){return {canRematch:!(challenge?.randomPool===true||challenge?.tournament===true),canHome:true,practice:!!practice};}
   function tournamentResultHtml(state){
     const p=tournaments.view(state),label=p.status==='champion'?'TOURNAMENT CHAMPION':p.status==='eliminated'?'TOURNAMENT ELIMINATED':p.status==='ready'?`ROUND ${p.round} · ${p.difficulty}`:'TOURNAMENT IN PROGRESS';
-    return `<div class="tcgp-battle-reward">${esc(state.name)} · ${p.wins}/4 wins · ${esc(label)}</div>${p.status==='ready'?`<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-next">${state.events.at(-1)?.winner==='draw'?'RETRY ROUND':'NEXT ROUND'}</button>`:''}`;
+    return `<div class="tcgp-battle-reward">${esc(state.name)} · ${p.wins}/4 wins · ${esc(label)}</div>${tournamentSavePending?'<p>Progress not saved yet. Keep LuckyDex open; saving will retry when you leave or start the next round.</p>':''}${p.status==='ready'?`<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-next">${state.events.at(-1)?.winner==='draw'?'RETRY ROUND':'NEXT ROUND'}</button>`:''}`;
   }
   function renderResult(){
     clearBattleEvent();finishBattlePresentation(false);
@@ -1624,18 +1625,54 @@
     if(!practice){recentClassicOpponentTypes.push(opponent.type);if(recentClassicOpponentTypes.length>=classicOpponents.TYPES.length)recentClassicOpponentTypes.length=0;}
     renderBattle();maybeCpu();
   }
-  // Test Lab integration entry point for the future tournament selector. No
-  // persistent state or rewards until the tournament storage/UI pass.
+  // Checkpoint the Test Lab cup in the ordinary save payload, independently
+  // of the Test Lab deck library. A failed start checkpoint must not launch.
+  function persistTournamentProgress(state,required=false){
+    const save=root?.state,key=tournaments.TEST_SAVE_KEY,previous=save?.[key];
+    try{
+      tournaments.checkpoint(save,state);
+      if(typeof root?.save!=='function'||root.save()===false)throw Error('Tournament save could not be written.');
+      tournamentSavePending=false;return true;
+    }catch(error){
+      if(required&&save){if(previous===undefined)delete save[key];else save[key]=previous;}
+      if(required)throw error;
+      tournamentSavePending=true;toast('Tournament progress not saved. Keep LuckyDex open and retry saving.');return false;
+    }
+  }
+  function restoreTournamentProgress(){
+    if(!tournaments?.recover)return;
+    const result=tournaments.recover(root?.state,classicOwnedRows());
+    tournamentState=result.state;tournamentSaveError=result.ok?null:result.error;tournamentSavePending=false;
+    if(result.ok&&result.interrupted)persistTournamentProgress(result.state);
+  }
+  function tournamentResumeHtml(){
+    if(!sandboxMode)return '';
+    if(tournamentSaveError)return `<section class="tcgp-battle-panel"><strong>Saved tournament could not be restored</strong><p>${esc(tournamentSaveError)}</p><p>The saved data has been preserved.</p></section>`;
+    if(!tournamentState)return '';
+    const p=tournaments.view(tournamentState);
+    return `<section class="tcgp-battle-panel"><strong>${esc(tournamentState.name)} · ${p.wins}/4 wins</strong><p>${esc(p.status==='ready'?`Round ${p.round} · ${p.difficulty}`:p.status.toUpperCase())}</p>${tournamentSavePending?'<p>Progress not saved. <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-save">RETRY SAVE</button></p>':''}${p.status==='ready'?'<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-resume">RESUME TOURNAMENT</button>':''}</section>`;
+  }
+  // Record terminal engine outcomes before delayed presentation callbacks.
+  function recordTournamentTerminal(){
+    if(tournamentTicket&&tournamentState===tournamentTicket.state&&currentBattle?.phase==='finished'){
+      tournamentState=tournamentBridge.complete(tournamentState,tournamentTicket,currentBattle);
+      persistTournamentProgress(tournamentState);
+    }
+  }
   function leaveTournamentBattle(){
     if(!tournamentTicket)return;
-    if(tournamentState===tournamentTicket.state)tournamentState=tournamentBridge.leave(tournamentState,tournamentTicket,currentBattle);
+    if(tournamentState===tournamentTicket.state){tournamentState=tournamentBridge.leave(tournamentState,tournamentTicket,currentBattle);persistTournamentProgress(tournamentState);}
+    else if(tournamentSavePending)persistTournamentProgress(tournamentState);
     tournamentTicket=null;
   }
   function startTournamentRound(state){
     if(!sandboxMode||battleFormat!=='classic'||!['home','result'].includes(screen))throw Error('Tournament battle preview requires the Classic Test Lab home or result screen.');
+    if(tournamentSaveError)throw Error('Saved tournament could not be restored; existing data preserved.');
     if(tournamentState?.id===state?.id&&tournamentState!==state)throw Error('Use the latest tournament state.');
+    if(tournamentState&&tournamentState!==state&&['ready','in-match'].includes(tournaments.view(tournamentState).status))throw Error('Resume the active tournament before starting another.');
     const ticket=tournamentBridge.begin(state,classicOwnedRows()); // validates before replacing the screen
-    leaveTournamentBattle();stopPlannerWorker();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
+    persistTournamentProgress(ticket.state,true);
+    tournamentTicket=null;stopPlannerWorker();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
     tournamentTicket=ticket;tournamentState=ticket.state;currentBattle=ticket.battle;
     const m=ticket.match,tier=m.difficulty,opponentCards=m.opponent.cards;
     currentClassicOpponent={name:state.name,type:state.opponentType,deckDifficulty:tier,sets:state.ruleset.allowedSets};
@@ -1730,6 +1767,7 @@
       try{chosen=cpuSafeAction(chosen);if(!chosen)throw new Error('No legal fallback');try{anchors=capturePresentationAnchors(chosen,'opponent');}catch(_){anchors=null;}core.applyAction(currentBattle,'opponent',chosen);}
       catch(recoveryError){console.error('[TCGP Battle] recovery failed',recoveryError);cpuPending=false;setBattleEvent('CPU action failed · tap Resume CPU');renderBattle();return;}
     }
+    recordTournamentTerminal();
     cpuActions+=1;const added=currentBattle.log.slice(before);setBattleEvent(eventForAction(chosen,'opponent',before),'opponent',chosen,added);
     const finished=currentBattle?.phase==='finished',again=!finished&&cpuOwnsNextAction();cpuPending=again;battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);renderBattle();
     const continueCpu=()=>{
@@ -1900,6 +1938,8 @@
     if(action==='battle-owned')return startOwned();
     if(action==='practice'){currentDeckAppearance=null;return startBattle(decks.LOANER_PLAYER_DECK,true);}
     if(action==='home')return renderHome();
+    if(action==='classic-tournament-save'&&sandboxMode&&battleFormat==='classic'&&screen==='home'&&tournamentState){persistTournamentProgress(tournamentState);return renderHome(true);}
+    if(action==='classic-tournament-resume'&&sandboxMode&&battleFormat==='classic'&&screen==='home'&&tournamentState){try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
     if(action==='classic-tournament-next'&&screen==='result'&&tournamentTicket&&tournamentState){try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
     if(action==='rematch'){if(tournamentTicket)return;if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode,currentPlayerEnergyTypes);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
     if(action==='inspect-card'){
@@ -1950,6 +1990,7 @@
     battleOverlay=null;battleInspect=null;battleContextActionIndices=[];battlePokemonActionSpec=null;battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;
     const anchors=capturePresentationAnchors(chosen,'player'),before=currentBattle.log.length;
     try{core.applyAction(currentBattle,'player',chosen.type==='retreat'?{...chosen,manualPayment:true}:chosen);}catch(error){console.error('[TCGP Battle] action error',error);toast(error.message||'That play is not legal.');return false;}
+    recordTournamentTerminal();
     const added=currentBattle.log.slice(before);battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);setBattleEvent(eventForAction(chosen,'player',before));renderBattle();
     const reveal=tellRevealFromLogs(added);
     const done=()=>{releasePrizePresentation();if(openEvaluationFromLogs(added))return;if(reveal){battleHandReveal=reveal;battleOverlay='hand-reveal';renderBattle();return;}if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();};
