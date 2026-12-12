@@ -369,10 +369,53 @@ function standaloneScore(card){
  return Number(card.hp||0)*0.5 + (early?30:0) + (utility?12:0) + (retreat===0?12:0) - Math.max(0,retreat-1)*6;
 }
 function pokemonScore(card,pool){const line=familyLine(card,pool);return Number(card.hp||0)+damageValue(card)*1.7+(STAGE_RANK[card.stage]||0)*24+(line.length===3?18:line.length===2?10:0)-Math.max(0,Number(card.retreat||0)-2)*4;}
+// Strategy axes describe verified opportunities, not simulated win rates.
+// Count ordinary, payable attacks only; do not assume conditional damage,
+// GX/VSTAR powers or special Energy acceleration makes an attack affordable.
+function featuredStrategyProfile(anchor,line,types){
+ const ordinary=!(anchor?.pokemonVUnion||anchor?.legendCall||(anchor?.abilities||[]).some(a=>a.effect?.type==='attackRequirement'));
+ const meta=anchor?synergy.metadata(anchor):null;
+ const independent=ordinary&&meta&&!meta.requiredPartnerNames.length&&!meta.requiredTrainerNames.length&&!meta.requiredTeams.length&&!meta.requiresTools.length;
+ const attacks=independent?(anchor.attacks||[]).filter(a=>!a.gxAttack&&!a.vstarPower&&a.implemented!==false&&!/\bGX\b/i.test(a.name||'')&&[...String(a.cost||'')].every(k=>k==='C'||types.includes(CODE_TO_TYPE[k]))):[];
+ // Only audited cheap damage routes qualify for tempo; uncertain damage
+ // bonuses and attack gates never count as guaranteed opening pressure.
+ const tempo=attacks.some(a=>String(a.cost||'').length<=2&&Number(a.damage)>=20&&(!a.effect||['noop','benchDamage','status','heal'].includes(a.effect.type))&&!a.effect?.required);
+ const directCosts=attacks.filter(a=>Number(a.damage)>=20&&(!a.effect||a.effect.type==='noop')).map(a=>String(a.cost||'').length);
+ const minimum=directCosts.length?Math.min(...directCosts):null;
+ const evolutionDepth=Math.max(0,(line||[]).length-1);
+ const spread=independent?synergy.spreadEdges([anchor],types):[];
+ const denial=independent?synergy.denialEdges([anchor],types).filter(r=>!r.risk&&!r.selfCost&&!r.specialOnly&&!r.restricted&&!r.energyType):[];
+ return {tempo,minimumDirectCost:minimum,evolutionDepth,slow:minimum!==null&&minimum>=3&&!tempo,defensive:!!(independent&&synergy.defensiveAnchor(anchor,types)),spread,denial};
+}
+// The endpoint's own search access matters: searching another Stage 1
+// partner does not help find the main Stage 2. Keep the bonus bounded.
+function featuredEvolutionSearchBonus(card,anchor,strategy,setup,endpointAccess){
+ if(!strategy||strategy.evolutionDepth<2||anchor.stage!=='Stage 2'||setup.basic<1||setup.draw<1.5)return 0;
+ return trainerSetupProfile(card,[anchor]).evolved*18*Math.max(0,2-endpointAccess)/2;
+}
+function strategyPartnerAdjustment(card,anchor,types,strategy,roster,profile){
+ if(!strategy||!profile.independent)return 0;
+ let bonus=0;
+ // A second evolution engine has a real setup cost. Fast attackers do not
+ // automatically need a healing line; slow anchors can still value one.
+ const defense=synergy.defensiveSupport(card,anchor,types);
+ if(strategy.tempo&&defense.length&&!strategy.defensive){bonus-=card.stage==='Basic'?5:14;}
+ if(strategy.tempo&&card.stage!=='Basic'&&profile.pressure>=30)bonus+=6;
+ if(strategy.slow&&profile.early&&profile.needsEarly)bonus+=8;
+ const routes=synergy.spreadEdges([card],types);
+ const existing=synergy.spreadEdges(roster,types);
+ const newLink=strategy.spread.some(a=>routes.some(b=>(synergy.spreadCompatible(a,b)||synergy.spreadCompatible(b,a))&&!existing.some(c=>synergy.spreadCompatible(a,c)||synergy.spreadCompatible(c,a))));
+ if(newLink)bonus+=24;
+ const den=synergy.denialEdges([card],types).filter(r=>!r.risk&&!r.selfCost&&!r.specialOnly&&!r.restricted&&!r.energyType);
+ const removal=r=>['remove','return','displace'].includes(r.role),lock=r=>['tax','attachmentLock','thresholdLock'].includes(r.role);
+ const pair=(r,l)=>removal(r)&&lock(l)&&!(r.role==='displace'&&l.role==='thresholdLock');
+ if(strategy.denial.some(a=>den.some(b=>pair(a,b)||pair(b,a)))&&!synergy.denialReport(roster,types).links.some(l=>l.sourceId===anchor.id||l.lockId===anchor.id))bonus+=16;
+ return bonus;
+}
 // Rank optional generic partners by their complementary role, not simply
 // the largest printed HP/damage. This is a composition estimate, not a
 // battle-strength prediction; named/required engine paths are separate.
-function competitivePartnerProfile(card,anchor,line,types,roster=[]){
+function competitivePartnerProfile(card,anchor,line,types,roster=[],strategy=null){
  const meta=synergy.metadata(card),prizes=Math.max(1,classic.prizeValue(card));
  const independent=!meta.requiredPartnerNames.length&&!meta.requiredTrainerNames.length&&!meta.requiredTeams.length&&!meta.requiresTools.length&&
    !card.pokemonVUnion&&!card.legendCall&&!(card.abilities||[]).some(a=>a.effect?.type==='attackRequirement');
@@ -388,7 +431,9 @@ function competitivePartnerProfile(card,anchor,line,types,roster=[]){
  }
  const durability=Math.min(110,Number(card.hp||0)/prizes);
  const score=role+(early?(needsEarly?36:18):0)+Math.min(35,pressure)*0.8+durability*0.35-Math.max(0,Number(card.retreat||0)-1)*5-(prizes-1)*12;
- return {score,early,needsEarly,role,pressure,prizes,independent};
+ const profile={score,early,needsEarly,role,pressure,prizes,independent};
+ const strategyAdjustment=strategyPartnerAdjustment(card,anchor,types,strategy,roster,profile);
+ return {...profile,score:score+strategyAdjustment,strategyAdjustment};
 }
 function typeCompatible(card,types){if(!types?.length)return true;const needs=attackTypes(card);return !needs.length||needs.every(type=>types.includes(type));}
 // Mix the seed before the first draw. A small sequential seed must not
@@ -2044,7 +2089,8 @@ function buildDeckInternal(rows,options={},attempt={}){
  // whose strength depends upon an unavailable evolution (e.g. Base Set Koffing).
  const contextualCompetitive=variedTrainerPlan&&scope.length>=20&&theme==='any'&&rarityFocus==='any'&&!basicOnly&&!options.opponentDeckDifficulty;
  const partnerRoster=cards.map(classic.cardById).filter(Boolean),partnerRanks=new Map();
- const partnerProfile=c=>{if(!partnerRanks.has(c.id))partnerRanks.set(c.id,competitivePartnerProfile(c,main,mainLine,plannedEnergy,partnerRoster));return partnerRanks.get(c.id);};
+ const featuredStrategy=contextualCompetitive?featuredStrategyProfile(main,mainLine,plannedEnergy):null;
+ const partnerProfile=c=>{if(!partnerRanks.has(c.id))partnerRanks.set(c.id,competitivePartnerProfile(c,main,mainLine,plannedEnergy,partnerRoster,featuredStrategy));return partnerRanks.get(c.id);};
  const partnerRank=c=>partnerProfile(c).score;
  // Only rotate between near-ranked distinct names with the same demonstrated
  // role, Prize exposure, and Energy/type relationship as the best candidate.
@@ -2056,7 +2102,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    const key=relation(top),band=[],seen=new Set();
    for(const c of candidates){
      const p=partnerProfile(c),name=classicCardName(familyRoot(c,evolutionPool));
-     if(seen.has(name)||relation(c)!==key||p.score<profile.score-12||p.early!==profile.early||p.role!==profile.role||p.prizes!==profile.prizes||p.independent!==profile.independent)continue;
+     if(seen.has(name)||relation(c)!==key||p.score<profile.score-12||p.early!==profile.early||p.role!==profile.role||p.prizes!==profile.prizes||p.independent!==profile.independent||p.strategyAdjustment!==profile.strategyAdjustment)continue;
      if(!familyLine(c,evolutionPool).every(member=>room(member)>0))continue;
      seen.add(name);band.push(c);if(band.length>=4)break;
    }
@@ -2596,7 +2642,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Re-rank after EVERY addition: four of a generic draw Supporter are not
  // better than a balanced mix of search, switching, recovery and counterplay.
  // In particular the Supporter once-per-turn rule is factored into selection.
- let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null;
+ let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null,marginalEndpointAccess=0;
  const setupProfiles=new Map();
  function setupFor(c){if(!setupProfiles.has(c))setupProfiles.set(c,trainerSetupProfile(c,selectedPokemon()));return setupProfiles.get(c);}
  function refreshMarginal(){if(marginalSize===cards.length)return;marginalSize=cards.length;
@@ -2604,6 +2650,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    for(const c of marginalOthers)for(const role of (adaptiveSupport?supportProfile(c).roles:synergy.metadata(c).roles))marginalRoles.set(role,(marginalRoles.get(role)||0)+1);
    setupProfiles.clear();
    marginalSetup=adaptiveSupport?deckSetupProfile(cards.map(classic.cardById).filter(Boolean)):null;
+   marginalEndpointAccess=featuredStrategy?.evolutionDepth>=2&&main.stage==='Stage 2'?marginalOthers.reduce((n,c)=>n+trainerSetupProfile(c,[main]).evolved,0):0;
    marginalHandSource=cards.some(id=>{const c=classic.cardById(id);return c?.kind==='pokemon'&&((c.deckMeta?.triggerDependencies||[]).includes('basic-energy-in-hand')||(c.abilities||[]).some(a=>/Basic Energy card from your hand/i.test(a.text||'')));});
  }
  function marginalTrainerScore(card){
@@ -2637,7 +2684,9 @@ function buildDeckInternal(rows,options={},attempt={}){
      const drawNeed=Math.max(0,2.5-marginalSetup.draw)/2.5;
      const basicNeed=Math.max(0,1.5-marginalSetup.basic)/1.5;
      const evolvedNeed=Math.max(0,1-marginalSetup.evolved);
-     penalty-=Math.max(p.draw*28*drawNeed,p.basic*34*basicNeed,p.evolved*8*evolvedNeed);
+     // Once early setup is reasonably supplied, a Stage 2 core needs access
+     // to its actual endpoint, not generic search that only finds a partner.
+     penalty-=Math.max(p.draw*28*drawNeed,p.basic*34*basicNeed,p.evolved*8*evolvedNeed,featuredEvolutionSearchBonus(card,main,featuredStrategy,marginalSetup,marginalEndpointAccess));
      if(roles.has('draw')&&p.draw>0&&p.draw<0.5)penalty+=10*drawNeed;
      if(roles.has('search')&&p.evolved>0&&!p.basic)penalty+=8*basicNeed;
    }
@@ -3066,5 +3115,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,archetypeKey,selectionReport,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
