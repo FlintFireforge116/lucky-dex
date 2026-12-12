@@ -9,6 +9,7 @@
  const TIERS=Object.freeze(['Beginner','Intermediate','Advanced','Expert']);
  const FORMATS=Object.freeze([
   Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),
+  Object.freeze({id:'mystery',name:'Mystery Cup',tiers:TIERS,mystery:true}),
   Object.freeze({id:'second-chance',name:'Second Chance',tiers:TIERS,lossLimit:2}),
   Object.freeze({id:'mixed-type',name:'Mixed-Type Cup',tiers:TIERS,mixedTypes:true}),
   Object.freeze({id:'monotype',name:'Monotype Cup',tiers:TIERS,monotype:true}),
@@ -16,7 +17,7 @@
   Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])})
  ]);
  // A missing format is the legacy four-round cup. Never accept caller-supplied round counts or schedules.
- function formatFor(input){const id=input.formatId===undefined?'classic':input.formatId;const format=FORMATS.find(f=>f.id===id);requireThat(format,'Unknown tournament format.');return format;}
+ function formatFor(input){const id=input.formatId===undefined?'classic':input.formatId;const format=FORMATS.find(f=>f.id===id);requireThat(format,'Unknown tournament format.');return format.mystery?Object.freeze({...format,tiers:[TIERS,FORMATS.find(f=>f.id==='expert-gauntlet').tiers,FORMATS.find(f=>f.id==='endurance').tiers][(input.seed>>>0)%3]}):format;}
  // The type is an extra restriction, never a replacement for an incompatible preset.
  // Energy Zone types remain independently controlled by the original ruleset.
  function effectiveRuleset(input){
@@ -55,7 +56,7 @@
   requireThat(ruleset.allowedSets?.length,'Tournament rules must lock an explicit expansion pool.');
   const format=formatFor(input);
   if(format.monotype)requireThat(ruleset.pokemonTypes?.length===1&&ruleset.pokemonTypes[0]===input.opponentType,'Monotype Cup rules must lock the selected Pokémon type.');
-  requireThat(format.mixedTypes?input.opponentType==='Mixed':O.TYPES.includes(input.opponentType),'Invalid opponent type.');
+  requireThat(format.mystery?input.opponentType==='Mystery':format.mixedTypes?input.opponentType==='Mixed':O.TYPES.includes(input.opponentType),'Invalid opponent type.');
   return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:format.id};
  }
  // The event log is the single source of progression. A restored save is replayed,
@@ -112,44 +113,69 @@
   let stage='entry';
   try{
    const format=formatFor(input||{});
-   const config={...input,schema:1,opponentType:input?.opponentType??(format.mixedTypes?'Mixed':input?.player?.energyTypes?.[0])};
+   const config={...input,schema:1,opponentType:input?.opponentType??(format.mystery?'Mystery':format.mixedTypes?'Mixed':input?.player?.energyTypes?.[0])};
    const h=header({...config,ruleset:effectiveRuleset(config)});
    const player=checkDeck(input.player,h.ruleset,input.ownedRows);
    const opponents=[];
-   const pool=format.mixedTypes?mixedTypes(h.ruleset,h.seed):[],used=new Set();
+   const varied=format.mixedTypes||format.mystery,pool=varied?mixedTypes(h.ruleset,h.seed):[],used=new Set();
+   if(format.mystery)requireThat(pool.length,'Mystery Cup requires a permitted opponent type.');
    if(format.mixedTypes)requireThat(pool.length>=format.tiers.length,'Mixed-Type Cup requires at least four permitted Pokémon and Energy Zone types.');
    for(const [i,difficulty] of format.tiers.entries()){
     stage=difficulty;
-    if(!format.mixedTypes){
+    if(!varied){
      const result=generate({difficulty,type:h.opponentType,sets:h.ruleset.allowedSets.slice(),ruleset:h.ruleset,seed:(h.seed+104729*i)>>>0});
      requireThat(result?.ok,result?.error||result?.errors?.join(' ')||'No legal opponent deck found.');
      opponents.push(freeze({difficulty,...checkDeck(result,h.ruleset,cpuInventory(),difficulty)}));
      continue;
     }
     let selected=null;const errors=[];
-    for(const type of pool.filter(t=>!used.has(t))){
+    const order=pool.filter(t=>!used.has(t));
+    if(format.mystery)order.push(...pool.filter(t=>used.has(t)));
+    for(const type of order){
      try{
       const result=generate({difficulty,type,sets:h.ruleset.allowedSets.slice(),ruleset:h.ruleset,seed:(h.seed+104729*i+8191*pool.indexOf(type))>>>0});
       requireThat(result?.ok,result?.error||result?.errors?.join(' ')||'No legal opponent deck found.');
-      selected=checkMixedType({difficulty,...checkDeck(result,h.ruleset,cpuInventory(),difficulty)},type,pool,used);break;
+      selected=checkMixedType({difficulty,...checkDeck(result,h.ruleset,cpuInventory(),difficulty)},type,pool,format.mystery?new Set():used);break;
      }catch(e){errors.push(type+': '+e.message);}
     }
-    requireThat(selected,'No distinct legal opponent type for '+difficulty+'. '+errors.join(' '));
+    requireThat(selected,(format.mystery?'No legal opponent type for ':'No distinct legal opponent type for ')+difficulty+'. '+errors.join(' '));
     used.add(selected.type);opponents.push(selected);
    }
    return {ok:true,state:seal({...h,player,opponents:freeze(opponents)},[])};
   }catch(e){return {ok:false,stage,errors:[e.message]};}
  }
+ // A Mystery roll is a preview only. It has the same bounded restriction attempts as the
+ // shared challenge generator, but a witness is accepted only if the entire cup is legal.
+ async function rollMystery({id,seed,sets,count=3,ownedRows,build,isCancelled=()=>false,onProgress=()=>{}}={},generate=O.generate){
+  let accepted=null,lastError=null;
+  const roll=await R.rollChallenge(ownedRows,{sets,count,seed,build:async(rows,opts,control)=>{
+   const candidate=await build(rows,opts,control);
+   if(isCancelled()||!R.challengeWitness(rows,opts.ruleset,candidate))return null;
+   onProgress({stage:'roster'});
+   if(isCancelled())return null;
+   const result=create({id,name:'Mystery Cup · '+seed,seed,ruleset:opts.ruleset,player:candidate,ownedRows,formatId:'mystery'},generate);
+   if(!result.ok){lastError=result.stage+': '+result.errors.join(' ');return null;}
+   accepted=result.state;return candidate;
+  },isCancelled,onProgress:p=>onProgress({...p,stage:'restrictions'})});
+  if(isCancelled()||roll.cancelled)return {ok:false,cancelled:true};
+  if(!roll.ok||!accepted)return {...roll,errors:[...(roll.errors||[]),...(lastError?['Last roster failure: '+lastError]:[])]};
+  return {ok:true,state:accepted,attempts:roll.attempts,count};
+ }
+ // Explicit alternate player selection before entry; the generated roster is unchanged.
+ function mysteryPlayer(state,player,ownedRows){
+  requireState(state);requireThat(formatFor(state).mystery&&!state.events.length,'Only an unstarted Mystery preview can change its player deck.');
+  return restore({...state,player},ownedRows);
+ }
  function restore(raw,ownedRows){
   const h=header(raw),player=checkDeck(raw.player,h.ruleset,ownedRows);
   const tiers=formatFor(h).tiers;
   requireThat(Array.isArray(raw.opponents)&&raw.opponents.length===tiers.length,'Complete format roster required.');
-  const mixed=formatFor(h).mixedTypes,pool=mixed?mixedTypes(h.ruleset,h.seed):[],used=new Set();
+  const format=formatFor(h),mixed=format.mixedTypes||format.mystery,pool=mixed?mixedTypes(h.ruleset,h.seed):[],used=new Set();
   const opponents=raw.opponents.map((deck,i)=>{
    const difficulty=tiers[i];requireThat(deck?.difficulty===difficulty,'Incorrect opponent tier order.');
    const checked={difficulty,...checkDeck(deck,h.ruleset,cpuInventory(),difficulty)};
    if(!mixed)return freeze(checked);
-   const result=checkMixedType(checked,deck.type,pool,used);used.add(result.type);return result;
+   const result=checkMixedType(checked,deck.type,pool,format.mystery?new Set():used);used.add(result.type);return result;
   });
   return seal({...h,player,opponents:freeze(opponents)},raw.events);
  }
@@ -234,5 +260,5 @@
    return {ok:true,state,interrupted,historyPending};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
 });

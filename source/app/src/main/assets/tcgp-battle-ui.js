@@ -30,7 +30,7 @@
   const tournaments=root?.LuckyDexClassicTCGTournaments||(typeof module==='object'&&module.exports?require('./tcg-classic-tournaments.js'):null);
   const tournamentRules=root?.LuckyDexClassicTCGRulesets||(typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):null);
   let tournamentState=null,tournamentTicket=null,tournamentSaveError=null,tournamentSavePending=false;
-  let cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'},cupPreview=null,cupError=null;
+  let cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'},cupPreview=null,cupError=null,mysterySerial=0,mysteryBusy=false,mysteryProgress='';
   const setPicker=root?.LuckyDexClassicSetPicker||(typeof module==='object'&&module.exports?require('./tcg-classic-set-picker.js'):null);
   const energyIconHtml=(type,options)=>uiAssets?.energyIconHtml?.(type,options)||`<span class="tcgp-energy-icon" data-energy="${esc(type)}"><i>${esc(String(type||'?').slice(0,1))}</i></span>`;
 
@@ -51,7 +51,7 @@
   const sandboxState={cards:{},tcgpBattle:{decks:[],activeDeckId:null},tcgClassicBattle:{decks:[],activeDeckId:null}};
   let sandboxPocketRows=null,sandboxClassicRows=null;
   function workingState(){return sandboxMode?sandboxState:(root?.state||{});}
-  function enterSandbox(){labDecks.restore(root?.state,sandboxState);sandboxMode=true;cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'};cupPreview=null;cupError=null;restoreTournamentProgress();}
+  function enterSandbox(){labDecks.restore(root?.state,sandboxState);sandboxMode=true;cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'};cupSelectionChanged();restoreTournamentProgress();}
   function sandboxPocketCards(){if(!sandboxPocketRows)sandboxPocketRows=data.CARDS.filter(c=>c&&c.kind!=='energy'&&c.battleEnabled&&!c.loaner).map(c=>({gameplayId:c.id,name:c.name,card:c,quantity:2,battleEnabled:true,variants:[]}));return sandboxPocketRows;}
   function sandboxClassicCards(){if(!sandboxClassicRows)sandboxClassicRows=(root.LuckyDexClassicTCGBattleData?.CARDS||[]).filter(c=>c.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy).map(c=>({gameplayId:c.id,name:c.name,card:c,quantity:4,battleEnabled:true,variants:[]}));return sandboxClassicRows;}
   function sandboxBanner(){return sandboxMode?'<section class="tcgp-battle-panel" style="margin:8px 0;padding:10px 12px"><strong>TEST LAB · ALL CARDS</strong><p style="margin:4px 0">All battle-ready cards are available. Use Build Deck → Filter cards for the card catalogue, or CPU DECK FILTERS below for your opponent. Decks and opponent filters save separately from normal play. No rewards or battle records.</p><div class="tcgp-battle-actions-row"><button type="button" class="tcgp-battle-action" data-tcgp-action="open-opponent-filters">CPU DECK FILTERS</button><button type="button" class="tcgp-battle-action secondary" data-tcgp-action="exit-sandbox">EXIT TEST LAB</button></div></section>':'';}
@@ -667,7 +667,7 @@
     if(!deck)return null;
     return deps.workspace.readiness(deck,ownedRows()).ok?deck:null;
   }
-  function setScreen(next){if(next!=='battle')stopPlannerWorker();screen=next;updateBackLabel();updateBattleHeader();}
+  function setScreen(next){if(next!=='home'&&mysteryBusy)cupSelectionChanged();if(next!=='battle')stopPlannerWorker();screen=next;updateBackLabel();updateBattleHeader();}
   function updateBackLabel(){const back=el('tcgpBattleBack');if(back)back.textContent=screen==='home'?'‹ CARD SHOP':'‹ BATTLE HOME';}
   function setContent(html){const content=el('tcgpBattleContent');if(content)content.innerHTML=html;}
   function setBattleLive(on){if(!root?.document?.body)return;root.LuckyDexTCGPDeckEditor?.close();root.LuckyDexClassicTCGDeckEditor?.close();root.document.body.classList.remove('tcgp-deck-editing');if(on)root.document.body.classList.add('tcgp-battle-live');else root.document.body.classList.remove('tcgp-battle-live');}
@@ -1669,7 +1669,7 @@
   function cupScope(preset){return preset.ruleset.allowedSets?.slice()||classicOpponentConfig().sets.slice();}
   function cupPlayer(deck){return {cards:deck.cards.slice(),energyTypes:classicDecks.deckEnergyTypes(deck).slice()};}
   function cupType(deck){return tournaments.formatFor(cupSelection).mixedTypes?'Mixed':cupSelection.type||classicDecks.deckEnergyTypes(deck)[0]||null;}
-  function cupSelectionChanged(){cupPreview=null;cupError=null;}
+  function cupSelectionChanged(){cupPreview=null;cupError=null;mysterySerial++;mysteryBusy=false;mysteryProgress='';}
   function tournamentEntryHtml(){
     if(!cupEntryAllowed()||!tournamentRules)return '';
     const deck=cupDeck(),preset=cupPreset(),presets=cupPresets(),scope=preset?cupScope(preset):[],type=deck?cupType(deck):null;
@@ -1677,13 +1677,46 @@
     const choices=classicState().decks.map(d=>chip('classic-cup-deck',d.id,d.name||'Unnamed deck',d.id===deck?.id)).join('');
     const formats=presets.map(p=>chip('classic-cup-preset',p.id,p.name,p.id===preset?.id)).join('');
     const types=classicOpponents.TYPES.map(t=>chip('classic-cup-type',t,t,t===type)).join('');
-    const format=tournaments.formatFor(cupSelection),structures=tournaments.FORMATS.map(f=>chip('classic-cup-format',f.id,f.name+' · '+f.tiers.length+' rounds',f.id===format.id)).join('');
+    const format=tournaments.formatFor(cupSelection),structures=tournaments.FORMATS.map(f=>chip('classic-cup-format',f.id,f.name+(f.mystery?' · random structure':' · '+f.tiers.length+' rounds'),f.id===format.id)).join('');
     const labels={allowedEras:'Expansion eras',allowedRarities:'Rarity',allowedEnergyTypes:'Energy Zone',pokemonTypes:'Pokémon types',pokemonStages:'Evolution stages',pokemonGenerations:'Generations',bannedMechanics:'Banned mechanics',bannedCardIds:'Banned cards',minHP:'Minimum HP',maxHP:'Maximum HP',maxPrizeValue:'Maximum Prizes',minPokemon:'Minimum Pokémon',maxPokemon:'Maximum Pokémon',minTrainers:'Minimum Trainers',maxTrainers:'Maximum Trainers',minSpecialEnergy:'Minimum Special Energy',maxSpecialEnergy:'Maximum Special Energy'};
     const rules=preset?Object.entries(preset.ruleset).filter(([k])=>k!=='schema'&&k!=='allowedSets').map(([k,v])=>`${labels[k]||k}: ${Array.isArray(v)?v.join(', '):v}`).join(' · '):'';
+    if(format.mystery){
+      const rolled=cupPreview?.state,chosen=cupPreview?.deckName;
+      const summary=rolled?Object.entries(rolled.ruleset).filter(([k])=>k!=='schema'&&k!=='allowedSets').map(([k,v])=>`${labels[k]||k}: ${Array.isArray(v)?v.join(', '):v}`).join(' · '):'';
+      const rounds=rolled?rolled.opponents.map((o,i)=>`<p>Round ${i+1}: ${esc(o.difficulty)} · ${esc(o.type)} primary · ${esc(o.energyTypes.join(' / '))} Energy</p>`).join(''):'';
+      const contents=rolled?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(rolled.name)}</div><p>${esc(summary)}</p><p>${rolled.ruleset.allowedSets.length} locked expansions · ${rolled.opponents.length} rounds · single elimination</p>${rounds}<p>Selected player deck: ${esc(chosen)} · ${esc(rolled.player.energyTypes.join(' / '))} Energy.</p><details><summary>View all 30 player cards</summary>${rolled.player.cards.map(id=>`<p>${esc(root.LuckyDexClassicTCGBattleData.cardById(id)?.name||id)} · ${esc(id)}</p>`).join('')}</details><div class="tcgp-classic-choice-label">Optional: use a compatible saved deck instead</div><div class="tcgp-classic-match-chips">${classicState().decks.map(d=>chip('classic-cup-mystery-deck',d.id,d.name||'Unnamed deck',d.id===cupPreview.deckId)).join('')||'No saved decks.'}${chip('classic-cup-mystery-deck','@generated','Use generated example deck',!cupPreview.deckId)}</div><p>Starting locks this exact roster and selected deck. Your library is not modified.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
+      return `<section class="tcgp-battle-panel" aria-label="Classic tournaments"><h3>Classic tournaments</h3><div class="tcgp-classic-choice-label">Tournament format</div><div class="tcgp-classic-match-chips">${structures}</div><p>Mystery Cup · random restrictions, opponent types and 3, 4 or 6 rounds. Uses the current opponent expansion selection (${classicOpponentConfig().sets.length} expansions), not a saved preset. Test Lab only · no rewards.</p>${cupError?`<p role="alert">${esc(cupError)}</p>`:''}${mysteryBusy?`<p role="status">${esc(mysteryProgress)}</p><button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">CANCEL ROLL</button>`:`<div class="tcgp-classic-match-chips">${[2,3,4].map(n=>chip('classic-cup-mystery-roll',n,'Roll '+n+' restrictions',false)).join('')}</div>${contents}`}</section>`;
+    }
     const preview=cupPreview?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(cupPreview.state.name)}</div><p>Locked preview: ${esc(cupPreview.deckName)} · ${esc(cupPreview.state.player.energyTypes.join(' / '))} Energy · ${esc(cupPreview.state.opponentType)} opponents · ${cupPreview.state.ruleset.allowedSets.length} expansions.</p>${cupPreview.state.opponents.map((o,i)=>`<p>Round ${i+1}: ${esc(o.difficulty)} · ${o.cards.length} cards · ${o.type?esc(o.type)+' primary · ':''}${esc(o.energyTypes.join(' / '))} Energy</p>`).join('')}<p>Starting replaces the current cup slot; completed cups remain in your history. Your selected deck and rules are locked for the entire cup.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
     return `<section class="tcgp-battle-panel" aria-label="Classic tournaments"><h3>Classic tournaments</h3><p>${format.tiers.length} rounds · ${format.lossLimit===2?'two lives · second defeat eliminates':'single elimination'} · Test Lab only · no rewards. Choose a saved deck and challenge preset, then verify every opponent before entering. Large expansion pools may take longer to generate.</p><div class="tcgp-classic-choice-label">Your saved deck</div><div class="tcgp-classic-match-chips">${choices||'No saved Classic decks. Build and save one first.'}</div><div class="tcgp-classic-choice-label">Tournament format</div><div class="tcgp-classic-match-chips">${structures}</div><p>${esc(format.tiers.join(" → "))}</p><div class="tcgp-classic-choice-label">Challenge preset</div><div class="tcgp-classic-match-chips">${formats}</div><p>${esc(rules||'Standard Classic composition')}${format.monotype?esc(' · All printed Pokémon types: '+(type||'choose type')):''}</p><p>${scope.length} permitted expansions${preset?.ruleset.allowedSets?' (locked preset)':' (from opponent expansion selection)'}${scope.length<=8?': '+esc(scope.join(', ')):''}.</p>${format.mixedTypes?'<p>Four distinct primary Energy types. The roster uses permitted types only; narrow rulesets may not support this cup.</p>':`<div class="tcgp-classic-choice-label">${format.monotype?'Required Pokémon type (both sides)':'Opponent type (all rounds)'}</div>${format.monotype?'<p>Every printed Pokémon type must match your chosen type, including evolution lines. Energy Zone restrictions still follow the selected preset.</p>':''}<div class="tcgp-classic-match-chips">${types}</div>`}${cupError?`<p role="alert">${esc(cupError)}</p>`:''}<button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-preview" ${deck&&preset&&scope.length&&type?'':'disabled'}>VERIFY AND PREVIEW ROSTER</button>${preview}</section>`;
   }
+  async function rollMysteryCup(count){
+    if(![2,3,4].includes(count)||mysteryBusy||cupSelection.formatId!=='mystery')return;
+    cupSelectionChanged();const serial=mysterySerial,sets=classicOpponentConfig().sets.slice(),scope=JSON.stringify(sets),seed=Math.floor(Math.random()*0x100000000)>>>0;
+    const cancelled=()=>serial!==mysterySerial||!cupEntryAllowed()||cupSelection.formatId!=='mystery'||JSON.stringify(classicOpponentConfig().sets)!==scope;
+    mysteryBusy=true;mysteryProgress='Checking random restrictions…';renderHome(true);
+    try{
+      const builder=root?.LuckyDexClassicTCGDeckBuilder;
+      if(!builder)throw Error('Classic deck builder unavailable.');
+      const result=await tournaments.rollMystery({id:`cup-${Date.now()}-${seed}-${serial}`,seed,sets,count,ownedRows:classicOwnedRows(),build:(rows,opts,control)=>builder.buildDeckAsync(rows,opts,control),isCancelled:cancelled,onProgress:p=>{if(!cancelled()){mysteryProgress=p.stage==='roster'?'Verifying all opponents…':`Checking combination ${p.attempt}/${p.maxAttempts}…`;renderHome(true);}}});
+      if(cancelled())return;
+      if(!result.ok)throw Error(result.errors?.join(' ')||'No complete Mystery Cup found.');
+      cupPreview={state:result.state,generated:result.state,deckId:null,deckName:'Generated example deck',scope};
+    }catch(error){if(!cancelled())cupError=error.message;}
+    finally{if(serial===mysterySerial){mysteryBusy=false;if(cupEntryAllowed()&&cupSelection.formatId==='mystery')renderHome(true);}}
+  }
+  function chooseMysteryDeck(id){
+    if(!cupPreview?.generated)return;
+    try{
+      const deck=classicState().decks.find(d=>d.id===id);
+      if(id!=='@generated'&&!deck)throw Error('Saved deck unavailable.');
+      const state=id==='@generated'?cupPreview.generated:tournaments.mysteryPlayer(cupPreview.generated,cupPlayer(deck),classicOwnedRows());
+      cupPreview={...cupPreview,state,deckId:deck?.id||null,deckName:deck?.name||'Generated example deck'};cupError=null;
+    }catch(error){cupError=error.message;}
+    return renderHome(true);
+  }
   function previewCup(){
+    if(cupSelection.formatId==='mystery')return;
     cupPreview=null;cupError=null;
     try{
       const deck=cupDeck(),preset=cupPreset();if(!deck||!preset)throw Error('Choose a saved deck and preset.');
@@ -1699,6 +1732,11 @@
     try{
       const deck=classicState().decks.find(d=>d.id===cupPreview.deckId),preset=cupPreset();
       if(cupPreview.state.formatId!==cupSelection.formatId)throw Error('Tournament format changed. Verify a new roster.');
+      if(cupPreview.state.formatId==='mystery'){
+        if(cupPreview.scope!==JSON.stringify(classicOpponentConfig().sets))throw Error('Expansion selection changed. Roll a new Mystery Cup.');
+        if(cupPreview.deckId&&(!deck||JSON.stringify(cupPlayer(deck))!==JSON.stringify(cupPreview.state.player)))throw Error('Saved deck changed. Verify a new roster.');
+        const state=tournaments.restore(cupPreview.state,classicOwnedRows());startTournamentRound(state);cupSelectionChanged();return;
+      }
       if(!preset||JSON.stringify(tournaments.effectiveRuleset({formatId:cupSelection.formatId,opponentType:deck?cupType(deck):null,ruleset:{...preset.ruleset,allowedSets:cupScope(preset)}}))!==JSON.stringify(cupPreview.state.ruleset))throw Error('Challenge restrictions changed. Verify a new roster.');
       if(!deck||JSON.stringify(cupPlayer(deck))!==JSON.stringify(cupPreview.state.player))throw Error('Saved deck changed. Verify a new roster.');
       const state=cupPreview.state;startTournamentRound(state);cupSelectionChanged();
@@ -1852,7 +1890,7 @@
     catch(error){console.error('[LuckyDex Test Lab] failed',error);toast(error.message||'Could not open lab');renderHome(true);}
   }
   function requestLeave(callback){if(screen==='builder'&&root?.LuckyDexTCGPDeckEditor?.requestLeave)return root.LuckyDexTCGPDeckEditor.requestLeave(callback);if(screen==='classic-builder'&&root?.LuckyDexClassicTCGDeckEditor?.requestLeave)return root.LuckyDexClassicTCGDeckEditor.requestLeave(callback);callback();return true;}
-  function close(force){root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));leaveTournamentBattle();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;setScreen('home');}
+  function close(force){if(mysteryBusy)cupSelectionChanged();root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));leaveTournamentBattle();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;setScreen('home');}
   function showHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=false;}
   function hideHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=true;}
   function back(){
@@ -1945,7 +1983,7 @@
     if(action==='open-hand-picker')return openHandPicker();
     if(action==='open-energy-actions')return openEnergyActions();
     if(action==='inspect-hand-card'){battleInspect=buildInspectSpec('player','hand',Number(btn.dataset.index));battleOverlay='inspect';return renderBattle();}
-    if(action==='format-pocket'){battleFormat='pocket';classicDraft=null;return renderHome(true);}
+    if(action==='format-pocket'){if(mysteryBusy)cupSelectionChanged();battleFormat='pocket';classicDraft=null;return renderHome(true);}
     if(action==='format-classic'){battleFormat='classic';return renderHome(true);}
     if(['classic-opponent-type','classic-opponent-difficulty','classic-opponent-rarity','classic-opponent-basic','classic-opponent-theme'].includes(action)){
       const cfg=classicDecks.ensureState(workingState()),current=classicOpponentConfig(),id=btn.dataset.id;
@@ -1980,7 +2018,7 @@
     if(action==='classic-battle')return startClassicOwned();
     if(action==='classic-practice')return startClassicBattle(classicDecks.LOANER_DECK.slice(),true);
     if(action==='substitute-lab'||action==='open-sandbox'){if(!sandboxMode)enterSandbox();classicDraft=null;recentClassicOpponentTypes.length=0;return renderHome(true);}
-    if(action==='exit-sandbox'){sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;classicDraft=null;currentDeckAppearance=null;return renderHome(true);}
+    if(action==='exit-sandbox'){if(mysteryBusy)cupSelectionChanged();sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;classicDraft=null;currentDeckAppearance=null;return renderHome(true);}
     if(action==='classic-inspect'){
       const row=classicOwnedRows().find(item=>item.gameplayId===btn.dataset.id),owned=row?.variants?.[0]?.row;if(owned&&typeof root?.openCardModal==='function')return root.openCardModal(owned);const card=data.cardById(btn.dataset.id);return toast(card?`${card.name} · ${card.support?.status||'Battle ready'}`:'Base Set card');
     }
@@ -2004,6 +2042,8 @@
       if(action==='classic-cup-preset'&&cupPresets().some(p=>p.id===id)){cupSelection.preset=id;cupSelectionChanged();return renderHome(true);}
       if(action==='classic-cup-format'&&tournaments.FORMATS.some(f=>f.id===id)){cupSelection.formatId=id;cupSelectionChanged();return renderHome(true);}
       if(action==='classic-cup-type'&&!tournaments.formatFor(cupSelection).mixedTypes&&classicOpponents.TYPES.includes(id)){cupSelection.type=id;cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-mystery-roll')return rollMysteryCup(Number(id));
+      if(action==='classic-cup-mystery-deck'&&cupSelection.formatId==='mystery')return chooseMysteryDeck(id);
       if(action==='classic-cup-preview')return previewCup();
       if(action==='classic-cup-cancel'){cupSelectionChanged();return renderHome(true);}
       if(action==='classic-cup-start')return launchCup();
