@@ -2256,15 +2256,41 @@ function buildDeckInternal(rows,options={},attempt={}){
        const outletRank=t=>(t.trainerType==='Item'?30:0)+(synergy.metadata(t).roles.includes('search')?10:0);
        const sources=pool.filter(t=>t.name!==c.name&&synergy.trainerEngineSupply(t,type)&&(cards.includes(t.id)||room(t)>0)).sort((a,b)=>Number(cards.includes(b.id))-Number(cards.includes(a.id))||sourceRank(b)-sourceRank(a)||a.id.localeCompare(b.id));
        const outlets=req.source==='discard'?pool.filter(t=>t.name!==c.name&&synergy.trainerEngineOutlet(t,type)&&(cards.includes(t.id)||room(t)>0)).sort((a,b)=>Number(cards.includes(b.id))-Number(cards.includes(a.id))||outletRank(b)-outletRank(a)||a.id.localeCompare(b.id)):[];
-       const source=sources.find(t=>req.source==='hand'||outlets.some(o=>o.name!==t.name));
-       const outlet=outlets.find(t=>t.name!==source?.name);
+       const eligibleSources=sources.filter(t=>req.source==='hand'||outlets.some(o=>o.name!==t.name));
+       const source=eligibleSources[0],outlet=outlets.find(t=>t.name!==source?.name);
        if(!source||(req.source==='discard'&&!outlet))continue;
-       const before=cards.length;
-       const reserve=t=>!t||cards.includes(t.id)||add(t,1)>0;
-       completed=reserve(source)&&reserve(outlet)&&!!add(c,Math.min(2,room(c)));
+       // Broad fresh Random already diversifies filler, but this earlier
+       // reservation used deterministic first-place suppliers/outlets across
+       // every deck. Rotate near-ranked *names* here too, keeping the engine,
+       // actual resource origin, owned print and existing-card preference.
+       // Separate RNG: does not consume the main roster/filler random stream.
+       const pairs=[];
+       if(variedRandomSupport&&!basicOnly){
+         const resourceRandom=rng((Number(options.randomSeed)^0x51d7348d)>>>0);
+         const choose=(ranked,score,margin)=>{
+           if(!ranked.length)return null;
+           const top=ranked[0],already=cards.includes(top.id);
+           // Do not trade away an existing reliable opening/search role
+           // merely to diversify an otherwise equivalent resource path.
+           const setup=t=>{const p=trainerSetupProfile(t,selectedPokemon());return Math.max(p.draw,p.basic);};
+           const minimum=setup(top);
+           const band=distinctRandomBand(ranked.filter(t=>cards.includes(t.id)===already&&score(t)>=score(top)-margin&&setup(t)>=minimum),t=>classicCardName(t.name),12);
+           return band[Math.floor(resourceRandom()*band.length)]||top;
+         };
+         const variedSource=choose(eligibleSources,sourceRank,18);
+         const variedOutlet=choose(outlets.filter(t=>t.name!==variedSource?.name),outletRank,10);
+         if(variedSource&&(req.source==='hand'||variedOutlet))pairs.push([variedSource,variedOutlet]);
+       }
+       if(!pairs.some(([s,o])=>s===source&&o===outlet))pairs.push([source,outlet]);
+       for(const [s,o] of pairs){
+         const before=cards.length;
+         const reserve=t=>!t||cards.includes(t.id)||add(t,1)>0;
+         completed=reserve(s)&&reserve(o)&&!!add(c,Math.min(2,room(c)));
+         if(completed)break;
+         while(cards.length>before){const id=cards.pop(),member=classic.cardById(id),name=classicCardName(member.name);counts.set(id,counts.get(id)-1);nameCounts.set(name,nameCounts.get(name)-1);}
+         draftCacheSize=-1;supportCoreKey='';
+       }
        if(completed)break;
-       while(cards.length>before){const id=cards.pop(),member=classic.cardById(id),name=classicCardName(member.name);counts.set(id,counts.get(id)-1);nameCounts.set(name,nameCounts.get(name)-1);}
-       draftCacheSize=-1;supportCoreKey='';
      }
      if(completed)break;
    }
