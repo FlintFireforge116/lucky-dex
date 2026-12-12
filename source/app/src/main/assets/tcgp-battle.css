@@ -1194,3 +1194,28 @@ html.android-native-inset body.tcgp-battle-live .tcgp-live-arena:not(.format-cla
 .tcgp-hub [data-tcgp-action="classic-cup-preview"],.tcgp-hub [data-tcgp-action="classic-cup-start"],.tcgp-hub [data-tcgp-action="classic-tournament-resume"]{width:100%;margin:10px 0 4px}
 .tcgp-hub [role="alert"]{color:#ffc0bb;background:#442d34;border-radius:8px;padding:8px}
 @media(max-width:340px){.tcgp-hub-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tcgp-hub-event-card{flex-wrap:wrap}.tcgp-hub-event-card>button{max-width:100%}.tcgp-hub .tcgp-battle-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 1214fl: tournament entry wizard (both owned play and Test Lab). */
+.tcgp-hub .tcgp-cup-wizard{scroll-margin-top:60px}
+.tcgp-cup-step[hidden]{display:none!important}
+.tcgp-cup-step{display:grid;gap:8px;align-content:start;min-width:0}
+.tcgp-cup-step h4{color:#f0f4fa;font-size:17px;margin:6px 0 0;line-height:1.3}
+.tcgp-cup-progress{display:flex;gap:4px;margin:10px 0 12px;padding:4px;border-radius:10px;background:#111a28;border:1px solid var(--hub-edge)}
+.tcgp-cup-progress button{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--hub-soft);font:700 11px/1.2 system-ui,sans-serif;padding:4px;overflow-wrap:anywhere}
+.tcgp-cup-progress button span{font-size:10px;display:grid;place-items:center;border:1px solid #526981;border-radius:50%;width:17px;height:17px;flex:none}
+.tcgp-cup-progress button[aria-current="step"]{background:#203b54;border-color:#4779a0;color:#f0f8ff}
+.tcgp-cup-progress button:disabled{opacity:.45}
+.tcgp-hub .tcgp-cup-formats{display:grid;grid-template-columns:1fr;gap:6px}
+.tcgp-hub .tcgp-cup-formats button{text-align:left;display:grid;gap:3px;min-height:52px;padding:9px 11px}
+.tcgp-cup-formats strong{font-size:13px;line-height:1.3}.tcgp-cup-formats small{font-size:11px;line-height:1.3;color:#becddd;font-weight:500}
+.tcgp-hub .tcgp-cup-decks,.tcgp-hub .tcgp-cup-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tcgp-hub .tcgp-cup-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tcgp-hub .tcgp-cup-rolls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tcgp-cup-summary{background:#111a28;border:1px solid #34465d;border-radius:9px;padding:9px;overflow-wrap:anywhere}
+.tcgp-cup-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:stretch}.tcgp-hub .tcgp-cup-actions .tcgp-hub-primary{margin:0}
+.tcgp-hub .tcgp-cup-step .tcgp-classic-choice-label{margin:5px 0 0}
+.tcgp-cup-roster{list-style:none;padding:0;margin:2px 0;display:grid;gap:5px}
+.tcgp-cup-roster li{display:grid;grid-template-columns:26px minmax(0,1fr) 20px;align-items:center;gap:8px;border:1px solid #34465d;background:#141e2e;border-radius:9px;padding:8px}
+.tcgp-cup-round{display:grid;place-items:center;width:25px;height:25px;background:#253850;border-radius:8px;color:#e3efff;font-weight:800;font-size:12px}.tcgp-cup-roster strong,.tcgp-cup-roster small{display:block;overflow-wrap:anywhere}.tcgp-cup-roster strong{font-size:13px}.tcgp-cup-roster small{font-size:11px;color:#aab9cc;margin-top:2px}.tcgp-cup-verified{color:#8be5ac;font-weight:800;text-align:center}
+@media(max-width:340px){.tcgp-cup-progress button{flex-direction:column;gap:2px}.tcgp-hub .tcgp-cup-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcgp-cup-rules{list-style:disc;padding-left:19px;margin:5px 0;color:#c3d2e4;font-size:12px;line-height:1.55;overflow-wrap:anywhere}

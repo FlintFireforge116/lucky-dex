@@ -30,7 +30,7 @@
   const tournaments=root?.LuckyDexClassicTCGTournaments||(typeof module==='object'&&module.exports?require('./tcg-classic-tournaments.js'):null);
   const tournamentRules=root?.LuckyDexClassicTCGRulesets||(typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):null);
   let tournamentState=null,tournamentTicket=null,tournamentSaveError=null,tournamentSavePending=false,tournamentContextKey=null;
-  let cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'},cupPreview=null,cupError=null,mysterySerial=0,mysteryBusy=false,mysteryProgress='';
+  let cupStep=1,cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'},cupPreview=null,cupError=null,mysterySerial=0,mysteryBusy=false,mysteryProgress='';
   const setPicker=root?.LuckyDexClassicSetPicker||(typeof module==='object'&&module.exports?require('./tcg-classic-set-picker.js'):null);
   const energyIconHtml=(type,options)=>uiAssets?.energyIconHtml?.(type,options)||`<span class="tcgp-energy-icon" data-energy="${esc(type)}"><i>${esc(String(type||'?').slice(0,1))}</i></span>`;
 
@@ -679,7 +679,7 @@
     return deps.workspace.readiness(deck,ownedRows()).ok?deck:null;
   }
   function setScreen(next){if(next!=='home'&&mysteryBusy)cupSelectionChanged();if(next!=='battle')stopPlannerWorker();screen=next;updateBackLabel();updateBattleHeader();}
-  function updateBackLabel(){const back=el('tcgpBattleBack');if(back)back.textContent=screen==='home'?(homeSection==='play'?'‹ CARD SHOP':'‹ PLAY'):'‹ BATTLE HOME';}
+  function updateBackLabel(){const back=el('tcgpBattleBack');if(back)back.textContent=screen==='home'?(homeSection==='play'?'‹ CARD SHOP':homeSection==='events'&&cupEntryAllowed()&&cupStep>1?'‹ BACK':'‹ PLAY'):'‹ BATTLE HOME';}
   function setContent(html){const content=el('tcgpBattleContent');if(content)content.innerHTML=html;}
   function setBattleLive(on){if(!root?.document?.body)return;root.LuckyDexTCGPDeckEditor?.close();root.LuckyDexClassicTCGDeckEditor?.close();root.document.body.classList.remove('tcgp-deck-editing');if(on)root.document.body.classList.add('tcgp-battle-live');else root.document.body.classList.remove('tcgp-battle-live');}
 
@@ -1655,7 +1655,7 @@
   }
   function tournamentSaveKey(){return sandboxMode?tournaments?.TEST_SAVE_KEY:tournaments?.OWNED_SAVE_KEY;}
   function resetCupContext(){
-    tournamentContextKey=tournamentSaveKey();cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'};cupSelectionChanged();restoreTournamentProgress();
+    tournamentContextKey=tournamentSaveKey();cupStep=1;cupSelection={preset:'builtin-vintage',deck:null,type:null,formatId:'classic'};cupSelectionChanged();restoreTournamentProgress();
   }
   function tournamentScopeLabel(){return sandboxMode?'Test Lab only · no rewards':'Owned collection · round wins: 25–80 coins + 5–20 dust · championship: +100 coins/+40 dust · first format clear: +100 coins/+50 dust';}
   function restoreTournamentProgress(){
@@ -1685,7 +1685,13 @@
   function cupScope(preset){return preset.ruleset.allowedSets?.slice()||classicOpponentConfig().sets.slice();}
   function cupPlayer(deck){return {cards:deck.cards.slice(),energyTypes:classicDecks.deckEnergyTypes(deck).slice()};}
   function cupType(deck){return tournaments.formatFor(cupSelection).mixedTypes?'Mixed':cupSelection.type||classicDecks.deckEnergyTypes(deck)[0]||null;}
-  function cupSelectionChanged(){cupPreview=null;cupError=null;mysterySerial++;mysteryBusy=false;mysteryProgress='';}
+  function cupSelectionChanged(){if(cupStep===4)cupStep=3;cupPreview=null;cupError=null;mysterySerial++;mysteryBusy=false;mysteryProgress='';}
+  function cupStepRender(){renderHome(true);if(homeSection==='events')el('tcgpBattleContent')?.querySelector?.('.tcgp-cup-wizard:not([hidden])')?.scrollIntoView?.({block:'start'});}
+  function cupNavigate(step){
+    const mystery=tournaments.formatFor(cupSelection).mystery,steps=mystery?[1,3,4]:[1,2,3,4];
+    if(!steps.includes(step)||step===4&&!cupPreview||mysteryBusy)return;
+    cupStep=step;cupStepRender();
+  }
   function tournamentEntryHtml(){
     if(!cupEntryAllowed()||!tournamentRules)return '';
     const deck=cupDeck(),preset=cupPreset(),presets=cupPresets(),scope=preset?cupScope(preset):[],type=deck?cupType(deck):null;
@@ -1693,22 +1699,31 @@
     const choices=classicState().decks.map(d=>chip('classic-cup-deck',d.id,d.name||'Unnamed deck',d.id===deck?.id)).join('');
     const formats=presets.map(p=>chip('classic-cup-preset',p.id,p.name,p.id===preset?.id)).join('');
     const types=classicOpponents.TYPES.map(t=>chip('classic-cup-type',t,t,t===type)).join('');
-    const format=tournaments.formatFor(cupSelection),structures=tournaments.FORMATS.map(f=>chip('classic-cup-format',f.id,f.name+(f.mystery?' · random structure':' · '+f.tiers.length+' rounds'),f.id===format.id)).join('');
+    const format=tournaments.formatFor(cupSelection),descriptions={'classic':'Four increasingly difficult opponents','mystery':'Random rules, length and opponents','second-chance':'One defeat allowed','mixed-type':'Four different primary Energy types','monotype':'One printed Pokémon type for both sides','expert-gauntlet':'Three Expert opponents','endurance':'Six rounds of escalating difficulty'},structures=tournaments.FORMATS.map(f=>`<button type="button" data-tcgp-action="classic-cup-format" data-id="${esc(f.id)}" aria-pressed="${f.id===format.id}"><strong>${esc(f.name+(f.mystery?' · random structure':' · '+f.tiers.length+' rounds'))}</strong><small>${esc(descriptions[f.id])}</small></button>`).join('');
+    const stepList=format.mystery?[[1,'Format'],[3,'Roll rules'],[4,'Review']]:[[1,'Format'],[2,'Deck'],[3,'Rules'],[4,'Review']];
+    const stage=(n,html)=>`<section class="tcgp-cup-step" data-cup-step="${n}"${cupStep===n?'':' hidden'}>${html}</section>`;
+    const nav=(n,label,primary=false)=>`<button type="button" class="tcgp-battle-action ${primary?'tcgp-hub-primary':'secondary'}" data-tcgp-action="classic-cup-step" data-id="${n}">${label}</button>`;
+    const wrap=(contents)=>`<section class="tcgp-battle-panel tcgp-cup-wizard" aria-label="Classic tournaments"><div class="eyebrow">${sandboxMode?'TEST LAB · NO REWARDS':'OWNED PLAY · REWARDS ENABLED'}</div><h3>Classic tournaments</h3><div class="tcgp-cup-progress" aria-label="Tournament entry steps">${stepList.map(([n,label],i)=>`<button type="button" data-tcgp-action="classic-cup-step" data-id="${n}" ${n===cupStep?'aria-current="step"':n===4&&!cupPreview||mysteryBusy?'disabled':''}><span>${i+1}</span>${label}</button>`).join('')}</div>${cupError?`<p role="alert">${esc(cupError)}</p>`:''}${contents}</section>`;
+    const formatStage=stage(1,`<h4>Choose a tournament</h4><p>Pick how you want to compete. Rules and decks come next.</p><div class="tcgp-classic-match-chips tcgp-cup-formats">${structures}</div>`);
     const labels={allowedEras:'Expansion eras',allowedRarities:'Rarity',allowedEnergyTypes:'Energy Zone',pokemonTypes:'Pokémon types',pokemonStages:'Evolution stages',pokemonGenerations:'Generations',bannedMechanics:'Banned mechanics',bannedCardIds:'Banned cards',minHP:'Minimum HP',maxHP:'Maximum HP',maxPrizeValue:'Maximum Prizes',minPokemon:'Minimum Pokémon',maxPokemon:'Maximum Pokémon',minTrainers:'Minimum Trainers',maxTrainers:'Maximum Trainers',minSpecialEnergy:'Minimum Special Energy',maxSpecialEnergy:'Maximum Special Energy'};
-    const rules=preset?Object.entries(preset.ruleset).filter(([k])=>k!=='schema'&&k!=='allowedSets').map(([k,v])=>`${labels[k]||k}: ${Array.isArray(v)?v.join(', '):v}`).join(' · '):'';
+    const ruleRows=ruleset=>Object.entries(ruleset||{}).filter(([k])=>k!=='schema'&&k!=='allowedSets').map(([k,v])=>`${labels[k]||k}: ${Array.isArray(v)?v.join(', '):v}`);
+    const rulesHtml=(ruleset)=>{const rows=ruleRows(ruleset);return rows.length?`<ul class="tcgp-cup-rules">${rows.map(rule=>`<li>${esc(rule)}</li>`).join('')}</ul>`:'<p>Standard Classic composition</p>';};
     if(format.mystery){
       const rolled=cupPreview?.state,chosen=cupPreview?.deckName;
-      const summary=rolled?Object.entries(rolled.ruleset).filter(([k])=>k!=='schema'&&k!=='allowedSets').map(([k,v])=>`${labels[k]||k}: ${Array.isArray(v)?v.join(', '):v}`).join(' · '):'';
-      const rounds=rolled?rolled.opponents.map((o,i)=>`<p>Round ${i+1}: ${esc(o.difficulty)} · ${esc(o.type)} primary · ${esc(o.energyTypes.join(' / '))} Energy</p>`).join(''):'';
-      const contents=rolled?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(rolled.name)}</div><p>${esc(summary)}</p><p>${rolled.ruleset.allowedSets.length} locked expansions · ${rolled.opponents.length} rounds · single elimination</p>${rounds}<p>Selected player deck: ${esc(chosen)} · ${esc(rolled.player.energyTypes.join(' / '))} Energy.</p><details><summary>View all 30 player cards</summary>${rolled.player.cards.map(id=>`<p>${esc(root.LuckyDexClassicTCGBattleData.cardById(id)?.name||id)} · ${esc(id)}</p>`).join('')}</details><div class="tcgp-classic-choice-label">Optional: use a compatible saved deck instead</div><div class="tcgp-classic-match-chips">${classicState().decks.map(d=>chip('classic-cup-mystery-deck',d.id,d.name||'Unnamed deck',d.id===cupPreview.deckId)).join('')||'No saved decks.'}${chip('classic-cup-mystery-deck','@generated','Use generated example deck',!cupPreview.deckId)}</div><p>Starting locks this exact roster and selected deck. Your library is not modified.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
-      return `<section class="tcgp-battle-panel" aria-label="Classic tournaments"><h3>Classic tournaments</h3><div class="tcgp-classic-choice-label">Tournament format</div><div class="tcgp-classic-match-chips tcgp-hub-format-grid">${structures}</div><p>Mystery Cup · random restrictions, opponent types and 3, 4 or 6 rounds. Uses the current opponent expansion selection (${classicOpponentConfig().sets.length} expansions), not a saved preset. ${esc(tournamentScopeLabel())}.</p>${cupError?`<p role="alert">${esc(cupError)}</p>`:''}${mysteryBusy?`<p role="status">${esc(mysteryProgress)}</p><button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">CANCEL ROLL</button>`:`<div class="tcgp-classic-match-chips">${[2,3,4].map(n=>chip('classic-cup-mystery-roll',n,'Roll '+n+' restrictions',false)).join('')}</div>${contents}`}</section>`;
+      const summary=rolled?rulesHtml(rolled.ruleset):'';
+      const rounds=rolled?cupRosterHtml(rolled):'';
+      const contents=rolled?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(rolled.name)}</div>${summary}<p>${rolled.ruleset.allowedSets.length} locked expansions · ${rolled.opponents.length} rounds · single elimination</p>${rounds}<p>Selected player deck: ${esc(chosen)} · ${esc(rolled.player.energyTypes.join(' / '))} Energy.</p><details><summary>View all 30 player cards</summary>${rolled.player.cards.map(id=>`<p>${esc(root.LuckyDexClassicTCGBattleData.cardById(id)?.name||id)} · ${esc(id)}</p>`).join('')}</details><div class="tcgp-classic-choice-label">Optional: use a compatible saved deck instead</div><div class="tcgp-classic-match-chips">${classicState().decks.map(d=>chip('classic-cup-mystery-deck',d.id,d.name||'Unnamed deck',d.id===cupPreview.deckId)).join('')||'No saved decks.'}${chip('classic-cup-mystery-deck','@generated','Use generated example deck',!cupPreview.deckId)}</div><p>Starting locks this exact roster and selected deck. Your library is not modified.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
+      return wrap(formatStage+stage(3,`<h4>Roll your challenge</h4><p>Mystery Cup · random restrictions, opponent types and 3, 4 or 6 rounds.</p><p>Uses ${classicOpponentConfig().sets.length} expansions from Opponents, not a saved preset.</p>${mysteryBusy?`<p role="status">${esc(mysteryProgress)}</p><button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">CANCEL ROLL</button>`:`<div class="tcgp-classic-match-chips tcgp-cup-rolls">${[2,3,4].map(n=>chip('classic-cup-mystery-roll',n,'Roll '+n+' restrictions',false)).join('')}</div>${nav(1,'Back to formats')}`}`)+stage(4,`<h4>Review your Mystery Cup</h4>${contents}${nav(3,'Back to roll')}`));
     }
-    const preview=cupPreview?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(cupPreview.state.name)}</div><p>Locked preview: ${esc(cupPreview.deckName)} · ${esc(cupPreview.state.player.energyTypes.join(' / '))} Energy · ${esc(cupPreview.state.opponentType)} opponents · ${cupPreview.state.ruleset.allowedSets.length} expansions.</p>${cupPreview.state.opponents.map((o,i)=>`<p>Round ${i+1}: ${esc(o.difficulty)} · ${o.cards.length} cards · ${o.type?esc(o.type)+' primary · ':''}${esc(o.energyTypes.join(' / '))} Energy</p>`).join('')}<p>Starting replaces the current cup slot; completed cups remain in your history. Your selected deck and rules are locked for the entire cup.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
-    return `<section class="tcgp-battle-panel" aria-label="Classic tournaments"><h3>Classic tournaments</h3><p>${format.tiers.length} rounds · ${format.lossLimit===2?'two lives · second defeat eliminates':'single elimination'} · ${esc(tournamentScopeLabel())}.</p><p>Choose a deck and rules, then preview the roster.</p><div class="tcgp-classic-choice-label">Your saved deck</div><div class="tcgp-classic-match-chips">${choices||'No saved Classic decks. Build and save one first.'}</div><div class="tcgp-classic-choice-label">Tournament format</div><div class="tcgp-classic-match-chips tcgp-hub-format-grid">${structures}</div><p>${esc(format.tiers.join(" → "))}</p><div class="tcgp-classic-choice-label">Challenge preset</div><div class="tcgp-classic-match-chips">${formats}</div><p>${esc(rules||'Standard Classic composition')}${format.monotype?esc(' · All printed Pokémon types: '+(type||'choose type')):''}</p><p>${scope.length} permitted expansions${preset?.ruleset.allowedSets?' (locked preset)':' (from opponent expansion selection)'}${scope.length<=8?': '+esc(scope.join(', ')):''}.</p>${format.mixedTypes?'<p>Four distinct primary Energy types. The roster uses permitted types only; narrow rulesets may not support this cup.</p>':`<div class="tcgp-classic-choice-label">${format.monotype?'Required Pokémon type (both sides)':'Opponent type (all rounds)'}</div>${format.monotype?'<p>Every printed Pokémon type must match your chosen type, including evolution lines. Energy Zone restrictions still follow the selected preset.</p>':''}<div class="tcgp-classic-match-chips">${types}</div>`}${cupError?`<p role="alert">${esc(cupError)}</p>`:''}${!sandboxMode&&!deck?'<p>Save an owned Classic deck first, or choose Mystery Cup to generate one from your collection.</p>':`<button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-preview" ${deck&&preset&&scope.length&&type?'':'disabled'}>VERIFY AND PREVIEW ROSTER</button>`}${preview}</section>`;
+    const preview=cupPreview?`<div class="tcgp-battle-reward">ROSTER READY · ${esc(cupPreview.state.name)}</div><p>Locked preview: ${esc(cupPreview.deckName)} · ${esc(cupPreview.state.player.energyTypes.join(' / '))} Energy · ${esc(cupPreview.state.opponentType)} opponents · ${cupPreview.state.ruleset.allowedSets.length} expansions.</p><div class="tcgp-cup-summary"><strong>Locked rules</strong>${rulesHtml(cupPreview.state.ruleset)}</div>${cupRosterHtml(cupPreview.state)}<p>Starting replaces the current cup slot; completed cups remain in your history. Your selected deck and rules are locked for the entire cup.</p><button class="tcgp-battle-action" data-tcgp-action="classic-cup-start">START TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-cup-cancel">DISCARD PREVIEW</button>`:'';
+    const deckStage=stage(2,`<h4>Choose your deck</h4><p>${esc(format.name)} · ${format.tiers.length} rounds · ${format.lossLimit===2?'two lives · second defeat eliminates':'single elimination'}</p><div class="tcgp-classic-match-chips tcgp-cup-decks">${choices||'No saved Classic decks. Build and save one first.'}</div>${deck?`<p class="tcgp-cup-summary">${esc(deck.name||'Unnamed deck')} · ${deck.cards.length}/30 cards · ${esc(classicDecks.deckEnergyTypes(deck).join(' / '))} Energy</p>`:''}<div class="tcgp-cup-actions">${nav(1,'Back')}${deck?nav(3,'Continue',true):'<button class="tcgp-battle-action" data-tcgp-action="classic-build">Build a deck</button>'}</div>`);
+    const settingsStage=stage(3,`<h4>Set the challenge</h4><p>${esc(format.name)} · ${esc(format.tiers.join(" → "))}</p><div class="tcgp-classic-choice-label">Challenge preset</div><div class="tcgp-classic-match-chips tcgp-cup-presets">${formats}</div><div class="tcgp-cup-summary"><strong>${esc(preset?.name||'Select a preset')}</strong>${rulesHtml(preset?.ruleset)}${format.monotype?`<p>${esc('All printed Pokémon types: '+(type||'choose type'))}</p>`:''}<p>${scope.length} permitted expansions${preset?.ruleset.allowedSets?' (locked preset)':' (from opponent expansion selection)'}${scope.length<=8?': '+esc(scope.map(id=>root?.LuckyDexClassicSetPicker?.names?.[id]||id).join(', ')):''}.</p></div>${format.mixedTypes?'<p>Four distinct primary Energy types. The roster uses permitted types only; narrow rulesets may not support this cup.</p>':`<div class="tcgp-classic-choice-label">${format.monotype?'Required Pokémon type (both sides)':'Opponent type (all rounds)'}</div>${format.monotype?'<p>Every printed Pokémon type must match your chosen type, including evolution lines. Energy Zone restrictions still follow the selected preset.</p>':''}<div class="tcgp-classic-match-chips tcgp-cup-types">${types}</div>`}${!sandboxMode&&!deck?'<p>Save an owned Classic deck first, or choose Mystery Cup to generate one from your collection.</p>':`<button class="tcgp-battle-action tcgp-hub-primary" data-tcgp-action="classic-cup-preview" ${deck&&preset&&scope.length&&type?'':'disabled'}>VERIFY AND PREVIEW ROSTER</button>`}${nav(2,'Back to deck')}`);
+    return wrap(formatStage+deckStage+settingsStage+stage(4,`<h4>Review &amp; enter</h4>${preview}<details class="tcgp-hub-fold"><summary>Rewards and entry rules</summary><p>${esc(tournamentScopeLabel())}.</p></details>${nav(3,'Back to rules')}`));
   }
+  function cupRosterHtml(state){return `<ol class="tcgp-cup-roster">${state.opponents.map((o,i)=>`<li aria-label="Round ${i+1}: ${esc(o.difficulty)} · ${o.cards.length} cards"><span class="tcgp-cup-round" aria-hidden="true">${i+1}</span><div><strong>${esc(o.difficulty)} · ${o.cards.length} cards</strong><small>${o.type?esc(o.type)+' primary · ':''}${esc(o.energyTypes.join(' / '))} Energy</small></div><span class="tcgp-cup-verified" aria-label="Verified">✓</span></li>`).join('')}</ol>`;}
   async function rollMysteryCup(count){
     if(![2,3,4].includes(count)||mysteryBusy||cupSelection.formatId!=='mystery')return;
-    cupSelectionChanged();const serial=mysterySerial,sets=classicOpponentConfig().sets.slice(),scope=JSON.stringify(sets),seed=Math.floor(Math.random()*0x100000000)>>>0;
+    cupSelectionChanged();cupStep=3;const serial=mysterySerial,sets=classicOpponentConfig().sets.slice(),scope=JSON.stringify(sets),seed=Math.floor(Math.random()*0x100000000)>>>0;
     const cancelled=()=>serial!==mysterySerial||!cupEntryAllowed()||cupSelection.formatId!=='mystery'||JSON.stringify(classicOpponentConfig().sets)!==scope;
     mysteryBusy=true;mysteryProgress='Checking random restrictions…';renderHome(true);
     try{
@@ -1717,9 +1732,9 @@
       const result=await tournaments.rollMystery({id:`cup-${Date.now()}-${seed}-${serial}`,seed,sets,count,ownedRows:classicOwnedRows(),build:(rows,opts,control)=>builder.buildDeckAsync(rows,opts,control),isCancelled:cancelled,onProgress:p=>{if(!cancelled()){mysteryProgress=p.stage==='roster'?'Verifying all opponents…':`Checking combination ${p.attempt}/${p.maxAttempts}…`;renderHome(true);}}});
       if(cancelled())return;
       if(!result.ok)throw Error(result.errors?.join(' ')||'No complete Mystery Cup found.');
-      cupPreview={state:result.state,generated:result.state,deckId:null,deckName:'Generated example deck',scope};
+      cupPreview={state:result.state,generated:result.state,deckId:null,deckName:'Generated example deck',scope};cupStep=4;
     }catch(error){if(!cancelled())cupError=error.message;}
-    finally{if(serial===mysterySerial){mysteryBusy=false;if(cupEntryAllowed()&&cupSelection.formatId==='mystery')renderHome(true);}}
+    finally{if(serial===mysterySerial){mysteryBusy=false;if(cupEntryAllowed()&&cupSelection.formatId==='mystery')cupStepRender();}}
   }
   function chooseMysteryDeck(id){
     if(!cupPreview?.generated)return;
@@ -1733,15 +1748,15 @@
   }
   function previewCup(){
     if(cupSelection.formatId==='mystery')return;
-    cupPreview=null;cupError=null;
+    cupStep=3;cupPreview=null;cupError=null;
     try{
       const deck=cupDeck(),preset=cupPreset();if(!deck||!preset)throw Error('Choose a saved deck and preset.');
       const ruleset=tournamentRules.normalize({...preset.ruleset,allowedSets:cupScope(preset)}),player=cupPlayer(deck),seed=Math.floor(Math.random()*0x100000000)>>>0;
       const result=tournaments.create({id:`cup-${Date.now()}-${seed}`,name:preset.name,seed,ruleset,player,ownedRows:classicOwnedRows(),opponentType:cupType(deck),formatId:cupSelection.formatId});
       if(!result.ok)throw Error(`${result.stage}: ${result.errors.join(' ')}`);
-      cupPreview={state:result.state,deckId:deck.id,deckName:deck.name||'Unnamed deck'};
+      cupPreview={state:result.state,deckId:deck.id,deckName:deck.name||'Unnamed deck'};cupStep=4;
     }catch(error){cupError=error.message;}
-    return renderHome(true);
+    return cupStepRender();
   }
   function launchCup(){
     if(!cupPreview)return;
@@ -1751,17 +1766,17 @@
       if(cupPreview.state.formatId==='mystery'){
         if(cupPreview.scope!==JSON.stringify(classicOpponentConfig().sets))throw Error('Expansion selection changed. Roll a new Mystery Cup.');
         if(cupPreview.deckId&&(!deck||JSON.stringify(cupPlayer(deck))!==JSON.stringify(cupPreview.state.player)))throw Error('Saved deck changed. Verify a new roster.');
-        const state=tournaments.restore(cupPreview.state,classicOwnedRows());cupPreview.state=state;startTournamentRound(state);cupSelectionChanged();return;
+        const state=tournaments.restore(cupPreview.state,classicOwnedRows());cupPreview.state=state;startTournamentRound(state);cupSelectionChanged();cupStep=1;return;
       }
       if(!preset||JSON.stringify(tournaments.effectiveRuleset({formatId:cupSelection.formatId,opponentType:deck?cupType(deck):null,ruleset:{...preset.ruleset,allowedSets:cupScope(preset)}}))!==JSON.stringify(cupPreview.state.ruleset))throw Error('Challenge restrictions changed. Verify a new roster.');
       if(!deck||JSON.stringify(cupPlayer(deck))!==JSON.stringify(cupPreview.state.player))throw Error('Saved deck changed. Verify a new roster.');
-      const state=cupPreview.state;startTournamentRound(state);cupSelectionChanged();
+      const state=cupPreview.state;startTournamentRound(state);cupSelectionChanged();cupStep=1;
     }catch(error){cupError=error.message;return renderHome(true);}
   }
   function abandonCup(){
     if(!tournamentState||tournamentSaveError||!['ready','in-match'].includes(tournaments.view(tournamentState).status))return;
     if(typeof root?.confirm!=='function'||!root.confirm('Abandon this tournament? It will be recorded as abandoned and cannot be resumed.'))return;
-    try{const next=tournaments.abandon(tournamentState);persistTournamentProgress(next,true);tournamentState=next;cupSelectionChanged();return renderHome(true);}catch(error){toast(error.message);}
+    try{const next=tournaments.abandon(tournamentState);persistTournamentProgress(next,true);tournamentState=next;cupSelectionChanged();cupStep=1;return renderHome(true);}catch(error){toast(error.message);}
   }
   // Record terminal engine outcomes before delayed presentation callbacks.
   function recordTournamentTerminal(){
@@ -1917,7 +1932,7 @@
     if(screen==='battle'&&battleOverlay){const revealing=battleOverlay==='hand-reveal';if(revealing)battleHandReveal=null;battleOverlay=null;renderBattle();if(revealing){if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();}return true;}
     if(screen==='builder')return requestLeave(()=>renderHome(true));
     if(screen==='classic-builder')return requestLeave(()=>renderHome(true));
-    if(screen==='home'){if(homeSection!=='play'){selectHubSection('play');return true;}close();return true;}
+    if(screen==='home'){if(homeSection==='events'&&cupEntryAllowed()&&cupStep>1){if(mysteryBusy){cupSelectionChanged();cupStep=3;cupStepRender();}else cupNavigate(cupStep===4?3:cupStep===3&&tournaments.formatFor(cupSelection).mystery?1:cupStep-1);return true;}if(homeSection!=='play'){selectHubSection('play');return true;}close();return true;}
     if(screen==='battle'&&(tournamentTicket&&currentBattle?.phase!=='finished'||['setup','battle','promote'].includes(currentBattle?.phase))){
       if(root&&typeof root.confirm==='function'&&!root.confirm(tournamentTicket?'Leave this round? You can retry the same opponent.':'Leave this battle? The current match will be abandoned.'))return;
       leaveTournamentBattle();clearTimeout(cpuTimer);currentBattle=null;cpuPending=false;battleInspect=null;battleOverlay=null;
@@ -2058,14 +2073,15 @@
     if(action.startsWith('classic-cup-')){
       if(!cupEntryAllowed()||!tournamentRules)return;homeSection='events';
       const id=btn.dataset.id;
+      if(action==='classic-cup-step')return cupNavigate(Number(id));
       if(action==='classic-cup-deck'&&classicState().decks.some(d=>d.id===id)){cupSelection.deck=id;cupSelection.type=null;cupSelectionChanged();return renderHome(true);}
       if(action==='classic-cup-preset'&&cupPresets().some(p=>p.id===id)){cupSelection.preset=id;cupSelectionChanged();return renderHome(true);}
-      if(action==='classic-cup-format'&&tournaments.FORMATS.some(f=>f.id===id)){cupSelection.formatId=id;cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-format'&&tournaments.FORMATS.some(f=>f.id===id)){cupSelection.formatId=id;cupSelectionChanged();cupStep=id==='mystery'?3:2;return cupStepRender();}
       if(action==='classic-cup-type'&&!tournaments.formatFor(cupSelection).mixedTypes&&classicOpponents.TYPES.includes(id)){cupSelection.type=id;cupSelectionChanged();return renderHome(true);}
       if(action==='classic-cup-mystery-roll')return rollMysteryCup(Number(id));
       if(action==='classic-cup-mystery-deck'&&cupSelection.formatId==='mystery')return chooseMysteryDeck(id);
       if(action==='classic-cup-preview')return previewCup();
-      if(action==='classic-cup-cancel'){cupSelectionChanged();return renderHome(true);}
+      if(action==='classic-cup-cancel'){cupSelectionChanged();cupStep=3;return cupStepRender();}
       if(action==='classic-cup-start')return launchCup();
       return;
     }
