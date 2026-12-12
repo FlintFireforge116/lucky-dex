@@ -1,7 +1,8 @@
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory;else root.LuckyDexClassicTCGDeckEditor=factory(root);})(typeof globalThis!=='undefined'?globalThis:this,function(root){
 'use strict';
 const S=root.LuckyDexClassicSetPicker,R=root.LuckyDexClassicTCGRulesets;
-let advancedRules=null;
+let advancedRules=null,challengeSerial=0,challengeResult=null;
+function cancelChallenge(){challengeSerial++;challengeResult=null;}
 const D=root.LuckyDexClassicTCGBattleData,K=root.LuckyDexClassicTCGDecks,W=root.LuckyDexClassicTCGDeckWorkspace,B=root.LuckyDexClassicTCGDeckBuilder;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const el=id=>root.document.getElementById(id);const btn=(action,label,attrs='')=>`<button type="button" data-classic-deck="${action}" ${attrs}>${label}</button>`;
@@ -12,7 +13,7 @@ function signature(deck){if(!deck)return'';const types=K.deckEnergyTypes(deck);r
 function isDirty(){return !!host&&signature(draft)!==signature(baseline);}
 function requestLeave(callback){if(!host||!isDirty()){callback?.();return true;}cancelBuild();pendingLeave=callback;showSheet('Unsaved deck changes',`<p>Save your changes before leaving this deck?</p><footer>${btn('leave-save','Save')}${btn('leave-discard','Discard')}${btn('leave-cancel','Cancel')}</footer>`);return false;}
 function fresh(deck){generationReport=null;draft=clone(deck);baseline=clone(draft);pendingLeave=null;}
-function cancelBuild(){buildSerial++;root.clearTimeout(buildTimer);buildTimer=null;buildActive=false;}
+function cancelBuild(){cancelChallenge();buildSerial++;root.clearTimeout(buildTimer);buildTimer=null;buildActive=false;}
 function close(){cancelBuild();advancedRules=null;generationReport=null;host=null;draft=null;baseline=null;pendingLeave=null;}
 function refreshRows(){ownedRows=host.owned();rows=W.catalogue(ownedRows);}
 function counts(){return W.counts(draft.cards);}
@@ -121,7 +122,30 @@ function presetSummary(p){return Object.entries(p.ruleset).filter(([k])=>k!=='sc
 function presetSheet(note=''){
  const list=presetLibrary();
  const card=(p,builtin)=>`<article class="tcgp-auto-section"><h3>${esc(p.name)}</h3><p>${esc(presetSummary(p))}</p><div class="tcgp-editor-chips">${btn('preset-load','Load',`data-id="${esc(p.id)}"`)}${builtin?'':btn('preset-edit','Edit',`data-id="${esc(p.id)}"`)+btn('preset-delete','Delete',`data-id="${esc(p.id)}"`)}</div></article>`;
- showSheet('Challenge presets',`<p>${host.sandbox?'Test Lab library':'Owned-play library'} · Saved independently of decks. Presets restore and lock the exact saved expansions and advanced filters; the expansion picker can narrow them. Reset advanced filters to remove the lock. Style, type preference and other builder settings stay unchanged. Built-in formats without a set restriction use all supported expansions. No restrictions are enforced during ordinary battles.</p><p id="classicPresetStatus" role="status">${esc(note)}</p>${btn('preset-new','Save current restrictions as preset')}<h3>Built-in challenges</h3>${R.BUILTIN_PRESETS.map(p=>card(p,true)).join('')}<h3>My presets · ${list.length}/${R.MAX_PRESETS}</h3>${list.map(p=>card(p,false)).join('')||'<p>No saved presets yet.</p>'}<footer>${btn('auto','Back to auto build')}</footer>`);
+ showSheet('Challenge presets',`<p>${host.sandbox?'Test Lab library':'Owned-play library'} · Saved independently of decks. Presets restore and lock the exact saved expansions and advanced filters; the expansion picker can narrow them. Reset advanced filters to remove the lock. Style, type preference and other builder settings stay unchanged. Built-in formats without a set restriction use all supported expansions. No restrictions are enforced during ordinary battles.</p><p id="classicPresetStatus" role="status">${esc(note)}</p>${btn('preset-new','Save current restrictions as preset')}${btn('challenge-open','Roll random challenge')}<h3>Built-in challenges</h3>${R.BUILTIN_PRESETS.map(p=>card(p,true)).join('')}<h3>My presets · ${list.length}/${R.MAX_PRESETS}</h3>${list.map(p=>card(p,false)).join('')||'<p>No saved presets yet.</p>'}<footer>${btn('auto','Back to auto build')}</footer>`);
+}
+function challengeSheet(note=''){
+ const r=challengeResult;
+ showSheet('Random challenge',`<p>Roll 2–4 restriction categories within the currently selected expansions (including any preset expansion lock). A successful roll must produce a legal owned deck with your current build style and selected type preferences; random-type mode tests any type. Applying replaces the current advanced filters. Nothing changes until you apply.</p><p role="status">${esc(note)}</p>${r?`<h3>Challenge · seed ${r.seed}</h3><p>${esc(presetSummary({ruleset:r.ruleset}))}</p><p>Tested deck: ${r.witness.counts.Pokemon} Pokémon · ${r.witness.counts.Trainers} Trainers · ${r.witness.counts.SpecialEnergy} Special Energy · ${esc(r.witness.energyTypes.join(' / '))}. Found in ${r.attempts} roll(s).</p><p>One legal deck verified; other seeds, CPU tiers and battle strength are not guaranteed.</p>${btn('challenge-apply','Apply filters only')}${btn('challenge-use','Apply and replace draft with tested deck')}`:''}<div class="tcgp-editor-chips">${[2,3,4].map(n=>btn('challenge-roll',`Roll ${n} restrictions`,`data-id="${n}"`)).join('')}</div><footer>${btn('presets','Back without applying')}</footer>`);
+}
+function rollChallenge(count){
+ cancelBuild();const serial=challengeSerial,owner=host,target=draft;
+ const sets=autoOptions.sets.filter(id=>!advancedRules?.allowedSets||advancedRules.allowedSets.includes(id));
+ const seed=root.crypto?.getRandomValues?root.crypto.getRandomValues(new Uint32Array(1))[0]:Math.floor(Math.random()*0x100000000);
+ const cancelled=()=>challengeSerial!==serial||host!==owner||draft!==target;
+ const progress=label=>showSheet('Random challenge',`<p role="status">${esc(label)}</p><p>Current filters and draft are unchanged.</p>${btn('challenge-open','Cancel roll')}`);
+ progress('Checking challenge combinations…');
+ root.setTimeout(async()=>{if(cancelled())return;try{
+  const result=await R.rollChallenge(owner.owned(),{sets,count,seed,options:{...autoOptions,types:autoOptions.randomType?[]:autoOptions.types.slice()},build:async(rows,opts,control)=>{const r=await B.buildDeckAsync(rows,opts,control);return r?.ok&&W.readiness({cards:r.cards,energyTypes:r.energyTypes,energyMode:'generated'},rows).ok?r:null;},isCancelled:cancelled,onProgress:p=>{if(!cancelled())progress(`Checking combination ${p.attempt}/${p.maxAttempts}…`);}});
+  if(cancelled())return;challengeResult=result.ok?result:null;challengeSheet(result.ok?'Legal example deck found.':result.errors?.join(' ')||'Roll cancelled.');
+ }catch(e){if(!cancelled())challengeSheet(e.message);}},25);
+}
+function applyChallenge(useDeck){
+ const r=challengeResult;if(!r)return challengeSheet('Roll a challenge first.');
+ const check=R.challengeWitness(host.owned(),r.ruleset,{ok:true,...r.witness});
+ if(!check||!W.readiness({cards:check.cards,energyTypes:check.energyTypes,energyMode:'generated'},host.owned()).ok){cancelChallenge();return challengeSheet('The tested deck is no longer ready or available. Roll again.');}
+ cancelBuild();advancedRules=r.ruleset;autoOptions.sets=B.SET_IDS.filter(id=>r.ruleset.allowedSets.includes(id));rememberAutoOptions();
+ if(useDeck){draft.cards=check.cards;draft.energyTypes=check.energyTypes;draft.energyMode='generated';generationReport=null;message='Random challenge deck loaded into draft. Save when ready.';closeSheet();update();}else autoSheet();
 }
 function presetForm(id){
  const p=id?presetLibrary().find(x=>x.id===id):null;if(id&&!p)return presetSheet('Saved preset not found.');
@@ -209,6 +233,8 @@ function click(event){
  const autoSetting=event.target.closest('[data-classic-deck^="auto-"]');
  if(autoSetting&&!['auto-new'].includes(autoSetting.dataset.classicDeck))root.setTimeout(()=>{if(host)rememberAutoOptions();},0);
  const filter=event.target.closest('[data-classic-filter]');if(filter){event.stopPropagation();const k=filter.dataset.classicFilter,v=filter.dataset.value;if(k==='types'){const set=new Set(filters.types||[]);if(set.has(v))set.delete(v);else if(set.size<2)set.add(v);filters.types=[...set];}else if(['owned','enabled'].includes(k))filters[k]=!filters[k];else filters[k]=String(filters[k])===v?'':v;page=0;filterSheet();return;}const node=event.target.closest('[data-classic-deck]');if(!node)return;event.stopPropagation();const action=node.dataset.classicDeck,id=node.dataset.id;
+ if(!['challenge-apply','challenge-use'].includes(action))cancelChallenge();
+ if(action==='challenge-open')return challengeSheet();if(action==='challenge-roll')return rollChallenge(Number(id));if(action==='challenge-apply'||action==='challenge-use')return applyChallenge(action==='challenge-use');
  if(action==='why-deck'){if(selectionReportMatches(generationReport,draft.cards))showSheet('Why these cards?',selectionEvidenceHtml(generationReport,energy()));return;}
  if(action==='cancel-auto'){cancelBuild();message='Deck build cancelled; your previous deck is unchanged.';updateMessage();return;}
  if(action==='close-sheet'||action==='leave-cancel'){pendingLeave=null;return closeSheet();}

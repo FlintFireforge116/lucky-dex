@@ -201,5 +201,64 @@
   ['builtin-vintage','Base Set Classic',{allowedSets:['base1'],maxSpecialEnergy:0}],
   ['builtin-basics','Basic Basics',{pokemonStages:['Basic'],maxPrizeValue:1,bannedMechanics:['Rule Box']}]
  ].map(([id,name,rules])=>Object.freeze({schema:1,id,name,ruleset:normalize(rules)})));
- return Object.freeze({normalize,normalizePreset,copyPresets,savePreset,MAX_PRESETS,BUILTIN_PRESETS,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,energyIssues,pokemonGenerations,printedRarity,ERAS:Object.freeze([...ERAS].sort()),RARITIES:Object.freeze([...RARITIES].sort()),ZONE_TYPES:Object.freeze([...ZONE_TYPES]),MECHANICS:Object.freeze(MECHANICS.slice())});
+ // Random challenges are proposals, not guaranteed tournament formats. A legal,
+ // owned witness deck is required before returning a result. Never relax a roll.
+ const MAX_CHALLENGE_ATTEMPTS=8;
+ function challengeRng(seed){let state=seed>>>0;return ()=>{state=(state+0x6D2B79F5)>>>0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+ function challengeWitness(rows,rules,result){
+  if(!result?.ok||!Array.isArray(result.cards)||!Array.isArray(result.energyTypes))return null;
+  if(!result.energyTypes.length||result.energyTypes.length>8||new Set(result.energyTypes).size!==result.energyTypes.length||result.energyTypes.some(t=>!ZONE_TYPES.has(t)))return null;
+  const check=validate(result.cards,rules,result.energyTypes);if(!check.ok)return null;
+  const available=new Map();for(const row of rows||[]){const id=classic.cardById(row.gameplayId)?.id;if(id)available.set(id,(available.get(id)||0)+Math.max(0,Math.floor(Number(row.quantity)||0)));}
+  for(const id of result.cards){const key=classic.cardById(id)?.id,qty=available.get(key)||0;if(qty<1)return null;available.set(key,qty-1);}
+  return {cards:result.cards.slice(),energyTypes:result.energyTypes.slice(),counts:check.counts};
+ }
+ async function rollChallenge(rows,{sets,count=3,seed=0,build,options={},isCancelled=()=>false,onProgress=()=>{}}={}){
+  if(![2,3,4].includes(count)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||typeof build!=='function')throw Error('Invalid random challenge request.');
+  const scope=normalize({allowedSets:sets});if(!scope.allowedSets)throw Error('Select at least one expansion.');
+  const available=filterRows(rows,scope).filter(row=>Number(row.quantity)>0);
+  const initial=poolIssues(available,scope);if(initial.length)return {ok:false,attempts:0,errors:initial};
+  const random=challengeRng(seed),pick=xs=>xs[Math.floor(random()*xs.length)],shuffle=xs=>{const out=xs.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+  const cards=available.map(row=>classic.cardById(row.gameplayId));
+  const gens=[...new Set(cards.filter(c=>c.kind==='pokemon').flatMap(c=>pokemonGenerations(c)||[]))].sort((a,b)=>a-b);
+  const eras=[...new Set(cards.map(c=>SET_ERAS.get(c.setId)).filter(Boolean))].sort();
+  const zone=[...ZONE_TYPES],requested=(options.types||[]).filter(t=>ZONE_TYPES.has(t));
+  const categories=[
+   [{maxHP:100},{maxHP:120},{maxHP:150},{maxHP:180}],
+   [{maxPrizeValue:1},{maxPrizeValue:2}],
+   [{pokemonStages:['Basic']},{pokemonStages:['Basic','Stage 1']}],
+   [{maxTrainers:5},{maxTrainers:10},{maxTrainers:15},{maxTrainers:0}],
+   [{maxSpecialEnergy:0},{maxSpecialEnergy:1}],
+   [{allowedRarities:['Common','Uncommon']},{allowedRarities:['Common','Uncommon','Rare','Rare Holo']}].filter(r=>r.allowedRarities.every(v=>RARITIES.has(v)))
+  ];
+  if(gens.length>1)categories.push(gens.map(g=>({pokemonGenerations:[g]})));
+  if(eras.length>1)categories.push(eras.map(e=>({allowedEras:[e]})));
+  if(requested.length<zone.length-1)categories.push(zone.filter(t=>!requested.includes(t)).map(t=>({allowedEnergyTypes:[...new Set([...requested,t])]})));
+  // Omit categories that would be vacuous in this expansion/ownership scope.
+  const choices=categories.map(group=>group.filter(rule=>{
+   if(rule.maxTrainers!==undefined)return cards.some(c=>c.kind==='trainer');
+   if(rule.maxSpecialEnergy!==undefined)return cards.some(c=>c.kind==='energy');
+   if(rule.allowedEnergyTypes)return rule.allowedEnergyTypes.length<zone.length;
+   const r=normalize(rule);return cards.some(c=>cardIssues(c,r).length);
+  })).filter(g=>g.length);
+  if(choices.length<count)return {ok:false,seed,attempts:0,builds:0,errors:['Not enough applicable restriction categories in this expansion pool. Try fewer restrictions or a wider pool.']};
+  const seen=new Set();let builds=0;
+  for(let attempts=1;attempts<=MAX_CHALLENGE_ATTEMPTS;attempts++){
+   if(isCancelled())return {ok:false,cancelled:true,attempts:attempts-1};
+   const rules=normalize(Object.assign({},scope,...shuffle(choices).slice(0,count).map(pick)));
+   const key=JSON.stringify(rules);if(seen.has(key))continue;seen.add(key);
+   onProgress({attempt:attempts,maxAttempts:MAX_CHALLENGE_ATTEMPTS,builds});
+   if(poolIssues(available,rules).length)continue;
+   const trialSeed=Math.floor(random()*0x100000000)>>>0;builds++;
+   // Only ordinary style/preferences may be inherited. No focused draft,
+   // prior ruleset, rescue flags or other caller-supplied bypasses.
+   const opts={style:options.style==='competitive'?'competitive':'random',types:(options.types||[]).slice(),requireSelectedTypes:true,basicOnly:options.basicOnly===true,theme:options.theme||'any',rarityFocus:options.rarityFocus||'any',sets:scope.allowedSets.slice(),ruleset:rules,randomSeed:trialSeed};
+   const result=await build(available,opts,{isCancelled});
+   if(isCancelled())return {ok:false,cancelled:true,attempts};
+   const witness=challengeWitness(available,rules,result);
+   if(witness)return {ok:true,seed,attempts,builds,count,ruleset:rules,witness};
+  }
+  return {ok:false,seed,attempts:MAX_CHALLENGE_ATTEMPTS,builds,errors:['No legal challenge deck found within the retry limit. Try fewer restrictions or a wider expansion pool. No filters were changed.']};
+ }
+ return Object.freeze({normalize,normalizePreset,copyPresets,savePreset,rollChallenge,challengeWitness,MAX_CHALLENGE_ATTEMPTS,MAX_PRESETS,BUILTIN_PRESETS,mechanics,cardIssues,filterRows,poolIssues,compositionRoom,validate,energyIssues,pokemonGenerations,printedRarity,ERAS:Object.freeze([...ERAS].sort()),RARITIES:Object.freeze([...RARITIES].sort()),ZONE_TYPES:Object.freeze([...ZONE_TYPES]),MECHANICS:Object.freeze(MECHANICS.slice())});
 });
