@@ -43,8 +43,8 @@ test('checkpoint stores only canonical tournament state, separate from owned gam
 test('completed wins, draws, losses and championship survive serialization without duplicate events',()=>{
  const save={};let s=fresh();for(const difficulty of T.TIERS){const a=B.begin(s,rows);assert.equal(a.match.difficulty,difficulty);assert.equal(play(a.battle).winner,'player');s=B.complete(a.state,a,a.battle);T.checkpoint(save,s);const r=T.recover(snapshot(save),rows);assert.equal(r.interrupted,false);assert.deepEqual(r.state,s);s=r.state;}
  assert.equal(T.view(s).status,'champion');assert.equal(T.view(s).wins,4);
- const a=B.begin(fresh(),rows);assert.equal(play(a.battle,'opponent').winner,'opponent');T.checkpoint(save,B.complete(a.state,a,a.battle));assert.equal(T.view(T.recover(snapshot(save),rows).state).status,'eliminated');
- const draw=B.begin(fresh(),rows);T.checkpoint(save,T.recordResult(draw.state,{matchId:draw.match.matchId,winner:'draw'}));assert.equal(T.view(T.recover(snapshot(save),rows).state).status,'ready');assert.equal(T.recover(snapshot(save),rows).state.events.at(-1).winner,'draw');
+ const a=B.begin(T.restore({...snapshot(fresh()),id:'fa-loss'},rows),rows);assert.equal(play(a.battle,'opponent').winner,'opponent');T.checkpoint(save,B.complete(a.state,a,a.battle));assert.equal(T.view(T.recover(snapshot(save),rows).state).status,'eliminated');
+ const draw=B.begin(T.restore({...snapshot(fresh()),id:'fa-draw'},rows),rows);T.checkpoint(save,T.recordResult(draw.state,{matchId:draw.match.matchId,winner:'draw'}));assert.equal(T.view(T.recover(snapshot(save),rows).state).status,'ready');assert.equal(T.recover(snapshot(save),rows).state.events.at(-1).winner,'draw');
 });
 test('corrupt or unsupported save is not erased, accepted or silently regenerated',()=>{
  const save={};assert.equal(T.recover(save,rows).state,null);T.checkpoint(save,fresh());for(const corrupt of [s=>{s.schema=2;},s=>{s.tournament.opponents.pop();},s=>{s.tournament.events.push({kind:'result',matchId:'bad',winner:'player'});}]){

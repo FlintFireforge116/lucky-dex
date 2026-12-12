@@ -110,19 +110,68 @@
  function recordResult(state,{matchId,winner}={}){return append(state,{kind:'result',matchId,winner});}
  function interrupt(state,matchId){return append(state,{kind:'interrupt',matchId});}
  function abandon(state){return append(state,{kind:'abandon'});}
- // Persist only the locked entry and event history, never a live battle or a ticket.
+ // Archive only terminal event logs, without copying full decks into history.
+ const terminal=new Set(['champion','eliminated','abandoned']);
+ function archiveRecord(state){
+  const p=replay(state.id,state.events);requireThat(terminal.has(p.status),'Only completed tournaments can be archived.');
+  return freeze({...header(state),events:p.history});
+ }
+ function readHistory(stored){
+  if(stored===undefined)return [];
+  requireThat(stored?.schema===1,'Unsupported tournament save schema.');
+  const raw=stored.history===undefined?[]:stored.history;
+  requireThat(Array.isArray(raw),'Invalid tournament history.');
+  const seen=new Set();return raw.map(record=>{
+   const r=archiveRecord(record);requireThat(!seen.has(r.id),'Duplicate tournament history ID.');seen.add(r.id);return r;
+  });
+ }
+ function withRecord(history,state){
+  const p=view(state),prior=history.find(r=>r.id===state.id);
+  if(!terminal.has(p.status)){requireThat(!prior,'Tournament ID already archived.');return history;}
+  const record=archiveRecord(state);
+  if(prior){requireThat(JSON.stringify(prior)===JSON.stringify(record),'Conflicting archived tournament result.');return history;}
+  return [...history,record];
+ }
+ function historySummary(save){
+  const records=readHistory(save?.[TEST_SAVE_KEY]);
+  let championships=0,eliminations=0,abandoned=0,roundsWon=0,roundLosses=0,draws=0,interruptions=0,currentStreak=0,bestStreak=0;
+  const conquered=new Set();
+  const runs=records.map(r=>{
+   const p=replay(r.id,r.events);roundsWon+=p.wins;
+   draws+=r.events.filter(e=>e.kind==='result'&&e.winner==='draw').length;
+   interruptions+=r.events.filter(e=>e.kind==='interrupt').length;
+   if(p.status==='champion'){championships++;currentStreak++;bestStreak=Math.max(bestStreak,currentStreak);conquered.add(JSON.stringify(r.ruleset));}
+   else{currentStreak=0;if(p.status==='eliminated'){eliminations++;roundLosses++;}else abandoned++;}
+   return {id:r.id,name:r.name,status:p.status,wins:p.wins,opponentType:r.opponentType};
+  });
+  return freeze({total:runs.length,championships,eliminations,abandoned,roundsWon,roundLosses,draws,interruptions,currentStreak,bestStreak,conqueredFormats:conquered.size,runs});
+ }
+ // The terminal archive and current run share a single checkpoint, so a failed
+ // required write can restore the entire previous envelope, including history.
  function checkpoint(save,state){
   requireState(state);requireThat(save&&typeof save==='object'&&!Array.isArray(save),'Missing tournament save container.');
-  const raw=JSON.parse(JSON.stringify(state));save[TEST_SAVE_KEY]={schema:1,tournament:raw};return save[TEST_SAVE_KEY];
+  const stored=save[TEST_SAVE_KEY];let history=readHistory(stored);
+  // Older saves may contain a completed run not yet archived. Preserve it even
+  // when a caller directly replaces it with a new tournament.
+  if(stored?.tournament&&stored.tournament.id!==state.id){
+   const old=stored.tournament,p=replay(old.id,old.events);
+   requireThat(terminal.has(p.status),'Cannot replace an active saved tournament.');
+   const record=archiveRecord(old),prior=history.find(r=>r.id===record.id);
+   if(prior)requireThat(JSON.stringify(prior)===JSON.stringify(record),'Conflicting archived tournament result.');
+   else history=[...history,record];
+  }
+  history=withRecord(history,state);
+  const raw=JSON.parse(JSON.stringify(state));save[TEST_SAVE_KEY]={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};return save[TEST_SAVE_KEY];
  }
  function recover(save,ownedRows){
   const stored=save?.[TEST_SAVE_KEY];if(stored===undefined)return {ok:true,state:null,interrupted:false};
   try{
-   requireThat(stored?.schema===1,'Unsupported tournament save schema.');
+   const history=readHistory(stored);
    let state=restore(stored.tournament,ownedRows);const p=view(state),interrupted=p.status==='in-match';
+   const historyPending=withRecord(history,state).length!==history.length;
    if(interrupted)state=interrupt(state,p.activeMatchId);
-   return {ok:true,state,interrupted};
+   return {ok:true,state,interrupted,historyPending};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover});
+ return Object.freeze({TIERS,create,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,checkpoint,recover,historySummary});
 });
