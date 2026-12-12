@@ -91,6 +91,28 @@ function deckSetupProfile(cards){
  for(const c of cards.filter(c=>c?.kind==='trainer')){const p=trainerSetupProfile(c,pokemon);draw+=p.draw;basic+=p.basic;evolved+=p.evolved;if(p.draw||p.basic)earlySlots++;if(Math.max(p.draw,p.basic)>=0.65)reliableEarlySlots++;}
  return {draw:+draw.toFixed(2),basic:+basic.toFixed(2),evolved:+evolved.toFixed(2),earlySlots,reliableEarlySlots};
 }
+// A pure, unconditional Zone-to-hand supply has no second job. Do not
+// infer this from generic Energy/search roles: mixed search, draw, recovery,
+// conditional effects and named handlers may be independently valuable.
+function pureZoneSupplyAmount(card,type){
+ const e=card?.effect;
+ if(card?.kind!=='trainer'||e?.type!=='searchChosen'||e.condition||e.side==='opponent'||(e.source&&e.source!=='deck')||e.filter?.kind!=='energy'||e.filter.basicEnergy!==true||Object.keys(e.filter).some(k=>!['kind','basicEnergy','subtype'].includes(k))||e.filter.subtype&&e.filter.subtype!==type)return 0;
+ return Math.max(0,Number.isFinite(e.amount)?e.amount:0);
+}
+function surplusSupplyPenalty(card,selected,type){
+ if(!pureZoneSupplyAmount(card,type))return 0;
+ const supplies=selected.map(c=>pureZoneSupplyAmount(c,type)).filter(n=>n>0);
+ // Count copies, not names or the total Energy in the Zone. Two actual
+ // supply cards and enough nominal throughput must already be in the draft.
+ return supplies.length>=2&&supplies.reduce((n,x)=>n+x,0)>=6?36:0;
+}
+function handEngineSupplySlots(defaultSlots,anchor,route,first,available,broad){
+ // Keep two opening opportunities even for a large search. Only reduce
+ // the optional third slot if a repeatable, compatible hand engine is
+ // paired with two owned copies each supplying the anchor's full peak.
+ const peak=synergy.energyDemand(anchor).peak;
+ return broad&&defaultSlots===3&&route?.repeat&&synergy.resourceMatch(route,anchor,[route.type])&&peak>=4&&available>=2&&pureZoneSupplyAmount(first,route.type)>=peak?2:defaultSlots;
+}
 function rarityTier(card){
  // Original Pokemon-ex prints are Ultra/ex targets even when the printed
  // 2003 rarity string is 'Rare Holo EX' (rather than 'Ultra Rare').
@@ -1872,7 +1894,8 @@ function buildDeckInternal(rows,options={},attempt={}){
        const value=c=>Math.max(...synergy.metadata(c).resourceRoutes.filter(r=>synergy.supplies(r,chosen.route.type)).map(r=>(r.amount||1)*15+(c.trainerType==='Item'?18:0)));
        return value(b)-value(a)||a.id.localeCompare(b.id);
      });
-     let remaining=style==='competitive'?3:2;const sourceIds=[];
+     const broadSupply=variedTrainerPlan&&scope.length>=20&&theme==='any'&&rarityFocus==='any'&&!basicOnly&&!options.opponentDeckDifficulty;
+     let remaining=handEngineSupplySlots(style==='competitive'?3:2,main,chosen.route,ranked[0],ranked[0]?room(ranked[0]):0,broadSupply);const sourceIds=[];
      for(const c of ranked){if(!remaining)break;const n=add(c,Math.min(remaining,room(c)));if(n){remaining-=n;sourceIds.push(c.id);}}
      if(sourceIds.length)enginePackages.push({anchor:main.id,accelerator:chosen.card.id,prerequisites:chosen.line.slice(0,-1).map(c=>c.id),sources:sourceIds,type:chosen.route.type,benchOnly:!!chosen.route.benchOnly});
    }
@@ -2693,6 +2716,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(['Energy Search','Cilan',"Professor's Letter"].includes(card.name)&&
       !marginalHandSource)penalty+=23;
    if(card.trainerType==='AttachedTrainer'||card.trainerType==='Tool')penalty+=8;
+   if((contextualCompetitive||variedRandomSupport&&!basicOnly&&!options.opponentDeckDifficulty)&&selectedTypes.length===1)penalty+=surplusSupplyPenalty(card,marginalOthers,selectedTypes[0]);
    if(adaptiveSupport&&card.kind==='trainer'){
      const p=setupFor(card);
      // Early draw and Basic access are different from late evolution access.
@@ -3131,5 +3155,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
