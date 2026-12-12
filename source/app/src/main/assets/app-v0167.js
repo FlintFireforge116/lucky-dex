@@ -1369,7 +1369,8 @@ function renderTitlePartners(){
   const row=document.getElementById('titlePartners');if(!row)return;
   const team=state.team.map(k=>state.pokemon[k]).filter(Boolean).slice(0,3);
   const use=team.length?team:[{id:1},{id:25},{id:4}];
-  row.innerHTML=use.map(p=>`<img src="${API.sprite(p.id,!!p.shiny)}" alt="">`).join('');
+  const partnerMarkup=use.map(p=>`<img src="${API.sprite(p.id,!!p.shiny)}" alt="">`).join('');
+  if(row.dataset.partnerMarkup!==partnerMarkup){row.innerHTML=partnerMarkup;row.dataset.partnerMarkup=partnerMarkup;}
   const rank=document.getElementById('titleRankText');if(rank)rank.textContent=`TRAINER RANK ${currentRank()}`;
 }
 // Shared callers refresh the single Adventure owner.
@@ -1389,8 +1390,9 @@ function renderGlobalHud(){
   ['trainerRankMini','trainerRank'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=rank;});
   const binds={coinMini:state.profile.coins,ticketMini:state.profile.tickets,arcadeCoinCount:state.profile.coins,packCoinCount:state.profile.coins,packTicketCount:state.profile.tickets,packDustCount:state.profile.dust,
     pokeballCount:state.inventory.pokeball,greatballCount:state.inventory.greatball,ultraballCount:state.inventory.ultraball,berryCount:state.inventory.berry,battleBerryCount:`×${state.inventory.berry}`};
-  Object.entries(binds).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=fmt(v);});
-  renderTitlePartners();renderAdventurePartyMini();updatePackButton();renderDaily();
+  Object.entries(binds).forEach(([id,v])=>{const el=document.getElementById(id),next=fmt(v);if(el&&el.textContent!==next)el.textContent=next;});
+  renderTitlePartners();renderAdventurePartyMini();updatePackButton();
+  if(document.querySelector('.page.active')?.dataset.page==='profile')renderDaily();
 }
 function showAdventureHub(){window.LuckyDexAdventure?.enter?.();}
 function navigate(page,skipPocketGuard=false){
@@ -1401,8 +1403,8 @@ function navigate(page,skipPocketGuard=false){
   const activePage=document.querySelector('.page.active')?.dataset.page;
   if(page!=='adventure'&&activePage==='adventure')safe('adventure leave',()=>window.LuckyDexAdventure?.leave?.());
   if(page!=='packs'&&document.body.classList.contains('pack-opening'))safe('pack close',()=>closePackOpening(true));
-  if(page!=='arcade')safe('arcade leave',()=>window.LuckyDexArcadeWorld?.leave?.());
-  if(page!=='trade')safe('trade leave',()=>window.LuckyDexTrade?.leave?.());
+  if(page!=='arcade'&&activePage==='arcade')safe('arcade leave',()=>window.LuckyDexArcadeWorld?.leave?.());
+  if(page!=='trade'&&activePage==='trade')safe('trade leave',()=>window.LuckyDexTrade?.leave?.());
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
   document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===page));
   if(page==='adventure')safe('adventure enter',()=>showAdventureHub());

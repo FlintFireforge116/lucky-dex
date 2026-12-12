@@ -19,8 +19,31 @@
   function cardSetId(card){return String(card?.setId||card?.set?.id||'').replace(/^library:/i,'');}
   function cardSetName(card){return String(card?.setName||card?.set?.name||card?.set||'Unknown set');}
   function descriptor(set,source){const rawId=source==='tcg'?(set?._libraryKey||set?.id||set?.name):(set?.id||set?.name);return {source,id:String(rawId||'').replace(/^library:/i,''),name:String(set?.name||set?.id||'Unknown set'),total:Number(set?.cardCount?.total||set?.total||0)};}
+  // A render/reconciliation pass observes one synchronous collection snapshot.
+  // Index both aliases because legacy cards may match by set name OR set ID.
+  // Never keep the index across calls: packs, trades and imports mutate cards in place.
+  let setProgressScope=null;
+  function withSetProgressIndex(cards,run){
+    if(setProgressScope&&setProgressScope.cards===cards)return run();
+    const previous=setProgressScope;setProgressScope={cards,index:null};
+    try{return run();}finally{setProgressScope=previous;}
+  }
+  function buildSetProgressIndex(cards){
+    const index=new Map();
+    const add=(key,card)=>{let rows=index.get(key);if(!rows){rows=[];index.set(key,rows);}rows.push(card);};
+    for(const card of Object.values(cards||{})){
+      const source=sourceOf(card);add(`${source}:id:${cardSetId(card)}`,card);add(`${source}:name:${norm(cardSetName(card))}`,card);
+    }
+    return index;
+  }
   function setProgress(cards,desc){
-    const rows=Object.values(cards||{}).filter(c=>sourceOf(c)===desc.source).filter(c=>{
+    let rows;
+    if(setProgressScope&&setProgressScope.cards===cards){
+      const index=setProgressScope.index??=buildSetProgressIndex(cards);
+      const byId=desc.id?index.get(`${desc.source}:id:${String(desc.id)}`)||[]:[];
+      const byName=index.get(`${desc.source}:name:${norm(desc.name)}`)||[];
+      rows=[...new Set([...byId,...byName])];
+    }else rows=Object.values(cards||{}).filter(c=>sourceOf(c)===desc.source).filter(c=>{
       const id=cardSetId(c),name=cardSetName(c);return (desc.id&&String(id)===String(desc.id))||norm(name)===norm(desc.name);
     });
     const total=Math.max(Number(desc.total||0),...rows.map(c=>Number(c?.setTotal||c?.set?.cardCount?.total||0)),0);
@@ -459,10 +482,13 @@
       const generated=buildSetAchievements(physicalSets(),pocketSets(),()=>state.cards||{});
       for(const a of generated){if(a.category==='tcg'&&norm(a.setDescriptor?.name)==='celestial storm'&&ACHIEVEMENTS.some(x=>x.id==='celestial_storm'))continue;ACHIEVEMENTS.push(a);}
     }
-    function sync(){annotateExisting();addCore();addV0413();addV06920();addV06992();syncSets();bindSleeves();bindCosmeticRewards();annotateExisting();const rec=root.LuckyDexCosmeticsV0413?.reconcile?.(state,ACHIEVEMENTS);if(rec&&(rec.unlockedSleeves.length||rec.unlockedPlaymats.length||rec.unlockedCoins.length||rec.discoveredSecrets.length||rec.claimTokens.length))save();}
-    function render(){
+    function sync(){return withSetProgressIndex(state.cards,()=>{annotateExisting();addCore();addV0413();addV06920();addV06992();syncSets();bindSleeves();bindCosmeticRewards();annotateExisting();const rec=root.LuckyDexCosmeticsV0413?.reconcile?.(state,ACHIEVEMENTS);if(rec&&(rec.unlockedSleeves.length||rec.unlockedPlaymats.length||rec.unlockedCoins.length||rec.discoveredSecrets.length||rec.claimTokens.length))save();});}
+    function render(){return withSetProgressIndex(state.cards,renderIndexed);}
+    function renderIndexed(){
       sync();const list=document.getElementById('achievementList');if(!list)return;
       const rows=ACHIEVEMENTS.map(a=>({a,p:achievementProgress(a)})),counts=achievementSummary(rows),earned=counts.earned,pill=document.getElementById('achievementCountPill'),summary=document.getElementById('achievementSummaryText');if(pill)pill.textContent=`${earned}/${counts.total} earned`;if(summary)summary.textContent=`${earned} / ${counts.total} earned`;
+      // Profile still reconciles rewards and displays fresh totals; the hidden log needs no rows.
+      if(document.getElementById('profileAchievementsView')?.hidden)return;
       let shown=achievementRowsForDisplay(rows,challengeTab);
       if(category!=='all')shown=shown.filter(({a})=>a.category===category);
       if(challengeTab==='active')shown.sort((x,y)=>Number(y.p.complete)-Number(x.p.complete)||(y.p.value/y.p.target)-(x.p.value/x.p.target)||String(x.a.name).localeCompare(String(y.a.name)));
@@ -477,5 +503,5 @@
     return true;
   }
 
-  return {CATEGORIES,GEN_RANGES,TYPES,sourceOf,setProgress,buildSetAchievements,buildCoreAchievements,snapshotCompletedArcadeIds,describeAchievementIds,achievementSummary,achievementRowsForDisplay,install};
+  return {CATEGORIES,GEN_RANGES,TYPES,sourceOf,setProgress,withSetProgressIndex,buildSetAchievements,buildCoreAchievements,snapshotCompletedArcadeIds,describeAchievementIds,achievementSummary,achievementRowsForDisplay,install};
 });
