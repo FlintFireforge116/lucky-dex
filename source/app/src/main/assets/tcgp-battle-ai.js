@@ -1168,6 +1168,23 @@
     if(e.stage==='destination')return legal.find(a=>a.choiceTarget==='active')||legal[0];
     return null;
   }
+  // Base-set-style Energy Trans is unlimited for humans. CPU transfers must
+  // advance actual Active attack payment, never drain a usable attacker.
+  function isClassicEnergyTrans(power){return power?.name==='Energy Trans'&&power.effect?.type==='redistributeEnergy'&&power.effect.allowedEnergyTypes?.length===1&&power.effect.allowedEnergyTypes[0]==='Grass'&&!power.effect.toActive;}
+  function energyTransDonors(state,side){
+    const b=state.sides[side],active=b.active;if(!active||active.conditions?.sleep||active.conditions?.paralysis||!effects.passiveAttackAllowed(state,side,active,data.cardById))return [];
+    const card=effects.fossilDittoEffectiveCard(state,side,active,data.cardById),attacks=(card?.attacks||[]).filter(a=>core.openingAttackAllowed(state,side,active,a)&&!effects.isLocked(state,active,'attack',a.name)).map(a=>({...a,cost:core.attackCost(state,side,a,active)}));
+    const before=core.effectiveEnergy(state,side,active),ready=attacks.filter(a=>effects.canPayCost(before,a.cost)),power=Math.max(0,...ready.map(a=>Number(a.damage)||0));
+    const goals=attacks.filter(a=>!ready.length||Number(a.damage||0)>power);if(!goals.length)return [];
+    const after=core.effectiveEnergy(state,side,{...active,energy:{...active.energy,Grass:Number(active.energy?.Grass||0)+1}});
+    if(ready.some(a=>!effects.canPayCost(after,a.cost))||classicAttachmentProgress(goals,before,after)<=0)return [];
+    return b.bench.filter(p=>{const unit=effects.neoBasicUnits(state,p,data.cardById).find(u=>u.type==='Grass');return unit?.originalType==='Grass'&&!unit.conversion;});
+  }
+  function energyTransRootAllowed(state,side,a){
+    if(state.format!=='classic'||a?.type!=='ability')return true;
+    const source=slotFor(state.sides[side],a.target,a.benchIndex),power=data.cardById(source?.cardId)?.abilities?.[a.abilityIndex||0];
+    return !isClassicEnergyTrans(power)||state.sides[side].abilityUsed?.[source.uid+':'+(a.abilityIndex||0)]!==state.sides[side].turnCount&&energyTransDonors(state,side).length>0;
+  }
   function chooseActionRaw(state,side,difficulty,actionCount,menu){
     if(state.phase==='setup'&&['choose','result'].includes(state.openingToss?.stage)){const legal=menu??core.legalActions(state,side);return legal.find(a=>a.type==='setupTicket')||legal[0]||null;}
     const level=DIFFICULTIES.indexOf(tacticalDifficulty(state,side,difficulty));
@@ -1180,6 +1197,7 @@
       const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(source?.cardId),index=Number(action.abilityIndex||0),power=(card?.abilities||[])[index];
       // Powers remain freely repeatable for the human. The CPU may use them
       // once per turn so it cannot oscillate Energy/Damage forever.
+      if(isClassicEnergyTrans(power))return energyTransRootAllowed(state,side,action);
       if(power?.effect?.rule==='xy1:fairyTransfer')return fairyTransferPlan(state,side).length>0;
       if(power?.effect?.rule==='revelation:energyconverter')return effects.neoConverterChoices({state,side,cardById:data.cardById}).some(row=>converterGain(state,side,source.uid,row)>0);
       if(power?.name==='Solar Transfer'){
@@ -1424,6 +1442,12 @@
       if(e.rule==='swsh7ElementChain')return choices.find(a=>!a.choiceSkip&&a.choiceTarget==='active')||choices.find(a=>!a.choiceSkip)||choices[0];
       if(e.rule==='swsh6HiddenClaw')return choices.find(a=>!a.choiceSkip&&e.opts?.[a.choiceOption]?.side===foeOf(side))||choices.find(a=>a.choiceSkip)||choices[0];
       if(['swsh6DiscardAttach','swsh6BlissfulBlast'].includes(e.rule))return choices.find(a=>!a.choiceSkip)||choices[0];
+      if(e.type==='redistributeEnergy'&&pending.resume==='ability'&&slots(state.sides[side]).some(p=>p.uid===pending.sourceUid&&data.cardById(p.cardId)?.abilities?.some(isClassicEnergyTrans))){
+        if(e.phase==='continue')return choices.find(a=>a.choiceLabel==='Done')||choices.find(a=>a.choiceOption===1)||choices[0];
+        if(e.remaining)return choices.find(a=>a.choiceTarget==='active')||choices.find(a=>a.choiceSkip)||choices[0];
+        const donors=energyTransDonors(state,side);
+        return choices.find(a=>a.choiceTarget==='bench'&&a.effectEnergyType==='Grass'&&donors.some(p=>p.benchSlot===a.choiceBenchIndex))||choices.find(a=>a.choiceSkip)||choices[0];
+      }
       if(e.type==='redistributeEnergy'&&e.side==='opponent'){
         if(e.remaining)return choices.find(a=>a.choiceTarget==='bench')||choices[0];
         return choices.find(a=>a.choiceTarget==='active')||choices.find(a=>!a.choiceSkip)||choices[0];
@@ -2118,7 +2142,7 @@
       // Validate the actual menu; failure retains the selected legacy tier.
       if(state.phase==='battle'&&typeof experimentalPolicy==='function'&&(side==='opponent'?(experimentalPolicy.tacticalViewer===undefined||experimentalPolicy.tacticalViewer===side)&&(difficulty==='Beginner'||(['Intermediate','Advanced','Expert'].includes(difficulty)&&experimentalPolicy.tacticalDifficulty===difficulty)):experimentalPolicy.tacticalViewer===side&&experimentalPolicy.tacticalDifficulty===difficulty&&DIFFICULTIES.includes(difficulty)))try{
         const legal=core.legalActions(state,side),proposal=experimentalPolicy(state,legal,actionCount);
-        if(proposal&&legal.includes(proposal))selected=proposal;
+        if(proposal&&legal.includes(proposal)&&energyTransRootAllowed(state,side,proposal))selected=proposal;
       }catch(_){/* Safe fallback below. */}
       if(!selected)selected=chooseActionRaw(state,side,difficulty,actionCount,menu);
     }

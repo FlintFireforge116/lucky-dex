@@ -428,8 +428,9 @@
     keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
     const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),stadium:publicStadium(state.stadium),sides:{}};const refs={};publicTurns(state,observation,energyBattleTurns,observation.turnNumber);
     for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8)fail('unsupported side bookkeeping');
-      // Birthday mechanics are private/unclassified for this first stage.
-      if(who===viewer&&(b.birthdayDeclared||b.birthdayVirtual))fail('birthday mechanic not yet supported');
+      // Virtual birthdays are a public match rule, not a private declaration.
+      // Preserve the rule in sampled worlds; never read the other side's declaration.
+      if(who===viewer&&b.birthdayDeclared)fail('birthday mechanic not yet supported');
       const own=who===viewer,uid='obs-'+who;
       const o={active:publicSlot(b.active,uid+'-active',observation.turnNumber),bench:list(b.bench).map((p,i)=>publicSlot(p,uid+'-bench-'+i,observation.turnNumber)),discard:list(b.discard).map((r,i)=>publicRef(r,uid+'-discard-'+i,observation.turnNumber)),lostZone:list(b.lostZone).map((r,i)=>publicRef(r,uid+'-lost-'+i,observation.turnNumber)),energyDiscard:energyCounts(b.energyDiscard),deckCount:list(b.deck).length,handCount:list(b.hand).length,prizes:list(b.prizes).map((r,i)=>r.faceUp===true?publicRef(r,uid+'-prize-'+i):null),lastKnockedOutCardIds:list(b.lastKnockedOutCardIds).map(card)};
       if(!o.active)fail('missing Active');refs[who]=[b.active,...b.bench].map((slot,i)=>({live:slot.uid,public:i===0?o.active.uid:o.bench[i-1].uid,slot:i===0?o.active:o.bench[i-1]}));if(refs[who].some(x=>typeof x.live!=='string')||new Set(refs[who].map(x=>x.live)).size!==refs[who].length)fail('invalid public Pokémon references');// Preserve only same-turn departed identities already visible to this observer.
@@ -439,7 +440,7 @@
         const projected=zone==='hand'?b.hand.map((r,i)=>publicRef(r,uid+'-hand-'+i,observation.turnNumber)):o[zone];
         b[zone].forEach((r,i)=>{const pr=projected[i];if(data.cardById(pr.cardId)?.kind==='pokemon'&&typeof r.uid==='string'&&!visibleAbilityRefs.some(x=>x.live===r.uid))visibleAbilityRefs.push({live:r.uid,public:pr.uid,slot:{stack:[pr.cardId]}});});
       }
-      o.abilityUsed=publicAbilityUses(b.abilityUsed||{},visibleAbilityRefs,num(b.turnCount??0));for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
+      o.birthdayVirtual=bool(b.birthdayVirtual??false);o.abilityUsed=publicAbilityUses(b.abilityUsed||{},visibleAbilityRefs,num(b.turnCount??0));for(const k of counters)o[k]=num(b[k]??0);for(const k of flags)o[k]=bool(b[k]??false);
       if(Object.hasOwn(b,'sharedAbilityUsed')){const d=Object.getOwnPropertyDescriptor(b,'sharedAbilityUsed');if(!d||!Object.hasOwn(d,'value'))fail('invalid shared Ability usage ledger');o.sharedAbilityUsed=publicSharedAbilityUses(d.value,o.turnCount);}
       if(Object.hasOwn(b,'vUnionUsed')){const d=Object.getOwnPropertyDescriptor(b,'vUnionUsed');if(!d||!Object.hasOwn(d,'value'))fail('invalid V-UNION usage');o.vUnionUsed=publicUnionUses(d.value);}
       for(const p of [o.active,...o.bench])if(p?.vUnionParts&&!o.vUnionUsed?.includes(data.cardById(p.cardId).vUnionGroup))fail('missing V-UNION usage');
@@ -589,7 +590,7 @@
       const prizes=o.prizes.map((r,i)=>r?clone(r):{uid:prefix+'-prize-'+i,cardId:hiddenPrizes[j++]});
       const types=own?[...o.energyTypes]:list(q.energyTypes).map(energy);if(!types.length||types.length>8||new Set(types).size!==types.length)fail('invalid scenario Energy types');
       const supply=own?[...o.energyPreview,...list(q.energyTail).map(energy)]:list(q.energySupply).map(energy);if(own&&supply.length!==o.energySupplyCount)fail('scenario Energy supply count mismatch');if(supply.some(t=>!types.includes(t)))fail('scenario Energy not in Zone types');
-      const b={id:who,deck:refs(deck,'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:false,abilityUsed:clone(o.abilityUsed)};
+      const b={id:who,deck:refs(deck,'deck'),hand,prizes,discard:clone(o.discard),lostZone:clone(o.lostZone),energyDiscard:clone(o.energyDiscard),active:clone(o.active),bench:clone(o.bench),handLimit:8,energyTypes:types,energyType:own?o.energyType:(q.energyType===null?null:energy(q.energyType)),nextEnergyType:supply[0]||null,energySupply:supply,lastKnockedOutCardIds:[...o.lastKnockedOutCardIds],birthdayDeclared:false,birthdayVirtual:o.birthdayVirtual,abilityUsed:clone(o.abilityUsed)};
       if(b.energyType!==null&&!types.includes(b.energyType))fail('scenario current Energy not in Zone types');for(const k of [...counters,...flags])b[k]=o[k];for(const k of [...sideHistoryKeys,...energySideTurns,'neoEnergyConversions','sharedAbilityUsed','vUnionUsed',...discardLedgerKeys])if(o[k]!==undefined)b[k]=clone(o[k]);state.sides[who]=b;
     }
     return state;

@@ -1,0 +1,36 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const A='../app/src/main/assets/',C=require(A+'tcgp-battle-core'),P=require(A+'tcgp-battle-planning'),D=require(A+'tcg-classic-battle-data'),O=require(A+'tcg-classic-opponents'),R=require(A+'tcg-classic-rulesets'),AI=require(A+'tcgp-battle-ai'),T=require(A+'tcg-classic-tournaments'),B=require(A+'tcg-classic-tournament-battle');
+const copy=x=>JSON.parse(JSON.stringify(x)),filler='base1-60',sides=['player','opponent'];
+function scene(attacker='base1-7',defender='base1-7'){
+ const deck=D.CLASSIC30_LOANER_DECK,s=C.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:120,firstSide:'opponent',playerBirthdayVirtual:true,opponentBirthdayVirtual:true});s.turnNumber=8;
+ for(const side of sides){const b=s.sides[side],refs=(n,z)=>Array.from({length:n},(_,i)=>({uid:side+z+i,cardId:filler}));b.turnCount=4;b.active=C.makePokemonSlot(side==='opponent'?attacker:defender,1,side+'active');b.bench=[];b.hand=[];b.deck=refs(5,'deck');b.discard=[];b.lostZone=[];b.energyUsed=false;b.energyAvailable=true;b.energyDiscard={};b.energyTypes=['Fighting'];b.energyType='Fighting';b.energySupply=Array(240).fill('Fighting');b.prizes=refs(5,'prize');}
+ return s;
+}
+function scenario(o){const q={};for(const side of sides){const b=o.sides[side];q[side]={deck:Array(b.deckCount).fill(filler),prizes:Array(b.prizes.filter(x=>x===null).length).fill(filler),...(side===o.viewer?{energyTail:Array(b.energySupplyCount-b.energyPreview.length).fill(b.energyTypes[0])}:{hand:Array(b.handCount).fill(filler),energyTypes:['Fighting'],energyType:'Fighting',energySupply:Array(240).fill('Fighting')})};}return q;}
+test('public virtual-birthday rule no longer blocks five-turn Expert search',()=>{
+ const s=scene(),before=copy(s),o=P.observe(s),worlds=[1,8192].map(seed=>({scenario:scenario(o),seed}));for(const side of sides)assert.equal(o.sides[side].birthdayVirtual,true);
+ const r=P.planExpert(o,worlds,{maxNodes:512,beamWidth:3,maxLines:2,maxActions:4,horizon:5});assert.equal(r.status,'complete');assert.equal(r.best.achievedTurns,5);assert.ok(r.stats.expanded>0);assert.deepEqual(s,before);
+});
+test('Birthday Pikachu simulation uses virtual flips without exposing private declarations or live RNG',()=>{
+ const s=scene('basep-24','base1-15');s.sides.opponent.active.energy={Lightning:2};const before=copy(s),o=P.observe(s);s.sides.player.birthdayDeclared=true;assert.deepEqual(P.observe(s),o);s.sides.player.birthdayDeclared=false;
+ const outcomes=new Set();for(const seed of [1,8192,16384,65536,100001,300001]){const sim=P.simulate(o,scenario(o),seed),i=sim.options().findIndex(a=>a.type==='attack');assert.ok(i>=0);sim.step(i);const x=sim.scenarioSnapshot(),coins=x.log.filter(e=>e.reason==='birthdayCheck'||e.reason==='birthdaySurprise');assert.equal(coins[0].reason,'birthdayCheck');assert.equal(coins.length,coins[0].heads?2:1);assert.equal(x.sides.player.active.damage,coins[0].heads&&coins[1]?.heads?80:30);outcomes.add(x.sides.player.active.damage);assert.equal(x.sides.opponent.birthdayVirtual,true);assert.equal(x.sides.player.birthdayDeclared,false);}
+ assert.equal(outcomes.size,2);assert.deepEqual(s,before);s.sides.opponent.birthdayDeclared=true;assert.throws(()=>P.observe(s),/birthday mechanic/);
+});
+test('Neo Basics-only seed 17 round-four Metal generation rescues lone Shining Steelix without relaxing rules',()=>{
+ const sets=['neo1','neo2','neo3','neo4'],ruleset=R.normalize({allowedSets:sets,pokemonStages:['Basic']}),opts={difficulty:'Advanced',type:'Metal',sets,ruleset,seed:17+104729*3};const d=O.generate(opts);assert.ok(d.ok,d.error);assert.equal(d.openingRescue.first.basicSlots,1);assert.equal(d.openingRescue.selected.basicSlots,4);assert.deepEqual(d.cards.filter(id=>D.cardById(id).kind==='pokemon').map(id=>D.cardById(id).name),Array(4).fill('Skarmory'));assert.ok(R.validate(d.cards,ruleset,d.energyTypes).ok);assert.ok(O.deckMatchesDifficulty(d.cards,'Advanced'));assert.deepEqual(O.generate(opts),d);
+});
+function grassScene(activeGrass,benchGrass){const s=scene('base1-15','base1-15'),b=s.sides.opponent;b.energyTypes=['Grass'];b.energyType='Grass';b.energySupply=Array(100).fill('Grass');b.energyAvailable=false;b.energyUsed=true;b.active.energy={Grass:activeGrass};b.bench=[{...C.makePokemonSlot('base1-44',1,'bench'),benchSlot:0,energy:{Grass:benchGrass}}];return s;}
+for(const tier of ['Beginner','Intermediate','Advanced','Expert'])test(tier+' cannot use Energy Trans to drain a ready Active even with a planner proposal',()=>{
+ const s=grassScene(4,0),legal=C.legalActions(s,'opponent');assert.ok(legal.some(a=>a.type==='ability'));const policy=(_s,menu)=>menu.find(a=>a.type==='ability');Object.defineProperty(policy,'tacticalDifficulty',{value:tier});const a=AI.chooseAction(s,'opponent',tier,0,policy);assert.notEqual(a?.type,'ability');assert.ok(C.legalActions(s,'opponent').some(a=>a.type==='ability'),'human legal actions unchanged');
+});
+test('Energy Trans takes a useful Grass unit from Bench to Active then stops',()=>{
+ const s=grassScene(3,8),b=s.sides.opponent,policy=(_s,menu)=>menu.find(a=>a.type==='ability');Object.defineProperty(policy,'tacticalDifficulty',{value:'Expert'});let a=AI.chooseAction(s,'opponent','Expert',0,policy);assert.equal(a.type,'ability');C.applyAction(s,'opponent',a);
+ let count=1;while(s.phase==='effectChoice'&&count<8){a=AI.chooseAction(s,'opponent','Expert',count++);assert.ok(a);C.applyAction(s,'opponent',a);}
+ assert.equal(s.phase,'battle');assert.equal(b.active.energy.Grass,4);assert.equal(b.bench[0].energy.Grass,7);a=AI.chooseAction(s,'opponent','Expert',count,policy);assert.notEqual(a.type,'ability');
+});
+test('actual Expert Gauntlet bridge retains virtual rule and permits live planning',()=>{
+ const f=require('../docs/CLASSIC_RANDOM_CHALLENGES_v0.69.1214ew.json').results[0],rows=D.CARDS.filter(c=>c.setId==='base1'&&c.battleEnabled&&c.deckEligible!==false&&!c.basicEnergy).map(c=>({gameplayId:c.id,quantity:4}));const entry=T.create({id:'fw-gauntlet',name:'Gauntlet',seed:103,ruleset:f.ruleset,player:f.witness,ownedRows:rows,opponentType:f.types[0]||f.witness.energyTypes[0],formatId:'expert-gauntlet'});assert.ok(entry.ok,JSON.stringify(entry));const ticket=B.begin(entry.state,rows),s=ticket.battle;const tracker=P.trackBattle(s,'opponent');
+ for(let n=0;n<35&&(s.phase!=='battle'||s.activeSide!=='opponent');n++){const side=s.phase==='setup'?s.setupSide:s.activeSide;const menu=C.legalActions(s,side),a=menu.find(a=>a.type==='setupReady')||menu.find(a=>a.type==='endTurn')||menu[0];assert.ok(a,JSON.stringify({phase:s.phase,side}));C.applyAction(s,side,a);}
+ assert.equal(s.phase,'battle');assert.equal(s.activeSide,'opponent');const o=P.observe(s);assert.ok(o.sides.opponent.birthdayVirtual&&o.sides.player.birthdayVirtual);const session=P.createTacticalSession(ticket.match.opponent.cards,42,'Expert');const menu=C.legalActions(s,'opponent'),before=copy(s);const choice=session.choose(s,menu,0),report=session.summary();assert.equal(report.reasons['unsupported-observation']||0,0);assert.ok(report.expanded>0,JSON.stringify(report));if(choice)assert.ok(menu.includes(choice));assert.deepEqual(s,before);tracker.stop();
+});

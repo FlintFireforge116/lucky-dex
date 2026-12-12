@@ -402,6 +402,25 @@
      }
      result={...result,restrictedRosterComparison:{initialAnchor,first,selected:best,candidates}};
    }
+   // Rescue fragile restricted rosters, including Basics-only pools, before
+   // locking them. Keep the original if a bounded same-filter search cannot help.
+   if(options.ruleset!==undefined){
+     const first=rosterStrength(result.cards,result.energyTypes,result.selectionReport);
+     if(first.basicSlots<2||first.readySlots===0){
+       const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
+       let best=first,original=result;const candidates=[];
+       for(const offset of [104729,209459,314159]){
+         const next=generateWithPolicy({...options,type:original.type,policy,basicOnly:original.basicOnly===true,comparison:true,seed:((Number(options.seed)||0)+offset)>>>0});
+         if(!next.ok||!deckMatchesDifficulty(next.cards,policy.difficulty)||!rules.validate(next.cards,options.ruleset,next.energyTypes).ok)continue;
+         const strength=rosterStrength(next.cards,next.energyTypes,next.selectionReport);
+         const rank=x=>[Math.min(4,x.basicSlots),Math.min(4,x.readySlots),x.score];
+         const a=rank(best),b=rank(strength),accepted=b[0]>a[0]||b[0]===a[0]&&(b[1]>a[1]||b[1]===a[1]&&b[2]>a[2]);
+         candidates.push({offset,strength,accepted});if(accepted){result=next;best=strength;}
+         if(best.basicSlots>=4&&best.readySlots>=2)break;
+       }
+       result={...result,openingRescue:{first,selected:best,candidates}};
+     }
+   }
    if(!deckMatchesDifficulty(result.cards,policy.difficulty))return {ok:false,error:`No legal ${policy.difficulty} opponent matches the selected filters.`};
    if(options.ruleset!==undefined){
      const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
