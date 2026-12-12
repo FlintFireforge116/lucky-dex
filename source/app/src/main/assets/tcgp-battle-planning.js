@@ -30,7 +30,7 @@
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
   // Exact printed roots; no generic permission for unclassified Stadium choices.
   const stadiumActionIds=new Set(['sv4pt5-81','neo4-100','neo3-61','neo4-99','dp1-114','bw4-90','swsh3-169','swsh7-144','swsh7-230','swsh2-169','swsh8-282','sm5-130','sv9-150','sv10-244','bwp-BW28','bwp-BW39']);
-  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76','xy5-140','sv3-192','sv1-167','swsh3-170',...stadiumActionIds]);
+  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76','xy5-140','sv3-192','sv1-167','swsh3-170','sm11-193','sm10-179','ex3-85','pop3-10',...stadiumActionIds]);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);

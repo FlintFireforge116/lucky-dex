@@ -463,7 +463,7 @@
     return quality(core.effectiveEnergy(preview,side,p))-before;
   }
   function abilityEffect(card,index){return (card?.abilities?.length?card.abilities:[].concat(card?.ability||[]))[Number(index||0)]?.effect;}
-  function dangerous(effect){return effect?.type==='discardSelf'||effect?.effects?.some(dangerous);}
+  function dangerous(effect){return effect?.type==='discardSelf'||(Array.isArray(effect?.effects)&&effect.effects.some(dangerous));}
   function beginner(action,state,side){
     const source=slotFor(state.sides[side],action.target,action.benchIndex),card=data.cardById(action.cardId||source?.cardId);
     if(action.type==='effectChoice')return 980;
