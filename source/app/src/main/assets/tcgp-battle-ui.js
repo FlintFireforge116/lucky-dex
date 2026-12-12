@@ -1803,7 +1803,7 @@
     try{
       const builder=root?.LuckyDexClassicTCGDeckBuilder;
       if(!builder)throw Error('Classic deck builder unavailable.');
-      const result=await tournaments.rollMystery({id:`cup-${Date.now()}-${seed}-${serial}`,seed,sets,count,ownedRows:classicOwnedRows(),build:(rows,opts,control)=>builder.buildDeckAsync(rows,opts,control),isCancelled:cancelled,onProgress:p=>{if(!cancelled()){mysteryProgress=p.stage==='roster'?'Verifying all opponents…':`Checking combination ${p.attempt}/${p.maxAttempts}…`;renderHome(true);}}});
+      const result=await tournaments.rollMystery({id:`cup-${Date.now()}-${seed}-${serial}`,seed,sets,count,ownedRows:classicOwnedRows(),build:(rows,opts,control)=>root.LuckyDexDeckOptimizer?.buildClassic?root.LuckyDexDeckOptimizer.buildClassic({rows,options:opts,seed:opts.randomSeed,maxCandidates:3,fixedCandidates:true,isCancelled:control.isCancelled,build:(r,o)=>builder.buildDeckAsync(r,o,control)}):builder.buildDeckAsync(rows,opts,control),isCancelled:cancelled,onProgress:p=>{if(!cancelled()){mysteryProgress=p.stage==='roster'?'Verifying all opponents…':`Checking combination ${p.attempt}/${p.maxAttempts}…`;renderHome(true);}}});
       if(cancelled())return;
       if(!result.ok)throw Error(result.errors?.join(' ')||'No complete Mystery Cup found.');
       cupPreview={state:result.state,generated:result.state,deckId:null,deckName:'Generated example deck',scope};cupStep=4;

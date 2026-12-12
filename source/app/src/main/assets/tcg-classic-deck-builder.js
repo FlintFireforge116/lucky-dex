@@ -2876,6 +2876,26 @@ function buildDeckInternal(rows,options={},attempt={}){
      const a=(c.abilities||[]).map(x=>String(x.text||x.description||'')).join(' ');
      return Math.min(30,Number(/draw|search your deck/i.test(a))*15+Number(/heal|switch|attach.*energy/i.test(a))*15);
    };
+   // When Trainers are capped, deepen playable families before introducing
+   // new attackers. Top up whole levels (e.g. 4/3/3 -> 4/4/4), while
+   // respecting owned copies, copy-name limits and composition room.
+   const deepRoster=(composition.maxTrainers??30)<=15||(composition.minPokemon??0)>=16;
+   function deepen(line){
+     if(!deepRoster||line.length<2||line.some(c=>c.kind!=='pokemon'||!cards.includes(c.id)||!canFitEnergy(c)))return;
+     for(let depth=2;depth<=4;depth++){
+       const missing=line.filter(c=>(counts.get(c.id)||0)<depth);
+       if(!missing.length)continue;
+       if(missing.some(c=>room(c)<1)||pokemonCount()+missing.length>goal||cards.length+missing.length>30||!fitsComposition(missing))break;
+       // Each member is already present with its dependency package; do not
+       // introduce new dependencies or consume extra Trainer slots here.
+       for(const c of missing)add(c,1,true);
+     }
+   }
+   if(deepRoster&&!basicOnly){
+     const present=()=>[...new Set(cards)].map(classic.cardById).filter(c=>c?.kind==='pokemon');
+     const chosen=[mainLine,...present().filter(c=>c.stage!=='Basic').map(c=>familyLine(c,evolutionPool))];
+     for(const line of chosen)deepen(line);
+   }
    const families=basicOnly?[]:endpoints.filter(c=>canFitEnergy(c)&&familyLine(c,evolutionPool).length>1&&familyLine(c,evolutionPool).every(p=>p.kind==='pokemon'&&canFitEnergy(p))&&familyRoot(c,evolutionPool)!==mainRoot)
      .sort((a,b)=>pokemonScore(b,evolutionPool)+supportValue(b)-pokemonScore(a,evolutionPool)-supportValue(a)||a.id.localeCompare(b.id));
    for(const endpoint of families){
@@ -2883,6 +2903,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      const line=familyLine(endpoint,evolutionPool);
      if(line.length>goal-pokemonCount()||!fitsComposition(line))continue;
      addLine(line,1);
+     deepen(line);
    }
    const basics=pokemonPool.filter(c=>openingBasic(c)&&canFitEnergy(c)&&cohesiveBasic(c)&&!babyEvolutionTargets(c).length&&earlyBackupAttack(c,plannedEnergy))
      .sort((a,b)=>standaloneScore(b)+supportValue(b)-standaloneScore(a)-supportValue(a)||a.id.localeCompare(b.id));

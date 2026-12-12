@@ -18,7 +18,7 @@ const testedProfiles=new Map(); // in-memory only; never sent to or stored in th
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const toCard=(ids,format)=>(ids||[]).map(id=>(format==='classic'?classicData:data).cardById(id)).filter(Boolean);
 const number=(v,fallback=0)=>Number.isFinite(Number(v))?Number(v):fallback;
-function evaluate(candidate,theme='any',format='pocket',style){
+function evaluate(candidate,theme='any',format='pocket',style,ruleset){
  const cards=toCard(candidate?.cards,format),mons=cards.filter(c=>c.kind==='pokemon'),trainers=cards.filter(c=>c.kind==='trainer');
  const plan=synergy.report(cards,candidate?.energyTypes||[],theme);
  const ctx=synergy.context(mons,candidate?.energyTypes||[],theme);
@@ -46,7 +46,19 @@ function evaluate(candidate,theme='any',format='pocket',style){
  // Competitive comparison only. Random and Pocket retain their previous
  // selection behaviour, and ordinary single-deck builds are untouched.
  const strategic=format==='classic'&&style==='competitive'&&classicBuilder?.competitivePlanProfile?classicBuilder.competitivePlanProfile(cards,candidate?.energyTypes||[]):null;
- return {score:Math.round(score)+(strategic?.score||0),themeScore,consistency,tempo,dead,orphan,plan,...(strategic?{strategic}: {})};
+ const restricted=format==='classic'&&((ruleset?.maxTrainers??30)<=15||(ruleset?.minPokemon??0)>=16)?restrictedRoster(mons):null;
+ return {score:Math.round(score)+(strategic?.score||0)+(restricted?.score||0),...(restricted?{restricted}:{}),themeScore,consistency,tempo,dead,orphan,plan,...(strategic?{strategic}: {})};
+}
+// Count evolution depth by printed name, not artwork. Reward repeatable
+// complete lines and penalise thin, unrelated families only in heavy rosters.
+function restrictedRoster(mons){
+ const counts=new Map(),parents=new Map();
+ for(const c of mons){counts.set(c.name,(counts.get(c.name)||0)+1);if(c.evolvesFrom)parents.set(c.name,c.evolvesFrom);}
+ const root=name=>{const seen=new Set();while(parents.has(name)&&counts.has(parents.get(name))&&!seen.has(name)){seen.add(name);name=parents.get(name);}return name;};
+ const groups=new Map();for(const name of counts.keys()){const k=root(name);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(name);}
+ let depth=0;for(const [name,parent] of parents){if(counts.has(parent))depth+=Math.min(counts.get(name),counts.get(parent),4)-1;}
+ const thin=[...groups.values()].filter(g=>g.length>1&&g.some(n=>counts.get(n)===1)).length;
+ return {families:groups.size,depth,thin,score:Math.min(36,depth*5)-Math.min(24,Math.max(0,groups.size-4)*4+thin*3)};
 }
 function winnerScore(state){
  if(state.winner==='player')return 1;if(state.winner==='opponent')return 0;if(state.winner==='draw')return .5;
@@ -98,7 +110,7 @@ async function playtest(format,player,opponent,seed=1,options={}){
 }
 // The existing builder generates complete, legal decks; we only compare those.
 // To preserve variety, rotate among candidates near the best tested score.
-async function optimise({build,rows,options={},format='classic',maxCandidates=5,simulate=false,onProgress=()=>{},isCancelled=()=>false,seed=1}={}){
+async function optimise({build,rows,options={},format='classic',maxCandidates=5,simulate=false,onProgress=()=>{},isCancelled=()=>false,seed=1,fixedCandidates=false}={}){
  if(typeof build!=='function')throw new TypeError('A legal deck builder is required');
  const variants=[],fingerprints=new Set(),count=clamp(Number(maxCandidates)||5,1,8);
  // Cooperative budget: check between deck builds and AI actions. A synchronous
@@ -108,9 +120,9 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  onProgress({stage:'candidates',completed:0,total:count,valid:0});
  for(let i=0;i<count;i++){
   if(isCancelled())return null;
-  if(i>0&&Date.now()>=deadline)break;
-  const variant=await build(rows,{...options,randomSeed:(seed+Math.imul(i+1,7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
-  if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style)});}}
+  if(!fixedCandidates&&i>0&&Date.now()>=deadline)break;
+  const variant=await build(rows,{...options,randomSeed:(seed+Math.imul(i+(fixedCandidates?0:1),7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
+  if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style,options.ruleset)});}}
   onProgress({stage:'candidates',completed:i+1,total:count,valid:variants.length});
   await sleep();
  }
@@ -198,10 +210,16 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  }
  if(testedProfiles.size>300)testedProfiles.delete(testedProfiles.keys().next().value);
  const best=ranked[0].ranking,near=ranked.filter(v=>v.ranking>=best-24);
- const selected=near[(seed>>>0)%near.length];
+ const selected=options.style==='competitive'&&options.ruleset&&(options.ruleset.maxTrainers??30)<=15?ranked[0]:near[(seed>>>0)%near.length];
  const budgetReached=Date.now()>=deadline;
  const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched series ${selected.playtest.wins}W/${selected.playtest.draws}D/${selected.playtest.losses}L`:` · ${completedMatches}/${totalMatches} completed matches; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
  return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,seriesStopReason,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
 }
-return {evaluate,playtest,optimise};
+// Shared entry point for normal editor, cup editor and Mystery previews.
+async function buildClassic({rows,options={},seed=options.randomSeed??1,compare=true,simulate=false,maxCandidates=4,fixedCandidates=false,isCancelled=()=>false,onProgress=()=>{},build=(r,o)=>classicBuilder.buildDeckAsync(r,o,{isCancelled})}={}){
+ if(isCancelled())return null;
+ if(!compare)return build(rows,{...options,randomSeed:seed});
+ return optimise({format:'classic',rows,options,seed,maxCandidates,simulate,fixedCandidates,isCancelled,onProgress,build});
+}
+return {evaluate,playtest,optimise,buildClassic,restrictedRoster};
 });
