@@ -234,6 +234,43 @@
   });
   return freeze({total:runs.length,championships,eliminations,abandoned,roundsWon,roundLosses,draws,interruptions,currentStreak,bestStreak,conqueredFormats:conquered.size,runs});
  }
+ // Rewards share the existing profile currency and the same save transaction as
+ // the round event. Only a new winning result following a checkpointed begin
+ // can pay; importing/migrating a completed run never retroactively pays.
+ const ROUND_REWARDS=freeze({Beginner:{coins:25,dust:5},Intermediate:{coins:40,dust:10},Advanced:{coins:60,dust:15},Expert:{coins:80,dust:20}});
+ const CHAMPION_REWARD=freeze({coins:100,dust:40}),FIRST_FORMAT_REWARD=freeze({coins:100,dust:50});
+ function rewardForResult(save,state,matchId,key=TEST_SAVE_KEY){
+  if(saveKey(key)!==OWNED_SAVE_KEY)return null;
+  const stored=save?.[key];if(stored?.tournament?.id!==state?.id)return null;
+  return Array.isArray(stored.payouts)?stored.payouts.find(r=>r?.matchId===matchId)||null:null;
+ }
+ function readPayouts(stored){
+  const payouts=stored?.payouts===undefined?[]:stored.payouts;
+  requireThat(Array.isArray(payouts),'Invalid tournament payout receipts.');
+  if(!payouts.length)return payouts;
+  const old=stored.tournament,p=replay(old,old.events),wins=p.history.filter(e=>e.kind==='result'&&e.winner==='player'),tiers=formatFor(old).tiers,seen=new Set();
+  for(const r of payouts){
+   const i=wins.findIndex(e=>e.matchId===r?.matchId),champion=i===tiers.length-1;
+   requireThat(i>=0&&!seen.has(r.matchId)&&r.tier===tiers[i]&&r.champion===champion&&typeof r.firstFormat==='boolean'&&(!r.firstFormat||champion),'Invalid tournament payout receipt.');
+   const round=ROUND_REWARDS[r.tier];
+   requireThat(r.coins===round.coins+(champion?CHAMPION_REWARD.coins:0)+(r.firstFormat?FIRST_FORMAT_REWARD.coins:0)&&r.dust===round.dust+(champion?CHAMPION_REWARD.dust:0)+(r.firstFormat?FIRST_FORMAT_REWARD.dust:0),'Invalid tournament payout amount.');
+   seen.add(r.matchId);
+  }
+  return payouts;
+ }
+ function ownedPayout(stored,state,history){
+  const previous=stored?.tournament;
+  if(!previous||previous.id!==state.id)return null;
+  const old=replay(previous,previous.events),next=replay(state,state.events);
+  requireThat(JSON.stringify(header(previous))===JSON.stringify(header(state))&&JSON.stringify(previous.player)===JSON.stringify(state.player)&&JSON.stringify(previous.opponents)===JSON.stringify(state.opponents),'Locked tournament snapshot changed.');
+  requireThat(old.history.length<=next.history.length&&old.history.every((e,i)=>JSON.stringify(e)===JSON.stringify(next.history[i])),'Stale tournament checkpoint; refusing to rewind rewards.');
+  const last=next.history.at(-1);
+  if(next.history.length!==old.history.length+1||old.status!=='in-match'||last?.kind!=='result'||last.winner!=='player'||last.matchId!==old.active)return null;
+  const tier=formatFor(state).tiers[old.wins],round=ROUND_REWARDS[tier],champion=next.status==='champion';
+  const firstFormat=champion&&!history.some(r=>r.id!==state.id&&formatFor(r).id===formatFor(state).id&&replay(r,r.events).status==='champion');
+  return {matchId:last.matchId,tier,coins:round.coins+(champion?CHAMPION_REWARD.coins:0)+(firstFormat?FIRST_FORMAT_REWARD.coins:0),dust:round.dust+(champion?CHAMPION_REWARD.dust:0)+(firstFormat?FIRST_FORMAT_REWARD.dust:0),champion,firstFormat};
+ }
+ const balance=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
  // The terminal archive and current run share a single checkpoint, so a failed
  // required write can restore the entire previous envelope, including history.
  function checkpoint(save,state,key=TEST_SAVE_KEY){
@@ -249,14 +286,24 @@
    if(prior)requireThat(JSON.stringify(prior)===JSON.stringify(record),'Conflicting archived tournament result.');
    else history=[...history,record];
   }
+  const payout=key===OWNED_SAVE_KEY?ownedPayout(stored,state,history):null;
+  const previousPayouts=key===OWNED_SAVE_KEY?readPayouts(stored):[];
+  const payouts=stored?.tournament?.id===state.id?previousPayouts:[];
+  if(payout)requireThat(!payouts.some(r=>r.matchId===payout.matchId),'Duplicate tournament payout receipt.');
   history=withRecord(history,state);
-  const raw=JSON.parse(JSON.stringify(state));save[key]={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};return save[key];
+  const raw=JSON.parse(JSON.stringify(state)),envelope={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};
+  if(key===OWNED_SAVE_KEY)envelope.payouts=JSON.parse(JSON.stringify(payout?[...payouts,payout]:payouts));
+  // Compute both values before publishing either. The UI persists one JSON payload.
+  const profile=payout?{...save.profile,coins:balance(save.profile?.coins)+payout.coins,dust:balance(save.profile?.dust)+payout.dust}:null;
+  if(profile)save.profile=profile;
+  save[key]=envelope;return envelope;
  }
  function recover(save,ownedRows,key=TEST_SAVE_KEY){
   key=saveKey(key);
   const stored=save?.[key];if(stored===undefined)return {ok:true,state:null,interrupted:false};
   try{
    const history=readHistory(stored);
+   if(key===OWNED_SAVE_KEY)readPayouts(stored);
    // Recover the locked owned snapshot even after a collection change, so a
    // player can abandon it or reacquire cards. startRound checks real ownership.
    let state=restore(stored.tournament,key===OWNED_SAVE_KEY?cpuInventory():ownedRows);const p=view(state),interrupted=p.status==='in-match';
@@ -265,5 +312,5 @@
    return {ok:true,state,interrupted,historyPending};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,rewardForResult,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
 });

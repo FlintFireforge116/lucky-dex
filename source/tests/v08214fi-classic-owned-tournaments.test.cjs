@@ -64,7 +64,7 @@ function play(b,active='player'){
 }
 
 test('real owned defeat archives in owned history only, no ordinary stats or rewards',()=>{
- const x=browser(ownedSave());preview(x);x.click('classic-cup-start');assert.equal(play(x.ticket().battle,'opponent').winner,'opponent');x.click('close-hand-reveal');assert.match(x.html(),/OWNED TOURNAMENT · NO REWARDS YET/);assert.match(x.html(),/TOURNAMENT ELIMINATED/);assert.equal(T.historySummary(x.disk(),T.OWNED_SAVE_KEY).eliminations,1);assert.equal(T.historySummary(x.disk()).total,0);assert.equal(x.disk().profile.coins,100);assert.equal(x.disk().tcgClassicBattle.stats.matches,0);
+ const x=browser(ownedSave());preview(x);x.click('classic-cup-start');assert.equal(play(x.ticket().battle,'opponent').winner,'opponent');x.click('close-hand-reveal');assert.match(x.html(),/OWNED TOURNAMENT · NO REWARD THIS ROUND/);assert.match(x.html(),/TOURNAMENT ELIMINATED/);assert.equal(T.historySummary(x.disk(),T.OWNED_SAVE_KEY).eliminations,1);assert.equal(T.historySummary(x.disk()).total,0);assert.equal(x.disk().profile.coins,100);assert.equal(x.disk().tcgClassicBattle.stats.matches,0);
 });
 test('closing Lab clears stale preview and cannot launch a Lab state as owned',()=>{
  const x=browser(ownedSave());x.click('open-sandbox');x.click('classic-cup-preset','custom-1');x.click('classic-cup-preview');x.click('classic-cup-start');x.click('home');const lab=x.ui.getTournamentState();assert.ok(lab);x.ui.close(true);assert.throws(()=>x.ui.startTournamentRound(lab),/verified owned-deck preview/);x.ui.open();assert.equal(x.ui.getTournamentState(),null);assert.equal(x.disk()[T.OWNED_SAVE_KEY],undefined);
