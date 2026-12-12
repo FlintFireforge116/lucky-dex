@@ -115,6 +115,26 @@
   try{
    const format=formatFor(input||{});
    const config={...input,schema:1,opponentType:input?.opponentType??(format.mystery?'Mystery':format.mixedTypes?'Mixed':input?.player?.energyTypes?.[0])};
+   if(config.opponentType==='random'){
+    requireThat(!format.monotype&&!format.mixedTypes&&!format.mystery,'Random opponent type is for ordinary cups only.');
+    const rules=effectiveRuleset(config);
+    const found=new Set();
+    for(const card of D.CARDS)if(card.kind==='pokemon'&&card.battleEnabled&&card.deckEligible!==false&&!R.cardIssues(card,rules).length)for(const t of card.types||[])found.add(t);
+    const pool=O.TYPES.filter(t=>found.has(t));
+    let x=config.seed>>>0;
+    for(let i=pool.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+    requireThat(pool.length,'No permitted opponent Pokémon type.');
+    // Validate entry before attempting alternative rosters. Never relax rules.
+    header({...config,ruleset:rules,opponentType:pool[0]});
+    checkDeck(input.player,rules,input.ownedRows);
+    const errors=[];
+    for(const type of pool){
+     const result=create({...config,ruleset:rules,opponentType:type},generate);
+     if(result.ok)return result;
+     errors.push(type+': '+result.errors.join(' '));
+    }
+    throw Error('No complete legal roster for any random opponent type. '+errors.join(' '));
+   }
    const h=header({...config,ruleset:effectiveRuleset(config)});
    const player=checkDeck(input.player,h.ruleset,input.ownedRows);
    const opponents=[];

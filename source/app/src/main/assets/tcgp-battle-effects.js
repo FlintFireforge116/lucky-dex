@@ -1628,7 +1628,17 @@
       case 'sabrina':{if(ctx.resolvingChoice){if(e.stage==='source'){const p=selected(s);if(p)request({kind:'pokemon',side:'self',includeActive:true,filter:{nameContains:"Sabrina's"},excludeUids:[p.uid]},{stage:'target',sourceUid:p.uid});}else{const p=all(s).find(p=>p.uid===e.sourceUid),to=selected(s);if(p&&to&&p!==to){for(const [type,n] of Object.entries(p.energy||{})){addEnergy(to,type,Number(n||0));p.energy[type]=0;}to.specialEnergy=[...(to.specialEnergy||[]),...(p.specialEnergy||[])];p.specialEnergy=[];}}}else chooseTarget(s,{nameContains:"Sabrina's"},'source');break;}
       case 'giovanniLastResort':{if(ctx.resolvingChoice){const p=selected(s);if(p&&card(p)?.name?.startsWith("Giovanni's")){p.damage=0;s.discard.push(...s.hand.splice(0));}}else chooseTarget(s,{nameContains:"Giovanni's"},'heal');break;}
       case 'masterBall':applyEffect({type:'selectTopToHand',count:7,filter:{kind:'pokemon'}},ctx);break;
-      case 'fervor':{const top=s.deck.splice(0,Math.min(3,s.deck.length));let found=0;for(const r of top){if(card(r)?.basicEnergy&&card(r).subtype==='Fire'){s.hand.push(r);found++;}else s.discard.push(r);}if(!found){const n=neoEnergyToHand(ctx,s,'Fire',1,'gym2-128');log({energyType:'Fire',amount:n,adaptation:'Energy Supply'});}break;}
+      case 'fervor':{
+        if(ctx.state.format==='classic'){
+          // Exactly three flips replace three reveals; no second hybrid search flip.
+          const results=Array.from({length:3},()=>coin(ctx)),heads=results.filter(Boolean).length;
+          ctx.state.log.push({type:'coin',side:ctx.side,reason:'challenge:fervor',heads,results});
+          const gained=neoEnergyToHand({...ctx,basicEnergyDeckSearch:false},s,'Fire',heads,'gym2-128');
+          const discarded=mill(ctx,s,0,3-heads).length;
+          log({energyType:'Fire',amount:gained,discarded,adaptation:'Energy Supply',heads,tails:3-heads});
+          break;
+        }
+        const top=s.deck.splice(0,Math.min(3,s.deck.length));let found=0;for(const r of top){if(card(r)?.basicEnergy&&card(r).subtype==='Fire'){s.hand.push(r);found++;}else s.discard.push(r);}if(!found){const n=neoEnergyToHand(ctx,s,'Fire',1,'gym2-128');log({energyType:'Fire',amount:n,adaptation:'Energy Supply'});}break;}
       case 'blainesQuiz2':case 'blainesQuiz3':{
         if(!e.stage){if(!s.hand.some(ref=>name==='blainesQuiz2'||(card(ref)?.kind==='pokemon'&&(card(ref)?.attacks||[]).length)))break;request({kind:'handCard',side:'self',filter:name==='blainesQuiz3'?{kind:'pokemon'}:null},{stage:'reveal'});break;}
         if(e.stage==='reveal'){

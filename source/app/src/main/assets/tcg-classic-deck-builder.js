@@ -804,7 +804,7 @@ function selectionReport(result,options={}){
      else {
        const machine=synergy.legacyMachinePlan(c,ctx);
        if(machine?.possible)reason(c.id,'technical-machine','Compatible holder and '+(machine.direct?'direct':'potential Special')+' Energy route for '+(c.attacks||[]).map(a=>a.name).join(' / ')+'. Attack readiness is not guaranteed.',machine.recipientIds);
-       if(m.trainerTargetRequirement?.fervor)reason(c.id,'energy-supply','Fire Energy from the physical deck or Classic Energy supply; discards other revealed cards.');
+       if(m.trainerTargetRequirement?.fervor)reason(c.id,'energy-supply','Three coin flips: gain Fire Energy from the Classic Energy supply for heads; discard a top-deck card for tails.');
        if(m.roles.length)reason(c.id,'trainer-role','Recognised Trainer roles: '+m.roles.join(', ')+'. Potential support, not an activation guarantee.');
      }
    }
