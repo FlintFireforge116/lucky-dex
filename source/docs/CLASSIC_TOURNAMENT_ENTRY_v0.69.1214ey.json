@@ -1,0 +1,131 @@
+[
+  {
+    "fixture": 0,
+    "scope": "base1",
+    "type": "Grass",
+    "restrictionCount": 2,
+    "opponents": [
+      {
+        "difficulty": "Beginner",
+        "cards": 30,
+        "energyTypes": [
+          "Grass"
+        ]
+      },
+      {
+        "difficulty": "Intermediate",
+        "cards": 30,
+        "energyTypes": [
+          "Grass"
+        ]
+      },
+      {
+        "difficulty": "Advanced",
+        "cards": 30,
+        "energyTypes": [
+          "Grass"
+        ]
+      },
+      {
+        "difficulty": "Expert",
+        "cards": 30,
+        "energyTypes": [
+          "Grass"
+        ]
+      }
+    ],
+    "simulatedLifecycle": {
+      "status": "champion",
+      "wins": 4,
+      "round": null,
+      "difficulty": null,
+      "activeMatchId": null
+    }
+  },
+  {
+    "fixture": 4,
+    "scope": "base1",
+    "type": "Water",
+    "restrictionCount": 3,
+    "opponents": [
+      {
+        "difficulty": "Beginner",
+        "cards": 30,
+        "energyTypes": [
+          "Water"
+        ]
+      },
+      {
+        "difficulty": "Intermediate",
+        "cards": 30,
+        "energyTypes": [
+          "Water"
+        ]
+      },
+      {
+        "difficulty": "Advanced",
+        "cards": 30,
+        "energyTypes": [
+          "Water"
+        ]
+      },
+      {
+        "difficulty": "Expert",
+        "cards": 30,
+        "energyTypes": [
+          "Water"
+        ]
+      }
+    ],
+    "simulatedLifecycle": {
+      "status": "champion",
+      "wins": 4,
+      "round": null,
+      "difficulty": null,
+      "activeMatchId": null
+    }
+  },
+  {
+    "fixture": 8,
+    "scope": "sv1",
+    "type": "Psychic",
+    "restrictionCount": 4,
+    "opponents": [
+      {
+        "difficulty": "Beginner",
+        "cards": 30,
+        "energyTypes": [
+          "Psychic"
+        ]
+      },
+      {
+        "difficulty": "Intermediate",
+        "cards": 30,
+        "energyTypes": [
+          "Psychic"
+        ]
+      },
+      {
+        "difficulty": "Advanced",
+        "cards": 30,
+        "energyTypes": [
+          "Psychic"
+        ]
+      },
+      {
+        "difficulty": "Expert",
+        "cards": 30,
+        "energyTypes": [
+          "Psychic"
+        ]
+      }
+    ],
+    "simulatedLifecycle": {
+      "status": "champion",
+      "wins": 4,
+      "round": null,
+      "difficulty": null,
+      "activeMatchId": null
+    }
+  }
+]
