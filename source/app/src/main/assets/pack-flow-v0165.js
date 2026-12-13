@@ -353,43 +353,56 @@ function ensurePackBrowserState(){
   return state.ui;
 }
 function packMetricKey(set,source){return `${source}:${String(set?.id||set?.name||'')}`;}
-function packSetMetrics(set,source){
+// A render-local index: never reuse across collection mutations. Preserve the
+// old ID-or-name match (including aliases), unique-card counts and first-row
+// fallback totals without walking the full collection for every expansion.
+function packCollectionIndex(source){
+  const byId=new Map(),byName=new Map();let position=0;
+  const add=(map,key,entry)=>{if(!key)return;let rows=map.get(key);if(!rows)map.set(key,rows=[]);rows.push(entry);};
+  for(const card of Object.values(state.cards||{})){
+    if(!card||(card.source||'tcg')!==source)continue;
+    const entry={position:position++,identity:String(card.id||`${card.name}|${card.localId||''}`),total:card.setTotal};
+    add(byId,String(card.setId||card.set?.id||''),entry);
+    add(byName,String(card.setName||card.set?.name||'').toLowerCase(),entry);
+  }
+  return {byId,byName};
+}
+function packSetMetrics(set,source,index=null){
   ensurePackBrowserState();
-  const setId=String(set?.id||''),setName=String(set?.name||'').toLowerCase();
-  const ownedRows=Object.values(state.cards||{}).filter(card=>{
-    if((card?.source||'tcg')!==source)return false;
-    if(setId&&String(card?.setId||card?.set?.id||'')===setId)return true;
-    return !!setName&&String(card?.setName||card?.set?.name||'').toLowerCase()===setName;
-  });
-  const owned=new Set(ownedRows.map(card=>String(card.id||`${card.name}|${card.localId||''}`))).size;
-  const reported=Number(set?.cardCount?.total||set?.setTotal||ownedRows[0]?.setTotal||0);
+  const setId=String(set?.id||''),setName=String(set?.name||'').toLowerCase(),lookup=index||packCollectionIndex(source);
+  const idRows=lookup.byId.get(setId)||[],nameRows=lookup.byName.get(setName)||[];
+  const ids=new Set();for(const row of idRows)ids.add(row.identity);for(const row of nameRows)ids.add(row.identity);
+  const first=!idRows.length?nameRows[0]:!nameRows.length?idRows[0]:idRows[0].position<nameRows[0].position?idRows[0]:nameRows[0];
+  const owned=ids.size,reported=Number(set?.cardCount?.total||set?.setTotal||first?.total||0);
   const total=Number.isFinite(reported)&&reported>0?reported:0;
   const stored=state.ui.packMetrics[packMetricKey(set,source)]||{};
   return {owned,total,completion:total?owned/total:0,packsOpened:Math.max(0,Number(stored.packsOpened||0)),lastOpened:Number.isFinite(Number(stored.lastOpened))?Number(stored.lastOpened):null};
 }
-function packBrowserRows(source,query='',sortKey,sortDir){
+function packBrowserRows(source,query='',sortKey,sortDir,index=null){
   ensurePackBrowserState();
   const key=sortKey||state.ui.packBrowser.sortKey,dir=sortDir||state.ui.packBrowser.sortDir;
   const q=String(query||'').trim().toLowerCase();
   const rows=[...(setCache[source]||[])].filter(set=>!q||String(set?.name||'').toLowerCase().includes(q)||String(set?.id||'').toLowerCase().includes(q));
+  // Only completion needs owned-card data; the other sort keys are metadata.
+  const lookup=key==='completion'?(index||packCollectionIndex(source)):null;
   const primary=set=>{
-    const m=packSetMetrics(set,source);
     if(key==='name')return String(set?.name||set?.id||'').toLowerCase();
     if(key==='setSize')return Number(set?.cardCount?.total||set?.setTotal||0)||0;
-    if(key==='completion')return m.completion;
-    if(key==='packsOpened')return m.packsOpened;
-    if(key==='recentlyOpened')return m.lastOpened||0;
+    if(key==='completion')return packSetMetrics(set,source,lookup).completion;
+    const stored=state.ui.packMetrics[packMetricKey(set,source)]||{};
+    if(key==='packsOpened')return Math.max(0,Number(stored.packsOpened||0));
+    if(key==='recentlyOpened')return Number.isFinite(Number(stored.lastOpened))?Number(stored.lastOpened)||0:0;
     return packReleaseDateValueV0242(set);
   };
+  const values=new Map(rows.map(set=>[set,key==='releaseDate'?packReleaseSortKeyV0243(set):primary(set)]));
   const mul=dir==='asc'?1:-1;
   return rows.sort((a,b)=>{
+    const av=values.get(a),bv=values.get(b);
     if(key==='releaseDate'){
-      const ak=packReleaseSortKeyV0243(a),bk=packReleaseSortKeyV0243(b);
-      const byDate=ak.date-bk.date;if(byDate)return byDate*mul;
-      const byCatalog=ak.order-bk.order;if(byCatalog)return byCatalog*mul;
+      const byDate=av.date-bv.date;if(byDate)return byDate*mul;
+      const byCatalog=av.order-bv.order;if(byCatalog)return byCatalog*mul;
     }else{
-      const av=primary(a),bv=primary(b);let cmp=0;
-      if(typeof av==='string'||typeof bv==='string')cmp=String(av).localeCompare(String(bv));else cmp=Number(av)-Number(bv);
+      let cmp=0;if(typeof av==='string'||typeof bv==='string')cmp=String(av).localeCompare(String(bv));else cmp=Number(av)-Number(bv);
       if(cmp)return cmp*mul;
     }
     const byName=String(a?.name||'').localeCompare(String(b?.name||''));if(byName)return byName;
@@ -414,13 +427,16 @@ function renderPackSetBrowser(source=document.getElementById('cardSource')?.valu
   const search=document.getElementById('packSetSearch'),sort=document.getElementById('packSortKey'),dir=document.getElementById('packSortDir');
   if(sort)sort.value=state.ui.packBrowser.sortKey;
   if(dir){const asc=state.ui.packBrowser.sortDir==='asc';dir.textContent=asc?'↑':'↓';dir.setAttribute('aria-label',asc?'Sort ascending':'Sort descending');dir.setAttribute('aria-pressed',asc?'true':'false');}
-  const rows=packBrowserRows(source,search?.value||'',state.ui.packBrowser.sortKey,state.ui.packBrowser.sortDir),selected=select.value;
-  const selectedSet=(setCache[source]||[]).find(set=>String(set.id)===String(selected))||rows[0]||null;
+  const panel=document.getElementById('packSetAccordionPanel'),selected=select.value,expanded=!panel?.hidden;
+  const index=expanded?packCollectionIndex(source):null;
+  const rows=expanded?packBrowserRows(source,search?.value||'',state.ui.packBrowser.sortKey,state.ui.packBrowser.sortDir,index):[];
+  const selectedSet=(setCache[source]||[]).find(set=>String(set.id)===String(selected))||rows[0]||(!expanded?(setCache[source]||[])[0]:null)||null;
   const selectedName=document.getElementById('packSelectedSetName'),selectedMeta=document.getElementById('packSelectedSetMeta');
   if(selectedName)selectedName.textContent=selectedSet?.name||selectedSet?.id||'Choose a set';
   if(selectedMeta)selectedMeta.textContent=packReleaseDateLabelV0243(selectedSet);
+  if(!expanded){if(browser.innerHTML)browser.innerHTML='';return;}
   browser.innerHTML=rows.length?rows.map(set=>{
-    const m=packSetMetrics(set,source),releaseLabel=packReleaseDateLabelV0243(set);
+    const m=packSetMetrics(set,source,index),releaseLabel=packReleaseDateLabelV0243(set);
     const meta=[releaseLabel,m.total?`${m.owned}/${m.total} owned`:m.owned?`${m.owned} owned`:''].filter(Boolean).join(' · ');
     return `<button type="button" class="pack-set-row ${set.id===selected?'selected':''}" data-pack-set-id="${escapeHtml(set.id)}" role="option" aria-selected="${set.id===selected?'true':'false'}"><span><b>${escapeHtml(set.name||set.id)}</b><small>${escapeHtml(meta||'Set')}</small></span><i>›</i></button>`;
   }).join(''):'<div class="pack-set-empty">No sets match your search.</div>';
@@ -437,7 +453,7 @@ function installPackBrowserControls(){
   if(search)search.addEventListener('input',()=>renderPackSetBrowser());
   if(sort)sort.addEventListener('change',()=>{ensurePackBrowserState();state.ui.packBrowser.sortKey=sort.value;if(sort.value==='releaseDate')state.ui.packBrowser.sortDir='desc';try{save();}catch(_){}renderPackSetBrowser();});
   if(dir)dir.addEventListener('click',()=>{ensurePackBrowserState();state.ui.packBrowser.sortDir=state.ui.packBrowser.sortDir==='asc'?'desc':'asc';try{save();}catch(_){}renderPackSetBrowser();});
-  if(toggle&&panel)toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',panel.hidden?'false':'true');toggle.closest?.('.pack-set-accordion')?.classList?.toggle('open',!panel.hidden);toggle.closest?.('.pack-selector-card')?.classList?.toggle('set-picker-open',!panel.hidden);});
+  if(toggle&&panel)toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',panel.hidden?'false':'true');toggle.closest?.('.pack-set-accordion')?.classList?.toggle('open',!panel.hidden);toggle.closest?.('.pack-selector-card')?.classList?.toggle('set-picker-open',!panel.hidden);renderPackSetBrowser();});
 }
 
 function promoDustPrice(card){
