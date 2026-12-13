@@ -264,3 +264,6 @@ body.arcade-mode [data-page="arcade"].active{height:100%;position:relative;overf
 
 /* 1214gx: compact launch choice, independent of reward-ball pickups. */
 .ball-drop-actions .ball-drop-type-label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;font-size:11px;color:#d1ddf0}.ball-drop-type-label select{width:100%;min-width:0;max-width:100%;min-height:40px;border:1px solid #536b89;border-radius:8px;padding:5px 6px;background:#18283c;color:#fff;font-size:12px}.ball-drop-type-label select:disabled{opacity:.6}.ball-drop-actions #ballDropBtn{flex:0 0 auto;width:auto;align-self:end;min-height:40px}
+
+/* Ball Drop flight controls: fixed layout avoids shifting during a live drop. */
+#ballDropGame .ball-drop-flight-controls{align-items:center;width:100%;max-width:460px;margin-inline:auto;gap:6px}#ballDropGame .ball-drop-flight-controls button{flex:0 0 46px;min-height:44px;width:46px;padding:4px;font-size:19px;border-radius:8px}#ballDropGame .ball-drop-flight-controls button:disabled{opacity:.4}#ballDropGame .ball-drop-charge-control{flex:1;min-width:0;display:grid;gap:1px;text-align:center;font-size:11px;color:#d1ddf0}#ballDropCharge{width:100%;min-width:0;margin:0;min-height:24px;accent-color:#edcd64;touch-action:pan-y}#ballDropNudgeStatus{font-size:10px;color:#d1ddf0;line-height:1.2}
