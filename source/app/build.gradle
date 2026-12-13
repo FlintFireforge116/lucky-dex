@@ -2466,6 +2466,20 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
     dependsOn tasks.named('auditSWSHPromosStage1ForApk')
 }
 
+// File-origin WebView worker: generate from the audited, fully materialized
+// catalogue. Keep the duplicate bundle out of the checked-in source assets.
+def tacticalWorkerAssets = file("$buildDir/generated/tacticalWorkerAssets")
+android.sourceSets.main.assets.srcDir(tacticalWorkerAssets)
+tasks.register('bundleLocalTacticalWorkerForApk', Exec) {
+    dependsOn tasks.named('auditClassicTacticsForApk')
+    workingDir rootProject.projectDir
+    commandLine 'node', 'scripts/build-tactical-worker.cjs', new File(tacticalWorkerAssets, 'tcgp-battle-planning-local.js').absolutePath
+    // Always rebuild after catalogue generators; no stale bundle can survive.
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('bundleLocalTacticalWorkerForApk')
+}
+
 // Phase 2 planning and live observation bridge (tactical policy unchanged).
 tasks.register('auditCPUPlanningFoundationForApk', Exec) {
     // Catalogue-wide tests must not see the source-only placeholder modules.
@@ -2477,6 +2491,7 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'node',
             '--test',
             '--test-concurrency=2',
+            'tests/v08214gm-local-tactical-worker.test.cjs',
             'tests/v08214gl-pack-menu-latency.test.cjs',
             'tests/v08214gk-native-webview-performance.test.cjs',
             'tests/v08214gj-profile-save-performance.test.cjs',

@@ -3264,18 +3264,53 @@
     });
     globalThis.postMessage({kind:'lucky-tactical-ready'});
   }
-  function createWorkerSearch(makeWorker=()=>new Worker('tcgp-battle-planning-worker.js')){
-    let worker=null,closed=false,ready=false,pending=null,serial=0;
+  // Android's existing file:// save origin must not change. Fetch the APK's
+  // generated, self-contained worker as a Blob asynchronously, then run it in
+  // a real dedicated worker. No native bridge, eval, network or live state.
+  function createPackagedWorker(env=globalThis){
+    let xhr=null,worker=null,url=null,closed=false;
+    const adapter={onmessage:null,onerror:null,onmessageerror:null,
+      postMessage(message){if(!worker||closed)throw Error('Worker not ready');worker.postMessage(message);},
+      terminate(){if(closed)return;closed=true;const request=xhr;xhr=null;try{request?.abort();}catch(_){}try{worker?.terminate();}catch(_){}worker=null;release();}};
+    function release(){if(url!==null){try{env.URL.revokeObjectURL(url);}catch(_){}url=null;}}
+    function error(reason){if(closed)return;adapter.terminate();adapter.onerror?.({luckyWorkerReason:reason});}
+    // Defer setup so callers have installed the adapter callbacks even when
+    // XHR/Blob/Worker construction throws synchronously.
+    Promise.resolve().then(()=>{
+      if(closed)return;
+      try{
+        xhr=new env.XMLHttpRequest();xhr.open('GET','tcgp-battle-planning-local.js',true);xhr.responseType='blob';
+        xhr.onerror=()=>error('worker-local-load');xhr.onabort=()=>error('worker-local-load');
+        xhr.onload=()=>{
+          if(closed)return;const request=xhr;xhr=null;
+          if(!request||!(request.status===0||request.status===200)||!request.response?.size){error('worker-local-load');return;}
+          try{
+            url=env.URL.createObjectURL(new env.Blob([request.response],{type:'text/javascript'}));
+            worker=new env.Worker(url);
+          }catch(_){error('worker-create');return;}
+          let started=false;
+          worker.onmessage=event=>{if(closed)return;if(event.data?.kind==='lucky-tactical-ready'){started=true;release();}adapter.onmessage?.(event);};
+          worker.onerror=()=>error(started?'worker-runtime-error':'worker-startup-error');
+          worker.onmessageerror=()=>{if(!closed)adapter.onmessageerror?.();};
+        };xhr.send();
+      }catch(_){error('worker-local-load');}
+    });
+    return adapter;
+  }
+  function createWorkerSearch(makeWorker){
+    const production=makeWorker===undefined;
+    if(production)makeWorker=()=>globalThis.location?.protocol==='file:'?createPackagedWorker():new Worker('tcgp-battle-planning-worker.js');
+    let worker=null,closed=false,closedReason='worker-unavailable',ready=false,pending=null,serial=0;
     const failure=reason=>({reason,expanded:0});
     function finish(result){if(!pending)return;const p=pending;pending=null;clearTimeout(p.timer);p.resolve(result);}
-    function close(reason='worker-cancelled'){closed=true;ready=false;const w=worker;worker=null;try{w?.terminate();}catch(_){}finish(failure(reason));}
-    function send(){if(!ready||!pending)return;clearTimeout(pending.timer);pending.timer=setTimeout(()=>close('worker-timeout'),Math.max(1000,(pending.task.config.maxMs||5000)+1500));try{worker.postMessage({kind:'lucky-tactical-search',id:pending.id,task:pending.task});}catch(_){close('worker-unavailable');}}
+    function close(reason='worker-cancelled'){if(closed)return;closed=true;closedReason=production?reason:'worker-unavailable';ready=false;const w=worker;worker=null;try{w?.terminate();}catch(_){}finish(failure(reason));}
+    function send(){if(!ready||!pending)return;clearTimeout(pending.timer);pending.timer=setTimeout(()=>close('worker-timeout'),Math.max(1000,(pending.task.config.maxMs||5000)+1500));try{worker.postMessage({kind:'lucky-tactical-search',id:pending.id,task:pending.task});}catch(_){close(production?'worker-post-error':'worker-unavailable');}}
     try{
       worker=makeWorker();
       worker.onmessage=event=>{const m=event.data;if(closed)return;if(m?.kind==='lucky-tactical-ready'){if(!ready){ready=true;send();}return;}if(m?.kind==='lucky-tactical-result'&&pending&&m.id===pending.id)finish(m.result||failure('worker-error'));};
-      worker.onerror=()=>close('worker-unavailable');worker.onmessageerror=()=>close('worker-error');
-    }catch(_){close('worker-unavailable');}
-    function search(task){if(closed)return Promise.resolve(failure('worker-unavailable'));if(pending)return Promise.resolve(failure('worker-busy'));
+      worker.onerror=event=>close(production?(['worker-local-load','worker-create','worker-startup-error','worker-runtime-error'].includes(event?.luckyWorkerReason)?event.luckyWorkerReason:(ready?'worker-runtime-error':'worker-startup-error')):'worker-unavailable');worker.onmessageerror=()=>close('worker-error');
+    }catch(_){close(production?'worker-create':'worker-unavailable');}
+    function search(task){if(closed)return Promise.resolve(failure(closedReason));if(pending)return Promise.resolve(failure('worker-busy'));
       // Enforce the observation boundary *before* structured cloning. Even an
       // accidental caller passing a live state or a forged clone cannot send it.
       let payload;
