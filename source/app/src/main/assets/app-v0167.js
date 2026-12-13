@@ -2029,11 +2029,12 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
+window.__LUCKYDEX_PATCH='gn';
 window.addEventListener('error',event=>{
-  try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD,message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
+  try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });
 window.addEventListener('unhandledrejection',event=>{
-  try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD,message:String(event?.reason?.stack||event?.reason||'Unhandled rejection'),at:Date.now()}));}catch(_){ }
+  try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.reason?.stack||event?.reason||'Unhandled rejection'),at:Date.now()}));}catch(_){ }
 });
 // Adventure's one controller uses explicit shared services and owns its saves.
 window.LuckyDexAdventureBridge={

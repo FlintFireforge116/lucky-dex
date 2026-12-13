@@ -2491,6 +2491,7 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'node',
             '--test',
             '--test-concurrency=2',
+            'tests/v08214gn-classic-live-difficulty.test.cjs',
             'tests/v08214gm-local-tactical-worker.test.cjs',
             'tests/v08214gl-pack-menu-latency.test.cjs',
             'tests/v08214gk-native-webview-performance.test.cjs',

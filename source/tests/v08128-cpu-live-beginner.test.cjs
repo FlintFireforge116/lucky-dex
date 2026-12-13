@@ -13,7 +13,7 @@ test('foreign or thrown experimental action falls back to legacy legal action',(
 test('higher difficulties and shared loop recovery never invoke experimental policy',()=>{let calls=0;const policy=(s,m)=>{calls++;return m.find(a=>a.type==='attach');};for(const difficulty of ['Intermediate','Advanced','Expert'])ai.chooseAction(fresh(),'opponent',difficulty,0,policy);assert.equal(calls,0);const s=fresh();for(let i=0;i<3;i++)ai.chooseAction(s,'opponent','Beginner',i,policy);assert.equal(calls,2);});
 test('bounded attempts, fresh observations after actions and no cross-battle reuse',()=>{const s=fresh(),h=session(),menu=legal(s);h.choose(s,menu,0);h.choose(s,menu,0);assert.equal(h.summary().attempted,1);for(let i=1;i<6;i++)h.choose(s,menu,i);assert.equal(h.summary().attempted,4);assert.ok(h.summary().expanded<=256);assert.equal(h.choose(fresh(),menu,7),null);s.turnNumber++;h.choose(s,menu,0);assert.equal(h.summary().attempted,5);});
 test('hidden identities and real RNG cannot affect live recommendation',()=>{const a=fresh(),b=fresh(),ha=session(),hb=session(),ma=legal(a),mb=legal(b),trap=x=>new Proxy(x,{get(t,k){if(k==='uid'||k==='cardId')throw Error('private');return Reflect.get(t,k);}});for(const q of Object.values(b.sides)){q.deck=q.deck.reverse().map(trap);q.prizes=q.prizes.reverse().map(trap);}b.sides.player.hand=b.sides.player.hand.reverse().map(trap);Object.defineProperty(b,'rngState',{get(){throw Error('rng');}});assert.deepEqual(ha.choose(a,ma,0),hb.choose(b,mb,0));assert.equal(ha.summary().selected,1);assert.equal(hb.summary().selected,1);});
-test('UI opt-in is confined to Classic Test Lab and mutually exclusive with shadow mode',()=>{
+test('UI overrides are confined to Classic Test Lab and mutually exclusive with shadow mode',()=>{
  const ui=fs.readFileSync(require.resolve(A+'tcgp-battle-ui'),'utf8'),U=require(A+'tcgp-battle-ui')._test;
  assert.match(ui,/let plannerTier=null,plannerSession=null/);
  for(const tier of ['Beginner','Intermediate','Advanced','Expert'])for(const profile of ['standard','calibrated']){
@@ -21,7 +21,7 @@ test('UI opt-in is confined to Classic Test Lab and mutually exclusive with shad
   assert.equal(U.selectedTacticalProfile(true,tier,profile),profile);
  }
  for(const tier of [null,'Off','invalid'])for(const profile of ['standard','calibrated'])assert.equal(U.selectedTacticalProfile(true,tier,profile),null);
- assert.match(ui,/const matchProfile=selectedTacticalProfile\(sandboxMode,plannerTier,plannerProfile\);\s*if\(matchProfile\)try\{plannerSession=matchProfile==='calibrated'\?/);
+ assert.match(ui,/const matchPolicy=classicMatchPolicy\(preferences.difficulty,sandboxMode,plannerTier,plannerProfile,shadowEnabled\);/);assert.match(ui,/initializeClassicPlanner\(root\?\.LuckyDexTCGPBattlePlanning,opponentCards,matchPolicy\)/);
  // Tournament tickets require guarded Classic entry; owned play additionally requires a verified preview or current saved state.
  // The ordinary preview must still require both sandboxMode and currentClassic.
  assert.match(ui,/function startTournamentRound\(state\)\{\s*if\(battleFormat!=='classic'\|\|!\['home','result'\]\.includes\(screen\)\)throw Error/);
@@ -29,14 +29,14 @@ test('UI opt-in is confined to Classic Test Lab and mutually exclusive with shad
  assert.match(ui,/const resuming=tournaments\.view\(state\)\.status==='in-match'/);
  assert.match(ui,/const ticket=resuming\?tournamentBridge\.resume\(state,classicOwnedRows\(\),saved,[^]*?\):tournamentBridge\.begin\(state,classicOwnedRows\(\)\);[^]*?tournamentTicket=ticket;tournamentState=ticket\.state;currentBattle=ticket\.battle;/);
  assert.match(ui,/function leaveTournamentBattle\(\)\{[^]*?if\(!persistTournamentProgress\(tournamentState,false,tournamentBridge\.journal\(tournamentTicket\)\)\)return false;\s*tournamentBridge\.pause\(tournamentState,tournamentTicket,currentBattle\);[^]*?tournamentTicket=null;return true;\s*\}/);
- assert.match(ui,/shadowSession=null;plannerSession=null;\s*try\{if\(!resuming\)root\.LuckyDexTCGPBattlePlanning\?\.trackBattle\(currentBattle,'opponent'\);plannerSession=/);
- assert.match(ui,/const previewTier=tournamentTicket\?\.match\.difficulty\|\|\(sandboxMode&&currentClassic\?plannerTier:null\);/);
- assert.match(ui,/const experimental=previewTier&&plannerSession;/);
- assert.match(ui,/const tacticalTier=previewTier\|\|\(currentBattle\.format==='classic'\?classicOpponents\.TACTICAL_LEVEL:/);
- assert.match(ui,/experimental\?plannerSession.choose:undefined/);
+ assert.match(ui,/shadowSession=null;plannerSession=null;\s*try\{if\(!resuming\)root\.LuckyDexTCGPBattlePlanning\?\.trackBattle\(currentBattle,'opponent'\);/);assert.match(ui,/initializeClassicPlanner\(root.LuckyDexTCGPBattlePlanning,opponentCards,\{tier,profile:'calibrated'\}\)/);
+ assert.match(ui,/const tacticalTier=currentBattle.format==='classic'\?classicLiveTier\(currentBattle\):/);
+ assert.match(ui,/const experimental=currentBattle.format==='classic'&&plannerSession;/);
+ assert.match(ui,/tacticalDifficulty:matchPolicy.tier,tacticalProfile:matchPolicy.profile/);
+ assert.match(ui,/experimental&&!plannerSession.chooseAsync\?plannerSession.choose:undefined/);
  assert.match(ui,/classic-planner-tier'&&sandboxMode&&battleFormat==='classic'&&screen==='home'/);
  assert.match(ui,/classic-shadow-toggle'&&sandboxMode&&battleFormat==='classic'&&screen==='home'/);
- assert.match(ui,/if\(plannerTier\)shadowEnabled=false/);
+ assert.match(ui,/plannerTier=btn.dataset.id===\x27Auto\x27\?null:btn.dataset.id;shadowEnabled=false/);
  assert.match(ui,/if\(shadowEnabled\)plannerTier=null/);
  assert.match(ui,/if\(plannerSession\)\{shadowSession=null;/);
  assert.equal((ui.match(/sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null/g)||[]).length,2);
