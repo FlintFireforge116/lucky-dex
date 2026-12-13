@@ -715,7 +715,7 @@
   function pocketOpponentPickerHtml(){const cfg=pocketOpponentConfig();const themes=decks.THEMES.map(r=>`<button type="button" class="tcgp-battle-action ${cfg.theme===r.id?'':'secondary'}" data-tcgp-action="pocket-opponent-theme" data-id="${r.id}" aria-pressed="${cfg.theme===r.id}">${esc(r.label)}</button>`).join('');const choices=decks.FOCUS_RARITIES.map(r=>`<button type="button" class="tcgp-battle-action ${cfg.rarityFocus===r.rank?'':'secondary'}" data-tcgp-action="pocket-opponent-rarity" data-id="${r.rank}" aria-pressed="${cfg.rarityFocus===r.rank}">${esc(r.label)}</button>`).join('');return `<details class="tcgp-battle-panel tcgp-pocket-opponent-filters" open><summary>CPU deck filters · rarity, strategy and Pokémon</summary><details class="tcgp-hub-fold"><summary>How filters work</summary><p>Choose the Pokémon rarity for <b>Random Battle</b> opponents. Official named Solo decks are unchanged. Evolution prerequisites and Trainers may be lower rarity. Generated Beginner decks use single-point Pokémon and prefer Basics; Intermediate permits ordinary ex but not Mega ex. Advanced and Expert use the full eligible pool. Unfiltered normal Random Battle retains official recipes. All Random Battle tiers use the same Expert tactical AI; tier restrictions affect deck construction, not CPU intelligence.</p></details><div class="tcgp-battle-actions-row">${themes}</div><div class="tcgp-battle-actions-row">${choices}<button type="button" class="tcgp-battle-action ${cfg.basicOnly?'':'secondary'}" data-tcgp-action="pocket-opponent-basic" aria-pressed="${cfg.basicOnly}">Basic Pokémon only</button></div></details>`;}
   function renderHome(skipGuard){
     if((screen==='builder'||screen==='classic-builder')&&skipGuard!==true)return requestLeave(()=>renderHome(true));
-    leaveTournamentBattle();
+    if(!leaveTournamentBattle())return false;
     clearBattleEvent();finishBattlePresentation(false);
     cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;
     setBattleLive(false);battleOverlay=null;battleInspect=null;battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;setScreen('home');
@@ -1746,17 +1746,34 @@
   }
   // Checkpoint the current mode’s cup in the ordinary save payload, independently
   // of the Test Lab deck library. A failed start checkpoint must not launch.
-  function persistTournamentProgress(state,required=false){
+  function persistTournamentProgress(state,required=false,resume){
     const save=root?.state,key=tournamentSaveKey(),previous=save?.[key],previousProfile=save?.profile;
     try{
-      tournaments.checkpoint(save,state,key);
+      tournaments.checkpoint(save,state,key,resume);
       if(typeof root?.save!=='function'||root.save()===false)throw Error('Tournament save could not be written.');
+      if(tournaments.view(state).status!=='in-match')try{root.localStorage?.removeItem(tournamentBridge.storageKey(key));}catch(_){}
       tournamentSavePending=false;return true;
     }catch(error){
       if(required&&save){if(previous===undefined)delete save[key];else save[key]=previous;if(previousProfile===undefined)delete save.profile;else save.profile=previousProfile;}
       if(required)throw error;
       tournamentSavePending=true;toast('Tournament progress not saved. Keep LuckyDex open and retry saving.');return false;
     }
+  }
+  function saveBattleAction(){
+    if(!tournamentTicket||tournamentState!==tournamentTicket.state)return true;
+    const key=tournamentSaveKey(),payload=tournamentBridge.serializeJournal(tournamentTicket);
+    root.state[key].resume=JSON.parse(payload);
+    try{if(!root.localStorage)throw Error('Local storage unavailable');root.localStorage.setItem(tournamentBridge.storageKey(key),payload);tournamentSavePending=false;return true;}
+    catch(_){try{if(root.save()!==false){tournamentSavePending=false;return true;}}catch(_){}tournamentSavePending=true;toast('Battle autosave failed. Keep LuckyDex open and retry saving.');return false;}
+  }
+  function readBattleJournal(){
+    const key=tournamentSaveKey(),base=root.state[key]?.resume;
+    if(!base)throw Error('Missing battle checkpoint.');
+    let extra;try{const raw=root.localStorage?.getItem(tournamentBridge.storageKey(key));if(raw)extra=JSON.parse(raw);}catch(error){throw Error('Battle autosave cannot be read: '+error.message);}
+    return tournamentBridge.latestJournal(base,extra);
+  }
+  function applyLiveBattleAction(side,action){
+    if(tournamentTicket&&tournamentState===tournamentTicket.state)tournamentBridge.apply(tournamentTicket,side,action);else core.applyAction(currentBattle,side,action);
   }
   function tournamentSaveKey(){return sandboxMode?tournaments?.TEST_SAVE_KEY:tournaments?.OWNED_SAVE_KEY;}
   function resetCupContext(){
@@ -1773,8 +1790,8 @@
     if(battleFormat!=='classic')return '';
     if(tournamentSaveError)return `<section class="tcgp-battle-panel"><strong>Saved tournament could not be restored</strong><p>${esc(tournamentSaveError)}</p><p>The saved data has been preserved.</p></section>`;
     if(!tournamentState)return '';
-    const p=tournaments.view(tournamentState),ownership=!sandboxMode&&p.status==='ready'?classicDecks.readiness({...tournamentState.player,energyMode:'generated'},classicOwnedRows()):null;
-    return `<section class="tcgp-battle-panel"><strong>${esc(tournamentState.name)} · ${esc(tournaments.formatFor(tournamentState).name)} · ${p.wins}/${tournamentState.opponents.length} wins</strong><p>${esc(p.status==='ready'?`Round ${p.round} · ${p.difficulty}${tournamentState.opponents[p.round-1]?.type?' · '+tournamentState.opponents[p.round-1].type:''}`:p.status.toUpperCase())}</p>${tournamentLivesHtml(p)}${ownership&&!ownership.ok?`<p role="alert">Locked deck is no longer owned or battle-ready. Restore the missing cards or abandon the cup. ${esc(ownership.errors?.join(" ")||"")}</p>`:''}${tournamentSavePending?'<p>Progress not saved. <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-save">RETRY SAVE</button></p>':''}${p.status==='ready'?'<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-resume">RESUME TOURNAMENT</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-abandon">ABANDON CUP</button>':''}</section>`;
+    const p=tournaments.view(tournamentState),ongoing=['ready','in-match'].includes(p.status),ownership=!sandboxMode&&ongoing?classicDecks.readiness({...tournamentState.player,energyMode:'generated'},classicOwnedRows()):null;
+    return `<section class="tcgp-battle-panel"><strong>${esc(tournamentState.name)} · ${esc(tournaments.formatFor(tournamentState).name)} · ${p.wins}/${tournamentState.opponents.length} wins</strong><p>${esc(ongoing?`Round ${p.round} · ${p.difficulty}${tournamentState.opponents[p.round-1]?.type?' · '+tournamentState.opponents[p.round-1].type:''}`:p.status.toUpperCase())}</p>${tournamentLivesHtml(p)}${ownership&&!ownership.ok?`<p role="alert">Locked deck is no longer owned or battle-ready. Restore the missing cards or abandon the cup. ${esc(ownership.errors?.join(" ")||"")}</p>`:''}${tournamentSavePending?'<p>Progress not saved. <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-save">RETRY SAVE</button></p>':''}${ongoing?`<button class="tcgp-battle-action" data-tcgp-action="classic-tournament-resume">${p.status==='in-match'?'RESUME BATTLE':'RESUME TOURNAMENT'}</button> <button class="tcgp-battle-action secondary" data-tcgp-action="classic-tournament-abandon">ABANDON CUP</button>`:''}</section>`;
   }
   function tournamentHistoryHtml(){
     if(battleFormat!=='classic'||tournamentSaveError||!tournaments?.historySummary)return '';
@@ -1898,10 +1915,15 @@
     }
   }
   function leaveTournamentBattle(){
-    if(!tournamentTicket)return;
-    if(tournamentState===tournamentTicket.state){tournamentState=tournamentBridge.leave(tournamentState,tournamentTicket,currentBattle);persistTournamentProgress(tournamentState);}
-    else if(tournamentSavePending)persistTournamentProgress(tournamentState);
-    tournamentTicket=null;
+    if(!tournamentTicket)return true;
+    if(tournamentState===tournamentTicket.state&&currentBattle?.phase==='finished')recordTournamentTerminal();
+    if(tournamentState===tournamentTicket.state){
+      // Fold the action journal into the normal save on a deliberate exit.
+      if(!persistTournamentProgress(tournamentState,false,tournamentBridge.journal(tournamentTicket)))return false;
+      tournamentBridge.pause(tournamentState,tournamentTicket,currentBattle);
+      stopPlannerWorker();plannerSession=null;currentBattle=null;
+    }else if(tournamentSavePending&&!persistTournamentProgress(tournamentState))return false;
+    tournamentTicket=null;return true;
   }
   function startTournamentRound(state){
     if(battleFormat!=='classic'||!['home','result'].includes(screen))throw Error('Tournament battle requires the Classic Test Lab or owned Classic home/result screen.');
@@ -1911,8 +1933,11 @@
     if(tournamentSavePending&&tournamentState!==state)throw Error('Save the previous tournament before replacing it.');
     if(tournamentState?.id===state?.id&&tournamentState!==state)throw Error('Use the latest tournament state.');
     if(tournamentState&&tournamentState!==state&&['ready','in-match'].includes(tournaments.view(tournamentState).status))throw Error('Resume the active tournament before starting another.');
-    const ticket=tournamentBridge.begin(state,classicOwnedRows()); // validates before replacing the screen
-    persistTournamentProgress(ticket.state,true);
+    const resuming=tournaments.view(state).status==='in-match',planning=root.LuckyDexTCGPBattlePlanning;
+    const saved=resuming?readBattleJournal():null;
+    const ticket=resuming?tournamentBridge.resume(state,classicOwnedRows(),saved,b=>{try{return planning?.trackBattle(b,'opponent');}catch(_){return null;}}):tournamentBridge.begin(state,classicOwnedRows());
+    if(resuming)root.state[tournamentSaveKey()].resume=saved;
+    if(!resuming)persistTournamentProgress(ticket.state,true,tournamentBridge.journal(ticket));
     tournamentTicket=null;stopPlannerWorker();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
     tournamentTicket=ticket;tournamentState=ticket.state;currentBattle=ticket.battle;
     const m=ticket.match,tier=m.difficulty,opponentCards=m.opponent.cards;
@@ -1920,9 +1945,10 @@
     currentChallenge={id:m.matchId,name:state.name,difficulty:tier,deckDifficulty:tier,tournament:true,format:'classic'};
     currentPractice=true;currentClassic=true;currentPlayerDeck=m.player.cards.slice();currentPlayerEnergyTypes=m.player.energyTypes.slice();currentDeckAppearance=null;currentTestSetup=null;resultInfo=null;cpuPending=false;battleInspect=null;battleOverlay=null;battleHandReveal=null;battleEvent='';classicBirthday={player:false,opponent:false};
     shadowSession=null;plannerSession=null;
-    try{root.LuckyDexTCGPBattlePlanning?.trackBattle(currentBattle,'opponent');plannerSession=root.LuckyDexTCGPBattlePlanning?.createCalibratedTacticalSession(opponentCards,0x51ed270b,tier,'opponent')||null;if(plannerSession?.chooseAsync)plannerWorker=root.LuckyDexTCGPBattlePlanning.createWorkerSearch();}catch(_){/* Fall back to the same tier's direct policy. */}
+    try{if(!resuming)root.LuckyDexTCGPBattlePlanning?.trackBattle(currentBattle,'opponent');plannerSession=root.LuckyDexTCGPBattlePlanning?.createCalibratedTacticalSession(opponentCards,0x51ed270b,tier,'opponent')||null;if(plannerSession?.chooseAsync)plannerWorker=root.LuckyDexTCGPBattlePlanning.createWorkerSearch();}catch(_){/* Fall back to the same tier's direct policy. */}
     currentBattle.classicOpponent={...currentClassicOpponent,tacticalDifficulty:tier,tacticalProfile:'calibrated',tacticalFallback:!plannerSession&&tier!=='Beginner'};
-    renderBattle();maybeCpu();return tournamentState;
+    if(currentBattle.phase==='finished'){finishBattle();return tournamentState;}
+    renderBattle();maybeCpu(resuming?tournamentBridge.cpuActionCount(ticket):0);return tournamentState;
   }
   // Human-readable CPU actions in both formats: a short animation is not a
   // readable turn. Hold each meaningful action on screen before the next one,
@@ -1941,9 +1967,9 @@
   function cpuOwnsNextAction(){
     return !!currentBattle&&((currentBattle.phase==='battle'&&currentBattle.activeSide==='opponent')||(currentBattle.phase==='promote'&&currentBattle.promotionSide==='opponent')||(currentBattle.phase==='effectChoice'&&currentBattle.choiceSide==='opponent'));
   }
-  function maybeCpu(){
+  function maybeCpu(resumeCount=0){
     if(!cpuOwnsNextAction()||cpuPending||battlePresentationBusy||battleOverlay==='evaluation')return;
-    cpuActions=0;cpuPending=true;renderBattle();clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,480);
+    cpuActions=Number.isInteger(resumeCount)?resumeCount:0;cpuPending=true;renderBattle();clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,480);
   }
   // A failed AI search must not maroon an otherwise legal match on CPU TURN.
   // The fallback only uses actions legal in the *actual* position; the search
@@ -2001,14 +2027,14 @@
     // errored Trainer until a new CPU decision is made.
     const snapshot=JSON.parse(JSON.stringify(currentBattle));
     try{anchors=capturePresentationAnchors(chosen,'opponent');}catch(error){console.warn('[TCGP Battle] CPU animation unavailable',error);}
-    try{core.applyAction(currentBattle,'opponent',chosen);}
+    try{applyLiveBattleAction('opponent',chosen);}
     catch(error){
       console.error('[TCGP Battle] CPU action failed; recovering',error);
       Object.keys(currentBattle).forEach(key=>delete currentBattle[key]);Object.assign(currentBattle,snapshot);
-      try{chosen=cpuSafeAction(chosen);if(!chosen)throw new Error('No legal fallback');try{anchors=capturePresentationAnchors(chosen,'opponent');}catch(_){anchors=null;}core.applyAction(currentBattle,'opponent',chosen);}
+      try{chosen=cpuSafeAction(chosen);if(!chosen)throw new Error('No legal fallback');try{anchors=capturePresentationAnchors(chosen,'opponent');}catch(_){anchors=null;}applyLiveBattleAction('opponent',chosen);}
       catch(recoveryError){console.error('[TCGP Battle] recovery failed',recoveryError);cpuPending=false;setBattleEvent('CPU action failed · tap Resume CPU');renderBattle();return;}
     }
-    recordTournamentTerminal();
+    saveBattleAction();recordTournamentTerminal();
     cpuActions+=1;const added=currentBattle.log.slice(before);setBattleEvent(eventForAction(chosen,'opponent',before),'opponent',chosen,added);
     const finished=currentBattle?.phase==='finished',again=!finished&&cpuOwnsNextAction();cpuPending=again;battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);renderBattle();
     const continueCpu=()=>{
@@ -2023,19 +2049,19 @@
 
   function open(){
     const home=el('packHome'),stage=el('packStage'),view=el('tcgpBattleView');if(!view)return;
-    if(home)home.hidden=true;if(stage)stage.hidden=true;view.hidden=false;homeSection='play';leaveTournamentBattle();resetCupContext();renderHome();
+    if(home)home.hidden=true;if(stage)stage.hidden=true;view.hidden=false;homeSection='play';if(!leaveTournamentBattle())return false;resetCupContext();renderHome();
     const state=battleSave();if(!state.helpSeen){state.helpSeen=true;saveNow();showHelp();}
   }
   function openSubstituteLab(){
     const lab=root?.LuckyDexSubstituteLab;
     if(!lab)return toast('Substitute Test Lab is not installed.');
-    leaveTournamentBattle();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;
+    if(!leaveTournamentBattle())return false;stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;
     finishBattlePresentation(false);setBattleLive(true);setScreen('substitute-lab');
     try{lab.open({container:el('tcgpBattleContent'),art:cardArtUrl,onBack:()=>renderHome(true)});}
     catch(error){console.error('[LuckyDex Test Lab] failed',error);toast(error.message||'Could not open lab');renderHome(true);}
   }
   function requestLeave(callback){if(screen==='builder'&&root?.LuckyDexTCGPDeckEditor?.requestLeave)return root.LuckyDexTCGPDeckEditor.requestLeave(callback);if(screen==='classic-builder'&&root?.LuckyDexClassicTCGDeckEditor?.requestLeave)return root.LuckyDexClassicTCGDeckEditor.requestLeave(callback);callback();return true;}
-  function close(force){if(mysteryBusy)cupSelectionChanged();root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));leaveTournamentBattle();clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;tournamentContextKey=null;tournamentState=null;cupSelectionChanged();setScreen('home');}
+  function close(force){if(mysteryBusy)cupSelectionChanged();root?.LuckyDexSubstituteLab?.close?.();if(force!==true&&(screen==='builder'||screen==='classic-builder'))return requestLeave(()=>close(true));if(!leaveTournamentBattle())return false;clearBattleEvent();finishBattlePresentation(false);battlePrizePresentationHeld=false;cancelGesture?.();stopPlannerWorker();clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;currentBattle=null;currentClassic=false;battleHandReveal=null;const view=el('tcgpBattleView'),home=el('packHome');if(view)view.hidden=true;if(home)home.hidden=false;battleInspect=null;battleOverlay=null;setBattleLive(false);sandboxMode=false;plannerProfile='standard';plannerTier=null;plannerSession=null;shadowEnabled=false;shadowSession=null;tournamentContextKey=null;tournamentState=null;cupSelectionChanged();setScreen('home');}
   function showHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=false;}
   function hideHelp(){const help=el('tcgpBattleHelp');if(help)help.hidden=true;}
   function back(){
@@ -2046,8 +2072,8 @@
     if(screen==='classic-builder')return requestLeave(()=>renderHome(true));
     if(screen==='home'){if(homeSection==='events'&&cupEntryAllowed()&&cupStep>1){if(mysteryBusy){cupSelectionChanged();cupStep=3;cupStepRender();}else cupNavigate(cupStep===4?3:cupStep===3&&tournaments.formatFor(cupSelection).mystery?1:cupStep-1);return true;}if(homeSection!=='play'){selectHubSection('play');return true;}close();return true;}
     if(screen==='battle'&&(tournamentTicket&&currentBattle?.phase!=='finished'||['setup','battle','promote'].includes(currentBattle?.phase))){
-      if(root&&typeof root.confirm==='function'&&!root.confirm(tournamentTicket?'Leave this round? You can retry the same opponent.':'Leave this battle? The current match will be abandoned.'))return;
-      leaveTournamentBattle();clearTimeout(cpuTimer);currentBattle=null;cpuPending=false;battleInspect=null;battleOverlay=null;
+      if(root&&typeof root.confirm==='function'&&!root.confirm(tournamentTicket?'Pause this round? Your current battle will be saved.':'Leave this battle? The current match will be abandoned.'))return;
+      if(!leaveTournamentBattle())return false;clearTimeout(cpuTimer);currentBattle=null;cpuPending=false;battleInspect=null;battleOverlay=null;
     }
     renderHome();return true;
   }
@@ -2264,8 +2290,8 @@
     const chosen=battleActionCache[Number(actionIndex)];if(!chosen||battlePresentationBusy||battleOverlay==='evaluation')return false;
     battleOverlay=null;battleInspect=null;battleContextActionIndices=[];battlePokemonActionSpec=null;battleChoiceSelectionIndex=-1;battleChoiceBoardFilter=null;
     const anchors=capturePresentationAnchors(chosen,'player'),before=currentBattle.log.length;
-    try{core.applyAction(currentBattle,'player',chosen.type==='retreat'?{...chosen,manualPayment:true}:chosen);}catch(error){console.error('[TCGP Battle] action error',error);toast(error.message||'That play is not legal.');return false;}
-    recordTournamentTerminal();
+    try{applyLiveBattleAction('player',chosen.type==='retreat'?{...chosen,manualPayment:true}:chosen);}catch(error){console.error('[TCGP Battle] action error',error);toast(error.message||'That play is not legal.');return false;}
+    saveBattleAction();recordTournamentTerminal();
     const added=currentBattle.log.slice(before);battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);setBattleEvent(eventForAction(chosen,'player',before));renderBattle();
     const reveal=tellRevealFromLogs(added);
     const done=()=>{releasePrizePresentation();if(openEvaluationFromLogs(added))return;if(reveal){battleHandReveal=reveal;battleOverlay='hand-reveal';renderBattle();return;}if(currentBattle?.phase==='finished')finishBattle();else maybeCpu();};

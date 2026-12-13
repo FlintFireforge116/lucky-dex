@@ -207,6 +207,11 @@
   return freeze({status:p.status,wins:p.wins,round:p.wins<tiers.length?p.wins+1:null,difficulty:tiers[p.wins]??null,activeMatchId:p.active,...(lossLimit?{losses:p.losses,livesRemaining:Math.max(0,lossLimit-p.losses)}:{})});
  }
  function append(state,event){requireState(state);const {events,...base}=state;return seal(base,[...events,event]);}
+ function activeRound(state,ownedRows){
+  requireState(state);const p=replay(state,state.events);requireThat(p.status==='in-match','No active round to resume.');
+  checkDeck(state.player,state.ruleset,ownedRows);
+  return freeze({matchId:p.active,round:p.wins+1,difficulty:formatFor(state).tiers[p.wins],ruleset:state.ruleset,player:state.player,opponent:state.opponents[p.wins]});
+ }
  function startRound(state,ownedRows){
   requireState(state);const p=replay(state,state.events);requireThat(p.status==='ready','Tournament is not ready for a round.');
   checkDeck(state.player,state.ruleset,ownedRows);
@@ -293,7 +298,7 @@
  const balance=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
  // The terminal archive and current run share a single checkpoint, so a failed
  // required write can restore the entire previous envelope, including history.
- function checkpoint(save,state,key=TEST_SAVE_KEY){
+ function checkpoint(save,state,key=TEST_SAVE_KEY,resume){
   key=saveKey(key);
   requireState(state);requireThat(save&&typeof save==='object'&&!Array.isArray(save),'Missing tournament save container.');
   const stored=save[key];let history=readHistory(stored);
@@ -312,6 +317,8 @@
   if(payout)requireThat(!payouts.some(r=>r.matchId===payout.matchId),'Duplicate tournament payout receipt.');
   history=withRecord(history,state);
   const raw=JSON.parse(JSON.stringify(state)),envelope={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};
+  const active=view(state).activeMatchId;
+  if(active){const prior=stored?.resume;const journal=resume===undefined?(prior?.matchId===active?prior:null):resume;if(journal){requireThat(journal.schema===1&&journal.matchId===active&&Array.isArray(journal.actions),'Invalid battle checkpoint.');envelope.resume=JSON.parse(JSON.stringify(journal));}}
   if(key===OWNED_SAVE_KEY)envelope.payouts=JSON.parse(JSON.stringify(payout?[...payouts,payout]:payouts));
   // Compute both values before publishing either. The UI persists one JSON payload.
   const profile=payout?{...save.profile,coins:balance(save.profile?.coins)+payout.coins,dust:balance(save.profile?.dust)+payout.dust}:null;
@@ -328,9 +335,11 @@
    // player can abandon it or reacquire cards. startRound checks real ownership.
    let state=restore(stored.tournament,key===OWNED_SAVE_KEY?cpuInventory():ownedRows);const p=view(state),interrupted=p.status==='in-match';
    const historyPending=withRecord(history,state).length!==history.length;
-   if(interrupted)state=interrupt(state,p.activeMatchId);
-   return {ok:true,state,interrupted,historyPending};
+   const hasResume=interrupted&&stored.resume!==undefined,resume=hasResume?stored.resume:null;
+   if(hasResume)requireThat(resume?.schema===1&&resume.matchId===p.activeMatchId&&Array.isArray(resume.actions),'Invalid battle checkpoint; saved data preserved.');
+   if(interrupted&&!resume)state=interrupt(state,p.activeMatchId);
+   return {ok:true,state,interrupted:interrupted&&!resume,historyPending,...(resume?{resume}: {})};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,rewardForResult,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,rewardForResult,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
 });
