@@ -1145,3 +1145,10 @@ User redirects development to Ball Drop while CPU acceptance and device playtest
 
 ### 1214gs — Ball Drop move expansion
 Add eight move effects, four randomly selected alongside six existing pins; preserve paired Warp, geometry and normal physics. New move effects activate once per ball per move type; Double Team adds at most one non-recursive reward ball per manual drop, Thunderbolt has a bounded one-target activation. Reward upgrade ladder preserves booster quantities and ×2; card upgrades still convert to boosters rather than rerolling a potentially worse card. Refresh won slot synchronously after reward snapshot to prevent concurrent balls from collecting stale upgraded prizes. Add current-board move legend, activation messages and transient ball rings. Next: more moves, rarity, pickups, combinations and balance.
+
+
+### 1214gt — Ball Drop pickups and move variety
+- Add Whirlwind, Hyper Beam, Leech Seed (+5 coins for each of up to eight subsequent counted hits), Protect (one disruptive activation shield). Keep ten special pins and existing physics geometry.
+- Add Great Ball (×1.5 coins or +50 coins on a card/booster), Ultra Ball (×3 or +100), Amulet Coin (+5 per subsequent counted hit, capped at 100), Dusk Ball (Mystery coins floor 500; non-Mystery +50). Great and Ultra multipliers stack with Lucky Egg on coins; Lucky Egg continues doubling card/pack quantities only. Independent bonus coins are not multiplied. Master Ball appearance takes precedence.
+- Generate two pickups with 35% chance of a third, weighted without replacement, safely spaced; retain persistence. Add remaining-pickup legend. Existing four-booster upgrade and eight-booster payout limits unchanged.
+- Evidence: 41/41 selected Node regression tests (11 new); 1,000 seeded board generations and 324 seeded single-ball physics drops, zero main watchdog assists; worst 12.736 seconds. Browser test blocked by unavailable Playwright; Android and economy tuning outstanding. All balancing values are provisional.

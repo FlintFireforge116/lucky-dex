@@ -29,7 +29,7 @@ const seqA=[.02,.18,.33,.51,.67,.84,.13,.29,.45,.61,.77,.93]; let ai=0;
 const seqB=[.91,.73,.55,.37,.19,.01,.82,.64,.46,.28,.10,.88]; let bi=0;
 const pa=b.generatePowerups(()=>seqA[ai++%seqA.length],field);
 const pb=b.generatePowerups(()=>seqB[bi++%seqB.length],field);
-assert.ok(pa.length>=1&&pa.length<=2,'run should still contain one or two power-ups');
+assert.ok(pa.length>=2&&pa.length<=3,'run should contain two or three power-ups');
 assert.ok(pa.every(p=>Math.hypot(p.x-360,p.y-350)>1),'power-ups must not use the old hard-coded centre fallback');
 assert.ok(pa.every(p=>field.every(pin=>Math.hypot(p.x-pin.x,p.y-pin.y)>=40)),'power-ups should occupy clear pockets between pins');
 assert.notDeepEqual(pa.map(p=>[Math.round(p.x),Math.round(p.y)]),pb.map(p=>[Math.round(p.x),Math.round(p.y)]),'different runs should vary pickup positions');

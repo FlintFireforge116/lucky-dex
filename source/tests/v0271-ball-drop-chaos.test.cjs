@@ -51,7 +51,7 @@ assert.ok(rain.every(x=>x.isRain&&x.rewardEligible),'every rain ball must be abl
 assert.ok(rain.every(x=>x.r<b.BALL_RADIUS),'rain balls should be smaller than the main ball');
 
 const pickups=b.generatePowerups(()=>0.25);
-assert.ok(pickups.length>=1&&pickups.length<=2,'a run gets one or two board pickups');
+assert.ok(pickups.length>=2&&pickups.length<=3,'a run gets two or three board pickups');
 assert.ok(pickups.every(p=>b.POWERUP_TYPES.includes(p.type)));
 
 console.log('PASS v0.27.1+ chaotic Ball Drop reward/pin/power-up baseline');
