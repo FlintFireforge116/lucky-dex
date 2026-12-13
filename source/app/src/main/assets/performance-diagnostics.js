@@ -1,0 +1,31 @@
+/* Opt-in, session-only performance counters. No card IDs, URLs, save payloads or telemetry. */
+(function(root){
+  'use strict';
+  const KEY='luckyDexPerfEnabledV1', PAGES=['adventure','arcade','packs','trade','collection','profile'], HUB=['play','opponents','events','records','lab'], TIERS=['Beginner','Intermediate','Advanced','Expert'];
+  const names=['startup:ready','startup:press-start','save:prepare','save:serialize','save:write','save:total','catalog:tcg','catalog:tcgp','artwork:resolve','artwork:library','image:resource','frame:gap','task:long',...PAGES.flatMap(p=>['menu:'+p+':sync','menu:'+p+':frame']),...HUB.flatMap(p=>['battle:'+p+':sync','battle:'+p+':frame']),...TIERS.flatMap(t=>['cpu:'+t,'cpu:direct:'+t])];
+  const allowed=new Set(names);let enabled=false,epoch=0,stats=new Map(),raf=null,prev=null,observers=[],navSerial=0,startedAt=0,frameSupport=false,longSupport=false,resourceSupport=false;
+  const doc=root.document;
+  function now(){return root.performance?.now?.()??Date.now();}
+  function visible(){return !doc?.hidden;}
+  function record(name,ms){if(!enabled||!allowed.has(name)||!Number.isFinite(ms)||ms<0)return;let s=stats.get(name);if(!s){s={count:0,sum:0,max:0,slow:0,recent:[],next:0};stats.set(name,s);}s.count++;s.sum+=ms;s.max=Math.max(s.max,ms);if(ms>=50)s.slow++;if(s.recent.length<120)s.recent.push(ms);else{s.recent[s.next]=ms;s.next=(s.next+1)%120;}}
+  function begin(name){return enabled&&visible()&&allowed.has(name)?{name,at:now(),epoch}:null;}
+  function end(token){if(token&&enabled&&visible()&&token.epoch===epoch)record(token.name,now()-token.at);}
+  function frameStart(prefix){if(!enabled||!visible()||!allowed.has(prefix+':sync'))return null;return {prefix,at:now(),epoch,serial:++navSerial};}
+  function frameEnd(token){if(!token||!enabled||!visible()||token.epoch!==epoch)return;record(token.prefix+':sync',now()-token.at);if(typeof root.requestAnimationFrame!=='function')return;
+    root.requestAnimationFrame(()=>{if(!enabled||!visible()||token.epoch!==epoch||token.serial!==navSerial)return;root.requestAnimationFrame(()=>{if(enabled&&visible()&&token.epoch===epoch&&token.serial===navSerial)record(token.prefix+':frame',now()-token.at);});});}
+  function loop(t){raf=null;if(!enabled||!visible())return;if(prev!==null)record('frame:gap',t-prev);prev=t;raf=root.requestAnimationFrame(loop);}
+  function suspend(){if(raf!==null){root.cancelAnimationFrame?.(raf);raf=null;}prev=null;navSerial++;}
+  function resume(){if(enabled&&visible()&&raf===null&&frameSupport)raf=root.requestAnimationFrame(loop);}
+  function observe(type,name,filter){try{const o=new root.PerformanceObserver(list=>{if(!enabled||!visible())return;for(const e of list.getEntries())if(e.startTime>=startedAt&&filter(e))record(name,e.duration);});o.observe({type,buffered:false});observers.push(o);return true;}catch(_){return false;}}
+  function stop(){suspend();for(const o of observers)o.disconnect();observers=[];}
+  function setEnabled(value,persist=true){value=!!value;if(value!==enabled){stop();enabled=value;epoch++;if(enabled){startedAt=now();frameSupport=typeof root.requestAnimationFrame==='function';longSupport=observe('longtask','task:long',()=>true);resourceSupport=observe('resource','image:resource',e=>e.initiatorType==='img');resume();}}if(persist)try{root.localStorage.setItem(KEY,enabled?'1':'0');}catch(_){}return enabled;}
+  function reset(){stats.clear();epoch++;startedAt=now();prev=null;navSerial++;}
+  function startupReady(){if(enabled&&typeof root.performance?.now==='function')record('startup:ready',now());}
+  function snapshot(){return {enabled,frameSupport,longSupport,resourceSupport,rows:names.filter(n=>stats.has(n)).map(name=>{const s=stats.get(name),sorted=s.recent.slice().sort((a,b)=>a-b);return {name,count:s.count,mean:s.sum/s.count,max:s.max,p95:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)],slow:s.slow};})};}
+  function report(){const s=snapshot(),ms=x=>x.toFixed(1);return ['LuckyDex performance · '+(root.__LUCKYDEX_BUILD||'0.69.1214')+(root.__LUCKYDEX_PATCH||'gp'),s.enabled?'Recording ON':'Recording OFF','n | mean ms | recent p95 ms | max ms | >=50ms','Frame gap >/=50ms is a stall indicator, not exact dropped frames. Menu frame is second animation-frame opportunity, not guaranteed paint.','Artwork resolve/library measures lookup, image resource measures supported img resource timing. Startup is navigation-to-app-ready, not process launch. CPU is asynchronous planner wait; cpu:direct measures the synchronous decision policy including fallback, not animation.',...s.rows.map(x=>`${x.name}: ${x.count} | ${ms(x.mean)} | ${ms(x.p95)} | ${ms(x.max)} | ${x.slow}`),`Frame sampling: ${s.frameSupport?'available':'unavailable'}; long tasks: ${s.longSupport?'available':'unavailable'}; image timing: ${s.resourceSupport?'available':'unavailable'}`,'Session-only aggregate timing; no save or card data.'].join('\n');}
+  function mount(){const toggle=doc?.getElementById('perfEnabled');if(!toggle)return;const area=doc.getElementById('perfReport'),status=doc.getElementById('perfStatus');const refresh=()=>{toggle.checked=enabled;area.value=report();status.textContent=enabled?'Recording this session. Restart with recording enabled to measure startup.':'Recording off. Existing session results remain available.';};toggle.onchange=()=>{setEnabled(toggle.checked);refresh();};doc.getElementById('perfRefresh').onclick=refresh;doc.getElementById('perfReset').onclick=()=>{reset();refresh();};doc.getElementById('perfCopy').onclick=()=>{refresh();area.focus();area.select();try{if(doc.execCommand?.('copy')){status.textContent='Report copied.';return;}}catch(_){}status.textContent='Report selected. Use your device’s Copy command.';};doc.getElementById('settingsBtn')?.addEventListener('click',refresh);refresh();}
+  root.LuckyDexPerformance=Object.freeze({begin,end,frameStart,frameEnd,startupReady,setEnabled,reset,snapshot,report,mount});
+  doc?.addEventListener('visibilitychange',()=>{if(!visible()){suspend();epoch++;}else{startedAt=now();resume();}});
+  let saved=false;try{saved=root.localStorage.getItem(KEY)==='1';}catch(_){}if(saved)setEnabled(true,false);
+  if(doc?.readyState==='loading')doc.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})(typeof window!=='undefined'?window:globalThis);

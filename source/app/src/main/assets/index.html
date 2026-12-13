@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f1a" />
   <title>Lucky Dex</title>
+  <script src="performance-diagnostics.js"></script>
 
   <link rel="stylesheet" href="styles-v013.css" />
   <link rel="stylesheet" href="cosmetics-v0413.css" />
@@ -76,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>go</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>gp</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -93,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214go</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214gp</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -1192,6 +1193,13 @@
   <dialog id="dustBulkDialog" class="dust-bulk-dialog"><div class="dialog-card dust-bulk-dialog-card"><div class="section-head"><div><div class="eyebrow">DUST EXCHANGE</div><h2>Confirm filtered conversion</h2></div><button class="icon-btn" type="button" data-dust-bulk-cancel>✕</button></div><p id="dustBulkConfirmSummary" class="small muted"></p><div id="dustBulkConfirmList" class="dust-bulk-confirm-list"></div><div class="dust-bulk-confirm-warning">This removes card copies from your binder. Protected Achievement Reward cards are never included.</div><div class="dust-bulk-confirm-actions"><button class="secondary" type="button" data-dust-bulk-cancel>KEEP CARDS</button><button class="primary" id="dustBulkConfirmBtn" type="button">CONVERT FILTERED</button></div></div></dialog>
 
   <dialog id="settingsDialog"><div class="dialog-card"><div class="section-head"><h2>Settings</h2><button class="icon-btn" id="closeSettings">✕</button></div>
+    <details class="settings-performance"><summary>Performance diagnostics</summary>
+      <p class="small muted">Optional local timings. Enable, play normally, then refresh and copy the report. No save data or network reporting.</p>
+      <label class="check"><input type="checkbox" id="perfEnabled" /> Record performance</label>
+      <p id="perfStatus" class="small muted" role="status"></p>
+      <div class="game-actions"><button type="button" class="secondary" id="perfRefresh">REFRESH REPORT</button><button type="button" class="secondary" id="perfReset">RESET</button><button type="button" class="secondary" id="perfCopy">COPY REPORT</button></div>
+      <label>Session report<textarea id="perfReport" rows="10" readonly spellcheck="false"></textarea></label>
+    </details>
     <label>Shiny odds<select id="shinyOddsSelect"><option value="4096">Original-style · 1/4096</option><option value="2048">Lucky Dex (Vanilla) · 1/2048</option><option value="512">Boosted · 1/512</option><option value="128">Chaos · 1/128</option></select></label>
     <label class="check"><input type="checkbox" id="barrierBallLeftHandedToggle" /> Barrier Ball · left-handed controls</label>
     <div class="settings-rare-odds"><div class="eyebrow">RARE EVENT ODDS</div><p class="small muted">Vanilla is the normal Lucky Dex balance. Use boosted or Always while testing; your choice is saved.</p>

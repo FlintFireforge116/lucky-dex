@@ -266,17 +266,21 @@ function persistLuckyDexSave(payload){
   }
 }
 function save(){
+  const perf=window.LuckyDexPerformance,total=perf?.begin("save:total");
   let stored=false;
   try{
+    const preparation=perf?.begin("save:prepare");
     window.LuckyDexProgression?.ensureSave(state);state.saveVersion=7;resetDaily();
     if(state.settings)delete state.settings.classicBirthday;
-    stored=persistLuckyDexSave(JSON.stringify(state));
+    perf?.end(preparation);
+    const serialization=perf?.begin("save:serialize"),payload=JSON.stringify(state);perf?.end(serialization);
+    const writing=perf?.begin("save:write");stored=persistLuckyDexSave(payload);perf?.end(writing);
   }catch(error){console.error('[LuckyDex] save preparation/serialization failed',error);}
   // Persistence must never fail just because a secondary HUD renderer has a bug.
   // v0.15.5-v0.15.7 could save the starter and then throw while updating the pack
   // HUD, leaving the visible screen frozen even though progress had changed.
   try{renderGlobalHud();}catch(e){console.error('[LuckyDex] HUD render failed',e);}
-  return stored;
+  perf?.end(total);return stored;
 }
 function sealedPackKeyV0260(value){return String(value?._libraryKey||value?._libraryCode||value?.setId||value?.id||value||'').trim().replace(/^library:/i,'').replace(/^en[_:-]/i,'');}
 function ensureSealedPacksV0260(){if(!state.sealedPacks||typeof state.sealedPacks!=='object'||Array.isArray(state.sealedPacks))state.sealedPacks={};return state.sealedPacks;}
@@ -1337,6 +1341,7 @@ async function getCardDetail(brief,signal=null){
 }
 
 async function resolveCardArtwork(card,set=null,source=card?.source||'tcg',signal=null){
+  const perf=window.LuckyDexPerformance,measurement=perf?.begin('artwork:resolve');try{
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   if(!card)return '';
   // Prefer the exact-number Delta Reign image in APK assets over any stale remote URL.
@@ -1379,6 +1384,7 @@ async function resolveCardArtwork(card,set=null,source=card?.source||'tcg',signa
   const setId=card.set?.id||card.setId||set?.id;
   if(!setDetail?.serie?.id&&setId){try{setDetail=signal?await packFetch(API.tcgSet(setId),signal):await fetchJson(API.tcgSet(setId));}catch(e){if(signal?.aborted)throw e;}}
   const derived=deriveCardBase(card,setDetail);if(derived)card.image=derived;return derived;
+  }finally{perf?.end(measurement);}
 }
 async function repairOwnedCardImages(limit=40){
   const missing=Object.values(state.cards).filter(c=>!c.image||((c.source||'tcg')==='tcgp'&&!c._pocketExactRemote)).slice(0,limit);
@@ -1425,6 +1431,7 @@ function renderGlobalHud(){
 function showAdventureHub(){window.LuckyDexAdventure?.enter?.();}
 function navigate(page,skipPocketGuard=false){
   if(!skipPocketGuard&&page!=='packs'&&window.LuckyDexTCGPBattleUI?.isEditing?.()){window.LuckyDexTCGPBattleUI.requestLeave(()=>{window.LuckyDexTCGPBattleUI.close(true);navigate(page,true);});return;}
+  const perf=window.LuckyDexPerformance,transition=perf?.frameStart("menu:"+page);
   // Navigation must remain available even if one feature's enter/leave hook fails.
   // A game-specific runtime error should never strand the user on the current tab.
   const safe=(label,fn)=>{try{return fn?.();}catch(error){console.error(`[LuckyDex] navigation hook failed (${label})`,error);return undefined;}};
@@ -1441,6 +1448,7 @@ function navigate(page,skipPocketGuard=false){
   if(page==='trade')safe('trade enter',()=>window.LuckyDexTrade?.enter?.());
   if(page==='packs')safe('packs render',()=>{closePackOpening(true);loadSets(document.getElementById('cardSource').value);updatePackButton();updatePackFormatV5();});
   if(page==='profile')safe('profile render',()=>renderProfile());
+  perf?.frameEnd(transition);
 }
 /* Arcade result overlay */
 /* physical packs: 10 cards / 4 common / 3 uncommon / 3 foil slots */
@@ -1710,7 +1718,7 @@ window.handleLuckyBack=function(){
 
 function wireV5(){
   const title=document.getElementById('titleScreen');renderTitlePartners();
-  document.getElementById('titleContinueBtn').onclick=()=>{window.luckyTitleDismissed=true;title.classList.add('hidden-title');renderStarter();showAdventureHub();};
+  document.getElementById('titleContinueBtn').onclick=()=>{const perf=window.LuckyDexPerformance,t=perf?.begin('startup:press-start');window.luckyTitleDismissed=true;title.classList.add('hidden-title');renderStarter();showAdventureHub();perf?.end(t);};
   document.getElementById('starterBackBtn').onclick=()=>{document.getElementById('starterPanel').hidden=true;window.luckyTitleDismissed=false;title.classList.remove('hidden-title');};
   document.getElementById('cardSource').onchange=e=>{closePackOpening(true);loadSets(e.target.value);updatePackButton();updatePackFormatV5();};
   updatePackFormatV5();showAdventureHub();renderTitlePartners();setTimeout(()=>repairOwnedCardImages(60),1800);
@@ -2029,7 +2037,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='go';
+window.__LUCKYDEX_PATCH='gp';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });
@@ -2052,5 +2060,6 @@ window.LuckyDexAdventureBridge={
   try{queueClaimedAchievementRewardsV0246();save();}catch(e){console.error('[LuckyDex] reward migration failed',e);}
   Promise.resolve(bootLuckyDexV0158()).then(()=>setTimeout(()=>fulfilPendingAchievementRewardsV0246().catch(()=>{}),500)).catch(e=>console.error('[LuckyDex] boot failed',e));
   try{wireV5();}catch(e){console.error('[LuckyDex] wiring failed',e);}
+  window.LuckyDexPerformance?.startupReady();
 })();
 

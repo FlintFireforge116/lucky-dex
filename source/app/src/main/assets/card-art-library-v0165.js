@@ -280,6 +280,7 @@
     return {...matches.values().next().value.c,_setKey:key};
   }
   async function resolveLocal(card,set=null){
+    const perf=window.LuckyDexPerformance,measurement=perf?.begin("artwork:library");try{
     if(!card)return '';
     const hit=await exactRecordFor(card,set);
     const key=String(card?._librarySetKey||set?._libraryKey||hit?._setKey||'');
@@ -301,6 +302,7 @@
     if(navigator.onLine===false||!hit?.url)return '';
     card._libraryNative=true;card._librarySetKey=key;card._libraryCanonicalId=hit.id;card._artIdentityVerified=true;card._artSource='luckydex-index-v1';
     return hit.url;
+    }finally{perf?.end(measurement);}
   }
 
   // Optional future full-set ZIP installer. It is deliberately not automatic:

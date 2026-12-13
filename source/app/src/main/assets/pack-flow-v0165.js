@@ -558,6 +558,7 @@ function renderSetOptionsV13(source,sets) {
   Promise.resolve().then(()=>updateOfflineHintV13()).catch(e=>console.error('[LuckyDex] offline hint failed',e));
 }
 async function loadSets(source) {
+  const perf=window.LuckyDexPerformance,measurement=perf?.begin("catalog:"+source);try{
   const select=document.getElementById('setSelect');if(!select)return;
   let stored=readCatalogCacheV13()[source]?.sets||[];
 
@@ -598,7 +599,7 @@ async function loadSets(source) {
     if(!cached.length && document.getElementById('cardSource').value===source)select.innerHTML='<option value="">Connect once to sync set list</option>';
     updatePackButton();return cached;
   }
-  if(catalogJobs.has(source))return catalogJobs.get(source);
+  if(catalogJobs.has(source))return await catalogJobs.get(source);
   const job=(async()=>{
     if(!cached.length&&document.getElementById('cardSource').value===source)select.innerHTML='<option value="">Syncing release dates…</option>';
     try{
@@ -616,7 +617,8 @@ async function loadSets(source) {
     }catch(_){if(!cached.length&&document.getElementById('cardSource').value===source)select.innerHTML='<option value="">Could not sync sets</option>';return cached;}
     finally{catalogJobs.delete(source);updatePackButton();}
   })();
-  catalogJobs.set(source,job);return job;
+  catalogJobs.set(source,job);return await job;
+  }finally{perf?.end(measurement);}
 }
 async function packCachedBlob(id) {
   try{

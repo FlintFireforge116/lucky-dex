@@ -710,7 +710,7 @@
   function hubNavigation(){const sections=hubSections();if(!sections.some(([id])=>id===homeSection))homeSection='play';return `<nav class="tcgp-hub-nav" aria-label="TCG sections">${sections.map(([id,label])=>`<button type="button" data-tcgp-action="hub-section" data-id="${id}" aria-pressed="${homeSection===id}"${id==='opponents'?' aria-label="CPU DECK FILTERS · Opponents"':''}>${label}</button>`).join('')}</nav>`;}
   function hubPane(id,render){return `<section class="tcgp-hub-pane" data-hub-pane="${id}"${homeSection===id?'':' hidden'}>${homeSection===id?render():''}</section>`;}
   function renderHub(panes){setContent(`<div class="tcgp-hub ${battleFormat==='classic'?'format-classic':'format-pocket'}" role="region" aria-label="${battleFormat==='classic'?'Classic TCG Battle':'TCG Pocket Battle'}">${formatSwitchHtml()}${sandboxBanner()}${hubNavigation()}${panes()}</div>`);updateBackLabel();}
-  function selectHubSection(id){if(screen!=='home'||!hubSections().some(([key])=>key===id))return;homeSection=id;if(battleFormat==='classic')renderClassicHome();else renderHome(true);const view=el('tcgpBattleView');if(view)view.scrollTop=0;el('tcgpBattleContent')?.querySelector?.('.tcgp-hub')?.scrollIntoView?.({block:'start'});}
+  function selectHubSection(id){if(screen!=='home'||!hubSections().some(([key])=>key===id))return;const perf=root?.LuckyDexPerformance,transition=perf?.frameStart('battle:'+id);homeSection=id;if(battleFormat==='classic')renderClassicHome();else renderHome(true);const view=el('tcgpBattleView');if(view)view.scrollTop=0;el('tcgpBattleContent')?.querySelector?.('.tcgp-hub')?.scrollIntoView?.({block:'start'});perf?.frameEnd(transition);}
   function hubLink(id,label){return `<button type="button" class="tcgp-battle-action secondary" data-tcgp-action="hub-section" data-id="${id}">${label}</button>`;}
   function hubStats(stats,extraLabel,extra){return `<section class="tcgp-battle-panel"><h3>Battle records</h3><div class="tcgp-battle-stat-grid">${[['Matches',stats.matches||0],['Wins',stats.wins||0],['Losses',stats.losses||0],['Draws',stats.draws||0],[extraLabel,extra]].map(([label,value])=>`<div class="tcgp-battle-stat"><small>${label}</small><b>${Number(value)}</b></div>`).join('')}</div></section>`;}
   function renderClassicHome(){
@@ -2029,19 +2029,21 @@
       let proposal=null;
       // No synchronous tactical search on a failed worker. The normal policy
       // retains its own loop guard and legal menu validation on the UI thread.
-      try{if(worker)proposal=await session.chooseAsync(battle,core.legalActions(battle,'opponent'),count,worker.search);}catch(_){/* Use selected legacy tier. */}
+      const perf=root?.LuckyDexPerformance,measurement=perf?.begin('cpu:'+tacticalTier);
+      try{if(worker)proposal=await session.chooseAsync(battle,core.legalActions(battle,'opponent'),count,worker.search);}catch(_){/* Use selected legacy tier. */}finally{perf?.end(measurement);}
       if(currentBattle!==battle||plannerSession!==session||plannerWorker!==worker||screen!=='battle')return;
       if(battle.turnNumber!==turn||battle.phase!==phase||battle.log.length!==before||cpuActions!==count||!cpuOwnsNextAction()||battleOverlay==='evaluation'){cpuPending=false;renderBattle();if(battleOverlay!=='evaluation')maybeCpu();return;}
       policy=(_state,legal)=>root.LuckyDexTCGPBattlePlanning.mapLiveRoot(proposal,legal);
       Object.defineProperties(policy,{tacticalDifficulty:{value:tacticalTier},tacticalViewer:{value:'opponent'}});
     }
+    const decisionPerf=currentBattle.format==='classic'?root?.LuckyDexPerformance:null,decisionMeasurement=decisionPerf?.begin('cpu:direct:'+tacticalTier);
     try{chosen=ai.chooseAction(currentBattle,'opponent',tacticalTier,cpuActions,policy);}
     catch(error){
       console.warn('[TCGP Battle] CPU search failed; using legal fallback',error);
       // Shared Random Battle tactics must not silently downgrade to Beginner.
       if(currentBattle.opponentTacticalDifficulty==='Expert')chosen=null;
       else try{chosen=ai.chooseAction(currentBattle,'opponent',currentBattle.format==='classic'?tacticalTier:'Beginner',99);}catch(_){chosen=null;}
-    }
+    }finally{decisionPerf?.end(decisionMeasurement);}
     if(!chosen&&ai.cpuSafetyBlocked?.(currentBattle,'opponent')){cpuPending=false;setBattleEvent('CPU paused: repeated mandatory choice · tap Resume CPU');renderBattle();return;}
     if(!chosen){
       try{chosen=cpuSafeAction();}catch(error){console.error('[TCGP Battle] no recovery action',error);}
