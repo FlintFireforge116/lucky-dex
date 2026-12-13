@@ -1391,8 +1391,10 @@ function renderGlobalHud(){
   const binds={coinMini:state.profile.coins,ticketMini:state.profile.tickets,arcadeCoinCount:state.profile.coins,packCoinCount:state.profile.coins,packTicketCount:state.profile.tickets,packDustCount:state.profile.dust,
     pokeballCount:state.inventory.pokeball,greatballCount:state.inventory.greatball,ultraballCount:state.inventory.ultraball,berryCount:state.inventory.berry,battleBerryCount:`×${state.inventory.berry}`};
   Object.entries(binds).forEach(([id,v])=>{const el=document.getElementById(id),next=fmt(v);if(el&&el.textContent!==next)el.textContent=next;});
-  renderTitlePartners();renderAdventurePartyMini();updatePackButton();
-  if(document.querySelector('.page.active')?.dataset.page==='profile')renderDaily();
+  renderTitlePartners();renderAdventurePartyMini();
+  const activePage=document.querySelector('.page.active')?.dataset.page;
+  if(!activePage||activePage==='packs')updatePackButton();
+  if(activePage==='profile')renderDaily();
 }
 function showAdventureHub(){window.LuckyDexAdventure?.enter?.();}
 function navigate(page,skipPocketGuard=false){
@@ -1908,15 +1910,16 @@ async function buildOfflinePackV13(set,source,luckyPack=false,godPack=false){
 let offlineHintEpoch=0;
 async function updateOfflineHintV13(){
   const select=document.getElementById('setSelect'),source=document.getElementById('cardSource')?.value||'tcg';if(!select)return;
-  const epoch=++offlineHintEpoch,setId=select.value,pool=cachedCardsForSetV13(setId),selectedSet=setCache[source]?.find(s=>s.id===setId)||cachedSetV13(setId,source),libraryInstalled=!!(source==='tcg'&&selectedSet?._libraryKey&&window.LuckyDexCardArt?.isInstalled?.(selectedSet._libraryKey)),need=source==='tcgp'?(window.LuckyDexPocket?.packSize(selectedSet||setId)||5):physicalPackSizeV250(selectedSet),metadata=libraryInstalled||!!cachedSetV13(setId,source)&&pool.length>=need;
+  const epoch=++offlineHintEpoch,visible=()=>{const page=document.querySelector('.page.active')?.dataset.page;return !page||page==='packs';};if(!visible())return;
+  const setId=select.value,selectedSet=setCache[source]?.find(s=>s.id===setId)||cachedSetV13(setId,source),libraryInstalled=!!(source==='tcg'&&selectedSet?._libraryKey&&window.LuckyDexCardArt?.isInstalled?.(selectedSet._libraryKey)),pool=libraryInstalled||!cachedSetV13(setId,source)?[]:cachedCardsForSetV13(setId),need=source==='tcgp'?(window.LuckyDexPocket?.packSize(selectedSet||setId)||5):physicalPackSizeV250(selectedSet),metadata=libraryInstalled||!!cachedSetV13(setId,source)&&pool.length>=need;
   const blobs=!libraryInstalled&&metadata?await Promise.all(pool.map(c=>packCachedBlob(c.id))):[];
-  if(epoch!==offlineHintEpoch||select.value!==setId||document.getElementById('cardSource').value!==source)return;
+  if(epoch!==offlineHintEpoch||!visible()||select.value!==setId||document.getElementById('cardSource').value!==source)return;
   let ready=metadata;
   for(let i=0;ready&&!libraryInstalled&&i<pool.length;i+=4){
-    if(epoch!==offlineHintEpoch)return;
+    if(epoch!==offlineHintEpoch||!visible())return;
     const usable=await Promise.all(pool.slice(i,i+4).map((c,j)=>packArtworkIsUsable(c,blobs[i+j])));ready=usable.every(Boolean);
   }
-  if(epoch!==offlineHintEpoch)return;
+  if(epoch!==offlineHintEpoch||!visible())return;
   let hint=document.getElementById('offlinePackHint');if(!hint){hint=document.createElement('div');hint.id='offlinePackHint';hint.className='v13-offline-hint';select.parentElement?.appendChild(hint);}
   hint.textContent=libraryInstalled?'✓ Exact artwork pack installed · offline-ready':ready?'✓ Offline-ready · cards and artwork cached':selectedSet?._libraryKey?(isOnlineV13()?'Exact artwork downloads when you open this set':'Exact artwork pack not installed'):isOnlineV13()?'Open this set online to cache cards and artwork':'Cards or artwork are not fully cached for this set';
   hint.classList.toggle('ready',ready);
