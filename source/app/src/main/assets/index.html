@@ -78,7 +78,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>hf</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>hg</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -95,7 +95,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214hf</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214hg</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -907,9 +907,9 @@
         <div id="ballDropGame" class="panel arcade-game ball-drop-game" hidden>
           <div class="arcade-full-head"><button class="game-exit" data-exit-game>‹ ARCADE</button><div class="arcade-mascot"><img src="arcade/sprites/items/poke-ball.png" alt="Poké Ball" /><span>CELADON PRIZE MACHINE</span></div></div>
           <div class="section-head ball-drop-head"><div><div class="eyebrow">POKÉ BALL DROP</div><h2>Ball <span id="ballDropRound">1</span>/<span id="ballDropRoundMax">3</span></h2></div><div class="bank-display">COINS <b id="ballDropScore">0</b></div></div>
-          <p class="muted small ball-drop-help">Drag the Poké Ball across the launch rail (or tap where you want it), then drop. Use one left/right nudge while the main ball is falling. Move pins and uncollected pickups stay put. Only won slots reroll. ×2 doubles prizes, UP upgrades every slot, and M transforms your ball and upgrades its landing prize.</p>
+          <p class="muted small ball-drop-help">Drag the Poké Ball across the launch rail (or tap where you want it), then drop.  Move pins and uncollected pickups stay put. Only won slots reroll. ×2 doubles prizes, UP upgrades every slot, and M transforms your ball and upgrades its landing prize.</p>
           <p id="ballDropMachineEvent" class="ball-drop-machine-event" role="status" hidden></p>
-          <div class="ball-drop-chain" title="Unique moves +1, pickups +2, combinations +2. Main ball only. Highest tier pays on landing."><div class="ball-drop-chain-caption"><b>MOVE CHAIN</b><span id="ballDropChainLabel">READY · 0 pts · +0 coins · Next 5</span></div><div id="ballDropChainMeter" class="ball-drop-chain-meter" role="progressbar" aria-label="Main ball move chain" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-tier="Ready"><i id="ballDropChainFill"></i></div><small>Unique move +1 · Pickup +2 · Combo +2</small></div>
+          <div class="ball-drop-chain" title="One point per distinct pin physically hit. Main ball only. Highest tier pays on landing."><div class="ball-drop-chain-caption"><b>PIN CHAIN</b><span id="ballDropChainLabel">READY · 0 pins · +0 coins · Next 8</span></div><div id="ballDropChainMeter" class="ball-drop-chain-meter" role="progressbar" aria-label="Main ball pin chain" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" data-tier="Ready"><i id="ballDropChainFill"></i></div><small>Each distinct pin hit +1</small></div>
           <div id="ballDropEventLog" class="ball-drop-event-log" aria-live="polite"></div>
           <div class="ball-drop-machine">
             <canvas id="ballDropBackboardCanvas" width="720" height="1004" aria-hidden="true"></canvas>
@@ -920,11 +920,10 @@
             <canvas id="ballDropEffectsCanvas" width="720" height="1004" aria-hidden="true"></canvas>
             <div id="ballDropAimSurface" class="ball-drop-aim-surface" role="application" aria-label="Touch-aim Poké Ball prize machine with move pins, persistent power-ups and persistent prizes"></div>
             <div id="ballDropToastStack" class="ball-drop-toast-stack" aria-live="polite"></div>
-            <div id="ballDropPerkOffer" class="ball-drop-perk-offer" hidden><div class="ball-drop-perk-card"><h3>Choose a run perk</h3><p>You collected a PERK pickup! Pick one upgrade for your remaining balls.</p><div id="ballDropPerkChoices" class="ball-drop-perk-choices"></div></div></div>
+            <div id="ballDropPerkOffer" class="ball-drop-perk-offer" hidden><div class="ball-drop-perk-card"><h3>Choose a run perk</h3><p>You collected a PERK pickup! Pick one reward or upgrade before continuing.</p><div id="ballDropPerkChoices" class="ball-drop-perk-choices"></div></div></div>
             <div id="ballDropLanding" class="ball-drop-landing" hidden><b id="ballDropLandingTitle">PRIZE</b><span id="ballDropLandingScore">+0</span><small id="ballDropLandingDetail">Ready</small></div>
           </div>
-          <div class="game-actions ball-drop-actions"><label class="ball-drop-type-label" for="ballDropBallType"><span>Launch ball</span><select id="ballDropBallType"><option value="pokeBall">Poké Ball · balanced</option><option value="heavyBall">Heavy Ball · fast / low bounce</option><option value="sportBall">Sport Ball · high bounce</option><option value="lureBall">Lure Ball · wider pickup reach</option></select></label><button class="primary" id="ballDropBtn">DROP BALL</button></div>
-          <div class="game-actions ball-drop-flight-controls"><button type="button" class="secondary" id="ballDropNudgeLeft" aria-label="Nudge ball left" disabled>◀</button><div class="ball-drop-charge-control"><small id="ballDropNudgeStatus" aria-live="polite">1 nudge per drop</small></div><button type="button" class="secondary" id="ballDropNudgeRight" aria-label="Nudge ball right" disabled>▶</button></div>
+          <div class="game-actions ball-drop-actions"><label class="ball-drop-type-label" for="ballDropBallType"><span>Launch ball</span><select id="ballDropBallType"><option value="pokeBall">Poké Ball · balanced</option><option value="heavyBall">Heavy Ball · fast / low bounce</option><option value="sportBall">Sport Ball · slow / high bounce</option><option value="lureBall">Lure Ball · wide pickup radius</option></select></label><button class="primary" id="ballDropBtn">DROP BALL</button></div>
           <details class="ball-drop-options"><summary>Board details &amp; settings</summary>
             <div class="ball-drop-options-content"><p id="ballDropMoveLegend" class="muted small ball-drop-help" aria-label="Moves on this board"></p><p id="ballDropPowerLegend" class="muted small ball-drop-help" aria-label="Pickups remaining on this board"></p><p id="ballDropComboStatus" class="muted small ball-drop-help" aria-label="Move combinations">COMBOS: 0 THIS DROP · 0 THIS RUN</p><div class="ball-drop-feedback-options"><label><input type="checkbox" id="ballDropVisuals" checked> Extra effects</label><label><input type="checkbox" id="ballDropSound"> Sound effects</label></div></div>
           </details>
