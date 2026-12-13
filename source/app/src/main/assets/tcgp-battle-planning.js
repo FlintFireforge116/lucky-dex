@@ -30,7 +30,7 @@
   // Stadiums and additional metadata still fail closed. Do not copy live UIDs.
   // Exact printed roots; no generic permission for unclassified Stadium choices.
   const stadiumActionIds=new Set(['sv4pt5-81','neo4-100','neo3-61','neo4-99','dp1-114','bw4-90','swsh3-169','swsh7-144','swsh7-230','swsh2-169','swsh8-282','sm5-130','sv9-150','sv10-244','bwp-BW28','bwp-BW39','SNAP99-sign-2','SNAP99-cosmic-2']);
-  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76','xy5-140','sv3-192','sv1-167','swsh3-170','sm11-193','sm10-179','ex3-85','pop3-10',...stadiumActionIds]);
+  const plainStadiums=new Set(['neo1-97','SNAPFOUNJA-078','swsh10-155','swsh10-214','ex14-75','swsh6-148','swsh10-213','sm10-183','ex11-94','hgss3-76','xy5-140','sv3-192','sv1-167','swsh3-170','sm11-193','sm10-179','ex3-85','pop3-10','ex16-79',...stadiumActionIds]);
   function publicStadium(r){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
@@ -286,7 +286,10 @@
     if(raw.xy8DragonDance!==undefined)out.xy8DragonDance=bool(raw.xy8DragonDance);
     if(raw.cpuDenialTurns!==undefined){const ts=list(raw.cpuDenialTurns).map(num);if(ts.length>3||ts.some((t,i)=>t>turn||i>0&&t<=ts[i-1]))fail('invalid public denial history');out.cpuDenialTurns=ts;}
     for(const k of slotHistoryCounters)if(raw[k]!==undefined){out[k]=num(raw[k]);if(k.endsWith('Turn')&&out[k]>turn)fail('future slot attack history');}
-    if(raw.lastHandEnergyType!==undefined){if(raw.lastHandEnergyAttachedTurn===undefined)fail('missing hand Energy attachment turn');out.lastHandEnergyType=energy(raw.lastHandEnergyType);}
+    if(raw.lastHandEnergyType!==undefined){if(raw.lastHandEnergyAttachedTurn===undefined)fail('missing hand Energy attachment turn');
+      // Special Energy providers can report a wildcard here; this is historical
+      // attachment metadata, not a Basic Energy pool or a zone supply type.
+      out.lastHandEnergyType=raw.lastHandEnergyType==='Miracle'?'Miracle':energy(raw.lastHandEnergyType);}
     if(raw.lastHandEnergyAttachedTurn!==undefined&&raw.lastHandEnergyType===undefined)fail('missing hand Energy attachment type');
     if(raw.dp7DiscardedBasicAttack!==undefined)out.dp7DiscardedBasicAttack=energyCounts(raw.dp7DiscardedBasicAttack);
     if(raw.lastDamageSource!==undefined)out.lastDamageSource=publicDamageSource(raw.lastDamageSource,refs,turn);
@@ -348,13 +351,29 @@
     const last=['lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid'];
     if(last.some(k=>raw[k]!==undefined)){
       const id=card(raw.lastAttackCardId),name=publicAttackName(raw.lastAttackName);
-      if(!data.cardById(id).attacks?.some(a=>a.name===name))fail('unsupported copied attack history');
       out.lastAttackName=name;out.lastAttackCardId=id;out.lastAttackUid=publicUid(refs,who,raw.lastAttackUid);
       out.lastAttackTurn=num(raw.lastAttackTurn);out.lastAttackOwnTurn=num(raw.lastAttackOwnTurn);
       if(out.lastAttackTurn>turn||out.lastAttackOwnTurn>out.turnCount)fail('future attack history');
     }
     if(raw.attackCounts!==undefined){const counts=raw.attackCounts;if(!counts||typeof counts!=='object'||Array.isArray(counts))fail('invalid attack counts');out.attackCounts=Object.fromEntries(Object.keys(counts).map(k=>[publicAttackName(k),num(counts[k])]));}
     if(raw.neoObservedAttack!==undefined){const r=raw.neoObservedAttack;keys(r,['turn','cardId','attackIndex','witnesses'],'observed attack');const id=card(r.cardId),index=num(r.attackIndex),t=num(r.turn);if(t>turn||!data.cardById(id).attacks?.[index])fail('invalid observed attack');out.neoObservedAttack={turn:t,cardId:id,attackIndex:index,witnesses:list(r.witnesses).map(uid=>publicUid(refs,who,uid))};}
+  }
+  // Perfection records the actual attacker in lastAttackCardId and the
+  // printed donor/index in the opposing side's public attack witness. Verify
+  // the two records together after both sides have been projected. The donor
+  // can have left play; never inspect hidden zones to recover its identity.
+  function validateAttackHistory(observation){
+    for(const who of SIDES){
+      const b=observation.sides[who];if(b.lastAttackCardId===undefined)continue;
+      const attacker=data.cardById(b.lastAttackCardId);
+      if(attacker.attacks?.some(a=>a.name===b.lastAttackName))continue;
+      const witness=observation.sides[who==='player'?'opponent':'player'].neoObservedAttack;
+      const donor=witness&&data.cardById(witness.cardId);
+      if(!['sm11-71','sm11-222','sm11-242'].includes(attacker.reprintOf||attacker.id)||
+         witness?.turn!==b.lastAttackTurn||!donor?.battleEnabled||
+         !effects.matchesFilter(donor,{isExOrGX:true})||donor.attacks?.[witness.attackIndex]?.name!==b.lastAttackName)
+        fail('unsupported copied attack history');
+    }
   }
   // Public, finite Energy and suppression state. Keep original physical
   // counters and remap conversion endpoints, never hidden identities.
@@ -501,6 +520,7 @@
     // Expired markers have no effect and cannot become current again.
     if(state.sm10GXAttack!==undefined){const r=state.sm10GXAttack;keys(r,['side','uid','turn'],'GX attack marker');const t=num(r.turn),who=sideOf(r.side);if(t>observation.turnNumber)fail('future GX attack marker');if(t===observation.turnNumber){const found=refs[who].find(x=>x.live===r.uid);if(!found||who!==viewer)fail('unsupported current GX attack reference');observation.sm10GXAttack={side:who,uid:found.public,turn:t};}}
     for(const who of SIDES){const raw=state.sides[who],out=observation.sides[who];projectSideHistory(raw,out,refs,who,observation.turnNumber,state.stadium);projectSlotHistory(raw.active,out.active,refs,observation.turnNumber,out.turnCount);projectLinkedAttacks(raw.active,out.active,refs,who,observation.turnNumber);raw.bench.forEach((slot,i)=>{projectSlotHistory(slot,out.bench[i],refs,observation.turnNumber,out.turnCount);projectLinkedAttacks(slot,out.bench[i],refs,who,observation.turnNumber);});}
+    validateAttackHistory(observation);
     observation.modifiers=publicModifiers(state.modifiers||[],Object.fromEntries(SIDES.map(w=>[w,refs[w].filter(r=>!r.departed)])));
     if(state.delayedEffects!==undefined)observation.delayedEffects=publicDelayed(state.delayedEffects,refs,observation.turnNumber);
     if(memory!==null)attachKnowledge(observation,memory);
