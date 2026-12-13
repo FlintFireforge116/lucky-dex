@@ -7,6 +7,14 @@
   const EXPANSION_MOVES=['flamethrower','iceBeam','thunderbolt','phantomForce','trickRoom','doubleTeam','surf','whirlwind','hyperBeam','leechSeed','protect','wish'];
   const SPECIAL_PIN_TYPES=['explosion','teleport','stickyWeb','gravity','metronome',...EXPANSION_MOVES];
   const MAX_MOVE_PINS=10;
+  // Combos are order-independent and earned by actual successful move activations.
+  const COMBOS=[
+    {id:'electrifiedSurge',label:'ELECTRIFIED SURGE',moves:['surf','thunderbolt']},
+    {id:'steamCloud',label:'STEAM CLOUD',moves:['iceBeam','flamethrower']},
+    {id:'spectralHarvest',label:'SPECTRAL HARVEST',moves:['leechSeed','phantomForce']},
+    {id:'guardianWish',label:'GUARDIAN WISH',moves:['protect','wish']},
+    {id:'webBurn',label:'WEB BURN',moves:['stickyWeb','flamethrower']}
+  ];
   const POWERUP_TYPES=['extraBall','ballRain','luckyEgg','rareCandy','masterBall','greatBall','ultraBall','amuletCoin','duskBall'];
   const SPECIAL_META={
     explosion:{label:'EXPLOSION',short:'X',color:'#ff7a58'},
@@ -63,7 +71,7 @@
   }
 
   function createRun(){
-    return {round:0,totalBalls:3,ballsRemaining:3,extraBallsAwarded:0,score:0,coinRewards:0,ordinaryPoints:0,jackpots:0,cardWins:0,boosterWins:0,mysteryWins:0,dropping:false,finished:false,awarded:false,activeBalls:[],pendingRewards:0,mainSettled:false,settledSlot:null,token:0,pegField:[],prizeBoard:[],powerups:[],powerupsInitialized:false,prizeBoardInitialized:false,haul:[],cardReveals:[],events:[],toasts:[],aimX:BOARD_CONFIG.width/2,boardSerial:0,legacyMode:false};
+    return {round:0,totalBalls:3,ballsRemaining:3,extraBallsAwarded:0,score:0,coinRewards:0,ordinaryPoints:0,jackpots:0,cardWins:0,boosterWins:0,mysteryWins:0,dropping:false,finished:false,awarded:false,activeBalls:[],pendingRewards:0,mainSettled:false,settledSlot:null,token:0,pegField:[],prizeBoard:[],powerups:[],powerupsInitialized:false,prizeBoardInitialized:false,haul:[],cardReveals:[],events:[],toasts:[],aimX:BOARD_CONFIG.width/2,boardSerial:0,legacyMode:false,turnCombos:0,totalCombos:0,bestDropCombos:0};
   }
 
   // Legacy payout helpers retained so old save/tests and old in-flight models remain valid.
@@ -121,7 +129,10 @@
     const field=basePegField(),candidates=field.filter(p=>!p.edge&&p.row>=2&&p.row<=BOARD_CONFIG.pegRows-2),chosen=[];
     while(chosen.length<MAX_MOVE_PINS&&candidates.length){const i=Math.min(candidates.length-1,Math.floor(rng()*candidates.length));chosen.push(candidates.splice(i,1)[0]);}
     const types=['teleport','teleport','explosion','stickyWeb','gravity','metronome'];
-    const pool=[...EXPANSION_MOVES];while(types.length<chosen.length&&pool.length){const i=clamp(Math.floor(rng()*pool.length),0,pool.length-1);types.push(pool.splice(i,1)[0]);}
+    const pool=[...EXPANSION_MOVES];
+    // Some boards deliberately contain a discoverable pair; other boards remain random.
+    if(rng()<.5){const combo=COMBOS[clamp(Math.floor(rng()*COMBOS.length),0,COMBOS.length-1)];for(const type of combo.moves){const i=pool.indexOf(type);if(i>=0&&types.length<chosen.length){types.push(type);pool.splice(i,1);}}}
+    while(types.length<chosen.length&&pool.length){const i=clamp(Math.floor(rng()*pool.length),0,pool.length-1);types.push(pool.splice(i,1)[0]);}
     chosen.forEach((p,i)=>{p.special=types[i];if(i<2)p.warpId='warp-a';});
     return field;
   }
@@ -252,6 +263,38 @@
   function pinContactRadius(ball,p){return collisionRadius(ball)+Math.max(1,Number(p?.r)||PEG_RADIUS);}
   function renderPinRegion(p){const ctx=layerContext('pins');if(!ctx||!p)return false;const pad=Math.max(36,(Number(p.r)||PEG_RADIUS)+28);ctx.clearRect(p.x-pad,p.y-pad,pad*2,pad*2);p.special?drawSpecialPin(ctx,p):drawNormalPin(ctx,p);return true;}
 
+  function chainMove(ball,p,now,pinList,rng,radius){
+    // At most two remotely activated pins per ball, including the ordinary Thunderbolt.
+    if((ball.remoteActivations||0)>=2)return null;
+    const target=pinList.filter(q=>q!==p&&q.special&&SPECIAL_META[q.special]&&!['teleport','metronome','thunderbolt'].includes(q.special)&&Math.hypot(q.x-p.x,q.y-p.y)<=radius&&!ball.activatedMoves?.[q.special]&&!ball.moveUsed?.[q.special]&&(ball.specialCooldown?.[q.id]==null||now-ball.specialCooldown[q.id]>=180)).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+    if(!target)return null;
+    ball.remoteActivations=(ball.remoteActivations||0)+1;
+    return triggerSpecial(ball,target,now,pinList,rng);
+  }
+  function recordMove(ball,type,p,now,pinList,rng){
+    ball.activatedMoves ||= {};ball.activatedMoves[type]=true;
+    ball.combos ||= {};
+    for(const combo of COMBOS){
+      if(ball.combos[combo.id]||!combo.moves.every(t=>ball.activatedMoves[t]))continue;
+      // Mark before dispatching any follow-on move, so nested chains cannot re-enter.
+      ball.combos[combo.id]=true;ball.comboCount=(ball.comboCount||0)+1;
+      ball.moveEvents ||= [];ball.moveEvents.push('COMBO · '+combo.label);
+      if(combo.id==='electrifiedSurge'){
+        const effect=chainMove(ball,p,now,pinList,rng,260);
+        if(effect)ball.moveEvents.push('SURGE → '+SPECIAL_META[effect.effect].label);
+        else ball.comboCoins=(ball.comboCoins||0)+30;
+      }else if(combo.id==='steamCloud'){
+        ball.phaseUntil=Math.max(Number(ball.phaseUntil)||0,now+650);
+      }else if(combo.id==='spectralHarvest'){
+        ball.comboCoins=(ball.comboCoins||0)+40;
+      }else if(combo.id==='guardianWish'){
+        ball.rewardUpgrades=Math.min(4,(Number(ball.rewardUpgrades)||0)+1);
+      }else if(combo.id==='webBurn'){
+        ball.webbedPinId=null;ball.burnPasses=Math.min(5,Math.max(0,Number(ball.burnPasses)||0)+2);ball.burnUntil=Math.max(Number(ball.burnUntil)||0,now+1200);ball.burnedPins ||= {};
+        if(Math.abs(ball.vy)<150)ball.vy=150;
+      }
+    }
+  }
   function triggerSpecial(ball,p,now,pinList,rng=Math.random){
     if(!p.special||!SPECIAL_META[p.special])return null;ball.specialCooldown ||= {};const last=ball.specialCooldown[p.id];if(last!=null&&now-last<180)return null;ball.specialCooldown[p.id]=now;p.hitUntil=now+300;let type=p.special;
     if(type==='metronome'){
@@ -275,11 +318,11 @@
       else if(type==='wish'){ball.rewardUpgrades=Math.min(4,(Number(ball.rewardUpgrades)||0)+1);}
       else if(type==='doubleTeam'){if(!ball.isRain&&ball.countsAsDrop)ball.splitRequested=true;}
       else if(type==='thunderbolt'){
-        // One nearby non-Warp, non-Metronome, non-Thunderbolt move; no recursive chain.
-        const target=pinList.filter(q=>q!==p&&q.special&&!['teleport','metronome','thunderbolt'].includes(q.special)&&Math.hypot(q.x-p.x,q.y-p.y)<=200&&!(ball.moveUsed[q.special])).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
-        if(target){const effect=triggerSpecial(ball,target,now,pinList,rng);if(effect)ball.moveEvents.push('THUNDERBOLT → '+SPECIAL_META[effect.effect].label);}
+        const effect=chainMove(ball,p,now,pinList,rng,200);
+        if(effect)ball.moveEvents.push('THUNDERBOLT → '+SPECIAL_META[effect.effect].label);
         else{ball.vx+=(ball.x<BOARD_CONFIG.width/2?1:-1)*250;}
       }
+      recordMove(ball,type,p,now,pinList,rng);
       return {source:p.special,effect:type};
     }
     if(type==='explosion'){
@@ -295,6 +338,7 @@
     else if(type==='teleport'){
       const other=pinList.find(x=>x!==p&&x.special==='teleport'&&x.warpId===p.warpId);if(other){const cr=collisionRadius(ball);ball.specialCooldown[other.id]=now;ball.x=other.x;ball.y=clamp(other.y+other.r+cr+5,cr,BOARD_CONFIG.slotTop-cr-2);ball.vy=Math.max(100,Math.abs(ball.vy)*.8);ball.vx+=(rng()-.5)*80;other.hitUntil=now+260;}
     }
+    recordMove(ball,type,p,now,pinList,rng);
     return {source:p.special,effect:type};
   }
   function resolvePin(ball,p,now,pinList,rng=Math.random){
@@ -392,7 +436,7 @@
   function awardPickupBonuses(model,ball,prize,wasMystery){
     if(ball.pickupBonusesPaid)return 0;ball.pickupBonusesPaid=true;const hits=Number(ball.pinHits)||0;
     const amulet=ball.amuletStart==null?0:Math.min(100,Math.max(0,hits-ball.amuletStart)*5),leech=ball.leechStart==null?0:Math.min(40,Math.max(0,hits-ball.leechStart)*5);
-    const bonus=amulet+leech+(prize.type==='coin'?0:Number(ball.nonCoinBonus)||0)+(ball.duskBonus&&!wasMystery?50:0);
+    const bonus=amulet+leech+Math.min(70,Math.max(0,Number(ball.comboCoins)||0))+(prize.type==='coin'?0:Number(ball.nonCoinBonus)||0)+(ball.duskBonus&&!wasMystery?50:0);
     if(bonus){model.coinRewards+=bonus;model.score+=bonus;addEvent(model,`BONUS · +${fmt(bonus)} COINS`,'coin');}return bonus;
   }
   async function resolvePrize(model,ball,slot,rng=Math.random){
@@ -439,7 +483,11 @@
     if(run!==model||!model.mainSettled||model.pendingRewards>0||model.activeBalls.some(b=>!b.settled))return false;if(turnTimer)return false;
     turnTimer=setTimeout(()=>{turnTimer=null;if(run!==model)return;hideLanding();model.settledSlot=null;if(model.round>=model.totalBalls){model.finished=true;model.dropping=false;completeRun(model);return;}model.dropping=false;prepareTurn(model);const button=el('ballDropBtn');if(button){button.disabled=false;button.textContent='DROP BALL';}},850);return true;
   }
+  function renderComboStatus(model=run){const status=el('ballDropComboStatus');if(status)status.textContent=`COMBOS: ${model?.turnCombos||0} THIS DROP · ${model?.totalCombos||0} THIS RUN`;}
   function consumeMoveEvents(model,ball,rng=Math.random){
+    const fresh=Math.max(0,(ball.comboCount||0)-(ball.reportedCombos||0));
+    if(fresh){ball.reportedCombos=ball.comboCount;model.turnCombos=(model.turnCombos||0)+fresh;model.totalCombos=(model.totalCombos||0)+fresh;model.bestDropCombos=Math.max(model.bestDropCombos||0,model.turnCombos);renderComboStatus(model);}
+
     for(const message of ball.moveEvents||[])addEvent(model,message,'power');ball.moveEvents=[];
     if(!ball.splitRequested)return null;ball.splitRequested=false;
     if(model.splitUsed||ball.settled||ball.isRain||!ball.countsAsDrop)return null;model.splitUsed=true;
@@ -454,20 +502,20 @@
       renderBalls();renderEffects(now);if(model.dropping&&(model.activeBalls.length||model.pendingRewards)){raf=requestAnimationFrame(frame);}else{raf=null;maybeFinishTurn(model);}
     };raf=requestAnimationFrame(frame);
   }
-  function dropBall(){const model=run;if(!model||model.dropping||model.finished||model.round>=model.totalBalls)return false;model.dropping=true;hideLanding();triggerLaunchGlow();const button=el('ballDropBtn');if(button)button.disabled=true;const x=setAimX(model,model.aimX),main=createBall({x,y:96,r:BALL_RADIUS,isRain:false});model.activeBalls=[main];model.splitUsed=false;model.ball=main;model.mainSettled=false;const token=++model.token;renderBalls();renderEffects();animate(model,token);return true;}
+  function dropBall(){const model=run;if(!model||model.dropping||model.finished||model.round>=model.totalBalls)return false;model.dropping=true;hideLanding();triggerLaunchGlow();const button=el('ballDropBtn');if(button)button.disabled=true;const x=setAimX(model,model.aimX),main=createBall({x,y:96,r:BALL_RADIUS,isRain:false});model.activeBalls=[main];model.turnCombos=0;renderComboStatus(model);model.splitUsed=false;model.ball=main;model.mainSettled=false;const token=++model.token;renderBalls();renderEffects();animate(model,token);return true;}
 
   function completeRun(model=run){
     if(!model||model.awarded||!model.finished)return false;model.awarded=true;const legacy=model.legacyMode,payout=legacy?payoutFor({ordinaryPoints:model.ordinaryPoints,jackpots:model.jackpots}):{totalCoins:Math.max(0,Math.round(model.coinRewards||0))};const s=root.state||globalThis.state;const previousBest=Number(s?.arcade?.bestBallDrop||0);if(s?.arcade){s.arcade.bestBallDrop=Math.max(previousBest,Number(model.score)||0);s.arcade.ballDropJackpots=Number(s.arcade.ballDropJackpots||0)+Number(model.jackpots||0);}root.save?.();const awarded=platform()?.awardRun?.({gameId:'ballDrop',label:'Poké Ball Drop',score:model.score,coins:payout.totalCoins,dailyEligible:false,dailyReward:null})||{coinsAwarded:payout.totalCoins,itemAwarded:null};root.save?.();
     const extras=[];if(model.cardWins)extras.push(`${model.cardWins} card${model.cardWins===1?'':'s'}`);if(model.boosterWins)extras.push(`${model.boosterWins} booster${model.boosterWins===1?'':'s'}`);if(model.jackpots)extras.push(`${model.jackpots} jackpot${model.jackpots===1?'':'s'}`);
-    const review={title:'PRIZE MACHINE COMPLETE',mode:legacy?'Classic':'Prize Machine',difficulty:legacy?'Classic':'Standard',metricLabel:legacy?'SCORE':'COINS WON',metricValue:legacy?fmt(model.score):fmt(awarded.coinsAwarded),stats:[{label:'Balls Played',value:String(model.totalBalls||model.round||0)},{label:'Jackpots',value:String(model.jackpots||0)},{label:'Cards Won',value:String(model.cardWins||0)},{label:'Boosters Won',value:String(model.boosterWins||0)}],pbs:[{label:'Best Score',value:String(s?.arcade?.bestBallDrop||model.score||0),isNew:Number(model.score||0)>previousBest}],rewards:[{label:'Lucky Coins',value:String(awarded.coinsAwarded||0)},...(awarded.itemAwarded?[{label:'Bonus',value:platform()?.formatItemAward?.(awarded.itemAwarded)||''}]:[]),...((model.haul||[]).slice(0,4).map(row=>({label:String(row.title||'Prize'),value:String(row.subtitle||'Won')})))]};
+    const review={title:'PRIZE MACHINE COMPLETE',mode:legacy?'Classic':'Prize Machine',difficulty:legacy?'Classic':'Standard',metricLabel:legacy?'SCORE':'COINS WON',metricValue:legacy?fmt(model.score):fmt(awarded.coinsAwarded),stats:[{label:'Balls Played',value:String(model.totalBalls||model.round||0)},{label:'Jackpots',value:String(model.jackpots||0)},{label:'Cards Won',value:String(model.cardWins||0)},{label:'Boosters Won',value:String(model.boosterWins||0)},{label:'Move Combos',value:String(model.totalCombos||0)},{label:'Best Drop Combo',value:String(model.bestDropCombos||0)}],pbs:[{label:'Best Score',value:String(s?.arcade?.bestBallDrop||model.score||0),isNew:Number(model.score||0)>previousBest}],rewards:[{label:'Lucky Coins',value:String(awarded.coinsAwarded||0)},...(awarded.itemAwarded?[{label:'Bonus',value:platform()?.formatItemAward?.(awarded.itemAwarded)||''}]:[]),...((model.haul||[]).slice(0,4).map(row=>({label:String(row.title||'Prize'),value:String(row.subtitle||'Won')})))]};
     session()?.showResult?.('ballDrop',{title:'PRIZE MACHINE COMPLETE',metricLabel:legacy?'SCORE':'COINS WON',metricValue:legacy?`${fmt(model.score)} points${model.jackpots?` · ${model.jackpots} jackpot${model.jackpots===1?'':'s'}`:''}`:`${fmt(awarded.coinsAwarded)}${extras.length?` · ${extras.join(' · ')}`:''}`,coinsAwarded:awarded.coinsAwarded,itemAwarded:awarded.itemAwarded,details:model.haul||[],cardReveals:model.cardReveals||[],bestText:'',review,onReplay:startRun,onBack:()=>root.LuckyDexArcadeWorld?.backFromGame?.(true)});return true;
   }
-  function startRun(){stop();session()?.hideResult?.();run=createRun();run.pegField=createPegField();renderMoveLegend(run);const button=el('ballDropBtn');if(button){button.disabled=false;button.textContent='DROP BALL';}hideLanding();renderEvents(run);prepareTurn(run);renderAllLayers();return run;}
+  function startRun(){stop();session()?.hideResult?.();run=createRun();run.pegField=createPegField();renderMoveLegend(run);renderComboStatus(run);const button=el('ballDropBtn');if(button){button.disabled=false;button.textContent='DROP BALL';}hideLanding();renderEvents(run);prepareTurn(run);renderAllLayers();return run;}
   function open(){if(typeof document!=='undefined'){['voltorbGame','clefairyGame','berryGame','fossilGame','dittoGame','quizGame','ballDropGame','unownGame','safariGame','berryPickerGame','tilePuzzleGame'].forEach(id=>{const n=el(id);if(n)n.hidden=id!=='ballDropGame';});document.body.classList.add('arcade-open','arcade-mode');}session()?.mount?.('ballDrop');startRun();return true;}
   function aimFromPointer(event){const model=run,surface=el('ballDropAimSurface');if(!model||!surface||model.dropping||model.finished)return false;const rect=surface.getBoundingClientRect?.();if(!rect?.width)return false;const clientX=Number(event?.clientX);if(!Number.isFinite(clientX))return false;setAimX(model,(clientX-rect.left)*(BOARD_CONFIG.width/rect.width));renderBalls();return true;}
   function wire(){if(typeof document==='undefined')return;const button=el('ballDropBtn'),surface=el('ballDropAimSurface');if(button)button.onclick=dropBall;if(surface?.addEventListener){let aiming=false;surface.addEventListener('pointerdown',event=>{if(run?.dropping||run?.finished)return;aiming=true;surface.setPointerCapture?.(event.pointerId);aimFromPointer(event);});surface.addEventListener('pointermove',event=>{if(aiming)aimFromPointer(event);});const end=event=>{aiming=false;surface.releasePointerCapture?.(event.pointerId);};surface.addEventListener('pointerup',end);surface.addEventListener('pointercancel',end);}}
 
-  const api={BOARD_CONFIG,SLOT_POINTS,PIN_BONUS,BALL_RADIUS,RAIN_RADIUS,BALL_COLLISION_RADIUS,RAIN_COLLISION_RADIUS,EDGE_PIN_INSET,PHYSICS_MAX_STEP,SPECIAL_PIN_TYPES,EXPANSION_MOVES,MAX_MOVE_PINS,POWERUP_TYPES,POWER_WEIGHTS,withRewardDeadline,fanfareKindForPrize,createRun,payoutDelta,applyLanding,generatePrizeBoard,rollMysteryReward,upgradePrize,createPegField,pegs:basePegField,powerupPocketCandidates,generatePowerups,createRainBalls,applyPowerup,resolvePrize,consumeMoveEvents,_testSettleBall:settleBall,_testDrawPokeball:drawPokeball,addEvent,setAimX,hydratePrizeForSlot,refreshPrizeSlot,completeRun,startRun,dropBall,stop,open,draw,stepBall,prepareTurn,_testTriggerSpecial:triggerSpecial};
+  const api={BOARD_CONFIG,SLOT_POINTS,PIN_BONUS,BALL_RADIUS,RAIN_RADIUS,BALL_COLLISION_RADIUS,RAIN_COLLISION_RADIUS,EDGE_PIN_INSET,PHYSICS_MAX_STEP,SPECIAL_PIN_TYPES,EXPANSION_MOVES,COMBOS,MAX_MOVE_PINS,POWERUP_TYPES,POWER_WEIGHTS,withRewardDeadline,fanfareKindForPrize,createRun,payoutDelta,applyLanding,generatePrizeBoard,rollMysteryReward,upgradePrize,createPegField,pegs:basePegField,powerupPocketCandidates,generatePowerups,createRainBalls,applyPowerup,resolvePrize,consumeMoveEvents,_testSettleBall:settleBall,_testDrawPokeball:drawPokeball,addEvent,setAimX,hydratePrizeForSlot,refreshPrizeSlot,completeRun,startRun,dropBall,stop,open,draw,stepBall,prepareTurn,_testTriggerSpecial:triggerSpecial};
   root.LuckyDexBallDropV0180=api;root.LuckyDexBallDropV0271=api;root.LuckyDexBallDropV0272=api;root.LuckyDexBallDropV0274=api;root.LuckyDexBallDropV0275=api;root.LuckyDexBallDropV0276=api;root.LuckyDexBallDropV0277=api;root.LuckyDexBallDropV0278=api;root.LuckyDexBallDropV0279=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   if(typeof document!=='undefined')wire();
