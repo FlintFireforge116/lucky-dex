@@ -1,0 +1,34 @@
+/* 1214he: preserve the canvas coordinate ratio; compact only Ball Drop. */
+#ballDropGame:not([hidden]){gap:5px;padding-inline:8px;padding-bottom:max(10px,env(safe-area-inset-bottom));}
+#ballDropGame > .arcade-session-strip{display:none;} /* duplicate run count; actual game HUD remains */
+#ballDropGame > .ball-drop-head{min-height:26px;flex:none;}
+#ballDropGame .ball-drop-head .eyebrow{font-size:9px;line-height:1.1;}
+#ballDropGame .ball-drop-head h2{font-size:16px;line-height:1.2;}
+#ballDropGame .ball-drop-head .bank-display b{font-size:20px;}
+#ballDropGame > .ball-drop-chain{flex:none;margin:0;padding:4px 7px;}
+#ballDropGame .ball-drop-chain-meter{height:5px;margin:2px 0 0;}
+#ballDropGame .ball-drop-chain small{display:none;} /* full scoring rule is also in the chain title */
+#ballDropGame > .ball-drop-event-log{flex:none;height:38px;min-height:38px;grid-template-rows:repeat(2,18px);gap:2px;margin:0;}
+#ballDropGame .ball-drop-log-entry{padding:2px 7px;font-size:9px;line-height:12px;}
+#ballDropGame > .ball-drop-machine-event:not([hidden]){flex:none;margin:0;padding:4px 6px;}
+#ballDropGame > .ball-drop-machine{
+  flex:0 0 auto;box-sizing:content-box;width:min(calc(100% - 4px),426px);max-width:426px;
+  height:auto;aspect-ratio:720/1004;align-self:center;margin:0 auto;
+}
+/* Use available height on shorter phones, without ever flattening the board.
+   If even the minimum cannot fit, the existing game scroll container takes over. */
+@media(max-height:820px){
+  #ballDropGame > .ball-drop-machine{width:clamp(min(82%,320px),calc(71.713dvh - 215px),min(calc(100% - 4px),426px));}
+}
+#ballDropGame > .ball-drop-actions{gap:5px;align-items:stretch;}
+#ballDropGame .ball-drop-type-label{justify-content:flex-end;}
+#ballDropGame .ball-drop-type-label > span{display:none;}
+#ballDropGame .ball-drop-type-label select,#ballDropGame .ball-drop-actions #ballDropBtn{min-height:44px;}
+#ballDropGame > .ball-drop-flight-controls{margin:0 auto;gap:5px;}
+#ballDropGame .ball-drop-charge-control{gap:0;}
+#ballDropGame .ball-drop-charge-control label{line-height:1.15;}
+#ballDropGame .ball-drop-options{flex:none;border:1px solid #405d7e;border-radius:7px;background:#14263c;color:#d1ddf0;font-size:11px;}
+#ballDropGame .ball-drop-options summary{padding:7px 9px;cursor:pointer;}
+#ballDropGame .ball-drop-options-content{padding:0 9px 6px;}
+#ballDropGame .ball-drop-options-content .ball-drop-help{display:block;margin:4px 0;}
+#ballDropGame .ball-drop-options-content .ball-drop-feedback-options{justify-content:flex-start;margin:5px 0 0;}

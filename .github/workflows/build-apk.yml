@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
@@ -19,6 +20,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Verify Lucky Dex source
         run: |
@@ -30,10 +33,31 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Select validation mode
+        id: validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          mode=full
+          if [[ "$EVENT_NAME" == push && "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+            # A failed, missing or still-running predecessor never authorises a fast build.
+            verified=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build-apk.yml/runs?head_sha=$BASE_SHA&status=success&per_page=20" --jq '[.workflow_runs[] | select(.head_sha == "'"$BASE_SHA"'" and .conclusion == "success")] | length' 2>/dev/null || echo 0)
+            if [[ "$verified" =~ ^[0-9]+$ && "$verified" -gt 0 ]]; then
+              mode=$(node source/scripts/classify-apk-build.cjs "$BASE_SHA" "$GITHUB_SHA") || mode=full
+            fi
+          fi
+          [[ "$mode" == ball-drop ]] || mode=full
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Validation mode: $mode" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Test Classic Energy movement recipient outcomes
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v08214b-energy-movement-recipients.test.cjs
 
       - name: Early Expert deck regression check
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: |
           node -v
           node -p "process.versions.icu"
@@ -42,45 +66,59 @@ jobs:
           node --test source/tests/v07815-expert-opening.test.cjs
 
       - name: Test Classic card auditor
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07236-classic-card-auditor.test.cjs
 
       - name: Test completed Secret Wonders card effects and outcomes
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07237-secret-wonders-stage1.test.cjs source/tests/v07238-secret-wonders-stage2.test.cjs source/tests/v07239-secret-wonders-stage3.test.cjs source/tests/v07240-secret-wonders-completion.test.cjs source/tests/v07241-secret-wonders-independent-audit.test.cjs
 
       - name: Check Classic Baby Evolution deck dependencies
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07242-classic-baby-evolution-deck-coherence.test.cjs
 
       - name: Test Great Encounters implementation and card outcomes
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07243-great-encounters.test.cjs
 
       - name: Test Great Encounters continuation and complex card outcomes
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07244-great-encounters-stage2.test.cjs source/tests/v07244-great-encounters-remaining.test.cjs
 
       - name: Test completed Great Encounters complex card outcomes
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07245-great-encounters-completion.test.cjs
 
       - name: Test Great Encounters independent card audit corrections
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07246-great-encounters-independent-audit.test.cjs
 
       - name: Test completed Majestic Dawn implementation, outcomes and CPU set filtering
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07247-majestic-dawn-stage1.test.cjs source/tests/v07248-majestic-dawn-continuation.test.cjs
 
       - name: Test Majestic Dawn independent card audit and cross-set Energy triggers
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07249-majestic-dawn-independent-audit.test.cjs
 
       - name: Check Fossil evolution dependencies in Classic player and CPU decks
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node --test source/tests/v07250-classic-fossil-deck-dependencies.test.cjs
 
       - name: Audit complete Majestic Dawn effects and CPU-generated decks
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node source/scripts/audit-classic-set.cjs --set dp5 --smoke --no-write
 
       - name: Audit completed Great Encounters battle effects
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node source/scripts/audit-classic-set.cjs --set dp4 --smoke --no-write
 
       - name: Audit completed Mysterious Treasures set
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node source/scripts/audit-classic-set.cjs --set dp2 --smoke --no-write
 
       - name: Audit completed Secret Wonders set
+        if: steps.validation.outputs.mode != 'ball-drop'
         run: node source/scripts/audit-classic-set.cjs --set dp3 --smoke --no-write
 
       - name: Set up Java 17
@@ -96,7 +134,7 @@ jobs:
 
       - name: Build debug APK
         working-directory: source
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :app:assembleDebug -PluckyDexAuditMode=${{ steps.validation.outputs.mode }}
 
       - name: Rename APK
         run: cp source/app/build/outputs/apk/debug/app-debug.apk LuckyDex-debug.apk
