@@ -32,3 +32,9 @@
 #ballDropGame .ball-drop-options-content{padding:0 9px 6px;}
 #ballDropGame .ball-drop-options-content .ball-drop-help{display:block;margin:4px 0;}
 #ballDropGame .ball-drop-options-content .ball-drop-feedback-options{justify-content:flex-start;margin:5px 0 0;}
+
+/* 1214hf: machine themes stay within the cabinet, without changing canvas geometry. */
+#ballDropGame > .ball-drop-machine{border-color:var(--ball-drop-accent,#72cbff);box-shadow:0 0 17px var(--ball-drop-accent,#72cbff),0 12px 32px #0008;}
+#ballDropGame > .ball-drop-machine:after{border-color:var(--ball-drop-accent,#72cbff);box-shadow:inset 0 0 16px var(--ball-drop-accent,#72cbff);}
+#ballDropGame .ball-drop-charge-control{align-self:center;}
+#ballDropGame #ballDropNudgeStatus{font-size:12px;}
