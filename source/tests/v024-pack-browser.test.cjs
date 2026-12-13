@@ -37,7 +37,7 @@ const sets=[
 const appSource=fs.readFileSync(path.join(__dirname,'../app/src/main/assets/app-v0167.js'),'utf8');
 assert.match(appSource,/ui:\s*\{[^}]*packBrowser/s,'default state contains pack browser preferences');
 assert.match(appSource,/ui:\s*\{\.\.\.base\.ui,\.\.\.\(raw\.ui\|\|\{\}\)/s,'loadState deep-merges UI state');
-assert.match(appSource,/__origCommitPreparedPackV62\(\);[\s\S]{0,500}LuckyDexPackBrowser\?\.recordOpen/,'real committed packs record pack metrics after commit');
+assert.match(appSource,/preparedPack\.committed=true;checkCardMilestones\(set\.id\);[\s\S]*?LuckyDexPackBrowser\?\.recordOpen/,'real committed packs record pack metrics before the durable save');
 
 const html=fs.readFileSync(path.join(__dirname,'../app/src/main/assets/index.html'),'utf8');
 for(const id of ['packSetSearch','packSortKey','packSortDir','packSetBrowser','setSelect']) assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`${id} exists exactly once`);

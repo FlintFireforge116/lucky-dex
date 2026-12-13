@@ -288,9 +288,9 @@ function giveSealedPackV0260(set,options={}){
   all[key]={setId:key,setName:String(set?.name||options.setName||old.setName||key),art:String(exactArt||options.art||old.art||''),count:Math.max(0,Number(old.count||0))+Math.max(1,Number(options.count||1)),firstOwned:Number(old.firstOwned||Date.now())};
   save();return all[key];
 }
-function consumeSealedPackV0260(setId){
+function consumeSealedPackV0260(setId,persist=true){
   const key=sealedPackKeyV0260(setId),all=ensureSealedPacksV0260(),row=all[key];if(!row||Number(row.count||0)<1)return false;
-  row.count=Number(row.count)-1;if(row.count<=0)delete all[key];save();return true;
+  row.count=Number(row.count)-1;if(row.count<=0)delete all[key];if(persist)save();return true;
 }
 async function openSealedPackV0260(setId,hooks={}){
   const key=sealedPackKeyV0260(setId),row=ensureSealedPacksV0260()[key];if(!row||Number(row.count||0)<1){showToast('No sealed pack available.');return false;}
@@ -638,7 +638,7 @@ function canConsumePackEntitlement(e=preparedPack?.entitlement||{}){
   if(e.mode==='coins')return Number(state.profile.coins||0)>=Math.max(0,Number(e.cost)||0);
   return false;
 }
-function consumePackEntitlement(){const e=preparedPack?.entitlement||{};if(!canConsumePackEntitlement(e))return false;if(e.mode==='sealed')return consumeSealedPackV0260(e.setId);if(e.mode==='daily')state.profile.lastDailyPack=todayKey();else if(e.mode==='ticket')state.profile.tickets=Math.max(0,state.profile.tickets-1);else if(e.mode==='coins')state.profile.coins=Math.max(0,state.profile.coins-e.cost);return true;}
+function consumePackEntitlement(){const e=preparedPack?.entitlement||{};if(!canConsumePackEntitlement(e))return false;if(e.mode==='sealed')return consumeSealedPackV0260(e.setId,false);if(e.mode==='daily')state.profile.lastDailyPack=todayKey();else if(e.mode==='ticket')state.profile.tickets=Math.max(0,state.profile.tickets-1);else if(e.mode==='coins')state.profile.coins=Math.max(0,state.profile.coins-e.cost);return true;}
 function existingPhysicalCardForLibraryPullV165(card,set){
   if(card?._fixedProduct)return null;
   if(!card?._libraryNative||card?._librarySetKey==='MFB')return null;
@@ -659,7 +659,7 @@ function existingPhysicalCardForLibraryPullV165(card,set){
   return hit;
 }
 function commitPreparedPack(){
-  if(!preparedPack||preparedPack.committed)return;
+  if(!preparedPack||preparedPack.committed||preparedPack.debug)return false;
   if(!consumePackEntitlement())return false;
   const {cards,set,source}=preparedPack;
   const packGroups=preparedPack.packGroups?.length?preparedPack.packGroups:[{cards,godPack:!!preparedPack.godPack,luckyPack:!!preparedPack.luckyPack}];
@@ -683,11 +683,24 @@ function commitPreparedPack(){
     if(c._tcgpFallbacks?.length)old._tcgpFallbacks=[...c._tcgpFallbacks];if(c._limitlessSetCode)old._limitlessSetCode=c._limitlessSetCode;if(c._pocketImageFile)old._pocketImageFile=c._pocketImageFile;if(c._pocketNative)old._pocketNative=true;
     if(c._libraryNative)old._libraryNative=true;if(c._librarySetKey)old._librarySetKey=c._librarySetKey;if(c._libraryCanonicalId)old._libraryCanonicalId=c._libraryCanonicalId;if(c._artSource)old._artSource=c._artSource;if(c._artIdentityVerified)old._artIdentityVerified=true;
     if(c._fixedProduct){old._fixedProduct=true;old._fixedProductCode=c._fixedProductCode||'';old._fixedProductPosition=c._fixedProductPosition||Number(c.localId)||0;}
+    old.setRelease=set.releaseDate||'';
     state.cards[storageId]=old;
     addTrainerXp(existing?3:12);
     if(looksRare(c.rarity||'')){addTrainerXp(25);state.rareHits.unshift({type:'card',name:c.name,rarity:rareHitLabel(c),set:old.setName,tier:rarityTier(c),ts:Date.now()});}
   });
-  state.rareHits=state.rareHits.slice(0,50);preparedPack.committed=true;checkCardMilestones(set.id);save();updatePackButton();return true;
+  state.rareHits=state.rareHits.slice(0,50);preparedPack.committed=true;checkCardMilestones(set.id);
+  // Persist the debit, awarded cards, metrics and telemetry together. The
+  // Trade hook records discovery synchronously before its independent async
+  // market work; that discovery is included in this same profile save.
+  try{window.LuckyDexPackBrowser?.recordOpen?.(set,source,Date.now(),packCount);}catch(_){ }
+  try{
+    if(!preparedPack.telemetryV0413GodNoNew){
+      const emptyNewGod=packGroups.find(group=>group.godPack&&(group.cards||[]).length&&(group.cards||[]).every(c=>!c._wasNew));
+      if(emptyNewGod){preparedPack.telemetryV0413GodNoNew=true;window.LuckyDexAchievementTelemetryV0413?.record?.(state,'pack:god-no-new',{setId:set?.id||'',count:emptyNewGod.cards.length});}
+    }
+  }catch(error){console.warn('[LuckyDex] pack achievement recording failed',error);}
+  try{Promise.resolve(window.LuckyDexTrade?.noteOpenedSet?.({source,setId:set?.id,setName:set?.name})).catch(()=>{});}catch(_){ }
+  save();updatePackButton();return true;
 }
 
 function exchangeDust(){if(state.profile.dust<100){showToast('You need 100 Card Dust.');return;}state.profile.dust-=100;state.profile.tickets++;save();showToast('100 Card Dust → 1 Pack Ticket');}
@@ -1702,32 +1715,6 @@ function wireV5(){
   document.getElementById('cardSource').onchange=e=>{closePackOpening(true);loadSets(e.target.value);updatePackButton();updatePackFormatV5();};
   updatePackFormatV5();showAdventureHub();renderTitlePartners();setTimeout(()=>repairOwnedCardImages(60),1800);
 }
-
-
-/* === v0.6.2 patch: chronology + rare-card drama === */
-const __origCommitPreparedPackV62 = commitPreparedPack;
-commitPreparedPack = function(){
-  if(!preparedPack||preparedPack.committed||preparedPack.debug)return false;
-  const openedSetMeta={source:preparedPack.source,setId:preparedPack.set?.id,setName:preparedPack.set?.name};
-  const committed=__origCommitPreparedPackV62();if(!committed)return false;
-  try{window.LuckyDexPackBrowser?.recordOpen?.(preparedPack.set,preparedPack.source,Date.now(),Math.max(1,Number(preparedPack.packCount)||1));}catch(_){}
-  try{Promise.resolve(window.LuckyDexTrade?.noteOpenedSet?.(openedSetMeta)).catch(()=>{});}catch(_){}
-  try{
-    if(preparedPack?.cards?.length){
-      const rel = preparedPack.set?.releaseDate || '';
-      preparedPack.cards.forEach(c=>{ if(state.cards[c.id]) state.cards[c.id].setRelease = rel; });
-      save();
-    }
-  }catch(e){}
-  return true;
-};
-
-const __origCommitPreparedPackV0413 = commitPreparedPack;
-commitPreparedPack=function(){
-  const committed=__origCommitPreparedPackV0413();if(!committed)return false;
-  if(!preparedPack?.telemetryV0413GodNoNew){const godGroups=preparedPack?.packGroups?.length?preparedPack.packGroups.filter(group=>group.godPack):preparedPack?.godPack?[{cards:preparedPack.cards||[]}]:[];const emptyNewGod=godGroups.find(group=>(group.cards||[]).length&&(group.cards||[]).every(c=>!c._wasNew));if(emptyNewGod){preparedPack.telemetryV0413GodNoNew=true;window.LuckyDexAchievementTelemetryV0413?.record?.(state,'pack:god-no-new',{setId:preparedPack.set?.id||'',count:emptyNewGod.cards.length});save();}}
-  return true;
-};
 
 
 rebuildCollectionControls = function(){
