@@ -74,7 +74,7 @@ test('real owned engine victory checkpoints reward; failed save retry and reload
  const x=browser(ownedSave());preview(x);x.click('classic-cup-start');assert.equal(play(x.ticket().battle,'player').winner,'player');
  x.fail(true);x.click('close-hand-reveal');assert.equal(x.disk().profile.coins,100);assert.equal(x.real.profile.coins,125);assert.match(x.html(),/SAVE PENDING/);
  x.fail(false);x.click('home');assert.equal(x.disk().profile.coins,125);assert.equal(x.disk().profile.dust,5);assert.equal(x.disk()[key].payouts.length,1);
- const y=browser(x.disk());assert.equal(y.disk().profile.coins,125);assert.match(y.html(),/RESUME TOURNAMENT/);y.click('classic-tournament-resume');assert.equal(y.ticket().match.round,2);assert.equal(y.disk().profile.coins,125);
+ const y=browser(x.disk());assert.equal(y.disk().profile.coins,125);y.click('hub-section','events');assert.match(y.html(),/RESUME TOURNAMENT/);y.click('classic-tournament-resume');assert.equal(y.ticket().match.round,2);assert.equal(y.disk().profile.coins,125);
 });
 test('real Test Lab engine victory stays reward-free even with owned progress',()=>{
  const x=browser(ownedSave());x.click('open-sandbox');x.click('classic-cup-preset','custom-1');x.click('classic-cup-type',input.opponentType);x.click('classic-cup-preview');x.click('classic-cup-start');assert.equal(play(x.ticket().battle,'player').winner,'player');x.click('close-hand-reveal');assert.match(x.html(),/TOURNAMENT TEST · NO REWARDS/);assert.equal(x.disk().profile.coins,100);assert.equal(x.disk()[key],undefined);
