@@ -5,7 +5,7 @@ let packEpoch=0;
 let packFastRevealActive=false,packFastRevealTimer=null,packFastReleaseHandler=null,packNavigationBusy=false;
 const PACK_FAST_CARD_DWELL_MS=700;
 const catalogJobs=new Map();
-const validatedPackArt=new Map();
+const validatedPackArt=new Map(),VALIDATED_PACK_ART_LIMIT=2048;
 const promoSetCache={tcg:[]};
 let promoVaultCards=[],promoVaultSetId='',promoVaultBusy=false,promoVaultControlsInstalled=false;
 
@@ -619,10 +619,18 @@ async function packArtworkIsUsable(card,blob) {
   if(window.crypto?.subtle){
     const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
     fingerprint=Array.from(new Uint8Array(digest)).map(n=>n.toString(16).padStart(2,'0')).join('');
-    const cached=validatedPackArt.get(card.id);if(cached?.fingerprint===fingerprint)return cached.usable;
+    const cached=validatedPackArt.get(card.id);if(cached?.fingerprint===fingerprint){validatedPackArt.delete(card.id);validatedPackArt.set(card.id,cached);return cached.usable;}
   }
   const usable=(async()=>{const url=URL.createObjectURL(blob);try{return await LuckyDexPack.decodeImage(url);}finally{URL.revokeObjectURL(url);}})();
-  if(fingerprint)validatedPackArt.set(card.id,{fingerprint,usable});return usable;
+  if(fingerprint){
+    validatedPackArt.delete(card.id);validatedPackArt.set(card.id,{fingerprint,usable});
+    while(validatedPackArt.size>VALIDATED_PACK_ART_LIMIT)validatedPackArt.delete(validatedPackArt.keys().next().value);
+    // Retain the in-flight promise for deduplication, but not its settled async closure.
+    const result=await usable;
+    if(validatedPackArt.get(card.id)?.usable===usable)validatedPackArt.set(card.id,{fingerprint,usable:result});
+    return result;
+  }
+  return usable;
 }
 async function packArtworkCandidatesV163(card,run) {
   if(!validPackRun(run))return [];

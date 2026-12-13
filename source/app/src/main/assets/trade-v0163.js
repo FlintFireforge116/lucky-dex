@@ -527,27 +527,35 @@
     return candidates;
   }
 
+  // Thumbnail URLs and lookup rows belong to one rendered market, not the session.
+  function releaseTradeArtwork(clearList=false){
+    for(const row of tradeArtLookup.values())if(row.offlineUrl)URL.revokeObjectURL(row.offlineUrl);
+    tradeArtLookup.clear();
+    if(clearList){const list=$('tradeOfferList');if(list)list.innerHTML='';}
+  }
+  function liveTradeArtwork(row,img){return img.isConnected!==false&&(!row.token||tradeArtLookup.get(row.token)===row);}
   function tradeCardArt(card,token){
     const candidates=tradeArtworkCandidates(card);
-    tradeArtLookup.set(token,{card,candidates,index:0});
+    tradeArtLookup.set(token,{card,candidates,index:0,token});
     const src=candidates[0]||'';
     return `<div class="trade-card-art ${src?'':'broken'}"><img ${src?`src="${safe(src)}"`:''} data-trade-art="${safe(token)}" alt="${safe(card.name)}" onerror="tradeImageFallback(this)"><div class="trade-art-fallback">Artwork unavailable<br>${safe(card.name)}</div></div>`;
   }
 
   async function recoverTradeArtwork(row,img){
-    if(!row||!img||row.recoveryTried)return false;
+    if(!row||!img||row.recoveryTried||!liveTradeArtwork(row,img))return false;
     row.recoveryTried=true;
     const card=row.card;let recovered='';
     try{
       const offline=await window.LuckyDexOfflineCardArt?.urlForCard?.(card?.id);
-      if(offline){row.candidates.push(offline);row.index=row.candidates.length-1;img.parentElement?.classList.remove('broken');img.src=offline;return true;}
+      if(!liveTradeArtwork(row,img)){if(offline)URL.revokeObjectURL(offline);return false;}
+      if(offline){row.offlineUrl=offline;row.candidates.push(offline);row.index=row.candidates.length-1;img.parentElement?.classList.remove('broken');img.src=offline;return true;}
       if(typeof window.resolveCardArtwork==='function')recovered=await window.resolveCardArtwork(card,null,sourceOf(card));
       else if(sourceOf(card)==='tcgp'&&window.LuckyDexPocket?.resolveCard){
         const exact=await window.LuckyDexPocket.resolveCard(card);
         if(exact?.image){Object.assign(card,exact);recovered=exact.image;}
       }
     }catch(_){ }
-    if(!recovered)return false;
+    if(!recovered||!liveTradeArtwork(row,img))return false;
     card.image=recovered;
     try{save();}catch(_){ }
     const src=typeof cardImage==='function'?cardImage(recovered,'high','webp'):recovered;
@@ -559,10 +567,13 @@
   }
 
   window.tradeImageFallback=async function(img){
+    if(img.isConnected===false)return;
     const row=tradeArtLookup.get(img.dataset.tradeArt);if(!row){img.parentElement?.classList.add('broken');return;}
     row.index++;
     if(row.index<row.candidates.length){img.src=row.candidates[row.index];return;}
     if(await recoverTradeArtwork(row,img))return;
+    if(!liveTradeArtwork(row,img))return;
+    if(row.offlineUrl){URL.revokeObjectURL(row.offlineUrl);row.offlineUrl=null;}
     img.parentElement?.classList.add('broken');
   };
 
@@ -725,6 +736,7 @@
 
   function renderOffers(listings=currentMarket()){
     const list=$('tradeOfferList');if(!list)return;
+    releaseTradeArtwork();
     const query=String($('tradeSearch')?.value||'').trim();
     const base=filterMarket(listings,{mode:tradeMode,source:tradeSource,view:'all',search:''});
     const visible=filterMarket(listings,{mode:tradeMode,source:tradeSource,view:tradeView,search:query});
@@ -815,7 +827,7 @@
     tradeSection=next;
     const market=$('tradeMarketPanel'),dust=$('dustExchangePanel');if(market)market.hidden=tradeSection!=='market';if(dust)dust.hidden=tradeSection!=='dust';
     document.querySelectorAll('[data-trade-section]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tradeSection===tradeSection));
-    if(tradeSection==='dust'){window.resetDustExchangeFilters?.();window.renderDustExchange?.();return Promise.resolve();}
+    if(tradeSection==='dust'){releaseTradeArtwork(true);window.resetDustExchangeFilters?.();window.renderDustExchange?.();return Promise.resolve();}
     return renderTradeBoard(false);
   }
   function renderCurrentTrade(){
@@ -868,7 +880,7 @@
     const fx=$('tradeExchangeFx');if(fx&&!fx.hidden){viewSerial++;for(const cancel of animationWaits.values())cancel();animationWaits.clear();fx.hidden=true;fx.classList.remove('running','exchanging','revealed');return true;}
     return false;
   }
-  function leave(){viewSerial++;cancelOverlay();if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=null;}
+  function leave(){viewSerial++;cancelOverlay();releaseTradeArtwork(true);if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=null;}
   function enter(){if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=setInterval(refreshTradeClock,1000);updateTradeClock();return setTradeSection(tradeSection);}
 
   window.LuckyDexTrade={
@@ -877,7 +889,7 @@
     setMode:(mode)=>{tradeMode=mode==='global'?'global':'same';renderCurrentTrade();},
     setSource:(source)=>{tradeSource=['tcg','tcgp'].includes(source)?source:'all';renderCurrentTrade();},
     accept:acceptTrade,noteOpenedSet,
-    _test:{ensureMarket,currentMarket,marketForModeSource,filterMarket,buildMarket,openedSetFingerprint,resetCatalogueCaches,augmentMarketForSet,marketRefreshDue,markMarketAttempt,tradeRarityClass,tradeDealClass,tradeCardRarityLabel,normalizeTradeCard,recoverTradeArtwork}
+    _test:{ensureMarket,currentMarket,marketForModeSource,filterMarket,buildMarket,openedSetFingerprint,resetCatalogueCaches,augmentMarketForSet,marketRefreshDue,markMarketAttempt,tradeRarityClass,tradeDealClass,tradeCardRarityLabel,normalizeTradeCard,recoverTradeArtwork,tradeCardArt,releaseTradeArtwork,artworkLookupSize:()=>tradeArtLookup.size}
   };
   install();
 })();
