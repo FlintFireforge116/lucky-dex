@@ -2477,6 +2477,7 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'node',
             '--test',
             '--test-concurrency=2',
+            'tests/v08214gk-native-webview-performance.test.cjs',
             'tests/v08214gj-profile-save-performance.test.cjs',
             'tests/v08214gi-cup-battle-resume.test.cjs',
             'tests/v08214gh-battle-render-performance.test.cjs',
@@ -2496,10 +2497,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08122-cpu-live-knowledge.test.cjs',
             'tests/v08123-cpu-hypothetical-sampling.test.cjs',
             'tests/v08124-cpu-public-priors-evaluation.test.cjs',
-            'tests/v08125-cpu-current-turn-search.test.cjs',
-            'tests/v08126-cpu-uncertain-search.test.cjs'
+            'tests/v08125-cpu-current-turn-search.test.cjs'
         ] +
         [
+            'tests/v08126-cpu-uncertain-search.test.cjs',
             'tests/v08127-cpu-shadow-mode.test.cjs',
             'tests/v08128-cpu-live-beginner.test.cjs',
             'tests/v08129-cpu-two-turn-search.test.cjs',
@@ -2522,10 +2523,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08146-cpu-observation-coverage.test.cjs',
             'tests/v08147-cpu-healing-coverage.test.cjs',
             'tests/v08148-cpu-provenance.test.cjs',
-            'tests/v08149-optimizer-fairy-energy.test.cjs',
-            'tests/v08149-cpu-hidden-provenance.test.cjs'
+            'tests/v08149-optimizer-fairy-energy.test.cjs'
         ] +
         [
+            'tests/v08149-cpu-hidden-provenance.test.cjs',
             'tests/v08150-cpu-public-supplemental-energy.test.cjs',
             'tests/v08151-cpu-trainer-modes.test.cjs',
             'tests/v08152-cpu-gx-modifiers.test.cjs',
@@ -2548,10 +2549,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08169-attack-recovery.test.cjs',
             'tests/v08170-typed-discard-items.test.cjs',
             'tests/v08171-secondary-attack-effects.test.cjs',
-            'tests/v08172-scoop-up.test.cjs',
-            'tests/v08172-secondary-damage.test.cjs'
+            'tests/v08172-scoop-up.test.cjs'
         ] +
         [
+            'tests/v08172-secondary-damage.test.cjs',
             'tests/v08173-energy-movement.test.cjs',
             'tests/v08174-multi-energy-discard.test.cjs',
             'tests/v08175-optional-energy-bonus.test.cjs',
@@ -2574,10 +2575,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08193-hidden-copy-payments.test.cjs',
             'tests/v08194-copy-vstar.test.cjs',
             'tests/v08195-copy-targets.test.cjs',
-            'tests/v08196-nested-copy.test.cjs',
-            'tests/v08197-bespoke-energy-ui.test.cjs'
+            'tests/v08196-nested-copy.test.cjs'
         ] +
         [
+            'tests/v08197-bespoke-energy-ui.test.cjs',
             'tests/v08198-pending-prize-cpu.test.cjs',
             'tests/v08199-specialized-trainer-recipients.test.cjs',
             'tests/v08200-discard-trainer-reprints.test.cjs',
@@ -2600,10 +2601,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214d-historical-energy-movement.test.cjs',
             'tests/v08214e-reactive-energy-movement.test.cjs',
             'tests/v08214f-early-energy-movement.test.cjs',
-            'tests/v08214g-ex4-recovery.test.cjs',
-            'tests/v08214h-bw-energy-movement.test.cjs'
+            'tests/v08214g-ex4-recovery.test.cjs'
         ] +
         [
+            'tests/v08214h-bw-energy-movement.test.cjs',
             'tests/v08214i-dp-energy-movement.test.cjs',
             'tests/v08214j-pl-hgss-energy-movement.test.cjs',
             'tests/v08214k-late-historical-energy-movement.test.cjs',
@@ -2626,10 +2627,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214ac-basic-attachment-paths.test.cjs',
             'tests/v08214ad-historical-energy-removal.test.cjs',
             'tests/v08214ae-dormant-conversions.test.cjs',
-            'tests/v08214af-physical-energy-removal.test.cjs',
-            'tests/v08214ah-modern-energy-removal.test.cjs'
+            'tests/v08214af-physical-energy-removal.test.cjs'
         ] +
         [
+            'tests/v08214ah-modern-energy-removal.test.cjs',
             'tests/v08214ai-typed-energy-discard.test.cjs',
             'tests/v08214aj-individual-typed-discard.test.cjs',
             'tests/v08214ak-mixed-physical-payment.test.cjs',
@@ -2652,10 +2653,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214bb-cpu-draw-sequencing.test.cjs',
             'tests/v08214bc-cpu-recovery-order.test.cjs',
             'tests/v08214bd-cpu-evolution-order.test.cjs',
-            'tests/v08214be-cpu-switch-order.test.cjs',
-            'tests/v08214bf-cpu-counter-threat.test.cjs'
+            'tests/v08214be-cpu-switch-order.test.cjs'
         ] +
         [
+            'tests/v08214bf-cpu-counter-threat.test.cjs',
             'tests/v08214bg-cpu-reply-diversity.test.cjs',
             'tests/v08214bh-cpu-search-recovery.test.cjs',
             'tests/v08214bi-cpu-recovery-telemetry.test.cjs',
@@ -2678,10 +2679,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214ca-cpu-ability-sequencing.test.cjs',
             'tests/v08214cb-cpu-coordinated-energy.test.cjs',
             'tests/v08214cc-cpu-energy-root-mapping.test.cjs',
-            'tests/v08214cd-cpu-simulation-copy-efficiency.test.cjs',
-            'tests/v08214ce-cpu-compact-position-keys.test.cjs'
+            'tests/v08214cd-cpu-simulation-copy-efficiency.test.cjs'
         ] +
         [
+            'tests/v08214ce-cpu-compact-position-keys.test.cjs',
             'tests/v08214cf-cpu-suppression-query-efficiency.test.cjs',
             'tests/v08214cg-cpu-passive-query-efficiency.test.cjs',
             'tests/v08214ch-cpu-prepared-validation.test.cjs',
@@ -2704,10 +2705,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214cy-cpu-new-moon-timers.test.cjs',
             'tests/v08214cz-cpu-public-matchup-memory.test.cjs',
             'tests/v08214da-cpu-persistent-attack-effects.test.cjs',
-            'tests/v08214db-cpu-linked-attack-effects.test.cjs',
-            'tests/v08214dc-cpu-public-deck-returns.test.cjs'
+            'tests/v08214db-cpu-linked-attack-effects.test.cjs'
         ] +
         [
+            'tests/v08214dc-cpu-public-deck-returns.test.cjs',
             'tests/v08214dd-cpu-snappy-move.test.cjs',
             'tests/v08214de-cpu-recovery-memory.test.cjs',
             'tests/v08214df-cpu-development-value.test.cjs',
@@ -2730,10 +2731,10 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214dw-cpu-calibrated-preview.test.cjs',
             'tests/v08214dx-cpu-preview-evidence.test.cjs',
             'tests/v08214dy-cpu-advanced-replies.test.cjs',
-            'tests/v08214dz-cpu-upper-tier.test.cjs',
-            'tests/v08214ea-cpu-advanced-evaluation.test.cjs'
+            'tests/v08214dz-cpu-upper-tier.test.cjs'
         ] +
         [
+            'tests/v08214ea-cpu-advanced-evaluation.test.cjs',
             'tests/v08214eb-cpu-advanced-opening.test.cjs',
             'tests/v08214ec-cpu-cross-tier.test.cjs',
             'tests/v08214ed-cpu-seat-balance.test.cjs',

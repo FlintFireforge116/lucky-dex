@@ -46,6 +46,7 @@ import java.util.zip.ZipInputStream;
 
 public class MainActivity extends Activity {
     private WebView webView;
+    private final NativeCardArtIndex nativeCardArtIndex = new NativeCardArtIndex();
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private static final String CARD_ART_HOST = "luckydex.local";
     private static final String CARD_ART_PREFIX = "/card-art/";
@@ -75,15 +76,19 @@ public class MainActivity extends Activity {
         // the genuinely usable app area.
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) webView.getLayoutParams();
+            int left, top, right, bottom;
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets safe = insets.getInsets(
                     WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                lp.setMargins(safe.left, safe.top, safe.right, safe.bottom);
+                left = safe.left; top = safe.top; right = safe.right; bottom = safe.bottom;
             } else {
-                lp.setMargins(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
-                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                left = insets.getSystemWindowInsetLeft(); top = insets.getSystemWindowInsetTop();
+                right = insets.getSystemWindowInsetRight(); bottom = insets.getSystemWindowInsetBottom();
             }
-            webView.setLayoutParams(lp);
+            if (lp.leftMargin != left || lp.topMargin != top || lp.rightMargin != right || lp.bottomMargin != bottom) {
+                lp.setMargins(left, top, right, bottom);
+                webView.setLayoutParams(lp);
+            }
             return insets;
         });
         root.requestApplyInsets();
@@ -133,21 +138,17 @@ public class MainActivity extends Activity {
         }
     }
 
-    private static String normalizeName(String value) {
-        if (value == null) return "";
-        String s = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFD)
-            .replaceAll("\\p{M}+", "").toLowerCase(Locale.ROOT)
-            .replace("pokémon", "pokemon")
-            .replaceAll("[^a-z0-9]+", " ").trim();
-        return s;
-    }
-
-    private static String normalizeNumber(String value) {
-        String raw = value == null ? "" : value.trim().toUpperCase(Locale.ROOT);
-        if (raw.matches("0*\\d+")) {
-            try { return String.valueOf(Long.parseLong(raw)); } catch (Exception ignored) { }
+    private static NativeCardArtIndex.Index loadNativeCardArtIndex(File manifestFile) throws Exception {
+        JSONArray cards = new JSONObject(readUtf8(manifestFile)).optJSONArray("cards");
+        if (cards == null) return null;
+        NativeCardArtIndex.Index index = new NativeCardArtIndex.Index();
+        for (int i = 0; i < cards.length(); i++) {
+            JSONObject row = cards.optJSONObject(i);
+            if (row != null) index.add(new NativeCardArtIndex.Row(row.optString("id", ""),
+                row.optString("number", row.optString("printed_number", "")),
+                row.optString("name", ""), row.optString("file", "")));
         }
-        return raw.replaceAll("[^A-Z0-9]", "");
+        return index;
     }
 
     private static String sha256(File file) throws Exception {
@@ -265,11 +266,15 @@ public class MainActivity extends Activity {
 
         File destination = new File(cardArtRoot(), requestedSetKey);
         File backup = new File(cardArtRoot(), requestedSetKey + ".old");
-        deleteRecursive(backup);
-        if (destination.exists() && !destination.renameTo(backup)) deleteRecursive(destination);
-        if (!unpack.renameTo(destination)) {
-            if (backup.exists()) backup.renameTo(destination);
-            throw new IllegalStateException("could not activate set pack");
+        // Do not publish an index for a set while its files are being replaced.
+        synchronized (nativeCardArtIndex) {
+            nativeCardArtIndex.invalidate(requestedSetKey);
+            deleteRecursive(backup);
+            if (destination.exists() && !destination.renameTo(backup)) deleteRecursive(destination);
+            if (!unpack.renameTo(destination)) {
+                if (backup.exists()) backup.renameTo(destination);
+                throw new IllegalStateException("could not activate set pack");
+            }
         }
         deleteRecursive(backup);
         deleteRecursive(tempRoot);
@@ -340,30 +345,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String lookupCardArt(String setKey, String canonicalId, String number, String name) {
             try {
                 if (!safeKey(setKey)) return "";
-                File setDir = new File(cardArtRoot(), setKey);
-                File manifestFile = new File(setDir, "manifest.json");
-                if (!manifestFile.isFile()) return "";
-                JSONObject manifest = new JSONObject(readUtf8(manifestFile));
-                JSONArray cards = manifest.optJSONArray("cards"); if (cards == null) return "";
-                String wantedId = canonicalId == null ? "" : canonicalId.trim();
-                String wantedNumber = normalizeNumber(number);
-                String wantedName = normalizeName(name);
-                JSONObject hit = null;
-                for (int i = 0; i < cards.length(); i++) {
-                    JSONObject row = cards.optJSONObject(i); if (row == null) continue;
-                    boolean idMatch = !wantedId.isEmpty() && wantedId.equals(row.optString("id", ""));
-                    boolean nameMatch = wantedName.isEmpty() || wantedName.equals(normalizeName(row.optString("name", "")));
-                    boolean numberMatch = !wantedNumber.isEmpty() && wantedNumber.equals(normalizeNumber(row.optString("number", row.optString("printed_number", ""))));
-                    if ((idMatch && nameMatch) || (!wantedNumber.isEmpty() && !wantedName.isEmpty() && numberMatch && nameMatch)) {
-                        if (hit != null) return ""; // Ambiguous is treated as missing, never guessed.
-                        hit = row;
-                    }
+                synchronized (nativeCardArtIndex) {
+                    File setDir = new File(cardArtRoot(), setKey);
+                    NativeCardArtIndex.Index index = nativeCardArtIndex.get(setKey,
+                        new File(setDir, "manifest.json"), MainActivity::loadNativeCardArtIndex);
+                    if (index == null) return "";
+                    String rel = index.lookup(canonicalId, number, name);
+                    if (rel.isEmpty() || rel.contains("..") || !new File(setDir, rel).isFile()) return "";
+                    StringBuilder url = new StringBuilder("https://").append(CARD_ART_HOST).append(CARD_ART_PREFIX).append(Uri.encode(setKey));
+                    for (String part : rel.split("/")) url.append('/').append(Uri.encode(part));
+                    return url.toString();
                 }
-                if (hit == null) return "";
-                String rel = hit.optString("file", ""); if (rel.isEmpty() || rel.contains("..") || !new File(setDir, rel).isFile()) return "";
-                StringBuilder url = new StringBuilder("https://").append(CARD_ART_HOST).append(CARD_ART_PREFIX).append(Uri.encode(setKey));
-                for (String part : rel.split("/")) url.append('/').append(Uri.encode(part));
-                return url.toString();
             } catch (Exception ignored) { return ""; }
         }
 
@@ -411,7 +403,10 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public boolean removeCardArtSet(String setKey) {
             if (!safeKey(setKey)) return false;
-            File dir = new File(cardArtRoot(), setKey); boolean existed = dir.exists(); deleteRecursive(dir); return existed && !dir.exists();
+            synchronized (nativeCardArtIndex) {
+                nativeCardArtIndex.invalidate(setKey);
+                File dir = new File(cardArtRoot(), setKey); boolean existed = dir.exists(); deleteRecursive(dir); return existed && !dir.exists();
+            }
         }
     }
 
