@@ -107,18 +107,23 @@
 
   function updateTradeClock(){
     const el=$('tradeCountdown');if(!el)return;
-    const info=localSlotInfo();el.textContent=formatCountdown(info.next-Date.now());
+    const info=localSlotInfo(),next=formatCountdown(info.next-Date.now());if(el.textContent!==next)el.textContent=next;
   }
 
   function marketRefreshDue(now=Date.now()){return !lastMarketAttemptAt || now-lastMarketAttemptAt>=MARKET_RETRY_MS;}
   function markMarketAttempt(now=Date.now()){lastMarketAttemptAt=Number(now)||Date.now();}
 
   function refreshTradeClock(){
+    // The clock is presentation-only. Discovery scans belong to actual market work.
+    if(tradeClockTimer===null||document.hidden||!document.querySelector('[data-page="trade"]')?.classList.contains('active'))return;
     updateTradeClock();
-    const info=localSlotInfo();
-    const trade=ensureTradeState();
-    if(trade.currentSlot && trade.currentSlot!==info.slot && marketRefreshDue() && document.querySelector('[data-page="trade"]')?.classList.contains('active')){
-      renderTradeBoard(true);
+    if(tradeSection!=='market'||marketBuildPromise)return;
+    const slot=localSlotInfo().slot,market=state.trade?.market;
+    // Preserve the existing retry cadence for an expired saved board. An empty
+    // collection/initial unavailable catalogue is retried on explicit entry.
+    const previousSlot=market?.slot||state.trade?.currentSlot;
+    if(previousSlot&&previousSlot!==slot&&marketRefreshDue()){
+      return renderTradeBoard(false);
     }
   }
 
@@ -805,10 +810,13 @@
 
   let tradeSection='market';
   function setTradeSection(section){
-    tradeSection=section==='dust'?'dust':'market';
+    const next=section==='dust'?'dust':'market';
+    if(next!==tradeSection)viewSerial++;
+    tradeSection=next;
     const market=$('tradeMarketPanel'),dust=$('dustExchangePanel');if(market)market.hidden=tradeSection!=='market';if(dust)dust.hidden=tradeSection!=='dust';
     document.querySelectorAll('[data-trade-section]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tradeSection===tradeSection));
-    if(tradeSection==='dust'){window.resetDustExchangeFilters?.();window.renderDustExchange?.();}else{renderDiscoveryText();renderOffers(currentMarket());}
+    if(tradeSection==='dust'){window.resetDustExchangeFilters?.();window.renderDustExchange?.();return Promise.resolve();}
+    return renderTradeBoard(false);
   }
   function renderCurrentTrade(){
     if(tradeSection==='dust'){window.renderDustExchange?.();return;}
@@ -826,6 +834,7 @@
       if(serial!==viewSerial)return;
       renderCurrentTrade();
     }catch(error){
+      if(serial!==viewSerial)return;
       console.error('Lucky Dex trade market failed',error);
       if(!currentMarket().length){
         const list=$('tradeOfferList');if(list)list.innerHTML='<div class="trade-empty"><b>Could not load the market</b><span>We will retry this market without locking in an empty board.</span></div>';
@@ -859,8 +868,8 @@
     const fx=$('tradeExchangeFx');if(fx&&!fx.hidden){viewSerial++;for(const cancel of animationWaits.values())cancel();animationWaits.clear();fx.hidden=true;fx.classList.remove('running','exchanging','revealed');return true;}
     return false;
   }
-  function leave(){viewSerial++;cancelOverlay();if(tradeClockTimer)clearInterval(tradeClockTimer);tradeClockTimer=null;}
-  function enter(){if(tradeClockTimer)clearInterval(tradeClockTimer);tradeClockTimer=setInterval(refreshTradeClock,1000);setTradeSection(tradeSection);return tradeSection==='market'?renderTradeBoard(false):Promise.resolve();}
+  function leave(){viewSerial++;cancelOverlay();if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=null;}
+  function enter(){if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=setInterval(refreshTradeClock,1000);updateTradeClock();return setTradeSection(tradeSection);}
 
   window.LuckyDexTrade={
     render:renderTradeBoard,clock:localSlotInfo,current:currentMarket,enter,leave,cancelOverlay,

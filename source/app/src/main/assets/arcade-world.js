@@ -99,6 +99,8 @@ window.handleLuckyBack=()=>{
  return previousBack();
 };
 document.addEventListener('click',e=>{
+ // Skip unrelated taps without traversing each Arcade action selector.
+ if(!e.target.closest?.('[data-world-home],[data-arcade-records],[data-exit-game],[data-enter-venue],[data-game-corner-location],[data-venue-game],[data-world-dot]'))return;
  const home=e.target.closest('[data-world-home]');if(home){leave();navigate('adventure');return;}
  const records=e.target.closest('[data-arcade-records]');if(records){window.LuckyDexArcadeRecords?.open?.();return;}
  const exit=e.target.closest('[data-exit-game]');if(exit){backFromGame();return;}
