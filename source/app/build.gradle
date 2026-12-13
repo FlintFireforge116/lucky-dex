@@ -2776,7 +2776,7 @@ tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.nam
 // Ball Drop reward and pickup contracts, independent of the CPU audit.
 tasks.register('auditBallDropRewardsForApk', Exec) {
     workingDir rootProject.projectDir
-    commandLine 'node', '--test', 'tests/v08214gr-ball-drop-rewards.test.cjs', 'tests/v08214gs-ball-drop-moves.test.cjs', 'tests/v08214gt-ball-drop-powerups.test.cjs', 'tests/v0271-ball-drop-chaos.test.cjs', 'tests/v0274-ball-drop-persistence.test.cjs'
+    commandLine 'node', '--test', 'tests/v08214gr-ball-drop-rewards.test.cjs', 'tests/v08214gs-ball-drop-moves.test.cjs', 'tests/v08214gt-ball-drop-powerups.test.cjs', 'tests/v08214hd-ball-drop-balancing.test.cjs', 'tests/v0271-ball-drop-chaos.test.cjs', 'tests/v0274-ball-drop-persistence.test.cjs'
 }
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditBallDropRewardsForApk')
