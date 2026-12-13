@@ -251,18 +251,33 @@
     if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
     return hydrated;
   }
+  // The index is replaced (not mutated) by getIndex. Cache only recent set
+  // rows, not every expansion, and keep separate entries for duplicate prints.
+  const exactSetLookups=new Map(),EXACT_SET_LOOKUP_LIMIT=12;
+  function exactSetLookup(row){
+    if(exactSetLookups.has(row)){
+      const cached=exactSetLookups.get(row);exactSetLookups.delete(row);exactSetLookups.set(row,cached);return cached;
+    }
+    const byId=new Map(),byNumberName=new Map();
+    const add=(map,key,value)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(value);};
+    for(const record of setCards(row)){
+      const c=recordFields(record),name=normalizeName(c.name),number=normalizeNumber(c.number),entry={c,name};
+      if(c.id)add(byId,c.id,entry);
+      if(number&&name)add(byNumberName,JSON.stringify([number,name]),entry);
+    }
+    const lookup={byId,byNumberName};exactSetLookups.set(row,lookup);
+    if(exactSetLookups.size>EXACT_SET_LOOKUP_LIMIT)exactSetLookups.delete(exactSetLookups.keys().next().value);
+    return lookup;
+  }
   async function exactRecordFor(card,set=null){
     const index=await getIndex();const row=findExactIndexSetForCard(index,card,set);if(!row)return null;
     const key=setKey(row),wantedId=String(card?._libraryCanonicalId||'');
     const wantedNumber=normalizeNumber(card?.localId??card?.number??''),wantedName=normalizeName(card?.name||'');
-    let hit=null;
-    for(const record of setCards(row)){
-      const c=recordFields(record),idMatch=!!(wantedId&&c.id===wantedId),nameMatch=!wantedName||normalizeName(c.name)===wantedName,numberMatch=!!(wantedNumber&&normalizeNumber(c.number)===wantedNumber);
-      if((idMatch&&nameMatch)||(wantedNumber&&wantedName&&numberMatch&&nameMatch)){
-        if(hit)return null;hit={...c,_setKey:key};
-      }
-    }
-    return hit;
+    const {byId,byNumberName}=exactSetLookup(row),matches=new Set();
+    for(const entry of wantedId?(byId.get(wantedId)||[]):[])if(!wantedName||entry.name===wantedName)matches.add(entry);
+    if(wantedNumber&&wantedName)for(const entry of byNumberName.get(JSON.stringify([wantedNumber,wantedName]))||[])matches.add(entry);
+    if(matches.size!==1)return null;
+    return {...matches.values().next().value.c,_setKey:key};
   }
   async function resolveLocal(card,set=null){
     if(!card)return '';
@@ -303,7 +318,7 @@
     return new Promise((resolve,reject)=>{const abort=()=>{cleanup();reject(new DOMException('Cancelled','AbortError'));},cleanup=()=>signal.removeEventListener('abort',abort);if(signal.aborted)return abort();signal.addEventListener('abort',abort,{once:true});base.then(v=>{cleanup();resolve(v);},e=>{cleanup();reject(e);});});
   }
   function _nativeInstallComplete(token,payload){const job=pending.get(token);if(!job)return;pending.delete(token);let result={ok:false,error:'unknown installer result'};try{result=JSON.parse(payload||'{}');}catch(_){ }if(result.ok)job.resolve(result);else job.reject(new Error(result.error||'card-art pack install failed'));}
-  function configure(values={}){const current=endpoint(),next={repo:values.repo||current.repo,tag:values.tag||current.tag,indexUrl:values.indexUrl||current.indexUrl,assetBase:values.assetBase||current.assetBase};try{localStorage.setItem(ENDPOINT_KEY,JSON.stringify(next));}catch(_){ }indexCache=null;indexPromise=null;return next;}
+  function configure(values={}){const current=endpoint(),next={repo:values.repo||current.repo,tag:values.tag||current.tag,indexUrl:values.indexUrl||current.indexUrl,assetBase:values.assetBase||current.assetBase};try{localStorage.setItem(ENDPOINT_KEY,JSON.stringify(next));}catch(_){ }indexCache=null;indexPromise=null;exactSetLookups.clear();return next;}
   async function status(){const index=await getIndex();return {endpoint:endpoint(),indexCached:!!index,setCount:Number(index?.sets?.length||0),cardCount:Number(index?.card_count||0),native:nativeAvailable()};}
 
   window.LuckyDexCardArt={catalog,getIndex,isInstalled,prepareSet,resolveLocal,isLocalUrl,localPath,ensureInstalled,configure,status,_nativeInstallComplete,_recordFields:recordFields,releaseTag:DEFAULT_TAG,repo:DEFAULT_REPO};
