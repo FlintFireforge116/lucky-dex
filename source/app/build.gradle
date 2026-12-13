@@ -2772,3 +2772,12 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
 tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
     dependsOn tasks.named('auditCPUPlanningFoundationForApk')
 }
+
+// Ball Drop reward and pickup contracts, independent of the CPU audit.
+tasks.register('auditBallDropRewardsForApk', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'node', '--test', 'tests/v08214gr-ball-drop-rewards.test.cjs', 'tests/v0271-ball-drop-chaos.test.cjs', 'tests/v0274-ball-drop-persistence.test.cjs'
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach {
+    dependsOn tasks.named('auditBallDropRewardsForApk')
+}
