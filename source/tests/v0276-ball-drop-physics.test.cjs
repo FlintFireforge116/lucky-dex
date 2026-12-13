@@ -14,7 +14,7 @@ assert.equal(b.BALL_RADIUS,26,'visual draw radius stays at the approved v0.27.5 
 assert.equal(b.BALL_COLLISION_RADIUS,16,'main-ball collision should match the opaque ~32px Poké Ball sprite, not its transparent 52px draw box');
 assert.equal(b.RAIN_COLLISION_RADIUS,11,'rain collision radius should preserve its smaller visual footprint');
 assert.equal(b.PHYSICS_MAX_STEP,.002,'pin contact integration should use 2ms substeps to keep pin correction below visible jump thresholds');
-assert.deepEqual(b.SPECIAL_PIN_TYPES,['explosion','teleport','stickyWeb','gravity','metronome']);
+assert.deepEqual(b.SPECIAL_PIN_TYPES,['explosion','teleport','stickyWeb','gravity','metronome',...b.EXPANSION_MOVES]);
 
 // A visually clear gap must stay clear. At 30px centre separation, a 16px
 // visible ball plus a 9px pin has 5px clearance; the old 26px collision radius

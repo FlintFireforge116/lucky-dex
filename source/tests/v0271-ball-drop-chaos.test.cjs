@@ -15,7 +15,7 @@ const field=b.createPegField(()=>0.42);
 assert.equal(new Set(field.map(p=>p.id)).size,field.length,'peg ids must be unique');
 assert.ok(field.length>=70,'board should retain a dense peg field after later row-count refinements');
 const specials=field.filter(p=>p.special);
-assert.ok(specials.length>=4&&specials.length<=6,'a run should contain a handful of special pins');
+assert.ok(specials.length===b.MAX_MOVE_PINS,'a run should contain ten special pins');
 assert.equal(specials.filter(p=>p.special==='teleport').length,2,'warp must be a paired special pin');
 assert.ok(specials.some(p=>p.special==='explosion'),'deterministic field should include an explosion pin');
 

@@ -1,0 +1,3 @@
+# Ball Drop move expansion
+
+Eight new moves: Flamethrower (three ordinary pin passes within 1.8s), Ice Beam (low friction for 1.1s), Thunderbolt (one nearby eligible move or horizontal kick), Phantom Force (ordinary pin phase for 0.85s), Trick Room (0.6s reversed gravity), Double Team (one extra small ball per manual drop), Surf (horizontal surge toward centre), Wish (landing upgrade). Four unique new moves per board, alongside original six. Metronome may resolve into any non-Warp move. New effects once per ball per type. No ordinary edge-pin phasing. Prize caps: four upgraded boosters, eight grants after multiplier; ordinary card becomes booster on upgrade pending a guaranteed rarity resolver. Android/device testing pending.
