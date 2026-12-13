@@ -428,6 +428,11 @@
   function beginTurn(state, side){
     const s = state.sides[side];
     s.turnCount += 1;
+    // Heat Wave's temporary pre-attack snapshot belongs only to the turn
+    // that just ended. A switching attack can leave it on a benched attacker;
+    // extra turns can bypass the normal end-turn cleanup as well. Never let
+    // stale snapshots enter an ordinary decision or a later Heat Wave check.
+    if(state.format==='classic')for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who]))delete p.dp7PreAttackEnergy;
     // XY12 Conversion 3 changes Weakness only until the end of the attacker's next turn.
     if(state.format==='classic')for(const who of ['player','opponent'])for(const p of pokemonOn(state.sides[who]))
       if(p.weaknessOverrideExpiresTurn!=null&&state.turnNumber>p.weaknessOverrideExpiresTurn){delete p.weaknessOverride;delete p.weaknessOverrideExpiresTurn;}

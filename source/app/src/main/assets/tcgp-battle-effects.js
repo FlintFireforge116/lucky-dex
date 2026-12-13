@@ -1754,7 +1754,7 @@
       if(!ss.hand.some(ref=>matchesFilter(card(ref),filter,ref)))return;
       choose({kind:'handCard',side:'self',filter,optional},extra);};
     const attachToken=(type)=>{const ids={Fighting:'gym1-127',Fire:'gym1-128',Grass:'gym1-129',Lightning:'gym1-130',Psychic:'gym1-131',Water:'gym1-132',Fairy:'sm3-169',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy1-140'};
-      if(ids[type]&&ss.hand.length<10){ss.hand.push({uid:`gym-energy-${ctx.state.turnNumber}-${ctx.side}-${ss.hand.length}`,cardId:ids[type],zoneGenerated:true});log({energyType:type});}};
+      if(ids[type]&&ss.hand.length<10){ss.hand.push({uid:`gym-energy-${ctx.state.turnNumber}-${ctx.side}-${ss.hand.length}`,cardId:ids[type],zoneGenerated:true});ctx.publicSupplement?.(ss,ids[type],true,1);log({energyType:type});}};
     const energyTypes=ss.energyTypes?.filter(x=>x!=='Colorless')||['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal'];
     const choiceTarget=()=>{if(a.choiceTarget==='active')return ss.active;if(a.choiceTarget==='bench')return ss.bench.find(x=>Number(x?.benchSlot)===Number(a.choiceBenchIndex));return null;};
     switch(e.rule){
