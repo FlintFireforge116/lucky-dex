@@ -26,9 +26,10 @@ test('UI opt-in is confined to Classic Test Lab and mutually exclusive with shad
  // The ordinary preview must still require both sandboxMode and currentClassic.
  assert.match(ui,/function startTournamentRound\(state\)\{\s*if\(battleFormat!=='classic'\|\|!\['home','result'\]\.includes\(screen\)\)throw Error/);
  assert.match(ui,/if\(!sandboxMode&&state!==tournamentState&&state!==cupPreview\?\.state\)throw Error/);
- assert.match(ui,/const ticket=tournamentBridge\.begin\(state,classicOwnedRows\(\)\);[^]*?tournamentTicket=ticket;tournamentState=ticket\.state;currentBattle=ticket\.battle;/);
- assert.match(ui,/function leaveTournamentBattle\(\)\{[^]*?tournamentTicket=null;\s*\}/);
- assert.match(ui,/shadowSession=null;plannerSession=null;\s*try\{root\.LuckyDexTCGPBattlePlanning\?\.trackBattle/);
+ assert.match(ui,/const resuming=tournaments\.view\(state\)\.status==='in-match'/);
+ assert.match(ui,/const ticket=resuming\?tournamentBridge\.resume\(state,classicOwnedRows\(\),saved,[^]*?\):tournamentBridge\.begin\(state,classicOwnedRows\(\)\);[^]*?tournamentTicket=ticket;tournamentState=ticket\.state;currentBattle=ticket\.battle;/);
+ assert.match(ui,/function leaveTournamentBattle\(\)\{[^]*?if\(!persistTournamentProgress\(tournamentState,false,tournamentBridge\.journal\(tournamentTicket\)\)\)return false;\s*tournamentBridge\.pause\(tournamentState,tournamentTicket,currentBattle\);[^]*?tournamentTicket=null;return true;\s*\}/);
+ assert.match(ui,/shadowSession=null;plannerSession=null;\s*try\{if\(!resuming\)root\.LuckyDexTCGPBattlePlanning\?\.trackBattle\(currentBattle,'opponent'\);plannerSession=/);
  assert.match(ui,/const previewTier=tournamentTicket\?\.match\.difficulty\|\|\(sandboxMode&&currentClassic\?plannerTier:null\);/);
  assert.match(ui,/const experimental=previewTier&&plannerSession;/);
  assert.match(ui,/const tacticalTier=previewTier\|\|\(currentBattle\.format==='classic'\?classicOpponents\.TACTICAL_LEVEL:/);
