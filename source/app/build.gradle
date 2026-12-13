@@ -2492,6 +2492,7 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             '--test',
             '--test-concurrency=2',
             'tests/v08214gp-performance-diagnostics.test.cjs',
+            'tests/v08214gq-classic-cpu-acceptance.test.cjs',
             'tests/v08214go-hypothesis-coverage.test.cjs',
             'tests/v08214gn-classic-live-difficulty.test.cjs',
             'tests/v08214gm-local-tactical-worker.test.cjs',
