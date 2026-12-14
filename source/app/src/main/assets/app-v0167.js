@@ -302,6 +302,33 @@ async function openSealedPackV0260(setId,hooks={}){
   return !!(await window.LuckyDexPackFlow.openStoredPack({...row,setId:key},{...hooks,onClose:(info)=>{hooks?.onClose?.(info);if(collectionMode==='sealed'){rebuildCollectionControls();renderCollection();}}}));
 }
 window.LuckyDexSealedPacks={give:giveSealedPackV0260,consume:consumeSealedPackV0260,count:sealedPackCountV0260,open:openSealedPackV0260,all:()=>({...ensureSealedPacksV0260()})};
+// Reward shortcuts are navigation only: use existing inventory and entitlement paths.
+function arcadePrizePackRowsV1214hy(ids){
+  const keys=[...new Set((Array.isArray(ids)?ids:[]).map(sealedPackKeyV0260).filter(Boolean))];
+  const inventory=ensureSealedPacksV0260();
+  return keys.filter(key=>sealedPackCountV0260(key)>0).map(key=>({setId:key,setName:inventory[key].setName||key}));
+}
+function canLeaveArcadeRewardV1214hy(){
+  const cup=window.LuckyDexGoldenrod?.activeCup?.();
+  return document.querySelector('.page.active')?.dataset.page==='arcade'&&!(cup&&!cup.completed&&!cup.abandoned);
+}
+function goToArcadePacksV1214hy(){
+  if(!canLeaveArcadeRewardV1214hy())return false;
+  navigate('packs');return document.querySelector('.page.active')?.dataset.page==='packs';
+}
+function openArcadePrizePacksV1214hy(ids){
+  if(!canLeaveArcadeRewardV1214hy())return false;
+  const rows=arcadePrizePackRowsV1214hy(ids),tab=document.querySelector('[data-collection="sealed"]');
+  if(!rows.length||!tab)return false;
+  navigate('collection');if(document.querySelector('.page.active')?.dataset.page!=='collection')return false;
+  tab.click();const search=document.getElementById('collectionSearch');if(search)search.value='';renderCollection();
+  if(rows.length===1){
+    // Keep the underlying sealed inventory visible if loading fails or the user cancels.
+    Promise.resolve(openSealedPackV0260(rows[0].setId)).catch(()=>showToast('Could not open the prize. Check Sealed Packs.'));
+  }
+  return true;
+}
+window.LuckyDexArcadeRewardNavigation={availablePrizePacks:arcadePrizePackRowsV1214hy,canLeave:canLeaveArcadeRewardV1214hy,goToPacks:goToArcadePacksV1214hy,openPrizePacks:openArcadePrizePacksV1214hy};
 function fmt(n){ return Number(n||0).toLocaleString(); }
 function titleCase(s=''){ return String(s).replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase()); }
 function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
@@ -2037,7 +2064,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='hx';
+window.__LUCKYDEX_PATCH='hy';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

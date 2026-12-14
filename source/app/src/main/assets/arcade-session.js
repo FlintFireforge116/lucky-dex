@@ -11,13 +11,13 @@
   function ruleFor(gameId){return GAME_RULES[gameId]||{run:'Complete the run',reward:'Lucky Coins'};}
   function sanitizeCardReveal(row){if(!row||typeof row!=='object'||!String(row.name||'').trim())return null;return {id:String(row.id||''),name:String(row.name||'Card').trim(),image:String(row.image||''),setName:String(row.setName||row.set||''),rarity:String(row.rarity||'')};}
   function sanitizeRewardReveal(row){if(!row||typeof row!=='object'||!String(row.name||'').trim())return null;return {kicker:String(row.kicker||'REWARD WON').trim(),name:String(row.name||'Reward').trim(),image:String(row.image||''),visual:String(row.visual||''),meta:String(row.meta||''),id:String(row.id||'')};}
-  function resultModel({title='GAME COMPLETE',metricLabel='SCORE',metricValue='',coinsAwarded=0,itemAwarded=null,bestText='',details=[],cardReveals=[],rewardReveals=[]}={}){
+  function resultModel({title='GAME COMPLETE',metricLabel='SCORE',metricValue='',coinsAwarded=0,itemAwarded=null,bestText='',details=[],cardReveals=[],rewardReveals=[],prizePackIds=[]}={}){
     const coins=Math.max(0,Math.round(Number(coinsAwarded)||0)),amount=Math.max(0,Math.round(Number(itemAwarded?.amount)||0));
     const safeDetails=(Array.isArray(details)?details:[]).filter(row=>row&&typeof row==='object'&&String(row.title||'').trim()).slice(0,16).map(row=>({title:String(row.title).trim(),subtitle:String(row.subtitle||''),kind:String(row.kind||'find')}));
     const safeCards=(Array.isArray(cardReveals)?cardReveals:[]).map(sanitizeCardReveal).filter(Boolean).slice(0,24);
     const explicitRewards=(Array.isArray(rewardReveals)?rewardReveals:[]).map(sanitizeRewardReveal).filter(Boolean).slice(0,24);
     const safeRewards=explicitRewards.length?explicitRewards:safeCards.map(card=>({kicker:'CARD WON',name:card.name,image:card.image,visual:'',meta:[card.setName,card.rarity].filter(Boolean).join(' · '),id:card.id}));
-    return {title:String(title||'GAME COMPLETE'),metricLabel:String(metricLabel||'SCORE'),metricValue:String(metricValue??''),coinsAwarded:coins,coinsText:`+${coins} Lucky Coins`,itemAwarded:itemAwarded&&amount>0?{key:String(itemAwarded.key||'item'),amount}:null,itemText:itemAwarded&&amount>0?`+${amount} ${titleItem(itemAwarded.key)}`:'',bestText:String(bestText||''),details:safeDetails,cardReveals:safeCards,rewardReveals:safeRewards};
+    return {prizePackIds:[...new Set((Array.isArray(prizePackIds)?prizePackIds:[]).filter(id=>typeof id==='string').map(id=>id.trim()).filter(Boolean))],title:String(title||'GAME COMPLETE'),metricLabel:String(metricLabel||'SCORE'),metricValue:String(metricValue??''),coinsAwarded:coins,coinsText:`+${coins} Lucky Coins`,itemAwarded:itemAwarded&&amount>0?{key:String(itemAwarded.key||'item'),amount}:null,itemText:itemAwarded&&amount>0?`+${amount} ${titleItem(itemAwarded.key)}`:'',bestText:String(bestText||''),details:safeDetails,cardReveals:safeCards,rewardReveals:safeRewards};
   }
   function createCompletionGuard(){let complete=false;return function completeOnce(fn){if(complete)return false;complete=true;if(typeof fn==='function')fn();return true;};}
   function ensureStrip(gameId,host){if(typeof document==='undefined')return null;const game=host||el(`${gameId}Game`);if(!game)return null;let strip=game.querySelector('.arcade-session-strip');if(!strip){strip=document.createElement('div');strip.className='arcade-session-strip';strip.dataset.sessionGame=gameId;strip.innerHTML='<span><small>RUN</small><b data-session-run></b></span><span><small>REWARD</small><b data-session-reward></b></span><span data-session-live-wrap hidden><small data-session-live-label>LIVE</small><b data-session-live></b></span>';const head=game.querySelector('.arcade-full-head');if(head?.nextSibling)game.insertBefore(strip,head.nextSibling);else game.prepend(strip);}return strip;}
@@ -46,9 +46,27 @@
     image.hidden=true;if(fallback)fallback.hidden=false;return false;
   }
   function renderReveal(index=0){if(!currentResult?.rewardReveals?.length)return false;revealIndex=Math.max(0,Math.min(currentResult.rewardReveals.length-1,Number(index)||0));releaseRevealArtwork();const epoch=revealArtworkEpoch,reward=currentResult.rewardReveals[revealIndex],count=currentResult.rewardReveals.length;const fallback=el('arcadeResultRevealFallback');if(fallback){fallback.hidden=!!reward.image;fallback.textContent=reward.visual||reward.name;fallback.classList.toggle('symbol',!!reward.visual);}const image=el('arcadeResultRevealImage');if(image){image.dataset.offlineTried='0';image.alt=reward.name;image.onload=()=>{if(epoch!==revealArtworkEpoch)return;image.hidden=false;if(fallback)fallback.hidden=true;};image.onerror=()=>{void recoverRewardRevealArtwork(reward,image,fallback,epoch);};image.src=reward.image||'';image.hidden=!reward.image;}if(el('arcadeResultRevealKicker'))el('arcadeResultRevealKicker').textContent=reward.kicker||'REWARD WON';if(el('arcadeResultRevealName'))el('arcadeResultRevealName').textContent=reward.name;if(el('arcadeResultRevealMeta'))el('arcadeResultRevealMeta').textContent=reward.meta||'';if(el('arcadeResultRevealCount'))el('arcadeResultRevealCount').textContent=`${revealIndex+1} / ${count}`;const next=el('arcadeResultRevealNext');if(next)next.textContent=revealIndex===count-1?'VIEW RESULTS':'NEXT REWARD';const stage=el('arcadeResultCardReveal');if(stage){stage.classList.remove('reveal-pop');void stage.offsetWidth;stage.classList.add('reveal-pop');}return reward;}
-  function showSummary(){releaseRevealArtwork();const reveal=el('arcadeResultCardReveal'),summary=el('arcadeResultSummary');if(reveal)reveal.hidden=true;if(summary)summary.hidden=false;return true;}
+  function rewardShortcuts(model,readOnly=false){
+    const nav=root.LuckyDexArcadeRewardNavigation;
+    if(readOnly||!model||!nav?.canLeave?.())return {shop:false,prizes:[]};
+    return {shop:model.coinsAwarded>0&&typeof nav.goToPacks==='function',prizes:typeof nav.openPrizePacks==='function'?(nav.availablePrizePacks?.(model.prizePackIds)||[]):[]};
+  }
+  function renderRewardShortcuts(){
+    const options=rewardShortcuts(currentResult,storedReview),shop=el('arcadeResultGoPacks'),pack=el('arcadeResultPrizePack');
+    if(shop)shop.hidden=!options.shop;
+    if(pack){pack.hidden=!options.prizes.length;pack.textContent=options.prizes.length===1?'OPEN PRIZE PACK':'VIEW SEALED PACKS';}
+    return options;
+  }
+  function followRewardShortcut(kind){
+    if(!showing||storedReview||el('arcadeResultCardReveal')?.hidden===false)return false;
+    const options=renderRewardShortcuts(),nav=root.LuckyDexArcadeRewardNavigation;
+    if(kind==='shop'&&options.shop)return nav.goToPacks();
+    if(kind==='prize'&&options.prizes.length)return nav.openPrizePacks(options.prizes.map(row=>row.setId));
+    return false;
+  }
+  function showSummary(){releaseRevealArtwork();const reveal=el('arcadeResultCardReveal'),summary=el('arcadeResultSummary');if(reveal)reveal.hidden=true;if(summary)summary.hidden=false;renderRewardShortcuts();return true;}
   function advanceReveal(){if(!currentResult?.rewardReveals?.length)return showSummary();if(revealIndex<currentResult.rewardReveals.length-1)return renderReveal(revealIndex+1);return showSummary();}
-  function hideResult(){releaseRevealArtwork();const sheet=el('arcadeResultSheet');if(sheet){sheet.hidden=true;sheet.removeAttribute('data-result-theme');sheet.removeAttribute('data-result-game');}const reveal=el('arcadeResultCardReveal'),summary=el('arcadeResultSummary');if(reveal)reveal.hidden=true;if(summary)summary.hidden=false;showing=false;replayAction=null;backAction=null;changeAction=null;currentResult=null;revealIndex=0;storedReview=false;}
+  function hideResult(){releaseRevealArtwork();const sheet=el('arcadeResultSheet');if(sheet){sheet.hidden=true;sheet.removeAttribute('data-result-theme');sheet.removeAttribute('data-result-game');}const reveal=el('arcadeResultCardReveal'),summary=el('arcadeResultSummary');if(reveal)reveal.hidden=true;if(summary)summary.hidden=false;showing=false;replayAction=null;backAction=null;changeAction=null;currentResult=null;revealIndex=0;storedReview=false;renderRewardShortcuts();}
   function legacyReview(gameId,model,opts){return {title:model.title,mode:String(opts.mode||''),difficulty:String(opts.difficulty||''),metricLabel:model.metricLabel,metricValue:model.metricValue,primaryMetric:model.metricValue,stats:model.details.map(row=>({label:row.title,value:row.subtitle})),pbs:model.bestText?[{label:'Record',value:model.bestText,isNew:/\bNEW\b/i.test(model.bestText)}]:[],rewards:[{label:'Lucky Coins',value:model.coinsText},...(model.itemText?[{label:'Item',value:model.itemText}]:[])]};}
   function makeReview(gameId,model,opts){const input=opts.review&&typeof opts.review==='object'?{...opts.review,title:opts.review.title||model.title,metricLabel:opts.review.metricLabel||model.metricLabel,metricValue:opts.review.metricValue??model.metricValue,primaryMetric:opts.review.primaryMetric??opts.review.metricValue??model.metricValue}:{...legacyReview(gameId,model,opts)};const c=recordsCore();return c?.normalizeReview?c.normalizeReview(gameId,input):{gameId,...input,scoreboard:input.scoreboard||[],stats:input.stats||[],pbs:input.pbs||[],rewards:input.rewards||[],achievements:input.achievements||[]};}
   function fillRows(id,rows,build){const host=el(id);if(!host)return;host.replaceChildren();for(const row of rows||[]){const node=build(row);if(node)host.appendChild(node);}host.hidden=!(rows&&rows.length);}
@@ -70,6 +88,7 @@
     activeGame=gameId;showing=true;storedReview=!!readOnly;currentResult={...model,review};revealIndex=0;
     if(typeof document==='undefined')return currentResult;
     const sheet=el('arcadeResultSheet');if(!sheet){showing=false;currentResult=null;return false;}const dreamWorld=['iceCreamScoop','wailordWaterSpout','pokemonSeek'].includes(gameId),beach=gameId==='pikachuBeach';sheet.setAttribute('data-result-game',String(gameId));if(dreamWorld)sheet.setAttribute('data-result-theme','dream-world');else if(beach)sheet.setAttribute('data-result-theme','beach');else sheet.removeAttribute('data-result-theme');renderLegacy(model);const storedCoins=el('arcadeResultCoins');if(storedCoins)storedCoins.hidden=!!readOnly;renderReview(review);
+    renderRewardShortcuts();
     const replay=el('arcadeResultReplay');if(replay){replay.textContent=opts.replayLabel||'PLAY AGAIN';replay.hidden=readOnly||typeof opts.onReplay!=='function';}
     const change=el('arcadeResultChange');if(change){change.textContent=opts.changeLabel||'CHANGE';change.hidden=readOnly||typeof opts.onChange!=='function';}
     const recordsBtn=el('arcadeResultRecords');if(recordsBtn)recordsBtn.hidden=readOnly||!records()?.openGame;
@@ -83,11 +102,13 @@
   function showStoredReview(gameId,entry){if(showing)return false;const c=recordsCore(),review=c?.reviewFromHistory?c.reviewFromHistory(gameId,entry):{...entry,gameId,readOnly:true};if(!review)return false;const model=resultModel({title:review.title||'GAME REVIEW',metricLabel:review.metricLabel||'RESULT',metricValue:review.metricValue||review.primaryMetric||'',coinsAwarded:0,bestText:'',details:[],cardReveals:[]});return present(gameId,model,{...review,readOnly:true},{onBack:()=>records()?.openGame?.(gameId)},true);}
   function wire(){
     el('arcadeResultRevealNext')?.addEventListener('click',advanceReveal);
+    el('arcadeResultGoPacks')?.addEventListener('click',()=>followRewardShortcut('shop'));
+    el('arcadeResultPrizePack')?.addEventListener('click',()=>followRewardShortcut('prize'));
     el('arcadeResultReplay')?.addEventListener('click',()=>{const fn=replayAction,g=activeGame;hideResult();beginRun(g);fn?.();});
     el('arcadeResultChange')?.addEventListener('click',()=>{const fn=changeAction,g=activeGame;hideResult();beginRun(g);fn?.();});
     el('arcadeResultRecords')?.addEventListener('click',()=>{const g=activeGame;hideResult();records()?.openGame?.(g);});
     el('arcadeResultBack')?.addEventListener('click',()=>{const fn=backAction;hideResult();if(fn)fn();else root.LuckyDexArcadeWorld?.backFromGame?.(true);});
   }
-  const api={GAME_RULES,ruleFor,resultModel,createCompletionGuard,mount,beginRun,update,showResult,showStoredReview,hideResult,advanceReveal,isShowing:()=>showing,activeGame:()=>activeGame,currentRunKey:()=>currentRunKey};
+  const api={GAME_RULES,ruleFor,resultModel,rewardShortcuts,followRewardShortcut,createCompletionGuard,mount,beginRun,update,showResult,showStoredReview,hideResult,advanceReveal,isShowing:()=>showing,activeGame:()=>activeGame,currentRunKey:()=>currentRunKey};
   root.LuckyDexArcadeSession=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof document!=='undefined')wire();
 })(typeof window!=='undefined'?window:globalThis);

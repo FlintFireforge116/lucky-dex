@@ -281,3 +281,7 @@ body.arcade-mode [data-page="arcade"].active{height:100%;position:relative;overf
 #ballDropGame .ball-drop-feedback-options{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12px;margin:5px 0}#ballDropGame .ball-drop-feedback-options label{display:inline-flex;align-items:center;gap:5px}#ballDropGame .ball-drop-feedback-options input{width:16px;height:16px;accent-color:#e5ba57}
 .ball-drop-machine.fanfare-jackpot{animation:ballDropJackpotHalo .65s ease-out}@keyframes ballDropJackpotHalo{0%{box-shadow:0 0 0 2px #ffd56b}100%{box-shadow:0 0 0 12px transparent}}
 @media(prefers-reduced-motion:reduce){#ballDropGame .ball-drop-machine,#ballDropGame .ball-drop-machine:before,#ballDropGame .ball-drop-landing,#ballDropGame .ball-drop-toast{animation:none!important;transition:none!important}}
+
+/* 1214hy reward navigation: full-width actions even in themed two-column reviews. */
+#arcadeResultPrizePack,#arcadeResultGoPacks{grid-column:1/-1;white-space:normal;}
+#arcadeResultPrizePack[hidden],#arcadeResultGoPacks[hidden]{display:none!important;}

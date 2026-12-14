@@ -177,7 +177,7 @@
   async function resolveBoosterDecisionV0260(openNow){
     const find=pendingBoosterQueue.shift();if(!find)return showNextBoosterDecisionV0260();
     const reward=find.boosterReward||{},set=reward.set||{},b=bridge(),haulIndex=Number(find.boosterHaulIndex);
-    const setHaulSubtitle=subtitle=>{if(Number.isInteger(haulIndex)&&haulIndex>=0&&haul[haulIndex])haul[haulIndex].subtitle=subtitle;};
+    const setHaulSubtitle=subtitle=>{if(Number.isInteger(haulIndex)&&haulIndex>=0&&haul[haulIndex]){haul[haulIndex].subtitle=subtitle;if(subtitle==='Saved unopened · Sealed Packs')haul[haulIndex].prizePackId=String(set._libraryKey||set._libraryCode||set.id||'');else delete haul[haulIndex].prizePackId;}};
     if($('fossilBoosterDecision'))$('fossilBoosterDecision').hidden=true;
     if(openNow){
       const opened=await b?.openSealedPack?.(set.id,{onClose:(info)=>{setHaulSubtitle(info?.committed?'Opened from excavation':'Saved unopened · Sealed Packs');showNextBoosterDecisionV0260();}});
@@ -188,7 +188,7 @@
   }
   function finalizeDigResultV0260(){
     const pending=pendingFinishResult;if(!pending)return false;pendingFinishResult=null;
-    session()?.showResult?.('fossil',{title:pending.title,metricLabel:'BANKED',metricValue:pending.metricValue,coinsAwarded:pending.coinsAwarded,details:haul,cardReveals,bestText:pending.bestText,review:{title:pending.title,mode:'Fossil Dig',difficulty:'Excavation',metricLabel:'BANKED',metricValue:pending.metricValue,stats:[{label:'Finds Kept',value:String(pending.kept)},{label:'Total Finds',value:String(pending.total)},{label:'Finds Lost',value:String(pending.lost)},{label:'Outcome',value:String(pending.outcome)}],rewards:[{label:'Lucky Coins',value:String(pending.coinsAwarded||0)},...haul.slice(0,5).map(row=>({label:String(row.title||'Find'),value:String(row.subtitle||'Recovered')}))]},replayLabel:'DIG AGAIN',onReplay:()=>startDig(),onBack:()=>root.LuckyDexArcadeWorld?.backFromGame?.()});
+    session()?.showResult?.('fossil',{title:pending.title,metricLabel:'BANKED',metricValue:pending.metricValue,coinsAwarded:pending.coinsAwarded,details:haul,prizePackIds:haul.map(row=>row.prizePackId).filter(Boolean),cardReveals,bestText:pending.bestText,review:{title:pending.title,mode:'Fossil Dig',difficulty:'Excavation',metricLabel:'BANKED',metricValue:pending.metricValue,stats:[{label:'Finds Kept',value:String(pending.kept)},{label:'Total Finds',value:String(pending.total)},{label:'Finds Lost',value:String(pending.lost)},{label:'Outcome',value:String(pending.outcome)}],rewards:[{label:'Lucky Coins',value:String(pending.coinsAwarded||0)},...haul.slice(0,5).map(row=>({label:String(row.title||'Find'),value:String(row.subtitle||'Recovered')}))]},replayLabel:'DIG AGAIN',onReplay:()=>startDig(),onBack:()=>root.LuckyDexArcadeWorld?.backFromGame?.()});
     renderStatus();return true;
   }
   function strikeCell(index){

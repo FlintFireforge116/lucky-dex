@@ -1186,3 +1186,6 @@ The user has agreed to freeze speculative Classic builder/CPU work at HW (device
 3. Arcade economy audit (coins/minute, skill, variance; cards and boosters separately) before balancing slower modes.
 4. Arcade reward balancing while retaining jackpots.
 5. Trading and duplicates, 6. battle progression/Cups, 7. collection progression, 8. fresh and established save acceptance.
+
+### HY — Reward navigation, first pass
+Shared live Arcade result summaries offer Go to Packs when coins were awarded; Ball Drop and saved Fossil rewards track exact successfully granted sealed set IDs. Single available prize set opens using the existing sealed-pack flow over the Sealed Packs collection; multiple sets go to the collection to choose. Stored reviews, active unfinished Goldenrod Cups, and zero-coin/no-prize results have no new shortcuts. No rewards, prices, pack entitlement or save schema changed. Custom result overlays and post-pack deck/trade suggestions remain follow-up work.
