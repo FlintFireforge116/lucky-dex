@@ -54,7 +54,7 @@ assert.match(app,/promoDustSalvageValue/,'Dust Exchange should use the promo-spe
 assert.match(trade,/tradeCatalogSetEligible/,'Trade discovered-set list should hide achievement-only promo buckets');
 
 const currentCode=Number((gradle.match(/versionCode\s+(\d+)/)||[])[1]);const currentName=(gradle.match(/versionName\s+'([^']+)'/)||[])[1];
-assert.ok(currentCode>=248);assert.strictEqual(pkg.version,currentName);const vp=String(currentName||'').split('.').map(Number);assert.ok(vp[0]>0||vp[1]>24||(vp[1]===24&&vp[2]>=8));
+assert.ok(currentCode>=248);assert.equal(app.match(/__LUCKYDEX_BUILD='([^']+)'/)?.[1],currentName);assert.match(pkg.version,/^\d+\.\d+\.\d+$/);const vp=String(currentName||'').split('.').map(Number);assert.ok(vp[0]>0||vp[1]>24||(vp[1]===24&&vp[2]>=8));
 assert.match(gradle,/applicationId\s+'com\.example\.luckydex'/);
 assert.match(gradle,/signingConfig\s+signingConfigs\.debug/);
 

@@ -2818,6 +2818,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214ij-fishing-discovery.test.cjs',
         'tests/v08214ik-pull-recovery.test.cjs',
         'tests/v08214il-safe-duplicates.test.cjs',
+        'tests/v08214im-dust-card-redemption.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }

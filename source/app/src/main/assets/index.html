@@ -77,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>il</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>im</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -94,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214il</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214im</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -1084,7 +1084,7 @@
           <div class="trade-offer-list" id="tradeOfferList"><div class="loading">Building trade board…</div></div>
         </div>
         <div id="dustExchangePanel" class="dust-exchange-panel" hidden>
-          <div class="panel dust-ticket-panel"><div><div class="eyebrow">CARD DUST</div><h3>Duplicate exchange</h3><p>Filter your binder, choose how many copies of each card to keep, then convert only the matching extras. Your final copy and copies needed by saved Classic or Pocket decks are protected.</p></div><div class="dust-balance">✦ <b id="tradeDustCount">0</b> Dust</div><button class="secondary full" id="dustTicketExchangeBtn">100 Dust → 1 Ticket</button></div>
+          <div class="panel dust-ticket-panel"><div><div class="eyebrow">CARD DUST</div><h3>Duplicate exchange</h3><p>Filter your binder, choose how many copies of each card to keep, then convert only the matching extras. Your final copy and copies needed by saved Classic or Pocket decks are protected.</p></div><div class="dust-balance">✦ <b id="tradeDustCount">0</b> Dust</div><button class="secondary full" id="dustTicketExchangeBtn">100 Dust → 1 Ticket</button><button class="primary full" id="dustCardBuyOpen" type="button">FIND SPECIFIC CARDS</button></div>
           <div class="dust-filter-grid" aria-label="Dust Exchange filters">
             <label class="trade-search-box dust-search"><span>⌕</span><input id="dustCardSearch" type="search" placeholder="Name or collector number" autocomplete="off" /></label>
             <label><span>SET</span><select id="dustSetFilter"><option value="">ALL SETS</option></select></label>
@@ -1174,6 +1174,18 @@
   </dialog>
 
   <dialog id="promoVaultDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">PROMO VAULT</div><h2>Promo Cards</h2></div><button class="icon-btn" id="promoVaultClose">✕</button></div><p class="small muted">Promo cards are kept out of booster packs. Buy ordinary promos with Card Dust; iconic trophy cards are reserved for Achievement Rewards.</p><div class="promo-vault-toolbar"><label>SERIES<select id="promoVaultSetSelect"></select></label><div><small>DUST</small><b>✦ <span id="promoVaultDust">0</span></b></div></div><label class="promo-vault-search"><span>SEARCH CARDS</span><input id="promoVaultSearch" type="search" placeholder="Name, number or rarity…" autocomplete="off" /></label><div id="promoVaultGrid" class="promo-vault-grid"><div class="loading">Choose a promo series.</div></div></div></dialog>
+
+  <dialog id="dustCardBuyDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CARD DUST</div><h2>Specific cards</h2></div><button class="icon-btn" id="dustCardBuyClose" type="button" aria-label="Close">✕</button></div>
+    <p class="small muted">Redeem an exact print from a booster set. Promos and achievement rewards remain on their existing routes. Each purchase adds one owned copy.</p>
+    <div class="dust-balance">✦ <b id="dustCardBuyBalance">0</b> Dust</div>
+    <label>Card game <select id="dustCardBuySource"><option value="tcg">Classic TCG</option><option value="tcgp">Pocket</option></select></label>
+    <label>Set <select id="dustCardBuySet"></select></label><button class="secondary" id="dustCardBuyReload" type="button">RELOAD SET</button>
+    <label>Find a card <input id="dustCardBuySearch" type="search" placeholder="Name, number or rarity" autocomplete="off"></label>
+    <label>Rarity <select id="dustCardBuyRarity"><option value="">All rarities</option><option value="common">Common</option><option value="uncommon">Uncommon</option><option value="rare">Rare</option><option value="double-rare">Double rare</option><option value="ultra">Ultra</option><option value="illustration">Illustration</option><option value="special-illustration">Special illustration</option><option value="historic-chase">Historic chase</option><option value="secret">Secret</option></select></label>
+    <label class="check"><input id="dustCardBuyOwned" type="checkbox"> Include cards I already own</label>
+    <div id="dustCardBuyConfirm" class="panel" hidden><p id="dustCardBuyConfirmText"></p><button id="dustCardBuyAccept" type="button" class="primary">CONFIRM REDEMPTION</button><button id="dustCardBuyCancel" type="button" class="secondary">CANCEL</button></div>
+    <p id="dustCardBuyMessage" class="small muted" aria-live="polite"></p><div id="dustCardBuyGrid" class="promo-vault-grid"></div><button id="dustCardBuyMore" type="button" class="secondary full" hidden>SHOW MORE</button>
+  </div></dialog>
 
   <dialog id="dustBulkDialog" class="dust-bulk-dialog"><div class="dialog-card dust-bulk-dialog-card"><div class="section-head"><div><div class="eyebrow">DUST EXCHANGE</div><h2>Confirm filtered conversion</h2></div><button class="icon-btn" type="button" data-dust-bulk-cancel>✕</button></div><p id="dustBulkConfirmSummary" class="small muted"></p><div id="dustBulkConfirmList" class="dust-bulk-confirm-list"></div><div class="dust-bulk-confirm-warning">This removes card copies from your binder. Protected Achievement Reward cards are never included.</div><div class="dust-bulk-confirm-actions"><button class="secondary" type="button" data-dust-bulk-cancel>KEEP CARDS</button><button class="primary" id="dustBulkConfirmBtn" type="button">CONVERT FILTERED</button></div></div></dialog>
 
@@ -1270,6 +1282,7 @@
   <script src="adventure/adventure-regional-ui.js"></script>
   <script src="adventure/adventure-controller.js"></script>
   <script src="dust-exchange-core.js"></script>
+  <script src="dust-card-redemption-v1214im.js"></script>
   <script src="retired-achievement-migrations-v0410.js"></script>
   <script src="cosmetics-catalog-v0413.js"></script>
   <script src="cosmetics-playmats-v06958.js"></script>
@@ -1440,6 +1453,7 @@
   <script src="tcgp-battle-solo.js"></script>
   <script src="tcgp-battle-progress.js"></script>
   <script src="app-v0167.js"></script>
+  <script src="dust-card-redemption-ui-v1214im.js"></script>
   <script>
     // Keep both visible versions synced with the canonical JS build marker.
     // This also prevents a stale hard-coded HTML label in future patches.
