@@ -201,6 +201,14 @@ function randomComparisonChoice(pool,seed){
 function ordinaryRandomComparison(format,options,simulate){
  return format==='classic'&&options.style==='random'&&!simulate&&(!options.theme||options.theme==='any')&&(!options.rarityFocus||options.rarityFocus==='any')&&!options.basicOnly&&!options.focusCardId&&!options.cards?.length&&!options.ruleset&&!options._compositionRules&&!options.opponentDeckDifficulty;
 }
+// The same 30 cards can support different configured Energy Zones. Classic
+// Competitive comparisons must evaluate both plans, not silently discard the
+// second one. Preserve order of the configured Zone (seeded draw mapping can
+// differ); preserve legacy deduplication for Random, Pocket and other callers.
+function candidateFingerprint(variant,format,style){
+ const cards=[...variant.cards].sort();
+ return format==='classic'&&style==='competitive'?JSON.stringify([cards,variant.energyTypes||[]]):cards.join('|');
+}
 // The existing builder generates complete, legal decks; we only compare those.
 async function optimise({build,rows,options={},format='classic',maxCandidates=5,simulate=false,onProgress=()=>{},isCancelled=()=>false,seed=1,fixedCandidates=false}={}){
  if(typeof build!=='function')throw new TypeError('A legal deck builder is required');
@@ -218,7 +226,7 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
   // original exploration policy, which can discover unmodelled strategies.
   const rankedCore=format==='classic'&&options.style==='competitive'&&(!options.theme||options.theme==='any')&&(count<4||i<count-1);
   const variant=await build(rows,{...options,...(format==='classic'?{_competitiveCoreRank:rankedCore}:{}),...(discovery?{_randomComparisonFeaturedIds:variants.map(v=>v.focusCardId).filter(Boolean)}:{}),randomSeed:(seed+Math.imul(i+(fixedCandidates?0:1),7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
-  if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style,options.ruleset)});}}
+  if(variant?.ok){const fingerprint=candidateFingerprint(variant,format,options.style);if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style,options.ruleset)});}}
   onProgress({stage:'candidates',completed:i+1,total:count,valid:variants.length});
   await sleep();
  }
@@ -325,5 +333,5 @@ async function buildClassic({rows,options={},seed=options.randomSeed??1,compare=
  if(!compare)return build(rows,{...options,randomSeed:seed});
  return optimise({format:'classic',rows,options,seed,maxCandidates,simulate,fixedCandidates,isCancelled,onProgress,build});
 }
-return {evaluate,playtest,optimise,buildClassic,restrictedRoster,competitiveMatchupProfile,competitiveCounterplayProfile,printedMatchupDamage,randomComparisonPool,randomComparisonChoice,ordinaryRandomComparison};
+return {evaluate,playtest,optimise,buildClassic,candidateFingerprint,restrictedRoster,competitiveMatchupProfile,competitiveCounterplayProfile,printedMatchupDamage,randomComparisonPool,randomComparisonChoice,ordinaryRandomComparison};
 });
