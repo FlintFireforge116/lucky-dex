@@ -558,6 +558,29 @@ function competitiveEnergyAssistance(mon,line,attack,types,cards){
  }
  return options.sort((a,b)=>b.weight-a.weight||a.cardId.localeCompare(b.cardId))[0]||null;
 }
+// 1214hr: the Classic supply is shuffled, not a predictable rotation.
+// Approximate the mean attachment count by an equal-probability draw model.
+// A draw pays its own typed requirement first, then any Colorless cost.
+// This ignores finite-queue depletion and does not presume acceleration.
+const zoneTurnCache=new Map();
+function competitiveZoneTurns(cost,types){
+ const symbols=[...new Set(types.map(t=>classic.ENERGY_CODE[t]).filter(k=>k&&k!=='C'))];
+ const chars=[...String(cost||'')];
+ if(!symbols.length||chars.some(k=>k!=='C'&&!symbols.includes(k))||chars.length>10)return null;
+ const deficits=symbols.map(k=>chars.filter(c=>c===k).length).sort((a,b)=>a-b),colorless=chars.filter(k=>k==='C').length;
+ const mean=(d,c)=>{
+  if(!c&&!d.some(Boolean))return 0;
+  const key=d.join(',')+'/'+c;if(zoneTurnCache.has(key))return zoneTurnCache.get(key);
+  let productive=0,sum=0;
+  for(let i=0;i<d.length;i++){
+   if(d[i]>0){const next=d.slice();next[i]--;productive++;sum+=mean(next.sort((a,b)=>a-b),c);}
+   else if(c){productive++;sum+=mean(d,c-1);}
+  }
+  const value=(d.length+sum)/productive;
+  if(zoneTurnCache.size>=4096)zoneTurnCache.clear();zoneTurnCache.set(key,value);return value;
+ };
+ return mean(deficits,colorless);
+}
 function competitiveAttackRoutes(c,line,types,copies,cards){
  const targets=[180,240,280,320],energy=new Set(types.map(t=>classic.ENERGY_CODE[t]).filter(Boolean)),routes=[];
  if(!copies||!competitiveRouteIndependent(c)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(c.stage)||!line.length||line.at(-1)?.id!==c.id||line[0].stage!=='Basic'||line.some(p=>!competitiveRouteIndependent(p)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(p.stage)))return routes;
@@ -574,12 +597,14 @@ function competitiveAttackRoutes(c,line,types,copies,cards){
    const knockouts=targets.map(hp=>({hp,attackTurns:1+(Math.ceil(hp/damage)-1)*repeatTurns}));
    // Reward reaching real HP thresholds, not just the number of attacks.
    // Prize exposure and slow setup temper large printed damage values.
-   const manualTempo=Math.min(1,2.5/manualSetupTurns),assistedTempo=Math.min(1,2.5/setupTurns);
+   const expected=competitiveZoneTurns(cost,types),zoneDelay=Math.max(0,(expected??cost.length)-cost.length);
+   const zoneSetupTurns=Math.max(manualSetupTurns,cost.length+zoneDelay),zoneAssistedSetupTurns=Math.max(setupTurns,cost.length-(manualSetupTurns-setupTurns)+zoneDelay);
+   const manualTempo=Math.min(1,2.5/zoneSetupTurns),assistedTempo=Math.min(1,2.5/zoneAssistedSetupTurns);
    const tempo=manualTempo+(assistedTempo-manualTempo)*(assistance?.weight||0),reliability=copies>=2?1:.82;
    const coverage=knockouts.reduce((n,k)=>n+(k.attackTurns===1?8:k.attackTurns===2?6:k.attackTurns===3?2:0),0);
    const sustained=damage/repeatTurns;
    const score=Math.round((coverage+Math.min(20,sustained/7)+Math.min(12,(Number(c.hp)||0)/prizes/12))*tempo*reliability);
-   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,copies,prizes,knockouts,score,root:line[0].name,...(assistance?{manualSetupTurns,assistance}:{})});
+   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,zoneSetupTurns,zoneAssistedSetupTurns,copies,prizes,knockouts,score,root:line[0].name,...(assistance?{manualSetupTurns,assistance}:{})});
   }
  return routes;
 }
@@ -689,8 +714,9 @@ function competitiveOpeningProfile(cards,route,types,samples=48){
 // family’s evolution pieces. Printed damage only; no assumed board state.
 function competitiveBackupQuality(route){
  if(!route||route.damage<40||route.damage/route.repeatTurns<30)return 0;
- if(route.setupTurns<=2)return Math.min(1,route.damage/80)*Math.min(1,2/route.prizes);
- if(route.setupTurns===3&&route.damage>=80)return .65*Math.min(1,route.damage/120)*Math.min(1,2/route.prizes);
+ const ready=route.zoneAssistedSetupTurns??route.setupTurns;
+ if(ready<=2)return Math.min(1,route.damage/80)*Math.min(1,2/route.prizes);
+ if(ready<=3&&route.damage>=80)return .65*Math.min(1,route.damage/120)*Math.min(1,2/route.prizes);
  return 0;
 }
 function competitiveRecoveryUtility(card,line,copies=1){
@@ -1405,7 +1431,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    }
  }
  const endpoints=endpointCards(pokemonPool);
- indexEvolutionPool(evolutionPool,style==='competitive'&&theme==='any'&&scope.length>=20&&!options.focusCardId&&!options.cards?.length&&!basicOnly&&rarityFocus==='any');
+ indexEvolutionPool(evolutionPool,style==='competitive'&&theme==='any'&&(scope.length>=20||(options._competitiveCoreRank===true&&!options._compositionRules&&!options.opponentDeckDifficulty))&&!options.focusCardId&&!options.cards?.length&&!basicOnly&&rarityFocus==='any');
  const strictCopy=theme==='attack-copy'&&!options.cards?.length;
  let copyAnchor=null;const copyDonorIds=new Set();
  const strictExhaustion=['mill','hand-disruption'].includes(theme)&&!options.cards?.length;
@@ -3641,5 +3667,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,competitiveZoneTurns,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

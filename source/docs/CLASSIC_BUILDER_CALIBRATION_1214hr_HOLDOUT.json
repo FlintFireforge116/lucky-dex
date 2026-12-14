@@ -1,0 +1,1531 @@
+{
+  "schema": 1,
+  "scope": "Matched head-to-head. Same current synchronous AI tier and core on both seats; not the live Expert worker search. Four seat/starting-side permutations per case/seed. Restricted owned card pool; 4 of each eligible print. Turn-limit and incomplete games are unresolved, not wins. Exact repeated decks retained as controls. Scores use the current heuristic for both decks. Original audit internal competitive/random labels represent revised/reference here.",
+  "settings": {
+    "sets": [
+      "base1",
+      "sm35",
+      "swsh8",
+      "me5",
+      "swsh1",
+      "swsh2",
+      "swsh7",
+      "sm9",
+      "sv2",
+      "sm2",
+      "bw4",
+      "bw7"
+    ],
+    "cases": [
+      [
+        "Lightning"
+      ],
+      [
+        "Darkness",
+        "Fighting"
+      ]
+    ],
+    "generationSeeds": [
+      47
+    ],
+    "battleSeeds": [
+      2197
+    ],
+    "difficulty": "Intermediate",
+    "reference": "baseline",
+    "maxActions": 1200
+  },
+  "hashes": {
+    "revisedBuilder": "9c5793c9c25e16966863a4b6715efdc7fec8e821d5e8dd8915b4b5c24ffa27cf",
+    "revisedOptimizer": "4ce878cbccc45295c05f9f0e1ad05ad3524eea3da5e55c90ee7c389a899dea6c",
+    "referenceBuilder": "a734c2bf9f3f1622780949a1bf4a356937d3cd0ec004e86e843a3f896a93808f",
+    "referenceOptimizer": "d5baf583644db039aa808f5b6ab7ff48cff06610c519e407e8e1571c8d230cdd",
+    "engine": "6f5cf469835d5d8ab5868b3a8750b64242e6ca41280a2197c004b9d1ef644ade",
+    "policy": "0d57edb4a86abb38a41d799f0dac775217c4028faf35f21508018a7aa6877c1d"
+  },
+  "pairs": [
+    {
+      "id": "Lightning/47",
+      "types": [
+        "Lightning"
+      ],
+      "seed": 47,
+      "identical": false,
+      "revised": {
+        "generated": true,
+        "issues": [],
+        "anchorId": "swsh2-196",
+        "anchor": "Toxtricity VMAX",
+        "energy": [
+          "Lightning"
+        ],
+        "selected": [
+          {
+            "id": "base1-88",
+            "quantity": 1
+          },
+          {
+            "id": "base1-93",
+            "quantity": 1
+          },
+          {
+            "id": "base1-95",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-116",
+            "quantity": 2
+          },
+          {
+            "id": "sm2-129",
+            "quantity": 1
+          },
+          {
+            "id": "sm9-152",
+            "quantity": 1
+          },
+          {
+            "id": "sv2-180",
+            "quantity": 1
+          },
+          {
+            "id": "sv2-63",
+            "quantity": 2
+          },
+          {
+            "id": "swsh1-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-171",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-154",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-164",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-168",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-196",
+            "quantity": 3
+          },
+          {
+            "id": "swsh2-70",
+            "quantity": 4
+          },
+          {
+            "id": "swsh8-103",
+            "quantity": 2
+          },
+          {
+            "id": "swsh8-104",
+            "quantity": 2
+          },
+          {
+            "id": "swsh8-224",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-239",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-240",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-243",
+            "quantity": 1
+          }
+        ],
+        "score": 285
+      },
+      "reference": {
+        "generated": true,
+        "issues": [],
+        "anchorId": "swsh8-108",
+        "anchor": "Toxtricity",
+        "energy": [
+          "Lightning"
+        ],
+        "selected": [
+          {
+            "id": "base1-91",
+            "quantity": 1
+          },
+          {
+            "id": "base1-95",
+            "quantity": 1
+          },
+          {
+            "id": "bw4-89",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-116",
+            "quantity": 2
+          },
+          {
+            "id": "sv2-192",
+            "quantity": 1
+          },
+          {
+            "id": "sv2-63",
+            "quantity": 2
+          },
+          {
+            "id": "swsh1-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-167",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-67",
+            "quantity": 2
+          },
+          {
+            "id": "swsh2-68",
+            "quantity": 4
+          },
+          {
+            "id": "swsh7-142",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-104",
+            "quantity": 2
+          },
+          {
+            "id": "swsh8-108",
+            "quantity": 3
+          },
+          {
+            "id": "swsh8-224",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-232",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-236",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-238",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-240",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-244",
+            "quantity": 2
+          }
+        ],
+        "score": 248
+      }
+    },
+    {
+      "id": "Darkness+Fighting/47",
+      "types": [
+        "Darkness",
+        "Fighting"
+      ],
+      "seed": 47,
+      "identical": false,
+      "revised": {
+        "generated": true,
+        "issues": [],
+        "anchorId": "swsh7-214",
+        "anchor": "Umbreon VMAX",
+        "energy": [
+          "Darkness",
+          "Fighting"
+        ],
+        "selected": [
+          {
+            "id": "base1-91",
+            "quantity": 1
+          },
+          {
+            "id": "base1-95",
+            "quantity": 1
+          },
+          {
+            "id": "base1-96",
+            "quantity": 2
+          },
+          {
+            "id": "sm2-129",
+            "quantity": 1
+          },
+          {
+            "id": "sm9-136",
+            "quantity": 1
+          },
+          {
+            "id": "sm9-138",
+            "quantity": 1
+          },
+          {
+            "id": "sm9-152",
+            "quantity": 1
+          },
+          {
+            "id": "sm9-94",
+            "quantity": 2
+          },
+          {
+            "id": "swsh1-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh2-167",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-141",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-142",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-154",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-187",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-214",
+            "quantity": 3
+          },
+          {
+            "id": "swsh7-94",
+            "quantity": 4
+          },
+          {
+            "id": "swsh8-149",
+            "quantity": 2
+          },
+          {
+            "id": "swsh8-224",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-232",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-240",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-243",
+            "quantity": 1
+          }
+        ],
+        "score": 268
+      },
+      "reference": {
+        "generated": true,
+        "issues": [],
+        "anchorId": "swsh7-186",
+        "anchor": "Medicham V",
+        "energy": [
+          "Darkness",
+          "Fighting"
+        ],
+        "selected": [
+          {
+            "id": "base1-91",
+            "quantity": 1
+          },
+          {
+            "id": "base1-96",
+            "quantity": 2
+          },
+          {
+            "id": "bw4-88",
+            "quantity": 1
+          },
+          {
+            "id": "bw7-148",
+            "quantity": 1
+          },
+          {
+            "id": "me5-101",
+            "quantity": 1
+          },
+          {
+            "id": "me5-107",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-129",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-104",
+            "quantity": 2
+          },
+          {
+            "id": "swsh1-115",
+            "quantity": 2
+          },
+          {
+            "id": "swsh1-116",
+            "quantity": 2
+          },
+          {
+            "id": "swsh1-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-165",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-166",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-169",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-173",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-175",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-181",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-183",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-185",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-142",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-186",
+            "quantity": 4
+          },
+          {
+            "id": "swsh8-224",
+            "quantity": 1
+          }
+        ],
+        "score": 221
+      }
+    }
+  ],
+  "summary": {
+    "attempted": 8,
+    "revised": 6,
+    "reference": 2,
+    "draw": 0,
+    "unresolved": 0,
+    "turnLimit": 0,
+    "byCase": {
+      "Lightning/47": {
+        "revised": 3,
+        "reference": 1,
+        "draw": 0,
+        "unresolved": 0
+      },
+      "Darkness+Fighting/47": {
+        "revised": 3,
+        "reference": 1,
+        "draw": 0,
+        "unresolved": 0
+      }
+    },
+    "first": {
+      "revised": 4,
+      "reference": 4
+    },
+    "seats": {
+      "player": 4,
+      "opponent": 4
+    },
+    "complete": true
+  },
+  "games": [
+    {
+      "id": "Lightning/47/2197/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 2197,
+      "pairId": "Lightning/47",
+      "theme": "Lightning",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 74,
+      "turnNumber": 19,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "base1-88",
+            "swsh8-239",
+            "sm2-116",
+            "base1-95",
+            "sm2-129"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-93",
+            "sm9-152",
+            "sv2-180",
+            "swsh1-163",
+            "swsh1-171",
+            "swsh2-154",
+            "swsh2-164",
+            "swsh2-168",
+            "swsh8-224",
+            "swsh8-240",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh8-240",
+            "sm9-152",
+            "swsh2-168",
+            "base1-88",
+            "swsh1-163",
+            "swsh8-224",
+            "swsh8-239",
+            "sm2-116",
+            "base1-95",
+            "sm2-129",
+            "base1-93",
+            "swsh2-154",
+            "swsh1-171",
+            "swsh8-243",
+            "swsh2-164",
+            "sv2-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh8-240",
+            "sm9-152",
+            "swsh2-168",
+            "swsh1-163",
+            "swsh8-224",
+            "base1-93",
+            "swsh2-154",
+            "swsh1-171",
+            "swsh8-243",
+            "swsh2-164",
+            "sv2-180"
+          ],
+          "turns": 10,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "swsh8-232",
+            "swsh8-236",
+            "bw4-89",
+            "base1-95",
+            "swsh2-167"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "sm2-116",
+            "swsh1-163",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-224",
+            "swsh8-238",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "swsh8-232",
+            "swsh8-236",
+            "bw4-89",
+            "sm2-116",
+            "swsh2-167",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm2-116",
+            "swsh8-240"
+          ],
+          "turns": 9,
+          "prizesRemaining": 3
+        }
+      }
+    },
+    {
+      "id": "Lightning/47/2197/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 2197,
+      "pairId": "Lightning/47",
+      "theme": "Lightning",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 83,
+      "turnNumber": 22,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 6,
+          "attacks": 11,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "base1-88",
+            "swsh8-239",
+            "base1-95",
+            "base1-93",
+            "swsh8-243",
+            "sm2-129"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm2-116",
+            "sm9-152",
+            "sv2-180",
+            "swsh1-163",
+            "swsh1-171",
+            "swsh2-154",
+            "swsh2-164",
+            "swsh2-168",
+            "swsh8-224",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh8-240",
+            "sm9-152",
+            "swsh2-168",
+            "base1-88",
+            "swsh1-163",
+            "swsh8-224",
+            "swsh8-239",
+            "sm2-116",
+            "base1-95",
+            "sm2-129",
+            "swsh2-154",
+            "swsh1-171",
+            "swsh8-243",
+            "base1-93",
+            "swsh2-164",
+            "sv2-180"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh8-240",
+            "sm9-152",
+            "swsh2-168",
+            "swsh1-163",
+            "swsh8-224",
+            "sm2-116",
+            "swsh2-154",
+            "swsh1-171",
+            "swsh2-164",
+            "sv2-180"
+          ],
+          "turns": 11,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 10,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "swsh8-232",
+            "sm2-116",
+            "swsh8-236",
+            "bw4-89",
+            "swsh8-238",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "swsh1-163",
+            "swsh2-167",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-224",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "swsh8-232",
+            "swsh8-236",
+            "bw4-89",
+            "sm2-116",
+            "swsh8-238",
+            "swsh7-163",
+            "swsh2-167",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh2-167",
+            "swsh8-240"
+          ],
+          "turns": 11,
+          "prizesRemaining": 3
+        }
+      }
+    },
+    {
+      "id": "Lightning/47/2197/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 2197,
+      "pairId": "Lightning/47",
+      "theme": "Lightning",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 47,
+      "turnNumber": 15,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 5,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 3,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh8-238",
+            "swsh7-142"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-95",
+            "bw4-89",
+            "sm2-116",
+            "swsh1-163",
+            "swsh2-167",
+            "swsh7-163",
+            "swsh8-224",
+            "swsh8-232",
+            "swsh8-236",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh8-238",
+            "swsh7-163",
+            "swsh8-240",
+            "sm2-116",
+            "swsh7-142",
+            "swsh8-232"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh8-240",
+            "sm2-116",
+            "swsh8-232"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        },
+        "competitive": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 5,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sv2-180"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-88",
+            "base1-93",
+            "base1-95",
+            "sm2-116",
+            "sm2-129",
+            "sm9-152",
+            "swsh1-163",
+            "swsh1-171",
+            "swsh2-154",
+            "swsh2-164",
+            "swsh2-168",
+            "swsh8-224",
+            "swsh8-239",
+            "swsh8-240",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-93",
+            "sv2-180",
+            "swsh1-171",
+            "swsh1-163",
+            "base1-95",
+            "sm2-116",
+            "swsh2-164",
+            "swsh2-168"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-93",
+            "swsh1-171",
+            "swsh1-163",
+            "base1-95",
+            "sm2-116",
+            "swsh2-164",
+            "swsh2-168"
+          ],
+          "turns": 7,
+          "prizesRemaining": 2
+        }
+      }
+    },
+    {
+      "id": "Lightning/47/2197/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 2197,
+      "pairId": "Lightning/47",
+      "theme": "Lightning",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 46,
+      "turnNumber": 13,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh8-238",
+            "swsh8-240",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "bw4-89",
+            "sm2-116",
+            "swsh1-163",
+            "swsh2-167",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-224",
+            "swsh8-232",
+            "swsh8-236"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "swsh8-238",
+            "swsh7-163",
+            "swsh8-240",
+            "swsh2-167",
+            "sm2-116",
+            "base1-95",
+            "swsh1-163"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh2-167",
+            "sm2-116",
+            "swsh1-163"
+          ],
+          "turns": 6,
+          "prizesRemaining": 3
+        },
+        "competitive": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 5,
+          "trainerPrintsPlayed": [
+            "sv2-180",
+            "sm2-116",
+            "base1-93",
+            "swsh1-163",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-88",
+            "sm2-129",
+            "sm9-152",
+            "swsh1-171",
+            "swsh2-154",
+            "swsh2-164",
+            "swsh2-168",
+            "swsh8-224",
+            "swsh8-239",
+            "swsh8-240",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-93",
+            "sv2-180",
+            "swsh1-171",
+            "swsh1-163",
+            "base1-95",
+            "sm2-116",
+            "swsh8-224",
+            "swsh2-164",
+            "sm9-152",
+            "swsh2-168",
+            "swsh8-239",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh1-171",
+            "swsh8-224",
+            "swsh2-164",
+            "sm9-152",
+            "swsh2-168",
+            "swsh8-239",
+            "swsh8-243"
+          ],
+          "turns": 7,
+          "prizesRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "Darkness+Fighting/47/2197/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 2197,
+      "pairId": "Darkness+Fighting/47",
+      "theme": "Darkness+Fighting",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 79,
+      "turnNumber": 15,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 3,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 10,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh7-154",
+            "swsh1-163",
+            "swsh8-224",
+            "swsh8-240",
+            "sm2-129",
+            "swsh8-232",
+            "sm9-136",
+            "sm9-138",
+            "swsh7-141"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-95",
+            "sm9-152",
+            "swsh2-167",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh8-240",
+            "sm9-138",
+            "swsh7-154",
+            "swsh7-163",
+            "base1-91",
+            "swsh1-163",
+            "swsh8-224",
+            "sm2-129",
+            "swsh8-232",
+            "swsh7-141",
+            "swsh2-167",
+            "sm9-136",
+            "base1-95",
+            "swsh8-243",
+            "swsh7-142",
+            "sm9-152"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh2-167",
+            "base1-95",
+            "swsh8-243",
+            "swsh7-142",
+            "sm9-152"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 1,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "swsh1-183"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "bw4-88",
+            "bw7-148",
+            "me5-107",
+            "sm2-129",
+            "swsh1-163",
+            "swsh1-165",
+            "swsh1-166",
+            "swsh1-169",
+            "swsh1-173",
+            "swsh1-175",
+            "swsh1-181",
+            "swsh1-185",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-224"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh1-175",
+            "swsh1-173",
+            "sm2-129",
+            "swsh7-163",
+            "bw4-88",
+            "swsh1-183",
+            "swsh1-163",
+            "swsh1-169",
+            "swsh1-181",
+            "bw7-148"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh1-175",
+            "swsh1-173",
+            "sm2-129",
+            "swsh7-163",
+            "bw4-88",
+            "swsh1-163",
+            "swsh1-169",
+            "swsh1-181",
+            "bw7-148"
+          ],
+          "turns": 7,
+          "prizesRemaining": 2
+        }
+      }
+    },
+    {
+      "id": "Darkness+Fighting/47/2197/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 2197,
+      "pairId": "Darkness+Fighting/47",
+      "theme": "Darkness+Fighting",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 105,
+      "turnNumber": 22,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 3,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 12,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "sm9-138",
+            "swsh8-240",
+            "base1-95",
+            "sm2-129",
+            "swsh8-232",
+            "swsh8-243",
+            "sm9-136",
+            "swsh7-154",
+            "swsh1-163",
+            "swsh8-224",
+            "swsh7-163"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm9-152",
+            "swsh2-167",
+            "swsh7-141",
+            "swsh7-142"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh8-240",
+            "sm9-138",
+            "swsh7-154",
+            "swsh7-163",
+            "base1-91",
+            "swsh1-163",
+            "swsh8-224",
+            "base1-95",
+            "sm2-129",
+            "swsh7-141",
+            "swsh2-167",
+            "swsh8-232",
+            "swsh8-243",
+            "swsh7-142",
+            "sm9-136",
+            "sm9-152"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-141",
+            "swsh2-167",
+            "swsh7-142",
+            "sm9-152"
+          ],
+          "turns": 11,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": 1,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 12,
+          "trainerPrintsPlayed": [
+            "swsh1-175",
+            "swsh1-173",
+            "swsh1-181",
+            "swsh1-185",
+            "swsh1-165",
+            "sm2-129",
+            "bw4-88",
+            "me5-107",
+            "swsh1-169",
+            "swsh1-183",
+            "base1-91",
+            "swsh8-224"
+          ],
+          "trainerPrintsNotPlayed": [
+            "bw7-148",
+            "swsh1-163",
+            "swsh1-166",
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh1-175",
+            "swsh1-173",
+            "sm2-129",
+            "swsh7-163",
+            "swsh1-181",
+            "bw4-88",
+            "swsh1-169",
+            "swsh1-185",
+            "swsh1-165",
+            "me5-107",
+            "swsh7-142",
+            "swsh1-183",
+            "base1-91",
+            "bw7-148",
+            "swsh8-224",
+            "swsh1-166"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh7-142",
+            "bw7-148",
+            "swsh1-166"
+          ],
+          "turns": 11,
+          "prizesRemaining": 2
+        }
+      }
+    },
+    {
+      "id": "Darkness+Fighting/47/2197/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 2197,
+      "pairId": "Darkness+Fighting/47",
+      "theme": "Darkness+Fighting",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 93,
+      "turnNumber": 23,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 8,
+          "attacks": 11,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "swsh1-165",
+            "base1-91",
+            "swsh1-183",
+            "swsh1-181",
+            "swsh1-169",
+            "swsh1-185"
+          ],
+          "trainerPrintsNotPlayed": [
+            "bw4-88",
+            "bw7-148",
+            "me5-107",
+            "sm2-129",
+            "swsh1-163",
+            "swsh1-166",
+            "swsh1-173",
+            "swsh1-175",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-224"
+          ],
+          "trainerPrintsSeenInHand": [
+            "me5-107",
+            "swsh1-163",
+            "swsh1-165",
+            "base1-91",
+            "swsh1-183",
+            "swsh1-175",
+            "swsh1-173",
+            "swsh1-169",
+            "swsh1-181",
+            "bw4-88",
+            "swsh1-166",
+            "swsh7-163",
+            "swsh7-142",
+            "swsh1-185",
+            "bw7-148",
+            "swsh8-224",
+            "sm2-129"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "me5-107",
+            "swsh1-163",
+            "swsh1-175",
+            "swsh1-173",
+            "bw4-88",
+            "swsh1-166",
+            "swsh7-163",
+            "swsh7-142",
+            "bw7-148",
+            "swsh8-224",
+            "sm2-129"
+          ],
+          "turns": 12,
+          "prizesRemaining": 0
+        },
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 7,
+          "firstAnchorAttackOwnTurn": 9,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "swsh7-142",
+            "sm9-136",
+            "base1-91",
+            "swsh7-141",
+            "swsh8-240",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sm2-129",
+            "sm9-138",
+            "sm9-152",
+            "swsh1-163",
+            "swsh2-167",
+            "swsh7-154",
+            "swsh7-163",
+            "swsh8-224",
+            "swsh8-232",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "sm9-152",
+            "swsh2-167",
+            "swsh1-163",
+            "swsh7-142",
+            "sm9-136",
+            "swsh7-163",
+            "swsh8-224",
+            "base1-91",
+            "swsh7-141",
+            "swsh8-240",
+            "sm9-138"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm9-152",
+            "swsh2-167",
+            "swsh1-163",
+            "swsh7-163",
+            "swsh8-224",
+            "sm9-138"
+          ],
+          "turns": 11,
+          "prizesRemaining": 5
+        }
+      }
+    },
+    {
+      "id": "Darkness+Fighting/47/2197/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 2197,
+      "pairId": "Darkness+Fighting/47",
+      "theme": "Darkness+Fighting",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 115,
+      "turnNumber": 28,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 0,
+          "firstAnchorAttackOwnTurn": 9,
+          "attacks": 13,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 10,
+          "trainerPrintsPlayed": [
+            "swsh1-165",
+            "base1-91",
+            "swsh1-183",
+            "swsh1-163",
+            "swsh1-181",
+            "swsh1-175",
+            "swsh1-173",
+            "bw4-88",
+            "swsh1-185",
+            "bw7-148"
+          ],
+          "trainerPrintsNotPlayed": [
+            "me5-107",
+            "sm2-129",
+            "swsh1-166",
+            "swsh1-169",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-224"
+          ],
+          "trainerPrintsSeenInHand": [
+            "me5-107",
+            "swsh1-163",
+            "swsh1-165",
+            "base1-91",
+            "swsh1-183",
+            "swsh1-175",
+            "swsh1-173",
+            "swsh1-169",
+            "swsh1-181",
+            "bw4-88",
+            "swsh1-166",
+            "swsh7-163",
+            "swsh7-142",
+            "swsh1-185",
+            "bw7-148",
+            "swsh8-224"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "me5-107",
+            "swsh1-169",
+            "swsh1-166",
+            "swsh7-163",
+            "swsh7-142",
+            "swsh8-224"
+          ],
+          "turns": 14,
+          "prizesRemaining": 1
+        },
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 7,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 7,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 9,
+          "trainerPrintsPlayed": [
+            "base1-95",
+            "sm9-152",
+            "swsh2-167",
+            "swsh1-163",
+            "swsh8-240",
+            "sm9-136",
+            "swsh7-142",
+            "swsh8-224",
+            "swsh7-141"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "sm2-129",
+            "sm9-138",
+            "swsh7-154",
+            "swsh7-163",
+            "swsh8-232",
+            "swsh8-243"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "sm9-152",
+            "swsh2-167",
+            "swsh1-163",
+            "swsh8-240",
+            "sm9-136",
+            "swsh7-142",
+            "swsh8-224",
+            "swsh7-141",
+            "sm9-138",
+            "swsh7-163",
+            "base1-91",
+            "swsh7-154",
+            "sm2-129",
+            "swsh8-243",
+            "swsh8-232"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm9-138",
+            "swsh7-163",
+            "base1-91",
+            "swsh7-154",
+            "sm2-129",
+            "swsh8-243",
+            "swsh8-232"
+          ],
+          "turns": 14,
+          "prizesRemaining": 0
+        }
+      }
+    }
+  ]
+}

@@ -354,3 +354,32 @@ test('real Random comparison requests distinct featured names and keeps all cand
  assert.equal(result.optimisation.selectionPolicy,'random-discovery');assert.ok(result.optimisation.discoveryCandidates>=1);
  assert.ok(variants.some(x=>x.focusCardId===result.focusCardId));assert.equal(result.assessment.strategic,undefined);
 });
+
+// 1214hr: shuffled, mixed-type Energy supplies are not a fixed rotation.
+test('mixed Zone waiting time counts typed misses and useful Colorless draws',()=>{
+ const types=['Fighting','Darkness'];
+ assert.equal(B.competitiveZoneTurns('FFF',types),6);
+ assert.equal(B.competitiveZoneTurns('FFC',types),4.25);
+ assert.equal(B.competitiveZoneTurns('FD',types),3);
+ assert.equal(B.competitiveZoneTurns('CC',types),2);
+ assert.equal(B.competitiveZoneTurns('FFF',['Fighting']),3);
+ assert.equal(B.competitiveZoneTurns('W',types),null);
+ assert.equal(B.competitiveZoneTurns('FD',['Darkness','Fighting']),3);
+});
+test('mixed Zone route discounts narrow typed costs without changing earliest legal setup',()=>{
+ const line=['swsh1-115','swsh1-116'].map(C.cardById),mon=line[1];
+ const route=types=>B.competitiveAttackRoutes(mon,line,types,2).find(r=>r.attack==='Max Rockfall');
+ const mono=route(['Fighting']),mixed=route(['Fighting','Darkness']);
+ assert.equal(mono.setupTurns,3);assert.equal(mixed.setupTurns,3);
+ assert.equal(mono.zoneSetupTurns,3);assert.equal(mixed.zoneSetupTurns,6);
+ assert.ok(mixed.score<mono.score);assert.equal(B.competitiveBackupQuality(mixed),0);
+});
+test('restricted ranked comparison selects a safer owned compatible Pikachu print',()=>{
+ const D=require(A+'tcg-classic-decks'),sets=['base1','sv2','swsh1','sm2'];
+ const allowed=new Set(['base1-58','sv2-62','swsh1-66']);
+ const rows=C.CARDS.filter(c=>sets.includes(c.setId)&&c.battleEnabled&&c.deckEligible!==false&&(c.kind!=='pokemon'||allowed.has(c.id))).map(c=>({gameplayId:c.id,quantity:4}));
+ const options={style:'competitive',types:['Lightning'],sets,requireSelectedTypes:true,randomSeed:13,_competitiveCoreRank:true};
+ const build=rs=>{const x=B.buildDeck(rs,options);assert.ok(x.ok,x.errors?.join('; '));assert.ok(D.validateDraft(x.cards,rs,{requireFull:true}).ok);assert.equal(x.focusCardId,'swsh1-66');return x;};
+ const best=build(rows);assert.ok(best.cards.includes('sv2-62'));assert.ok(!best.cards.includes('base1-58'));
+ const fallback=build(rows.filter(r=>r.gameplayId!=='sv2-62'));assert.ok(fallback.cards.includes('base1-58'));assert.ok(!fallback.cards.includes('sv2-62'));
+});

@@ -109,7 +109,7 @@ function competitiveCounterplayProfile(cards,routes,primary){
    // Already-established exchange, with ties treated cautiously since initiative
    // is not known. Discount expensive and fragile-to-access answers.
    const exchange=!Number.isFinite(ko)?0:ko<loss?1:ko===loss?.65:ko===loss+1?.25:.05;
-   const manual=Math.max(1,r.manualSetupTurns||r.setupTurns),ready=Math.min(1,3/manual)+(Math.min(1,3/r.setupTurns)-Math.min(1,3/manual))*(r.assistance?.weight||0);
+   const manual=Math.max(1,r.zoneSetupTurns??(r.manualSetupTurns||r.setupTurns)),assisted=Math.max(1,r.zoneAssistedSetupTurns??r.setupTurns),ready=Math.min(1,3/manual)+(Math.min(1,3/assisted)-Math.min(1,3/manual))*(r.assistance?.weight||0);
    const reliability=r.copies>=2?1:.8,quality=exchange*ready*reliability;
    answers.push({cardId:r.cardId,attack:r.attack,root:r.root,outgoing:out,incoming,koTurns:Number.isFinite(ko)?ko:null,lossTurns:Number.isFinite(loss)?loss:null,quality});
   }

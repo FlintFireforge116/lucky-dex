@@ -1,0 +1,9 @@
+# Classic builder calibration — 1214hr
+
+Two changes: ordinary ranked Competitive comparisons can use existing compatible-Basic parent ranking in narrow expansion pools; the attack scorer estimates mean Energy availability for mixed types using an equal-probability, with-replacement model. The real 240-card shuffled supply is finite, so this is an approximation, not exact battle timing. Earliest legal setup remains unchanged. Backup and counterplay scores use the revised delay; acceleration receives the existing weighted credit without assuming it eliminates typed misses. No change to the battle engine, CPU difficulty, Random policy, or rules.
+
+## Battle evidence
+
+All battles use the synchronous Intermediate policy on both sides, not the live Expert worker. Four seat/first-side fixtures per pair. Restricted 12-set collection and 4 copies per eligible print. The pre-overhaul reference is 1214hg. Generation seed 13 and new battle seed 1543: original hq-selected exact deck replay, 4/8 wins; revised hr-generated decks against the identical hg reference decks, 6/8 wins. Lightning improved from 1/4 to 2/4; Darkness/Fighting from 3/4 to 4/4. Generation seed 47, battle seed 2197: hr vs hg 6/8 wins, 3/4 each for Lightning and Darkness/Fighting. The second sample does not compare hr directly against hq. All 24 games finished without error, draw or turn-limit adjudication. Small targeted sample; no claim of general win-rate improvement. The original hq full league still stands separately.
+
+Reports include exact deck lists and per-game observations. To repeat generated comparisons, call `run` in `source/scripts/audit-classic-builder-league.cjs` with `baselineAssets` pointing to the 1214hg asset directory, `cases:[['Lightning'],['Darkness','Fighting']]`, and generation/battle seed pairs 13/1543 and 47/2197. Replay uses the hq report's exact pairs and `audit-deck-battles.cjs` fixtures with seed 1543. See JSON files for results.
