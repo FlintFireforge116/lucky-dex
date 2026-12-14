@@ -1,0 +1,2432 @@
+{
+  "benchmark": 600,
+  "digTrials": [
+    {
+      "intervalMs": 100,
+      "seed": 1,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.78
+    },
+    {
+      "intervalMs": 100,
+      "seed": 2,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.22
+    },
+    {
+      "intervalMs": 100,
+      "seed": 3,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.78
+    },
+    {
+      "intervalMs": 100,
+      "seed": 4,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.18
+    },
+    {
+      "intervalMs": 100,
+      "seed": 5,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.46
+    },
+    {
+      "intervalMs": 100,
+      "seed": 6,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.14
+    },
+    {
+      "intervalMs": 100,
+      "seed": 7,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.78
+    },
+    {
+      "intervalMs": 100,
+      "seed": 8,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.04
+    },
+    {
+      "intervalMs": 100,
+      "seed": 9,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 15.24
+    },
+    {
+      "intervalMs": 100,
+      "seed": 10,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.28
+    },
+    {
+      "intervalMs": 100,
+      "seed": 11,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 15.32
+    },
+    {
+      "intervalMs": 100,
+      "seed": 12,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 17.82
+    },
+    {
+      "intervalMs": 180,
+      "seed": 1,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.78
+    },
+    {
+      "intervalMs": 180,
+      "seed": 2,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.22
+    },
+    {
+      "intervalMs": 180,
+      "seed": 3,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.78
+    },
+    {
+      "intervalMs": 180,
+      "seed": 4,
+      "place": 2,
+      "coins": 70,
+      "activeSeconds": 19.18
+    },
+    {
+      "intervalMs": 180,
+      "seed": 5,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.46
+    },
+    {
+      "intervalMs": 180,
+      "seed": 6,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.14
+    },
+    {
+      "intervalMs": 180,
+      "seed": 7,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.78
+    },
+    {
+      "intervalMs": 180,
+      "seed": 8,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 19.04
+    },
+    {
+      "intervalMs": 180,
+      "seed": 9,
+      "place": 2,
+      "coins": 70,
+      "activeSeconds": 15.24
+    },
+    {
+      "intervalMs": 180,
+      "seed": 10,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 18.28
+    },
+    {
+      "intervalMs": 180,
+      "seed": 11,
+      "place": 2,
+      "coins": 70,
+      "activeSeconds": 15.32
+    },
+    {
+      "intervalMs": 180,
+      "seed": 12,
+      "place": 1,
+      "coins": 100,
+      "activeSeconds": 17.82
+    },
+    {
+      "intervalMs": 260,
+      "seed": 1,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 2,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 3,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 4,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 5,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 6,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 7,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 8,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 9,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 10,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 11,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    },
+    {
+      "intervalMs": 260,
+      "seed": 12,
+      "place": 4,
+      "coins": 25,
+      "activeSeconds": 20.8
+    }
+  ],
+  "assumptions": [
+    "Raw base coins only; no player multipliers, daily bonus items, cards or boosters.",
+    "Fixed timers are active gameplay time, not total real-world time; countdown and result screens excluded.",
+    "Placement scenarios are not win probabilities. Illustrative performance scores are not measured results or caps.",
+    "Variable races, survival and multi-round games have no assumed duration. Early-finish timers are ceilings, not denominators for measured rates.",
+    "Magikarp input cutoff excludes landing cleanup; no rate calculated. Dig trials use perfectly alternating scripted taps at fixed intervals, not human performance.",
+    "Rock Harden gold prizes and Clear Cut mystery bag tracked separately, not monetised."
+  ],
+  "games": [
+    {
+      "id": "ekansHoop",
+      "name": "Ekans’ Hoop Hurl",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-ekans-hoop.js",
+      "status": "pending",
+      "kind": "tier",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 75
+          },
+          "basis": "score thresholds",
+          "cases": [
+            {
+              "score": 0,
+              "tier": "Participation",
+              "coins": 30,
+              "nextAt": 15,
+              "coinsPerActiveMinute": 24,
+              "runsForBooster": 20
+            },
+            {
+              "score": 15,
+              "tier": "Bronze",
+              "coins": 60,
+              "nextAt": 28,
+              "coinsPerActiveMinute": 48,
+              "runsForBooster": 10
+            },
+            {
+              "score": 28,
+              "tier": "Silver",
+              "coins": 100,
+              "nextAt": 45,
+              "coinsPerActiveMinute": 80,
+              "runsForBooster": 6
+            },
+            {
+              "score": 45,
+              "tier": "Gold",
+              "coins": 160,
+              "nextAt": 65,
+              "coinsPerActiveMinute": 128,
+              "runsForBooster": 4
+            },
+            {
+              "score": 65,
+              "tier": "Master",
+              "coins": 250,
+              "nextAt": null,
+              "coinsPerActiveMinute": 200,
+              "runsForBooster": 3
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "score thresholds",
+          "cases": [
+            {
+              "score": 0,
+              "tier": "Participation",
+              "coins": 30,
+              "nextAt": 20,
+              "coinsPerActiveMinute": 30,
+              "runsForBooster": 20
+            },
+            {
+              "score": 20,
+              "tier": "Bronze",
+              "coins": 60,
+              "nextAt": 35,
+              "coinsPerActiveMinute": 60,
+              "runsForBooster": 10
+            },
+            {
+              "score": 35,
+              "tier": "Silver",
+              "coins": 100,
+              "nextAt": 55,
+              "coinsPerActiveMinute": 100,
+              "runsForBooster": 6
+            },
+            {
+              "score": 55,
+              "tier": "Gold",
+              "coins": 160,
+              "nextAt": 80,
+              "coinsPerActiveMinute": 160,
+              "runsForBooster": 4
+            },
+            {
+              "score": 80,
+              "tier": "Master",
+              "coins": 250,
+              "nextAt": null,
+              "coinsPerActiveMinute": 250,
+              "runsForBooster": 3
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 50
+          },
+          "basis": "score thresholds",
+          "cases": [
+            {
+              "score": 0,
+              "tier": "Participation",
+              "coins": 30,
+              "nextAt": 24,
+              "coinsPerActiveMinute": 36,
+              "runsForBooster": 20
+            },
+            {
+              "score": 24,
+              "tier": "Bronze",
+              "coins": 60,
+              "nextAt": 42,
+              "coinsPerActiveMinute": 72,
+              "runsForBooster": 10
+            },
+            {
+              "score": 42,
+              "tier": "Silver",
+              "coins": 100,
+              "nextAt": 65,
+              "coinsPerActiveMinute": 120,
+              "runsForBooster": 6
+            },
+            {
+              "score": 65,
+              "tier": "Gold",
+              "coins": 160,
+              "nextAt": 95,
+              "coinsPerActiveMinute": 192,
+              "runsForBooster": 4
+            },
+            {
+              "score": 95,
+              "tier": "Master",
+              "coins": 250,
+              "nextAt": null,
+              "coinsPerActiveMinute": 300,
+              "runsForBooster": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digDigDig",
+      "name": "Dig! Dig! Dig!",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-dig-dig-dig.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "race",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 2,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 35,
+              "runsForBooster": 18
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "race",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 3,
+              "coins": 45,
+              "runsForBooster": 14
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "race",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magikarpSplash",
+      "name": "Magikarp’s Splash",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-magikarp-splash.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "input-cutoff",
+            "seconds": 20
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 2,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 35,
+              "runsForBooster": 18
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "input-cutoff",
+            "seconds": 20
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 3,
+              "coins": 45,
+              "runsForBooster": 14
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "input-cutoff",
+            "seconds": 20
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rockHarden",
+      "name": "Rock Harden",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-rock-harden.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "survival",
+            "seconds": null,
+            "safetyCapSeconds": 45
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 2,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 35,
+              "runsForBooster": 18
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "survival",
+            "seconds": null,
+            "safetyCapSeconds": 45
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 3,
+              "coins": 45,
+              "runsForBooster": 14
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "survival",
+            "seconds": null,
+            "safetyCapSeconds": 45
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ],
+      "extraPrizes": "separate, not included"
+    },
+    {
+      "id": "clefairy",
+      "name": "Clefairy Says",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "clefairy-memory.js",
+      "status": "pending",
+      "kind": "memory",
+      "cases": [
+        {
+          "completedRounds": 1,
+          "cashOutCoins": 8,
+          "nextMistakeCoins": 2
+        },
+        {
+          "completedRounds": 2,
+          "cashOutCoins": 19,
+          "nextMistakeCoins": 4
+        },
+        {
+          "completedRounds": 3,
+          "cashOutCoins": 33,
+          "nextMistakeCoins": 7
+        },
+        {
+          "completedRounds": 4,
+          "cashOutCoins": 51,
+          "nextMistakeCoins": 10
+        },
+        {
+          "completedRounds": 5,
+          "cashOutCoins": 75,
+          "nextMistakeCoins": 15
+        },
+        {
+          "completedRounds": 6,
+          "cashOutCoins": 107,
+          "nextMistakeCoins": 21
+        },
+        {
+          "completedRounds": 7,
+          "cashOutCoins": 149,
+          "nextMistakeCoins": 30
+        },
+        {
+          "completedRounds": 8,
+          "cashOutCoins": 205,
+          "nextMistakeCoins": 41
+        },
+        {
+          "completedRounds": 9,
+          "cashOutCoins": 279,
+          "nextMistakeCoins": 56
+        },
+        {
+          "completedRounds": 10,
+          "cashOutCoins": 376,
+          "nextMistakeCoins": 75
+        },
+        {
+          "completedRounds": 11,
+          "cashOutCoins": 504,
+          "nextMistakeCoins": 101
+        },
+        {
+          "completedRounds": 12,
+          "cashOutCoins": 674,
+          "nextMistakeCoins": 135
+        },
+        {
+          "completedRounds": 13,
+          "cashOutCoins": 898,
+          "nextMistakeCoins": 180
+        },
+        {
+          "completedRounds": 14,
+          "cashOutCoins": 1193,
+          "nextMistakeCoins": 239
+        },
+        {
+          "completedRounds": 15,
+          "cashOutCoins": 1583,
+          "nextMistakeCoins": 317
+        }
+      ]
+    },
+    {
+      "id": "thunderingDynamo",
+      "name": "Thundering Dynamo",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-thundering-dynamo.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 45
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 2,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 35,
+              "runsForBooster": 18
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 45
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 3,
+              "coins": 45,
+              "runsForBooster": 14
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 45
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snoreWar",
+      "name": "Snore War",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-snore-war.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "survival",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 85,
+              "runsForBooster": 8
+            },
+            {
+              "place": 2,
+              "coins": 58,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 36,
+              "runsForBooster": 17
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "survival",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 110,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 75,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 48,
+              "runsForBooster": 13
+            },
+            {
+              "place": 4,
+              "coins": 26,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "survival",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 140,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 95,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 62,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ],
+      "endless": [
+        {
+          "hits": 0,
+          "coins": 40
+        },
+        {
+          "hits": 30,
+          "coins": 70
+        },
+        {
+          "hits": 70,
+          "coins": 110
+        },
+        {
+          "hits": 140,
+          "coins": 180
+        },
+        {
+          "hits": 200,
+          "coins": 180
+        }
+      ]
+    },
+    {
+      "id": "runRattataRun",
+      "name": "Run, Rattata, Run",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-run-rattata-run.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "race",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 2,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 3,
+              "coins": 40,
+              "runsForBooster": 15
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "race",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 120,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 50,
+              "runsForBooster": 12
+            },
+            {
+              "place": 4,
+              "coins": 30,
+              "runsForBooster": 20
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "race",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 150,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 65,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 40,
+              "runsForBooster": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sushiGoRound",
+      "name": "Sushi-Go-Round",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-sushi-go-round.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "coinsPerActiveMinute": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 65,
+              "coinsPerActiveMinute": 65,
+              "runsForBooster": 10
+            },
+            {
+              "place": 3,
+              "coins": 40,
+              "coinsPerActiveMinute": 40,
+              "runsForBooster": 15
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "coinsPerActiveMinute": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 130,
+              "coinsPerActiveMinute": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 85,
+              "coinsPerActiveMinute": 85,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 55,
+              "coinsPerActiveMinute": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 4,
+              "coins": 30,
+              "coinsPerActiveMinute": 30,
+              "runsForBooster": 20
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 160,
+              "coinsPerActiveMinute": 160,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 105,
+              "coinsPerActiveMinute": 105,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 70,
+              "coinsPerActiveMinute": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 4,
+              "coins": 40,
+              "coinsPerActiveMinute": 40,
+              "runsForBooster": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clearCutChallenge",
+      "name": "Clear Cut Challenge",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-clear-cut.js",
+      "status": "pending",
+      "kind": "score",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null,
+            "rounds": 5
+          },
+          "basis": "score endpoints",
+          "cases": [
+            {
+              "score": 0,
+              "coins": 25,
+              "runsForBooster": 24
+            },
+            {
+              "score": 25,
+              "coins": 53,
+              "runsForBooster": 12
+            },
+            {
+              "score": 50,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "score": 75,
+              "coins": 108,
+              "runsForBooster": 6
+            },
+            {
+              "score": 100,
+              "coins": 135,
+              "runsForBooster": 5
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null,
+            "rounds": 5
+          },
+          "basis": "score endpoints",
+          "cases": [
+            {
+              "score": 0,
+              "coins": 25,
+              "runsForBooster": 24
+            },
+            {
+              "score": 25,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "score": 50,
+              "coins": 95,
+              "runsForBooster": 7
+            },
+            {
+              "score": 75,
+              "coins": 130,
+              "runsForBooster": 5
+            },
+            {
+              "score": 100,
+              "coins": 165,
+              "runsForBooster": 4
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null,
+            "rounds": 5
+          },
+          "basis": "score endpoints",
+          "cases": [
+            {
+              "score": 0,
+              "coins": 25,
+              "runsForBooster": 24
+            },
+            {
+              "score": 25,
+              "coins": 69,
+              "runsForBooster": 9
+            },
+            {
+              "score": 50,
+              "coins": 113,
+              "runsForBooster": 6
+            },
+            {
+              "score": 75,
+              "coins": 156,
+              "runsForBooster": 4
+            },
+            {
+              "score": 100,
+              "coins": 200,
+              "runsForBooster": 3
+            }
+          ]
+        }
+      ],
+      "extraPrizes": "separate, not included"
+    },
+    {
+      "id": "gutsyGolbat",
+      "name": "Gutsy Golbat",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-gutsy-golbat.js",
+      "status": "pending",
+      "kind": "hearts",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 42
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "hearts": 0,
+              "goldenHearts": 0,
+              "coins": 27,
+              "coinsPerActiveMinute": 38.57,
+              "runsForBooster": 23
+            },
+            {
+              "place": 2,
+              "hearts": 20,
+              "goldenHearts": 0,
+              "coins": 104,
+              "coinsPerActiveMinute": 148.57,
+              "runsForBooster": 6
+            },
+            {
+              "place": 1,
+              "hearts": 40,
+              "goldenHearts": 0,
+              "coins": 171,
+              "coinsPerActiveMinute": 244.29,
+              "runsForBooster": 4
+            },
+            {
+              "place": 1,
+              "hearts": 40,
+              "goldenHearts": 1,
+              "coins": 239,
+              "coinsPerActiveMinute": 341.43,
+              "runsForBooster": 3
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 42
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "hearts": 0,
+              "goldenHearts": 0,
+              "coins": 30,
+              "coinsPerActiveMinute": 42.86,
+              "runsForBooster": 20
+            },
+            {
+              "place": 2,
+              "hearts": 20,
+              "goldenHearts": 0,
+              "coins": 115,
+              "coinsPerActiveMinute": 164.29,
+              "runsForBooster": 6
+            },
+            {
+              "place": 1,
+              "hearts": 40,
+              "goldenHearts": 0,
+              "coins": 190,
+              "coinsPerActiveMinute": 271.43,
+              "runsForBooster": 4
+            },
+            {
+              "place": 1,
+              "hearts": 40,
+              "goldenHearts": 1,
+              "coins": 265,
+              "coinsPerActiveMinute": 378.57,
+              "runsForBooster": 3
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 42
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "hearts": 0,
+              "goldenHearts": 0,
+              "coins": 35,
+              "coinsPerActiveMinute": 50,
+              "runsForBooster": 18
+            },
+            {
+              "place": 2,
+              "hearts": 20,
+              "goldenHearts": 0,
+              "coins": 132,
+              "coinsPerActiveMinute": 188.57,
+              "runsForBooster": 5
+            },
+            {
+              "place": 1,
+              "hearts": 40,
+              "goldenHearts": 0,
+              "coins": 218,
+              "coinsPerActiveMinute": 311.43,
+              "runsForBooster": 3
+            },
+            {
+              "place": 1,
+              "hearts": 40,
+              "goldenHearts": 1,
+              "coins": 305,
+              "coinsPerActiveMinute": 435.71,
+              "runsForBooster": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "furretFrolic",
+      "name": "Furret’s Frolic",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-furret-frolic.js",
+      "status": "pending",
+      "kind": "scorePlace",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "score": 0,
+              "coins": 23,
+              "coinsPerActiveMinute": 23,
+              "runsForBooster": 27
+            },
+            {
+              "place": 2,
+              "score": 10,
+              "coins": 117,
+              "coinsPerActiveMinute": 117,
+              "runsForBooster": 6
+            },
+            {
+              "place": 1,
+              "score": 20,
+              "coins": 203,
+              "coinsPerActiveMinute": 203,
+              "runsForBooster": 3
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "score": 0,
+              "coins": 25,
+              "coinsPerActiveMinute": 25,
+              "runsForBooster": 24
+            },
+            {
+              "place": 2,
+              "score": 10,
+              "coins": 130,
+              "coinsPerActiveMinute": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 1,
+              "score": 20,
+              "coins": 225,
+              "coinsPerActiveMinute": 225,
+              "runsForBooster": 3
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "score": 0,
+              "coins": 30,
+              "coinsPerActiveMinute": 30,
+              "runsForBooster": 20
+            },
+            {
+              "place": 2,
+              "score": 10,
+              "coins": 156,
+              "coinsPerActiveMinute": 156,
+              "runsForBooster": 4
+            },
+            {
+              "place": 1,
+              "score": 20,
+              "coins": 270,
+              "coinsPerActiveMinute": 270,
+              "runsForBooster": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topsyTurvy",
+      "name": "Topsy-Turvy",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-topsy-turvy.js",
+      "status": "pending",
+      "kind": "knockouts",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "upper-limit",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "knockouts": 0,
+              "coins": 15,
+              "runsForBooster": 40
+            },
+            {
+              "place": 2,
+              "knockouts": 3,
+              "coins": 98,
+              "runsForBooster": 7
+            },
+            {
+              "place": 1,
+              "knockouts": 5,
+              "coins": 162,
+              "runsForBooster": 4
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "upper-limit",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "knockouts": 0,
+              "coins": 15,
+              "runsForBooster": 40
+            },
+            {
+              "place": 2,
+              "knockouts": 3,
+              "coins": 109,
+              "runsForBooster": 6
+            },
+            {
+              "place": 1,
+              "knockouts": 5,
+              "coins": 180,
+              "runsForBooster": 4
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "upper-limit",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "knockouts": 0,
+              "coins": 17,
+              "runsForBooster": 36
+            },
+            {
+              "place": 2,
+              "knockouts": 3,
+              "coins": 125,
+              "runsForBooster": 5
+            },
+            {
+              "place": 1,
+              "knockouts": 5,
+              "coins": 207,
+              "runsForBooster": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barrierBall",
+      "name": "Barrier Ball",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-barrier-ball.js",
+      "status": "pending",
+      "kind": "goals",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "upper-limit",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "score": 0,
+              "coins": 15,
+              "runsForBooster": 40
+            },
+            {
+              "place": 2,
+              "score": 3,
+              "coins": 98,
+              "runsForBooster": 7
+            },
+            {
+              "place": 1,
+              "score": 5,
+              "coins": 162,
+              "runsForBooster": 4
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "upper-limit",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "score": 0,
+              "coins": 15,
+              "runsForBooster": 40
+            },
+            {
+              "place": 2,
+              "score": 3,
+              "coins": 109,
+              "runsForBooster": 6
+            },
+            {
+              "place": 1,
+              "score": 5,
+              "coins": 180,
+              "runsForBooster": 4
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "upper-limit",
+            "seconds": 60
+          },
+          "basis": "illustrative performance; not observed or maximum",
+          "cases": [
+            {
+              "place": 4,
+              "score": 0,
+              "coins": 17,
+              "runsForBooster": 36
+            },
+            {
+              "place": 2,
+              "score": 3,
+              "coins": 125,
+              "runsForBooster": 5
+            },
+            {
+              "place": 1,
+              "score": 5,
+              "coins": 207,
+              "runsForBooster": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pichuPowerPlant",
+      "name": "Pichu’s Power Plant",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-pichu-power-plant.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 2,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 3,
+              "coins": 40,
+              "runsForBooster": 15
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 120,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 50,
+              "runsForBooster": 12
+            },
+            {
+              "place": 4,
+              "coins": 30,
+              "runsForBooster": 20
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 155,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 105,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 4,
+              "coins": 40,
+              "runsForBooster": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rampageRollout",
+      "name": "Rampage Rollout",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-rampage-rollout.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 120
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 95,
+              "runsForBooster": 7
+            },
+            {
+              "place": 2,
+              "coins": 60,
+              "runsForBooster": 10
+            },
+            {
+              "place": 3,
+              "coins": 40,
+              "runsForBooster": 15
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 120
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 130,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 85,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 4,
+              "coins": 30,
+              "runsForBooster": 20
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "race",
+            "seconds": null,
+            "safetyCapSeconds": 120
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 170,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 110,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 70,
+              "runsForBooster": 9
+            },
+            {
+              "place": 4,
+              "coins": 40,
+              "runsForBooster": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "streamingStampede",
+      "name": "Streaming Stampede",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-streaming-stampede.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 65,
+              "runsForBooster": 10
+            },
+            {
+              "place": 3,
+              "coins": 40,
+              "runsForBooster": 15
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 135,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 4,
+              "coins": 30,
+              "runsForBooster": 20
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 175,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 115,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 75,
+              "runsForBooster": 8
+            },
+            {
+              "place": 4,
+              "coins": 40,
+              "runsForBooster": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delibirdDelivery",
+      "name": "Delibird’s Delivery",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-delibird-delivery.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 100,
+              "coinsPerActiveMinute": 100,
+              "runsForBooster": 6
+            },
+            {
+              "place": 2,
+              "coins": 65,
+              "coinsPerActiveMinute": 65,
+              "runsForBooster": 10
+            },
+            {
+              "place": 3,
+              "coins": 40,
+              "coinsPerActiveMinute": 40,
+              "runsForBooster": 15
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "coinsPerActiveMinute": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 135,
+              "coinsPerActiveMinute": 135,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 90,
+              "coinsPerActiveMinute": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 3,
+              "coins": 55,
+              "coinsPerActiveMinute": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 4,
+              "coins": 30,
+              "coinsPerActiveMinute": 30,
+              "runsForBooster": 20
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 60
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 175,
+              "coinsPerActiveMinute": 175,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 115,
+              "coinsPerActiveMinute": 115,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 75,
+              "coinsPerActiveMinute": 75,
+              "runsForBooster": 8
+            },
+            {
+              "place": 4,
+              "coins": 40,
+              "coinsPerActiveMinute": 40,
+              "runsForBooster": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eggEmergency",
+      "name": "Egg Emergency",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-egg-emergency.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 59.22
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 90,
+              "coinsPerActiveMinute": 91.19,
+              "runsForBooster": 7
+            },
+            {
+              "place": 2,
+              "coins": 55,
+              "coinsPerActiveMinute": 55.72,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 35,
+              "coinsPerActiveMinute": 35.46,
+              "runsForBooster": 18
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "coinsPerActiveMinute": 20.26,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 59.22
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 125,
+              "coinsPerActiveMinute": 126.65,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 80,
+              "coinsPerActiveMinute": 81.05,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 50,
+              "coinsPerActiveMinute": 50.66,
+              "runsForBooster": 12
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "coinsPerActiveMinute": 25.33,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "fixed",
+            "seconds": 58.845
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 165,
+              "coinsPerActiveMinute": 168.24,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 105,
+              "coinsPerActiveMinute": 107.06,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 65,
+              "coinsPerActiveMinute": 66.28,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "coinsPerActiveMinute": 35.69,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eagerEevee",
+      "name": "Eager Eevee",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-eager-eevee.js",
+      "status": "pending",
+      "kind": "place",
+      "modes": [
+        {
+          "mode": "easy",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null,
+            "rounds": 10
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 90,
+              "runsForBooster": 7
+            },
+            {
+              "place": 2,
+              "coins": 55,
+              "runsForBooster": 11
+            },
+            {
+              "place": 3,
+              "coins": 35,
+              "runsForBooster": 18
+            },
+            {
+              "place": 4,
+              "coins": 20,
+              "runsForBooster": 30
+            }
+          ]
+        },
+        {
+          "mode": "normal",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null,
+            "rounds": 10
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 125,
+              "runsForBooster": 5
+            },
+            {
+              "place": 2,
+              "coins": 80,
+              "runsForBooster": 8
+            },
+            {
+              "place": 3,
+              "coins": 50,
+              "runsForBooster": 12
+            },
+            {
+              "place": 4,
+              "coins": 25,
+              "runsForBooster": 24
+            }
+          ]
+        },
+        {
+          "mode": "hard",
+          "timer": {
+            "kind": "rounds",
+            "seconds": null,
+            "rounds": 10
+          },
+          "basis": "placement",
+          "cases": [
+            {
+              "place": 1,
+              "coins": 165,
+              "runsForBooster": 4
+            },
+            {
+              "place": 2,
+              "coins": 105,
+              "runsForBooster": 6
+            },
+            {
+              "place": 3,
+              "coins": 65,
+              "runsForBooster": 10
+            },
+            {
+              "place": 4,
+              "coins": 35,
+              "runsForBooster": 18
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

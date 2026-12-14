@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {report}=require('../scripts/audit-stadium-economy.cjs');
+const r=report(),game=id=>r.games.find(g=>g.id===id),normal=id=>game(id).modes.find(m=>m.mode==='normal');
+test('all twenty Stadium games included exactly once',()=>{assert.equal(r.games.length,20);assert.equal(new Set(r.games.map(g=>g.id)).size,20);assert.equal(r.games.filter(g=>g.modes?.length===3).length,19);});
+test('actual placement and score reward functions used',()=>{assert.deepEqual(normal('sushiGoRound').cases.map(c=>c.coins),[130,85,55,30]);assert.equal(normal('clearCutChallenge').cases.at(-1).coins,165);assert.equal(normal('ekansHoop').cases.at(-1).coins,250);});
+test('timing distinguishes fixed, cutoff, variable and upper limit',()=>{assert.equal(normal('sushiGoRound').timer.seconds,60);assert.equal(normal('magikarpSplash').timer.kind,'input-cutoff');assert.equal(normal('topsyTurvy').timer.kind,'upper-limit');assert.equal(normal('digDigDig').timer.seconds,null);assert.ok(normal('eggEmergency').timer.seconds>59);for(const g of r.games)for(const m of g.modes||[])for(const c of m.cases)assert.equal('coinsPerActiveMinute'in c,m.timer.kind==='fixed');});
+test('memory cash out and consolation are distinct',()=>{assert.deepEqual(game('clefairy').cases[9],{completedRounds:10,cashOutCoins:376,nextMistakeCoins:75});assert.equal(game('clefairy').cases[14].cashOutCoins,1583);});
+test('rare rewards remain separate and endless Snore War is included',()=>{assert.ok(game('rockHarden').extraPrizes);assert.ok(game('clearCutChallenge').extraPrizes);assert.equal(game('snoreWar').endless.at(-1).coins,180);});
+test('Dig scripted trials finish and are deterministic',()=>{assert.equal(r.digTrials.length,36);assert.deepEqual(report().digTrials,r.digTrials);for(const x of r.digTrials){assert.ok(x.place>=1&&x.place<=4);assert.ok(x.activeSeconds>0);assert.equal(x.coins,normal('digDigDig').cases[x.place-1].coins);}});
+test('saved report matches current source',()=>{assert.deepEqual(require('../docs/ARCADE_STADIUM_1214ic.json'),JSON.parse(JSON.stringify(r)));});
