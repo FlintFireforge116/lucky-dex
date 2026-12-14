@@ -880,6 +880,14 @@ function completeLineFor(featured,candidates,pool,eligibleEndpoint=()=>true){
 }
 
 function fail(message){return {ok:false,cards:[],energyTypes:[],errors:[message],warnings:[],strategy:''};}
+// Post-pack recovery only: a short roster is never a successful build.
+// Check the full card-limit rules as well as ownership, ignoring only size.
+function validPullPartial(partial,rows,focusId){
+ const cards=partial?.cards,energy=partial?.energyTypes;
+ if(!Array.isArray(cards)||cards.length<1||cards.length>=30||!cards.includes(focusId)||!Array.isArray(energy)||!energy.length||energy.length>8||new Set(energy).size!==energy.length||energy.some(t=>!decks.ENERGY_TYPES.includes(t)))return false;
+ return decks.validateDraft(cards,rows).ok&&classic.validateDeck(cards).errors.every(e=>e===`Classic TCG decks require exactly 30 cards (${cards.length}/30).`);
+}
+
 // BW10 source-verified emergency legal composition. This is ONLY a fallback
 // for a BW10-only unrestricted auto deck when the normal core algorithm has
 // failed. Complete families are required; no orphan Restored Pokémon, false
@@ -3478,15 +3486,21 @@ function buildDeckInternal(rows,options={},attempt={}){
    // A named, colorless-cost core in a single expansion (Fossil Aerodactyl)
    // may need a second compatible Energy type to reach a legal 30-card deck.
    // Never override a type explicitly selected by the user.
+   const retain=options.retainPartialDraft===true&&!!options.focusCardId&&!options._compositionRules;
+   let partialDraft=null;
+   const consider=partial=>{if(retain&&validPullPartial(partial,rows,options.focusCardId)&&(!partialDraft||partial.cards.length>partialDraft.cards.length))partialDraft={cards:partial.cards.slice(),energyTypes:partial.energyTypes.slice()};};
+   if(retain)consider({cards,energyTypes:selectedTypes});
    if(focus&&!requestedEnergy.length&&!options._allowSecondType){
      for(const candidate of decks.ENERGY_TYPES){
        if(selectedTypes.includes(candidate))continue;
        const rescue=buildDeck(rows,{...options,types:[...selectedTypes,candidate],allowMixedEnergy:true,
          _allowSecondType:true,_retryDepth:6});
        if(rescue.ok)return rescue;
+       if(retain)consider(rescue.partialDraft);
      }
    }
-   return fail(`Could only assemble ${cards.length}/30 compatible owned cards. Add more Classic TCG cards or widen the Energy type filter.`);
+   const failure=fail(`Could only assemble ${partialDraft?.cards.length??cards.length}/30 compatible owned cards. Add more Classic TCG cards or widen the Energy type filter.`);
+   return partialDraft?{...failure,partialDraft}:failure;
  }
  // A Baby Evolution target is a necessary deck-building dependency,
  // irrespective of whether its printed attack can be used alone.
@@ -3667,5 +3681,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,competitiveZoneTurns,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,validPullPartial,competitiveZoneTurns,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

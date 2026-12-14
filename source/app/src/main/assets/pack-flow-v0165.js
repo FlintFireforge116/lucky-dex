@@ -1171,10 +1171,12 @@ function canOpenPackDeckV1214hz(){
   return ['packs','collection'].includes(page);
 }
 function openPackDeckV1214hz(pack,id){
-  if(pack!==preparedPack||!canOpenPackDeckV1214hz()||!packDeckChoicesV1214hz(pack).some(row=>row.id===id))return false;
+  if(pack!==preparedPack||!canOpenPackDeckV1214hz())return false;
+  const choices=packDeckChoicesV1214hz(pack).map(row=>row.id);
+  if(!choices.includes(id))return false;
   closePackOpening(true); // keep the normal committed pack close hooks and URL cleanup
   if(document.querySelector('.page.active')?.dataset.page!=='packs')navigate('packs');
-  if(window.LuckyDexTCGPBattleUI?.openPulledClassicDraft?.(id)!==true)return false;
+  if(window.LuckyDexTCGPBattleUI?.openPulledClassicDraft?.(id,choices)!==true)return false;
   return true;
 }
 function packDeckMarkupV1214hz(pack){

@@ -2132,13 +2132,15 @@
   function canOpenPulledClassicDraft(){
     return el('tcgpBattleView')?.hidden===true&&!tournamentTicket&&!sandboxMode&&screen==='home'&&!!root.LuckyDexClassicTCGDeckEditor?.open;
   }
-  function openPulledClassicDraft(id){
+  function openPulledClassicDraft(id,choices=[id]){
     if(!canOpenPulledClassicDraft())return false;
     const card=root.LuckyDexClassicTCGBattleData?.cardById(id),row=classicDecks.ownedRows(root.state?.cards||{}).find(r=>r.gameplayId===id&&r.quantity>0&&r.battleEnabled);
     if(!card?.battleEnabled||card.deckEligible===false||card.kind!=='pokemon'||!row)return false;
     battleFormat='classic';homeSection='play';resetCupContext();
     const home=el('packHome'),view=el('tcgpBattleView');if(home)home.hidden=true;view.hidden=false;
-    openClassicBuilder(null,{deck:{name:(card.name+' Deck').slice(0,40),cards:[id],energyMode:'auto',energyTypes:[]},pullFocusId:id});
+    const owned=new Set(classicDecks.ownedRows(root.state?.cards||{}).filter(r=>r.quantity>0&&r.battleEnabled&&r.card?.kind==='pokemon'&&r.card.deckEligible!==false).map(r=>r.gameplayId));
+    const pullChoices=[...new Set([id,...(Array.isArray(choices)?choices:[])])].filter(x=>owned.has(x));
+    openClassicBuilder(null,{deck:{name:(card.name+' Deck').slice(0,40),cards:[id],energyMode:'auto',energyTypes:[]},pullFocusId:id,pullChoices});
     return true;
   }
   function openClassicBuilder(prefill,options={}){

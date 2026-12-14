@@ -12,9 +12,10 @@ function clone(deck){return {...deck,cards:(deck?.cards||[]).slice(),energyTypes
 function signature(deck){if(!deck)return'';const types=K.deckEnergyTypes(deck);return JSON.stringify({name:deck.name,cards:deck.cards.slice().sort(),energyMode:deck.energyMode,energyTypes:(types||[]).slice().sort()});}
 function isDirty(){return !!host&&signature(draft)!==signature(baseline);}
 function requestLeave(callback){if(!host||!isDirty()){callback?.();return true;}cancelBuild();pendingLeave=callback;showSheet('Unsaved deck changes',`<p>Save your changes before leaving this deck?</p><footer>${btn('leave-save','Save')}${btn('leave-discard','Discard')}${btn('leave-cancel','Cancel')}</footer>`);return false;}
-function fresh(deck){generationReport=null;draft=clone(deck);baseline=clone(draft);pendingLeave=null;}
+let pullSession=null;
+function fresh(deck){pullSession=null;generationReport=null;draft=clone(deck);baseline=clone(draft);pendingLeave=null;}
 function cancelBuild(){cancelChallenge();buildSerial++;root.clearTimeout(buildTimer);buildTimer=null;buildActive=false;}
-function close(){cancelBuild();advancedRules=null;generationReport=null;host=null;draft=null;baseline=null;pendingLeave=null;cupRows=[];cupRules=null;}
+function close(){cancelBuild();pullSession=null;advancedRules=null;generationReport=null;host=null;draft=null;baseline=null;pendingLeave=null;cupRows=[];cupRules=null;}
 function refreshRows(){ownedRows=host.owned();rows=W.catalogue(ownedRows);cupRules=host.cupRules?R.normalize(host.cupRules):null;cupRows=cupRules?rows.filter(row=>!R.cardIssues(row.card,cupRules).length):[];}
 function permittedBuildSets(){return B.SET_IDS.filter(id=>!cupRules?.allowedSets||cupRules.allowedSets.includes(id));}
 function selectedCupRows(){return cupRows.filter(row=>autoOptions.sets.includes(row.card.setId));}
@@ -74,7 +75,7 @@ function rememberAutoOptions(){
  const cfg=K.ensureState(host.state());cfg.autoBuildOptions={...autoOptions,types:autoOptions.types.slice(),sets:autoOptions.sets.slice()};
  host.save();
 }
-function open(options){cancelBuild();advancedRules=null;host=options;const state=K.ensureState(host.state()),old=options.deck||state.decks.find(d=>d.id===state.activeDeckId);fresh(old||{name:'My Classic Deck',cards:[],energyMode:'auto',energyTypes:[]});filters=defaultFilters();search='';sort='number';page=0;message='';autoOptions=restoreAutoOptions();autoSetUI={search:'',sort:'release',selectedOnly:false};refreshRows();if(cupRules)autoOptions.sets=permittedBuildSets();mount();if(options.review)setEditorView('deck');if(options.pullFocusId){setEditorView('deck');autoBuild('card',{cardId:options.pullFocusId,style:'competitive',types:[],sets:[...B.SET_IDS],rarityFocus:'any',basicOnly:false,theme:'any',transientPull:true});}else if(options.cupGenerate)buildCupDeck();else if(options.library)manage();else if(options.configure)autoSheet();else if(options.quick)autoBuild('recommended',autoOptions);}
+function open(options){cancelBuild();advancedRules=null;host=options;const state=K.ensureState(host.state()),old=options.deck||state.decks.find(d=>d.id===state.activeDeckId);fresh(old||{name:'My Classic Deck',cards:[],energyMode:'auto',energyTypes:[]});filters=defaultFilters();search='';sort='number';page=0;message='';autoOptions=restoreAutoOptions();autoSetUI={search:'',sort:'release',selectedOnly:false};refreshRows();if(cupRules)autoOptions.sets=permittedBuildSets();mount();if(options.review)setEditorView('deck');if(options.pullFocusId){pullSession={focus:options.pullFocusId,choices:[...new Set([options.pullFocusId,...(options.pullChoices||[])])],failed:false};startPullBuild();}else if(options.cupGenerate)buildCupDeck();else if(options.library)manage();else if(options.configure)autoSheet();else if(options.quick)autoBuild('recommended',autoOptions);}
 function setEditorView(view){
  const node=el('classicDeckWorkspace');if(!node)return;
  const review=view==='deck';node.setAttribute('data-editor-view',review?'deck':'cards');
@@ -82,7 +83,37 @@ function setEditorView(view){
  node.querySelector('[data-classic-deck="view-deck"]')?.setAttribute('aria-pressed',String(review));
 }
 function mount(){host.container.innerHTML=`<div id="classicDeckWorkspace" class="tcgp-editor format-classic" data-editor-view="cards">${host.sandbox?'<p class="tcgp-editor-mode"><strong>TEST LAB</strong> · All cards · Separate saves</p>':''}${host.cupRules?'<p class="tcgp-editor-mode">CUP RULES · Only compatible battle-ready cards shown. Ownership is required outside Test Lab. Save then use Back to return to the cup.</p>':''}<div class="tcgp-editor-top"><input id="classicDeckNameInput" maxlength="40" value="${esc(draft.name)}" aria-label="Deck name"><nav>${host.cupRules?btn('cup-build','Build compatible deck')+btn('auto','Build settings'):btn('manage','My decks')+btn('auto','Auto build')}${btn('save','Save deck','class="tcgp-editor-primary"')}</nav></div><nav class="tcgp-editor-view-tabs" aria-label="Deck workspace">${btn('view-cards','Browse cards / Edit deck','aria-pressed="true"')}${btn('view-deck','Review deck','aria-pressed="false"')}</nav><section id="classicMyDeck" class="tcgp-editor-mydeck">${deckHtml()}</section><div class="tcgp-editor-tools"><input id="classicDeckSearchInput" type="search" value="${esc(search)}" placeholder="Search Classic cards, attacks, rules…" aria-label="Search cards"><div>${btn('filters',filterLabel())}${btn('clear-filters','Clear filters','hidden')}${btn('sort','Sort ▾')}</div></div><p id="classicEditorMessage" class="tcgp-editor-status" role="status"></p><section id="classicDeckResults"></section><div id="classicEditorModal"></div></div>`;el('classicDeckWorkspace').addEventListener('click',click);el('classicDeckWorkspace').addEventListener('input',e=>{if(e.target.matches('[data-set-search]')){autoSetUI.search=e.target.value;S.refresh(e.target.closest('.tcg-set-selector'),autoOptions.sets,autoSetUI);}});el('classicDeckWorkspace').addEventListener('change',e=>{if(e.target.matches('[data-set-sort]')){autoSetUI.sort=e.target.value;autoSheet(autoPage);}});el('classicDeckNameInput').addEventListener('input',e=>draft.name=e.target.value);el('classicDeckSearchInput').addEventListener('input',e=>{search=e.target.value;page=0;renderResults();});renderResults();updateMessage();}
-function updateMessage(){const node=el('classicEditorMessage');if(node)node.innerHTML=`<span>${esc(message)}</span>${buildActive?` <button type="button" data-classic-deck="cancel-auto" aria-label="Cancel deck build">CANCEL BUILD</button>`:''}`;}
+function ownedPullChoices(){
+ const available=new Set(host.owned().filter(r=>r.quantity>0&&r.battleEnabled&&D.cardById(r.gameplayId)?.kind==='pokemon'&&D.cardById(r.gameplayId)?.deckEligible!==false).map(r=>r.gameplayId));
+ return (pullSession?.choices||[]).filter(id=>available.has(id)&&id!==pullSession.focus);
+}
+function startPullBuild(){setEditorView('deck');autoBuild('card',{cardId:pullSession.focus,style:'competitive',types:[],sets:[...B.SET_IDS],rarityFocus:'any',basicOnly:false,theme:'any',transientPull:true});}
+function pullRetrySheet(){
+ const choices=ownedPullChoices();
+ showSheet('Try another pull',`<p>Choose another Pokémon from the same pack. This replaces only the current unsaved draft; saved decks and collection stay unchanged.</p><div class="tcgp-editor-options">${choices.map(id=>{const c=D.cardById(id),set=D.SETS.find(s=>s.id===c.setId);return btn('pull-retry-card',`${esc(c.name)} · ${esc(set?.name||c.setId)} #${esc(c.number)}`,`data-id="${esc(id)}"`);}).join('')||'<p>No other eligible Pokémon from this pack are still owned.</p>'}</div>`);
+}
+function pullMissingSheet(){
+ refreshRows();const card=D.cardById(pullSession.focus),have=W.counts(ownedRows.flatMap(r=>r.quantity>0?[r.gameplayId]:[]));
+ const eligible=D.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false&&(c.kind==='pokemon'||c.kind==='trainer'));
+ const owned=eligible.filter(c=>have.has(c.id));
+ const hints=[];
+ if(card?.pokemonVUnion){for(const id of card.vUnionParts||[])if(!have.has(id)&&D.cardById(id))hints.push({card:D.cardById(id),reason:'Missing V-UNION piece'});}
+ else if(card?.evolvesFrom&&!B.familyLine(card,owned).length){
+   const line=B.familyLine(card,eligible);
+   for(const c of line.slice(0,-1))if(!have.has(c.id)&&!owned.some(o=>o.name===c.name))hints.push({card:c,reason:'Possible evolution support'});
+ }
+ if(card&&/next evolution/i.test(pullSession.error||'')){
+   const children=eligible.filter(c=>c.kind==='pokemon'&&c.evolvesFrom===card.name&&!owned.some(o=>o.name===c.name));
+   const next=children.find(c=>c.setId===card.setId)||children[0];
+   if(next&&!hints.some(h=>h.card.id===next.id))hints.push({card:next,reason:'Possible next evolution'});
+ }
+ // Useful general-purpose examples, not mandatory ingredients or guaranteed listings.
+ for(const id of ['base1-91','base1-71','base1-95']){const c=D.cardById(id);if(c&&!owned.some(o=>o.name===c.name))hints.push({card:c,reason:'Optional Trainer support'});}
+ const list=hints.slice(0,8).map(({card:c,reason})=>{const set=D.SETS.find(s=>s.id===c.setId);return `<li><b>${esc(c.name)}</b> · ${esc(set?.name||c.setId)} #${esc(c.number)}<br><small>${esc(reason)}</small> ${btn('pull-find-card','View card',`data-id="${esc(c.id)}"`)}</li>`;}).join('');
+ showSheet('Find missing cards',`<p>${Math.max(0,30-draft.cards.length)} more card slots to fill. A full deck must also pass the normal battle readiness checks.</p>${list?`<p>Cards to look for in Packs or the Trade Board (availability not guaranteed):</p><ul>${list}</ul>`:'<p>No specific missing print identified. Browse owned cards for compatible Pokémon or Trainer support.</p>'}<p>These are suggestions, not a guaranteed completion recipe.</p>${btn('pull-manual','Browse owned cards')}`);
+}
+function updateMessage(){const node=el('classicEditorMessage');if(node)node.innerHTML=`<span>${esc(message)}</span>${buildActive?` <button type="button" data-classic-deck="cancel-auto" aria-label="Cancel deck build">CANCEL BUILD</button>`:pullSession?.failed&&draft&&!draft.id?` <span class="classic-pull-recovery-actions">${btn('pull-manual','Complete manually')}${ownedPullChoices().length?btn('pull-retry','Try another pull'):''}${btn('pull-missing','Find missing cards')}</span>`:''}`;}
+
 function update(){const scroller=el('classicMyDeck')?.querySelector('.tcgp-editor-deck-grid'),top=scroller?.scrollTop||0,left=scroller?.scrollLeft||0;el('classicMyDeck').innerHTML=deckHtml();const next=el('classicMyDeck')?.querySelector('.tcgp-editor-deck-grid');if(next){next.scrollTop=top;next.scrollLeft=left;}renderResults();updateMessage();}
 function filterCount(){return Object.entries(filters).reduce((n,[k,v])=>n+((k==='owned'||k==='enabled')?(v!==defaultFilters()[k]?1:0):Array.isArray(v)?(v.length?1:0):(v!==''&&v!=null&&v!==false?1:0)),0);}
 function filterLabel(){return filterCount()?`Filter cards · ${filterCount()}`:'Filter cards';}
@@ -209,7 +240,7 @@ function autoSheet(section='quick'){
  function buildCupDeck(extra={}){return autoBuild('recommended',{types:[],sets:autoOptions.sets.slice(),theme:'any',rarityFocus:'any',basicOnly:false,randomType:false,...extra});}
  function autoBuild(mode,extra={}){
  cancelBuild();
- if(!extra.transientPull)rememberAutoOptions();
+ if(!extra.transientPull){pullSession=null;rememberAutoOptions();}else if(pullSession)pullSession.failed=false;
  const serial=buildSerial,owner=host,target=draft;let ruleset=host.cupRules||advancedRules;
  const style=extra.style||autoOptions.style,isRandom=style==='random';
  const surprise=!extra.cardId&&(extra.randomType==null?autoOptions.randomType:!!extra.randomType);
@@ -224,7 +255,7 @@ function autoSheet(section='quick'){
    if(extra.cardId&&!sets.includes(D.cardById(extra.cardId)?.setId)){message='This card is from an excluded expansion. Change Allowed expansions first.';updateMessage();return;}
  }
  const historyKey=`classic:${style}:${types.join('+')||'any'}:${sets.join('+')}:${extra.rarityFocus||autoOptions.rarityFocus}:${extra.basicOnly??autoOptions.basicOnly}:${extra.theme||autoOptions.theme}${ruleset?':'+JSON.stringify(ruleset):''}`,history=randomHistory.get(historyKey)||[];
- const options={style,types,sets,...(ruleset?{ruleset}:{}),requireSelectedTypes:!extra.cardId,rarityFocus:extra.rarityFocus||autoOptions.rarityFocus,basicOnly:extra.basicOnly??autoOptions.basicOnly,theme:extra.theme||autoOptions.theme,...(mode==='existing'?{cards:draft.cards.slice()}:{}),...(extra.cardId?{focusCardId:extra.cardId}:{}),...(extra.type?{types:[extra.type]}:{}),...{excludeArchetypes:history.slice(),randomSeed:seed}};
+ const options={style,types,sets,...(ruleset?{ruleset}:{}),requireSelectedTypes:!extra.cardId,rarityFocus:extra.rarityFocus||autoOptions.rarityFocus,basicOnly:extra.basicOnly??autoOptions.basicOnly,theme:extra.theme||autoOptions.theme,...(mode==='existing'?{cards:draft.cards.slice()}:{}),...(extra.cardId?{focusCardId:extra.cardId}:{}),...(extra.transientPull?{retainPartialDraft:true}:{}),...(extra.type?{types:[extra.type]}:{}),...{excludeArchetypes:history.slice(),randomSeed:seed}};
  closeSheet();buildActive=true;message=surprise?`Building a ${chosenType} Classic deck…`:'Building candidate Classic decks · 0/4…';updateMessage();
  const cancelled=()=>serial!==buildSerial||host!==owner||draft!==target||!el('classicDeckWorkspace');
  buildTimer=root.setTimeout(async()=>{
@@ -244,6 +275,13 @@ function autoSheet(section='quick'){
      if(extra.transientPull&&result.ok&&!result.cards.includes(extra.cardId))result={ok:false,errors:['No complete deck could be built around this Pokémon. Your new draft is still available to edit.']};
      if(result.ok&&ruleset){const check=R.validate(result.cards,ruleset,result.energyTypes);if(!check.ok)result={ok:false,errors:check.errors};}
      buildActive=false;message=result.ok?(result.strategy+(result.optimisation?' · '+result.optimisation.summary:'')+(result.plan&&result.plan.theme!=='any'?' · '+result.plan.summary:'')):(result.errors||[]).join(' ');
+     if(extra.transientPull&&pullSession){
+       pullSession.failed=!result.ok;pullSession.error=(result.errors||[]).join(' ');
+       if(!result.ok&&B.validPullPartial(result.partialDraft,owner.owned(),extra.cardId)){
+         target.cards=result.partialDraft.cards.slice();target.energyTypes=result.partialDraft.energyTypes.slice();target.energyMode='generated';generationReport=null;
+         message+=` Retained ${target.cards.length}/30 cards in your editable draft.`;
+       }else if(!result.ok)message+=' Your selected Pokémon remains in the editable draft.';
+     }
      if(result.ok){
        target.cards=result.cards.slice();target.energyTypes=result.energyTypes.slice();target.energyMode='generated';generationReport=result.selectionReport||null;
        if(surprise){const chosen=chosenType||result.energyTypes[0];if(chosen){randomTypeHistory.push(chosen);if(randomTypeHistory.length>=B.ARCHETYPE_TYPES.length)randomTypeHistory.length=0;}}
@@ -251,7 +289,7 @@ function autoSheet(section='quick'){
      }
      if(result.ok&&host.cupRules){message+=' · Compatible with cup rules. Review and save.';setEditorView('deck');}
      update();
-   }catch(error){if(!cancelled()){buildActive=false;message='Could not build this Classic deck: '+error.message;updateMessage();}}
+   }catch(error){if(!cancelled()){buildActive=false;if(extra.transientPull&&pullSession)pullSession.failed=true;message='Could not build this Classic deck: '+error.message;updateMessage();}}
  },25);
 }
 function energySheet(){showSheet('Energy Zone',`<p>Basic Energy is generated separately and does not occupy the 30-card deck. All eight Basic Energy types, including Darkness and Metal, come from the ordered Energy Zone. Double Colorless and Neo Genesis Special Darkness/Metal still occupy deck slots.</p>${btn('energy-auto','Automatic · follow attack costs')}<div class="tcgp-editor-energy-grid">${K.ENERGY_TYPES.map(t=>energyTile('energy-type',t,energy().includes(t))).join('')}</div>`);}
@@ -275,7 +313,23 @@ function click(event){
  if(action==='why-deck'){if(selectionReportMatches(generationReport,draft.cards))showSheet('Why these cards?',selectionEvidenceHtml(generationReport,energy()));return;}
  if(action==='cup-build'){if(draft.cards.length&&!root.confirm?.('Replace the current draft with a new compatible deck?'))return;return buildCupDeck();}
  if(action==='view-cards'||action==='view-deck')return setEditorView(action==='view-deck'?'deck':'cards');
- if(action==='cancel-auto'){cancelBuild();message='Deck build cancelled; your previous deck is unchanged.';updateMessage();return;}
+ if(action==='cancel-auto'){cancelBuild();if(pullSession)pullSession.failed=true;message='Deck build cancelled; your previous deck is unchanged.';updateMessage();return;}
+ if(action.startsWith('pull-')){
+   if(!pullSession?.failed||buildActive||draft.id)return;
+   if(action==='pull-retry')return pullRetrySheet();
+   if(action==='pull-missing')return pullMissingSheet();
+   if(action==='pull-retry-card'){
+     if(!ownedPullChoices().includes(id))return;
+     const choices=pullSession.choices.slice(),card=D.cardById(id);cancelBuild();advancedRules=null;
+     fresh({name:(card.name+' Deck').slice(0,40),cards:[id],energyMode:'auto',energyTypes:[]});
+     pullSession={focus:id,choices,failed:false};message='';filters=defaultFilters();search='';page=0;refreshRows();mount();return startPullBuild();
+   }
+   if(action==='pull-manual'||action==='pull-find-card'){
+     closeSheet();filters={...defaultFilters(),owned:action==='pull-manual'};search=action==='pull-find-card'?(D.cardById(id)?.name||''):'';page=0;
+     el('classicDeckSearchInput').value=search;setEditorView('cards');return update();
+   }
+   return;
+ }
  if(action==='close-sheet'||action==='leave-cancel'){pendingLeave=null;return closeSheet();}
  if(action==='leave-save'||action==='leave-discard'){const next=pendingLeave;if(action==='leave-save'&&!save()){showSheet('Could not save deck',`<p>${esc(message)}</p>${btn('leave-discard','Discard')}${btn('leave-cancel','Cancel')}`);pendingLeave=next;return;}if(action==='leave-discard')draft=clone(baseline);pendingLeave=null;closeSheet();next?.();return;}
  if(action==='inspect')return inspect(id);if(action==='add'||action==='remove'){cancelBuild();const r=editCard(id,action==='add'?1:-1);draft.cards=r.cards;message=r.error||'';return update();}

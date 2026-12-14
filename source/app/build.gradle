@@ -2816,6 +2816,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214ih-voltorb-cash-out.test.cjs',
         'tests/v08214ii-stadium-reward-calibration.test.cjs',
         'tests/v08214ij-fishing-discovery.test.cjs',
+        'tests/v08214ik-pull-recovery.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }

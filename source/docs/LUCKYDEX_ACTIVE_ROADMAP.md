@@ -1217,3 +1217,7 @@ Host verification: 70/70 focused tests, 186/186 APK audit group, 30 release pari
 
 ### 1214ij — Fishing collection incentives
 Finite global Fishing Book first-species rewards (120–600 coins by rarity), included in actual catch settlement and result/history. Existing records not paid retroactively; repeat catch, token, treasure and tackle economics untouched. Final gameplay acceptance remains.
+
+
+### 1214ik — Post-pack draft recovery
+User-approved follow-up to independent IJ mobile-browser acceptance. Arcade changes provisionally accepted; keep Ball Drop and pack prices unchanged, monitor actual Voltorb clear/bust time on Android. Retain validated short focused roster (opt-in only), preserve generated Energy Zone, offer manual completion, original-pull retry, and missing-card acquisition hints without claims of availability. A 52-copy synthetic owned collection independently reproduces Tauros 29/30 and builds a legal 30 around Bulbasaur. Dot’s exact save unavailable. No change to ordinary generation/scoring, rewards, saved decks or CPU. 8 new tests, 58 focused and 199 APK audit group passed locally; parity checks passed. Android layout/full CI pending. Next: trading and duplicate economy.
