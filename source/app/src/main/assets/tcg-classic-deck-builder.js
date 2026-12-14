@@ -382,6 +382,62 @@ function competitivePlanProfile(cards,types){
   prizeDurability:Math.round(prizeDurability/15),setup:Math.min(16,Math.round(setup.draw*2+setup.basic*2+setup.evolved))};
  return {score:Object.values(components).reduce((a,b)=>a+b,0),components,earlyAttackSlots:early.length,opening,setup,approximate:true};
 }
+// 1214hl: bounded, target-aware tactical Trainer coverage. Only explicit
+// executable effects and audited legacy rules qualify. No live-board or
+// opponent-specific assumptions; unsupported effects keep their old score.
+const TRAINER_COVERAGE_CAPS=Object.freeze({mobility:1.5,gust:1.5,healing:1,damage:1});
+const TRAINER_COVERAGE_WEIGHTS=Object.freeze({mobility:4,gust:3,healing:2,damage:3});
+function competitiveTrainerUtility(card,anchor,pokemon,route){
+ const result={mobility:0,gust:0,healing:0,damage:0};
+ if(card?.kind!=='trainer'||!anchor||!route||route.cardId!==anchor.id)return result;
+ const bench=pokemon.filter(openingBasic).length>=2,retreat=Math.max(0,Number(anchor.retreat)||0);
+ const mobility=bench?Math.min(1,.25+retreat*.25):0;
+ const legalStatic=f=>!f||Object.keys(f).every(k=>['kind','stage','subtype','notSubtype','tag','name','notName','nameContains','notNameContains','pokemonGX','isEx','evolved','hpAtMost','retreatAtLeast'].includes(k))&&fx.matchesFilter(anchor,f);
+ const onlyKeys=(e,keys)=>Object.keys(e).every(k=>keys.includes(k));
+ const modifierKeys=['type','stat','amount','duration','scope','filter'];
+ const visit=e=>{
+   if(!e||e.condition||!legalStatic(e.filter))return;
+   if(e.type==='sequence'&&e.effects?.every(x=>x.type==='modifier')){for(const x of e.effects)visit(x);return;}
+   if(e.type==='switch'&&onlyKeys(e,['type','side'])){
+     if(e.side==='self')result.mobility=mobility;
+     if(e.side==='opponent')result.gust=1;
+   }else if(e.type==='forceOpponentSwitch'&&e.chooseBy==='attacker'&&onlyKeys(e,['type','chooseBy']))result.gust=1;
+   else if(e.type==='modifier'&&onlyKeys(e,modifierKeys)&&['self','team',undefined].includes(e.scope)&&card.trainerType!=='Stadium'){
+     if(e.stat==='retreatCost'&&e.amount<0&&retreat>0)result.mobility=Math.max(result.mobility,mobility*Math.min(1,-e.amount/retreat));
+     if(['attackDamage','attackDamageActiveOnly','postWeaknessAttackDamage'].includes(e.stat)&&e.amount>0){
+       const damage=Number(route.damage)||0;
+       if(damage>0){const crossed=[120,160,180,240,280,320].filter(hp=>Math.ceil(Math.max(0,hp-e.amount)/damage)<Math.ceil(hp/damage)).length;
+         result.damage=Math.max(result.damage,Math.min(1,crossed*.5));}
+     }
+   }else if(e.type==='heal'&&onlyKeys(e,['type','target','amount','filter'])&&['selfActive','selfPokemon','selfAll'].includes(e.target)&&e.amount>0){
+     const hp=Number(anchor.hp)||0;
+     const surviving=[80,100,130,180,240].filter(hit=>hp>hit&&hp<=hit*2&&hp+Math.min(hit,e.amount)>hit*2).length;
+     result.healing=Math.min(1,surviving*.5);
+   }
+ };
+ visit(card.effect);
+ // Exact legacy switches; an opponent-selected replacement isn't targeted gust.
+ const rule=card.effect?.rule;
+ if(rule==='bw8:escapeRope')result.mobility=mobility*.75;
+ if(rule==='guzma'&&bench){result.mobility=mobility*.75;result.gust=.75;}
+ if(rule==='swsh10SwitchCart'&&anchor.stage==='Basic')result.mobility=mobility;
+ return result;
+}
+function competitiveTrainerCoverage(trainers,anchor,pokemon,route){
+ const totals={mobility:0,gust:0,healing:0,damage:0};
+ for(const card of trainers){const p=competitiveTrainerUtility(card,anchor,pokemon,route);for(const k of Object.keys(totals))totals[k]+=p[k];}
+ return totals;
+}
+function competitiveTrainerCoverageScore(totals){
+ return Object.keys(TRAINER_COVERAGE_CAPS).reduce((n,k)=>n+TRAINER_COVERAGE_WEIGHTS[k]*Math.min(1,(totals[k]||0)/TRAINER_COVERAGE_CAPS[k]),0);
+}
+function competitiveTrainerPlan(cards,route,types){
+ const pokemon=cards.filter(c=>c.kind==='pokemon'),anchor=pokemon.find(c=>c.id===route?.cardId);
+ const ctx=synergy.context(cards,types,'any',anchor);
+ const trainers=cards.filter(c=>c.kind==='trainer'&&Number.isFinite(synergy.trainerScore(c,ctx)));
+ const totals=competitiveTrainerCoverage(trainers,anchor,pokemon,route);
+ return {totals,score:Math.round(competitiveTrainerCoverageScore(totals)),approximate:true};
+}
 // 1214hk: natural access to all required stages in a uniformly sampled
 // prefix of a 30-card deck, plus a single compatible search opportunity.
 // Not a live turn simulation: no guaranteed mulligan, Prize access, hand
@@ -2898,7 +2954,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Re-rank after EVERY addition: four of a generic draw Supporter are not
  // better than a balanced mix of search, switching, recovery and counterplay.
  // In particular the Supporter once-per-turn rule is factored into selection.
- let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null,marginalEndpointAccess=0,marginalEvolutionGroups=null,marginalEvolutionSearch=[];
+ let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null,marginalEndpointAccess=0,marginalEvolutionGroups=null,marginalEvolutionSearch=[],marginalTactical=null,marginalTacticalRoute=null;
  const setupProfiles=new Map();
  function setupFor(c){if(!setupProfiles.has(c))setupProfiles.set(c,trainerSetupProfile(c,selectedPokemon()));return setupProfiles.get(c);}
  function refreshMarginal(){if(marginalSize===cards.length)return;marginalSize=cards.length;
@@ -2906,6 +2962,8 @@ function buildDeckInternal(rows,options={},attempt={}){
    for(const c of marginalOthers)for(const role of (adaptiveSupport?supportProfile(c).roles:synergy.metadata(c).roles))marginalRoles.set(role,(marginalRoles.get(role)||0)+1);
    setupProfiles.clear();
    marginalSetup=adaptiveSupport?deckSetupProfile(cards.map(classic.cardById).filter(Boolean)):null;
+   marginalTacticalRoute=attempt.competitiveCore?.cardId===main.id?attempt.competitiveCore:null;
+   marginalTactical=marginalTacticalRoute?competitiveTrainerCoverage(marginalOthers,main,selectedPokemon(),marginalTacticalRoute):null;
    marginalEvolutionGroups=attempt.competitiveCore&&mainLine.length>1?evolutionAccessGroups(mainLine,cards.map(classic.cardById).filter(Boolean)):null;
    marginalEvolutionSearch=marginalEvolutionGroups?marginalEvolutionGroups.map(g=>marginalOthers.reduce((n,t)=>n+evolutionSearchQuality(t,g),0)):[];
    marginalEndpointAccess=featuredStrategy?.evolutionDepth>=2&&main.stage==='Stage 2'?marginalOthers.reduce((n,c)=>n+trainerSetupProfile(c,[main]).evolved,0):0;
@@ -2951,6 +3009,13 @@ function buildDeckInternal(rows,options={},attempt={}){
        // keep this small and avoid displacing essential Energy packages.
        const access=Math.max(...marginalEvolutionGroups.map((g,i)=>evolutionSearchQuality(card,g)*Math.max(0,2-marginalEvolutionSearch[i])/2*Math.min(1,2/g.length)));
        penalty-=8*access;
+     }
+     if(marginalTactical){
+       const utility=competitiveTrainerUtility(card,main,selectedPokemon(),marginalTacticalRoute);
+       const after=Object.fromEntries(Object.keys(marginalTactical).map(k=>[k,marginalTactical[k]+utility[k]]));
+       // Reward new coverage, not duplicate copies of a saturated role.
+       // Small preference only; required engines and early setup stay ahead.
+       penalty-=Math.min(10,3*(competitiveTrainerCoverageScore(after)-competitiveTrainerCoverageScore(marginalTactical)));
      }
      if(roles.has('draw')&&p.draw>0&&p.draw<0.5)penalty+=10*drawNeed;
      if(roles.has('search')&&p.evolved>0&&!p.basic)penalty+=8*basicNeed;
@@ -3427,5 +3492,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

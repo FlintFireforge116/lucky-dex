@@ -183,3 +183,38 @@ test('full ordinary Classic competitive comparisons expose evolution access, not
  const a=O.evaluate(candidate,'any','classic','competitive');assert.ok(a.matchup.best.evolutionAccess);assert.equal(a.matchup.best.evolutionAccess.draw,10);
  assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
 });
+
+// 1214hl: tactical coverage is tied to real effect recipients and breakpoints.
+test('trainer utility separates own mobility from opponent gust, and needs a spare Basic',()=>{
+ const anchor=C.cardById('sm35-20'),pokemon=['sm35-18','sm35-18','sm35-19','sm35-20'].map(C.cardById),route={cardId:anchor.id,damage:130};
+ const utility=id=>B.competitiveTrainerUtility(C.cardById(id),anchor,pokemon,route);
+ assert.equal(utility('base1-95').mobility,1);assert.equal(utility('base1-95').gust,0);
+ assert.equal(utility('base1-93').gust,1);assert.equal(utility('base1-93').mobility,0);
+ assert.equal(utility('swsh2-154').gust,1);
+ assert.equal(utility('bw8-120').gust,0);assert.ok(utility('bw8-120').mobility>0);
+ assert.equal(utility('swsh10-154').mobility,0);
+ assert.equal(B.competitiveTrainerUtility(C.cardById('base1-95'),anchor,pokemon.slice(1),route).mobility,0);
+ const basic=C.cardById('base1-47');assert.ok(B.competitiveTrainerUtility(C.cardById('base1-95'),basic,[basic,basic],{cardId:basic.id,damage:30}).mobility<1);
+});
+test('damage and healing credit real thresholds without assuming conditional or off-type modifiers',()=>{
+ const anchor=C.cardById('sm35-20'),pokemon=['sm35-18','sm35-18','sm35-19','sm35-20'].map(C.cardById),route={cardId:anchor.id,damage:130};
+ const utility=id=>B.competitiveTrainerUtility(C.cardById(id),anchor,pokemon,route);
+ assert.ok(utility('swsh4-154').damage>0);assert.equal(utility('sm8-172').damage,0);assert.equal(utility('sm2-121').damage,0);assert.equal(utility('swsh9-135').damage,0);
+ assert.equal(utility('sv6pt5-55').damage,0);assert.ok(utility('base1-94').healing>0);assert.equal(utility('base1-90').healing,0);
+ assert.equal(utility('sm11-198').healing,0);
+ const basic=C.cardById('base1-47');assert.equal(B.competitiveTrainerUtility(C.cardById('base1-94'),basic,[basic,basic],{cardId:basic.id,damage:30}).healing,0);
+});
+test('coverage saturates independently; diverse tactical support outranks redundant gust',()=>{
+ const pokemon=['sm35-18','sm35-18','sm35-19','sm35-20'].map(C.cardById),anchor=pokemon.at(-1),route={cardId:anchor.id,damage:130};
+ const score=ids=>B.competitiveTrainerCoverageScore(B.competitiveTrainerCoverage(ids.map(C.cardById),anchor,pokemon,route));
+ assert.equal(score(Array(4).fill('base1-93')),score(Array(2).fill('base1-93')));
+ assert.ok(score(['base1-93','base1-95','base1-94','swsh4-154'])>score(Array(4).fill('base1-93')));
+ assert.ok(score(Array(8).fill('base1-93'))<=12);
+});
+test('completed competitive deck receives bounded tactical credit, not Random or themed comparison',()=>{
+ const ids=[...twice(oldFeraligatr),...Array(20).fill('base1-91'),'base1-95','base1-93','swsh4-154','base1-94'];
+ const candidate={cards:ids,energyTypes:['Water']},p=O.evaluate(candidate,'any','classic','competitive');
+ assert.ok(p.matchup.trainerSupport.score>0&&p.matchup.trainerSupport.score<=12);
+ assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);
+ assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
+});
