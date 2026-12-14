@@ -28,3 +28,53 @@ test('candidate comparison uses the strategic assessment only for Classic Compet
  const candidate={ok:true,cards:['base1-47','base1-47','base1-91'],energyTypes:['Fighting'],archetypeKey:'diglett'};
  for(const style of ['competitive','random']){const result=await O.optimise({format:'classic',options:{style},maxCandidates:1,build:()=>candidate});assert.equal(!!result.assessment.strategic,style==='competitive');assert.equal(result.ranking,result.assessment.score);}
 });
+
+// 1214hh: compare real printed attacks, not rarity or speculative effects.
+const matchup=(ids,types)=>O.competitiveMatchupProfile(ids.map(C.cardById),types);
+const twice=ids=>[...ids,...ids];
+const oldFeraligatr=['sm35-18','sm35-19','sm35-20'];
+const newFeraligatr=['swsh8-55','swsh8-56','swsh8-57'];
+test('high-HP targets distinguish stronger ordinary attacks and setup burden',()=>{
+ const a=matchup(twice(oldFeraligatr),['Water']),b=matchup(twice(newFeraligatr),['Water']);
+ assert.equal(a.best.damage,130);assert.equal(a.best.setupTurns,4);assert.equal(a.best.knockouts.find(k=>k.hp===280).attackTurns,3);
+ assert.equal(b.best.damage,140);assert.equal(b.best.setupTurns,3);assert.equal(b.best.knockouts.find(k=>k.hp===280).attackTurns,2);assert.ok(b.score>a.score);
+ assert.ok(matchup(oldFeraligatr,['Water']).score<a.score);assert.equal(a.best.prizes,1);
+});
+test('incomplete evolution and off-type damage never become an available route',()=>{
+ assert.equal(matchup(['sm35-20'],['Water']).best,null);
+ assert.equal(matchup(['swsh8-157'],['Darkness']).best,null);
+ assert.equal(matchup(twice(oldFeraligatr),['Fire']).best,null);
+});
+test('Gengar VMAX lock and Mega Darkrai conditional damage remain conservative',()=>{
+ const g=matchup(twice(['swsh8-156','swsh8-157']),['Darkness']).best;
+ assert.equal(g.cardId,'swsh8-157');assert.equal(g.repeatTurns,2);assert.equal(g.knockouts.find(k=>k.hp===320).attackTurns,3);assert.equal(g.prizes,3);
+ const d=matchup(['me5-48','me5-48'],['Darkness']).best;
+ assert.equal(d.damage,110);assert.equal(d.attack,'Dusk Raid');assert.equal(d.knockouts.find(k=>k.hp===280).attackTurns,3);
+ assert.equal(matchup(['sm12-164'],['Psychic','Metal']).best,null);
+});
+test('full competitive comparison adds matchup evidence; themes, Random and Pocket are unchanged',()=>{
+ const cards=[...twice(oldFeraligatr),...Array(24).fill('base1-91')],candidate={cards,energyTypes:['Water']};
+ const x=O.evaluate(candidate,'any','classic','competitive'),r=O.evaluate(candidate,'any','classic','random');
+ assert.equal(x.score,r.score+x.strategic.score+x.matchup.score);assert.ok(x.matchup.score>0);assert.equal(r.matchup,undefined);
+ assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
+ assert.equal(O.evaluate(candidate,'any','pocket','competitive').matchup,undefined);
+});
+test('Classic competitive comparison always selects the best evaluated full plan across seeds',async()=>{
+ const filler=Array(24).fill('base1-91');
+ const a={ok:true,cards:[...twice(oldFeraligatr),...filler],energyTypes:['Water'],archetypeKey:'old'},b={ok:true,cards:[...twice(newFeraligatr),...filler],energyTypes:['Water'],archetypeKey:'new'};
+ const scores=[a,b].map(c=>O.evaluate(c,'any','classic','competitive').score);assert.notEqual(scores[0],scores[1]);
+ for(const seed of [1,2,3,4]){let i=0;const r=await O.optimise({format:'classic',options:{style:'competitive'},maxCandidates:2,seed,build:()=>[a,b][i++]});assert.equal(r.ranking,Math.max(...scores));assert.equal(r.rankedCandidates,2);}
+});
+test('real Water comparison keeps owned and set restrictions while ranking full legal decks',async()=>{
+ const D=require(A+'tcg-classic-decks'),sets=['base1','sm35','swsh8','me5'];
+ const rows=C.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false&&sets.includes(c.setId)).map(c=>({gameplayId:c.id,quantity:4}));
+ const candidates=[];const options={style:'competitive',types:['Water'],sets};
+ const result=await O.buildClassic({rows,options,seed:13,maxCandidates:4,fixedCandidates:true,build:(r,o)=>{
+  const x=B.buildDeck(r,o);assert.ok(x.ok,x.errors?.join('; '));assert.equal(x.cards.length,30);
+  assert.ok(D.validateDraft(x.cards,rows,{requireFull:true}).ok);assert.ok(C.validateDeck(x.cards).ok);
+  assert.ok(x.cards.every(id=>B.allowedInSetPool(C.cardById(id),sets)));assert.ok(x.energyTypes.includes('Water'));
+  assert.equal(D.analyzeDeck(x.cards,x.energyTypes).missingEnergyTypes.length,0);
+  candidates.push(O.evaluate(x,'any','classic','competitive').score);return x;
+ }});
+ assert.equal(candidates.length,4);assert.equal(result.ranking,Math.max(...candidates));assert.ok(result.assessment.matchup.best);
+});

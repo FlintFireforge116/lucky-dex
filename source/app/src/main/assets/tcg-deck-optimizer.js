@@ -47,7 +47,48 @@ function evaluate(candidate,theme='any',format='pocket',style,ruleset){
  // selection behaviour, and ordinary single-deck builds are untouched.
  const strategic=format==='classic'&&style==='competitive'&&classicBuilder?.competitivePlanProfile?classicBuilder.competitivePlanProfile(cards,candidate?.energyTypes||[]):null;
  const restricted=format==='classic'&&((ruleset?.maxTrainers??30)<=15||(ruleset?.minPokemon??0)>=16)?restrictedRoster(mons):null;
- return {score:Math.round(score)+(strategic?.score||0)+(restricted?.score||0),...(restricted?{restricted}:{}),themeScore,consistency,tempo,dead,orphan,plan,...(strategic?{strategic}: {})};
+ const matchup=format==='classic'&&style==='competitive'&&theme==='any'&&cards.length===30&&classicBuilder?.familyLine?competitiveMatchupProfile(cards,candidate?.energyTypes||[]):null;
+ return {score:Math.round(score)+(strategic?.score||0)+(restricted?.score||0)+(matchup?.score||0),...(restricted?{restricted}:{}),themeScore,consistency,tempo,dead,orphan,plan,...(strategic?{strategic}: {}),...(matchup?{matchup}:{})};
+}
+// Conservative, neutral-matchup evidence for complete Classic decks. No
+// assumption of Weakness, acceleration, conditional damage or live opponent
+// information. Unsupported effects are unscored, not treated as illegal.
+function competitiveMatchupProfile(cards,types){
+ const targets=[180,240,280,320],energy=new Set(types.map(t=>classicData.ENERGY_CODE[t]).filter(Boolean));
+ const mons=cards.filter(c=>c.kind==='pokemon'),unique=[...new Map(mons.map(c=>[c.id,c])).values()];
+ const counts=new Map();for(const c of mons)counts.set(c.id,(counts.get(c.id)||0)+1);
+ const independent=c=>{const m=synergy.metadata(c);return !c.pokemonVUnion&&!c.legendCall&&
+  !c.abilities?.some(a=>a.effect?.type==='attackRequirement')&&
+  !m.requiredPartnerNames.length&&!m.requiredTrainerNames.length&&!m.requiredTeams.length&&!m.requiresTools.length;};
+ const routes=[];
+ for(const c of unique){
+  if(!independent(c)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(c.stage))continue;
+  const line=classicBuilder.familyLine(c,mons);
+  if(!line.length||line[0].stage!=='Basic'||line.some(p=>!independent(p)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(p.stage)))continue;
+  const copies=Math.min(...line.map(p=>counts.get(p.id)||0));if(!copies)continue;
+  const prizes=Math.max(1,classicData.prizeValue(c));
+  for(const a of c.attacks||[]){
+   const e=a.effect||{},cost=String(a.cost||''),damage=Number(a.damage||0);
+   if(a.gxAttack||a.gx||a.vstarPower||a.implemented===false||/\bGX\b/i.test(a.name||'')||!Number.isFinite(damage)||damage<20||![...cost].every(k=>k==='C'||energy.has(k)))continue;
+   // Only explicitly recognized effects have predictable printed damage.
+   const lock=e.type==='lock'&&e.target==='self'&&e.action==='attack'&&e.duration==='nextOwnTurn';
+   const bonus=e.type==='bonusDamage'&&Number(e.amount)>=0;
+   const ordinary=!e.type||e.type==='noop'||e.type==='status'&&e.target==='opponentActive'||e.type==='discardEnergyCard'&&e.target==='opponentActive'||lock||bonus;
+   if(!ordinary||a.damageText&&!/^\d+$/.test(String(a.damageText))&&!(bonus&&/^\d+\+$/.test(String(a.damageText))))continue;
+   const setupTurns=Math.max(1,cost.length,line.length),repeatTurns=lock?2:1;
+   const knockouts=targets.map(hp=>({hp,attackTurns:1+(Math.ceil(hp/damage)-1)*repeatTurns}));
+   // Reward reaching real HP thresholds, not just the number of attacks.
+   // Prize exposure and slow setup temper large printed damage values.
+   const tempo=Math.min(1,2.5/setupTurns),reliability=copies>=2?1:.82;
+   const coverage=knockouts.reduce((n,k)=>n+(k.attackTurns===1?8:k.attackTurns===2?6:k.attackTurns===3?2:0),0);
+   const sustained=damage/repeatTurns;
+   const score=Math.round((coverage+Math.min(20,sustained/7)+Math.min(12,(Number(c.hp)||0)/prizes/12))*tempo*reliability);
+   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,copies,prizes,knockouts,score,root:line[0].name});
+  }
+ }
+ routes.sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
+ const best=routes[0]||null,reserve=best?routes.find(r=>r.root!==best.root&&r.score>=best.score*.65):null;
+ return {score:(best?.score||0)+(reserve?Math.min(8,Math.round(reserve.score/5)):0),best,reserve,targets,approximate:true};
 }
 // Count evolution depth by printed name, not artwork. Reward repeatable
 // complete lines and penalise thin, unrelated families only in heavy rosters.
@@ -210,7 +251,12 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  }
  if(testedProfiles.size>300)testedProfiles.delete(testedProfiles.keys().next().value);
  const best=ranked[0].ranking,near=ranked.filter(v=>v.ranking>=best-24);
- const selected=options.style==='competitive'&&options.ruleset&&(options.ruleset.maxTrainers??30)<=15?ranked[0]:near[(seed>>>0)%near.length];
+ // A competitive Classic comparison is a request for the strongest
+ // evaluated plan, not a random choice from a 24-point band. Exact ties
+ // keep seeded variety; Random and Pocket keep their historical selection.
+ const strict=format==='classic'&&options.style==='competitive'&&ranked.some(v=>v.assessment.matchup);
+ const tied=ranked.filter(v=>v.ranking===best);
+ const selected=options.style==='competitive'&&options.ruleset&&(options.ruleset.maxTrainers??30)<=15?ranked[0]:strict?tied[(seed>>>0)%tied.length]:near[(seed>>>0)%near.length];
  const budgetReached=Date.now()>=deadline;
  const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched series ${selected.playtest.wins}W/${selected.playtest.draws}D/${selected.playtest.losses}L`:` · ${completedMatches}/${totalMatches} completed matches; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
  return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,seriesStopReason,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
@@ -221,5 +267,5 @@ async function buildClassic({rows,options={},seed=options.randomSeed??1,compare=
  if(!compare)return build(rows,{...options,randomSeed:seed});
  return optimise({format:'classic',rows,options,seed,maxCandidates,simulate,fixedCandidates,isCancelled,onProgress,build});
 }
-return {evaluate,playtest,optimise,buildClassic,restrictedRoster};
+return {evaluate,playtest,optimise,buildClassic,restrictedRoster,competitiveMatchupProfile};
 });
