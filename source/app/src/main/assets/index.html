@@ -77,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>ik</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>il</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -94,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214ik</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214il</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -1073,7 +1073,7 @@
             <div class="trade-browser-line"><span class="trade-browser-label">SHOW</span><div class="trade-view-tabs" id="tradeViewTabs">
               <button class="active" data-trade-view="all">ALL <b id="tradeAllCount">—</b></button>
               <button data-trade-view="tradeable">CAN TRADE <b id="tradeReadyCount">—</b></button>
-              <button data-trade-view="spares">SPARES <b id="tradeSpareCount">—</b></button>
+              <button data-trade-view="spares">SAFE SPARES <b id="tradeSpareCount">—</b></button>
             </div></div>
             <div class="trade-browser-line compact"><span class="trade-browser-label">CARDS</span><div class="trade-source-tabs" id="tradeSourceTabs">
               <button class="active" data-trade-source="all">ALL</button><button data-trade-source="tcg">PHYSICAL</button><button data-trade-source="tcgp">POCKET</button>
@@ -1084,7 +1084,7 @@
           <div class="trade-offer-list" id="tradeOfferList"><div class="loading">Building trade board…</div></div>
         </div>
         <div id="dustExchangePanel" class="dust-exchange-panel" hidden>
-          <div class="panel dust-ticket-panel"><div><div class="eyebrow">CARD DUST</div><h3>Duplicate exchange</h3><p>Filter your binder, choose how many copies of each card to keep, then convert only the matching extras. Your final copy is always protected.</p></div><div class="dust-balance">✦ <b id="tradeDustCount">0</b> Dust</div><button class="secondary full" id="dustTicketExchangeBtn">100 Dust → 1 Ticket</button></div>
+          <div class="panel dust-ticket-panel"><div><div class="eyebrow">CARD DUST</div><h3>Duplicate exchange</h3><p>Filter your binder, choose how many copies of each card to keep, then convert only the matching extras. Your final copy and copies needed by saved Classic or Pocket decks are protected.</p></div><div class="dust-balance">✦ <b id="tradeDustCount">0</b> Dust</div><button class="secondary full" id="dustTicketExchangeBtn">100 Dust → 1 Ticket</button></div>
           <div class="dust-filter-grid" aria-label="Dust Exchange filters">
             <label class="trade-search-box dust-search"><span>⌕</span><input id="dustCardSearch" type="search" placeholder="Name or collector number" autocomplete="off" /></label>
             <label><span>SET</span><select id="dustSetFilter"><option value="">ALL SETS</option></select></label>
@@ -1094,7 +1094,7 @@
           </div>
           <div class="dust-bulk-panel">
             <label class="dust-keep-control"><span>KEEP COPIES</span><input id="dustKeepCopies" type="number" inputmode="numeric" min="1" max="99" value="3" aria-label="Copies of each matching card to keep"></label>
-            <div class="dust-bulk-copy"><b id="dustBulkSummary">No filtered extras to convert</b><span>Only cards matching the filters above are included.</span></div>
+            <div class="dust-bulk-copy"><b id="dustBulkSummary">No filtered extras to convert</b><span>Only matching safe extras are included. Saved decks can require a higher keep count.</span></div>
             <button class="primary" id="dustConvertFiltered" type="button" disabled>CONVERT FILTERED</button>
           </div>
           <div id="dustCardList" class="dust-card-list"><div class="loading">Loading spare cards…</div></div>

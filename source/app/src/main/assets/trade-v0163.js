@@ -412,7 +412,7 @@
     const query=String(controls.search??'').trim().toLowerCase();
     let rows=marketForModeSource(listings,mode,source);
     if(view==='tradeable')rows=rows.filter(row=>countOf(ownedEntry(row.request)?.card)>0);
-    else if(view==='spares')rows=rows.filter(row=>countOf(ownedEntry(row.request)?.card)>1);
+    else if(view==='spares')rows=rows.filter(row=>safeSpareForPull(sourceOf(row.request),ownedEntry(row.request)));
     if(query){
       rows=rows.filter(row=>[row.trainer,row.offer?.name,row.request?.name,row.offer?.setName,row.request?.setName,row.offer?.rarity,row.request?.rarity]
         .some(value=>String(value||'').toLowerCase().includes(query)));
@@ -598,8 +598,9 @@
     modal.querySelector('#tradeConfirmSend').innerHTML=tradeConfirmCard(row.request,'YOU SEND',sendCount);
     modal.querySelector('#tradeConfirmReceive').innerHTML=tradeConfirmCard(row.offer,'YOU RECEIVE',recvCount);
     const warning=modal.querySelector('#tradeConfirmWarning');
-    warning.className=`trade-confirm-warning ${sendCount===1?'last-copy':''}`;
-    warning.innerHTML=sendCount===1?`<b>LAST COPY</b><span>This is your only ${safe(row.request.name)}. The trade cannot be undone.</span>`:`<b>READY TO TRADE</b><span>You will have ${Math.max(0,sendCount-1)} cop${sendCount-1===1?'y':'ies'} of ${safe(row.request.name)} remaining.</span>`;
+    const deckRisk=sendCount>1&&!safeSpareForPull(sourceOf(row.request),{card:requested});
+    warning.className=`trade-confirm-warning ${sendCount===1||deckRisk?'last-copy':''}`;
+    warning.innerHTML=deckRisk?`<b>SAVED DECK WARNING</b><span>This copy may be needed by a saved deck. Trading it could make that deck unusable.</span>`:sendCount===1?`<b>LAST COPY</b><span>This is your only ${safe(row.request.name)}. The trade cannot be undone.</span>`:`<b>READY TO TRADE</b><span>You will have ${Math.max(0,sendCount-1)} cop${sendCount-1===1?'y':'ies'} of ${safe(row.request.name)} remaining.</span>`;
     modal.hidden=false;requestAnimationFrame(()=>modal.classList.add('show'));
     return new Promise(resolve=>{
       let finished=false;
@@ -785,7 +786,7 @@
     return {
       all:rows.length,
       ready:rows.filter(row=>countOf(ownedEntry(row.request)?.card)>0).length,
-      spares:rows.filter(row=>countOf(ownedEntry(row.request)?.card)>1).length
+      spares:rows.filter(row=>safeSpareForPull(sourceOf(row.request),ownedEntry(row.request))).length
     };
   }
 
@@ -810,7 +811,7 @@
       const acrossNeedsMore=tradeMode!=='same'&&discoveredSets(tradeSource).length<2;
       const headline=any?'No matching trades':acrossNeedsMore?'Across Sets needs another set':hasSets?'No live listings loaded':'No trades available yet';
       const detail=any
-        ?(tradeView==='spares'?'No live listing currently asks for a card you own twice.':tradeView==='tradeable'?'None of the live requests match a card in your binder.':'Try another card, trainer, rarity or set name.')
+        ?(tradeView==='spares'?'No live listing currently asks for a spare that is safe for your saved decks.':tradeView==='tradeable'?'None of the live requests match a card in your binder.':'Try another card, trainer, rarity or set name.')
         :acrossNeedsMore?'Open a booster from a second set to unlock genuine cross-set listings. Same Set trades are still available.':hasSets?'Your discovered sets are known, but this market did not load any listings. Re-open Trade to retry the discovered-set catalogue.':'Open a booster pack first. Only cards from sets you have discovered can enter the market.';
       list.innerHTML=`<div class="trade-empty"><b>${headline}</b><span>${detail}</span></div>`;
       return;

@@ -14,7 +14,7 @@ assert.match(html,/id="dustExchangePanel"/,'Trade page needs a manual dust excha
 assert.match(app,/function convertCardSpareToDust\(/,'Manual dust conversion function must exist');
 assert.match(app,/function convertAllCardSparesToDust\(/,'Convert-all-spares action must exist');
 assert.doesNotMatch(app,/if\(existing\)state\.profile\.dust\+=dustForTier/,'Pack duplicates must no longer auto-convert to Dust');
-assert.match(app,/Math\.max\(0,Number\(card\?\.count\|\|0\)-1\)/,'Dust conversion must preserve the final copy');
+assert.match(app,/spareCount\(card,1,\{reserveFor:dustDeckReserveV1214il/,'Dust conversion uses the final-copy and saved-deck reserve');
 assert.match(html,/id="dustTicketExchangeBtn"[^>]*>100 Dust → 1 Ticket/,'Dust-to-ticket exchange must live in Dust Exchange');
 assert.doesNotMatch(html,/id="dustExchangeBtn"/,'Old Packs-screen dust exchange control must be removed');
 

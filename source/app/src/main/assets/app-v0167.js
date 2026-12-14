@@ -737,7 +737,15 @@ function commitPreparedPack(){
 
 function exchangeDust(){if(state.profile.dust<100){showToast('You need 100 Card Dust.');return;}state.profile.dust-=100;state.profile.tickets++;save();showToast('100 Card Dust → 1 Pack Ticket');}
 
-function cardSpareCount(card){return Math.max(0,Number(card?.count||0)-1);}
+function dustDeckReserveV1214il(card){
+  const source=card?.source||(/^[AB]\d/i.test(String(card?.setId||card?.set?.id||''))?'tcgp':'tcg');
+  const core=window.LuckyDexDustExchangeCore;
+  if(!core||!['tcg','tcgp'].includes(source))return Infinity;
+  const data=source==='tcg'?window.LuckyDexClassicTCGBattleData:window.LuckyDexTCGPBattleData;
+  const decks=(source==='tcg'?state.tcgClassicBattle:state.tcgpBattle)?.decks;
+  return core.deckReserve(card,decks,rows=>data?.projectOwnedCards?.(rows));
+}
+function cardSpareCount(card){return window.LuckyDexDustExchangeCore?.spareCount(card,1,{reserveFor:dustDeckReserveV1214il,isProtected:dustCardProtected})??0;}
 function dustCardProtected(card){return !!(card?._achievementReward||window.LuckyDexCardAcquisition?.achievementEligible?.(card));}
 function dustValueForCard(card){
   if(dustCardProtected(card))return 0;
@@ -745,7 +753,7 @@ function dustValueForCard(card){
   if(isPromo){const shared=window.LuckyDexCardAcquisition?.promoDustSalvageValue?.(card);if(Number.isFinite(Number(shared)))return Number(shared);}
   return dustForTier(rarityTier(card||{}));
 }
-function dustExchangeHooks(){return {setFor:card=>cardSetName(card),rarityFor:card=>cardDisplayRarityV03515(card)||card?.rarity||'Unknown',valueFor:dustValueForCard,isProtected:dustCardProtected};}
+function dustExchangeHooks(){return {setFor:card=>cardSetName(card),rarityFor:card=>cardDisplayRarityV03515(card)||card?.rarity||'Unknown',valueFor:dustValueForCard,isProtected:dustCardProtected,reserveFor:dustDeckReserveV1214il};}
 function dustFilterState(){return {query:String(document.getElementById('dustCardSearch')?.value||'').trim(),set:String(document.getElementById('dustSetFilter')?.value||''),rarities:[...document.querySelectorAll('#dustRarityFilter input[type=\"checkbox\"]:checked')].map(input=>String(input.value||'')).filter(Boolean),dustValue:String(document.getElementById('dustValueFilter')?.value||'')};}
 function dustKeepCopiesValue(){const core=window.LuckyDexDustExchangeCore,input=document.getElementById('dustKeepCopies'),stored=state.ui?.dustExchange?.keepCopies??3;return core?.normalizeKeepCopies(input?.value??stored)??Math.max(1,Math.min(99,Math.round(Number(input?.value??stored)||3)));}
 function dustFilterOption(select,values,allLabel,format=v=>v){
@@ -773,7 +781,7 @@ function buildDustBulkSnapshot(){
 }
 function renderDustBulkSummary(snapshot=buildDustBulkSnapshot()){
   const summary=document.getElementById('dustBulkSummary'),button=document.getElementById('dustConvertFiltered');
-  if(summary)summary.textContent=snapshot.copies?`${fmt(snapshot.cardTypes)} card type${snapshot.cardTypes===1?'':'s'} · ${fmt(snapshot.copies)} cop${snapshot.copies===1?'y':'ies'} · +${fmt(snapshot.dust)} Dust`:`No filtered extras above Keep ${snapshot.keepCopies}`;
+  if(summary)summary.textContent=snapshot.copies?`${fmt(snapshot.cardTypes)} card type${snapshot.cardTypes===1?'':'s'} · ${fmt(snapshot.copies)} cop${snapshot.copies===1?'y':'ies'} · +${fmt(snapshot.dust)} Dust`:`No safe filtered extras above Keep ${snapshot.keepCopies}`;
   if(button){button.disabled=!snapshot.copies;button.textContent=snapshot.copies?`CONVERT FILTERED · +${fmt(snapshot.dust)} DUST`:'CONVERT FILTERED';}
   return snapshot;
 }
@@ -791,8 +799,8 @@ function renderDustExchange(){
   const filters=dustFilterState(),hooks=dustExchangeHooks();
   const rows=eligible.filter(card=>!core||core.matches(card,filters,hooks)).sort((a,b)=>dustValueForCard(b)-dustValueForCard(a)||rarityTier(b)-rarityTier(a)||String(a.name||'').localeCompare(String(b.name||'')));
   const filtered=!!(filters.query||filters.set||filters.dustValue||filters.rarities?.length);
-  if(!rows.length){list.innerHTML=`<div class="trade-empty"><b>${filtered?'No cards match these filters':'No spare cards yet'}</b><span>${filtered?'Clear or change a filter.':'Duplicates stay in your binder until you choose to convert them here.'}</span></div>`;renderDustBulkSummary();return;}
-  list.innerHTML=rows.map(card=>{const spares=cardSpareCount(card),value=dustValueForCard(card),base=card.image||'';return `<article class="dust-card-row" data-dust-card="${escapeHtml(card.id)}" data-dust-spares="${spares}" data-dust-value="${value}"><div class="dust-card-thumb">${base?`<img src="${escapeHtml(cardImage(base,'low'))}" alt="${escapeHtml(card.name)}" onerror="this.parentElement.classList.add('broken');this.remove()">`:''}</div><div class="dust-card-copy"><b>${escapeHtml(card.name||'Card')}</b><span>${escapeHtml(card.setName||'Unknown set')}${cardDisplayRarityV03515(card)?` · ${escapeHtml(cardDisplayRarityV03515(card))}`:''}</span><em>Owned ×${Number(card.count||0)} · ${spares} spare${spares===1?'':'s'} · ✦ ${value} each</em></div><div class="dust-card-actions"><div class="dust-qty-control"><button class="secondary" type="button" data-dust-adjust="-1" aria-label="Remove one card">−</button><input data-dust-qty="${escapeHtml(card.id)}" type="number" inputmode="numeric" min="1" max="${spares}" value="1" aria-label="Copies to convert"><button class="secondary" type="button" data-dust-adjust="1" aria-label="Add one card">+</button><button class="secondary dust-max" type="button" data-dust-max="${escapeHtml(card.id)}">MAX</button></div><button class="primary dust-convert" type="button" data-dust-convert="${escapeHtml(card.id)}">CONVERT 1 · +${fmt(value)} DUST</button></div></article>`;}).join('');
+  if(!rows.length){list.innerHTML=`<div class="trade-empty"><b>${filtered?'No cards match these filters':'No spare cards yet'}</b><span>${filtered?'Clear or change a filter.':'Your final copy and saved-deck copies are protected. Only safe extras can be converted.'}</span></div>`;renderDustBulkSummary();return;}
+  list.innerHTML=rows.map(card=>{const spares=cardSpareCount(card),value=dustValueForCard(card),base=card.image||'',reserved=dustDeckReserveV1214il(card);return `<article class="dust-card-row" data-dust-card="${escapeHtml(card.id)}" data-dust-spares="${spares}" data-dust-value="${value}"><div class="dust-card-thumb">${base?`<img src="${escapeHtml(cardImage(base,'low'))}" alt="${escapeHtml(card.name)}" onerror="this.parentElement.classList.add('broken');this.remove()">`:''}</div><div class="dust-card-copy"><b>${escapeHtml(card.name||'Card')}</b><span>${escapeHtml(card.setName||'Unknown set')}${cardDisplayRarityV03515(card)?` · ${escapeHtml(cardDisplayRarityV03515(card))}`:''}</span><em>Owned ×${Number(card.count||0)} · ${spares} safe spare${spares===1?'':'s'} · ${reserved>1?`Keep ${reserved} for decks · `:''}✦ ${value} each</em></div><div class="dust-card-actions"><div class="dust-qty-control"><button class="secondary" type="button" data-dust-adjust="-1" aria-label="Remove one card">−</button><input data-dust-qty="${escapeHtml(card.id)}" type="number" inputmode="numeric" min="1" max="${spares}" value="1" aria-label="Copies to convert"><button class="secondary" type="button" data-dust-adjust="1" aria-label="Add one card">+</button><button class="secondary dust-max" type="button" data-dust-max="${escapeHtml(card.id)}">MAX</button></div><button class="primary dust-convert" type="button" data-dust-convert="${escapeHtml(card.id)}">CONVERT 1 · +${fmt(value)} DUST</button></div></article>`;}).join('');
   list.querySelectorAll('[data-dust-card]').forEach(row=>{
     const input=row.querySelector('[data-dust-qty]'),convert=row.querySelector('[data-dust-convert]'),spares=Math.max(1,Number(row.dataset.dustSpares)||1),value=Math.max(0,Number(row.dataset.dustValue)||0),cardId=row.dataset.dustCard;
     const update=()=>{let qty=Math.round(Number(input?.value)||1);qty=Math.max(1,Math.min(spares,qty));if(input)input.value=String(qty);if(convert)convert.textContent=`CONVERT ${qty} · +${fmt(qty*value)} DUST`;return qty;};
@@ -805,18 +813,20 @@ function renderDustExchange(){
   renderDustBulkSummary();
 }
 function convertCardSpareToDust(cardId,amount=1){
-  const card=state.cards?.[cardId],spares=Math.max(0,Number(card?.count||0)-1);if(!card||spares<1){showToast('No spare copy available.');return 0;}
-  if(dustCardProtected(card)){showToast('Achievement Reward cards cannot be converted to Dust.');return 0;}
-  const qty=Math.max(1,Math.min(spares,Number(amount)||1)),gain=qty*dustValueForCard(card);card.count-=qty;state.profile.dust+=gain;save();renderDustExchange();showToast(`${card.name}: +${fmt(gain)} Card Dust`);return gain;
+  const card=state.cards?.[cardId],spares=cardSpareCount(card);if(!card||spares<1){showToast('No safe spare copy available.');return 0;}
+  const qty=Math.max(1,Math.min(spares,Math.trunc(Number(amount)||1))),gain=qty*dustValueForCard(card);if(!Number.isSafeInteger(gain)||gain<=0)return 0;
+  const before=card.count,oldDust=state.profile.dust;card.count-=qty;state.profile.dust+=gain;
+  if(save()===false){card.count=before;state.profile.dust=oldDust;renderDustExchange();showToast('Conversion was not saved. Your cards are unchanged.');return 0;}
+  renderDustExchange();showToast(`${card.name}: +${fmt(gain)} Card Dust`);return gain;
 }
-function convertAllCardSparesToDust(cardId){const card=state.cards?.[cardId];return convertCardSpareToDust(cardId,Math.max(0,Number(card?.count||0)-1));}
+function convertAllCardSparesToDust(cardId){const card=state.cards?.[cardId];return convertCardSpareToDust(cardId,cardSpareCount(card));}
 let pendingDustBulkSnapshot=null;
 function closeDustBulkDialog(){pendingDustBulkSnapshot=null;const dialog=document.getElementById('dustBulkDialog');if(dialog?.open)dialog.close();}
 function confirmDustBulkSnapshot(snapshot=buildDustBulkSnapshot()){
   if(!snapshot?.copies){showToast(`No filtered cards above Keep ${snapshot?.keepCopies||dustKeepCopiesValue()}.`);return false;}
   pendingDustBulkSnapshot=JSON.parse(JSON.stringify(snapshot));
   const dialog=document.getElementById('dustBulkDialog'),summary=document.getElementById('dustBulkConfirmSummary'),list=document.getElementById('dustBulkConfirmList'),confirm=document.getElementById('dustBulkConfirmBtn');
-  if(summary)summary.textContent=`Keep ${snapshot.keepCopies} of each matching card · convert ${fmt(snapshot.copies)} copies from ${fmt(snapshot.cardTypes)} card type${snapshot.cardTypes===1?'':'s'} · gain ${fmt(snapshot.dust)} Dust.`;
+  if(summary)summary.textContent=`Keep at least ${snapshot.keepCopies} of each matching card (more if needed by decks) · convert ${fmt(snapshot.copies)} copies from ${fmt(snapshot.cardTypes)} card type${snapshot.cardTypes===1?'':'s'} · gain ${fmt(snapshot.dust)} Dust.`;
   if(list)list.innerHTML=snapshot.rows.map(row=>`<div><span><b>${escapeHtml(row.name)}</b><small>Owned ×${fmt(row.owned)} → keep ×${fmt(row.keep)}</small></span><strong>×${fmt(row.qty)} · +${fmt(row.gain)} ✦</strong></div>`).join('');
   if(confirm)confirm.textContent=`CONVERT ${fmt(snapshot.copies)} · +${fmt(snapshot.dust)} DUST`;
   if(dialog){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
@@ -826,7 +836,9 @@ function convertFilteredCardsToDust(snapshot=pendingDustBulkSnapshot){
   const core=window.LuckyDexDustExchangeCore;if(!snapshot||!core)return 0;
   const result=window.LuckyDexDustExchangeCore.applyBatch(state.cards,snapshot,dustExchangeHooks());
   if(!result.ok){closeDustBulkDialog();renderDustExchange();showToast('Your collection changed. Review the filtered conversion again.');return 0;}
-  state.profile.dust+=result.dust;save();closeDustBulkDialog();renderDustExchange();showToast(`${fmt(result.copies)} cards converted · +${fmt(result.dust)} Card Dust`,2600);return result.dust;
+  const oldDust=state.profile.dust;state.profile.dust+=result.dust;
+  if(save()===false){for(const row of snapshot.rows)state.cards[row.id].count=row.owned;state.profile.dust=oldDust;closeDustBulkDialog();renderDustExchange();showToast('Conversion was not saved. Your cards are unchanged.');return 0;}
+  closeDustBulkDialog();renderDustExchange();showToast(`${fmt(result.copies)} cards converted · +${fmt(result.dust)} Card Dust`,2600);return result.dust;
 }
 window.resetDustExchangeFilters=resetDustExchangeFilters;
 window.renderDustExchange=renderDustExchange;window.LuckyDexDustExchange={convertOne:convertCardSpareToDust,convertAll:convertAllCardSparesToDust,convertFiltered:convertFilteredCardsToDust,buildFiltered:buildDustBulkSnapshot,valueFor:dustValueForCard,spares:cardSpareCount};
@@ -2065,7 +2077,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='ik';
+window.__LUCKYDEX_PATCH='il';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });
