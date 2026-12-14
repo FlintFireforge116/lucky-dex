@@ -9,6 +9,18 @@ const B=require(A+'/tcg-classic-deck-builder'),O=require(A+'/tcg-deck-optimizer'
 const audit=require('./audit-deck-battles.cjs');
 const DEFAULT_SETS=['base1','sm35','swsh8','me5','swsh1','swsh2','swsh7','sm9','sv2','sm2','bw4','bw7'];
 const DEFAULT_CASES=[['Water'],['Lightning'],['Fire'],['Darkness'],['Darkness','Fighting'],['Water','Lightning'],['Fire','Grass'],['Psychic','Metal']];
+// Holdout profile: new types, broader eras, and mixed-type controls. Keep the
+// pilot profile unchanged so historical reports remain reproducible.
+const EXTENDED_SETS=['base1','neo1','neo3','ex1','ex14','dp1','hgss1','bw4','bw7','xy10','sm2','sm9','sm12','swsh1','swsh7','swsh8','swsh12pt5','sv1','sv2','sv4','sv8','me1','me5','me6'];
+const EXTENDED_CASES=[['Grass'],['Psychic'],['Fighting'],['Metal'],['Dragon'],['Fairy'],['Colorless'],['Water'],['Lightning'],['Darkness','Fighting'],['Fire','Grass'],['Psychic','Metal']];
+function selectProfile(name='pilot',offset=0,limit){
+ const profiles={pilot:{sets:DEFAULT_SETS,cases:DEFAULT_CASES},extended:{sets:EXTENDED_SETS,cases:EXTENDED_CASES}};
+ if(!Object.hasOwn(profiles,name))throw Error('Invalid profile');
+ const {sets,cases}=profiles[name];
+ const count=limit??cases.length-offset;
+ if(!Number.isInteger(offset)||offset<0||offset>=cases.length||!Number.isInteger(count)||count<1||offset+count>cases.length)throw Error('Invalid case range');
+ return {sets:[...sets],cases:cases.slice(offset,offset+count).map(t=>[...t])};
+}
 const TIERS=['Beginner','Intermediate','Advanced','Expert'];
 const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 function snapshot(x,rows,types,sets){
@@ -54,5 +66,5 @@ async function run({baselineAssets,sets=DEFAULT_SETS,cases=DEFAULT_CASES,generat
  }
  return {schema:1,scope:'Matched head-to-head. Same current synchronous AI tier and core on both seats; not the live Expert worker search. Four seat/starting-side permutations per case/seed. Restricted owned card pool; 4 of each eligible print. Turn-limit and incomplete games are unresolved, not wins. Exact repeated decks retained as controls. Scores use the current heuristic for both decks. Original audit internal competitive/random labels represent revised/reference here.',settings:{sets,cases,generationSeeds,battleSeeds,difficulty,reference,maxActions},hashes:{revisedBuilder:digest(A+'/tcg-classic-deck-builder.js'),revisedOptimizer:digest(A+'/tcg-deck-optimizer.js'),referenceBuilder:digest((reference==='baseline'?oldPath:A)+'/tcg-classic-deck-builder.js'),referenceOptimizer:digest((reference==='baseline'?oldPath:A)+'/tcg-deck-optimizer.js'),engine:digest(A+'/tcgp-battle-core.js'),policy:digest(A+'/tcgp-battle-ai.js')},pairs,summary:summarize(games),games};
 }
-if(require.main===module){(async()=>{const args=process.argv.slice(2),allowed=['baseline-assets','reference','difficulty','generation-seeds','battle-seeds','case-limit','max-actions','out'];const opts={};for(const arg of args){const m=arg.match(/^--([^=]+)=(.+)$/);if(!m||!allowed.includes(m[1])||m[1] in opts)throw Error('Unknown or duplicate option: '+arg);opts[m[1]]=m[2];}const limit=Number(opts['case-limit']??DEFAULT_CASES.length);if(!Number.isInteger(limit)||limit<1||limit>DEFAULT_CASES.length)throw Error('Invalid case limit');const report=await run({baselineAssets:opts['baseline-assets'],reference:opts.reference,difficulty:opts.difficulty,cases:DEFAULT_CASES.slice(0,limit),generationSeeds:opts['generation-seeds']?.split(',').map(Number),battleSeeds:opts['battle-seeds']?.split(',').map(Number),maxActions:opts['max-actions']===undefined?undefined:Number(opts['max-actions']),progress:g=>console.error(g.id,g.status,outcome(g),g.actions,'actions',g.turnNumber,'turns')});const json=JSON.stringify(report,null,2)+'\n';if(opts.out)fs.writeFileSync(opts.out,json);else process.stdout.write(json);console.error(JSON.stringify(report.summary));if(!report.summary.complete)process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1;});}
-module.exports={run,summarize,outcome,snapshot};
+if(require.main===module){(async()=>{const args=process.argv.slice(2),allowed=['baseline-assets','reference','difficulty','generation-seeds','battle-seeds','profile','case-offset','case-limit','max-actions','out'];const opts={};for(const arg of args){const m=arg.match(/^--([^=]+)=(.+)$/);if(!m||!allowed.includes(m[1])||m[1] in opts)throw Error('Unknown or duplicate option: '+arg);opts[m[1]]=m[2];}const profile=selectProfile(opts.profile,Number(opts['case-offset']??0),opts['case-limit']===undefined?undefined:Number(opts['case-limit']));const report=await run({...profile,baselineAssets:opts['baseline-assets'],reference:opts.reference,difficulty:opts.difficulty,generationSeeds:opts['generation-seeds']?.split(',').map(Number),battleSeeds:opts['battle-seeds']?.split(',').map(Number),maxActions:opts['max-actions']===undefined?undefined:Number(opts['max-actions']),progress:g=>console.error(g.id,g.status,outcome(g),g.actions,'actions',g.turnNumber,'turns')});const json=JSON.stringify(report,null,2)+'\n';if(opts.out)fs.writeFileSync(opts.out,json);else process.stdout.write(json);console.error(JSON.stringify(report.summary));if(!report.summary.complete)process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1;});}
+module.exports={run,summarize,outcome,snapshot,selectProfile};
