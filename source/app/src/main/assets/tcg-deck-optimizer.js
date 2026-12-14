@@ -54,37 +54,14 @@ function evaluate(candidate,theme='any',format='pocket',style,ruleset){
 // assumption of Weakness, acceleration, conditional damage or live opponent
 // information. Unsupported effects are unscored, not treated as illegal.
 function competitiveMatchupProfile(cards,types){
- const targets=[180,240,280,320],energy=new Set(types.map(t=>classicData.ENERGY_CODE[t]).filter(Boolean));
+ const targets=[180,240,280,320];
  const mons=cards.filter(c=>c.kind==='pokemon'),unique=[...new Map(mons.map(c=>[c.id,c])).values()];
  const counts=new Map();for(const c of mons)counts.set(c.id,(counts.get(c.id)||0)+1);
- const independent=c=>{const m=synergy.metadata(c);return !c.pokemonVUnion&&!c.legendCall&&
-  !c.abilities?.some(a=>a.effect?.type==='attackRequirement')&&
-  !m.requiredPartnerNames.length&&!m.requiredTrainerNames.length&&!m.requiredTeams.length&&!m.requiresTools.length;};
  const routes=[];
  for(const c of unique){
-  if(!independent(c)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(c.stage))continue;
   const line=classicBuilder.familyLine(c,mons);
-  if(!line.length||line[0].stage!=='Basic'||line.some(p=>!independent(p)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(p.stage)))continue;
-  const copies=Math.min(...line.map(p=>counts.get(p.id)||0));if(!copies)continue;
-  const prizes=Math.max(1,classicData.prizeValue(c));
-  for(const a of c.attacks||[]){
-   const e=a.effect||{},cost=String(a.cost||''),damage=Number(a.damage||0);
-   if(a.gxAttack||a.gx||a.vstarPower||a.implemented===false||/\bGX\b/i.test(a.name||'')||!Number.isFinite(damage)||damage<20||![...cost].every(k=>k==='C'||energy.has(k)))continue;
-   // Only explicitly recognized effects have predictable printed damage.
-   const lock=e.type==='lock'&&e.target==='self'&&e.action==='attack'&&e.duration==='nextOwnTurn';
-   const bonus=e.type==='bonusDamage'&&Number(e.amount)>=0;
-   const ordinary=!e.type||e.type==='noop'||e.type==='status'&&e.target==='opponentActive'||e.type==='discardEnergyCard'&&e.target==='opponentActive'||lock||bonus;
-   if(!ordinary||a.damageText&&!/^\d+$/.test(String(a.damageText))&&!(bonus&&/^\d+\+$/.test(String(a.damageText))))continue;
-   const setupTurns=Math.max(1,cost.length,line.length),repeatTurns=lock?2:1;
-   const knockouts=targets.map(hp=>({hp,attackTurns:1+(Math.ceil(hp/damage)-1)*repeatTurns}));
-   // Reward reaching real HP thresholds, not just the number of attacks.
-   // Prize exposure and slow setup temper large printed damage values.
-   const tempo=Math.min(1,2.5/setupTurns),reliability=copies>=2?1:.82;
-   const coverage=knockouts.reduce((n,k)=>n+(k.attackTurns===1?8:k.attackTurns===2?6:k.attackTurns===3?2:0),0);
-   const sustained=damage/repeatTurns;
-   const score=Math.round((coverage+Math.min(20,sustained/7)+Math.min(12,(Number(c.hp)||0)/prizes/12))*tempo*reliability);
-   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,copies,prizes,knockouts,score,root:line[0].name});
-  }
+  const copies=line.length?Math.min(...line.map(p=>counts.get(p.id)||0)):0;
+  routes.push(...classicBuilder.competitiveAttackRoutes(c,line,types,copies));
  }
  routes.sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
  const best=routes[0]||null,reserve=best?routes.find(r=>r.root!==best.root&&r.score>=best.score*.65):null;
@@ -162,7 +139,10 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  for(let i=0;i<count;i++){
   if(isCancelled())return null;
   if(!fixedCandidates&&i>0&&Date.now()>=deadline)break;
-  const variant=await build(rows,{...options,randomSeed:(seed+Math.imul(i+(fixedCandidates?0:1),7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
+  // Reserve the final slot (when comparing four or more decks) for the
+  // original exploration policy, which can discover unmodelled strategies.
+  const rankedCore=format==='classic'&&options.style==='competitive'&&(!options.theme||options.theme==='any')&&(count<4||i<count-1);
+  const variant=await build(rows,{...options,...(format==='classic'?{_competitiveCoreRank:rankedCore}:{}),randomSeed:(seed+Math.imul(i+(fixedCandidates?0:1),7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
   if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style,options.ruleset)});}}
   onProgress({stage:'candidates',completed:i+1,total:count,valid:variants.length});
   await sleep();

@@ -382,6 +382,50 @@ function competitivePlanProfile(cards,types){
   prizeDurability:Math.round(prizeDurability/15),setup:Math.min(16,Math.round(setup.draw*2+setup.basic*2+setup.evolved))};
  return {score:Object.values(components).reduce((a,b)=>a+b,0),components,earlyAttackSlots:early.length,opening,setup,approximate:true};
 }
+// 1214hi: shared, conservative attack-route evidence. A prospective line
+// is scored with owned copies, a finished deck with its actual included copies.
+function competitiveRouteIndependent(c){const m=synergy.metadata(c);return !c.pokemonVUnion&&!c.legendCall&&
+  !c.abilities?.some(a=>a.effect?.type==='attackRequirement')&&
+  !m.requiredPartnerNames.length&&!m.requiredTrainerNames.length&&!m.requiredTeams.length&&!m.requiresTools.length;}
+function competitiveAttackRoutes(c,line,types,copies){
+ const targets=[180,240,280,320],energy=new Set(types.map(t=>classic.ENERGY_CODE[t]).filter(Boolean)),routes=[];
+ if(!copies||!competitiveRouteIndependent(c)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(c.stage)||!line.length||line.at(-1)?.id!==c.id||line[0].stage!=='Basic'||line.some(p=>!competitiveRouteIndependent(p)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(p.stage)))return routes;
+  const prizes=Math.max(1,classic.prizeValue(c));
+  for(const a of c.attacks||[]){
+   const e=a.effect||{},cost=String(a.cost||''),damage=Number(a.damage||0);
+   if(a.gxAttack||a.gx||a.vstarPower||a.implemented===false||/\bGX\b/i.test(a.name||'')||!Number.isFinite(damage)||damage<20||![...cost].every(k=>k==='C'||energy.has(k)))continue;
+   // Only explicitly recognized effects have predictable printed damage.
+   const lock=e.type==='lock'&&e.target==='self'&&e.action==='attack'&&e.duration==='nextOwnTurn';
+   const bonus=e.type==='bonusDamage'&&Number(e.amount)>=0;
+   const ordinary=!e.type||e.type==='noop'||e.type==='status'&&e.target==='opponentActive'||e.type==='discardEnergyCard'&&e.target==='opponentActive'||lock||bonus;
+   if(!ordinary||a.damageText&&!/^\d+$/.test(String(a.damageText))&&!(bonus&&/^\d+\+$/.test(String(a.damageText))))continue;
+   const setupTurns=Math.max(1,cost.length,line.length),repeatTurns=lock?2:1;
+   const knockouts=targets.map(hp=>({hp,attackTurns:1+(Math.ceil(hp/damage)-1)*repeatTurns}));
+   // Reward reaching real HP thresholds, not just the number of attacks.
+   // Prize exposure and slow setup temper large printed damage values.
+   const tempo=Math.min(1,2.5/setupTurns),reliability=copies>=2?1:.82;
+   const coverage=knockouts.reduce((n,k)=>n+(k.attackTurns===1?8:k.attackTurns===2?6:k.attackTurns===3?2:0),0);
+   const sustained=damage/repeatTurns;
+   const score=Math.round((coverage+Math.min(20,sustained/7)+Math.min(12,(Number(c.hp)||0)/prizes/12))*tempo*reliability);
+   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,copies,prizes,knockouts,score,root:line[0].name});
+  }
+ return routes;
+}
+// A ranked shortlist is used only for unconstrained automatic comparison
+// slots. Unknown effects do not become illegal; the exploration slot still
+// uses the established broad archetype lottery.
+function competitiveCoreShortlist(candidates,pool,owned,requestedEnergy,excluded,coreScore){
+ const usedFamilies=new Set(candidates.filter(c=>excluded.has(archetypeKey(c))).map(c=>archetypeName(c,pool)));
+ const ranked=[];
+ for(const c of candidates){
+  if(excluded.has(archetypeKey(c))||usedFamilies.has(archetypeName(c,pool)))continue;
+  const line=familyLine(c,pool),types=[...new Set([...requestedEnergy,...familyEssentialTypes(line)])];
+  const copies=Math.min(line.length>1?3:4,...line.map(p=>Math.min(owned.get(p.id)||0,p.prismStar||p.radiant||p.pokemonStar?1:4)));
+  const routes=competitiveAttackRoutes(c,line,types,copies).sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.attack.localeCompare(b.attack));
+  if(routes.length)ranked.push({card:c,route:routes[0],family:archetypeName(c,pool),legacy:coreScore(c)});
+ }
+ return ranked.sort((a,b)=>b.route.score-a.route.score||a.route.setupTurns-b.route.setupTurns||b.legacy-a.legacy||a.card.id.localeCompare(b.card.id));
+}
 function standaloneScore(card){
  if(card?.kind!=='pokemon'||card.stage!=='Basic')return -Infinity;
  const attacks=card.attacks||[];
@@ -993,6 +1037,7 @@ function buildDeck(rows,options={}){
      else if(!decks.analyzeDeck(result.cards,result.energyTypes).energyValid||decks.analyzeDeck(result.cards,result.energyTypes).missingEnergyTypes.length)result=fail('Cannot power all selected Pokémon with a legal Energy Zone.');
    }
    if(result?.ok){
+     if(attempt.competitiveCore&&attempt.competitiveCore.cardId===result.focusCardId&&result.cards.includes(attempt.competitiveCore.cardId))result.coreSelection=attempt.competitiveCore;
      if(failures.length)result.generationRecovery={attempts:i+1,failedCores:failures};
      if(!result.selectionReport)result.selectionReport=selectionReport(result,options);
      return result;
@@ -1214,7 +1259,12 @@ function buildDeckInternal(rows,options={},attempt={}){
  }else{
    let selectable=candidates.filter(c=>!excluded.has(archetypeKey(c)));
    if(!selectable.length)selectable=candidates;
-   if(style==='competitive'&&options.randomSeed!=null&&!focus){
+   const rankedCore=options._competitiveCoreRank===true&&style==='competitive'&&theme==='any'&&!focus&&!existing.length&&!basicOnly&&rarityFocus==='any'&&!options._compositionRules&&!options.opponentDeckDifficulty
+     ?competitiveCoreShortlist(candidates,evolutionPool,owned,requestedEnergy,excluded,coreScore)[0]:null;
+   if(rankedCore){
+     main=rankedCore.card;
+     attempt.competitiveCore={mode:'ranked',family:rankedCore.family,...rankedCore.route};
+   }else if(style==='competitive'&&options.randomSeed!=null&&!focus){
      // Weighted toward strong cores, while letting later-set archetypes with
      // lower printed HP/damage compete. Only the *UI* supplies this seed;
      // deterministic calls without one keep the strongest default.
@@ -3246,5 +3296,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

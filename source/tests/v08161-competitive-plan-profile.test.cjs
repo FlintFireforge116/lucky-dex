@@ -78,3 +78,37 @@ test('real Water comparison keeps owned and set restrictions while ranking full 
  }});
  assert.equal(candidates.length,4);assert.equal(result.ranking,Math.max(...candidates));assert.ok(result.assessment.matchup.best);
 });
+
+// 1214hi: choose evidence-backed starting cores before completing a deck.
+test('prospective shortlist respects owned copies, evolution roots and exclusions',()=>{
+ const cards=[...oldFeraligatr,...newFeraligatr,'me5-15','me5-16'].map(C.cardById).filter(Boolean),candidates=['sm35-20','swsh8-57','me5-16'].map(C.cardById),owned=new Map(cards.map(c=>[c.id,3]));
+ const ranked=excluded=>B.competitiveCoreShortlist(candidates,cards,owned,['Water'],new Set(excluded),()=>0);
+ const list=ranked([]);assert.ok(list.length>=2);assert.ok(list.find(x=>x.card.id==='swsh8-57').route.score>list.find(x=>x.card.id==='sm35-20').route.score);
+ assert.ok(ranked([B.archetypeKey(C.cardById('swsh8-57'))]).every(x=>x.family!=='Totodile'));
+ owned.set('swsh8-57',1);assert.equal(ranked([]).find(x=>x.card.id==='swsh8-57').route.copies,1);
+ owned.set('swsh8-57',0);assert.ok(!ranked([]).some(x=>x.card.id==='swsh8-57'));
+});
+test('ranked and completed core assessments use exactly the same attack route evidence',()=>{
+ const line=newFeraligatr.map(C.cardById),card=line.at(-1),routes=B.competitiveAttackRoutes(card,line,['Water'],2);
+ const finished=matchup(twice(newFeraligatr),['Water']).best;
+ assert.deepEqual(routes.find(r=>r.attack===finished.attack),finished);
+ assert.deepEqual(B.competitiveAttackRoutes(card,line,['Fire'],2),[]);
+ assert.deepEqual(B.competitiveAttackRoutes(card,line.slice(0,-1),['Water'],2),[]);
+});
+test('comparison budgets reserve an exploration slot and leave Random and themed modes unranked',async()=>{
+ const candidate={ok:true,cards:['base1-47','base1-47','base1-91'],energyTypes:['Fighting'],archetypeKey:'diglett'};
+ for(const [style,theme,expected] of [['competitive','any',[true,true,true,false]],['competitive','spread',[false,false,false,false]],['random','any',[false,false,false,false]]]){
+  const flags=[];await O.optimise({format:'classic',options:{style,theme},maxCandidates:4,fixedCandidates:true,build:(r,o)=>{flags.push(!!o._competitiveCoreRank);return candidate;}});assert.deepEqual(flags,expected);
+ }
+});
+test('real ranked comparison constructs distinct Water cores while preserving all restrictions',async()=>{
+ const D=require(A+'tcg-classic-decks'),sets=['base1','sm35','swsh8','me5'];
+ const rows=C.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false&&sets.includes(c.setId)).map(c=>({gameplayId:c.id,quantity:4}));
+ const variants=[];await O.buildClassic({rows,options:{style:'competitive',types:['Water'],sets,requireSelectedTypes:true},seed:13,maxCandidates:4,fixedCandidates:true,build:(r,o)=>{
+  const x=B.buildDeck(r,o);assert.ok(x.ok,x.errors?.join('; '));assert.ok(D.validateDraft(x.cards,rows,{requireFull:true}).ok);assert.ok(C.validateDeck(x.cards).ok);
+  assert.ok(x.cards.every(id=>B.allowedInSetPool(C.cardById(id),sets)));assert.ok(x.energyTypes.includes('Water'));assert.equal(D.analyzeDeck(x.cards,x.energyTypes).missingEnergyTypes.length,0);
+  variants.push(x);return x;
+ }});
+ assert.equal(variants.length,4);assert.ok(variants.slice(0,3).every(x=>x.coreSelection?.cardId===x.focusCardId&&x.coreSelection.score>0));
+ assert.equal(new Set(variants.slice(0,3).map(x=>x.coreSelection.family)).size,3);assert.equal(variants[3].coreSelection,undefined);
+});
