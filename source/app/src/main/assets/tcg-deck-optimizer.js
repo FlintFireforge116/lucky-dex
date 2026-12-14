@@ -68,7 +68,8 @@ function competitiveMatchupProfile(cards,types){
  routes.sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
  const best=routes[0]||null,resilience=classicBuilder.competitiveResilienceProfile(cards,best,routes),reserve=resilience.backup?.route||null;
  const trainerSupport=best&&cards.length===30?classicBuilder.competitiveTrainerPlan?.(cards,best,types):null;
- return {score:(best?.score||0)+resilience.score+(trainerSupport?.score||0),best,reserve,resilience,targets,...(trainerSupport?{trainerSupport}:{}),approximate:true};
+ const opening=best&&cards.length===30?classicBuilder.competitiveOpeningProfile?.(cards,best,types):null;
+ return {score:(best?.score||0)+resilience.score+(trainerSupport?.score||0)+(opening?.score||0),best,reserve,resilience,targets,...(opening?{opening}:{}),...(trainerSupport?{trainerSupport}:{}),approximate:true};
 }
 // Count evolution depth by printed name, not artwork. Reward repeatable
 // complete lines and penalise thin, unrelated families only in heavy rosters.

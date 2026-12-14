@@ -583,6 +583,107 @@ function competitiveAttackRoutes(c,line,types,copies,cards){
   }
  return routes;
 }
+// 1214hn: bounded opening consistency probe, NOT a battle or win-rate
+// estimate. Follow the ordinary Classic setup/turn rules and a single
+// featured evolution route. Unsupported effects are not executed.
+function competitiveOpeningProfile(cards,route,types,samples=48){
+ if(cards.length!==30||!route||!types?.length||cards.some(c=>!c?.id))return null;
+ const mons=cards.filter(c=>c.kind==='pokemon'),anchor=mons.find(c=>c.id===route.cardId);
+ if(!anchor)return null;
+ const line=familyLine(anchor,mons),attack=anchor.attacks?.find(a=>a.name===route.attack);
+ const groups=line.length===1&&openingBasic(anchor)&&competitiveRouteIndependent(anchor)?[mons.filter(c=>c.id===anchor.id)]:evolutionAccessGroups(line,cards);
+ if(!groups||!attack||groups.some(g=>!g.length))return null;
+ // Nonstandard opening-active exceptions are deliberately outside this probe.
+ if(cards.some(c=>c.legendCall||['sv4-175','xy11-96','swsh12pt5-44','me1-28','sm7-52','dp7-48'].includes(c.reprintOf||c.id)||c.effect?.openingOnly))return null;
+ const stageIds=groups.map(g=>new Set(g.map(c=>c.id))),stageOf=c=>stageIds.findIndex(g=>g.has(c.id));
+ const cost=String(attack.cost||''),symbols=types.map(t=>classic.ENERGY_CODE[t]);
+ if(!symbols.every(Boolean)||![...cost].every(k=>k==='C'||symbols.includes(k)))return null;
+ const basic=c=>c.kind==='pokemon'&&c.stage==='Basic'&&c.id!=='swsh4-66';
+ if(!cards.some(basic))return null;
+ const order=cards.slice().sort((a,b)=>a.id.localeCompare(b.id));
+ const safeFilter=f=>Object.keys(f||{}).every(k=>['kind','stage','evolved','name','subtype','notSubtype','hpAtMost','hasAbility','isEx','isExOrGX','pokemonGX','hasRuleBox','tag','notName','nameContains','notNameContains','sv2NotEx','historicalEX','modernEx','megaEvolutionEx'].includes(k));
+ const actions=new Map();
+ for(const c of order){
+  const e=c.effect;if(c.kind!=='trainer'||!['Item','Supporter'].includes(c.trainerType)||!e||e.condition||e.rule||e.side==='opponent')continue;
+  // A small whitelist of plain effects. In particular, random bench search
+  // is not silently upgraded into a choice, and discard-cost search is omitted.
+  if(e.type==='draw'&&Object.keys(e).every(k=>['type','side','amount'].includes(k))&&Number.isInteger(e.amount)&&e.amount>0)actions.set(c.id,{kind:'draw',amount:e.amount});
+  else if(e.type==='searchChosen'&&(!e.source||e.source==='deck')&&Number(e.amount)===1&&safeFilter(e.filter)&&Object.keys(e).every(k=>['type','source','side','amount','filter','optional'].includes(k)))actions.set(c.id,{kind:'search',filter:e.filter||{}});
+  else if(e.type==='benchFromDeck'&&Number(e.amount)===1&&safeFilter(e.filter)&&Object.keys(e).every(k=>['type','side','amount','filter','choose'].includes(k)))actions.set(c.id,{kind:'bench',filter:e.filter||{},choose:!!e.choose});
+  else if(e.type==='switch'&&e.side==='self'&&Object.keys(e).every(k=>['type','side'].includes(k)))actions.set(c.id,{kind:'switch'});
+ }
+ const randomFor=seed=>{let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
+ const shuffle=(list,rng)=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;};
+ const totals={root:0,stage3:0,stage4:0,powered3:0,powered4:0,active4:0,prizedLine:0};
+ samples=Math.max(1,Math.min(128,Math.floor(Number(samples)||48)));
+ for(let trial=0;trial<samples;trial++){
+  const rng=randomFor((0x6d2b79f5+Math.imul(trial+1,0x9e3779b9))>>>0),energyRng=randomFor((0x15ad73d3+Math.imul(trial+1,0x85ebca6b))>>>0);
+  const deck=shuffle(order.slice(),rng),hand=deck.splice(0,7);
+  if(!hand.some(basic)){const i=deck.findIndex(basic);[hand[0],deck[i]]=[deck[i],hand[0]];}
+  deck.splice(0,5); // Prize cards are inaccessible throughout the probe.
+  if(stageIds.some(g=>![...hand,...deck].some(c=>g.has(c.id))))totals.prizedLine++;
+  let stage=-1,placed=-1,onActive=false,bench=0,active=null,energy=[];
+  const take=i=>hand.splice(i,1)[0],draw=n=>{while(n-->0&&hand.length<8&&deck.length)hand.push(deck.shift());};
+  const rootIndex=hand.findIndex(c=>stageOf(c)===0);
+  if(rootIndex>=0){active=take(rootIndex);stage=0;placed=0;onActive=true;}else active=take(hand.findIndex(basic));
+  // Reserve a Bench slot for the primary route. No speculative discard or
+  // play of an unrelated evolution; other ordinary Basics can free hand space.
+  const fillBench=()=>{for(let i=hand.length-1;i>=0&&bench<2;i--)if(basic(hand[i])&&stageOf(hand[i])!==0){take(i);bench++;}};
+  fillBench();
+  const remaining=Object.fromEntries(symbols.map(s=>[s,Math.floor(240/symbols.length)]));for(let i=0;i<240%symbols.length;i++)remaining[symbols[i]]++;
+  const pay=()=>{const left=energy.slice();for(const k of cost)if(k!=='C'){const i=left.indexOf(k);if(i<0)return false;left.splice(i,1);}return left.length>=[...cost].filter(k=>k==='C').length;};
+  for(let turn=1;turn<=4;turn++){
+   draw(1);let supporter=false;
+   const develop=()=>{
+    if(stage<0&&bench<3){const i=hand.findIndex(c=>stageOf(c)===0);if(i>=0){take(i);stage=0;placed=turn;bench++;}}
+    if(stage>=0&&stage<line.length-1&&turn>1&&placed<turn){const i=hand.findIndex(c=>stageOf(c)===stage+1);if(i>=0){take(i);stage++;placed=turn;}}
+    fillBench();
+   };
+   develop();
+   // Search for the next missing stage, then draw. One Supporter per turn;
+   // no first-turn Supporter restriction in the current LuckyDex engine.
+   for(let step=0;step<12;step++){
+    let choice=null;
+    for(let i=0;i<hand.length;i++){
+     const c=hand[i],a=actions.get(c.id);if(!a||supporter&&c.trainerType==='Supporter')continue;
+     let priority=0,index=-1;
+     if(a.kind==='search'||a.kind==='bench'){
+      const desired=stageIds.findIndex((g,k)=>k>stage&&!hand.some(p=>g.has(p.id)));
+      if(desired<0||a.kind==='bench'&&(desired!==0||bench>=3))continue;
+      if(!groups[desired].some(p=>fx.matchesFilter(p,a.filter)))continue;
+      index=deck.findIndex(p=>stageOf(p)===desired&&fx.matchesFilter(p,a.filter));
+      priority=desired===0?5:4;
+     }else if(a.kind==='draw'&&deck.length&&hand.length<=8)priority=2;
+     else if(a.kind==='switch'&&stage>=0&&!onActive)priority=3;
+     if(priority&&(!choice||priority>choice.priority))choice={i,a,c,index,priority};
+    }
+    if(!choice)break;
+    const {i,a,c,index}=choice;take(i);if(c.trainerType==='Supporter')supporter=true;
+    if(a.kind==='draw')draw(a.amount);
+    else if(a.kind==='switch')onActive=true;
+    else if(a.kind==='search'){if(index>=0)hand.push(...deck.splice(index,1));shuffle(deck,rng);}
+    else if(a.kind==='bench'){
+     const valid=deck.map((p,i)=>({p,i})).filter(({p})=>basic(p)&&fx.matchesFilter(p,a.filter));
+     const hit=a.choose?index:valid[Math.floor(rng()*valid.length)]?.i;
+     if(Number.isInteger(hit)&&hit>=0){const [p]=deck.splice(hit,1);bench++;if(stageOf(p)===0){stage=0;placed=turn;}}shuffle(deck,rng);
+    }
+    develop();
+   }
+   // The Zone is drawn without replacement even if the energy is not used.
+   let pick=energyRng()*(241-turn),symbol=symbols.at(-1);for(const s of symbols){pick-=remaining[s];if(pick<0){symbol=s;break;}}remaining[symbol]--;
+   if(stage>=0)energy.push(symbol);
+   if(stage>=0&&!onActive&&Number(active?.retreat)===0)onActive=true;
+   if(turn===1&&stage>=0)totals.root++;
+   if(turn>=3){const complete=stage===line.length-1,powered=complete&&pay();if(complete)totals['stage'+turn]++;if(powered)totals['powered'+turn]++;if(turn===4&&powered&&onActive)totals.active4++;}
+  }
+ }
+ const rates=Object.fromEntries(Object.entries(totals).map(([k,n])=>[k,n/samples]));
+ // Deliberately small compared with the existing strategic/acceleration
+ // score. Prepared on Bench counts; unsupported special Energy and abilities
+ // are already assessed separately, not declared impossible here.
+ const score=Math.round(2*rates.root+2*rates.stage3+3*rates.powered4+rates.active4);
+ return {samples,turns:4,totals,rates,score,approximate:true,manualEnergyOnly:true};
+}
 // 1214hm: a backup must be able to attack, not merely occupy the Bench.
 // Prefer a separate, inexpensive route that does not consume the featured
 // family’s evolution pieces. Printed damage only; no assumed board state.
@@ -3532,5 +3633,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

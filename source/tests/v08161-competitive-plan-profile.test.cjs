@@ -258,3 +258,32 @@ test('recovery saturates and remains a competitive-only estimate in completed de
  assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);
  assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
 });
+
+// 1214hn: opening simulation is a bounded setup probe, not battle evidence.
+const openingProbe=(ids,energy=['Water'],samples=128,route={cardId:oldFeraligatr[2],attack:'Hydro Splash'})=>B.competitiveOpeningProfile([...ids,...Array(30-ids.length).fill('base1-94')].map(C.cardById),route,energy,samples);
+test('opening probe is deterministic, order independent and bounded',()=>{
+ const ids=twice(oldFeraligatr),p=openingProbe(ids),q=openingProbe([...ids].reverse());
+ assert.deepEqual(p,q);assert.equal(p.samples,128);assert.equal(p.turns,4);assert.ok(p.score>=0&&p.score<=8);
+ assert.equal(p.rates.powered3,0,'four printed energy cannot be attached in three ordinary turns');
+ assert.ok(p.rates.powered4<=p.rates.stage4);assert.ok(p.rates.active4<=p.rates.powered4);assert.ok(p.rates.prizedLine>0);
+ assert.equal(openingProbe(oldFeraligatr.slice(1)),null);assert.equal(openingProbe(ids,['Fire']),null);
+});
+test('more copies and compatible direct search improve opening access',()=>{
+ const one=openingProbe(oldFeraligatr),two=openingProbe(twice(oldFeraligatr)),three=openingProbe([...twice(oldFeraligatr),...oldFeraligatr]);
+ assert.ok(two.rates.stage3>one.rates.stage3&&three.rates.stage3>two.rates.stage3);
+ const search=openingProbe([...twice(oldFeraligatr),...Array(4).fill('swsh1-163')]);
+ assert.ok(search.rates.stage3>two.rates.stage3);
+ const draw=openingProbe([...twice(oldFeraligatr),...Array(4).fill('base1-91')]);assert.ok(draw.rates.stage4>two.rates.stage4);
+ const fake=openingProbe([...twice(oldFeraligatr),...Array(4).fill('base1-71')]);assert.ok(fake.approximate&&fake.manualEnergyOnly);
+});
+test('guaranteed Basic, inaccessible prizes and typed Energy supply affect the real setup route',()=>{
+ const route={cardId:'me5-48',attack:'Dusk Raid'},ids=Array(4).fill('me5-48');
+ const mono=openingProbe(ids,['Darkness'],128,route),dual=openingProbe(ids,['Darkness','Water'],128,route);
+ assert.equal(mono.rates.root,1);assert.equal(mono.rates.powered3,1);assert.ok(dual.rates.powered3<mono.rates.powered3);
+ const rare=openingProbe([...oldFeraligatr,'base1-47']);assert.ok(rare.rates.prizedLine>0);assert.ok(rare.rates.stage4<=1-rare.rates.prizedLine+1e-10);
+});
+test('opening evidence is only added to full ordinary Classic Competitive comparisons',()=>{
+ const candidate={cards:[...twice(oldFeraligatr),...Array(24).fill('base1-91')],energyTypes:['Water']};
+ const p=O.evaluate(candidate,'any','classic','competitive');assert.equal(p.matchup.opening.samples,48);assert.ok(p.matchup.opening.score<=8);
+ assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
+});
