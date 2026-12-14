@@ -128,5 +128,54 @@ function saveDraft(state,draft,rows){
 }
 function activeDeck(state,rows){const battle=ensureState(state),deck=battle.decks.find(item=>item?.id===battle.activeDeckId)||null;return deck&&readiness(deck,rows).ok?deck:null;}
 function recordResult(state,battle){const classicState=ensureState(state),stats=classicState.stats;stats.matches+=1;stats.totalTurns+=Math.max(0,Number(battle?.turnNumber||0));if(battle?.winner==='player'){stats.wins+=1;stats.bestWinTurns=stats.bestWinTurns==null?Number(battle?.turnNumber||0):Math.min(stats.bestWinTurns,Number(battle?.turnNumber||0));}else if(battle?.winner==='opponent')stats.losses+=1;else stats.draws+=1;return stats;}
-return {ENERGY_TYPES,dualArmorProfile,LOANER_DECK,ensureState,ownedRows,analyzeDeck,deckEnergyTypes,validateDraft,readiness,edit,saveDraft,activeDeck,recordResult};
+// 1214hx: optional, once-per-profile owned starter. These are real Base Set
+// prints, not loaners or a second inventory. Fill only missing copies, so a
+// partially collected starter never grants redundant copies of the same print.
+const STARTER_TRAINERS=Object.freeze([[91,4],[88,2],[95,2],[71,2],[94,2],[93,2]].map(Object.freeze));
+const STARTER_RECIPES=Object.freeze([
+ {id:'grass',name:'Forest Friends',energy:'Grass',description:'Bulbasaur, Ivysaur, Nidoran ♂ and Weedle',pokemon:[[44,3],[30,2],[55,4],[37,3],[69,4]]},
+ {id:'fire',name:'Flame Friends',energy:'Fire',description:'Charmander, Charmeleon, Magmar and Colorless support',pokemon:[[46,4],[24,3],[36,4],[61,3],[27,2]]},
+ {id:'water',name:'Wave Friends',energy:'Water',description:'Squirtle, Wartortle, Seel and Dewgong',pokemon:[[63,4],[42,3],[41,4],[25,3],[59,2]]}
+].map(r=>Object.freeze({...r,pokemon:Object.freeze(r.pokemon.map(Object.freeze))})));
+const STARTER_RARITIES=Object.freeze({30:'Uncommon',37:'Uncommon',24:'Uncommon',36:'Uncommon',42:'Uncommon',25:'Uncommon',27:'Uncommon',88:'Uncommon',71:'Rare'});
+const STARTER_CLAIM_KEY='classicStarterClaimV1';
+function starterOffer(state,rows){
+ if(!state||typeof state!=='object'||state.profile?.[STARTER_CLAIM_KEY])return false;
+ const saved=state.tcgClassicBattle?.decks;
+ return !Array.isArray(saved)||!saved.some(d=>readiness(d,rows??ownedRows(state.cards)).ok);
+}
+function starterRecipe(id){const r=STARTER_RECIPES.find(x=>x.id===id);if(!r)return null;return {...r,cards:[...r.pokemon,...STARTER_TRAINERS].flatMap(([n,count])=>Array(count).fill(`base1-${n}`))};}
+function claimStarter(state,id,persist){
+ const fail=error=>({ok:false,error}),recipe=starterRecipe(id);
+ if(!recipe||!state||typeof persist!=='function')return fail('Starter unavailable.');
+ const originalRows=ownedRows(state.cards);if(!starterOffer(state,originalRows))return fail('Starter already claimed or a battle-ready deck is available.');
+ const before={cards:state.cards,profile:state.profile,tcgClassicBattle:state.tcgClassicBattle};
+ const staged={...state,cards:{...(state.cards||{})},profile:{...(state.profile||{})},tcgClassicBattle:{...(state.tcgClassicBattle||{}),decks:[...(state.tcgClassicBattle?.decks||[])]}};
+ let added=0;
+ try{
+  const have=ownedMap(originalRows),byId=new Map(originalRows.map(r=>[r.gameplayId,r]));
+  for(const [cardId,needed] of countCards(recipe.cards)){
+   const shortage=Math.max(0,needed-(have.get(cardId)||0));if(!shortage)continue;
+   const card=classic.cardById(cardId);if(!card?.battleEnabled||!card.deckEligible)throw Error('Starter card unavailable: '+cardId);
+   // Match using the same ownership projection as the deck editor. Reuse a
+   // real existing print row (including library IDs) without changing its art.
+   const variant=byId.get(cardId)?.variants?.find(v=>v.row&&Number.isSafeInteger(Number(v.row.count??v.row.quantity??1))&&Number(v.row.count??v.row.quantity??1)>=0);
+   const key=variant?Object.keys(staged.cards).find(k=>staged.cards[k]===variant.row):null;
+   if(key!=null){const row=staged.cards[key];staged.cards[key]={...row,count:Number(row.count??row.quantity??1)+shortage};}
+   else{
+    if(Object.hasOwn(staged.cards,cardId))throw Error('Conflicting starter card identity: '+cardId);
+    staged.cards[cardId]={id:cardId,name:card.name,source:'tcg',setId:'base1',setName:'Base Set',setTotal:102,localId:String(card.number),setRelease:'1999-01-09',rarity:STARTER_RARITIES[card.number]||'Common',image:card.image,count:shortage,firstPulled:Date.now(),_starterReward:true};
+   }
+   added+=shortage;
+  }
+  const rows=ownedRows(staged.cards),draft={name:recipe.name,cards:recipe.cards,energyMode:'generated',energyTypes:[recipe.energy]};
+  const result=saveDraft(staged,draft,rows);if(!result.ok||!result.readiness?.ok)throw Error('Starter did not pass owned-deck validation.');
+  staged.profile[STARTER_CLAIM_KEY]={schema:1,choice:recipe.id,deckId:result.deck.id,claimedAt:Date.now()};
+  // Cards, deck and claim marker are committed in the same ordinary save.
+  Object.assign(state,{cards:staged.cards,profile:staged.profile,tcgClassicBattle:staged.tcgClassicBattle});
+  if(persist()!==true)throw Error('Starter could not be saved. Please try again.');
+  return {ok:true,deck:result.deck,added};
+ }catch(error){for(const [key,value] of Object.entries(before)){if(value===undefined)delete state[key];else state[key]=value;}return fail(error.message||'Starter unavailable.');}
+}
+return {ENERGY_TYPES,dualArmorProfile,LOANER_DECK,STARTER_RECIPES,STARTER_TRAINERS,STARTER_CLAIM_KEY,starterOffer,starterRecipe,claimStarter,ensureState,ownedRows,analyzeDeck,deckEnergyTypes,validateDraft,readiness,edit,saveDraft,activeDeck,recordResult};
 });

@@ -1175,3 +1175,14 @@ Continue HT without modifying live scoring, generation or gameplay. Separate fro
 ### 1214hw — Final host builder acceptance; device gate pending
 
 24/24 CPU rosters legal (vintage Grass, modern Psychic, configured full CPU catalogue Water; two fresh seeds 523/719, all four difficulties). All six Beginner samples Basic-only; no forbidden-tier cards in lower tiers. 24 mirrored same-Intermediate-tactics Beginner/Expert deck fixtures: Expert 19, Beginner 4, one unresolved vintage 100-turn cap (346 actions, no exception); do not count capped tiebreak as win. Eight full player comparisons, 32/32 legal candidates, no partial comparisons, host 2.663–4.921s; CPU max 8.277s. Random same-type named slot overlap 18.33% versus Competitive 68.33% across two pairs per style. Limited sample, not universal win rates or Android speed. Fix visible HW patch marker in both HTML locations and canonical JS, without numeric version bump. No live builder/scoring, CPU or engine changes. New acceptance runner, report and device checklist; 107/107 focused tests, 30 release parity contracts and copy-generator parity passed. Remote CI/install/actual UI performance not verified. See CLASSIC_BUILDER_ACCEPTANCE_1214hw. Stop speculative builder changes; device acceptance and targeted bug maintenance remain pending.
+
+
+## Gameplay loop and progression — approved 14 December 2026
+
+The user has agreed to freeze speculative Classic builder/CPU work at HW (device acceptance and targeted fixes remain open), and start the new gameplay loop roadmap. Dot's HG/HW phone-sized browser report is the motivating evidence: 51 copies after five packs, no usable Auto Build result; adding 2 Bill, 2 Professor Oak and 2 Switch enabled a legal Grass deck and an owned match. Pack prices remain unchanged; Adventure remains out of scope.
+
+1. **HX: optional owned Classic starter [host implementation; device acceptance pending].** One profile claim, Grass/Fire/Water choice, real Base Set cards, 16 Pokémon and 14 broadly reusable Trainers, one Energy type, fill only missing copies. Existing ready-deck profiles do not receive the offer; partial collections can claim; no reset, no coins/tickets/XP or pack statistics awarded; Test Lab unaffected. Existing starting coins, ticket and daily pack unchanged. Beach/SNAP themed starter and first Cup deferred (not needed for this initial foundation); Pocket onboarding is separate.
+2. Reward navigation and relevant pack/deck/trade shortcuts.
+3. Arcade economy audit (coins/minute, skill, variance; cards and boosters separately) before balancing slower modes.
+4. Arcade reward balancing while retaining jackpots.
+5. Trading and duplicates, 6. battle progression/Cups, 7. collection progression, 8. fresh and established save acceptance.

@@ -43,8 +43,9 @@ test('v0.69.67 release markers agree',()=>{
   const runtime=fs.readFileSync(path.join(root,'app/src/main/assets/app-v0167.js'),'utf8');
   const html=fs.readFileSync(path.join(root,'app/src/main/assets/index.html'),'utf8');
   assert.ok(Number((gradle.match(/versionCode (\d+)/)||[])[1])>=7047);
-  assert.match(gradle,/versionName '0\.69\.(?:6[7-9]|[7-9]\d+)'/);
-  assert.match(runtime,/window\.__LUCKYDEX_BUILD='0\.69\.(?:6[7-9]|[7-9]\d+)'/);
-  assert.match(html,/LUCKY DEX · v0\.69\.(?:6[7-9]|[7-9]\d+)/);
+  const version=gradle.match(/versionName '(0\.69\.(\d+))'/);
+  assert.ok(version&&Number(version[2])>=67,'Expected v0.69.67 or newer');
+  assert.ok(runtime.includes(`window.__LUCKYDEX_BUILD='${version[1]}'`));
+  assert.ok(html.includes(`LUCKY DEX · v${version[1]}`));
 });
 
