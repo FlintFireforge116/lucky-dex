@@ -55,7 +55,7 @@ test('new event-only achievements are recorded at authoritative outcome points',
   assert.match(voltorb,/voltorb:gift-cleared/);assert.match(voltorb,/voltorb:gift-lost/);
   assert.match(berry,/berry:golden-perfect/);
   assert.match(app,/pack:god-no-new/);
-  assert.match(app,/preparedPack\.committed=true;checkCardMilestones\(set\.id\);[\s\S]*?pack:god-no-new[\s\S]*?save\(\);updatePackButton\(\);return true;/);
+  assert.match(app,/preparedPack\.committed=true;checkCardMilestones\(set\.id\);[\s\S]*?pack:god-no-new[\s\S]*?const stored=save\(\);[\s\S]*?updatePackButton\(\);return true;/);
 });
 
 test('sleeve achievement claims refresh Profile/Customise after the unlock',()=>{

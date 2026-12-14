@@ -447,6 +447,7 @@
     const fixedRewardClaims=new Set();
     claimAchievement=async function(id){
       const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a)return;const p=achievementProgress(a);if(!p.complete||p.claimed||fixedRewardClaims.has(id))return;
+      if(typeof claimSpecialTicketAchievementV1214io==='function'&&claimSpecialTicketAchievementV1214io(id))return;
       if(a.reward?.fixedProduct){
         const grant=root.LuckyDexPackFlow?.grantFixedProductReward;if(typeof grant!=='function'){showToast('Half Deck reward is still loading. Try again in a moment.');return;}
         fixedRewardClaims.add(id);

@@ -860,11 +860,18 @@ async function grantFixedProductRewardV03515(code){
   return {...merged,code:definition.code,name:definition.name};
 }
 
-async function preparePack() {
+async function preparePack(ticketKind=null) {
   if(packRun?.building)return;
   const setId=document.getElementById('setSelect').value,source=document.getElementById('cardSource').value;if(!setId)return;
-  const entitlement=packEntitlement();if(entitlement.mode==='coins'&&state.profile.coins<entitlement.cost){showToast('Not enough Lucky Coins.');return;}
   const initialSet=setCache[source]?.find(s=>s.id===setId)||cachedSetV13(setId,source);
+  const special=window.LuckyDexSpecialPackTickets,kind=typeof ticketKind==='string'&&special?.types[ticketKind]?ticketKind:null;
+  if(typeof ticketKind==='string'&&!kind){showToast('Unknown special ticket.');return;}
+  const entitlement=kind?special.entitlement(state.profile,kind,initialSet,source,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition):packEntitlement();
+  if(!entitlement){showToast('No special ticket available for this booster.');return;}
+  if(entitlement.mode==='coins'&&state.profile.coins<entitlement.cost){showToast('Not enough Lucky Coins.');return;}
+  // Partial cached pools can omit the best rarities. Require the exact catalogue for special tickets.
+  if(kind&&!isOnlineV13()&&!(source==='tcg'&&initialSet?._libraryKey&&window.LuckyDexCardArt?.isInstalled?.(initialSet._libraryKey))){showToast('Special tickets need the complete set catalogue. Go online or choose an installed set.');return;}
+  const eventFlags=(set,library=false)=>{if(kind){if(!special.eligible(set,source,kind,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition))throw Error('Special ticket is not supported by this set');return special.flags(kind,set,()=>window.LuckyDexGodPack.shouldRoll(),()=>Math.random());}const godPack=!(library&&set?._lentalSet)&&window.LuckyDexGodPack.shouldRoll()===true;return {godPack,luckyPack:!(library&&set?._lentalSet)&&!godPack&&Math.random()<1/500};};
   // Re-check at the purchase boundary as well as while populating the selector.
   // A stale option/cache entry must never bypass the booster-only product gate.
   // Reject it before starting a run so the building guard cannot be left latched.
@@ -885,10 +892,10 @@ async function preparePack() {
       if(!validPackRun(run))return;
       const fixedBuilt=await fixedProductCardsV03514(set,run.abort.signal);
       if(fixedBuilt){
+        if(kind)throw Error('Fixed products cannot use special tickets');
         set=fixedBuilt.set;cards=fixedBuilt.cards;
       }else{
-        godPack=!set._lentalSet&&window.LuckyDexGodPack.shouldRoll()===true;
-        luckyPack=!set._lentalSet&&!godPack&&Math.random()<1/500;
+        ({godPack,luckyPack}=eventFlags(set,true));
         cards=await buildBalancedPackWithRetry(set,source,luckyPack,run.abort.signal,godPack);
       }
       const catalogueOnly={...set,cards:[]};cacheSetV13(catalogueOnly,source);
@@ -902,18 +909,19 @@ async function preparePack() {
           catch(err){
             // If the dedicated Pocket feed is temporarily unreachable, use any
             // previously cached full Pocket set before giving up.
-            const cached=cachedSetV13(setId,source);if(cached?.cards?.length)set=cached;else throw err;
+            if(kind)throw err;const cached=cachedSetV13(setId,source);if(cached?.cards?.length)set=cached;else throw err;
           }
         }
       }else if(!set?.cards?.length)set=await packFetch(API.tcgSet(setId),run.abort.signal,5000);
       if(!validPackRun(run))return;
-      godPack=window.LuckyDexGodPack.shouldRoll()===true;luckyPack=!godPack&&Math.random()<1/500;
+      ({godPack,luckyPack}=eventFlags(set));
       cacheSetV13(set,source);cards=await buildBalancedPackWithRetry(set,source,luckyPack,run.abort.signal,godPack);
       if(!validPackRun(run))return;
       cacheCardsV13(cards,set,source);
     }
     if(!validPackRun(run))return;
     preparedPack={set,source,cards,luckyPack,godPack,revealed:new Set(),committed:false,entitlement,currentIndex:0};
+    if(kind&&!special.matches(preparedPack,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition)){preparedPack=null;throw Error('Special ticket pack could not be constructed');}
     // Artwork must never block pack construction indefinitely. The first two
     // preloads get a small head start, but the sealed pack appears regardless.
     Promise.allSettled(cards.slice(0,2).map(c=>preloadPackCard(c,run)));
@@ -1079,7 +1087,7 @@ async function tearPack() {
   pack.tearing=true;const sealed=document.getElementById('sealedPack');if(sealed){sealed.disabled=true;sealed.classList.add('tearing');}
   vibrate([14,18,24]);
   if(!await packDelay(620,run.abort.signal)||!validPackRun(run)||preparedPack!==pack)return;
-  if(commitPreparedPack()===false){pack.tearing=false;if(sealed){sealed.disabled=false;sealed.classList.remove('tearing');}showToast('This sealed pack is no longer available.');return;}
+  if(commitPreparedPack()===false){pack.tearing=false;if(sealed){sealed.disabled=false;sealed.classList.remove('tearing');}showToast(window.LuckyDexSpecialPackTickets?.kindFor(pack.entitlement?.mode)?'Special ticket pack could not be saved or is no longer available. No ticket was spent.':'This sealed pack is no longer available.');return;}
   if(Number(pack.packCount||1)>1){await startPocketTenPackReveal(run,pack);return;}
   if(pack.godPack&&!(await playGodPackIntroV0291(run,pack)))return;
   if(pack.source==='tcgp'&&pack.luckyPack&&!pack.godPack&&!(await playRarePackIntroV04030(run,pack)))return;
@@ -1231,7 +1239,8 @@ function renderPackSummary() {
   packRun?.reveal?.destroy();if(packRun)packRun.reveal=null;
   const stage=document.getElementById('packStage'),pocketRare=pack.source==='tcgp'&&pack.luckyPack&&!pack.godPack;stage.dataset.packPhase='summary';stage.classList.toggle('god-pack-active',!!pack.godPack);stage.classList.toggle('rare-pack-active',pocketRare);stage.classList.remove('god-pack-omen');
   const fixedHalfDeck=pack.set?._fixedProductKind==='half-deck'||window.LuckyDexPackPolicy?.resolve?.(pack.set,pack.source)?.productKind==='half-deck';
-  const completeLabel=pack.godPack?'GOD PACK COMPLETE':pocketRare?'RARE PACK COMPLETE':fixedHalfDeck?'HALF DECK COMPLETE':'PACK COMPLETE',summaryClass=pack.godPack?'v13-summary god-pack-summary':pocketRare?'v13-summary rare-pack-summary':'v13-summary';let summaryCount=pack.godPack?`${pack.cards.length} hits`:fixedHalfDeck?'30-card Half Deck':`${pack.cards.length} cards`;if(pocketRare)summaryCount='UPLIFTED · GREAT HIT';const specialBadge=pack.godPack?'GOD PACK':pocketRare?'RARE PACK · UPLIFT':'';const badgeClass=pack.godPack?'god-pack-running-badge':'rare-pack-running-badge';
+  const physicalLuckyTicket=pack.source==='tcg'&&pack.luckyPack&&pack.entitlement?.mode==='rare-ticket';
+  const completeLabel=pack.godPack?'GOD PACK COMPLETE':pocketRare?'RARE PACK COMPLETE':physicalLuckyTicket?'LUCKY PACK COMPLETE':fixedHalfDeck?'HALF DECK COMPLETE':'PACK COMPLETE',summaryClass=pack.godPack?'v13-summary god-pack-summary':pocketRare?'v13-summary rare-pack-summary':'v13-summary';let summaryCount=pack.godPack?`${pack.cards.length} hits`:fixedHalfDeck?'30-card Half Deck':`${pack.cards.length} cards`;if(pocketRare)summaryCount='UPLIFTED · GREAT HIT';const specialBadge=pack.godPack?'GOD PACK':pocketRare?'RARE PACK · UPLIFT':physicalLuckyTicket?'LUCKY PACK · TICKET':'';const badgeClass=pack.godPack?'god-pack-running-badge':'rare-pack-running-badge';
   stage.innerHTML=`<button class="pack-exit" id="packExitBtn">${pack.rewardHooks?'‹ BACK':'‹ SHOP'}</button>${specialBadge?`<div class="${badgeClass}">${specialBadge}</div>`:''}<div class="${summaryClass}"><div class="screen-title"><div><div class="eyebrow">${completeLabel}</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${summaryCount}</span></div><div class="v13-summary-grid">${pack.cards.map(c=>`<button class="v13-summary-card level-${LuckyDexPack.profileFor(c).level}${c._wasNew?' is-new':''}" data-summary-card="${escapeHtml(c.id)}"><div class="card-art-wrap">${c._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(c._packArtwork||LuckyDexPack.placeholder(c.name))}" alt="${escapeHtml(c.name)}"></div><b>${escapeHtml(c.name)}</b><span>${escapeHtml(packSummaryLabelV03515(c,pack.set))}</span></button>`).join('')}</div>${packDeckMarkupV1214hz(pack)}${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">${pack.rewardHooks?'DONE':'BACK TO PACK SHOP'}</button></div>`;
   document.getElementById('packExitBtn').onclick=document.getElementById('shopAnotherPackBtn').onclick=()=>closePackOpening();
   wirePackDeckV1214hz(pack);

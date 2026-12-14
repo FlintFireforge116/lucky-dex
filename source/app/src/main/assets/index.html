@@ -77,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>in</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>io</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -94,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214in</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214io</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -1027,6 +1027,11 @@
               <button class="primary pack-open-main" id="openPackBtn">FREE DAILY PACK</button>
               <button class="secondary pack-open-ten" id="openTenPackBtn" type="button" hidden>OPEN 10 · 4,500 COINS</button>
             </div>
+            <div class="pack-open-actions special-pack-ticket-actions">
+              <button class="secondary" id="rarePackTicketBtn" type="button" disabled>USE RARE TICKET · 0 OWNED</button>
+              <button class="secondary" id="epicPackTicketBtn" type="button" disabled>USE EPIC TICKET · 0 OWNED</button>
+            </div>
+            <small id="specialPackTicketHint">Rare Ticket: Rare / Lucky Pack · Epic Ticket: God Pack. Earn them from achievements.</small>
           </div>
           <button class="promo-vault-entry" id="promoVaultBtn" type="button" hidden><span><small>PROMOS</small><b>Promo Vault</b><em id="promoVaultCount">Promo series sync with the physical catalogue</em></span><i>›</i></button>
           <button class="tcgp-battle-entry" id="tcgpBattleEntry" type="button"><span><small>CARD BATTLES</small><b>Battle Lab</b><em>Build Pocket or Classic TCG decks from your collection and battle the CPU.</em></span><i>›</i></button>
@@ -1260,6 +1265,7 @@
   <script src="delta-reign-card-art-v069154.js"></script>
   <script src="card-art-library-v0165.js"></script>
   <script src="card-art-identity-v0533.js"></script>
+  <script src="special-pack-tickets-v1214io.js"></script>
   <script src="pack-flow-v0165.js"></script>
   <script src="arcade-special-stats.js"></script>
   <script src="adventure/adventure-model.js"></script>

@@ -106,6 +106,7 @@ const ACHIEVEMENTS = [
   {id:'haunted_clear',icon:'🕯️',name:'Exorcist',desc:'Clear the Pokémon Tower leg of a Kanto Regional Adventure.',reward:{coins:1000,tickets:1},progress:()=>[(state.profile.firstClears?.haunted||Object.values(state.adventureRegional?.journeys||{}).some(j=>j?.region==='kanto'&&(j.completedLocations||[]).some(name=>/Pokémon Tower/i.test(String(name)))))?1:0,1]},
   {id:'packs25',icon:'🃏',name:'Card Shop Regular',desc:'Open 25 packs.',reward:{coins:750,tickets:1},progress:()=>[state.stats.packs,25]},
   {id:'packs100',icon:'📦',name:'I Can Quit Whenever I Want',desc:'Open 100 packs.',reward:{coins:2500,tickets:3},progress:()=>[state.stats.packs,100]},
+  ...((window.LuckyDexSpecialPackTickets?.milestones||[]).map(m=>({id:m.id,icon:m.kind==='rare'?'🎟':'✦',name:m.name,desc:m.desc,category:m.category,reward:{[window.LuckyDexSpecialPackTickets.types[m.kind].field]:1},progress:()=>[state.stats?.[m.stat]||0,m.target]}))),
   {id:'arcade10k',icon:'🕹️',name:'Game Corner Ace',desc:'Earn 10,000 Lucky Coins from Arcade games.',reward:{coins:1000,tickets:1,card:{name:'Victory Medal',setName:'Victory Medals'}},progress:()=>[state.stats.arcadeCoins,10000]},
   {id:'five_shiny',icon:'🌟',name:'Shiny Squad',desc:'Catch 5 shiny Pokémon.',reward:{coins:1500,fragment:1},progress:()=>[state.stats.shinies,5]},
   {id:'zubat3',icon:'🦇',name:'Not Again…',desc:'Encounter Zubat three times in a row.',hidden:true,reward:{coins:300},progress:()=>[state.stats.maxZubatStreak,3]},
@@ -117,7 +118,7 @@ const defaultState = {
   saveVersion:7,
   settings:{shinyOdds:2048,vibration:true,zone:'meadow',ball:'pokeball',gutsyGolbatLeftHanded:false,barrierBallLeftHanded:false,rareOdds:{powerTrialGolden:.02,impactTrialGolden:.02,targetRangeGolden:.02,elementalGauntletPrismatic:.02,enduranceExpeditionCache:.02,rouletteServiceDay:.02,rouletteRescue:.02,rouletteGoldenBall:.004,slotReelTime:.02,iceCreamDreamScoop:.02,wailordRainbowBall:.02,pokemonSeekDreamSparkle:.02,fishingTreasure:.02,fishingEasterJunk:.01,fishingJumbo:.015,fishingRarePokemon:0,gutsyGolbatGoldenHeart:.02,furretFrolicMasterBall:.08,berry:.03,unown:.004,tileCard:.004,tilePack:.004,tilePresent:.018,voltorbGift:.02,goldRock:.10,fossilCard:.15,fossilPack:.04}},
   stats:{encounters:0,catches:0,shinies:0,packs:0,cardsPulled:0,zonesExplored:{},visitedLocations:{},battlesWon:0,ballsThrown:0,arcadeGames:0,arcadeCoins:0,adventureClears:0,expeditionRetreats:0,failedCatches:0,maxZubatStreak:0,zubatStreak:0,perfectBerryRounds:0,goldCards:0,maxBigHitsInPack:0,godPacks:0},
-  profile:{xp:0,coins:750,tickets:1,dust:0,lastDailyPack:'',firstClears:{},rankRewards:[],achievementClaims:[],pendingCardRewards:[],shinyCharmFragments:0},
+  profile:{xp:0,coins:750,tickets:1,rareTickets:0,epicTickets:0,dust:0,lastDailyPack:'',firstClears:{},rankRewards:[],achievementClaims:[],pendingCardRewards:[],shinyCharmFragments:0},
   cosmetics:{unlockedSleeves:['luckydex-default'],activeSleeve:'luckydex-default',discoveredSecrets:[],claimedCosmeticRewards:[]},
   achievementTelemetryV0413:{events:{},flags:{}},
   inventory:{pokeball:20,premierball:0,greatball:5,ultraball:1,berry:8,potion:5},
@@ -663,13 +664,14 @@ function updatePackButton(){const btn=document.getElementById('openPackBtn');if(
 
 
 function canConsumePackEntitlement(e=preparedPack?.entitlement||{}){
+  const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(e.mode);if(kind)return special.count(state.profile,kind)>0&&special.matches(preparedPack,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition);
   if(e.mode==='sealed')return sealedPackCountV0260(e.setId)>0;
   if(e.mode==='daily')return state.profile.lastDailyPack!==todayKey();
   if(e.mode==='ticket')return Number(state.profile.tickets||0)>0;
   if(e.mode==='coins')return Number(state.profile.coins||0)>=Math.max(0,Number(e.cost)||0);
   return false;
 }
-function consumePackEntitlement(){const e=preparedPack?.entitlement||{};if(!canConsumePackEntitlement(e))return false;if(e.mode==='sealed')return consumeSealedPackV0260(e.setId,false);if(e.mode==='daily')state.profile.lastDailyPack=todayKey();else if(e.mode==='ticket')state.profile.tickets=Math.max(0,state.profile.tickets-1);else if(e.mode==='coins')state.profile.coins=Math.max(0,state.profile.coins-e.cost);return true;}
+function consumePackEntitlement(){const e=preparedPack?.entitlement||{};if(!canConsumePackEntitlement(e))return false;const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(e.mode);if(kind)return special.spend(state.profile,kind);if(e.mode==='sealed')return consumeSealedPackV0260(e.setId,false);if(e.mode==='daily')state.profile.lastDailyPack=todayKey();else if(e.mode==='ticket')state.profile.tickets=Math.max(0,state.profile.tickets-1);else if(e.mode==='coins')state.profile.coins=Math.max(0,state.profile.coins-e.cost);return true;}
 function existingPhysicalCardForLibraryPullV165(card,set){
   if(card?._fixedProduct)return null;
   if(!card?._libraryNative||card?._librarySetKey==='MFB')return null;
@@ -691,7 +693,9 @@ function existingPhysicalCardForLibraryPullV165(card,set){
 }
 function commitPreparedPack(){
   if(!preparedPack||preparedPack.committed||preparedPack.debug)return false;
+  const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(preparedPack.entitlement?.mode),prior=kind?special.snapshot(state):null;
   if(!consumePackEntitlement())return false;
+  try{
   const {cards,set,source}=preparedPack;
   const packGroups=preparedPack.packGroups?.length?preparedPack.packGroups:[{cards,godPack:!!preparedPack.godPack,luckyPack:!!preparedPack.luckyPack}];
   const packCount=Math.max(1,Number(preparedPack.packCount)||packGroups.length||1);
@@ -700,9 +704,9 @@ function commitPreparedPack(){
   state.stats.maxBigHitsInPack=Math.max(Number(state.stats.maxBigHitsInPack||0),maxBigHits);
   state.stats.goldCards+=cards.filter(c=>source==='tcgp'&&/(crown|gold)/i.test(String(c.rarity||''))).length;
   const godPackCount=packGroups.filter(group=>group.godPack).length,luckyPackCount=packGroups.filter(group=>group.luckyPack).length;
-  if(preparedPack.godPack){state.stats.godPacks=Number(state.stats.godPacks||0)+1;state.rareHits.unshift({type:'pack',name:'✦ GOD PACK',rarity:'1/1,000 event',set:set.name||'',tier:6,ts:Date.now()});}
+  if(preparedPack.godPack){state.stats.godPacks=Number(state.stats.godPacks||0)+1;state.rareHits.unshift({type:'pack',name:'✦ GOD PACK',rarity:kind==='epic'?'Epic Ticket · guaranteed':'1/1,000 event',set:set.name||'',tier:6,ts:Date.now()});}
   else if(godPackCount){state.stats.godPacks=Number(state.stats.godPacks||0)+godPackCount;packGroups.forEach((group,index)=>{if(group.godPack)state.rareHits.unshift({type:'pack',name:`✦ GOD PACK · Pack ${index+1}`,rarity:'1/1,000 event',set:set.name||'',tier:6,ts:Date.now()});});}
-  if(preparedPack.luckyPack)state.rareHits.unshift({type:'pack',name:'✦ Lucky Pack',rarity:'1/500 event',ts:Date.now()});
+  if(preparedPack.luckyPack)state.rareHits.unshift({type:'pack',name:source==='tcgp'?'✦ Rare Pack':'✦ Lucky Pack',rarity:kind==='rare'?'Rare Ticket · guaranteed':'1/500 event',ts:Date.now()});
   else if(luckyPackCount)packGroups.forEach((group,index)=>{if(group.luckyPack)state.rareHits.unshift({type:'pack',name:`✦ Lucky Pack · Pack ${index+1}`,rarity:'1/500 event',ts:Date.now()});});
   cards.forEach(c=>{
     let storageId=c.id,existing=state.cards[storageId];
@@ -722,8 +726,8 @@ function commitPreparedPack(){
   });
   state.rareHits=state.rareHits.slice(0,50);preparedPack.committed=true;checkCardMilestones(set.id);
   // Persist the debit, awarded cards, metrics and telemetry together. The
-  // Trade hook records discovery synchronously before its independent async
-  // market work; that discovery is included in this same profile save.
+  // Ordinary packs preserve their synchronous discovery hook. Special
+  // tickets defer the independent market update until persistence succeeds.
   try{window.LuckyDexPackBrowser?.recordOpen?.(set,source,Date.now(),packCount);}catch(_){ }
   try{
     if(!preparedPack.telemetryV0413GodNoNew){
@@ -731,8 +735,12 @@ function commitPreparedPack(){
       if(emptyNewGod){preparedPack.telemetryV0413GodNoNew=true;window.LuckyDexAchievementTelemetryV0413?.record?.(state,'pack:god-no-new',{setId:set?.id||'',count:emptyNewGod.cards.length});}
     }
   }catch(error){console.warn('[LuckyDex] pack achievement recording failed',error);}
-  try{Promise.resolve(window.LuckyDexTrade?.noteOpenedSet?.({source,setId:set?.id,setName:set?.name})).catch(()=>{});}catch(_){ }
-  save();updatePackButton();return true;
+  const noteTrade=()=>{try{Promise.resolve(window.LuckyDexTrade?.noteOpenedSet?.({source,setId:set?.id,setName:set?.name})).catch(()=>{});}catch(_){ }};
+  if(!kind)noteTrade();
+  const stored=save();if(kind&&stored!==true)throw Error('Special ticket pack could not be saved');
+  if(kind)noteTrade();
+  }catch(error){if(!kind)throw error;special.restore(state,prior);preparedPack.committed=false;delete preparedPack.telemetryV0413GodNoNew;try{renderGlobalHud();}catch(_){};return false;}
+  updatePackButton();return true;
 }
 
 function exchangeDust(){if(state.profile.dust<100){showToast('You need 100 Card Dust.');return;}state.profile.dust-=100;state.profile.tickets++;save();showToast('100 Card Dust → 1 Pack Ticket');}
@@ -848,7 +856,7 @@ function ownedRangeCount(min,max){return new Set(Object.values(state.pokemon).fi
 function ownedTypeCount(type){return new Set(Object.values(state.pokemon).filter(p=>(p.types||[]).includes(type)).map(p=>Number(p.id))).size;}
 function setCompletionProgress(pattern){const rows=Object.values(state.cards).filter(c=>pattern.test(String(cardSetName(c))));if(!rows.length)return [0,1];const total=Math.max(...rows.map(c=>Number(c.setTotal||0)),0);const owned=new Set(rows.map(c=>c.id)).size;return [owned,total||Math.max(1,owned+1)];}
 function achievementProgress(a){try{const [value,target]=a.progress();return {value:Number(value||0),target:Math.max(1,Number(target||1)),complete:Number(value||0)>=Number(target||1),claimed:state.profile.achievementClaims.includes(a.id)};}catch(e){return {value:0,target:1,complete:false,claimed:false};}}
-function rewardText(r={}){const bits=[];if(r.coins)bits.push(`◉ ${fmt(r.coins)}`);if(r.tickets)bits.push(`🎟 ×${r.tickets}`);if(r.fragment)bits.push(`✨ Charm Fragment ×${r.fragment}`);if(r.card?.name)bits.push(`🃏 ${r.card.name}`);return bits.join(' · ');}
+function rewardText(r={}){const bits=[];if(r.coins)bits.push(`◉ ${fmt(r.coins)}`);if(r.tickets)bits.push(`🎟 ×${r.tickets}`);if(r.rareTickets)bits.push(`Rare Ticket ×${r.rareTickets}`);if(r.epicTickets)bits.push(`Epic Ticket ×${r.epicTickets}`);if(r.fragment)bits.push(`✨ Charm Fragment ×${r.fragment}`);if(r.card?.name)bits.push(`🃏 ${r.card.name}`);return bits.join(' · ');}
 function normalizeRewardTextV0246(value=''){return window.LuckyDexCardAcquisition?.norm?.(value)||String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 function ownedAchievementRewardV0246(reward){const name=normalizeRewardTextV0246(reward?.name),setName=normalizeRewardTextV0246(reward?.setName);return Object.values(state.cards||{}).find(card=>normalizeRewardTextV0246(card?.name)===name&&(!setName||normalizeRewardTextV0246(card?.setName||card?.set?.name)===setName))||null;}
 function queueAchievementCardRewardV0246(reward){if(!reward?.name)return;state.profile.pendingCardRewards=Array.isArray(state.profile.pendingCardRewards)?state.profile.pendingCardRewards:[];const key=`${normalizeRewardTextV0246(reward.setName)}:${normalizeRewardTextV0246(reward.name)}`;const owned=ownedAchievementRewardV0246(reward);if(owned){owned._achievementReward=true;return;}if(!state.profile.pendingCardRewards.some(row=>row?.key===key))state.profile.pendingCardRewards.push({...reward,key});}
@@ -857,7 +865,8 @@ async function resolveAchievementCardV0246(reward){if(!window.LuckyDexCardArt?.c
 function grantAchievementCardV0246(card,set,reward){const existing=ownedAchievementRewardV0246(reward);if(existing){existing._achievementReward=true;return existing;}if(!card?.id)return null;const row={id:card.id,name:card.name,image:card.image||'',localId:card.localId||card.number||'',setId:card.set?.id||set?.id||'',setName:card.set?.name||set?.name||reward?.setName||'Achievement Reward',setTotal:card.set?.cardCount?.total||set?.cardCount?.total||0,source:'tcg',rarity:card.rarity||'Promo',count:1,firstPulled:Date.now(),_promo:true,_achievementReward:true};for(const key of ['_libraryNative','_librarySetKey','_libraryCanonicalId','_artSource','_artIdentityVerified'])if(card[key]!=null)row[key]=card[key];state.cards[row.id]=row;addTrainerXp(40+rarityTier(row.rarity)*10);state.rareHits.unshift({type:'card',name:row.name,rarity:rareHitLabel(row),set:'Achievement Rewards',tier:rarityTier(row),ts:Date.now()});state.rareHits=state.rareHits.slice(0,50);return row;}
 let achievementRewardFulfilmentV0246=null;
 async function fulfilPendingAchievementRewardsV0246(){if(achievementRewardFulfilmentV0246)return achievementRewardFulfilmentV0246;if(!state.profile.pendingCardRewards?.length)return 0;achievementRewardFulfilmentV0246=(async()=>{const pending=[...(state.profile.pendingCardRewards||[])],remaining=[];for(const reward of pending){const existing=ownedAchievementRewardV0246(reward);if(existing){existing._achievementReward=true;continue;}try{const hit=await resolveAchievementCardV0246(reward);if(!hit){remaining.push(reward);continue;}grantAchievementCardV0246(hit.card,hit.set,reward);}catch(_){remaining.push(reward);}}state.profile.pendingCardRewards=remaining;save();if(pending.length!==remaining.length){const page=document.querySelector('.page.active')?.dataset.page;if(page==='collection'){rebuildCollectionControls();renderCollection();}if(page==='profile')renderProfile();}return pending.length-remaining.length;})().finally(()=>{achievementRewardFulfilmentV0246=null;});return achievementRewardFulfilmentV0246;}
-async function claimAchievement(id){const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a)return;const p=achievementProgress(a);if(!p.complete||p.claimed)return;state.profile.achievementClaims.push(id);state.profile.coins+=Number(a.reward?.coins||0);state.profile.tickets+=Number(a.reward?.tickets||0);state.profile.shinyCharmFragments+=Number(a.reward?.fragment||0);if(a.reward?.card)queueAchievementCardRewardV0246(a.reward.card);addTrainerXp(100+Number(a.reward?.fragment||0)*100);save();vibrate([20,25,60]);showToast(`${a.name} complete · ${rewardText(a.reward)}`,2800);renderAchievements();renderProfile();if(a.reward?.card)await fulfilPendingAchievementRewardsV0246();}
+function claimSpecialTicketAchievementV1214io(id){const core=window.LuckyDexSpecialPackTickets,m=core?.milestones.find(row=>row.id===id);if(!m)return false;if(!core.claim(state,id,save,addTrainerXp)){showToast('Ticket reward could not be claimed.');return true;}showToast(`${m.name} complete · ${core.types[m.kind].label}`,2800);vibrate([20,25,60]);renderAchievements();renderProfile();return true;}
+async function claimAchievement(id){if(claimSpecialTicketAchievementV1214io(id))return;const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a)return;const p=achievementProgress(a);if(!p.complete||p.claimed)return;state.profile.achievementClaims.push(id);state.profile.coins+=Number(a.reward?.coins||0);state.profile.tickets+=Number(a.reward?.tickets||0);state.profile.shinyCharmFragments+=Number(a.reward?.fragment||0);if(a.reward?.card)queueAchievementCardRewardV0246(a.reward.card);addTrainerXp(100+Number(a.reward?.fragment||0)*100);save();vibrate([20,25,60]);showToast(`${a.name} complete · ${rewardText(a.reward)}`,2800);renderAchievements();renderProfile();if(a.reward?.card)await fulfilPendingAchievementRewardsV0246();}
 function renderAchievements(){const list=document.getElementById('achievementList');if(!list)return;const rows=ACHIEVEMENTS.map(a=>({a,p:achievementProgress(a)}));const earned=rows.filter(x=>x.p.complete).length;document.getElementById('achievementCountPill').textContent=`${earned}/${ACHIEVEMENTS.length} earned`;let shown=rows.filter(({a,p})=>challengeTab==='complete'?p.complete&&!a.hidden:challengeTab==='hidden'?a.hidden:( !a.hidden&&!p.claimed));if(challengeTab==='active')shown.sort((x,y)=>Number(y.p.complete)-Number(x.p.complete)||y.p.value/y.p.target-x.p.value/x.p.target);list.innerHTML=shown.length?shown.map(({a,p})=>{const secret=a.hidden&&!p.complete;const pct=clamp(p.value/p.target*100,0,100);return `<div class="achievement-row ${p.complete?'complete':''} ${p.claimed?'claimed':''} ${secret?'secret-card':''}"><div class="achievement-icon">${secret?'?':a.icon}</div><div><b>${secret?'Secret achievement':escapeHtml(a.name)}</b><span>${secret?'Keep exploring Lucky Dex to uncover this.':escapeHtml(a.desc)}</span>${!secret?`<div class="progress-track"><i style="width:${pct}%"></i></div><small>${Math.min(p.value,p.target)} / ${p.target}</small>`:''}</div><div>${!secret?`<span class="achievement-reward">${rewardText(a.reward)}</span>`:''}${p.complete&&!p.claimed?`<button class="primary" data-claim-achievement="${a.id}">CLAIM</button>`:p.claimed?'<span class="achievement-reward">✓ CLAIMED</span>':''}</div></div>`;}).join(''):'<div class="empty compact-empty">Nothing in this tab yet.</div>';list.querySelectorAll('[data-claim-achievement]').forEach(b=>b.onclick=()=>claimAchievement(b.dataset.claimAchievement));}
 function checkDexMilestones(id){const g=generationForId(id),owned=new Set(Object.values(state.pokemon).filter(p=>p.id>=g.min&&p.id<=g.max).map(p=>p.id)).size,total=g.max-g.min+1;for(const [pct,coins,ticket] of [[.25,250,0],[.5,600,0],[1,1500,1]]){if(owned/total>=pct){const k=`g${g.id}:${pct}`;if(!state.claimedMilestones.dex.includes(k)){state.claimedMilestones.dex.push(k);state.profile.coins+=coins;state.profile.tickets+=ticket;showToast(`Gen ${g.id} ${Math.round(pct*100)}% milestone · +${coins} coins${ticket?' + ticket':''}`,2600);}}}}
 function checkCardMilestones(setId){const cards=Object.values(state.cards).filter(c=>cardSetKey(c)===setId),total=Number(cards[0]?.setTotal||0);if(!total)return;const owned=new Set(cards.map(c=>c.id)).size;for(const [pct,coins,ticket] of [[.25,250,0],[.5,500,0],[1,1000,1]]){if(owned/total>=pct){const k=`${setId}:${pct}`;if(!state.claimedMilestones.cards.includes(k)){state.claimedMilestones.cards.push(k);state.profile.coins+=coins;state.profile.tickets+=ticket;showToast(`${cardSetName(cards[0])} ${Math.round(pct*100)}% · +${coins} coins${ticket?' + ticket':''}`,2600);}}}}
@@ -1672,10 +1681,13 @@ function updatePackButton(){
   const daily=document.getElementById('dailyPackPill');if(daily)daily.textContent=state.profile.lastDailyPack!==todayKey()?'Daily ready':'Daily claimed';
   const copy=document.getElementById('packPriceCopy');if(copy)copy.textContent=e.mode==='daily'?'Your first pack today is free.':e.mode==='ticket'?'A Pack Ticket will be used.':`${fmt(e.cost)} Lucky Coins`;
   const dust=document.getElementById('dustTicketExchangeBtn');if(dust)dust.disabled=state.profile.dust<100;updatePackFormatV5();
+  const special=window.LuckyDexSpecialPackTickets;for(const kind of ['rare','epic']){const button=document.getElementById(kind+'PackTicketBtn');if(!button||!special)continue;const balance=special.count(state.profile,kind),eligible=special.eligible(set,source,kind,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition);button.textContent=`USE ${special.types[kind].label.toUpperCase()} · ${balance} OWNED`;button.disabled=!balance||!eligible||!!packRun?.building;button.onclick=()=>preparePack(kind);}
+  const hint=document.getElementById('specialPackTicketHint');if(hint&&special)hint.textContent=source==='tcg'&&set&&!special.eligible(set,source,'epic',window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition)?'Special tickets are not supported by this product. Choose an eligible booster.':'Rare Ticket: Rare / Lucky Pack · Epic Ticket: God Pack. Earn them from rare ticket achievements. Ordinary packs do not consume them.';
 }
 
 function packOpeningInstructionV03514(pack=preparedPack){
   const profile=pack?window.LuckyDexPackPolicy?.resolve?.(pack.set,pack.source):null,batchCount=Math.max(1,Number(pack?.packCount)||1);
+  const kind=window.LuckyDexSpecialPackTickets?.kindFor(pack?.entitlement?.mode);if(kind)return `Swipe to use 1 ${window.LuckyDexSpecialPackTickets.types[kind].label} · ${kind==='epic'?'Guaranteed God Pack':pack.source==='tcgp'?'Guaranteed Rare Pack':'Guaranteed Lucky Pack'}`;
   if(batchCount>1)return `Swipe across the stack to open all ${batchCount} packs · ${pack?.cards?.length||0} cards`;
   return profile?.productKind==='half-deck'?`Swipe across the deck seal to open · ${pack?.cards?.length||30} cards`:`Swipe across the pack to rip it open · ${pack?.cards?.length||0} cards`;
 }
@@ -2077,7 +2089,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='in';
+window.__LUCKYDEX_PATCH='io';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });
