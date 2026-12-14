@@ -746,7 +746,7 @@ function commitPreparedPack(){
 function exchangeDust(){if(state.profile.dust<100){showToast('You need 100 Card Dust.');return;}state.profile.dust-=100;state.profile.tickets++;save();showToast('100 Card Dust → 1 Pack Ticket');}
 
 function dustDeckReserveV1214il(card){
-  const source=card?.source||(/^[AB]\d/i.test(String(card?.setId||card?.set?.id||''))?'tcgp':'tcg');
+  const source=card?.source||(/^(?:[AB]\d|C\d+[a-z]?$)/i.test(String(card?.setId||card?.set?.id||''))?'tcgp':'tcg');
   const core=window.LuckyDexDustExchangeCore;
   if(!core||!['tcg','tcgp'].includes(source))return Infinity;
   const data=source==='tcg'?window.LuckyDexClassicTCGBattleData:window.LuckyDexTCGPBattleData;
@@ -2089,7 +2089,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='ir';
+window.__LUCKYDEX_PATCH='is';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

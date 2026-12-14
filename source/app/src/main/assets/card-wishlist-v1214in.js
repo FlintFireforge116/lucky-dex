@@ -4,7 +4,7 @@
   const MAX=500, str=(v,n=240)=>typeof v==='string'?v.trim().slice(0,n):'';
   function record(card){
     const rawId=card?.id,rawSet=card?.setId||card?.set?.id;if(typeof rawId!=='string'||rawId.length>240||typeof rawSet!=='string'||rawSet.length>240)return null;
-    const id=str(rawId),setId=str(rawSet),source=card?.source||(/^[AB]\d+[a-z]?$/i.test(setId)?'tcgp':'tcg');
+    const id=str(rawId),setId=str(rawSet),source=card?.source||(/^[ABC]\d+[a-z]?$/i.test(setId)?'tcgp':'tcg');
     if(!id||!setId||!['tcg','tcgp'].includes(source)||!str(card.name))return null;
     return {id,source,setId,name:str(card.name),setName:str(card.setName||card.set?.name)||setId,number:str(String(card.localId??card.number??''),60)};
   }

@@ -48,8 +48,12 @@
     const identity=cardSetIdentity(card,set);
     return /\bmcdonald(?:s)?\b/.test(identity)||/(?:^| )(?:mcd\d{2}|\d{4}swsh)(?: |$)/.test(identity);
   }
+  // Pocket imports may retain printed diamond/star glyphs instead of English labels.
+  // Only normalize these in a known Pocket context, leaving physical rarities alone.
+  function pocketPrintedLabel(value){return ({'◊':'One Diamond','◊◊':'Two Diamond','◊◊◊':'Three Diamond','◊◊◊◊':'Four Diamond','☆':'One Star','☆☆':'Two Star','☆☆☆':'Three Star','♕':'Crown'})[String(value??'').trim()]||String(value??'').trim();}
   function normalizedPrintedRarity(card={},set=null){
-    const raw=String(card?.rarity??card?.printedRarity??'').trim();
+    const value=String(card?.rarity??card?.printedRarity??'').trim();
+    const raw=card?.source==='tcgp'||set?.source==='tcgp'?pocketPrintedLabel(value):value;
     // Dragon Vault is an all-holo special set, not a set where every normal
     // card is a Rare. Keep 1-20 rarity-less and model the foil as finish; the
     // 21/20 Kyurem is the actual secret card.
@@ -196,7 +200,7 @@
     });
   }
   function pocketTradeClass(rarity){
-    const r=norm(rarity);if(!r||/^(?:unknown|no rarity|n\/a|none|-)$/i.test(r))return null;
+    const r=norm(pocketPrintedLabel(rarity));if(!r||/^(?:unknown|no rarity|n\/a|none|-)$/i.test(r))return null;
     const aliases=[
       [/^(?:one|1) diamond$/,'one-diamond'],[/^(?:two|2) diamond$/,'two-diamond'],[/^(?:three|3) diamond$/,'three-diamond'],[/^(?:four|4) diamond$/,'four-diamond'],
       [/^(?:one|1) star$/,'one-star'],[/^(?:two|2) star$/,'two-star'],[/^(?:three|3) star$/,'three-star'],[/^crown(?: rare)?$/,'crown'],

@@ -38,7 +38,7 @@
 
   function canonicalSetId(value=''){
     const raw=String(value||'').trim();
-    const m=raw.match(/^([ab])(\d+)([a-z]?)$/i);
+    const m=raw.match(/^([abc])(\d+)([a-z]?)$/i);
     return m?`${m[1].toUpperCase()}${m[2]}${m[3].toLowerCase()}`:raw;
   }
   function numberId(value){
@@ -107,7 +107,7 @@
     const exact=row.image;
     const limitless=setId&&localId?`${LIMITLESS_BASE}/${setId}/${setId}_${localId}_EN.webp`:'';
     return {
-      id:row.id?row.id.replace(/^([ab])/i,m=>m.toUpperCase()):`${setId}-${localId}`,
+      id:row.id?row.id.replace(/^([abc])/i,m=>m.toUpperCase()):`${setId}-${localId}`,
       localId,number:localId,name:row.name||`Card ${localId}`,
       rarity:row.rarity||'Unknown',source:'tcgp',image:exact,
       set:{id:setId,name:set?.name||setId,releaseDate:set?.releaseDate||''},setId,setName:set?.name||setId,

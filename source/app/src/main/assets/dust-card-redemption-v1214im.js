@@ -12,7 +12,7 @@
   function setEligible(set,source,acquisition){
     if(!set?.id||!acquisition||set._fixedProduct||set._achievementReward||set._promo)return false;
     if(source==='tcg')return !!set._libraryKey&&acquisition.boosterProductEligible?.(set,'tcg')===true;
-    return source==='tcgp'&&/^[AB]\d+[a-z]?$/i.test(set.id)&&acquisition.setBoosterCatalogEligible?.(set)===true;
+    return source==='tcgp'&&/^[ABC]\d+[a-z]?$/i.test(set.id)&&acquisition.setBoosterCatalogEligible?.(set)===true;
   }
   function quote(card,set,source,acquisition,rarity){
     if(!setEligible(set,source,acquisition)||!card?.id||!card.name||!cardNum(card)||!card.image||card._fixedProduct||card._achievementReward||card._promo||card._promoOnly)return null;
@@ -33,7 +33,7 @@
   function ownership(cards,card,set,source,setCards=[]){
     const hits=[],legacy=[];
     for(const [id,c] of Object.entries(cards||{})){
-      const format=c?.source||(/^[AB]\d+[a-z]?$/i.test(cardSet(c))?'tcgp':'tcg');
+      const format=c?.source||(/^[ABC]\d+[a-z]?$/i.test(cardSet(c))?'tcgp':'tcg');
       if(format!==source||c?._fixedProduct||c?._achievementReward||c?._promo||c?._promoOnly)continue;
       if(id===card.id||c.id===card.id||card._libraryCanonicalId&&c._libraryCanonicalId===card._libraryCanonicalId)hits.push({id,c});
       else if(!c._libraryCanonicalId&&sameLegacy(c,card,set))legacy.push({id,c});

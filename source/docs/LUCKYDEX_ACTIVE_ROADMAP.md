@@ -1245,3 +1245,7 @@ Classic owned editor card inspection and post-pack missing-card hints can resolv
 
 ### 1214ir — special ticket Arcade prizes
 One independent, mutually exclusive roll per qualifying live run: Rare 1/1000, Epic 1/10000. Hard first-place Sushi, Delibird, Egg and Streaming with positive performance, Hard successful Pokémon Seek, or first-time errorless Picross >=10×10. No idle, stake games, replays or purchases. Existing natural pack odds and achievement rewards unchanged. On save failure the bonus is rolled back, not rerolled. No other reward adjustments. Odds provisional pending device playtesting.
+
+### 1214is — trading economy acceptance
+Offline catalogue audit, redemption/salvage comparison, deterministic affordability examples and transaction checks. Extend Pocket C-series eligibility and exact source fallback in Dust/wishlist/trading, and normalize C-series Pocket source IDs. No Dust price, pack price, rare-ticket access or other reward adjustments. Android, live catalogue and full CI acceptance pending.
+ Local metadata evidence: 26,153 prints examined, 23,158 eligible, 0 at/below ordinary salvage; C1 217 eligible. Pocket symbolic rarity compatibility fixed. 7 new tests, 89 focused tests, 268 APK audit group tests, 30 release parity contracts and copy-generator parity passed. See TRADING_ECONOMY_ACCEPTANCE_v0.69.1214is.md for scope and limitations.

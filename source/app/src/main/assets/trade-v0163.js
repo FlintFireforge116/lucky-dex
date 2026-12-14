@@ -31,7 +31,7 @@
 
   const $ = id => document.getElementById(id);
   const safe = value => typeof escapeHtml === 'function' ? escapeHtml(value ?? '') : String(value ?? '');
-  const sourceOf = card => card?.source || (/^[AB]\d/i.test(String(card?.setId || card?.set?.id || '')) ? 'tcgp' : 'tcg');
+  const sourceOf = card => card?.source || (/^(?:[AB]\d|C\d+[a-z]?$)/i.test(String(card?.setId || card?.set?.id || '')) ? 'tcgp' : 'tcg');
   const setIdOf = card => String(card?.setId || card?.set?.id || card?.set || '');
   const setNameOf = card => String(card?.setName || card?.set?.name || card?.set || card?.setId || 'Unknown set');
   const countOf = card => Math.max(0, Number(card?.count || 0));
