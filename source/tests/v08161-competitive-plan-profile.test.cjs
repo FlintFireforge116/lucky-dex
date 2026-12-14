@@ -287,3 +287,32 @@ test('opening evidence is only added to full ordinary Classic Competitive compar
  const p=O.evaluate(candidate,'any','classic','competitive');assert.equal(p.matchup.opening.samples,48);assert.ok(p.matchup.opening.score<=8);
  assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
 });
+
+// 1214ho: printed matchup exchanges across a fixed, shared threat panel.
+test('printed type matchup uses Pokemon type rather than Energy and supports historical additive weakness',()=>{
+ const d=O.printedMatchupDamage;
+ assert.equal(d({types:['Fighting']},160,C.cardById('swsh8-157')),320);
+ assert.equal(d({types:['Darkness']},160,C.cardById('swsh8-157')),160);
+ assert.equal(d({types:['Fighting']},100,C.cardById('swsh7-64')),70);
+ assert.equal(d({types:['Fighting']},10,C.cardById('swsh7-64')),0);
+ assert.equal(d({types:['Water']},100,{weakness:'Water',weaknessValue:'+20'}),120);
+ assert.equal(d({types:['Water']},0,{weakness:'Water',weaknessValue:'+20'}),0);
+});
+test('alternate ready attackers cover weaknesses without assuming conditional damage or energy disruption',()=>{
+ const main={cardId:'me5-48',attack:'Dusk Raid',root:'Darkrai',damage:110,setupTurns:2,repeatTurns:1,copies:2};
+ const reserve={cardId:'swsh1-116',attack:'Max Rockfall',root:'Stonjourner V',damage:200,setupTurns:3,repeatTurns:1,copies:2};
+ const cards=['me5-48','swsh1-115','swsh1-116'].map(C.cardById);
+ const solo=O.competitiveCounterplayProfile(cards,[main],main),mixed=O.competitiveCounterplayProfile(cards,[main,reserve],main);
+ assert.equal(solo.cases.length,11);assert.ok(mixed.score>=solo.score);assert.ok(mixed.score<=8);
+ const gengar=mixed.cases.find(c=>c.id==='swsh8-157');assert.equal(gengar.answer.cardId,reserve.cardId);assert.equal(gengar.answer.outgoing,400);assert.equal(gengar.answer.koTurns,1);assert.ok(gengar.alternate);
+ const disruption=mixed.cases.find(c=>c.id==='swsh8-57');assert.match(disruption.label,/damage only/);
+ assert.equal(solo.cases.find(c=>c.id==='me5-48').primary.incoming,110);
+});
+test('counterplay requires a full ordinary Classic Competitive candidate and cannot invent a missing evolution',()=>{
+ const cards=['me5-48','me5-48','swsh1-116',...Array(27).fill('base1-91')],candidate={cards,energyTypes:['Darkness','Fighting']};
+ const p=O.evaluate(candidate,'any','classic','competitive').matchup.counterplay;
+ assert.equal(p.cases.length,11);assert.ok(p.cases.every(c=>c.answer?.cardId!=='swsh1-116'));
+ assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);
+ assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
+ assert.equal(matchup(['me5-48'],['Darkness']).counterplay,undefined);
+});

@@ -69,7 +69,56 @@ function competitiveMatchupProfile(cards,types){
  const best=routes[0]||null,resilience=classicBuilder.competitiveResilienceProfile(cards,best,routes),reserve=resilience.backup?.route||null;
  const trainerSupport=best&&cards.length===30?classicBuilder.competitiveTrainerPlan?.(cards,best,types):null;
  const opening=best&&cards.length===30?classicBuilder.competitiveOpeningProfile?.(cards,best,types):null;
- return {score:(best?.score||0)+resilience.score+(trainerSupport?.score||0)+(opening?.score||0),best,reserve,resilience,targets,...(opening?{opening}:{}),...(trainerSupport?{trainerSupport}:{}),approximate:true};
+ const counterplay=cards.length===30?competitiveCounterplayProfile(cards,routes,best):null;
+ return {score:(best?.score||0)+resilience.score+(trainerSupport?.score||0)+(opening?.score||0)+(counterplay?.score||0),best,reserve,resilience,targets,...(opening?{opening}:{}),...(trainerSupport?{trainerSupport}:{}),...(counterplay?{counterplay}:{}),approximate:true};
+}
+// 1214ho: static, equal-weight matchup panel. These are printed attack
+// benchmarks, not metagame frequencies or simulated opponents. No hidden
+// information, ability suppression, conditional effects or assumed disruption.
+const MATCHUP_PANEL=Object.freeze([
+ ['swsh7-14','Max Tree','Grass pressure'],['swsh2-35','Crimson Legs','Fire pressure'],
+ ['swsh7-29','Max Tyrant','Water burst'],['swsh7-59','Max Impact','Lightning pressure'],
+ ['swsh7-64','Super Psy Bolt','Psychic resistance'],['swsh1-116','Max Rockfall','Fighting pressure'],
+ ['swsh2-137','G-Max Hammer','Metal tank'],['swsh8-157','G-Max Swallow Up','Recharge burst'],
+ ['me5-48','Dusk Raid','Fast conditional attacker (base damage)'],['me5-16','Surf','High-HP tank'],
+ ['swsh8-57','Crunch','Energy disruption (damage only)']
+].map(Object.freeze));
+function printedMatchupDamage(attacker,damage,defender){
+ let n=Math.max(0,Number(damage)||0);if(!n||!attacker||!defender)return n;
+ const types=attacker.types||[];
+ if(types.includes(defender.weakness)||(defender.weaknesses||[]).some(w=>types.includes(w.type))){
+  const raw=String(defender.weaknessValue||'×2'),add=raw.match(/^\+\s*(\d+)/),mul=raw.match(/[x×]\s*(\d+(?:\.\d+)?)/i);
+  n=add?n+Number(add[1]):n*(mul?Number(mul[1]):2);
+ }
+ if(types.includes(defender.resistance)||(defender.resistances||[]).some(r=>types.includes(r.type)))n=Math.max(0,n-Number(String(defender.resistanceValue||'-30').match(/-\s*(\d+)/)?.[1]||30));
+ return n;
+}
+function matchupExchangeTurns(hp,damage,cadence=1){return damage>0&&hp>0?1+(Math.ceil(hp/damage)-1)*Math.max(1,cadence):Infinity;}
+function competitiveCounterplayProfile(cards,routes,primary){
+ const mons=new Map(cards.filter(c=>c.kind==='pokemon').map(c=>[c.id,c])),cases=[];
+ if(!primary||!routes.length)return {score:0,cases:[],covered:0,alternateAnswers:0,approximate:true};
+ for(const [id,name,label] of MATCHUP_PANEL){
+  const foe=classicData.cardById(id),attack=foe?.attacks?.find(a=>a.name===name);
+  if(!foe||!attack||!foe.hp||!(Number(attack.damage)>0))continue;
+  const e=attack.effect||{},cadence=e.type==='lock'&&e.target==='self'&&e.action==='attack'&&e.duration==='nextOwnTurn'?2:1;
+  const answers=[];
+  for(const r of routes){
+   const mon=mons.get(r.cardId);if(!mon||!(mon.hp>0)||!(r.damage>0))continue;
+   const out=printedMatchupDamage(mon,r.damage,foe),incoming=printedMatchupDamage(foe,attack.damage,mon);
+   const ko=matchupExchangeTurns(foe.hp,out,r.repeatTurns),loss=matchupExchangeTurns(mon.hp,incoming,cadence);
+   // Already-established exchange, with ties treated cautiously since initiative
+   // is not known. Discount expensive and fragile-to-access answers.
+   const exchange=!Number.isFinite(ko)?0:ko<loss?1:ko===loss?.65:ko===loss+1?.25:.05;
+   const manual=Math.max(1,r.manualSetupTurns||r.setupTurns),ready=Math.min(1,3/manual)+(Math.min(1,3/r.setupTurns)-Math.min(1,3/manual))*(r.assistance?.weight||0);
+   const reliability=r.copies>=2?1:.8,quality=exchange*ready*reliability;
+   answers.push({cardId:r.cardId,attack:r.attack,root:r.root,outgoing:out,incoming,koTurns:Number.isFinite(ko)?ko:null,lossTurns:Number.isFinite(loss)?loss:null,quality});
+  }
+  answers.sort((a,b)=>b.quality-a.quality||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
+  const answer=answers[0]||null,main=answers.find(a=>a.cardId===primary.cardId&&a.attack===primary.attack)||null;
+  cases.push({id,name:foe.name,attack:name,label,answer,primary:main,alternate:!!answer&&answer.root!==primary.root&&answer.quality>(main?.quality||0)+.05});
+ }
+ const mean=cases.length?cases.reduce((n,c)=>n+(c.answer?.quality||0),0)/cases.length:0;
+ return {score:Math.round(8*mean),cases,covered:cases.filter(c=>c.answer?.quality>=.5).length,alternateAnswers:cases.filter(c=>c.alternate).length,approximate:true};
 }
 // Count evolution depth by printed name, not artwork. Reward repeatable
 // complete lines and penalise thin, unrelated families only in heavy rosters.
@@ -251,5 +300,5 @@ async function buildClassic({rows,options={},seed=options.randomSeed??1,compare=
  if(!compare)return build(rows,{...options,randomSeed:seed});
  return optimise({format:'classic',rows,options,seed,maxCandidates,simulate,fixedCandidates,isCancelled,onProgress,build});
 }
-return {evaluate,playtest,optimise,buildClassic,restrictedRoster,competitiveMatchupProfile};
+return {evaluate,playtest,optimise,buildClassic,restrictedRoster,competitiveMatchupProfile,competitiveCounterplayProfile,printedMatchupDamage};
 });
