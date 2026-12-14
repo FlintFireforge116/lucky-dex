@@ -61,7 +61,9 @@ function competitiveMatchupProfile(cards,types){
  for(const c of unique){
   const line=classicBuilder.familyLine(c,mons);
   const copies=line.length?Math.min(...line.map(p=>counts.get(p.id)||0)):0;
-  routes.push(...classicBuilder.competitiveAttackRoutes(c,line,types,copies,cards));
+  const access=classicBuilder.evolutionAccessProfile?.(line,cards);
+  const compatibleCopies=access?Math.min(...access.stages.map(s=>s.copies)):copies;
+  routes.push(...classicBuilder.competitiveAttackRoutes(c,line,types,compatibleCopies,cards).map(r=>access?{...r,score:Math.max(0,r.score+access.score),evolutionAccess:access}:r));
  }
  routes.sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
  const best=routes[0]||null,reserve=best?routes.find(r=>r.root!==best.root&&r.score>=best.score*.65):null;

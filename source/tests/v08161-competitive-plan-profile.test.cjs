@@ -148,3 +148,38 @@ test('Trainer engines must support this attacker, not merely another Pokémon in
  assert.equal(assisted(water.filter(id=>id!=='base1-71'),'sm9-160','Super Splash',['Water']).assistance,undefined);
  assert.equal(assisted([...water,'sm2-47'],'sm2-47','Sky-High Claws',['Water','Lightning']).assistance,undefined);
 });
+
+// 1214hk: exact natural sample coverage and bounded one-search assistance.
+const evolutionDeck=ids=>[...ids,...Array(30-ids.length).fill('base1-91')].map(C.cardById);
+const evolutionProfile=(ids,line=oldFeraligatr,draw=10)=>B.evolutionAccessProfile(line.map(C.cardById),evolutionDeck(ids),draw);
+test('natural evolution coverage matches an exhaustive three-card sample',()=>{
+ const ids=[...twice(oldFeraligatr),'sm1-123','swsh1-163'],cards=evolutionDeck(ids),line=oldFeraligatr;
+ let natural=0,search=0,total=0;
+ for(let i=0;i<30;i++)for(let j=i+1;j<30;j++)for(let k=j+1;k<30;k++){
+   const sample=[cards[i].id,cards[j].id,cards[k].id],missing=line.filter(id=>!sample.includes(id));total++;
+   if(!missing.length){natural++;search++;}else if(missing.length===1&&(missing[0]===line[0]?sample.includes('sm1-123'):sample.includes('swsh1-163')))search++;
+ }
+ const p=evolutionProfile(ids,line,3);assert.ok(Math.abs(p.natural-natural/total)<1e-10);assert.ok(Math.abs(p.withSearch-search/total)<1e-10);
+});
+test('balanced copies and the actual missing stage determine access, not general draw roles',()=>{
+ const one=evolutionProfile(oldFeraligatr),two=evolutionProfile(twice(oldFeraligatr)),three=evolutionProfile([...twice(oldFeraligatr),...oldFeraligatr]);
+ assert.ok(one.natural<two.natural&&two.natural<three.natural);assert.equal(two.natural,two.withSearch);
+ assert.ok(Math.abs(two.natural-.1547555892383481)<1e-10);
+ const thin=evolutionProfile([oldFeraligatr[0],oldFeraligatr[0],oldFeraligatr[0],oldFeraligatr[1],oldFeraligatr[2],oldFeraligatr[2]]);
+ assert.ok(thin.natural<two.natural);assert.ok(thin.stages[1].missing>thin.stages[0].missing);
+ const nest=evolutionProfile([...twice(oldFeraligatr),'sm1-123']),incense=evolutionProfile([...twice(oldFeraligatr),'swsh1-163']);
+ assert.deepEqual(nest.stages.map(s=>s.searchSlots),[1,0,0]);assert.deepEqual(incense.stages.map(s=>s.searchSlots),[0,1,1]);
+ assert.equal(evolutionProfile([...twice(oldFeraligatr),'sm8-234']).withSearch,two.natural);
+ const costly=evolutionProfile([...twice(oldFeraligatr),'base1-71']);assert.ok(costly.withSearch>two.natural);assert.ok(costly.stages.every(s=>s.searchWeight<1));
+});
+test('compatible predecessor prints count, but different endpoint attacks do not',()=>{
+ const p=evolutionProfile([...oldFeraligatr,...newFeraligatr]);assert.deepEqual(p.stages.map(s=>s.copies),[2,2,1]);
+ assert.equal(evolutionProfile(oldFeraligatr.slice(1)),null);assert.equal(B.evolutionAccessProfile(oldFeraligatr.map(C.cardById),oldFeraligatr.map(C.cardById)),null);
+ const g=['swsh8-156','swsh8-157'],vg=evolutionProfile([...twice(g),'swsh11-153'],g);assert.deepEqual(vg.stages.map(s=>s.searchSlots),[0,0]);
+ const good=evolutionProfile([...twice(g),'swsh1-163'],g);assert.ok(good.withSearch>vg.withSearch);assert.ok(good.withSearch<=1);
+});
+test('full ordinary Classic competitive comparisons expose evolution access, not Random or themed builds',()=>{
+ const cards=evolutionDeck([...twice(newFeraligatr),'swsh1-163']).map(c=>c.id),candidate={cards,energyTypes:['Water']};
+ const a=O.evaluate(candidate,'any','classic','competitive');assert.ok(a.matchup.best.evolutionAccess);assert.equal(a.matchup.best.evolutionAccess.draw,10);
+ assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
+});
