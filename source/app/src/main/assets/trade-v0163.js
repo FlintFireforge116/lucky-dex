@@ -365,6 +365,52 @@
     return null;
   }
 
+  // Reserve at most a third of the hourly board for relevant, fair exchanges.
+  // Use only discovered catalogue prints; never manufacture a card from a wishlist.
+  async function generateRelevantOffer(index,bucket,slot,wishlistBudget){
+    const {mode,source,rng,usedRequests,usedOffers}=bucket;
+    const metas=discoveredSets(source),identity=m=>`${m.source}:${norm(m.setName||m.setId)}`;
+    const wanted=wishlistBudget>0?(window.LuckyDexWishlist?.list(state)||[]).filter(c=>c.source===source):[];
+    const wantedIds=new Set(wanted.map(c=>c.id));
+    const identities=new Set(metas.map(identity));
+    const eligible=ownedCards(source).filter(c=>countOf(c)>1&&identities.has(setIdentity(c))&&!usedRequests.has(c.id));
+    const requests=[];
+    // Bound costly deck projections even for a mature 20,000-print collection.
+    for(const c of shuffle(eligible.sort((a,b)=>String(a.id).localeCompare(String(b.id))),rng).slice(0,48)){
+      if(safeSpareForPull(source,ownedEntry(c)))requests.push(c);
+      if(requests.length>=12)break;
+    }
+    // Try wishlist matches first across bounded requests, then ordinary missing prints.
+    for(const wantOnly of wanted.length?[true,false]:[false]){
+      for(const owned of requests){
+        const reqMeta=metas.find(m=>identity(m)===setIdentity(owned));
+        const reqSet=await ensureSetDetail(reqMeta);if(!reqSet)continue;
+        const exact=(reqSet.cards||[]).find(c=>String(c.id)===String(owned.id));
+        if(!exact||!tradeEligible(exact,reqSet))continue;
+        const request=normalizeTradeCard(exact,reqSet,source),reqClass=tradeRarityClass(request,reqSet);
+        if(!request||reqClass==null||reqClass==='achievement'||reqClass==='tcg:unknown'||!safeSpareForPull(source,ownedEntry(request)))continue;
+        let targets=metas.filter(m=>(mode==='same')===(identity(m)===identity(reqMeta)));
+        if(wantOnly)targets=targets.filter(m=>wanted.some(c=>String(c.setId)===String(m.setId)||norm(c.setName)===norm(m.setName)));
+        targets=shuffle(targets,rng).slice(0,4);
+        for(const meta of targets){
+          const set=await ensureSetDetail(meta);if(!set)continue;
+          const pool=(set.cards||[]).filter(c=>c?.id&&c.id!==request.id&&!usedOffers.has(c.id)&&tradeEligible(c,set)&&tradeRarityClass(c,set)===reqClass&&(!wantOnly||wantedIds.has(c.id)));
+          for(const candidate of shuffle(pool,rng).slice(0,24)){
+            const offer=normalizeTradeCard(candidate,set,source);if(!offer||ownedEntry(offer))continue;
+            // Enforce the same set/source/rarity rules after normalization, too.
+            if(sourceOf(offer)!==source||sourceOf(request)!==source||(mode==='same')!==sameSet(request,offer)||tradeRarityClass(offer)!==tradeRarityClass(request))continue;
+            const isWanted=wantedIds.has(offer.id);
+            if(!wantOnly&&isWanted)continue;
+            usedRequests.add(request.id);usedOffers.add(offer.id);
+            const trainer=TRAINERS[(hash32(`${slot}:${mode}:${source}:${index}:${request.id}:${offer.id}`)+index)%TRAINERS.length];
+            return {id:`${index}-${hash32(`${request.id}|${offer.id}|${trainer[0]}`).toString(36)}`,trainer:trainer[0],avatar:trainer[1],accepted:false,request,offer,reqTier:rarityTier(request.rarity||'Unknown'),offerTier:rarityTier(offer.rarity||'Unknown'),reqClass:tradeRarityClass(request),offerClass:tradeRarityClass(offer),relevance:wantOnly?'wishlist':'spare'};
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   async function buildMarket(slot){
     const fingerprint=openedSetFingerprint();
     const buckets=[];
@@ -382,12 +428,17 @@
       usedRequests:new Set(),usedOffers:new Set(),dead:false,produced:0
     }));
     const offers=[];
-    let rounds=0;
+    let rounds=0,relevant=0,wishlist=0;
     while(offers.length<MARKET_SIZE && rounds<MARKET_SIZE*3 && bucketState.some(b=>!b.dead)){
       rounds++;
       for(const bucket of bucketState){
         if(bucket.dead||offers.length>=MARKET_SIZE)continue;
-        const offer=await generateOffer(offers.length,bucket.mode,bucket.source,bucket.rng,bucket.usedRequests,bucket.usedOffers);
+        let offer=null;
+        if(bucket.produced%3===2&&relevant<8){
+          offer=await generateRelevantOffer(offers.length,bucket,slot,2-wishlist);
+          if(offer){relevant++;if(offer.relevance==='wishlist')wishlist++;}
+        }
+        if(!offer)offer=await generateOffer(offers.length,bucket.mode,bucket.source,bucket.rng,bucket.usedRequests,bucket.usedOffers);
         if(!offer){bucket.dead=true;continue;}
         offer.source=bucket.source;
         offer.sameSet=bucket.mode==='same';
@@ -431,7 +482,9 @@
     const market=trade.market;
     const isCurrent=market && market.version===MARKET_VERSION && market.slot===info.slot &&
       market.openedSetFingerprint===fingerprint && Array.isArray(market.listings);
-    if(isCurrent&&!force)return market.listings;
+    // A valid hourly snapshot is immutable even on a forced UI refresh.
+    // Ownership/wishlist edits must not reroll accepted or unaccepted listings.
+    if(isCurrent)return market.listings;
     if(marketBuildPromise)return marketBuildPromise;
 
     const previous=market&&Array.isArray(market.listings)?market:null;
@@ -823,7 +876,7 @@
       if(row.accepted)action='<div class="trade-accepted-stamp trade-action-full">✓ TRADE COMPLETE</div>';
       else if(can)action=`<button class="primary trade-accept trade-action-full ${last?'last-copy':''}" data-accept-trade="${safe(row.id)}"><b>${last?'ACCEPT TRADE · LAST COPY':'ACCEPT TRADE'}</b><span>Give ${safe(row.request.name)} · Receive ${safe(row.offer.name)}</span></button>`;
       else action=`<button class="trade-accept trade-action-full unavailable" disabled><b>NEED ${safe(row.request.name).toUpperCase()}</b><span>Find this card in ${safe(row.request.setName||row.request.setId)} to accept</span></button>`;
-      return `<article class="trade-offer ${row.accepted?'accepted':''} ${can?'trade-ready':'trade-missing'}" data-trade-offer="${safe(row.id)}"><div class="trade-person"><div class="trade-avatar">${row.avatar}</div><div class="trade-person-copy"><b>${safe(row.trainer)}</b><span>${row.accepted?'Trade completed':can?'You can make this trade':'Global listing · request not in your binder'}</span></div><div class="trade-online"><i></i>${row.accepted?'DONE':can?'READY':'ONLINE'}</div></div><div class="trade-pair">${cardSide(row.offer,'offer',row.id)}<div class="trade-arrow"><span>⇄</span></div>${cardSide(row.request,'request',row.id)}</div><div class="trade-meta"><div class="trade-deal-copy ${dealClass}"><b>${safe(dealCopy)}</b><span>${(row.offerClass??tradeRarityClass(row.offer))===(row.reqClass??tradeRarityClass(row.request))?tradeClassLabel(row.offerClass??tradeRarityClass(row.offer)):`${tradeClassLabel(row.offerClass??tradeRarityClass(row.offer))} ⇄ ${tradeClassLabel(row.reqClass??tradeRarityClass(row.request))}`} · ${tradeMode==='same'?'same set':'across discovered sets'}</span></div></div><div class="trade-action-row">${action}</div></article>`;
+      return `<article class="trade-offer ${row.accepted?'accepted':''} ${can?'trade-ready':'trade-missing'}" data-trade-offer="${safe(row.id)}"><div class="trade-person"><div class="trade-avatar">${row.avatar}</div><div class="trade-person-copy"><b>${safe(row.trainer)}</b><span>${row.accepted?'Trade completed':can?(row.relevance&&safeSpareForPull(sourceOf(row.request),ownedEntry(row.request))?(row.relevance==='wishlist'&&window.LuckyDexWishlist?.has(state,row.offer)?'Wishlist match · safe spare':'Safe spare opportunity'):'You can make this trade'):'Global listing · request not in your binder'}</span></div><div class="trade-online"><i></i>${row.accepted?'DONE':can?'READY':'ONLINE'}</div></div><div class="trade-pair">${cardSide(row.offer,'offer',row.id)}<div class="trade-arrow"><span>⇄</span></div>${cardSide(row.request,'request',row.id)}</div><div class="trade-meta"><div class="trade-deal-copy ${dealClass}"><b>${safe(dealCopy)}</b><span>${(row.offerClass??tradeRarityClass(row.offer))===(row.reqClass??tradeRarityClass(row.request))?tradeClassLabel(row.offerClass??tradeRarityClass(row.offer)):`${tradeClassLabel(row.offerClass??tradeRarityClass(row.offer))} ⇄ ${tradeClassLabel(row.reqClass??tradeRarityClass(row.request))}`} · ${tradeMode==='same'?'same set':'across discovered sets'}</span></div></div><div class="trade-action-row">${action}</div></article>`;
     }).join('');
 
     list.querySelectorAll('[data-accept-trade]').forEach(btn=>btn.onclick=()=>acceptTrade(btn.dataset.acceptTrade));
