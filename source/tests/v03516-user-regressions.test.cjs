@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 
-// Voltorb Flip: there is no cash-out path, and the in-board COINS display is
+// Voltorb Flip: the new opt-in cash-out has a distinct coin value, and the board display is
 // the actual Voltorb multiplier/payout value rather than an arbitrary ×20 UI value.
 const classics=require('../app/src/main/assets/arcade-classics.js');
 const classicsJs=fs.readFileSync(path.join(root,'app/src/main/assets/arcade-classics.js'),'utf8');
@@ -13,9 +13,9 @@ const sessionJs=fs.readFileSync(path.join(root,'app/src/main/assets/arcade-sessi
 assert.equal(typeof classics.voltorbDisplayCoins,'function','Voltorb must expose its display-payout rule for regression coverage');
 assert.equal(classics.voltorbDisplayCoins(5184),5184,'Voltorb COINS must show the board payout itself, not payout ×20');
 assert.match(classicsJs,/<span>PAYOUT<\/span><b id="voltorbBank">0<\/b>/,'Voltorb HUD must label the unbanked board value as PAYOUT, not profile coins');
-assert.doesNotMatch(html,/id="voltorbCashBtn"/,'Voltorb Flip must not expose a CASH OUT button');
-assert.doesNotMatch(classicsJs,/function cashVoltorb\b|voltorbCashBtn/,'Voltorb Flip must not retain a hidden cash-out implementation');
-assert.doesNotMatch(sessionJs,/voltorb:\{[^\n]*cash out/i,'Voltorb run instructions must not advertise cashing out');
+assert.match(html,/id="voltorbCashOutBtn" disabled/,'Voltorb cash-out begins disabled');
+assert.equal(typeof classics.cashOutVoltorb,'function');
+assert.match(sessionJs,/voltorb:\{[^\n]*cash out/i,'Voltorb run instructions describe the new cash-out option');
 
 // Tile Puzzle: completion is visual. If two source tiles are indistinguishable,
 // swapping only those tiles must count as a completed picture.
