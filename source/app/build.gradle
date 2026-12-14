@@ -2811,6 +2811,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214hy-arcade-reward-navigation.test.cjs',
         'tests/v08214id-surf-retirement-dream-economy.test.cjs',
         'tests/v08214ie-goldenrod-economy.test.cjs',
+        'tests/v08214if-remaining-arcade-economy.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }

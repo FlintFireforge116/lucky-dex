@@ -1,0 +1,8378 @@
+{
+  "benchmarkCoins": 600,
+  "assumptions": [
+    "Roulette enumerates selected occupancy states and base outcomes, plus default golden expectation; actual sessions vary.",
+    "Slots enumerate uniform stopped windows; excludes timing skill, free spins, power and Reel Time from expected net. Not a live return estimate.",
+    "Blender outcomes are hypothetical, not measured scores or times.",
+    "Unown repeats a seven-letter answer as a scoring model, not a real question sequence.",
+    "Fossil blind and hidden-location-informed pickaxe policies bank before collapse; the latter is an optimistic scenario, not a player model; all-buried totals are theoretical ceilings; no item/card/pack conversion to coins.",
+    "Fishing fights use a 200ms scripted tracking policy, exclude cast/menu time and do not model encounter frequency; bait spends Fishing Tokens only.",
+    "Coverage means initial quantitative scenarios, not human completion times or calibrated payouts."
+  ],
+  "coverage": [
+    {
+      "id": "berryPicker",
+      "name": "Berry Picker",
+      "venue": "Kalos Amie Garden",
+      "source": "arcade-amie.js",
+      "status": "pilot",
+      "kind": "skill or time",
+      "coverage": "pilot"
+    },
+    {
+      "id": "tilePuzzle",
+      "name": "Tile Puzzle",
+      "venue": "Kalos Amie Garden",
+      "source": "arcade-amie.js",
+      "status": "pilot",
+      "kind": "skill or time",
+      "coverage": "pilot"
+    },
+    {
+      "id": "voltorb",
+      "name": "Voltorb Flip",
+      "venue": "Game Corner",
+      "source": "arcade-classics.js",
+      "status": "pilot",
+      "kind": "risk/clear",
+      "coverage": "pilot"
+    },
+    {
+      "id": "ballDrop",
+      "name": "Poké Ball Drop",
+      "venue": "Game Corner",
+      "source": "arcade-ball-drop.js",
+      "status": "pilot",
+      "kind": "mixed rewards/variance",
+      "coverage": "pilot"
+    },
+    {
+      "id": "roulette",
+      "name": "Mauville Roulette",
+      "venue": "Game Corner",
+      "source": "arcade-roulette.js",
+      "status": "pending",
+      "kind": "wager: measure net, not gross",
+      "coverage": "remaining"
+    },
+    {
+      "id": "slotMachine",
+      "name": "Mauville Slot Machine",
+      "venue": "Game Corner",
+      "source": "arcade-slot-machine.js",
+      "status": "pending",
+      "kind": "wager: measure net, not gross",
+      "coverage": "remaining"
+    },
+    {
+      "id": "berry",
+      "name": "Berry Blender",
+      "venue": "Lilycove Contest Hall",
+      "source": "berry-blender.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "remaining"
+    },
+    {
+      "id": "fossil",
+      "name": "Fossil Dig",
+      "venue": "Oreburgh Mining Museum",
+      "source": "arcade-fossil-museum.js",
+      "status": "pending",
+      "kind": "mixed rewards",
+      "coverage": "remaining"
+    },
+    {
+      "id": "museum",
+      "name": "Museum Collection",
+      "venue": "Oreburgh Mining Museum",
+      "source": "arcade-fossil-museum.js",
+      "status": "collection/non-earner",
+      "kind": "collection",
+      "coverage": "non-earner"
+    },
+    {
+      "id": "unown",
+      "name": "Unown Decoder",
+      "venue": "Ruins of Alph",
+      "source": "arcade-unown.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "remaining"
+    },
+    {
+      "id": "quiz",
+      "name": "Who's That Pokémon?",
+      "venue": "Indigo Plateau",
+      "source": "arcade-quiz.js",
+      "status": "pilot",
+      "kind": "skill or time",
+      "coverage": "pilot"
+    },
+    {
+      "id": "dash",
+      "name": "Pokémon Dash",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-dash.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "goldenrod"
+    },
+    {
+      "id": "powerTrial",
+      "name": "Power Trial",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-power-trial.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "goldenrod"
+    },
+    {
+      "id": "impactTrial",
+      "name": "Impact Trial",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-impact-trial.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "goldenrod"
+    },
+    {
+      "id": "targetRange",
+      "name": "Target Range",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-target-range.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "goldenrod"
+    },
+    {
+      "id": "elementalGauntlet",
+      "name": "Elemental Gauntlet",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-elemental-gauntlet.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "goldenrod"
+    },
+    {
+      "id": "enduranceExpedition",
+      "name": "Endurance Expedition",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-endurance-expedition.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "goldenrod"
+    },
+    {
+      "id": "ekansHoop",
+      "name": "Ekans’ Hoop Hurl",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-ekans-hoop.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "digDigDig",
+      "name": "Dig! Dig! Dig!",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-dig-dig-dig.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "magikarpSplash",
+      "name": "Magikarp’s Splash",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-magikarp-splash.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "rockHarden",
+      "name": "Rock Harden",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-rock-harden.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "clefairy",
+      "name": "Clefairy Says",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "clefairy-memory.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "thunderingDynamo",
+      "name": "Thundering Dynamo",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-thundering-dynamo.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "snoreWar",
+      "name": "Snore War",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-snore-war.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "runRattataRun",
+      "name": "Run, Rattata, Run",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-run-rattata-run.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "sushiGoRound",
+      "name": "Sushi-Go-Round",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-sushi-go-round.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "clearCutChallenge",
+      "name": "Clear Cut Challenge",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-clear-cut.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "gutsyGolbat",
+      "name": "Gutsy Golbat",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-gutsy-golbat.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "furretFrolic",
+      "name": "Furret’s Frolic",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-furret-frolic.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "topsyTurvy",
+      "name": "Topsy-Turvy",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-topsy-turvy.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "barrierBall",
+      "name": "Barrier Ball",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-barrier-ball.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "pichuPowerPlant",
+      "name": "Pichu’s Power Plant",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-pichu-power-plant.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "rampageRollout",
+      "name": "Rampage Rollout",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-rampage-rollout.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "streamingStampede",
+      "name": "Streaming Stampede",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-streaming-stampede.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "delibirdDelivery",
+      "name": "Delibird’s Delivery",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-delibird-delivery.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "eggEmergency",
+      "name": "Egg Emergency",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-egg-emergency.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "eagerEevee",
+      "name": "Eager Eevee",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-eager-eevee.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "stadium"
+    },
+    {
+      "id": "iceCreamScoop",
+      "name": "Ice Cream Scoop",
+      "venue": "Dream World",
+      "source": "arcade-ice-cream-scoop.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "dream"
+    },
+    {
+      "id": "wailordWaterSpout",
+      "name": "Wailord’s Water Spout",
+      "venue": "Dream World",
+      "source": "arcade-wailord-water-spout.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "dream"
+    },
+    {
+      "id": "pokemonSeek",
+      "name": "Pokémon Seek",
+      "venue": "Dream World",
+      "source": "arcade-pokemon-seek.js",
+      "status": "pending",
+      "kind": "skill or time",
+      "coverage": "dream"
+    },
+    {
+      "id": "picross",
+      "name": "Pokémon Picross",
+      "venue": "Pokémon Picross",
+      "source": "arcade-picross.js",
+      "status": "pilot",
+      "kind": "finite first-clear",
+      "coverage": "pilot"
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "venue": "Fishing Lodge",
+      "source": "arcade-fishing.js",
+      "status": "pending",
+      "kind": "mixed rewards",
+      "coverage": "remaining"
+    }
+  ],
+  "roulette": {
+    "goldenRate": 0.004,
+    "rows": [
+      {
+        "occupied": 0,
+        "stake": 25,
+        "kind": "slot",
+        "outcomes": 12,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 0,
+        "stake": 25,
+        "kind": "pokemon",
+        "outcomes": 12,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 0,
+        "stake": 25,
+        "kind": "color",
+        "outcomes": 12,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 0,
+        "stake": 75,
+        "kind": "slot",
+        "outcomes": 12,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 0,
+        "stake": 75,
+        "kind": "pokemon",
+        "outcomes": 12,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 0,
+        "stake": 75,
+        "kind": "color",
+        "outcomes": 12,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 0,
+        "stake": 150,
+        "kind": "slot",
+        "outcomes": 12,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 0,
+        "stake": 150,
+        "kind": "pokemon",
+        "outcomes": 12,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 0,
+        "stake": 150,
+        "kind": "color",
+        "outcomes": 12,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 2,
+        "stake": 25,
+        "kind": "slot",
+        "outcomes": 10,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 2,
+        "stake": 25,
+        "kind": "pokemon",
+        "outcomes": 10,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 2,
+        "stake": 25,
+        "kind": "color",
+        "outcomes": 10,
+        "baseGross": 25.2,
+        "baseNet": 0.2,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1.2
+      },
+      {
+        "occupied": 2,
+        "stake": 75,
+        "kind": "slot",
+        "outcomes": 10,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 2,
+        "stake": 75,
+        "kind": "pokemon",
+        "outcomes": 10,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 2,
+        "stake": 75,
+        "kind": "color",
+        "outcomes": 10,
+        "baseGross": 75.2,
+        "baseNet": 0.2,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3.2
+      },
+      {
+        "occupied": 2,
+        "stake": 150,
+        "kind": "slot",
+        "outcomes": 10,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 2,
+        "stake": 150,
+        "kind": "pokemon",
+        "outcomes": 10,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 2,
+        "stake": 150,
+        "kind": "color",
+        "outcomes": 10,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 5,
+        "stake": 25,
+        "kind": "slot",
+        "outcomes": 7,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 5,
+        "stake": 25,
+        "kind": "pokemon",
+        "outcomes": 7,
+        "baseGross": 25,
+        "baseNet": 0,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 1
+      },
+      {
+        "occupied": 5,
+        "stake": 25,
+        "kind": "color",
+        "outcomes": 7,
+        "baseGross": 24.857,
+        "baseNet": -0.143,
+        "goldenMean": 1,
+        "netWithDefaultGolden": 0.857
+      },
+      {
+        "occupied": 5,
+        "stake": 75,
+        "kind": "slot",
+        "outcomes": 7,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 5,
+        "stake": 75,
+        "kind": "pokemon",
+        "outcomes": 7,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 5,
+        "stake": 75,
+        "kind": "color",
+        "outcomes": 7,
+        "baseGross": 75,
+        "baseNet": 0,
+        "goldenMean": 3,
+        "netWithDefaultGolden": 3
+      },
+      {
+        "occupied": 5,
+        "stake": 150,
+        "kind": "slot",
+        "outcomes": 7,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 5,
+        "stake": 150,
+        "kind": "pokemon",
+        "outcomes": 7,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      },
+      {
+        "occupied": 5,
+        "stake": 150,
+        "kind": "color",
+        "outcomes": 7,
+        "baseGross": 150,
+        "baseNet": 0,
+        "goldenMean": 6,
+        "netWithDefaultGolden": 6
+      }
+    ]
+  },
+  "slots": [
+    {
+      "stake": 25,
+      "windows": 9261,
+      "meanGross": 14.024,
+      "meanNet": -10.976,
+      "lossWindows": 7785,
+      "breakEvenWindows": 1358,
+      "profitWindows": 118,
+      "replayWindows": 27,
+      "meanPower": 0.006
+    },
+    {
+      "stake": 50,
+      "windows": 9261,
+      "meanGross": 42.072,
+      "meanNet": -7.928,
+      "lossWindows": 8897,
+      "breakEvenWindows": 61,
+      "profitWindows": 303,
+      "replayWindows": 81,
+      "meanPower": 0.017
+    },
+    {
+      "stake": 75,
+      "windows": 9261,
+      "meanGross": 70.119,
+      "meanNet": -4.881,
+      "lossWindows": 8725,
+      "breakEvenWindows": 67,
+      "profitWindows": 469,
+      "replayWindows": 135,
+      "meanPower": 0.028
+    }
+  ],
+  "blender": [
+    {
+      "scenario": "low accuracy",
+      "maxRpm": 30,
+      "best": 2,
+      "good": 5,
+      "miss": 12,
+      "rank": 4,
+      "coins": 137,
+      "seconds": null
+    },
+    {
+      "scenario": "mixed accuracy",
+      "maxRpm": 60,
+      "best": 10,
+      "good": 15,
+      "miss": 6,
+      "rank": 2,
+      "coins": 557,
+      "seconds": null
+    },
+    {
+      "scenario": "high accuracy",
+      "maxRpm": 90,
+      "best": 20,
+      "good": 10,
+      "miss": 0,
+      "rank": 1,
+      "coins": 883,
+      "seconds": null
+    }
+  ],
+  "unown": [
+    {
+      "mode": "easy",
+      "streak": 1,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 81,
+      "mistakeCoins": 16,
+      "answerTimeSeconds": 7.5
+    },
+    {
+      "mode": "easy",
+      "streak": 5,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 455,
+      "mistakeCoins": 91,
+      "answerTimeSeconds": 37.5
+    },
+    {
+      "mode": "easy",
+      "streak": 10,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 1032,
+      "mistakeCoins": 206,
+      "answerTimeSeconds": 75
+    },
+    {
+      "mode": "normal",
+      "streak": 1,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 106,
+      "mistakeCoins": 21,
+      "answerTimeSeconds": 9
+    },
+    {
+      "mode": "normal",
+      "streak": 5,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 592,
+      "mistakeCoins": 118,
+      "answerTimeSeconds": 45
+    },
+    {
+      "mode": "normal",
+      "streak": 10,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 1341,
+      "mistakeCoins": 268,
+      "answerTimeSeconds": 90
+    },
+    {
+      "mode": "hard",
+      "streak": 1,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 134,
+      "mistakeCoins": 27,
+      "answerTimeSeconds": 5
+    },
+    {
+      "mode": "hard",
+      "streak": 5,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 750,
+      "mistakeCoins": 150,
+      "answerTimeSeconds": 25
+    },
+    {
+      "mode": "hard",
+      "streak": 10,
+      "answer": "PIKACHU",
+      "remainingFraction": 0.5,
+      "cashoutCoins": 1701,
+      "mistakeCoins": 340,
+      "answerTimeSeconds": 50
+    }
+  ],
+  "fossil": {
+    "rows": [
+      {
+        "seed": 121400,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 150,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 210,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121401,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 45,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 235,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 45,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 355,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121402,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 40,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 360,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 290,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 670,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121403,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 145,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 145,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121404,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 200,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 260,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 200,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121405,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 300,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 550,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121406,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121407,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 250,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 310,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121408,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 295,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 355,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121409,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 310,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 570,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 310,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 630,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121410,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 210,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 210,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121411,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121412,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 355,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121413,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 410,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 410,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 410,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 410,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121414,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 155,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 305,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121415,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 235,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121416,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 145,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121417,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 45,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 165,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 45,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 165,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121418,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 330,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 450,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121419,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 480,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 555,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 480,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 675,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121420,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 1,
+        "fresh": {
+          "coins": 100,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 100,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 240,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121421,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 40,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 140,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 40,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 140,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121422,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 65,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 140,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 65,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121423,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 230,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121424,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 130,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 190,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121425,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 260,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 260,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121426,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 175,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 355,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121427,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 155,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 415,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 155,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 535,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121428,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 85,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 85,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121429,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 3,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121430,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 260,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 260,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121431,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 125,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 3,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 185,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121432,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121433,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 260,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121434,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 305,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 440,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121435,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121436,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 290,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 370,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 290,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 470,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121437,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 270,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 580,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121438,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 65,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 185,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121439,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 375,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 375,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 375,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 495,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121440,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 65,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 165,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 65,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 285,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121441,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 45,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 305,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 45,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 365,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121442,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 175,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 560,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121443,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 135,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 315,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121444,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 200,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 240,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 200,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 300,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121445,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121446,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121447,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 3,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 295,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121448,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 440,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 440,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121449,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 200,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 275,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 200,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 335,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121450,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 530,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121451,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 60,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 120,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121452,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121453,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 350,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 460,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 350,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 520,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121454,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 200,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 300,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 200,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 420,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121455,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 300,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 470,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 710,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121456,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 390,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 380,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 860,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121457,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 390,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 450,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121458,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 425,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 425,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121459,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 145,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121460,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 85,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 165,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 85,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 265,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121461,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 250,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 310,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 370,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121462,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121463,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 190,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 270,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 190,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 330,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121464,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 45,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 45,
+          "newExhibits": 4,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 400,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121465,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 100,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121466,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 100,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 100,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121467,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 170,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 230,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121468,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 250,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 470,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 470,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121469,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 250,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 310,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 370,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121470,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        },
+        "oracleComplete": {
+          "coins": 150,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        },
+        "allBuriedComplete": {
+          "coins": 270,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        }
+      },
+      {
+        "seed": 121471,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121472,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121473,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121474,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 170,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 210,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 170,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 345,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121475,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 255,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 385,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 5,
+        "allBuriedFresh": {
+          "coins": 255,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 445,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121476,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 140,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 140,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 350,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121477,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 125,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 125,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121478,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 340,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 415,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121479,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 40,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 120,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 40,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121480,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 520,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121481,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121482,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 135,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 195,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121483,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 105,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 105,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121484,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 95,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 155,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 95,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 155,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121485,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121486,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 255,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 315,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121487,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 200,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 240,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 200,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 375,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121488,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 195,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 195,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121489,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 220,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 375,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 220,
+          "newExhibits": 5,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 495,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121490,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 280,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121491,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 490,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 490,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 490,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 490,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121492,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 180,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121493,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 120,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 360,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121494,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 235,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 235,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121495,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 95,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 95,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 95,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 95,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121496,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 105,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 205,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 355,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 515,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121497,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 185,
+          "newExhibits": 1,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 315,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 185,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 375,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121498,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 105,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 185,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 105,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121499,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 80,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 80,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121500,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 100,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 2,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 220,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121501,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 40,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 140,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 40,
+          "newExhibits": 3,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121502,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 290,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 440,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 290,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 575,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121503,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 135,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 2,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 135,
+          "newExhibits": 0,
+          "cards": 1,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121504,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 230,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 6,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 350,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121505,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 0,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 160,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 0,
+          "newExhibits": 6,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 400,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121506,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 190,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 250,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121507,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 140,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 200,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121508,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 100,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 250,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 100,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 250,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121509,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 250,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 370,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 430,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121510,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 290,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 370,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 290,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 505,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121511,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 265,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 525,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 265,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 525,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121512,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 70,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 250,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 5,
+        "allBuriedFresh": {
+          "coins": 70,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 250,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121513,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 345,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 345,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 345,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 525,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121514,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 300,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 360,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121515,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 85,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 85,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121516,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 125,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 25,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 125,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121517,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 85,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 85,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 350,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121518,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 380,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 455,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 380,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 575,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121519,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 380,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 510,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 380,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 510,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121520,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 4,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 60,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 60,
+          "newExhibits": 3,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121521,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 320,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121522,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 3,
+        "recovered": 1,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 130,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 250,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "oracleRecovered": 3,
+        "allBuriedFresh": {
+          "coins": 250,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 380,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 1,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121523,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 270,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 310,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 520,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 620,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121524,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 230,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 365,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      },
+      {
+        "seed": 121525,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 130,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        },
+        "oracleComplete": {
+          "coins": 290,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 130,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        },
+        "allBuriedComplete": {
+          "coins": 365,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 2
+        }
+      },
+      {
+        "seed": 121526,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 5,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 360,
+          "newExhibits": 1,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleComplete": {
+          "coins": 435,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 360,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "allBuriedComplete": {
+          "coins": 495,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        }
+      },
+      {
+        "seed": 121527,
+        "hits": 17,
+        "remainingStability": 4,
+        "buried": 6,
+        "recovered": 0,
+        "fresh": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "complete": {
+          "coins": 0,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 0
+        },
+        "oracleFresh": {
+          "coins": 45,
+          "newExhibits": 2,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleComplete": {
+          "coins": 235,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "oracleRecovered": 4,
+        "allBuriedFresh": {
+          "coins": 45,
+          "newExhibits": 4,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        },
+        "allBuriedComplete": {
+          "coins": 355,
+          "newExhibits": 0,
+          "cards": 0,
+          "boosters": 0,
+          "inventory": 1
+        }
+      }
+    ],
+    "summary": {
+      "fresh": {
+        "coins": 0.781,
+        "newExhibits": 0.008,
+        "cards": 0,
+        "boosters": 0,
+        "inventory": 0
+      },
+      "complete": {
+        "coins": 1.797,
+        "newExhibits": 0,
+        "cards": 0,
+        "boosters": 0,
+        "inventory": 0
+      },
+      "oracleFresh": {
+        "coins": 119.922,
+        "newExhibits": 1.867,
+        "cards": 0.164,
+        "boosters": 0.031,
+        "inventory": 0.148
+      },
+      "oracleComplete": {
+        "coins": 253.672,
+        "newExhibits": 0,
+        "cards": 0.164,
+        "boosters": 0.031,
+        "inventory": 0.148
+      },
+      "allBuriedFresh": {
+        "coins": 135.547,
+        "newExhibits": 2.898,
+        "cards": 0.164,
+        "boosters": 0.031,
+        "inventory": 0.148
+      },
+      "allBuriedComplete": {
+        "coins": 340.508,
+        "newExhibits": 0,
+        "cards": 0.164,
+        "boosters": 0.031,
+        "inventory": 0.148
+      }
+    },
+    "meanRecovered": 0.016,
+    "meanOracleRecovered": 3.422,
+    "meanBuried": 4.516
+  },
+  "fishing": {
+    "rows": [
+      {
+        "id": 129,
+        "name": "Magikarp",
+        "rarity": "common",
+        "rod": "old",
+        "fishingTokens": 2,
+        "luckyCoins": 2
+      },
+      {
+        "id": 147,
+        "name": "Dratini",
+        "rarity": "rare",
+        "rod": "super",
+        "fishingTokens": 9,
+        "luckyCoins": 15
+      },
+      {
+        "id": 131,
+        "name": "Lapras",
+        "rarity": "very-rare",
+        "rod": "super",
+        "fishingTokens": 16,
+        "luckyCoins": 34
+      },
+      {
+        "id": 245,
+        "name": "Suicune",
+        "rarity": "legendary",
+        "rod": "deep",
+        "fishingTokens": 27,
+        "luckyCoins": 76
+      }
+    ],
+    "treasures": [
+      {
+        "id": "coin-pouch",
+        "weight": 34,
+        "fishingTokens": 12,
+        "luckyCoins": 20,
+        "extraKind": "coins",
+        "extraAmount": 650,
+        "totalLuckyCoins": 670
+      },
+      {
+        "id": "stardust",
+        "weight": 28,
+        "fishingTokens": 15,
+        "luckyCoins": 20,
+        "extraKind": "dust",
+        "extraAmount": 125,
+        "totalLuckyCoins": 20
+      },
+      {
+        "id": "pack-ticket",
+        "weight": 20,
+        "fishingTokens": 20,
+        "luckyCoins": 30,
+        "extraKind": "tickets",
+        "extraAmount": 1,
+        "totalLuckyCoins": 30
+      },
+      {
+        "id": "sealed-pack",
+        "weight": 10,
+        "fishingTokens": 28,
+        "luckyCoins": 45,
+        "extraKind": "pack",
+        "extraAmount": 1,
+        "totalLuckyCoins": 45
+      },
+      {
+        "id": "big-dust",
+        "weight": 5,
+        "fishingTokens": 40,
+        "luckyCoins": 65,
+        "extraKind": "dust",
+        "extraAmount": 225,
+        "totalLuckyCoins": 65
+      },
+      {
+        "id": "ticket-pair",
+        "weight": 3,
+        "fishingTokens": 55,
+        "luckyCoins": 90,
+        "extraKind": "tickets",
+        "extraAmount": 2,
+        "totalLuckyCoins": 90
+      }
+    ],
+    "bait": [
+      {
+        "id": "basic",
+        "tokenPrice": 10,
+        "quantity": 5,
+        "tokensPerCast": 2,
+        "luckyCoinCost": 0
+      },
+      {
+        "id": "honey",
+        "tokenPrice": 25,
+        "quantity": 5,
+        "tokensPerCast": 5,
+        "luckyCoinCost": 0
+      },
+      {
+        "id": "lure",
+        "tokenPrice": 55,
+        "quantity": 4,
+        "tokensPerCast": 13.75,
+        "luckyCoinCost": 0
+      },
+      {
+        "id": "pearl",
+        "tokenPrice": 90,
+        "quantity": 3,
+        "tokensPerCast": 30,
+        "luckyCoinCost": 0
+      }
+    ],
+    "fights": [
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 1,
+        "outcome": "caught",
+        "seconds": 21.936,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 2,
+        "outcome": "caught",
+        "seconds": 26.448,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 3,
+        "outcome": "caught",
+        "seconds": 24.496,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 4,
+        "outcome": "caught",
+        "seconds": 19.44,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 5,
+        "outcome": "caught",
+        "seconds": 25.584,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 6,
+        "outcome": "caught",
+        "seconds": 21.36,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 7,
+        "outcome": "caught",
+        "seconds": 19.008,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 8,
+        "outcome": "caught",
+        "seconds": 21.504,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 9,
+        "outcome": "caught",
+        "seconds": 30.256,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 10,
+        "outcome": "caught",
+        "seconds": 20.416,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 11,
+        "outcome": "caught",
+        "seconds": 25.904,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 12,
+        "outcome": "caught",
+        "seconds": 21.184,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 13,
+        "outcome": "caught",
+        "seconds": 19.408,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 14,
+        "outcome": "caught",
+        "seconds": 25.12,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 15,
+        "outcome": "caught",
+        "seconds": 30.496,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 16,
+        "outcome": "caught",
+        "seconds": 24.032,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 17,
+        "outcome": "caught",
+        "seconds": 19.328,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 18,
+        "outcome": "caught",
+        "seconds": 22.8,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 19,
+        "outcome": "caught",
+        "seconds": 19.92,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 20,
+        "outcome": "caught",
+        "seconds": 21.936,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 21,
+        "outcome": "caught",
+        "seconds": 22.944,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 22,
+        "outcome": "caught",
+        "seconds": 24.416,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 23,
+        "outcome": "caught",
+        "seconds": 24.464,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 24,
+        "outcome": "caught",
+        "seconds": 19.008,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 25,
+        "outcome": "caught",
+        "seconds": 19.008,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 26,
+        "outcome": "caught",
+        "seconds": 20.88,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 27,
+        "outcome": "caught",
+        "seconds": 25.056,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 28,
+        "outcome": "caught",
+        "seconds": 30.256,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 29,
+        "outcome": "caught",
+        "seconds": 21.968,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 30,
+        "outcome": "caught",
+        "seconds": 26.8,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 31,
+        "outcome": "caught",
+        "seconds": 21.36,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 32,
+        "outcome": "caught",
+        "seconds": 21.12,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 33,
+        "outcome": "caught",
+        "seconds": 22.528,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 34,
+        "outcome": "caught",
+        "seconds": 23.168,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 35,
+        "outcome": "caught",
+        "seconds": 26.864,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 36,
+        "outcome": "caught",
+        "seconds": 24.064,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 37,
+        "outcome": "caught",
+        "seconds": 18,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 38,
+        "outcome": "caught",
+        "seconds": 23.728,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 39,
+        "outcome": "caught",
+        "seconds": 20.464,
+        "coins": 2
+      },
+      {
+        "id": 129,
+        "rod": "old",
+        "seed": 40,
+        "outcome": "caught",
+        "seconds": 25.552,
+        "coins": 2
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 1,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 2,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 3,
+        "outcome": "escaped",
+        "seconds": 2.144,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 4,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 5,
+        "outcome": "escaped",
+        "seconds": 0.88,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 6,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 7,
+        "outcome": "escaped",
+        "seconds": 1.76,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 8,
+        "outcome": "escaped",
+        "seconds": 3.296,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 9,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 10,
+        "outcome": "escaped",
+        "seconds": 4.736,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 11,
+        "outcome": "escaped",
+        "seconds": 2.256,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 12,
+        "outcome": "escaped",
+        "seconds": 1.664,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 13,
+        "outcome": "escaped",
+        "seconds": 3.008,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 14,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 15,
+        "outcome": "escaped",
+        "seconds": 1.12,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 16,
+        "outcome": "escaped",
+        "seconds": 0.832,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 17,
+        "outcome": "escaped",
+        "seconds": 2.144,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 18,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 19,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 20,
+        "outcome": "escaped",
+        "seconds": 1.408,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 21,
+        "outcome": "escaped",
+        "seconds": 0.88,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 22,
+        "outcome": "escaped",
+        "seconds": 1.904,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 23,
+        "outcome": "escaped",
+        "seconds": 1.024,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 24,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 25,
+        "outcome": "escaped",
+        "seconds": 1.056,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 26,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 27,
+        "outcome": "escaped",
+        "seconds": 0.88,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 28,
+        "outcome": "escaped",
+        "seconds": 1.664,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 29,
+        "outcome": "escaped",
+        "seconds": 1.824,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 30,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 31,
+        "outcome": "escaped",
+        "seconds": 1.232,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 32,
+        "outcome": "escaped",
+        "seconds": 3.248,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 33,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 34,
+        "outcome": "escaped",
+        "seconds": 1.664,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 35,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 36,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 37,
+        "outcome": "escaped",
+        "seconds": 1.52,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 38,
+        "outcome": "escaped",
+        "seconds": 0.8,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 39,
+        "outcome": "escaped",
+        "seconds": 1.968,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "seed": 40,
+        "outcome": "escaped",
+        "seconds": 4.064,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 1,
+        "outcome": "escaped",
+        "seconds": 1.04,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 2,
+        "outcome": "escaped",
+        "seconds": 0.848,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 3,
+        "outcome": "caught",
+        "seconds": 22.256,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 4,
+        "outcome": "escaped",
+        "seconds": 1.008,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 5,
+        "outcome": "escaped",
+        "seconds": 6.656,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 6,
+        "outcome": "escaped",
+        "seconds": 1.008,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 7,
+        "outcome": "escaped",
+        "seconds": 10.64,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 8,
+        "outcome": "caught",
+        "seconds": 14.448,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 9,
+        "outcome": "escaped",
+        "seconds": 40.624,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 10,
+        "outcome": "caught",
+        "seconds": 37.2,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 11,
+        "outcome": "caught",
+        "seconds": 20.08,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 12,
+        "outcome": "caught",
+        "seconds": 17.344,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 13,
+        "outcome": "caught",
+        "seconds": 40.256,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 14,
+        "outcome": "escaped",
+        "seconds": 0.88,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 15,
+        "outcome": "caught",
+        "seconds": 24.608,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 16,
+        "outcome": "escaped",
+        "seconds": 0.976,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 17,
+        "outcome": "escaped",
+        "seconds": 3.28,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 18,
+        "outcome": "escaped",
+        "seconds": 3.152,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 19,
+        "outcome": "escaped",
+        "seconds": 1.072,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 20,
+        "outcome": "caught",
+        "seconds": 17.152,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 21,
+        "outcome": "caught",
+        "seconds": 15.04,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 22,
+        "outcome": "escaped",
+        "seconds": 7.344,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 23,
+        "outcome": "caught",
+        "seconds": 30.896,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 24,
+        "outcome": "caught",
+        "seconds": 34.192,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 25,
+        "outcome": "escaped",
+        "seconds": 1.696,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 26,
+        "outcome": "escaped",
+        "seconds": 1.104,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 27,
+        "outcome": "escaped",
+        "seconds": 45.008,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 28,
+        "outcome": "caught",
+        "seconds": 35.712,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 29,
+        "outcome": "escaped",
+        "seconds": 3.248,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 30,
+        "outcome": "escaped",
+        "seconds": 1.968,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 31,
+        "outcome": "escaped",
+        "seconds": 1.696,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 32,
+        "outcome": "caught",
+        "seconds": 19.056,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 33,
+        "outcome": "caught",
+        "seconds": 34.496,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 34,
+        "outcome": "caught",
+        "seconds": 30.432,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 35,
+        "outcome": "escaped",
+        "seconds": 0.944,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 36,
+        "outcome": "escaped",
+        "seconds": 0.944,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 37,
+        "outcome": "caught",
+        "seconds": 36.928,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 38,
+        "outcome": "escaped",
+        "seconds": 0.88,
+        "coins": 0
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 39,
+        "outcome": "caught",
+        "seconds": 24.608,
+        "coins": 34
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "seed": 40,
+        "outcome": "escaped",
+        "seconds": 9.584,
+        "coins": 0
+      }
+    ],
+    "summary": [
+      {
+        "id": 129,
+        "rod": "old",
+        "trials": 40,
+        "caught": 40,
+        "meanCoins": 2,
+        "meanFightSeconds": 23.056
+      },
+      {
+        "id": 131,
+        "rod": "old",
+        "trials": 40,
+        "caught": 0,
+        "meanCoins": 0,
+        "meanFightSeconds": 1.514
+      },
+      {
+        "id": 131,
+        "rod": "super",
+        "trials": 40,
+        "caught": 17,
+        "meanCoins": 14.45,
+        "meanFightSeconds": 15.008
+      }
+    ]
+  }
+}
