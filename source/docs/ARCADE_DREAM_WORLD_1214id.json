@@ -1,0 +1,350 @@
+{
+  "benchmarkCoins": 600,
+  "assumptions": [
+    "Raw base coins, before profile modifiers; rare events disabled.",
+    "Ice Cream: centred drops with no live physics or timing.",
+    "Wailord: scripted matching hits, all falls before hits; configured 90-second window, not measured input success.",
+    "Seek: synthetic result states with no movement or search penalties; assumed elapsed time, not measured solve time."
+  ],
+  "rows": [
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "easy",
+      "scenario": "centred drops",
+      "count": 3,
+      "score": 828,
+      "coins": 127,
+      "activeSeconds": null
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "easy",
+      "scenario": "centred drops",
+      "count": 10,
+      "score": 3425,
+      "coins": 383,
+      "activeSeconds": null
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "easy",
+      "scenario": "centred drops",
+      "count": 20,
+      "score": 8750,
+      "coins": 829,
+      "activeSeconds": null
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "easy",
+      "scenario": "scripted matching hits",
+      "count": 0,
+      "falls": 1,
+      "score": 0,
+      "coins": 32,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "easy",
+      "scenario": "scripted matching hits",
+      "count": 5,
+      "falls": 1,
+      "score": 4800,
+      "coins": 74,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "easy",
+      "scenario": "scripted matching hits",
+      "count": 15,
+      "falls": 1,
+      "score": 18900,
+      "coins": 198,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "easy",
+      "scenario": "scripted matching hits",
+      "count": 15,
+      "falls": 0,
+      "score": 28900,
+      "coins": 285,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "easy",
+      "scenario": "scripted matching hits",
+      "count": 30,
+      "falls": 0,
+      "score": 61300,
+      "coins": 569,
+      "activeSeconds": 90
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "easy",
+      "scenario": "timeout",
+      "itemFound": false,
+      "score": 0,
+      "coins": 28,
+      "activeSeconds": 110
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "easy",
+      "scenario": "target found",
+      "itemFound": false,
+      "score": 30000,
+      "coins": 285,
+      "activeSeconds": 60
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "easy",
+      "scenario": "target found",
+      "itemFound": false,
+      "score": 45000,
+      "coins": 413,
+      "activeSeconds": 30
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "easy",
+      "scenario": "target found",
+      "itemFound": true,
+      "score": 50000,
+      "coins": 455,
+      "activeSeconds": 30
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "normal",
+      "scenario": "centred drops",
+      "count": 3,
+      "score": 828,
+      "coins": 141,
+      "activeSeconds": null
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "normal",
+      "scenario": "centred drops",
+      "count": 10,
+      "score": 3425,
+      "coins": 425,
+      "activeSeconds": null
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "normal",
+      "scenario": "centred drops",
+      "count": 20,
+      "score": 8750,
+      "coins": 921,
+      "activeSeconds": null
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "normal",
+      "scenario": "scripted matching hits",
+      "count": 0,
+      "falls": 1,
+      "score": 0,
+      "coins": 35,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "normal",
+      "scenario": "scripted matching hits",
+      "count": 5,
+      "falls": 1,
+      "score": 4800,
+      "coins": 81,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "normal",
+      "scenario": "scripted matching hits",
+      "count": 15,
+      "falls": 1,
+      "score": 18900,
+      "coins": 215,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "normal",
+      "scenario": "scripted matching hits",
+      "count": 15,
+      "falls": 0,
+      "score": 28900,
+      "coins": 310,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "normal",
+      "scenario": "scripted matching hits",
+      "count": 30,
+      "falls": 0,
+      "score": 61300,
+      "coins": 619,
+      "activeSeconds": 90
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "normal",
+      "scenario": "timeout",
+      "itemFound": false,
+      "score": 0,
+      "coins": 30,
+      "activeSeconds": 90
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "normal",
+      "scenario": "target found",
+      "itemFound": false,
+      "score": 20000,
+      "coins": 212,
+      "activeSeconds": 60
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "normal",
+      "scenario": "target found",
+      "itemFound": false,
+      "score": 35000,
+      "coins": 348,
+      "activeSeconds": 30
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "normal",
+      "scenario": "target found",
+      "itemFound": true,
+      "score": 40000,
+      "coins": 394,
+      "activeSeconds": 30
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "hard",
+      "scenario": "centred drops",
+      "count": 3,
+      "score": 828,
+      "coins": 176,
+      "activeSeconds": null
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "hard",
+      "scenario": "centred drops",
+      "count": 10,
+      "score": 3425,
+      "coins": 532,
+      "activeSeconds": null
+    },
+    {
+      "game": "iceCreamScoop",
+      "difficulty": "hard",
+      "scenario": "centred drops",
+      "count": 20,
+      "score": 8750,
+      "coins": 1151,
+      "activeSeconds": null
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "hard",
+      "scenario": "scripted matching hits",
+      "count": 0,
+      "falls": 1,
+      "score": 0,
+      "coins": 41,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "hard",
+      "scenario": "scripted matching hits",
+      "count": 5,
+      "falls": 1,
+      "score": 4800,
+      "coins": 95,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "hard",
+      "scenario": "scripted matching hits",
+      "count": 15,
+      "falls": 1,
+      "score": 18900,
+      "coins": 254,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "hard",
+      "scenario": "scripted matching hits",
+      "count": 15,
+      "falls": 0,
+      "score": 28900,
+      "coins": 366,
+      "activeSeconds": 90
+    },
+    {
+      "game": "wailordWaterSpout",
+      "difficulty": "hard",
+      "scenario": "scripted matching hits",
+      "count": 30,
+      "falls": 0,
+      "score": 61300,
+      "coins": 730,
+      "activeSeconds": 90
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "hard",
+      "scenario": "timeout",
+      "itemFound": false,
+      "score": 0,
+      "coins": 34,
+      "activeSeconds": 75
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "hard",
+      "scenario": "target found",
+      "itemFound": false,
+      "score": 12500,
+      "coins": 161,
+      "activeSeconds": 60
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "hard",
+      "scenario": "target found",
+      "itemFound": false,
+      "score": 27500,
+      "coins": 314,
+      "activeSeconds": 30
+    },
+    {
+      "game": "pokemonSeek",
+      "difficulty": "hard",
+      "scenario": "target found",
+      "itemFound": true,
+      "score": 32500,
+      "coins": 365,
+      "activeSeconds": 30
+    }
+  ]
+}

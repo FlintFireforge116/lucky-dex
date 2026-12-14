@@ -2809,6 +2809,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214he-ball-drop-layout.test.cjs',
         'tests/v08214he-apk-build-mode.test.cjs',
         'tests/v08214hy-arcade-reward-navigation.test.cjs',
+        'tests/v08214id-surf-retirement-dream-economy.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }

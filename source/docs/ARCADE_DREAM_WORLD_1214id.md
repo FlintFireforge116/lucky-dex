@@ -1,0 +1,8 @@
+# Dream World economy and Pikachu Surf retirement — 1214id
+
+User requested full removal of Pikachu Surf (Pikachu's Beach DX / Summer Beach House). Removed the entire dedicated game implementation and asset tree, venue/launch owner, help, visible records adapter, result theme, rare-event settings and active achievement definitions. Removed game-specific tests and asset extraction tool. Keep legacy serialized statistics, claim IDs, earned cards, and balances; an old venue selection falls back to Amie Garden. Historical developer reports and design/asset provenance remain historical records; actual Pokémon TCG cards are not removed. No other Arcade payout changes.
+
+## Dream World (raw base coins)
+36 deterministic outcome scenarios across Easy/Normal/Hard, with rare events off. Normal Ice Cream Scoop: 3/10/20 centered drops pay 141/425/921 coins, without physics or measured time. Normal Wailord: 0 balls with a fall 35; 5 matching balls with a fall 81; 15 with a fall 215; 15 flawless 310; 30 flawless 619. The configured round is 90 seconds, not an input simulation. Normal Seek: timeout 30 coins, found in 60s 212, found in 30s 348, found in 30s with lost item 394. Seek results are synthetic scoring states without wrong-search/movement penalties; not measured solve times. Rare prizes, profile modifiers and UI overhead excluded. Reproduce with `node source/scripts/audit-dream-world-economy.cjs dream-world.json`.
+
+29 of 41 remaining earning activities now have quantitative scenarios/pilot evidence (Museum is excluded; Surf retired). Next: Goldenrod, wager net economics and remaining activities. Device and full APK CI unverified.

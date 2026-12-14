@@ -370,14 +370,6 @@
 
 
     // Summer Beach House · Pikachu's Beach DX.
-    push('pikachubeach_dx_first_clear','⚡','Super Surfer','Clear your first Pikachu’s Beach DX course.','arcade',{coins:500,dust:30},()=>[nonNeg(s().arcade?.pikachuBeach?.dx?.clears),1]);
-    push('pikachubeach_dx_hard_clear','◆','DX Daredevil','Clear Pikachu’s Beach DX on Hard.','arcade',{coins:1400,dust:90,tickets:1},()=>[nonNeg(s().arcade?.pikachuBeach?.dx?.hardClears),1]);
-    push('pikachubeach_dx_ring_hunter','◉','Ring Rider','Collect 50 rings across Pikachu’s Beach DX.','arcade',{coins:800,dust:50},()=>[nonNeg(s().arcade?.pikachuBeach?.dx?.totalRings),50]);
-    push('pikachubeach_dx_combo','↻','Combo Current','Reach a 10-hit combo in Pikachu’s Beach DX.','arcade',{coins:1000,dust:60},()=>[nonNeg(s().arcade?.pikachuBeach?.dx?.bestCombo),10]);
-    push('pikachubeach_dx_all_bosses','★','Storm Breaker','Defeat all five DX bosses across your runs.','arcade',{coins:2200,dust:150,tickets:2},()=>[Object.values(s().arcade?.pikachuBeach?.dx?.bossDefeats||{}).filter(v=>Number(v)>0).length,5]);
-    push('pikachubeach_dx_allies','♥','Surfing Squad','Befriend Seaking, Lapras and Natu in DX.','arcade',{coins:1400,dust:90,tickets:1},()=>[Object.values(s().arcade?.pikachuBeach?.dx?.alliesUsed||{}).filter(v=>Number(v)>0).length,3]);
-    push('pikachubeach_dx_flawless','🌊','Untouchable DX','Clear a DX course without taking damage.','arcade',{coins:1700,dust:110,tickets:1},()=>[nonNeg(s().arcade?.pikachuBeach?.dx?.flawlessClears),1]);
-    push('secret_pikachubeach_dx_lucky_wave','?','DX Golden Break','Land the rare Lucky Wave in DX.','arcade',{coins:2000,dust:140,tickets:1},()=>[nonNeg(s().arcade?.pikachuBeach?.dx?.luckyWavesLanded),1],{hidden:true});
 
     // Fishing Lodge.
     push('fishing_first_catch','🎣','First Bite','Land your first catch in Fishing.','arcade',{coins:300},()=>[nonNeg(s().arcade?.fishing?.catches),1]);

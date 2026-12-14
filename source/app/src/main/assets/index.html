@@ -52,7 +52,6 @@
   <link rel="stylesheet" href="arcade-ice-cream-scoop.css" />
   <link rel="stylesheet" href="arcade-wailord-water-spout.css" />
   <link rel="stylesheet" href="arcade-pokemon-seek.css" />
-  <link rel="stylesheet" href="arcade-pikachu-beach.css" />
   <link rel="stylesheet" href="arcade-picross.css" />
   <link rel="stylesheet" href="arcade-roulette.css" />
   <link rel="stylesheet" href="arcade-slot-machine.css" />
@@ -78,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>ic</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>id</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -95,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214ic</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214id</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -678,28 +677,6 @@
 
 
 
-        <div id="pikachuBeachGame" class="panel arcade-game pikachu-beach-game" hidden>
-          <div class="arcade-full-head pikachu-beach-head"><button class="game-exit" data-exit-game>‹ SUMMER BEACH HOUSE</button><div class="arcade-mascot"><img src="arcade/sprites/actors/pokemon/25.png" alt="Pikachu" /><span>ROUTE 19 · PIKACHU’S BEACH</span></div></div>
-          <div id="pikachuBeachStage" class="pikachu-beach-stage">
-            <div id="pikachuBeachDxView" class="pikachu-beach-mode-view is-ready">
-              <div class="pikachu-beach-subhead"><span>SUPER SURFING PIKACHU DX</span></div>
-              <div id="pikachuBeachDxReady" class="pikachu-beach-ready">
-                <div class="dx-ready-hero"><img class="dx-ready-surfer" src="arcade/pikachu-beach/dx/sprites/surfingpika/000.png" alt="Surfing Pikachu" draggable="false"><div><small>SUPER SURFING PIKACHU DX</small><b>PIKACHU’S BEACH</b></div></div>
-                <span>Line up with waves, jump and spin with ◀ ▶. ATTACK is Thunderbolt on the water and Iron Tail in the air.</span>
-                <div class="pikachu-beach-difficulty"><button type="button" data-pikachu-beach-dx-difficulty="easy">EASY</button><button type="button" data-pikachu-beach-dx-difficulty="normal" class="active">NORMAL</button><button type="button" data-pikachu-beach-dx-difficulty="hard">HARD</button></div>
-                <div id="pikachuBeachDxDistance" class="dx-distance"></div>
-                <button type="button" id="pikachuBeachDxStart" class="pikachu-beach-start">START SURFING</button>
-              </div>
-              <div class="dx-hud"><span><small>HP</small><b id="pikachuBeachDxHp">100</b></span><span><small>SCORE</small><b id="pikachuBeachDxScore">0</b></span><span><small>RINGS</small><b id="pikachuBeachDxRings">0</b></span><span><small>GOAL</small><b id="pikachuBeachDxProgress">0%</b></span></div>
-              <div id="pikachuBeachDxPlayfield" class="pikachu-beach-dx-playfield" aria-label="Super Surfing Pikachu DX playfield"><img class="dx-bg" src="arcade/pikachu-beach/dx/sprites/s_background/000.png" alt="" draggable="false"><div id="pikachuBeachDxEntities" class="dx-entities"></div><div id="pikachuBeachDxLucky" class="pikachu-beach-lucky" hidden>✦ LUCKY WAVE ✦</div></div>
-              <div id="pikachuBeachDxAllies" class="dx-ally-guide" aria-label="Companion effects"><span data-dx-ally-guide="seaking"><b>SEAKING</b><small>+5 rings on join</small></span><span data-dx-ally-guide="lapras"><b>LAPRAS</b><small>+20 HP · 5s shield</small></span><span data-dx-ally-guide="natu"><b>NATU</b><small>Auto-fires at threats</small></span></div>
-              <div id="pikachuBeachDxControls" class="dx-controls" hidden><button data-dx-control="jump">JUMP</button><button data-dx-control="up">▲</button><button data-dx-control="attack">ATTACK</button><button data-dx-control="left">◀</button><button data-dx-control="down">▼</button><button data-dx-control="right">▶</button></div>
-              <div id="pikachuBeachDxStatus" class="pikachu-beach-status" role="status">CHOOSE DIFFICULTY AND DISTANCE</div><div class="pikachu-beach-control-meta"><span>ATTACK: THUNDERBOLT · AIRBORNE: IRON TAIL</span><b id="pikachuBeachDxBest">BEST 0</b></div>
-              <div id="pikachuBeachDxPause" class="pikachu-beach-pause" hidden><div><small>DX</small><b>SURF PAUSED</b><span>Combat and distance are frozen.</span><button type="button" id="pikachuBeachDxResume">RESUME</button></div></div>
-            </div>
-          </div>
-        </div>
-
         <div id="dashGame" class="panel arcade-game dash-game" hidden>
           <div class="arcade-full-head dash-full-head"><button class="game-exit" data-exit-game>‹ ARCADE</button><div class="arcade-mascot"><img src="arcade/sprites/pokemon/78.png" alt="Rapidash" /><span>POKÉMON DASH RACE COURSE</span></div></div>
 
@@ -1231,7 +1208,6 @@
       <label>Dream Scoop · Ice Cream Scoop<select id="rareIceCreamDreamScoopOddsSelect"><option value="0">Off</option><option value="0.02">Vanilla · 2%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
       <label>Rainbow Dream Ball · Wailord<select id="rareWailordRainbowBallOddsSelect"><option value="0">Off</option><option value="0.02">Vanilla · 2%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
       <label>Dream Sparkle · Pokémon Seek<select id="rarePokemonSeekDreamSparkleOddsSelect"><option value="0">Off</option><option value="0.02">Vanilla · 2%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
-      <label>Lucky Wave · Pikachu’s Beach<select id="rarePikachuBeachLuckyWaveOddsSelect"><option value="0">Off</option><option value="0.02">Vanilla · 2%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
       <label>Fishing Treasure<select id="rareFishingTreasureOddsSelect"><option value="0">Off</option><option value="0.02">Vanilla · 2%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
       <label>Fishing Easter Junk<select id="rareFishingEasterJunkOddsSelect"><option value="0">Off</option><option value="0.01">Vanilla · 1%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
       <label>Fishing Jumbo Pokémon<select id="rareFishingJumboOddsSelect"><option value="0">Off</option><option value="0.015">Vanilla · 1.5%</option><option value="0.25">Test · 25%</option><option value="1">Always · 100%</option></select></label>
@@ -1569,11 +1545,6 @@
 <script src="arcade-pokemon-seek-core.js"></script>
 <script src="arcade-pokemon-seek-prizes.js"></script>
   <script src="arcade-pokemon-seek.js"></script>
-  <script src="arcade-pikachu-beach-prizes.js"></script>
-  <script src="arcade-pikachu-beach-dx-content.js"></script>
-  <script src="arcade-pikachu-beach-dx-core.js"></script>
-  <script src="arcade-pikachu-beach-dx.js"></script>
-  <script src="arcade-pikachu-beach.js"></script>
   <script src="arcade-ball-drop.js"></script>
   <script src="arcade-roulette-core.js"></script>
   <script src="arcade-roulette.js"></script>

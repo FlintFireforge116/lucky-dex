@@ -15,10 +15,11 @@ globalThis.LuckyDexAchievements={
 };
 let records;
 try{records=require('../app/src/main/assets/arcade-records.js');}catch(e){console.error(e.message);process.exit(1);}
-const required=['berryPicker','tilePuzzle','voltorb','dash','clearCutChallenge','eggEmergency','eagerEevee','iceCreamScoop','pokemonSeek','picross','pikachuBeach','fishing'];
+const required=['berryPicker','tilePuzzle','voltorb','dash','clearCutChallenge','eggEmergency','eagerEevee','iceCreamScoop','pokemonSeek','picross','fishing'];
 for(const id of required)assert.ok(records.SUPPORTED_GAME_IDS.includes(id),`registry includes ${id}`);
 for(const id of records.SUPPORTED_GAME_IDS)assert.ok(records.adapterFor(id),`adapter ${id}`);
 assert.equal(records.adapterFor('museum'),null);
+assert.equal(records.adapterFor('pikachuBeach'),null);
 assert.ok(records.getPermanent('dash').flatMap(s=>s.rows).some(r=>r.label==='Wins'&&r.value==='4'));
 assert.ok(records.getPermanent('rockHarden').flatMap(s=>s.rows).some(r=>r.label==='Gold Rewards Claimed'&&r.value==='1'));
 assert.ok(records.getPermanent('tilePuzzle').flatMap(s=>s.rows).some(r=>r.label==='Easy'&&r.value==='50.25s'),'Tile Puzzle PBs are stored in seconds and must display as seconds');

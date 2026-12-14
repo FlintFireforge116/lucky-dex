@@ -253,14 +253,6 @@ body.arcade-mode [data-page="arcade"].active{height:100%;position:relative;overf
 
 
 /* v0.52.0 Pikachu's Beach result presentation */
-.arcade-result-sheet[data-result-theme="beach"]{background:linear-gradient(rgba(37,131,185,.76),rgba(16,86,143,.88)),radial-gradient(circle at 50% 8%,rgba(255,236,155,.36),transparent 34%)}
-.arcade-result-sheet[data-result-theme="beach"] .arcade-result-card-v018{width:min(100%,430px);border:3px solid #f2d46c;border-radius:16px;background:linear-gradient(180deg,#fff7d8,#f6e8bd);color:#173c50;box-shadow:0 10px 0 rgba(8,77,117,.4),0 22px 48px rgba(4,44,78,.28);padding:16px}
-.arcade-result-sheet[data-result-theme="beach"] .eyebrow,.arcade-result-sheet[data-result-theme="beach"] #arcadeResultMode{color:#447284}
-.arcade-result-sheet[data-result-theme="beach"] #arcadeResultTitle{color:#124b6a;margin-bottom:10px}
-.arcade-result-sheet[data-result-theme="beach"] .arcade-result-metric{padding:10px;border:2px solid #2a86ad;border-radius:12px;background:#fffdf2;text-align:center}.arcade-result-sheet[data-result-theme="beach"] .arcade-result-metric span{color:#52717e;font-weight:900}.arcade-result-sheet[data-result-theme="beach"] .arcade-result-metric b{color:#0d557a;font-size:27px}
-.arcade-result-sheet[data-result-theme="beach"] .arcade-result-awards{padding:10px 0}.arcade-result-sheet[data-result-theme="beach"] .arcade-result-awards b{color:#94640a}
-.arcade-result-sheet[data-result-theme="beach"] .arcade-review-section{border-color:#7aa9b8;background:#fffaf0;color:#254755;border-radius:10px}.arcade-result-sheet[data-result-theme="beach"] .arcade-review-kv{border-color:#d9cea6}.arcade-result-sheet[data-result-theme="beach"] .arcade-review-kv span{color:#637985}.arcade-result-sheet[data-result-theme="beach"] .arcade-review-kv b{color:#1e4d62}
-.arcade-result-sheet[data-result-theme="beach"] .arcade-result-actions{grid-template-columns:1fr 1fr}.arcade-result-sheet[data-result-theme="beach"] .arcade-result-actions button{min-height:44px;border-radius:10px}.arcade-result-sheet[data-result-theme="beach"] #arcadeResultReplay{grid-column:1/-1;background:#187fab;color:#fff}.arcade-result-sheet[data-result-theme="beach"] #arcadeResultBack{background:#d29a1d;color:#fff}
 
 /* 1214gx: compact launch choice, independent of reward-ball pickups. */
 .ball-drop-actions .ball-drop-type-label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;font-size:11px;color:#d1ddf0}.ball-drop-type-label select{width:100%;min-width:0;max-width:100%;min-height:40px;border:1px solid #536b89;border-radius:8px;padding:5px 6px;background:#18283c;color:#fff;font-size:12px}.ball-drop-type-label select:disabled{opacity:.6}.ball-drop-actions #ballDropBtn{flex:0 0 auto;width:auto;align-self:end;min-height:40px}
