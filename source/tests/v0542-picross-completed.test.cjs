@@ -17,10 +17,10 @@ test('Picross can hydrate an already-cleared puzzle as a locked solved board',()
 });
 
 test('Picross first-clear payouts make larger puzzles meaningfully rewarding without mistake penalties',()=>{
-  assert.equal(core.firstClearCoins({width:5,height:5}),60);
-  assert.equal(core.firstClearCoins({width:10,height:10}),150);
-  assert.equal(core.firstClearCoins({width:15,height:15}),300);
-  assert.equal(core.firstClearCoins({width:20,height:15}),450);
+  assert.equal(core.firstClearCoins({width:5,height:5}),120);
+  assert.equal(core.firstClearCoins({width:10,height:10}),350);
+  assert.equal(core.firstClearCoins({width:15,height:15}),750);
+  assert.equal(core.firstClearCoins({width:20,height:15}),1200);
 });
 
 test('Opening a completed Picross level uses solved review mode and offers an explicit replay',()=>{

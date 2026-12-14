@@ -68,7 +68,7 @@
   }
   function registerFall(run){if(!run)return null;run.falls++;run.combo=0;run.multiplier=1;return {falls:run.falls,combo:0,multiplier:1};}
   function finalScore(run){if(!run)return 0;const base=Math.max(0,Number(run.score)||0),balls=Math.max(0,Number(run.openedBalls)||0),combo=Math.max(0,Number(run.bestCombo)||0),perfect=Number(run.falls||0)===0?CONFIG.perfectClearBonus:0;return Math.round(base+balls*CONFIG.ballCounterBonus+combo*CONFIG.comboBonus+perfect);}
-  function rewardForRun(run){const score=finalScore(run),mult=run?.difficulty==='hard'?1.18:run?.difficulty==='easy'?.92:1;return Math.max(25,Math.round(Math.min(700,35+score/105)*mult));}
+  function rewardForRun(run){const score=finalScore(run),mult=run?.difficulty==='hard'?1.18:run?.difficulty==='easy'?.92:1;return Math.max(25,Math.round(Math.min(1120,35+score/105*1.65)*mult));}
   function snapshot(run){return run?JSON.parse(JSON.stringify(run)):null;}
   return Object.freeze({CONFIG,DIFFICULTIES,SPECIES,difficultyProfile,speciesFor,availableSpecies,launchVector,createRun,makeBall,hitBall,registerFall,finalScore,rewardForRun,snapshot});
 });

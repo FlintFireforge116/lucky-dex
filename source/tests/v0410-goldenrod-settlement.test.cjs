@@ -60,7 +60,7 @@ test('final settlement pays exactly once, awards podium medals, unlocks progress
     const second=env.controller.settleCupOnce(cup);
     assert.equal(first.finalPlace,place);
     assert.equal(first.trophy,trophy);
-    assert.equal(first.coinsAwarded,[240,160,110][place-1]);
+    assert.equal(first.coinsAwarded,[480,320,220][place-1]);
     assert.equal(first,second,'completion guard should return the same settlement object');
     assert.equal(env.awardCalls,1,'cup payout must happen once');
     assert.equal(env.state.arcade.goldenrod.events.powerTrial.unlockedDivision,'poke');

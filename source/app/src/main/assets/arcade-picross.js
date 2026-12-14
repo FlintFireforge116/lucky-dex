@@ -53,7 +53,7 @@
     stopTimer();board=null;selectedPuzzleId=null;finished=false;selectedArea=Number(areaId)||0;const area=areaById.get(selectedArea);if(!area)return showAreas();setView('picrossLevelView');
     const r=arcadeRecord(),slots=area.slots||[],done=slots.filter(s=>r.completed?.[s.resource_id]).length;
     if($('picrossLevelTitle'))$('picrossLevelTitle').textContent=`AREA ${String(selectedArea).padStart(2,'0')}`;
-    if($('picrossLevelProgress'))$('picrossLevelProgress').textContent=`${done} / ${slots.length} COMPLETE`;
+    if($('picrossLevelProgress'))$('picrossLevelProgress').textContent=`${done} / ${slots.length} COMPLETE${done<slots.length?` · +${core.AREA_CLEAR_COINS} COINS ON AREA CLEAR`:""}`;
     const host=$('picrossLevelGrid');if(!host)return;
     const placed=new Map((area.slots||[]).map(slot=>[`${slot.x}:${slot.y}`,slot]));let html='';
     for(let y=0;y<3;y++)for(let x=0;x<5;x++){
@@ -61,7 +61,7 @@
       const puzzle=puzzleById.get(slot.resource_id),isDone=!!r.completed?.[slot.resource_id],label=core.stageNumber(selectedArea,Math.max(0,(Number(slot.stage_number)||1)-1));
       const preview=isDone?miniature(puzzle):'<span aria-hidden="true">?</span>';
       const name=puzzle?.kind==='tutorial'?String(puzzle.display_name||'Tutorial'):(isDone?String(puzzle?.display_name||'POKÉMON'):'HIDDEN');
-      html+=`<button type="button" class="picross-level-card${isDone?' is-complete':''}" data-picross-puzzle="${slot.resource_id}"><b>${label}</b><div class="picross-level-preview">${preview}</div><span>${puzzle?.width||slot.width}×${puzzle?.height||slot.height} · ${name}</span></button>`;
+      html+=`<button type="button" class="picross-level-card${isDone?' is-complete':''}" data-picross-puzzle="${slot.resource_id}"><b>${label}</b><div class="picross-level-preview">${preview}</div><span>${puzzle?.width||slot.width}×${puzzle?.height||slot.height} · ${name}</span>${!isDone&&puzzle?`<span>${core.firstClearCoins(puzzle)} COINS</span>`:""}</button>`;
     }
     host.innerHTML=html;
   }
@@ -168,11 +168,12 @@
   function completePuzzle(){
     if(!board||finished)return false;finished=true;stopTimer();closeFocusMode();renderBoardState();revealSolved({allowReplay:true});setStatus('Picture complete!',true);
     const puzzle=board.puzzle,r=arcadeRecord(),id=puzzle.resource_id,previous=r.completed?.[id]||null,elapsed=core.elapsedMs(board),firstClear=!previous,errorlessFirst=!previous||Number(previous.bestMistakes??Infinity)>0;
+    const payout=core.clearReward(puzzle,areaById.get(selectedArea),r.completed);
     r.completed=r.completed||{};r.bestTimesMs=r.bestTimesMs||{};r.completed[id]={area:selectedArea,timeMs:previous?.timeMs?Math.min(Number(previous.timeMs),elapsed):elapsed,bestMistakes:previous?.bestMistakes==null?board.mistakes:Math.min(Number(previous.bestMistakes),Number(board.mistakes||0)),completedAt:previous?.completedAt||Date.now()};
     r.bestTimesMs[id]=r.bestTimesMs[id]?Math.min(Number(r.bestTimesMs[id]),elapsed):elapsed;r.totalClears=Math.max(0,Number(r.totalClears)||0)+1;if(board.mistakes===0&&errorlessFirst)r.noMistakeClears=Math.max(0,Number(r.noMistakeClears)||0)+1;
-    let award={coinsAwarded:0,itemAwarded:null};if(firstClear){const coins=core.firstClearCoins(puzzle);award=platform()?.awardRun?platform().awardRun({gameId:'picross',label:'Pokémon Picross',score:1,coins,dailyEligible:false}):{coinsAwarded:coins,itemAwarded:null};}
+    let award={coinsAwarded:0,itemAwarded:null};if(firstClear){const coins=payout.coins;award=platform()?.awardRun?platform().awardRun({gameId:'picross',label:'Pokémon Picross',score:1,coins,dailyEligible:false}):{coinsAwarded:coins,itemAwarded:null};}
     save();const p=progress(),label=stageLabel(areaById.get(selectedArea),id),best=r.completed[id].timeMs;
-    const review={title:'PUZZLE COMPLETE',mode:label,difficulty:`${puzzle.width}×${puzzle.height}`,metricLabel:'TIME',metricValue:core.formatTime(elapsed),stats:[{label:'Mistakes',value:String(board.mistakes)},{label:'Unique pictures',value:`${p.uniqueClears} / ${p.totalStages}`},{label:'Areas complete',value:`${p.areasCleared} / ${p.totalAreas}`}],pbs:[{label:'Best time',value:core.formatTime(best),isNew:firstClear||elapsed<=best}],rewards:[{label:'Lucky Coins',value:firstClear?String(award.coinsAwarded||0):'First clear already claimed'}]};
+    const review={title:'PUZZLE COMPLETE',mode:label,difficulty:`${puzzle.width}×${puzzle.height}`,metricLabel:'TIME',metricValue:core.formatTime(elapsed),stats:[{label:'Mistakes',value:String(board.mistakes)},{label:'Unique pictures',value:`${p.uniqueClears} / ${p.totalStages}`},{label:'Areas complete',value:`${p.areasCleared} / ${p.totalAreas}`}],pbs:[{label:'Best time',value:core.formatTime(best),isNew:firstClear||elapsed<=best}],rewards:[{label:'Lucky Coins',value:firstClear?String(award.coinsAwarded||0):'First clear already claimed'},...(payout.areaBonus?[{label:'Area completion bonus (included, base)',value:String(payout.areaBonus)}]:[])]};
     setTimeout(()=>session()?.showResult?.('picross',{title:'PUZZLE COMPLETE',metricLabel:'TIME',metricValue:core.formatTime(elapsed),coinsAwarded:award.coinsAwarded||0,bestText:firstClear?'FIRST CLEAR':`BEST ${core.formatTime(best)}`,review,replayLabel:'VIEW PICTURE',onReplay:()=>viewSolvedPicture(),changeLabel:'LEVEL SELECT',onChange:()=>showLevels(selectedArea),onBack:()=>root.LuckyDexArcadeWorld?.backFromGame?.(true)}),280);
     return true;
   }

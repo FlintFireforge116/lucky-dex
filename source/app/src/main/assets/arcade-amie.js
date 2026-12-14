@@ -9,8 +9,10 @@ const BERRIES=[
 {id:'durin',name:'Durin',image:'arcade/sprites/items/durin-berry.png'},
 {id:'nomel',name:'Nomel',image:'arcade/sprites/items/nomel-berry.png'}];
 const BERRY_MODES={easy:{durationMs:60000,berries:3,maxCustomers:1,missLimit:null},normal:{durationMs:60000,berries:5,maxCustomers:2,missLimit:null},hard:{durationMs:60000,berries:7,maxCustomers:3,missLimit:null},unlimited:{durationMs:null,berries:5,maxCustomers:3,missLimit:3}};
-const BERRY_META={easy:{patience:6500,cap:70,daily:15},normal:{patience:5200,cap:100,daily:25},hard:{patience:4100,cap:140,daily:35},unlimited:{patience:3600,cap:150,daily:45}};
+const BERRY_META={easy:{patience:6500,cap:220,daily:15},normal:{patience:5200,cap:350,daily:25},hard:{patience:4100,cap:500,daily:35},unlimited:{patience:3600,cap:900,daily:45}};
 const BERRY_STREAK=15;
+function berryCoins(mode,score){const n=Math.max(0,Number(score)||0),meta=BERRY_META[mode]||BERRY_META.easy;return Math.min(meta.cap,Math.round(n/10));}
+function tileCoins(mode,elapsed,moves){const cfg=TILE_MODES[mode]||TILE_MODES.easy;const min=mode==='hard'?300:mode==='normal'?180:100;return Math.max(min,Math.round(cfg.rows*cfg.cols*14-Math.min(140,Math.max(0,Number(elapsed)||0)/1.5)-Math.min(140,Math.max(0,Number(moves)||0)*.7)));}
 const TILE_MODES={easy:{rows:4,cols:5},normal:{rows:5,cols:6},hard:{rows:6,cols:8}};
 let active=null,berryMode='easy',tileMode='easy',berry=null,tile=null,lastTileSceneId=null;
 const $=id=>typeof document!=='undefined'?document.getElementById(id):null;
@@ -202,7 +204,7 @@ async function finishBerry(){
  if(!berry?.running||berry.finished)return;const run=berry;run.finished=true;dispose(run);
  const best=root.state?.arcade?.bestBerryPicker,previousBest=best&&Object.hasOwn(best,berryMode)?Number(best[berryMode])||0:0;
  if(best&&Object.hasOwn(best,berryMode))best[berryMode]=Math.max(previousBest,run.score);
- const meta=BERRY_META[berryMode],coins=clamp(Math.round(run.score/24),20,meta.cap),reward=award('berryPicker','Berry Picker',run.score,coins,run.served>=meta.daily,{key:'berry',amount:berryMode==='hard'?4:berryMode==='normal'?3:2});
+ const meta=BERRY_META[berryMode],coins=berryCoins(berryMode,run.score),reward=award('berryPicker','Berry Picker',run.score,coins,run.served>=meta.daily,{key:'berry',amount:berryMode==='hard'?4:berryMode==='normal'?3:2});
  let rareLabel='';const rr=rareRewards(),attempt=run.attempt;
  try{if(rr&&root.state&&attempt?.id){if(attempt.special?.delivered){if(!attempt.reward)await resolveBerrySpecial(attempt,run);if(attempt.reward){const claim=await rr.claimAttempt(root.state,'berryPicker',attempt.id,r=>rareBridge()?.grantReward?.(r));rareLabel=claim?.result?.label||attempt.reward.label||'Special reward';}else throw new Error('Golden Berry reward is still unavailable');}else rr.abandonAttempt(root.state,'berryPicker',attempt.id);}}catch(error){message('berryPicker','Run complete, but your Golden Berry reward is still reserved. Play again online to retry the claim.');console.error?.('[LuckyDex] Berry special reward claim failed',error);}if(attempt?.special?.delivered&&Number(run.misses||0)===0)root.LuckyDexAchievementTelemetryV0413?.record?.(root.state,'berry:golden-perfect',{mode:berryMode,score:run.score});persistBerryAttempt();root.save?.();
  const review={title:berryMode==='unlimited'?'THREE MISSES':'TIME!',mode:berryMode==='unlimited'?'Unlimited':berryMode[0].toUpperCase()+berryMode.slice(1),difficulty:berryMode==='unlimited'?'Survival':berryMode[0].toUpperCase()+berryMode.slice(1),metricLabel:'BERRIES SERVED',metricValue:String(run.served),stats:[{label:'Score',value:String(run.score)},{label:'Served',value:String(run.served)},{label:'Best Combo',value:String(run.combo)},{label:'Misses',value:String(run.misses)}],pbs:[{label:'Best Score',value:String(best?.[berryMode]||run.score),isNew:run.score>previousBest}],rewards:[{label:'Lucky Coins',value:String(reward.coinsAwarded||0)},...(reward.itemAwarded?[{label:'Bonus',value:platform()?.formatItemAward?.(reward.itemAwarded)||''}]:[]),...(rareLabel?[{label:'Special delivery',value:rareLabel}]:[])]};
@@ -301,7 +303,7 @@ function startTile(){if(active!=='tilePuzzle')return;const scene=tile?.finished?
 async function finishTile(){
  if(!tile?.running||tile.finished)return;const run=tile;run.finished=true;run.elapsed=(performance.now()-run.started)/1000;run.running=false;if(run.raf!=null)cancelAnimationFrame(run.raf);run.raf=null;renderTileCanvas(run,performance.now());
  const best=root.state?.arcade?.bestTilePuzzle,previousBest=best&&Object.hasOwn(best,tileMode)&&best[tileMode]!=null?Number(best[tileMode]):null;if(best&&Object.hasOwn(best,tileMode)){if(previousBest==null||run.elapsed<previousBest)best[tileMode]=Number(run.elapsed.toFixed(2));}
- const cfg=TILE_MODES[tileMode],elapsed=run.elapsed,coins=clamp(Math.round(cfg.rows*cfg.cols*2.2-Math.min(35,elapsed/6)-Math.min(35,run.moves/10)),25,tileMode==='hard'?130:tileMode==='normal'?90:60),score=Math.max(1,Math.round(12000-elapsed*12-run.moves*8)),reward=award('tilePuzzle','Tile Puzzle',score,coins,elapsed<(tileMode==='hard'?300:tileMode==='normal'?180:100),{key:'berry',amount:tileMode==='hard'?3:2});
+ const cfg=TILE_MODES[tileMode],elapsed=run.elapsed,coins=tileCoins(tileMode,elapsed,run.moves),score=Math.max(1,Math.round(12000-elapsed*12-run.moves*8)),reward=award('tilePuzzle','Tile Puzzle',score,coins,elapsed<(tileMode==='hard'?300:tileMode==='normal'?180:100),{key:'berry',amount:tileMode==='hard'?3:2});
  let rareLabel='',rareReveal=null;const rr=rareRewards(),bridge=rareBridge(),attempt=run.attempt;
  try{
   if(rr&&root.state&&attempt?.id){
@@ -337,7 +339,7 @@ function install(){
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('tilePuzzleReferenceOverlay')?.hidden)closeTileReference();});
  root.addEventListener('resize',()=>{updateTileOrientationButton();if(tile&&!tile.running&&!tile.disposed)renderTileCanvas(tile,performance.now());});
 }
-const api={BERRIES,BERRY_MODES,TILE_MODES,swapTiles,isSolvedSwap,isSolvedVisualSwap,tileRect,startBerry,startTile,setBerryMode,setTileMode,open,close,activeGame};
+const api={BERRIES,BERRY_MODES,TILE_MODES,berryCoins,tileCoins,swapTiles,isSolvedSwap,isSolvedVisualSwap,tileRect,startBerry,startTile,setBerryMode,setTileMode,open,close,activeGame};
 root.LuckyDexAmie=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof document!=='undefined')install();
 })(typeof window!=='undefined'?window:globalThis);
 

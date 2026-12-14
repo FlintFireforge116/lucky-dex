@@ -18,6 +18,7 @@
   const CUP_REWARDS=Object.freeze({
     rookie:Object.freeze([240,160,110,70,50,40]),poke:Object.freeze([300,200,140,90,65,50]),great:Object.freeze([380,250,175,115,80,60]),ultra:Object.freeze([480,320,220,145,100,75]),master:Object.freeze([620,410,285,185,125,95])
   });
+  const CUP_EVENT_MULTIPLIER=Object.freeze({dash:1.75,powerTrial:2,impactTrial:2.25,targetRange:2.25,elementalGauntlet:3,enduranceExpedition:4});
   const ui={screen:'events',eventId:null,mode:null,difficulty:'normal',divisionId:'rookie',type:null,participantKey:null,attackType:null,participantQuery:'',participantSort:'stat-desc',lastScoreboard:null,lastFinal:null};
   let cup=null,wired=false;
   const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -60,7 +61,7 @@
     });
     return list;
   }
-  function rewardForCup(divisionId,place){const row=CUP_REWARDS[core.division(divisionId).id]||CUP_REWARDS.rookie;return row[Math.max(1,Math.min(6,Math.trunc(Number(place)||6)))-1]||0;}
+  function rewardForCup(divisionId,place,eventId){const row=CUP_REWARDS[core.division(divisionId).id]||CUP_REWARDS.rookie;return Math.round((row[Math.max(1,Math.min(6,Math.trunc(Number(place)||6)))-1]||0)*(CUP_EVENT_MULTIPLIER[eventId]||1));}
   function recordsCore(){return root.LuckyDexArcadeRecordsCore||globalThis.LuckyDexArcadeRecordsCore||null;}
 
   function eventCardsModel(adapterApi=adapters()){
@@ -103,7 +104,7 @@
   function renderDifficultyOptions(){return `<div class="goldenrod-mode-grid goldenrod-difficulty-grid"><button data-goldenrod-difficulty="easy"><b>EASY</b><span>Relaxed practice</span></button><button data-goldenrod-difficulty="normal"><b>NORMAL</b><span>Standard practice</span></button><button data-goldenrod-difficulty="hard"><b>HARD</b><span>Full-speed practice</span></button></div>`;}
   function renderDifficulties(){return `${renderHeader('Choose an Exhibition difficulty. Stats are unrestricted.')}<button class="goldenrod-back" data-goldenrod-back="modes">‹ MODES</button>${renderDifficultyOptions()}`;}
   function renderDivisions(){
-    const unlocked=new Set(unlockedDivisionIds(ui.eventId));return `${renderHeader(ui.mode==='type'?'Choose an unlocked division for this Type Cup.':'Choose your competitive division.')}<button class="goldenrod-back" data-goldenrod-back="modes">‹ MODES</button><div class="goldenrod-division-grid">${core.DIVISIONS.map(d=>`<button data-goldenrod-division="${d.id}" ${unlocked.has(d.id)?'':'disabled'}><b>${d.label}</b><span>${d.maxStat==null?'UNRESTRICTED':`STAT ≤ ${d.maxStat}`}</span><small>${eventState(ui.eventId).divisionTrophies?.[d.id]?.toUpperCase()||''}</small></button>`).join('')}</div>`;
+    const unlocked=new Set(unlockedDivisionIds(ui.eventId));return `${renderHeader(ui.mode==='type'?'Choose an unlocked division for this Type Cup.':'Choose your competitive division.')}<button class="goldenrod-back" data-goldenrod-back="modes">‹ MODES</button><div class="goldenrod-division-grid">${core.DIVISIONS.map(d=>`<button data-goldenrod-division="${d.id}" ${unlocked.has(d.id)?'':'disabled'}><b>${d.label}</b><span>${d.maxStat==null?'UNRESTRICTED':`STAT ≤ ${d.maxStat}`}</span><small>1ST · ${rewardForCup(d.id,1,ui.eventId)} COINS</small><small>${eventState(ui.eventId).divisionTrophies?.[d.id]?.toUpperCase()||''}</small></button>`).join('')}</div>`;
   }
   function renderTypes(){return `${renderHeader('Type Cups use the same division cap with a themed field.')}<button class="goldenrod-back" data-goldenrod-back="divisions">‹ DIVISIONS</button><div class="goldenrod-type-grid">${TYPE_ORDER.map(type=>`<button data-goldenrod-type="${type}"><b>${titleCase(type)}</b></button>`).join('')}</div>`;}
   function participantRows(){
@@ -207,7 +208,7 @@
     if(!cupValue||cupValue.abandoned||cupValue.rounds?.length<3)return null;
     return core.completeCupOnce(cupValue,()=>{
       const standings=core.standings(cupValue),playerStanding=standings.find(r=>r.id==='player')||standings[standings.length-1];
-      const finalPlace=playerStanding?.place||6,trophy=core.trophyForPlace(finalPlace),coins=rewardForCup(cupValue.divisionId,finalPlace);
+      const finalPlace=playerStanding?.place||6,trophy=core.trophyForPlace(finalPlace),coins=rewardForCup(cupValue.divisionId,finalPlace,cupValue.eventId);
       const event=eventState(cupValue.eventId),beforeDivision=event.unlockedDivision,beforeType=!!event.typeCupsUnlocked;
       const progress=stateApi.applyCupProgress(event,{mode:cupValue.mode,divisionId:cupValue.divisionId,type:cupValue.type,finalPlace,trophy});
       const unlocks=[];
@@ -278,5 +279,5 @@
     document.addEventListener('change',e=>{const field=e.target?.closest?.('[data-goldenrod-participant-sort]');if(!field)return;const allowed=new Set(participantSortOptions(selectedAdapter()?.statKey).map(o=>o.value));ui.participantSort=allowed.has(field.value)?field.value:'stat-desc';refreshParticipantGrid();});
   }
 
-  return Object.freeze({EVENTS,TYPE_ORDER,CUP_REWARDS,rewardForCup,eventCardsModel,flowSteps,renderEventCards,renderDifficultyOptions,participantSortOptions,sortParticipantRows,scoreboardModel,finalModel,open,close,startExhibition,startCup,launchRound,acceptRoundResult,settleCupOnce,abandonActiveCup,renderTrophyCabinet,activeCup});
+  return Object.freeze({EVENTS,TYPE_ORDER,CUP_REWARDS,CUP_EVENT_MULTIPLIER,rewardForCup,eventCardsModel,flowSteps,renderEventCards,renderDifficultyOptions,participantSortOptions,sortParticipantRows,scoreboardModel,finalModel,open,close,startExhibition,startCup,launchRound,acceptRoundResult,settleCupOnce,abandonActiveCup,renderTrophyCabinet,activeCup});
 });

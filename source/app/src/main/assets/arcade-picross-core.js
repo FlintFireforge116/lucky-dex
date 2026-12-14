@@ -134,7 +134,14 @@
   }
   function firstClearCoins(puzzle){
     const cells=Math.max(0,Number(puzzle?.width)||0)*Math.max(0,Number(puzzle?.height)||0);
-    if(cells<=25)return 60;if(cells<=100)return 150;if(cells<=225)return 300;return 450;
+    if(cells<=25)return 120;if(cells<=100)return 350;if(cells<=225)return 750;return 1200;
+  }
+  const AREA_CLEAR_COINS=600;
+  function clearReward(puzzle,area,completed={}){
+    const id=puzzle?.resource_id,slots=Array.isArray(area?.slots)?area.slots:[];
+    if(!id||completed?.[id]||!slots.some(s=>s.resource_id===id))return {firstClearCoins:0,areaBonus:0,coins:0};
+    const base=firstClearCoins(puzzle),areaBonus=slots.every(s=>s.resource_id===id||!!completed?.[s.resource_id])?AREA_CLEAR_COINS:0;
+    return {firstClearCoins:base,areaBonus,coins:base+areaBonus};
   }
   function cellsBetween(x0,y0,x1,y1){
     x0=Math.trunc(Number(x0));y0=Math.trunc(Number(y0));x1=Math.trunc(Number(x1));y1=Math.trunc(Number(y1));
@@ -171,5 +178,5 @@
   function formatTime(ms){const total=Math.max(0,Math.round((Number(ms)||0)/1000));const min=Math.floor(total/60),sec=total%60;return `${min}:${String(sec).padStart(2,'0')}`;}
   function stageNumber(area,slotIndex){return `S${String(Number(area)||0).padStart(2,'0')}-${String(Number(slotIndex)+1).padStart(2,'0')}`;}
 
-  return {MARKS,clamp,cluesForLine,cluesForRows,cluesForColumns,normalizePuzzle,createBoard,createSolvedBoard,applyMark,setMark,undo,reset,isSolved,rowSolved,columnSolved,resolvedCluesForLine,elapsedMs,progressSummary,firstClearCoins,cellsBetween,dragMarkAllowed,normalBoardGeometry,gridCellAtPoint,formatTime,stageNumber};
+  return {MARKS,clamp,cluesForLine,cluesForRows,cluesForColumns,normalizePuzzle,createBoard,createSolvedBoard,applyMark,setMark,undo,reset,isSolved,rowSolved,columnSolved,resolvedCluesForLine,elapsedMs,progressSummary,firstClearCoins,clearReward,AREA_CLEAR_COINS,cellsBetween,dragMarkAllowed,normalBoardGeometry,gridCellAtPoint,formatTime,stageNumber};
 });
