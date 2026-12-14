@@ -1213,3 +1213,7 @@ Retain 2400 level-one clear coins; increase subsequent levels by 200 per level t
 ### 1214ii — Targeted Stadium calibration
 Raise first through third place in Sushi, Delibird, Egg, Eager Eevee and Streaming Stampede; keep fourth place unchanged. Other fifteen games, timings, CPU, scoring, prizes and settlement unchanged. IC baseline retained, II current audit generated. Provisional until device testing. Fishing collection incentives and final acceptance remain.
 Host verification: 70/70 focused tests, 186/186 APK audit group, 30 release parity contracts and copy-generator parity pass. IH remote run in progress at last check; II remote CI and Android acceptance pending.
+
+
+### 1214ij — Fishing collection incentives
+Finite global Fishing Book first-species rewards (120–600 coins by rarity), included in actual catch settlement and result/history. Existing records not paid retroactively; repeat catch, token, treasure and tackle economics untouched. Final gameplay acceptance remains.

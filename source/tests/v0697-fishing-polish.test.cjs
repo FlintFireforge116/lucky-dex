@@ -43,6 +43,10 @@ test('silhouette rendering uses the selected location proxy rather than catch id
 });
 
 test('reachable-caught counter treats availableSpecies results as species IDs',()=>{
-  assert.match(js,/availableSpecies\(a,s\.selectedRod\)\.map\(id=>Number\(id\)\)/);
-  assert.doesNotMatch(js,/availableSpecies\(a,s\.selectedRod\)\.map\(row=>Number\(row\.speciesId\)\)/);
+  global.LuckyDexFishingCore=require('../app/src/main/assets/arcade-fishing-core.js');
+  const api=require('../app/src/main/assets/arcade-fishing.js');
+  const area={id:'test-spot',pool:[{speciesId:129,minRod:'old'},{speciesId:147,minRod:'super'}]},progress={areaCaught:{'test-spot':[129,147]}};
+  const old=api.spotProgressSummary(progress,area,'old'),advanced=api.spotProgressSummary(progress,area,'super');
+  assert.equal(old.reachableCaught,1);assert.equal(old.reachableTotal,1);
+  assert.equal(advanced.reachableCaught,2);assert.equal(advanced.reachableTotal,2);
 });

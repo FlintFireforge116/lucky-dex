@@ -24,5 +24,6 @@ test('landed Pokemon actually credits and renders Fishing Tokens in the wallet',
 test('escaped catch opens the same blocking popup with KEEP FISHING',async()=>{
  const fixed=Base.createCatch({species:Species.byId[129],rolls:{size:.5},rod:'old'}),{map,getRaf}=setup({rollCatch:()=>fixed,stepFight(run){run.phase='escaped';return run;}});
  map.fishingGame.listeners.click({target:clickTarget('fishingStartBtn',map)});await new Promise(r=>setTimeout(r,1950));map.fishingGame.listeners.click({target:clickTarget('fishingActionBtn',map)});getRaf()(16);await Promise.resolve();
+ assert.equal(global.state.profile.coins,0);assert.equal(global.state.arcade.fishing.fishingTokens,0);assert.equal(Object.keys(global.state.arcade.fishing.book.pokemon).length,0);
  assert.equal(map.fishingResultOverlay.hidden,false,'escape opens result overlay');assert.match(map.fishingResult.innerHTML,/got away/i);assert.equal(map.fishingResultActions.hidden,false,'KEEP FISHING is immediately available');assert.equal(map.fishingActionBtn.disabled,true,'underlying cast button stays blocked');global.LuckyDexFishing.close();
 });

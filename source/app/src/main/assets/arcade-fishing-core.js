@@ -172,6 +172,22 @@ function catchPayout(c={}){
  }
  const fishingTokens=Math.max(1,Math.round(Number(c.value)||1)),rarity=String(c.rarity||'common'),base=RARITY_COIN_BASE[rarity]||RARITY_COIN_BASE.common,ratio=Math.max(.5,Math.min(1.7,Number(c.sizeRatio)||1)),sizeFactor=Math.max(.72,Math.min(1.2,.85+(ratio-1)*.45)),jumboBonus=c.jumbo?1.35:1,scaledCoins=Math.max(1,Math.round(base*sizeFactor*jumboBonus)),luckyCoins=rarity==='common'?Math.min(fishingTokens,scaledCoins):scaledCoins;return{fishingTokens,luckyCoins};
 }
+// One finite bonus per species across the entire Fishing Book. Old discoveries are not retroactive.
+const DISCOVERY_COINS=Object.freeze({common:120,uncommon:180,rare:250,'very-rare':400,legendary:600});
+function discoveryBonus(save,c={}){
+ if(c.kind!=='pokemon'||!Number.isInteger(c.speciesId)||c.speciesId<=0)return 0;
+ const s=ensureState(save),key=String(c.speciesId);
+ if(Object.prototype.hasOwnProperty.call(s.book.pokemon,key)||Object.values(s.progression?.areaCaught||{}).some(ids=>Array.isArray(ids)&&ids.some(id=>Number(id)===c.speciesId)))return 0;
+ return DISCOVERY_COINS[c.rarity]||0;
+}
+function settleCatch(save,c,catalog=null,area=null){
+ const base=catchPayout(c),bonus=discoveryBonus(save,c),s=recordCatch(save,c,catalog,area);
+ const payout={...base,luckyCoins:base.luckyCoins+bonus,discoveryCoins:bonus};
+ s.fishingTokens+=payout.fishingTokens;save.profile.coins+=payout.luckyCoins;
+ save.stats=save.stats&&typeof save.stats==='object'?save.stats:{};
+ save.stats.arcadeCoins=(Number(save.stats.arcadeCoins)||0)+payout.luckyCoins;
+ return payout;
+}
 function recordCatch(save,c,catalog=null,area=null){const s=ensureState(save);s.catches++;s.totalValue+=Number(c.value)||0;s.bestValue=Math.max(s.bestValue,Number(c.value)||0);if(c.kind==='pokemon'){s.pokemonCaught++;s.biggestRatio=Math.max(s.biggestRatio,Number(c.sizeRatio)||0);if(c.jumbo)s.jumboCaught++;if(c.tiny)s.tinyCaught++;if(['rare','very-rare','legendary'].includes(c.rarity))s.rareCaught++;const key=String(c.speciesId),old=s.book.pokemon[key]||{count:0,largestM:0,heaviestKg:0,bestValue:0};s.book.pokemon[key]={count:old.count+1,largestM:Math.max(old.largestM||0,c.lengthM||0),heaviestKg:Math.max(old.heaviestKg||0,c.weightKg||0),bestValue:Math.max(old.bestValue||0,c.value||0),rarity:c.rarity};}
  else if(c.kind==='junk'){s.junkCaught++;if(c.easter)s.easterJunk++;const old=s.book.junk[c.id]||{count:0};s.book.junk[c.id]={count:old.count+1,bestValue:Math.max(old.bestValue||0,c.value||0)};}
  else if(c.kind==='treasure'){s.treasuresCaught++;const old=s.book.treasure[c.id]||{count:0};s.book.treasure[c.id]={count:old.count+1};}
@@ -187,5 +203,5 @@ function stepFight(run,{hold=false}={},dt=16){if(!run||run.phase!=='playing')ret
  else if(behavior==='erratic'){const seg=Math.floor(t/330),r=behaviorNoise(run.seed,seg),r2=behaviorNoise(run.seed+9176,seg);target=.05+r*.90+Math.sin(t*.021+r2*5)*.055;response=11+d*10;direct=.105+d*.045;damping=.64;}
  target=clamp(target,.035,.965);if(direct)run.fishY=clamp(run.fishY+(target-run.fishY)*direct,.02,.98);run.fishV+=(target-run.fishY)*response*sec;run.fishV*=Math.pow(damping,dt/16);run.fishY=clamp(run.fishY+run.fishV*sec,.02,.98);
  const targetZoneV=hold?-1.05:.92,blend=Math.min(1,sec*30);run.zoneV+=(targetZoneV-run.zoneV)*blend;run.zoneY=clamp(run.zoneY+run.zoneV*sec,run.zoneSize/2,1-run.zoneSize/2);if(run.zoneY===run.zoneSize/2||run.zoneY===1-run.zoneSize/2)run.zoneV=0;const inside=Math.abs(run.fishY-run.zoneY)<=run.zoneSize/2;run.progress=clamp(run.progress+(inside?(0.30-d*.10):-(.145+d*.105))*sec,0,1);if(run.progress>=1)run.phase='caught';else if(run.progress<=0||run.timeMs>45000)run.phase='escaped';return run;}
-return{REGION_DEFS,RODS,BAIT,JUNK,TREASURE,AREA_ART,buildCatalog,rarityFor,regionKeyForId,rodAllowsSpecies,createCatch,rollCatch,ensureState,ensureProgression,isRegionUnlocked,isAreaUnlocked,progressForArea,unlockRequirement,recordProgressionCatch,availableSpecies,buy,checkoutCart,consumeBait,treasureRewardLabel,catchPayout,recordCatch,startFight,stepFight};
+return{REGION_DEFS,RODS,BAIT,JUNK,TREASURE,AREA_ART,buildCatalog,rarityFor,regionKeyForId,rodAllowsSpecies,createCatch,rollCatch,ensureState,ensureProgression,isRegionUnlocked,isAreaUnlocked,progressForArea,unlockRequirement,recordProgressionCatch,availableSpecies,buy,checkoutCart,consumeBait,treasureRewardLabel,catchPayout,discoveryBonus,settleCatch,recordCatch,startFight,stepFight};
 });
