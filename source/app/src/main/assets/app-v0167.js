@@ -1736,12 +1736,12 @@ async function openCardModal(card){
   }
   const live={...stored,...card,...merged,image:base||''},img=document.getElementById('cardDialogImage');img.onerror=null;img.removeAttribute('src');img.parentElement.classList.toggle('broken',!base);img.dataset.cardBase=normalizeCardBase(base);img.dataset.cardId=live.id||'';img.dataset.fallbackStep='0';img.dataset.altTried='0';img.dataset.pocketFallback='0';img.dataset.physicalFallback='0';img._luckyCard=live;if(base)img.src=cardImage(base,'high','webp');img.onerror=()=>cardImageFallback(img);
   document.getElementById('cardDialogName').textContent=live.name||'Card';document.getElementById('cardDialogMeta').textContent=[cardDisplayRarityV03515(live),humanCardText(cardSetName(live),'Unknown set')].filter(Boolean).join(' · ');
-  const badges=[];if(stored.count)badges.push(`Owned ×${stored.count}`);if(live.localId)badges.push(`#${live.localId}`);if(live._foil)badges.push(live._foil);const classified=cardClassify(live);const t=classified.tier;if(t>=3)badges.push(cardRarityLabel(live));document.getElementById('cardDialogBadges').innerHTML=badges.map(x=>`<span>${escapeHtml(x)}</span>`).join('');document.getElementById('cardDialog').showModal();
+  const badges=[];if(stored.count)badges.push(`Owned ×${stored.count}`);if(live.localId)badges.push(`#${live.localId}`);if(live._foil)badges.push(live._foil);const classified=cardClassify(live);const t=classified.tier;if(t>=3)badges.push(cardRarityLabel(live));document.getElementById('cardDialogBadges').innerHTML=badges.map(x=>`<span>${escapeHtml(x)}</span>`).join('');window.LuckyDexWishlistUI?.setCard(live);document.getElementById('cardDialog').showModal();
 }
 
 /* Back handling + startup wiring */
 window.handleLuckyBack=function(){
-  const openDialog=document.querySelector('dialog[open]');if(openDialog){openDialog.close();return true;}
+  const openDialog=document.querySelector('#cardDialog[open]')||document.querySelector('dialog[open]');if(openDialog){openDialog.close();return true;}
   // The native Android Back button must use the battle router, not WebView history.
   // WebView.goBack can restore a half-hidden Packs screen with no navigation.
   const battleView=document.getElementById('tcgpBattleView');
@@ -2077,7 +2077,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='im';
+window.__LUCKYDEX_PATCH='in';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

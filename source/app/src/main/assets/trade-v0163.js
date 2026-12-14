@@ -413,6 +413,7 @@
     let rows=marketForModeSource(listings,mode,source);
     if(view==='tradeable')rows=rows.filter(row=>countOf(ownedEntry(row.request)?.card)>0);
     else if(view==='spares')rows=rows.filter(row=>safeSpareForPull(sourceOf(row.request),ownedEntry(row.request)));
+    else if(view==='wanted')rows=rows.filter(row=>!row.accepted&&window.LuckyDexWishlist?.has(state,row.offer));
     if(query){
       rows=rows.filter(row=>[row.trainer,row.offer?.name,row.request?.name,row.offer?.setName,row.request?.setName,row.offer?.rarity,row.request?.rarity]
         .some(value=>String(value||'').toLowerCase().includes(query)));
@@ -793,7 +794,7 @@
   function updateTradeBrowser(offers){
     const counts=tradeCounts(offers);
     const all=$('tradeAllCount'),ready=$('tradeReadyCount'),spares=$('tradeSpareCount');
-    if(all)all.textContent=counts.all;if(ready)ready.textContent=counts.ready;if(spares)spares.textContent=counts.spares;
+    if(all)all.textContent=counts.all;if(ready)ready.textContent=counts.ready;if(spares)spares.textContent=counts.spares;const wanted=$('tradeWantedCount');if(wanted)wanted.textContent=offers.filter(row=>!row.accepted&&window.LuckyDexWishlist?.has(state,row.offer)).length;
     document.querySelectorAll('[data-trade-view]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tradeView===tradeView));
     document.querySelectorAll('[data-trade-source]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tradeSource===tradeSource));
     const clear=$('tradeSearchClear'),query=String($('tradeSearch')?.value||'').trim();if(clear)clear.hidden=!query;
@@ -811,7 +812,7 @@
       const acrossNeedsMore=tradeMode!=='same'&&discoveredSets(tradeSource).length<2;
       const headline=any?'No matching trades':acrossNeedsMore?'Across Sets needs another set':hasSets?'No live listings loaded':'No trades available yet';
       const detail=any
-        ?(tradeView==='spares'?'No live listing currently asks for a spare that is safe for your saved decks.':tradeView==='tradeable'?'None of the live requests match a card in your binder.':'Try another card, trainer, rarity or set name.')
+        ?(tradeView==='wanted'?'No current listings offer an exact print on your wishlist.':tradeView==='spares'?'No live listing currently asks for a spare that is safe for your saved decks.':tradeView==='tradeable'?'None of the live requests match a card in your binder.':'Try another card, trainer, rarity or set name.')
         :acrossNeedsMore?'Open a booster from a second set to unlock genuine cross-set listings. Same Set trades are still available.':hasSets?'Your discovered sets are known, but this market did not load any listings. Re-open Trade to retry the discovered-set catalogue.':'Open a booster pack first. Only cards from sets you have discovered can enter the market.';
       list.innerHTML=`<div class="trade-empty"><b>${headline}</b><span>${detail}</span></div>`;
       return;
@@ -933,7 +934,7 @@
       document.querySelectorAll('[data-trade-source]').forEach(x=>x.classList.toggle('active',x===btn));renderCurrentTrade();
     });
     document.querySelectorAll('[data-trade-view]').forEach(btn=>btn.onclick=()=>{
-      tradeView=['all','tradeable','spares'].includes(btn.dataset.tradeView)?btn.dataset.tradeView:'all';
+      tradeView=['all','tradeable','spares','wanted'].includes(btn.dataset.tradeView)?btn.dataset.tradeView:'all';
       document.querySelectorAll('[data-trade-view]').forEach(x=>x.classList.toggle('active',x===btn));renderCurrentTrade();
     });
     const search=$('tradeSearch');if(search)search.oninput=()=>renderCurrentTrade();

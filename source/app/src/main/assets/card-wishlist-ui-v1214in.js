@@ -1,0 +1,14 @@
+(function(root){
+  'use strict';
+  const $=id=>document.getElementById(id),core=root.LuckyDexWishlist;
+  let selected=null;
+  function updateCard(){const b=$('cardWishlistToggle');if(!b)return;b.hidden=!core.record(selected);b.textContent=core.has(state,selected)?'★ REMOVE FROM WISHLIST':'☆ ADD TO WISHLIST';b.setAttribute('aria-pressed',String(core.has(state,selected)));}
+  function change(card){const result=core.toggle(state,card,()=>save());showToast(result.ok?(result.added?'Added to wishlist.':'Removed from wishlist.'):result.reason==='limit'?'Wishlist is full (500 cards).':'Wishlist change could not be saved.');updateCard();return result;}
+  function render(){const rows=core.list(state),counts=core.ownershipIndex(state),grid=$('cardWishlistRows');if(!grid)return;$('cardWishlistCount').textContent=String(rows.length);const query=$('cardWishlistSearch').value.trim().toLowerCase();const visible=rows.filter(c=>[c.name,c.setName,c.number,c.source].some(v=>v.toLowerCase().includes(query)));grid.innerHTML=visible.map(c=>`<article class="panel"><b>${escapeHtml(c.name)}</b><p class="small muted">${escapeHtml(c.source==='tcgp'?'Pocket':'Classic')} · ${escapeHtml(c.setName)} · #${escapeHtml(c.number||'—')} · Exact copies owned: ${(counts.get(core.key(c))||0)}</p><button class="primary" type="button" data-wish-find="${rows.indexOf(c)}">FIND IN DUST SHOP</button> <button class="secondary" type="button" data-wish-remove="${rows.indexOf(c)}">REMOVE</button></article>`).join('');if(!visible.length)grid.textContent=rows.length?'No matching goals.':'No cards saved yet. Open a card’s details or browse Specific Cards to add one.';grid.querySelectorAll('[data-wish-remove]').forEach(b=>b.onclick=()=>{const c=rows[Number(b.dataset.wishRemove)];if(c){change(c);render();}});grid.querySelectorAll('[data-wish-find]').forEach(b=>b.onclick=()=>{const c=rows[Number(b.dataset.wishFind)];if(!c)return;$('cardWishlistDialog').close();root.LuckyDexDustShop?.openFor(c);});}
+  function open(){const dialog=$('cardWishlistDialog');if(!dialog||dialog.open)return;$('cardWishlistSearch').value='';render();dialog.showModal();}
+  $('cardWishlistToggle')?.addEventListener('click',()=>{if(selected)change(selected);});$('cardWishlistOpen')?.addEventListener('click',open);$('binderWishlistOpen')?.addEventListener('click',open);$('cardWishlistClose')?.addEventListener('click',()=>$('cardWishlistDialog').close());$('cardWishlistSearch')?.addEventListener('input',render);
+  function refreshTrade(){if(document.querySelector('.page.active')?.dataset.page==='trade'&&!$('dustCardBuyDialog')?.open)root.LuckyDexTrade?.render();}
+  $('cardDialog')?.addEventListener('close',()=>{selected=null;updateCard();root.LuckyDexDustShop?.refresh();refreshTrade();});
+  $('cardWishlistDialog')?.addEventListener('close',refreshTrade);
+  root.LuckyDexWishlistUI={setCard(card){selected=card;updateCard();},open,change};
+})(window);
