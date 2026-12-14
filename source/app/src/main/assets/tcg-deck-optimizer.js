@@ -51,7 +51,7 @@ function evaluate(candidate,theme='any',format='pocket',style,ruleset){
  return {score:Math.round(score)+(strategic?.score||0)+(restricted?.score||0)+(matchup?.score||0),...(restricted?{restricted}:{}),themeScore,consistency,tempo,dead,orphan,plan,...(strategic?{strategic}: {}),...(matchup?{matchup}:{})};
 }
 // Conservative, neutral-matchup evidence for complete Classic decks. No
-// assumption of Weakness, acceleration, conditional damage or live opponent
+// assumption of Weakness, guaranteed acceleration, conditional damage or live opponent
 // information. Unsupported effects are unscored, not treated as illegal.
 function competitiveMatchupProfile(cards,types){
  const targets=[180,240,280,320];
@@ -61,7 +61,7 @@ function competitiveMatchupProfile(cards,types){
  for(const c of unique){
   const line=classicBuilder.familyLine(c,mons);
   const copies=line.length?Math.min(...line.map(p=>counts.get(p.id)||0)):0;
-  routes.push(...classicBuilder.competitiveAttackRoutes(c,line,types,copies));
+  routes.push(...classicBuilder.competitiveAttackRoutes(c,line,types,copies,cards));
  }
  routes.sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
  const best=routes[0]||null,reserve=best?routes.find(r=>r.root!==best.root&&r.score>=best.score*.65):null;

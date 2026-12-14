@@ -387,7 +387,61 @@ function competitivePlanProfile(cards,types){
 function competitiveRouteIndependent(c){const m=synergy.metadata(c);return !c.pokemonVUnion&&!c.legendCall&&
   !c.abilities?.some(a=>a.effect?.type==='attackRequirement')&&
   !m.requiredPartnerNames.length&&!m.requiredTrainerNames.length&&!m.requiredTeams.length&&!m.requiresTools.length;}
-function competitiveAttackRoutes(c,line,types,copies){
+// 1214hj: give a *completed* deck credit for a reachable one-attachment
+// shortcut. A Zone type is not a card in hand; an accelerator without a
+// supplier, discard outlet or complete evolution line is not a ramp plan.
+function energyRouteFitsAttack(route,attack){
+ const cost=String(attack?.cost||'');
+ return !!route.type&&(!route.recipientAttack||route.recipientAttack===attack?.name)&&[...cost].some(k=>k==='C'||CODE_TO_TYPE[k]===route.type);
+}
+function competitiveEnergyAssistance(mon,line,attack,types,cards){
+ const cost=String(attack.cost||''),manual=Math.max(1,cost.length,line.length);
+ if(!cards?.length||manual<=line.length||cost.length<2)return null;
+ const roster=[...new Map(cards.map(c=>[c.id,c])).values()];
+ const trainers=roster.filter(c=>c.kind==='trainer'),mons=roster.filter(c=>c.kind==='pokemon');
+ const switchAvailable=trainers.some(c=>c.effect?.type==='switch'&&c.effect.side==='self'&&!c.effect.condition&&!c.effect.filter&&!c.effect.source);
+ const pivot=switchAvailable||mons.some(c=>c.name!==mon.name&&c.stage==='Basic'&&Number(c.retreat)===0);
+ const earlier=manual-1,options=[];
+ const record=(kind,card,weight,extra={})=>options.push({kind,cardId:card.id,name:card.name,setupTurns:earlier,weight,...extra});
+ for(const c of roster){
+  // Only audited unconditional double Colorless routes. Turbo damage
+  // penalties, Prize-gated providers, and once-per-game routes stay unscored.
+  if(synergy.doubleColorlessRoutes(c,mon,types).some(r=>r.attack===attack.name)&&Number.isFinite(synergy.generalSpecialEnergyScore(c,mon)))
+   record('double-colorless',c,cards.filter(p=>p.id===c.id).length>=2?.8:.55);
+ }
+ for(const c of mons){
+  if(line.some(p=>p.name===c.name)||!competitiveRouteIndependent(c))continue;
+  const engineLine=familyLine(c,mons);
+  if(!engineLine.length||engineLine.length>earlier||engineLine[0].stage!=='Basic'||engineLine.some(p=>!competitiveRouteIndependent(p)))continue;
+  // Restrict hand routes to unconditional, directly activated effects.
+  // Discard routes are already audited as recurring in synergy metadata.
+  if(!synergy.metadata(c).resourceRoutes.some(r=>r.mode==='accelerate'&&r.origin==='ability'))continue;
+  const abilities=(c.abilities||[]).filter(a=>a.type==='activated'&&!a.vstarPower&&!a.effect?.condition&&['attachEnergy','attachEnergyFromDiscard','neoRule','sm7Rule'].includes(a.effect?.type));
+  const routes=synergy.metadata({...c,abilities,attacks:[]}).resourceRoutes;
+  for(const r of routes){
+   if(!energyRouteFitsAttack(r,attack)||r.benchOnly&&!pivot)continue;
+   const hand=synergy.resourceMatch(r,mon,types),discard=synergy.discardResourceMatch(r,mon,types);
+   if(!hand&&!discard)continue;
+   const sources=trainers.filter(t=>synergy.trainerEngineSupply(t,r.type));
+   const physical=roster.some(t=>t.basicEnergy&&(t.energyType===r.type||t.types?.includes(r.type)||t.name===r.type+' Energy'));
+   if(!sources.length&&!physical)continue;
+   const outlets=discard?trainers.filter(t=>synergy.trainerEngineOutlet(t,r.type)&&(physical||sources.some(s=>s.name!==t.name))):[];
+   if(discard&&!outlets.length)continue;
+   record(discard?'discard-ability':'hand-ability',c,discard?.45:.6,{type:r.type,prerequisites:engineLine.slice(0,-1).map(p=>p.id),sources:sources.map(t=>t.id),outlets:outlets.map(t=>t.id),physical,benchOnly:!!r.benchOnly});
+  }
+ }
+ const trainerEngines=trainers.filter(c=>synergy.trainerResourceRequirement(c));
+ const ctx=trainerEngines.length?synergy.context([mon,...cards.filter(p=>p.kind!=='pokemon')],types,'any',mon):null;
+ for(const c of trainerEngines){
+  // Evaluate for the exact recipient rather than a compatible teammate.
+  const exact=synergy.trainerResourcePlan(c,ctx);
+  const bench=['Dark Patch','Aqua Patch','Metal Saucer',"Gardenia's Vigor"].includes(c.name);
+  if(!exact||!energyRouteFitsAttack({type:exact.type},attack)||bench&&!pivot)continue;
+  record('trainer',c,exact.source==='discard'?.4:.55,{type:exact.type,sources:exact.sources,outlets:exact.outlets,physical:exact.physical,benchOnly:bench});
+ }
+ return options.sort((a,b)=>b.weight-a.weight||a.cardId.localeCompare(b.cardId))[0]||null;
+}
+function competitiveAttackRoutes(c,line,types,copies,cards){
  const targets=[180,240,280,320],energy=new Set(types.map(t=>classic.ENERGY_CODE[t]).filter(Boolean)),routes=[];
  if(!copies||!competitiveRouteIndependent(c)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(c.stage)||!line.length||line.at(-1)?.id!==c.id||line[0].stage!=='Basic'||line.some(p=>!competitiveRouteIndependent(p)||!['Basic','Stage 1','Stage 2','VMAX','VSTAR'].includes(p.stage)))return routes;
   const prizes=Math.max(1,classic.prizeValue(c));
@@ -399,15 +453,16 @@ function competitiveAttackRoutes(c,line,types,copies){
    const bonus=e.type==='bonusDamage'&&Number(e.amount)>=0;
    const ordinary=!e.type||e.type==='noop'||e.type==='status'&&e.target==='opponentActive'||e.type==='discardEnergyCard'&&e.target==='opponentActive'||lock||bonus;
    if(!ordinary||a.damageText&&!/^\d+$/.test(String(a.damageText))&&!(bonus&&/^\d+\+$/.test(String(a.damageText))))continue;
-   const setupTurns=Math.max(1,cost.length,line.length),repeatTurns=lock?2:1;
+   const manualSetupTurns=Math.max(1,cost.length,line.length),assistance=competitiveEnergyAssistance(c,line,a,types,cards),setupTurns=assistance?.setupTurns||manualSetupTurns,repeatTurns=lock?2:1;
    const knockouts=targets.map(hp=>({hp,attackTurns:1+(Math.ceil(hp/damage)-1)*repeatTurns}));
    // Reward reaching real HP thresholds, not just the number of attacks.
    // Prize exposure and slow setup temper large printed damage values.
-   const tempo=Math.min(1,2.5/setupTurns),reliability=copies>=2?1:.82;
+   const manualTempo=Math.min(1,2.5/manualSetupTurns),assistedTempo=Math.min(1,2.5/setupTurns);
+   const tempo=manualTempo+(assistedTempo-manualTempo)*(assistance?.weight||0),reliability=copies>=2?1:.82;
    const coverage=knockouts.reduce((n,k)=>n+(k.attackTurns===1?8:k.attackTurns===2?6:k.attackTurns===3?2:0),0);
    const sustained=damage/repeatTurns;
    const score=Math.round((coverage+Math.min(20,sustained/7)+Math.min(12,(Number(c.hp)||0)/prizes/12))*tempo*reliability);
-   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,copies,prizes,knockouts,score,root:line[0].name});
+   routes.push({cardId:c.id,name:c.name,attack:a.name,damage,repeatTurns,setupTurns,copies,prizes,knockouts,score,root:line[0].name,...(assistance?{manualSetupTurns,assistance}:{})});
   }
  return routes;
 }
@@ -1947,6 +2002,13 @@ function buildDeckInternal(rows,options={},attempt={}){
  // or discard recovery masquerading as acceleration. Explicit status builds
  // retain their strict Pokemon constraints; broader engine expansion follows.
  const anchorDemand=synergy.energyDemand(main);
+ const rankedAttack=attempt.competitiveCore?.cardId===main.id?main.attacks?.find(a=>a.name===attempt.competitiveCore.attack):null;
+ const rampDemand=rankedAttack?String(rankedAttack.cost||'').length:anchorDemand.peak;
+ // A full multi-card engine is expensive: avoid spending those slots just
+ // to shorten a three-Energy attack. Compact Trainer/Special Energy routes
+ // are evaluated independently in the finished deck.
+ const wantsRamp=rankedAttack?rampDemand>=4&&rampDemand>mainLine.length:rampDemand>=4;
+ const rampFits=(route,line)=>!rankedAttack||energyRouteFitsAttack(route,rankedAttack)&&line.length<rampDemand;
  function discardCandidates(){
    const trainers=pool.filter(c=>c.kind==='trainer'&&room(c)>0&&trainerIsUseful(c));
    const routesFor=c=>synergy.metadata(c).resourceRoutes;
@@ -1954,7 +2016,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      const routes=routesFor(c).filter(r=>synergy.discardResourceMatch(r,main,selectedTypes));
      if(!routes.length||familyRoot(c,evolutionPool)===mainRoot)return [];
      const line=familyLine(c,evolutionPool);if(!line.length||line.length>3||line.some(p=>room(p)<1)||!familyEssentialTypes(line).every(t=>selectedTypes.includes(t)))return [];
-     return routes.flatMap(route=>{
+     return routes.filter(route=>rampFits(route,line)).flatMap(route=>{
        const sources=trainers.filter(t=>routesFor(t).some(r=>synergy.supplies(r,route.type)));
        const outlets=trainers.filter(t=>routesFor(t).some(r=>synergy.seedsDiscard(r,route.type)));
        if(!sources.length||!outlets.length)return [];
@@ -1964,13 +2026,13 @@ function buildDeckInternal(rows,options={},attempt={}){
    return candidates.filter((c,i)=>candidates.findIndex(x=>x.card.name===c.card.name&&x.route.type===c.route.type)===i);
  }
  const enginePackages=[];
- if(!strictStatus&&!basicOnly&&anchorDemand.peak>=4&&theme==='any'){
+ if(!strictStatus&&!basicOnly&&wantsRamp&&theme==='any'){
    const suppliers=pool.filter(c=>c.kind==='trainer'&&synergy.metadata(c).resourceRoutes.some(r=>r.mode==='supply'));
    const candidates=pokemonPool.filter(c=>c.id!==main.id).flatMap(c=>{
      const routes=synergy.metadata(c).resourceRoutes.filter(r=>synergy.resourceMatch(r,main,selectedTypes));
      if(!routes.length||familyRoot(c,evolutionPool)===mainRoot)return [];
      const line=familyLine(c,evolutionPool);if(!line.length||line.length>3||line.some(p=>room(p)<1)||!familyEssentialTypes(line).every(t=>selectedTypes.includes(t)))return [];
-     return routes.flatMap(route=>{
+     return routes.filter(route=>rampFits(route,line)).flatMap(route=>{
        const sources=suppliers.filter(t=>synergy.metadata(t).resourceRoutes.some(r=>synergy.supplies(r,route.type))&&trainerIsUseful(t)&&room(t)>0);
        if(!sources.length)return [];
        const score=(route.repeat?70:30)-line.length*15-(route.benchOnly?12:0);
@@ -1998,7 +2060,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Prefer the simpler hand engine when already reserved. A discard engine
  // must have BOTH an owned Energy supplier and an owned hand-discard outlet.
  const discardPackages=[];
- if(!enginePackages.length&&!strictStatus&&!basicOnly&&anchorDemand.peak>=4&&theme==='any'){
+ if(!enginePackages.length&&!strictStatus&&!basicOnly&&wantsRamp&&theme==='any'){
    const routesFor=c=>synergy.metadata(c).resourceRoutes;
    const distinct=discardCandidates();
    const chosen=style==='random'?distinct[Math.floor(random()*Math.min(4,distinct.length))]:distinct[0];
@@ -3296,5 +3358,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

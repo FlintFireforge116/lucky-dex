@@ -112,3 +112,39 @@ test('real ranked comparison constructs distinct Water cores while preserving al
  assert.equal(variants.length,4);assert.ok(variants.slice(0,3).every(x=>x.coreSelection?.cardId===x.focusCardId&&x.coreSelection.score>0));
  assert.equal(new Set(variants.slice(0,3).map(x=>x.coreSelection.family)).size,3);assert.equal(variants[3].coreSelection,undefined);
 });
+
+// 1214hj: Energy evidence comes from the finished deck, not the owned pool.
+const assisted=(ids,monId,attack,types)=>{
+ const cards=ids.map(C.cardById);assert.ok(cards.every(Boolean));const mon=C.cardById(monId),line=B.familyLine(mon,cards);
+ return B.competitiveAttackRoutes(mon,line,types,1,cards).find(r=>r.attack===attack);
+};
+test('unconditional double Colorless can save a turn but not typed Energy or evolution turns',()=>{
+ const base=assisted(oldFeraligatr,'sm35-20','Hydro Splash',['Water']);
+ const boost=assisted([...oldFeraligatr,'base1-96','base1-96'],'sm35-20','Hydro Splash',['Water']);
+ assert.equal(base.setupTurns,4);assert.equal(boost.manualSetupTurns,4);assert.equal(boost.setupTurns,3);assert.equal(boost.assistance.kind,'double-colorless');assert.ok(boost.score>base.score);
+ assert.equal(assisted([...oldFeraligatr,'swsh9-151'],'sm35-20','Hydro Splash',['Water']).assistance,undefined);
+ assert.equal(assisted([...newFeraligatr,'base1-96'],'swsh8-57','Crunch',['Water']).assistance,undefined);
+ assert.equal(assisted(['sm9-160','base1-96'],'sm9-160','Super Splash',['Water']).assistance,undefined);
+});
+test('hand accelerator needs the actual evolution line, hand supply, and a way out of the Bench',()=>{
+ const ids=['sm9-160','swsh1-63','swsh1-64','swsh2-156','base1-95'];
+ const run=xs=>assisted(xs,'sm9-160','Super Splash',['Water']);
+ const a=run(ids);assert.equal(a.manualSetupTurns,5);assert.equal(a.setupTurns,4);assert.equal(a.assistance.kind,'hand-ability');assert.deepEqual(a.assistance.sources,['swsh2-156']);
+ for(const missing of ['swsh1-63','swsh1-64','swsh2-156','base1-95'])assert.equal(run(ids.filter(x=>x!==missing)).assistance,undefined,missing);
+ assert.equal(run(['sm9-160','swsh1-63','swsh1-64','base1-95','sm7-130']).assistance,undefined,'recovery is not hand supply');
+});
+test('discard acceleration requires both supply and a distinct outlet; cannot stack speculative shortcuts',()=>{
+ const ids=['sm2-47','swsh7-54','swsh7-55','base1-71','bw4-89','base1-95'];
+ const run=xs=>assisted(xs,'sm2-47','Sky-High Claws',['Lightning']);
+ // Use an unconditional generic search card if Cilan print differs.
+ const S=require(A+'tcg-deck-synergy');const source=C.CARDS.find(c=>c.battleEnabled&&c.deckEligible!==false&&S.trainerEngineSupply(c,'Lightning')&&c.id!=='base1-71');assert.ok(source);ids[4]=source.id;
+ const a=run(ids);assert.equal(a.assistance.kind,'discard-ability');assert.equal(a.setupTurns,2);assert.deepEqual(a.assistance.outlets,['base1-71']);
+ for(const missing of ['swsh7-54','swsh7-55','base1-71',source.id,'base1-95'])assert.equal(run(ids.filter(x=>x!==missing)).assistance,undefined,missing);
+ const repeated=run([...ids,...ids.slice(1)]);assert.equal(repeated.setupTurns,2);
+});
+test('Trainer engines must support this attacker, not merely another Pokémon in the deck',()=>{
+ const water=['sm9-160','sm2-119','swsh2-156','base1-71','base1-95'];
+ const good=assisted(water,'sm9-160','Super Splash',['Water']);assert.equal(good.assistance.kind,'trainer');assert.equal(good.assistance.name,'Aqua Patch');assert.equal(good.setupTurns,4);
+ assert.equal(assisted(water.filter(id=>id!=='base1-71'),'sm9-160','Super Splash',['Water']).assistance,undefined);
+ assert.equal(assisted([...water,'sm2-47'],'sm2-47','Sky-High Claws',['Water','Lightning']).assistance,undefined);
+});
