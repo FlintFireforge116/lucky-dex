@@ -247,7 +247,7 @@
     const label=names?names[amount===1?0:1]:key.replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())+(amount===1?'':'s');
     return `${amount} ${label}`;
   }
-  function awardRun({gameId,label,score=0,coins=0,dailyEligible=false,dailyReward=null,dateKey=null}={}){
+  function awardRun({gameId,label,score=0,coins=0,dailyEligible=false,dailyReward=null,dateKey=null,specialTicketRun=null}={}){
     const s=getState();
     if(!s)throw new Error('LuckyDex state unavailable');
     s.arcade=ensureArcadeState(s.arcade);
@@ -267,7 +267,8 @@
       const toastFn=root.showToast||globalThis.showToast;
       if(typeof toastFn==='function')toastFn(`${label||'Arcade'} daily bonus: +${amount} ${dailyReward.key}`);
     }
-    return {coinsAwarded:Number.isFinite(awarded)?awarded:rawCoins,itemAwarded};
+    const specialTicket=root.LuckyDexArcadeSpecialTickets?.award({state:s,gameId,run:specialTicketRun,coins:rawCoins,save:root.save||globalThis.save});
+    return {coinsAwarded:Number.isFinite(awarded)?awarded:rawCoins,itemAwarded,...(specialTicket?{specialTicket}:{})};
   }
   function fallbackName(id){return FALLBACK_NAMES[Number(id)]||`Pokémon ${id}`;}
   function spriteFor(id,shiny){

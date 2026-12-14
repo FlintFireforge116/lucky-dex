@@ -97,7 +97,9 @@
     const reveal=el('arcadeResultCardReveal'),summary=el('arcadeResultSummary');if(!readOnly&&model.rewardReveals.length){if(summary)summary.hidden=true;if(reveal)reveal.hidden=false;renderReveal(0);}else{if(reveal)reveal.hidden=true;if(summary)summary.hidden=false;}sheet.hidden=false;return currentResult;
   }
   function showResult(gameId,opts={}){
-    if(showing)return false;const model=resultModel(opts);let review=makeReview(gameId,model,opts);const r=records();if(opts.persistReview!==false&&r?.commitReview){review=r.commitReview(gameId,review,{achievementBefore:opts.achievementBefore??achievementBefore,historyKey:opts.historyKey||currentRunKey||`${gameId}:${Date.now()}`,completedAt:opts.completedAt||Date.now()});}return present(gameId,model,review,opts,false);
+    if(showing)return false;const model=resultModel(opts);let review=makeReview(gameId,model,opts);
+    const special=root.LuckyDexArcadeSpecialTickets?.reveal(opts.specialTicket);if(special){model.rewardReveals.push(special);review={...review,rewards:[...(review.rewards||[]),{label:'Special ticket',value:special.name}]};}
+    const r=records();if(opts.persistReview!==false&&r?.commitReview){review=r.commitReview(gameId,review,{achievementBefore:opts.achievementBefore??achievementBefore,historyKey:opts.historyKey||currentRunKey||`${gameId}:${Date.now()}`,completedAt:opts.completedAt||Date.now()});}return present(gameId,model,review,opts,false);
   }
   function showStoredReview(gameId,entry){if(showing)return false;const c=recordsCore(),review=c?.reviewFromHistory?c.reviewFromHistory(gameId,entry):{...entry,gameId,readOnly:true};if(!review)return false;const model=resultModel({title:review.title||'GAME REVIEW',metricLabel:review.metricLabel||'RESULT',metricValue:review.metricValue||review.primaryMetric||'',coinsAwarded:0,bestText:'',details:[],cardReveals:[]});return present(gameId,model,{...review,readOnly:true},{onBack:()=>records()?.openGame?.(gameId)},true);}
   function wire(){

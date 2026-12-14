@@ -2823,6 +2823,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214io-special-pack-tickets.test.cjs',
         'tests/v08214ip-relevant-trades.test.cjs',
         'tests/v08214iq-deck-acquisition.test.cjs',
+        'tests/v08214ir-arcade-special-tickets.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }
