@@ -1,0 +1,1384 @@
+{
+  "schema": 1,
+  "cohort": "frozen",
+  "theme": "Fairy",
+  "scope": "Exact saved 1214hs selected decks (current revised vs historical 1214hg); new battle seeds only, not regenerated historical decks. Same synchronous Intermediate AI. Four balanced seat/start fixtures per seed.",
+  "settings": {
+    "generationSeeds": [
+      83
+    ],
+    "battleSeeds": [
+      4219,
+      6827
+    ],
+    "difficulty": "Intermediate",
+    "source": "CLASSIC_BUILDER_LEAGUE_1214hs_EXTENDED.json"
+  },
+  "hashes": {
+    "builder": "9c5793c9c25e16966863a4b6715efdc7fec8e821d5e8dd8915b4b5c24ffa27cf",
+    "optimizer": "4ce878cbccc45295c05f9f0e1ad05ad3524eea3da5e55c90ee7c389a899dea6c",
+    "engine": "6f5cf469835d5d8ab5868b3a8750b64242e6ca41280a2197c004b9d1ef644ade",
+    "policy": "0d57edb4a86abb38a41d799f0dac775217c4028faf35f21508018a7aa6877c1d"
+  },
+  "pairs": [
+    {
+      "id": "Fairy/83",
+      "types": [
+        "Fairy"
+      ],
+      "seed": 83,
+      "identical": false,
+      "revised": {
+        "generated": true,
+        "issues": [],
+        "anchorId": "sm2-140",
+        "anchor": "Sylveon-GX",
+        "energy": [
+          "Fairy"
+        ],
+        "selected": [
+          {
+            "id": "base1-91",
+            "quantity": 1
+          },
+          {
+            "id": "base1-93",
+            "quantity": 1
+          },
+          {
+            "id": "base1-95",
+            "quantity": 1
+          },
+          {
+            "id": "bw4-89",
+            "quantity": 1
+          },
+          {
+            "id": "hgss1-97",
+            "quantity": 1
+          },
+          {
+            "id": "me1-119",
+            "quantity": 1
+          },
+          {
+            "id": "me1-167",
+            "quantity": 1
+          },
+          {
+            "id": "sm12-143",
+            "quantity": 2
+          },
+          {
+            "id": "sm12-196",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-129",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-130",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-140",
+            "quantity": 3
+          },
+          {
+            "id": "sm2-144",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-166",
+            "quantity": 2
+          },
+          {
+            "id": "sm2-21",
+            "quantity": 2
+          },
+          {
+            "id": "sm9-111",
+            "quantity": 2
+          },
+          {
+            "id": "sm9-152",
+            "quantity": 1
+          },
+          {
+            "id": "sv8-190",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-125",
+            "quantity": 4
+          },
+          {
+            "id": "swsh7-163",
+            "quantity": 1
+          }
+        ],
+        "score": 276
+      },
+      "reference": {
+        "generated": true,
+        "issues": [],
+        "anchorId": "sm2-140",
+        "anchor": "Sylveon-GX",
+        "energy": [
+          "Fairy"
+        ],
+        "selected": [
+          {
+            "id": "base1-91",
+            "quantity": 1
+          },
+          {
+            "id": "base1-95",
+            "quantity": 1
+          },
+          {
+            "id": "hgss1-101",
+            "quantity": 1
+          },
+          {
+            "id": "hgss1-97",
+            "quantity": 1
+          },
+          {
+            "id": "sm12-143",
+            "quantity": 2
+          },
+          {
+            "id": "sm12-196",
+            "quantity": 1
+          },
+          {
+            "id": "sm12-206",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-128",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-130",
+            "quantity": 1
+          },
+          {
+            "id": "sm2-140",
+            "quantity": 3
+          },
+          {
+            "id": "sm2-166",
+            "quantity": 2
+          },
+          {
+            "id": "sm2-21",
+            "quantity": 2
+          },
+          {
+            "id": "sm9-111",
+            "quantity": 2
+          },
+          {
+            "id": "sv8-186",
+            "quantity": 1
+          },
+          {
+            "id": "swsh1-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-125",
+            "quantity": 4
+          },
+          {
+            "id": "swsh7-141",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-142",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-156",
+            "quantity": 1
+          },
+          {
+            "id": "swsh7-163",
+            "quantity": 1
+          },
+          {
+            "id": "swsh8-240",
+            "quantity": 1
+          }
+        ],
+        "score": 264
+      }
+    }
+  ],
+  "summary": {
+    "overall": {
+      "attempted": 8,
+      "revised": 2,
+      "reference": 6,
+      "draw": 0,
+      "unresolved": 0,
+      "turnLimit": 0,
+      "byCase": {
+        "Fairy/83": {
+          "revised": 2,
+          "reference": 6,
+          "draw": 0,
+          "unresolved": 0
+        }
+      },
+      "first": {
+        "revised": 4,
+        "reference": 4
+      },
+      "seats": {
+        "player": 4,
+        "opponent": 4
+      },
+      "complete": true
+    },
+    "byTheme": {
+      "Fairy": {
+        "revised": 2,
+        "reference": 6,
+        "draw": 0,
+        "unresolved": 0
+      }
+    },
+    "byStart": {
+      "revised": {
+        "revised": 1,
+        "reference": 3,
+        "draw": 0,
+        "unresolved": 0
+      },
+      "reference": {
+        "revised": 1,
+        "reference": 3,
+        "draw": 0,
+        "unresolved": 0
+      },
+      "unknown": {
+        "revised": 0,
+        "reference": 0,
+        "draw": 0,
+        "unresolved": 0
+      }
+    },
+    "metrics": {
+      "revised": {
+        "openingBoardSize": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 1.25
+        },
+        "firstReadyOwnTurn": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 1.5
+        },
+        "firstAttackOwnTurn": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 1.5
+        },
+        "firstAnchorInPlayOwnTurn": {
+          "observed": 7,
+          "denominator": 8,
+          "mean": 2.14
+        },
+        "firstAnchorAttackOwnTurn": {
+          "observed": 7,
+          "denominator": 8,
+          "mean": 3.86
+        },
+        "attacks": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 6.5
+        },
+        "trainerPlays": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 7
+        },
+        "prizesRemaining": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 2.63
+        }
+      },
+      "reference": {
+        "openingBoardSize": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 3
+        },
+        "firstReadyOwnTurn": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 1.5
+        },
+        "firstAttackOwnTurn": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 1.88
+        },
+        "firstAnchorInPlayOwnTurn": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 2
+        },
+        "firstAnchorAttackOwnTurn": {
+          "observed": 6,
+          "denominator": 8,
+          "mean": 3.67
+        },
+        "attacks": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 5.75
+        },
+        "trainerPlays": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 8
+        },
+        "prizesRemaining": {
+          "observed": 8,
+          "denominator": 8,
+          "mean": 1
+        }
+      }
+    }
+  },
+  "games": [
+    {
+      "id": "Fairy/83/4219/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 4219,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 88,
+      "turnNumber": 16,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 4,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 8,
+          "trainerPrintsPlayed": [
+            "me1-119",
+            "base1-91",
+            "sm2-130",
+            "swsh1-163",
+            "base1-93",
+            "bw4-89",
+            "sm12-196",
+            "sm9-152"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-95",
+            "hgss1-97",
+            "me1-167",
+            "sm2-129",
+            "sm2-144",
+            "sv8-190",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "bw4-89",
+            "sm9-152",
+            "base1-95",
+            "me1-119",
+            "sm2-130",
+            "swsh1-163",
+            "base1-93",
+            "sm12-196",
+            "hgss1-97"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-95",
+            "hgss1-97"
+          ],
+          "turns": 8,
+          "prizesRemaining": 3
+        },
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "hgss1-101",
+            "sm2-128",
+            "sm12-206",
+            "sm12-196",
+            "swsh7-141",
+            "base1-91"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-95",
+            "hgss1-97",
+            "sm2-130",
+            "sv8-186",
+            "swsh1-163",
+            "swsh7-142",
+            "swsh7-156",
+            "swsh7-163",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-101",
+            "swsh7-163",
+            "sm2-128",
+            "sm12-206",
+            "sm12-196",
+            "swsh7-141",
+            "base1-91",
+            "swsh8-240",
+            "swsh7-156",
+            "swsh1-163",
+            "base1-95",
+            "swsh7-142",
+            "sm2-130",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh8-240",
+            "swsh7-156",
+            "swsh1-163",
+            "base1-95",
+            "swsh7-142",
+            "sm2-130",
+            "sv8-186"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/4219/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 4219,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 77,
+      "turnNumber": 16,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 7,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "me1-119",
+            "swsh1-163",
+            "sm12-196",
+            "sm2-144",
+            "sm9-152",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "base1-93",
+            "bw4-89",
+            "hgss1-97",
+            "me1-167",
+            "sm2-129",
+            "sm2-130",
+            "sv8-190",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "bw4-89",
+            "sm9-152",
+            "base1-95",
+            "me1-119",
+            "sm12-196",
+            "sm2-144",
+            "swsh1-163",
+            "swsh7-163",
+            "sm2-129",
+            "me1-167",
+            "hgss1-97",
+            "base1-93",
+            "sv8-190"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-91",
+            "bw4-89",
+            "swsh7-163",
+            "sm2-129",
+            "me1-167",
+            "hgss1-97",
+            "base1-93",
+            "sv8-190"
+          ],
+          "turns": 8,
+          "prizesRemaining": 1
+        },
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "hgss1-101",
+            "base1-91",
+            "sm12-206",
+            "sm2-128",
+            "swsh7-141",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "hgss1-97",
+            "sm12-196",
+            "sm2-130",
+            "sv8-186",
+            "swsh1-163",
+            "swsh7-142",
+            "swsh7-156",
+            "swsh7-163",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-101",
+            "swsh7-163",
+            "swsh7-141",
+            "sm12-206",
+            "base1-91",
+            "sm2-128",
+            "swsh8-240",
+            "sm12-196",
+            "base1-95",
+            "swsh1-163",
+            "sm2-130",
+            "sv8-186",
+            "swsh7-156",
+            "swsh7-142"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "swsh8-240",
+            "sm12-196",
+            "swsh1-163",
+            "sm2-130",
+            "sv8-186",
+            "swsh7-156",
+            "swsh7-142"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/4219/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 4219,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 22,
+      "turnNumber": 4,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "no-pokemon",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 2,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 4,
+          "trainerPrintsPlayed": [
+            "hgss1-101",
+            "sm2-130",
+            "sm12-196",
+            "swsh7-156"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "base1-95",
+            "hgss1-97",
+            "sm12-206",
+            "sm2-128",
+            "sv8-186",
+            "swsh1-163",
+            "swsh7-141",
+            "swsh7-142",
+            "swsh7-163",
+            "swsh8-240"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "hgss1-97",
+            "hgss1-101",
+            "swsh7-163",
+            "sm12-196",
+            "sm2-130",
+            "swsh7-156",
+            "swsh1-163",
+            "base1-95",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "base1-91",
+            "hgss1-97",
+            "swsh7-163",
+            "swsh1-163",
+            "base1-95",
+            "sv8-186"
+          ],
+          "turns": 3,
+          "prizesRemaining": 4
+        },
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": null,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 1,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 1,
+          "trainerPrintsPlayed": [
+            "sm2-144"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "base1-93",
+            "base1-95",
+            "bw4-89",
+            "hgss1-97",
+            "me1-119",
+            "me1-167",
+            "sm12-196",
+            "sm2-129",
+            "sm2-130",
+            "sm9-152",
+            "sv8-190",
+            "swsh1-163",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm9-152",
+            "base1-95",
+            "sm2-129",
+            "sm2-144",
+            "bw4-89",
+            "swsh7-163",
+            "me1-167"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm9-152",
+            "base1-95",
+            "sm2-129",
+            "bw4-89",
+            "swsh7-163",
+            "me1-167"
+          ],
+          "turns": 1,
+          "prizesRemaining": 5
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/4219/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 4219,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 94,
+      "turnNumber": 20,
+      "winner": "opponent",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 3,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": null,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 12,
+          "trainerPrintsPlayed": [
+            "hgss1-101",
+            "swsh7-156",
+            "base1-95",
+            "swsh8-240",
+            "base1-91",
+            "sm2-130",
+            "sm12-206",
+            "swsh1-163",
+            "hgss1-97",
+            "sm12-196",
+            "sm2-128",
+            "swsh7-141"
+          ],
+          "trainerPrintsNotPlayed": [
+            "sv8-186",
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-91",
+            "hgss1-97",
+            "hgss1-101",
+            "swsh7-163",
+            "swsh7-156",
+            "swsh8-240",
+            "swsh7-141",
+            "base1-95",
+            "sm2-130",
+            "sm12-206",
+            "swsh1-163",
+            "sm12-196",
+            "sm2-128",
+            "sv8-186"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "sv8-186"
+          ],
+          "turns": 10,
+          "prizesRemaining": 3
+        },
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 9,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 8,
+          "trainerPrintsPlayed": [
+            "sm2-144",
+            "sm9-152",
+            "bw4-89",
+            "me1-167",
+            "base1-95",
+            "sm2-129",
+            "sm2-130",
+            "me1-119"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-91",
+            "base1-93",
+            "hgss1-97",
+            "sm12-196",
+            "sv8-190",
+            "swsh1-163",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "sm9-152",
+            "base1-95",
+            "sm2-129",
+            "sm2-144",
+            "bw4-89",
+            "swsh7-163",
+            "me1-167",
+            "sm2-130",
+            "sv8-190",
+            "me1-119",
+            "hgss1-97",
+            "base1-91",
+            "swsh1-163",
+            "base1-93",
+            "sm12-196"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "sv8-190",
+            "hgss1-97",
+            "base1-91",
+            "swsh1-163",
+            "base1-93",
+            "sm12-196"
+          ],
+          "turns": 10,
+          "prizesRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/6827/player/player",
+      "competitiveSide": "player",
+      "firstSide": "player",
+      "seed": 6827,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "competitive",
+      "actions": 78,
+      "turnNumber": 12,
+      "winner": "opponent",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 5,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 6,
+          "trainerPrintsPlayed": [
+            "sm12-196",
+            "base1-91",
+            "base1-93",
+            "me1-167",
+            "sv8-190",
+            "sm2-144"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-95",
+            "bw4-89",
+            "hgss1-97",
+            "me1-119",
+            "sm2-129",
+            "sm2-130",
+            "sm9-152",
+            "swsh1-163",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh7-163",
+            "sm12-196",
+            "hgss1-97",
+            "base1-91",
+            "base1-93",
+            "sm2-144",
+            "sv8-190",
+            "me1-167",
+            "sm9-152",
+            "swsh1-163",
+            "bw4-89",
+            "sm2-130"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "hgss1-97",
+            "sm9-152",
+            "swsh1-163",
+            "bw4-89",
+            "sm2-130"
+          ],
+          "turns": 6,
+          "prizesRemaining": 4
+        },
+        "random": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 6,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "sm12-196",
+            "swsh7-141",
+            "swsh8-240",
+            "base1-91",
+            "sm2-130",
+            "sv8-186",
+            "base1-95"
+          ],
+          "trainerPrintsNotPlayed": [
+            "hgss1-101",
+            "hgss1-97",
+            "sm12-206",
+            "sm2-128",
+            "swsh1-163",
+            "swsh7-142",
+            "swsh7-156",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "sm12-196",
+            "swsh1-163",
+            "swsh7-141",
+            "swsh8-240",
+            "hgss1-97",
+            "sm2-130",
+            "hgss1-101",
+            "base1-91",
+            "sv8-186",
+            "sm12-206",
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh1-163",
+            "hgss1-97",
+            "hgss1-101",
+            "sm12-206",
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "turns": 6,
+          "prizesRemaining": 0
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/6827/player/opponent",
+      "competitiveSide": "player",
+      "firstSide": "opponent",
+      "seed": 6827,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "random",
+      "actions": 119,
+      "turnNumber": 23,
+      "winner": "player",
+      "winnerStyle": "competitive",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "competitive": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 3,
+          "firstAnchorAttackOwnTurn": 5,
+          "attacks": 11,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 7,
+          "trainerPrintsPlayed": [
+            "sm12-196",
+            "base1-91",
+            "me1-167",
+            "base1-93",
+            "sv8-190",
+            "sm2-144",
+            "swsh1-163"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-95",
+            "bw4-89",
+            "hgss1-97",
+            "me1-119",
+            "sm2-129",
+            "sm2-130",
+            "sm9-152",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh7-163",
+            "sm12-196",
+            "hgss1-97",
+            "base1-91",
+            "base1-93",
+            "sm2-144",
+            "sv8-190",
+            "me1-167",
+            "swsh1-163",
+            "sm2-130",
+            "bw4-89",
+            "base1-95",
+            "me1-119"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163",
+            "hgss1-97",
+            "sm2-130",
+            "bw4-89",
+            "base1-95",
+            "me1-119"
+          ],
+          "turns": 11,
+          "prizesRemaining": 0
+        },
+        "random": {
+          "openingBoardSize": 4,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 3,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 7,
+          "attacks": 8,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 13,
+          "trainerPrintsPlayed": [
+            "sm12-196",
+            "base1-95",
+            "swsh1-163",
+            "swsh7-141",
+            "sv8-186",
+            "swsh7-156",
+            "hgss1-97",
+            "swsh8-240",
+            "sm12-206",
+            "base1-91",
+            "sm2-128",
+            "hgss1-101",
+            "sm2-130"
+          ],
+          "trainerPrintsNotPlayed": [
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "base1-95",
+            "sm12-196",
+            "swsh1-163",
+            "swsh7-141",
+            "sv8-186",
+            "hgss1-97",
+            "swsh7-156",
+            "swsh8-240",
+            "hgss1-101",
+            "sm12-206",
+            "base1-91",
+            "sm2-128",
+            "sm2-130",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "swsh7-163"
+          ],
+          "turns": 12,
+          "prizesRemaining": 1
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/6827/opponent/player",
+      "competitiveSide": "opponent",
+      "firstSide": "player",
+      "seed": 6827,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "player",
+      "actualFirstStyle": "random",
+      "actions": 71,
+      "turnNumber": 9,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 8,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh7-156",
+            "swsh7-141",
+            "sm2-130",
+            "sv8-186",
+            "base1-95",
+            "swsh1-163",
+            "swsh8-240"
+          ],
+          "trainerPrintsNotPlayed": [
+            "hgss1-101",
+            "hgss1-97",
+            "sm12-196",
+            "sm12-206",
+            "sm2-128",
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh8-240",
+            "sm2-130",
+            "sv8-186",
+            "base1-91",
+            "swsh7-156",
+            "swsh7-141",
+            "base1-95",
+            "swsh1-163",
+            "sm12-196",
+            "sm2-128",
+            "hgss1-101",
+            "swsh7-163",
+            "swsh7-142"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm12-196",
+            "sm2-128",
+            "hgss1-101",
+            "swsh7-163",
+            "swsh7-142"
+          ],
+          "turns": 5,
+          "prizesRemaining": 0
+        },
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 1,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 4,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 9,
+          "trainerPrintsPlayed": [
+            "sm2-144",
+            "sm9-152",
+            "swsh1-163",
+            "me1-167",
+            "me1-119",
+            "base1-91",
+            "sm2-129",
+            "bw4-89",
+            "sm12-196"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-93",
+            "base1-95",
+            "hgss1-97",
+            "sm2-130",
+            "sv8-190",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm9-152",
+            "swsh1-163",
+            "sm2-144",
+            "me1-167",
+            "sv8-190",
+            "me1-119",
+            "sm2-129",
+            "bw4-89",
+            "swsh7-163",
+            "base1-91",
+            "sm12-196",
+            "base1-95"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "hgss1-97",
+            "sv8-190",
+            "swsh7-163",
+            "base1-95"
+          ],
+          "turns": 4,
+          "prizesRemaining": 5
+        }
+      }
+    },
+    {
+      "id": "Fairy/83/6827/opponent/opponent",
+      "competitiveSide": "opponent",
+      "firstSide": "opponent",
+      "seed": 6827,
+      "pairId": "Fairy/83",
+      "theme": "Fairy",
+      "difficulty": "Intermediate",
+      "status": "finished",
+      "error": null,
+      "actualFirstSide": "opponent",
+      "actualFirstStyle": "competitive",
+      "actions": 98,
+      "turnNumber": 16,
+      "winner": "player",
+      "winnerStyle": "random",
+      "reason": "prizes",
+      "phase": "finished",
+      "metrics": {
+        "random": {
+          "openingBoardSize": 2,
+          "firstReadyOwnTurn": 1,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 2,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 8,
+          "trainerPrintsPlayed": [
+            "base1-91",
+            "swsh7-156",
+            "swsh7-141",
+            "sm2-130",
+            "sv8-186",
+            "base1-95",
+            "swsh1-163",
+            "swsh8-240"
+          ],
+          "trainerPrintsNotPlayed": [
+            "hgss1-101",
+            "hgss1-97",
+            "sm12-196",
+            "sm12-206",
+            "sm2-128",
+            "swsh7-142",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "swsh8-240",
+            "sm2-130",
+            "sv8-186",
+            "base1-91",
+            "swsh7-156",
+            "swsh7-141",
+            "base1-95",
+            "swsh1-163",
+            "sm12-206",
+            "hgss1-97",
+            "hgss1-101",
+            "swsh7-163",
+            "sm2-128",
+            "swsh7-142"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sm12-206",
+            "hgss1-97",
+            "hgss1-101",
+            "swsh7-163",
+            "sm2-128",
+            "swsh7-142"
+          ],
+          "turns": 8,
+          "prizesRemaining": 0
+        },
+        "competitive": {
+          "openingBoardSize": 1,
+          "firstReadyOwnTurn": 2,
+          "firstAttackOwnTurn": 2,
+          "firstAnchorInPlayOwnTurn": 2,
+          "firstAnchorAttackOwnTurn": 3,
+          "attacks": 7,
+          "basicDeploymentAttacks": 0,
+          "trainerPlays": 11,
+          "trainerPrintsPlayed": [
+            "sm2-144",
+            "sm9-152",
+            "swsh1-163",
+            "me1-167",
+            "me1-119",
+            "sm2-129",
+            "base1-95",
+            "sm12-196",
+            "base1-91",
+            "bw4-89",
+            "hgss1-97"
+          ],
+          "trainerPrintsNotPlayed": [
+            "base1-93",
+            "sm2-130",
+            "sv8-190",
+            "swsh7-163"
+          ],
+          "trainerPrintsSeenInHand": [
+            "hgss1-97",
+            "sm9-152",
+            "swsh1-163",
+            "sm2-144",
+            "me1-167",
+            "sv8-190",
+            "me1-119",
+            "base1-95",
+            "sm12-196",
+            "sm2-129",
+            "base1-91",
+            "swsh7-163",
+            "bw4-89",
+            "sm2-130"
+          ],
+          "trainerPrintsSeenButNotPlayed": [
+            "sv8-190",
+            "swsh7-163",
+            "sm2-130"
+          ],
+          "turns": 8,
+          "prizesRemaining": 3
+        }
+      }
+    }
+  ]
+}
