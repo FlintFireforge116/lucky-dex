@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const $=id=>document.getElementById(id),core=root.LuckyDexDustRedemption;
-  let sets=[],full=null,rows=[],request=0,source='tcg',pending=null,limit=40,busy=false,target=null;
+  let sets=[],full=null,rows=[],request=0,source='tcg',pending=null,limit=40,busy=false,target=null,returnTo=null;
   const acq=()=>root.LuckyDexCardAcquisition,rarity=()=>root.LuckyDexCardRarity;
   const q=card=>core.quote(card,full,source,acq(),rarity());
   const liveOwned=card=>core.ownership(state.cards,card,full,source,rows);
@@ -33,9 +33,9 @@
     if(busy||!pending||pending.request!==request||!full)return;const expected=pending,card=rows.find(c=>c.id===expected.id);clearPending();busy=true;
     try{const result=core.redeem(state,card,full,source,rows,expected,{acquisition:acq(),rarity:rarity(),save:()=>save(),salvage:card=>dustValueForCard(card),milestones:id=>checkCardMilestones(id)});render();renderDustExchange();showToast(result.ok?`${card.name} added to your binder · −${fmt(result.price)} Dust`:result.reason==='save'?'Redemption could not be saved. No Dust spent.':result.reason==='funds'?'Not enough Card Dust.':'Card or ownership changed. Please review again.');}finally{busy=false;}
   }
-  function open(card=null){const dialog=$('dustCardBuyDialog');if(!dialog||dialog.open)return;target=card&&root.LuckyDexWishlist?.record(card)||null;if(target){$('dustCardBuySource').value=target.source;$('dustCardBuySearch').value='';$('dustCardBuyRarity').value='';$('dustCardBuyOwned').checked=true;if($('dustCardBuyWishlist'))$('dustCardBuyWishlist').checked=false;}$('dustCardBuyBalance').textContent=fmt(state.profile.dust||0);dialog.showModal();return loadCatalog();}
-  root.LuckyDexDustShop={openFor:card=>open(card),refresh:()=>{if($('dustCardBuyDialog')?.open&&full)render();}};
-  $('dustCardBuyOpen')?.addEventListener('click',()=>open());$('dustCardBuyClose')?.addEventListener('click',()=>$('dustCardBuyDialog').close());$('dustCardBuyDialog')?.addEventListener('close',()=>{request++;clearPending();full=null;rows=[];target=null;});
+  function open(card=null,onClose=null){const dialog=$('dustCardBuyDialog');if(!dialog||dialog.open)return;returnTo=typeof onClose==='function'?onClose:null;target=card&&root.LuckyDexWishlist?.record(card)||null;if(target){$('dustCardBuySource').value=target.source;$('dustCardBuySearch').value='';$('dustCardBuyRarity').value='';$('dustCardBuyOwned').checked=true;if($('dustCardBuyWishlist'))$('dustCardBuyWishlist').checked=false;}$('dustCardBuyBalance').textContent=fmt(state.profile.dust||0);dialog.showModal();return loadCatalog();}
+  root.LuckyDexDustShop={openFor:(card,onClose)=>open(card,onClose),refresh:()=>{if($('dustCardBuyDialog')?.open&&full)render();}};
+  $('dustCardBuyOpen')?.addEventListener('click',()=>open());$('dustCardBuyClose')?.addEventListener('click',()=>$('dustCardBuyDialog').close());$('dustCardBuyDialog')?.addEventListener('close',()=>{request++;clearPending();full=null;rows=[];target=null;const done=returnTo;returnTo=null;done?.();});
   $('dustCardBuySource')?.addEventListener('change',()=>{target=null;return loadCatalog();});$('dustCardBuySet')?.addEventListener('change',()=>{target=null;return loadSet();});$('dustCardBuyReload')?.addEventListener('click',()=>target?loadCatalog():sets.length?loadSet():loadCatalog());
   for(const id of ['dustCardBuySearch','dustCardBuyRarity','dustCardBuyOwned','dustCardBuyWishlist'])$(id)?.addEventListener(id==='dustCardBuySearch'?'input':'change',()=>{target=null;limit=40;render();});
   $('dustCardBuyMore')?.addEventListener('click',()=>{limit+=40;render();});$('dustCardBuyCancel')?.addEventListener('click',clearPending);$('dustCardBuyAccept')?.addEventListener('click',confirm);

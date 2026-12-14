@@ -10,5 +10,5 @@
   function refreshTrade(){if(document.querySelector('.page.active')?.dataset.page==='trade'&&!$('dustCardBuyDialog')?.open)root.LuckyDexTrade?.render();}
   $('cardDialog')?.addEventListener('close',()=>{selected=null;updateCard();root.LuckyDexDustShop?.refresh();refreshTrade();});
   $('cardWishlistDialog')?.addEventListener('close',refreshTrade);
-  root.LuckyDexWishlistUI={setCard(card){selected=card;updateCard();},open,change};
+  root.LuckyDexWishlistUI={setCard(card){selected=card;updateCard();},open,change,add(card){if(core.has(state,card))return {ok:true,added:false};return change(card);}};
 })(window);
