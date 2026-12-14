@@ -74,7 +74,7 @@ function rememberAutoOptions(){
  const cfg=K.ensureState(host.state());cfg.autoBuildOptions={...autoOptions,types:autoOptions.types.slice(),sets:autoOptions.sets.slice()};
  host.save();
 }
-function open(options){cancelBuild();advancedRules=null;host=options;const state=K.ensureState(host.state()),old=options.deck||state.decks.find(d=>d.id===state.activeDeckId);fresh(old||{name:'My Classic Deck',cards:[],energyMode:'auto',energyTypes:[]});filters=defaultFilters();search='';sort='number';page=0;message='';autoOptions=restoreAutoOptions();autoSetUI={search:'',sort:'release',selectedOnly:false};refreshRows();if(cupRules)autoOptions.sets=permittedBuildSets();mount();if(options.review)setEditorView('deck');if(options.cupGenerate)buildCupDeck();else if(options.library)manage();else if(options.configure)autoSheet();else if(options.quick)autoBuild('recommended',autoOptions);}
+function open(options){cancelBuild();advancedRules=null;host=options;const state=K.ensureState(host.state()),old=options.deck||state.decks.find(d=>d.id===state.activeDeckId);fresh(old||{name:'My Classic Deck',cards:[],energyMode:'auto',energyTypes:[]});filters=defaultFilters();search='';sort='number';page=0;message='';autoOptions=restoreAutoOptions();autoSetUI={search:'',sort:'release',selectedOnly:false};refreshRows();if(cupRules)autoOptions.sets=permittedBuildSets();mount();if(options.review)setEditorView('deck');if(options.pullFocusId){setEditorView('deck');autoBuild('card',{cardId:options.pullFocusId,style:'competitive',types:[],sets:[...B.SET_IDS],rarityFocus:'any',basicOnly:false,theme:'any',transientPull:true});}else if(options.cupGenerate)buildCupDeck();else if(options.library)manage();else if(options.configure)autoSheet();else if(options.quick)autoBuild('recommended',autoOptions);}
 function setEditorView(view){
  const node=el('classicDeckWorkspace');if(!node)return;
  const review=view==='deck';node.setAttribute('data-editor-view',review?'deck':'cards');
@@ -209,7 +209,7 @@ function autoSheet(section='quick'){
  function buildCupDeck(extra={}){return autoBuild('recommended',{types:[],sets:autoOptions.sets.slice(),theme:'any',rarityFocus:'any',basicOnly:false,randomType:false,...extra});}
  function autoBuild(mode,extra={}){
  cancelBuild();
- rememberAutoOptions();
+ if(!extra.transientPull)rememberAutoOptions();
  const serial=buildSerial,owner=host,target=draft;let ruleset=host.cupRules||advancedRules;
  const style=extra.style||autoOptions.style,isRandom=style==='random';
  const surprise=!extra.cardId&&(extra.randomType==null?autoOptions.randomType:!!extra.randomType);
@@ -241,6 +241,7 @@ function autoSheet(section='quick'){
        }
      }
      if(!result||cancelled())return;
+     if(extra.transientPull&&result.ok&&!result.cards.includes(extra.cardId))result={ok:false,errors:['No complete deck could be built around this Pokémon. Your new draft is still available to edit.']};
      if(result.ok&&ruleset){const check=R.validate(result.cards,ruleset,result.energyTypes);if(!check.ok)result={ok:false,errors:check.errors};}
      buildActive=false;message=result.ok?(result.strategy+(result.optimisation?' · '+result.optimisation.summary:'')+(result.plan&&result.plan.theme!=='any'?' · '+result.plan.summary:'')):(result.errors||[]).join(' ');
      if(result.ok){

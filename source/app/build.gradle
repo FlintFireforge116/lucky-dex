@@ -2496,6 +2496,7 @@ tasks.register('auditCPUPlanningFoundationForApk', Exec) {
             'tests/v08214go-hypothesis-coverage.test.cjs',
             'tests/v08214gn-classic-live-difficulty.test.cjs',
             'tests/v08214hx-classic-starter.test.cjs',
+            'tests/v08214hz-post-pack-deck.test.cjs',
             'tests/v08214gm-local-tactical-worker.test.cjs',
             'tests/v08214gl-pack-menu-latency.test.cjs',
             'tests/v08214gk-native-webview-performance.test.cjs',

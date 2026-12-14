@@ -708,6 +708,7 @@ function commitPreparedPack(){
     let storageId=c.id,existing=state.cards[storageId];
     if(!existing&&source==='tcg'&&c?._libraryNative){const legacy=existingPhysicalCardForLibraryPullV165(c,set);if(legacy){storageId=legacy.id;existing=legacy.card;}}
     c._wasNew=!existing;
+    c._ownedStorageIdV1214hz=storageId; // transient pull identity, never persisted on the owned row
     const old=existing||{id:storageId,name:c.name,image:c.image,localId:c.localId,setId:c.set?.id||set.id,setName:c.set?.name||set.name,setTotal:c.set?.cardCount?.total||set.cardCount?.total||0,source,rarity:c.rarity||'Unknown',count:0,firstPulled:Date.now()};
     old.count++;old.image=c.image||old.image;old.localId=c.localId||old.localId;old.rarity=c.rarity||old.rarity;
     old.setId=c.set?.id||old.setId||set.id;old.setName=c.set?.name||old.setName||set.name;old.setTotal=c.set?.cardCount?.total||old.setTotal||set.cardCount?.total||0;old.source=source||old.source;
@@ -2064,7 +2065,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='hy';
+window.__LUCKYDEX_PATCH='hz';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });
