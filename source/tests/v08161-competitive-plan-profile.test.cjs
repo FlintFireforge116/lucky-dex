@@ -218,3 +218,43 @@ test('completed competitive deck receives bounded tactical credit, not Random or
  assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);
  assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
 });
+
+// 1214hm: replacement pressure and genuinely reachable discard recovery.
+test('an independent fast attacker is a better reserve than another slow setup route',()=>{
+ const main=twice(oldFeraligatr),empty=matchup(main,['Water']);
+ assert.equal(empty.resilience.spareLines,1);assert.equal(empty.resilience.backup,null);
+ const fast=matchup([...main,'swsh1-52'],['Water']);
+ assert.equal(fast.resilience.backup.route.cardId,'swsh1-52');assert.equal(fast.resilience.backup.route.setupTurns,2);assert.ok(fast.resilience.components.backup>0);
+ const slow=matchup([...main,'sm9-160'],['Water']); // five-Energy Wailord attack
+ assert.equal(slow.resilience.backup,null);
+ assert.equal(matchup([...main,'swsh1-52'],['Fire']).resilience.backup,null);
+ assert.equal(matchup([...main,'swsh8-157'],['Water','Darkness']).resilience.backup,null,'no Gengar V in deck');
+ assert.equal(B.competitiveBackupQuality({damage:20,repeatTurns:1,setupTurns:1,prizes:1}),0);
+ assert.equal(B.competitiveBackupQuality({damage:40,repeatTurns:2,setupTurns:2,prizes:1}),0);
+ assert.ok(B.competitiveBackupQuality({damage:80,repeatTurns:1,setupTurns:2,prizes:1})>B.competitiveBackupQuality({damage:80,repeatTurns:1,setupTurns:2,prizes:3}));
+});
+test('spares count complete lines, not surplus endpoints or incompatible prints',()=>{
+ const thin=matchup([...oldFeraligatr,oldFeraligatr[2],oldFeraligatr[2]],['Water']);
+ assert.equal(thin.resilience.spareLines,0);
+ assert.equal(matchup(twice(oldFeraligatr),['Water']).resilience.spareLines,1);
+ assert.equal(matchup([...twice(oldFeraligatr),...oldFeraligatr],['Water']).resilience.components.spares,4);
+});
+test('retrieval credits the actual evolution line and distinguishes return to hand from recycling',()=>{
+ const line=oldFeraligatr.map(C.cardById),u=id=>B.competitiveRecoveryUtility(C.cardById(id),line);
+ assert.equal(u('sm2-130'),1);assert.equal(u('swsh1-171'),.6);assert.equal(u('base1-89'),.3);
+ assert.equal(u('base1-81'),0);assert.equal(u('sm5-132'),0);
+ const trainer={kind:'trainer',effect:{type:'searchChosen',source:'discard',amount:1,filter:{kind:'pokemon',subtype:'Fire'}}};
+ assert.equal(B.competitiveRecoveryUtility(trainer,line),0);
+ assert.equal(B.competitiveRecoveryUtility({...trainer,effect:{...trainer.effect,filter:{kind:'pokemon',stage:'Basic'}}},line),.5);
+ assert.equal(B.competitiveRecoveryUtility({...trainer,effect:{...trainer.effect,filter:{kind:'pokemon'},condition:{type:'prize'}}},line),0);
+ assert.ok(B.competitiveRecoveryUtility(C.cardById('sm2-130'),line,3)<u('sm2-130'));
+});
+test('recovery saturates and remains a competitive-only estimate in completed decks',()=>{
+ const ids=[...twice(oldFeraligatr),'swsh1-52','sm2-130','swsh1-171'];
+ const p=matchup(ids,['Water']).resilience;assert.ok(p.components.recovery>0&&p.components.recovery<=4);assert.ok(p.score<=16);
+ assert.equal(matchup([...ids,'sm2-130','sm2-130'],['Water']).resilience.components.recovery,4);
+ const candidate={cards:[...ids,...Array(30-ids.length).fill('base1-91')],energyTypes:['Water']};
+ assert.ok(O.evaluate(candidate,'any','classic','competitive').matchup.resilience);
+ assert.equal(O.evaluate(candidate,'any','classic','random').matchup,undefined);
+ assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
+});

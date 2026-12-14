@@ -583,6 +583,42 @@ function competitiveAttackRoutes(c,line,types,copies,cards){
   }
  return routes;
 }
+// 1214hm: a backup must be able to attack, not merely occupy the Bench.
+// Prefer a separate, inexpensive route that does not consume the featured
+// family’s evolution pieces. Printed damage only; no assumed board state.
+function competitiveBackupQuality(route){
+ if(!route||route.damage<40||route.damage/route.repeatTurns<30)return 0;
+ if(route.setupTurns<=2)return Math.min(1,route.damage/80)*Math.min(1,2/route.prizes);
+ if(route.setupTurns===3&&route.damage>=80)return .65*Math.min(1,route.damage/120)*Math.min(1,2/route.prizes);
+ return 0;
+}
+function competitiveRecoveryUtility(card,line,copies=1){
+ if(card?.kind!=='trainer'||!line?.length||line[0].stage!=='Basic'||line.some(c=>!competitiveRouteIndependent(c)))return 0;
+ const e=card.effect||{};if(e.condition)return 0;
+ const staticFilter=f=>f&&Object.keys(f).length>0&&Object.entries(f).every(([k,v])=>k==='anyOf'?Array.isArray(v)&&v.length>0&&v.every(staticFilter):['kind','stage','subtype','name','notName','nameContains','notNameContains','isEx','pokemonGX','basicEnergy','classicRecoverable','hasRuleBox','tag'].includes(k));
+ const endpoint=line.at(-1);
+ let weight=0;
+ if(e.type==='searchChosen'&&e.source==='discard'&&Number(e.amount)>0&&staticFilter(e.filter)&&Object.keys(e).every(k=>['type','source','amount','filter','optional'].includes(k))){
+   weight=fx.matchesFilter(endpoint,e.filter)?1:line.slice(0,-1).some(c=>fx.matchesFilter(c,e.filter))?.5:0;
+ }else if(e.type==='benchFromDiscard'&&e.side==='self'&&Number(e.amount)>0&&staticFilter(e.filter)&&Object.keys(e).every(k=>['type','side','amount','filter','optional','damageFraction'].includes(k))&&fx.matchesFilter(line[0],e.filter)){
+   weight=(line.length===1?1:.5)*(e.damageFraction==null?1:.6);
+ }else if(e.type==='sm2RescueStretcher'&&Object.keys(e).length===1)weight=1;
+ else if(e.rule==='swsh1OrdinaryRod'&&Object.keys(e).every(k=>['type','rule','pokemonOnly'].includes(k)))weight=.6;
+ else if(e.rule==='sm9Recycle'&&e.filter?.classicRecoverable===true&&Object.keys(e.filter).length===1&&Object.keys(e).every(k=>['type','rule','amount','filter','optional'].includes(k)))weight=.6;
+ // A recycled card is not already in play, and does not return lost Prizes.
+ // Redundant whole lines reduce the urgency of retrieval.
+ return weight*(copies>=3?.55:copies===2?.8:1);
+}
+function competitiveResilienceProfile(cards,best,routes){
+ if(!best)return {spareLines:0,backup:null,recovery:[],score:0};
+ const mons=cards.filter(c=>c.kind==='pokemon'),anchor=mons.find(c=>c.id===best.cardId),line=familyLine(anchor,mons);
+ const alternatives=routes.filter(r=>r.root!==best.root&&competitiveBackupQuality(r)>0).map(r=>({route:r,quality:competitiveBackupQuality(r)})).sort((a,b)=>b.quality-a.quality||b.route.score-a.route.score||a.route.cardId.localeCompare(b.route.cardId));
+ const backup=alternatives[0]||null,spareLines=Math.max(0,(best.copies||0)-1);
+ const recovery=cards.filter(c=>c.kind==='trainer').map(c=>({cardId:c.id,quality:competitiveRecoveryUtility(c,line,best.copies)})).filter(r=>r.quality>0);
+ const recoveryCredit=Math.min(1,recovery.reduce((n,r)=>n+r.quality,0));
+ const components={spares:Math.min(4,spareLines*2),backup:backup?Math.round(8*backup.quality):0,recovery:Math.round(4*recoveryCredit)};
+ return {spareLines,backup,recovery,components,score:Object.values(components).reduce((a,b)=>a+b,0),approximate:true};
+}
 // A ranked shortlist is used only for unconstrained automatic comparison
 // slots. Unknown effects do not become illegal; the exploration slot still
 // uses the established broad archetype lottery.
@@ -2954,7 +2990,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Re-rank after EVERY addition: four of a generic draw Supporter are not
  // better than a balanced mix of search, switching, recovery and counterplay.
  // In particular the Supporter once-per-turn rule is factored into selection.
- let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null,marginalEndpointAccess=0,marginalEvolutionGroups=null,marginalEvolutionSearch=[],marginalTactical=null,marginalTacticalRoute=null;
+ let marginalSize=-1,marginalOthers=[],marginalRoles=new Map(),marginalSupporters=0,marginalHandSource=false,marginalSetup=null,marginalEndpointAccess=0,marginalEvolutionGroups=null,marginalEvolutionSearch=[],marginalTactical=null,marginalTacticalRoute=null,marginalRecovery=null;
  const setupProfiles=new Map();
  function setupFor(c){if(!setupProfiles.has(c))setupProfiles.set(c,trainerSetupProfile(c,selectedPokemon()));return setupProfiles.get(c);}
  function refreshMarginal(){if(marginalSize===cards.length)return;marginalSize=cards.length;
@@ -2964,6 +3000,9 @@ function buildDeckInternal(rows,options={},attempt={}){
    marginalSetup=adaptiveSupport?deckSetupProfile(cards.map(classic.cardById).filter(Boolean)):null;
    marginalTacticalRoute=attempt.competitiveCore?.cardId===main.id?attempt.competitiveCore:null;
    marginalTactical=marginalTacticalRoute?competitiveTrainerCoverage(marginalOthers,main,selectedPokemon(),marginalTacticalRoute):null;
+   const recoveryGroups=marginalTacticalRoute&&(evolutionAccessGroups(mainLine,cards.map(classic.cardById).filter(Boolean))||[selectedPokemon().filter(c=>c.id===main.id)]);
+   const recoveryCopies=recoveryGroups?Math.min(...recoveryGroups.map(g=>g.length)):0;
+   marginalRecovery=recoveryCopies?{copies:recoveryCopies,credit:Math.min(1,marginalOthers.reduce((n,t)=>n+competitiveRecoveryUtility(t,mainLine,recoveryCopies),0))}:null;
    marginalEvolutionGroups=attempt.competitiveCore&&mainLine.length>1?evolutionAccessGroups(mainLine,cards.map(classic.cardById).filter(Boolean)):null;
    marginalEvolutionSearch=marginalEvolutionGroups?marginalEvolutionGroups.map(g=>marginalOthers.reduce((n,t)=>n+evolutionSearchQuality(t,g),0)):[];
    marginalEndpointAccess=featuredStrategy?.evolutionDepth>=2&&main.stage==='Stage 2'?marginalOthers.reduce((n,c)=>n+trainerSetupProfile(c,[main]).evolved,0):0;
@@ -3010,6 +3049,7 @@ function buildDeckInternal(rows,options={},attempt={}){
        const access=Math.max(...marginalEvolutionGroups.map((g,i)=>evolutionSearchQuality(card,g)*Math.max(0,2-marginalEvolutionSearch[i])/2*Math.min(1,2/g.length)));
        penalty-=8*access;
      }
+     if(marginalRecovery)penalty-=5*Math.min(1-marginalRecovery.credit,competitiveRecoveryUtility(card,mainLine,marginalRecovery.copies));
      if(marginalTactical){
        const utility=competitiveTrainerUtility(card,main,selectedPokemon(),marginalTacticalRoute);
        const after=Object.fromEntries(Object.keys(marginalTactical).map(k=>[k,marginalTactical[k]+utility[k]]));
@@ -3492,5 +3532,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });

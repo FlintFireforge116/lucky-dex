@@ -66,9 +66,9 @@ function competitiveMatchupProfile(cards,types){
   routes.push(...classicBuilder.competitiveAttackRoutes(c,line,types,compatibleCopies,cards).map(r=>access?{...r,score:Math.max(0,r.score+access.score),evolutionAccess:access}:r));
  }
  routes.sort((a,b)=>b.score-a.score||a.setupTurns-b.setupTurns||a.cardId.localeCompare(b.cardId)||a.attack.localeCompare(b.attack));
- const best=routes[0]||null,reserve=best?routes.find(r=>r.root!==best.root&&r.score>=best.score*.65):null;
+ const best=routes[0]||null,resilience=classicBuilder.competitiveResilienceProfile(cards,best,routes),reserve=resilience.backup?.route||null;
  const trainerSupport=best&&cards.length===30?classicBuilder.competitiveTrainerPlan?.(cards,best,types):null;
- return {score:(best?.score||0)+(reserve?Math.min(8,Math.round(reserve.score/5)):0)+(trainerSupport?.score||0),best,reserve,targets,...(trainerSupport?{trainerSupport}:{}),approximate:true};
+ return {score:(best?.score||0)+resilience.score+(trainerSupport?.score||0),best,reserve,resilience,targets,...(trainerSupport?{trainerSupport}:{}),approximate:true};
 }
 // Count evolution depth by printed name, not artwork. Reward repeatable
 // complete lines and penalise thin, unrelated families only in heavy rosters.
