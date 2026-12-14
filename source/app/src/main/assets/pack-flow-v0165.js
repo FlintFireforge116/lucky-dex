@@ -1187,6 +1187,26 @@ function wirePackDeckV1214hz(pack){
   btn.onclick=()=>{if(btn.disabled)return;btn.disabled=true;try{if(!openPackDeckV1214hz(pack,select.value))showToast('That deck shortcut is no longer available.');}finally{btn.disabled=false;}};
 }
 
+// Optional read-only next step. Normal market generation and confirmation still apply.
+function canOpenPackTradesV1214ia(pack){
+  if(!pack?.committed||pack.debug||pack.rewardHooks||!['tcg','tcgp'].includes(pack.source)||window.LuckyDexTCGPBattleUI?.canOpenPulledClassicDraft?.()!==true||!window.LuckyDexTrade?.setPullFocus)return false;
+  const page=document.querySelector?.('.page.active')?.dataset.page;
+  return !!(['packs','collection'].includes(page)&&pack.cards?.some(p=>Number(state.cards?.[p._ownedStorageIdV1214hz||p.id]?.count)>0));
+}
+function packTradeMarkupV1214ia(pack){
+  if(!canOpenPackTradesV1214ia(pack))return '';
+  return `<section class="pack-pull-deck"><b>FIND USEFUL TRADES</b><p>Look for new cards you can get with spare copies. Related cards from this pack come first when available.</p><button class="secondary full" type="button" id="packPullTradeBtn">FIND TRADES FOR THESE PULLS</button></section>`;
+}
+function openPackTradesV1214ia(pack){
+  if(pack!==preparedPack||!canOpenPackTradesV1214ia(pack))return false;
+  const focus={source:pack.source,keys:[...new Set(pack.cards.map(p=>p._ownedStorageIdV1214hz||p.id).filter(id=>Number(state.cards?.[id]?.count)>0))]};
+  closePackOpening(true);
+  window.LuckyDexTrade.setPullFocus(focus);navigate('trade');return true;
+}
+function wirePackTradesV1214ia(pack){
+  const btn=document.getElementById('packPullTradeBtn');if(btn)btn.onclick=()=>{if(btn.disabled)return;btn.disabled=true;if(!openPackTradesV1214ia(pack)){btn.disabled=false;showToast('That trade shortcut is no longer available.');}};
+}
+
 function renderPocketTenPackSummary(){
   const pack=preparedPack;if(!pack)return;
   packRun?.reveal?.destroy();if(packRun)packRun.reveal=null;
@@ -1197,9 +1217,10 @@ function renderPocketTenPackSummary(){
     const cardsMarkup=(group.cards||[]).map(card=>{const cardIndex=flatIndex++;return `<button class="v13-summary-card level-${LuckyDexPack.profileFor(card).level}${card._wasNew?' is-new':''}" data-batch-summary-card="${cardIndex}"><div class="card-art-wrap">${card._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(card._packArtwork||card.image||LuckyDexPack.placeholder(card.name))}" alt="${escapeHtml(card.name)}"></div><b>${escapeHtml(card.name)}</b><span>${escapeHtml(packSummaryLabelV03515(card,pack.set))}</span></button>`;}).join('');
     return `<section class="pocket-ten-pack-group${eventClass}"><div class="pocket-ten-pack-head"><b>PACK ${index+1}</b>${eventLabel?`<span>${eventLabel}</span>`:''}</div><div class="v13-summary-grid pocket-ten-pack-grid">${cardsMarkup}</div></section>`;
   }).join('');
-  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">‹ SHOP</button><div class="v13-summary pocket-ten-pack-summary"><div class="screen-title"><div><div class="eyebrow">${groups.length} PACKS COMPLETE</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${pack.cards.length} cards</span></div><div class="pocket-ten-pack-groups">${groupMarkup}</div>${packDeckMarkupV1214hz(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">BACK TO PACK SHOP</button></div>`;
+  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">‹ SHOP</button><div class="v13-summary pocket-ten-pack-summary"><div class="screen-title"><div><div class="eyebrow">${groups.length} PACKS COMPLETE</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${pack.cards.length} cards</span></div><div class="pocket-ten-pack-groups">${groupMarkup}</div>${packDeckMarkupV1214hz(pack)}${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">BACK TO PACK SHOP</button></div>`;
   document.getElementById('packExitBtn').onclick=document.getElementById('shopAnotherPackBtn').onclick=()=>closePackOpening();
   wirePackDeckV1214hz(pack);
+  wirePackTradesV1214ia(pack);
   stage.querySelectorAll('[data-batch-summary-card]').forEach(button=>button.onclick=()=>{const card=pack.cards[Number(button.dataset.batchSummaryCard)];if(card)openCardModal({...card,image:card._packArtwork||card.image});});
 }
 
@@ -1209,9 +1230,10 @@ function renderPackSummary() {
   const stage=document.getElementById('packStage'),pocketRare=pack.source==='tcgp'&&pack.luckyPack&&!pack.godPack;stage.dataset.packPhase='summary';stage.classList.toggle('god-pack-active',!!pack.godPack);stage.classList.toggle('rare-pack-active',pocketRare);stage.classList.remove('god-pack-omen');
   const fixedHalfDeck=pack.set?._fixedProductKind==='half-deck'||window.LuckyDexPackPolicy?.resolve?.(pack.set,pack.source)?.productKind==='half-deck';
   const completeLabel=pack.godPack?'GOD PACK COMPLETE':pocketRare?'RARE PACK COMPLETE':fixedHalfDeck?'HALF DECK COMPLETE':'PACK COMPLETE',summaryClass=pack.godPack?'v13-summary god-pack-summary':pocketRare?'v13-summary rare-pack-summary':'v13-summary';let summaryCount=pack.godPack?`${pack.cards.length} hits`:fixedHalfDeck?'30-card Half Deck':`${pack.cards.length} cards`;if(pocketRare)summaryCount='UPLIFTED · GREAT HIT';const specialBadge=pack.godPack?'GOD PACK':pocketRare?'RARE PACK · UPLIFT':'';const badgeClass=pack.godPack?'god-pack-running-badge':'rare-pack-running-badge';
-  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">${pack.rewardHooks?'‹ BACK':'‹ SHOP'}</button>${specialBadge?`<div class="${badgeClass}">${specialBadge}</div>`:''}<div class="${summaryClass}"><div class="screen-title"><div><div class="eyebrow">${completeLabel}</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${summaryCount}</span></div><div class="v13-summary-grid">${pack.cards.map(c=>`<button class="v13-summary-card level-${LuckyDexPack.profileFor(c).level}${c._wasNew?' is-new':''}" data-summary-card="${escapeHtml(c.id)}"><div class="card-art-wrap">${c._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(c._packArtwork||LuckyDexPack.placeholder(c.name))}" alt="${escapeHtml(c.name)}"></div><b>${escapeHtml(c.name)}</b><span>${escapeHtml(packSummaryLabelV03515(c,pack.set))}</span></button>`).join('')}</div>${packDeckMarkupV1214hz(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">${pack.rewardHooks?'DONE':'BACK TO PACK SHOP'}</button></div>`;
+  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">${pack.rewardHooks?'‹ BACK':'‹ SHOP'}</button>${specialBadge?`<div class="${badgeClass}">${specialBadge}</div>`:''}<div class="${summaryClass}"><div class="screen-title"><div><div class="eyebrow">${completeLabel}</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${summaryCount}</span></div><div class="v13-summary-grid">${pack.cards.map(c=>`<button class="v13-summary-card level-${LuckyDexPack.profileFor(c).level}${c._wasNew?' is-new':''}" data-summary-card="${escapeHtml(c.id)}"><div class="card-art-wrap">${c._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(c._packArtwork||LuckyDexPack.placeholder(c.name))}" alt="${escapeHtml(c.name)}"></div><b>${escapeHtml(c.name)}</b><span>${escapeHtml(packSummaryLabelV03515(c,pack.set))}</span></button>`).join('')}</div>${packDeckMarkupV1214hz(pack)}${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">${pack.rewardHooks?'DONE':'BACK TO PACK SHOP'}</button></div>`;
   document.getElementById('packExitBtn').onclick=document.getElementById('shopAnotherPackBtn').onclick=()=>closePackOpening();
   wirePackDeckV1214hz(pack);
+  wirePackTradesV1214ia(pack);
   stage.querySelectorAll('[data-summary-card]').forEach(button=>button.onclick=()=>{const c=pack.cards.find(c=>c.id===button.dataset.summaryCard);openCardModal({...c,image:c._packArtwork});});
 }
 function closePackOpening(force=false) {

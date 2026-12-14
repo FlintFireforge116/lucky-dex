@@ -716,6 +716,70 @@
     return `<div class="trade-card-side"><span class="trade-side-label">${kind==='offer'?'THEY OFFER':'THEY WANT'}</span><div class="trade-card-shell ${kind==='offer'?'offer-card':''}" data-trade-card="${safe(card.id)}" data-trade-row="${safe(rowId)}" data-trade-kind="${kind}">${kind==='offer'&&isNew?'<span class="trade-new">NEW</span>':''}<span class="trade-owned ${ownedCount>1?'has-spares':''} ${ownedCount===0?'zero':''}">OWNED ×${ownedCount}</span>${tradeCardArt(card,`${rowId}:${kind}`)}<b>${safe(human(card.name,'Unknown card'))}</b>${meta?`<small>${safe(meta)}</small>`:''}<small class="trade-set-name">${safe(setName)}</small></div></div>`;
   }
 
+  // Transient pack context; never store it, create offers or spend cards here.
+  let pullFocus=null;
+  function battleDataFor(source){return source==='tcg'?window.LuckyDexClassicTCGBattleData:window.LuckyDexTCGPBattleData;}
+  function projectedCard(source,row){
+    try{const rows=battleDataFor(source)?.projectOwnedCards?.([row])||[];return rows.length===1?rows[0]:null;}catch(_){return null;}
+  }
+  function safeSpareForPull(source,entry){
+    const count=countOf(entry?.card);if(!Number.isSafeInteger(count)||count<2||sourceOf(entry.card)!==source)return false;
+    const decks=(source==='tcg'?state.tcgClassicBattle:state.tcgpBattle)?.decks;
+    if(decks==null||Array.isArray(decks)&&!decks.length)return true;
+    if(!Array.isArray(decks)||decks.some(d=>!Array.isArray(d?.cards)))return false;
+    const p=projectedCard(source,entry.card);if(!p?.gameplayId)return false;
+    // Conservative: the requested print alone must retain enough copies for
+    // every saved deck (decks share a collection, so use the maximum, not sum).
+    const required=Math.max(1,...decks.map(d=>d.cards.filter(id=>id===p.gameplayId).length));
+    return count-1>=required;
+  }
+  function pullTradeSuggestions(listings,focus){
+    if(!focus||!['tcg','tcgp'].includes(focus.source)||!Array.isArray(focus.keys))return [];
+    const source=focus.source,keys=new Set(focus.keys),pulls=[...keys].map(k=>state.cards?.[k]).filter(c=>countOf(c)>0&&sourceOf(c)===source);
+    if(!pulls.length)return [];
+    const names=pulls.map(c=>projectedCard(source,c)?.card).filter(c=>c?.battleEnabled&&c.kind==='pokemon');
+    const sets=new Set(pulls.map(setIdentity)),result=[];
+    for(const row of listings||[]){
+      if(!row?.id||row.accepted||row.source!==source||!row.request||!row.offer||sourceOf(row.request)!==source||sourceOf(row.offer)!==source||row.request.id===row.offer.id||!tradeEligible(row.request)||!tradeEligible(row.offer))continue;
+      const entry=ownedEntry(row.request);if(!safeSpareForPull(source,entry)||countOf(ownedEntry(row.offer)?.card)>0)continue;
+      // An ambiguous legacy print must not be advertised as missing.
+      if(Object.values(state.cards||{}).some(c=>countOf(c)>0&&sourceOf(c)===source&&norm(c.name)===norm(row.offer.name)&&sameSet(c,row.offer)&&norm(c.localId||c.number)===norm(row.offer.localId||row.offer.number)))continue;
+      const offered=projectedCard(source,row.offer)?.card;
+      const evolution=!!(offered?.battleEnabled&&offered.kind==='pokemon'&&names.some(c=>(offered.evolvesFrom&&offered.evolvesFrom===c.name)||(c.evolvesFrom&&c.evolvesFrom===offered.name)));
+      const pulledSpare=keys.has(entry.key),samePullSet=sets.has(setIdentity(row.offer));
+      const score=(evolution?8:0)+(pulledSpare?4:0)+(samePullSet?2:0);
+      const reason=evolution?'Related evolution card':pulledSpare?'Uses a spare from your pulls':samePullSet?'New card from your opened set':'New card for a spare';
+      result.push({row,score,reason});
+    }
+    return result.sort((a,b)=>b.score-a.score||String(a.row.id).localeCompare(String(b.row.id))).slice(0,6);
+  }
+  function currentPullSuggestions(){
+    const market=state.trade?.market;
+    if(market?.slot!==localSlotInfo().slot||market.version!==MARKET_VERSION)return [];
+    return pullTradeSuggestions(market.listings,pullFocus);
+  }
+  function setPullFocus(focus){
+    pullFocus=focus&&['tcg','tcgp'].includes(focus.source)&&Array.isArray(focus.keys)?{source:focus.source,keys:[...new Set(focus.keys.map(String))]}:null;
+    if(pullFocus)tradeSection='market';
+  }
+  function renderPullSuggestions(){
+    const panel=$('tradePullSuggestions');if(!panel)return;
+    panel.hidden=!pullFocus;if(!pullFocus){panel.innerHTML='';return;}
+    const suggestions=currentPullSuggestions(),fresh=state.trade?.market?.slot===localSlotInfo().slot&&state.trade?.market?.version===MARKET_VERSION;
+    const detail=suggestions.length?'New prints for spares, keeping copies required by saved decks. Each trade still needs your confirmation.':fresh?'No matching spare-for-new trades on the current board. Browse the full market below or check after its normal refresh.':'Waiting for the current hourly market. If it is unavailable, you can still browse the board below.';
+    panel.innerHTML=`<b>TRADES FOR YOUR PULLS</b><p>${detail}</p>${suggestions.map(({row,reason})=>`<button class="secondary full pull-trade-row" type="button" data-pull-trade="${safe(row.id)}"><b>${safe(row.offer.name)} ← ${safe(row.request.name)}</b><small>${safe(reason)} · ${row.sameSet?'Same set':'Across sets'}</small></button>`).join('')}<button class="secondary full" type="button" id="tradePullDismiss">DISMISS SUGGESTIONS</button>`;
+    panel.querySelectorAll('[data-pull-trade]').forEach(btn=>btn.onclick=()=>focusPullTrade(btn.dataset.pullTrade));
+    const dismiss=$('tradePullDismiss');if(dismiss)dismiss.onclick=()=>{pullFocus=null;renderPullSuggestions();};
+  }
+  function focusPullTrade(id){
+    const match=currentPullSuggestions().find(r=>r.row.id===id);if(!match){renderPullSuggestions();showToast('That trade is no longer available as a safe spare.');return false;}
+    const row=match.row;tradeMode=row.sameSet?'same':'global';tradeSource=row.source;tradeView='spares';const search=$('tradeSearch');if(search)search.value='';
+    document.querySelectorAll('[data-trade-mode]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tradeMode===tradeMode));
+    renderCurrentTrade();
+    const target=Array.from($('tradeOfferList')?.querySelectorAll('[data-trade-offer]')||[]).find(el=>el.dataset.tradeOffer===id);
+    target?.scrollIntoView?.({block:'center',behavior:'auto'});return true;
+  }
+
   function tradeCounts(offers){
     const rows=(offers||[]).filter(row=>!row.accepted);
     return {
@@ -810,7 +874,7 @@
       showToast('Trade could not be completed. Please try again.',2400);
     }finally{
       tradeAnimating=false;
-      renderOffers(currentMarket());renderDiscoveryText();
+      renderOffers(currentMarket());renderDiscoveryText();renderPullSuggestions();
     }
   }
 
@@ -834,6 +898,7 @@
     if(tradeSection==='dust'){window.renderDustExchange?.();return;}
     renderDiscoveryText();
     renderOffers(currentMarket());
+    renderPullSuggestions();
   }
 
   async function renderTradeBoard(force=false){
@@ -880,7 +945,7 @@
     const fx=$('tradeExchangeFx');if(fx&&!fx.hidden){viewSerial++;for(const cancel of animationWaits.values())cancel();animationWaits.clear();fx.hidden=true;fx.classList.remove('running','exchanging','revealed');return true;}
     return false;
   }
-  function leave(){viewSerial++;cancelOverlay();releaseTradeArtwork(true);if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=null;}
+  function leave(){pullFocus=null;viewSerial++;cancelOverlay();releaseTradeArtwork(true);if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=null;}
   function enter(){if(tradeClockTimer!==null)clearInterval(tradeClockTimer);tradeClockTimer=setInterval(refreshTradeClock,1000);updateTradeClock();return setTradeSection(tradeSection);}
 
   window.LuckyDexTrade={
@@ -888,8 +953,8 @@
     discovered:()=>discoveredSets(tradeSource),owned:()=>ownedCards(tradeSource),
     setMode:(mode)=>{tradeMode=mode==='global'?'global':'same';renderCurrentTrade();},
     setSource:(source)=>{tradeSource=['tcg','tcgp'].includes(source)?source:'all';renderCurrentTrade();},
-    accept:acceptTrade,noteOpenedSet,
-    _test:{ensureMarket,currentMarket,marketForModeSource,filterMarket,buildMarket,openedSetFingerprint,resetCatalogueCaches,augmentMarketForSet,marketRefreshDue,markMarketAttempt,tradeRarityClass,tradeDealClass,tradeCardRarityLabel,normalizeTradeCard,recoverTradeArtwork,tradeCardArt,releaseTradeArtwork,artworkLookupSize:()=>tradeArtLookup.size}
+    accept:acceptTrade,noteOpenedSet,setPullFocus,
+    _test:{pullTradeSuggestions,currentPullSuggestions,focusPullTrade,safeSpareForPull,ensureMarket,currentMarket,marketForModeSource,filterMarket,buildMarket,openedSetFingerprint,resetCatalogueCaches,augmentMarketForSet,marketRefreshDue,markMarketAttempt,tradeRarityClass,tradeDealClass,tradeCardRarityLabel,normalizeTradeCard,recoverTradeArtwork,tradeCardArt,releaseTradeArtwork,artworkLookupSize:()=>tradeArtLookup.size}
   };
   install();
 })();

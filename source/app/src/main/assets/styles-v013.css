@@ -456,3 +456,6 @@ body.pack-opening .pack-overlay{display: grid !important;}
 
 /* 1214hz: optional post-pack next step, separate from the card reveal grid. */
 .pack-pull-deck{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid #36516e;border-radius:12px;background:#14243a;color:#e8f2ff}.pack-pull-deck p{margin:0;font-size:12px;line-height:1.4;color:#b7cce0}.pack-pull-deck label{font-size:12px}.pack-pull-deck select{width:100%;min-height:44px;background:#1d344e;color:#fff;border:1px solid #526b85;border-radius:8px;padding:8px;font:inherit}.pack-pull-deck button{min-height:44px;white-space:normal}
+
+/* 1214ia: optional trade suggestions, no hidden override of native hidden. */
+#tradePullSuggestions[hidden]{display:none}#tradePullSuggestions .pull-trade-row{display:grid;gap:4px;text-align:left}#tradePullSuggestions .pull-trade-row small{font-size:11px;font-weight:400;color:#b7cce0}
