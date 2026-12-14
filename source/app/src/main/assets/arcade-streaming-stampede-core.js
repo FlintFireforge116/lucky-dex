@@ -24,7 +24,7 @@
     normal:Object.freeze({key:'normal',label:'Normal',exactChance:.44,oneOffChance:.34,maxAnswerError:3,countScale:.95,gapScale:1.06,travelScale:1.05,entryMs:1500,promptMs:900}),
     hard:Object.freeze({key:'hard',label:'Hard',exactChance:.68,oneOffChance:.25,maxAnswerError:2,countScale:1,gapScale:1,travelScale:1,entryMs:1400,promptMs:850})
   });
-  const REWARDS=Object.freeze({easy:Object.freeze([100,65,40,25]),normal:Object.freeze([135,90,55,30]),hard:Object.freeze([175,115,75,40])});
+  const REWARDS=Object.freeze({easy:Object.freeze([200,120,65,25]),normal:Object.freeze([270,165,90,30]),hard:Object.freeze([360,220,120,40])});
   const clamp01=v=>Math.max(0,Math.min(.999999,Number(v)||0));
   const rand=rng=>clamp01((rng||Math.random)());
   const int=(rng,min,max)=>Math.floor(min+rand(rng)*(max-min+1));

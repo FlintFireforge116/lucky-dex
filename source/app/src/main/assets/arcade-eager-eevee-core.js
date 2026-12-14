@@ -23,7 +23,7 @@
     normal:Object.freeze({key:'normal',label:'Normal',reactionMs:560,reactionSpread:220,minRevealMs:1150,maxRevealMs:2450,revealWindowMs:1450}),
     hard:Object.freeze({key:'hard',label:'Hard',reactionMs:450,reactionSpread:120,minRevealMs:1000,maxRevealMs:2200,revealWindowMs:1350})
   });
-  const REWARDS=Object.freeze({easy:[90,55,35,20],normal:[125,80,50,25],hard:[165,105,65,35]});
+  const REWARDS=Object.freeze({easy:[140,85,45,20],normal:[200,120,65,25],hard:[270,160,85,35]});
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
   const rand=rng=>clamp((rng||Math.random)(),0,.999999);
   function seededRng(seed=1){let s=(Number(seed)||1)>>>0;return()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/0x100000000);}

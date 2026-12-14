@@ -1208,3 +1208,8 @@ After IF completed the 41-activity baseline, increase five clearly under-rewardi
 
 ### 1214ih — Voltorb cash-out
 Retain 2400 level-one clear coins; increase subsequent levels by 200 per level to 3200. Add partial cash-out after two multiplier tiles, convex progress weighting, below 60% of full clear. No level advancement or rare gift on cash-out; bust remains zero. Existing board resumes and new board abandonment prompt. See ARCADE_VOLTORB_1214ih.md. Ordinary reload and duplicate taps tested; Android/CI pending. Stadium and Fishing still outstanding.
+
+
+### 1214ii — Targeted Stadium calibration
+Raise first through third place in Sushi, Delibird, Egg, Eager Eevee and Streaming Stampede; keep fourth place unchanged. Other fifteen games, timings, CPU, scoring, prizes and settlement unchanged. IC baseline retained, II current audit generated. Provisional until device testing. Fishing collection incentives and final acceptance remain.
+Host verification: 70/70 focused tests, 186/186 APK audit group, 30 release parity contracts and copy-generator parity pass. IH remote run in progress at last check; II remote CI and Android acceptance pending.

@@ -40,7 +40,7 @@
     normal:Object.freeze({key:'normal',label:'Normal',cpuThinkMs:390,bankThreshold:3,cpuSteerNoise:.12,swinubSpeed:.98,hazardAwarenessRadius:8.5,valueFocus:.45,cpuSpeed:.86}),
     hard:Object.freeze({key:'hard',label:'Hard',cpuThinkMs:275,bankThreshold:4,cpuSteerNoise:.065,swinubSpeed:1.05,hazardAwarenessRadius:11,valueFocus:.75,cpuSpeed:.95})
   });
-  const REWARDS=Object.freeze({easy:Object.freeze([100,65,40,25]),normal:Object.freeze([135,90,55,30]),hard:Object.freeze([175,115,75,40])});
+  const REWARDS=Object.freeze({easy:Object.freeze([200,120,65,25]),normal:Object.freeze([270,165,90,30]),hard:Object.freeze([360,220,120,40])});
 
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
   const rand=rng=>clamp((rng||Math.random)(),0,.999999);

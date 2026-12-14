@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {report}=require('../scripts/audit-stadium-economy.cjs');
+const old=require('../docs/ARCADE_STADIUM_1214ic.json'),current=report();
+const expected={sushiGoRound:[[200,120,65,25],[260,155,85,30],[340,200,110,40]],delibirdDelivery:[[200,120,65,25],[270,165,90,30],[360,220,120,40]],eggEmergency:[[180,105,60,20],[250,150,80,25],[330,195,105,35]],eagerEevee:[[140,85,45,20],[200,120,65,25],[270,160,85,35]],streamingStampede:[[200,120,65,25],[270,165,90,30],[360,220,120,40]]};
+const files={sushiGoRound:'sushi-go-round',delibirdDelivery:'delibird-delivery',eggEmergency:'egg-emergency',eagerEevee:'eager-eevee',streamingStampede:'streaming-stampede'};
+const modes=['easy','normal','hard'];
+for(const [id,rows] of Object.entries(expected))test(id+' pays the revised placement table through the existing core',()=>{const g=current.games.find(g=>g.id===id),before=old.games.find(g=>g.id===id),core=require('../app/src/main/assets/arcade-'+files[id]+'-core.js');for(let i=0;i<3;i++){const m=modes[i],oldRow=before.modes[i].cases.map(c=>c.coins);assert.deepEqual(g.modes[i].cases.map(c=>c.coins),rows[i]);assert.deepEqual([1,2,3,4].map(p=>core.rewardFor(p,m)),rows[i]);assert.equal(rows[i][3],oldRow[3]);for(let p=0;p<3;p++){assert.ok(rows[i][p]>oldRow[p]);assert.ok(rows[i][p]>rows[i][p+1]);if(i>0)assert.ok(rows[i][p]>rows[i-1][p]);}assert.deepEqual(g.modes[i].timer,before.modes[i].timer);}});
+test('the other fifteen games and all Dig simulations are unchanged',()=>{assert.equal(current.games.length,20);for(const g of current.games)if(!expected[g.id])assert.deepEqual(g,old.games.find(b=>b.id===g.id));assert.deepEqual(current.digTrials,old.digTrials);});
+test('all five views still use the actual core and existing shared award path',()=>{for(const file of Object.values(files)){const view=fs.readFileSync(path.join(__dirname,'../app/src/main/assets/arcade-'+file+'.js'),'utf8');assert.match(view,/core\.rewardFor\(place,difficulty\)/);assert.match(view,/awardRun/);}});

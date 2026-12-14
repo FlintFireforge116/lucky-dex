@@ -39,7 +39,7 @@
     normal:Object.freeze({key:'normal',label:'Normal',takeChance:.48,valueWeight:.24,comboWeight:.17,hotAversion:.58,decisionCooldownMs:850}),
     hard:Object.freeze({key:'hard',label:'Hard',takeChance:.58,valueWeight:.34,comboWeight:.24,hotAversion:.85,decisionCooldownMs:780})
   });
-  const REWARDS=Object.freeze({easy:Object.freeze([100,65,40,25]),normal:Object.freeze([130,85,55,30]),hard:Object.freeze([160,105,70,40])});
+  const REWARDS=Object.freeze({easy:Object.freeze([200,120,65,25]),normal:Object.freeze([260,155,85,30]),hard:Object.freeze([340,200,110,40])});
   const LICKITUNG=Object.freeze({dex:108,name:'Lickitung'});
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const rand=rng=>clamp(Number((rng||Math.random)())||0,0,.999999);

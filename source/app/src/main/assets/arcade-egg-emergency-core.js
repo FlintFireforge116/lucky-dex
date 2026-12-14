@@ -22,9 +22,9 @@
     hard:Object.freeze({key:'hard',label:'Hard',cpuAccuracy:.92,reactionMs:470})
   });
   const REWARDS=Object.freeze({
-    easy:Object.freeze([90,55,35,20]),
-    normal:Object.freeze([125,80,50,25]),
-    hard:Object.freeze([165,105,65,35])
+    easy:Object.freeze([180,105,60,20]),
+    normal:Object.freeze([250,150,80,25]),
+    hard:Object.freeze([330,195,105,35])
   });
 
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
