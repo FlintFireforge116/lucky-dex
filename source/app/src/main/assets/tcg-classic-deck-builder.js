@@ -1559,6 +1559,14 @@ function buildDeckInternal(rows,options={},attempt={}){
    }
    const fresh=roster.filter(c=>!excluded.has(archetypeKey(c)));
    if(fresh.length)roster=fresh;
+   // Ordinary player Random comparisons prefer a different featured name,
+   // not merely another cosmetic or mechanical print of the same Pokémon.
+   // Exclusions are soft: narrow inventories must still be buildable.
+   if(Array.isArray(options._randomComparisonFeaturedIds)&&!options.opponentDeckDifficulty&&!existing.length&&theme==='any'&&rarityFocus==='any'&&!basicOnly&&!options._compositionRules){
+     const names=new Set(options._randomComparisonFeaturedIds.map(id=>classicCardName(classic.cardById(id)?.name)).filter(Boolean));
+     const distinct=roster.filter(c=>!names.has(classicCardName(c.name)));
+     if(distinct.length)roster=distinct;
+   }
    if(!roster.length)return fail('No owned, playable Pokémon matches the selected Classic Energy types.');
    // Preserve established focused/narrow/themed/retained-draft selection.
    const balanced=scope.length>=20&&!existing.length&&theme==='any'&&rarityFocus==='any';

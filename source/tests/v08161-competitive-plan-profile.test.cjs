@@ -316,3 +316,41 @@ test('counterplay requires a full ordinary Classic Competitive candidate and can
  assert.equal(O.evaluate(candidate,'spread','classic','competitive').matchup,undefined);
  assert.equal(matchup(['me5-48'],['Darkness']).counterplay,undefined);
 });
+
+// 1214hp: Random comparison is a discovery policy, not a near-best score band.
+const discoveryFixture=(id,dead,basics=2,ranking=0)=>({cards:[...Array(basics).fill(id),...Array(30-basics).fill('base1-91')],assessment:{dead},ranking,focusCardId:id});
+test('Random discovery can select lower-scoring functional candidates across seeds',()=>{
+ const strong=discoveryFixture('base1-47',0,2,300),unusual=discoveryFixture('base1-69',0,2,100);
+ const pool=O.randomComparisonPool([strong,unusual]);assert.deepEqual(pool,[strong,unusual]);
+ const picks=Array.from({length:64},(_,i)=>O.randomComparisonChoice(pool,i));
+ assert.ok(picks.includes(strong));assert.ok(picks.includes(unusual));
+ assert.equal(O.randomComparisonChoice(pool,47),O.randomComparisonChoice(pool,47));
+});
+test('Random discovery prefers usable Trainers and a spare Basic, with graceful narrow-pool fallback',()=>{
+ const clean=discoveryFixture('base1-47',0),one=discoveryFixture('base1-69',0,1),dead=discoveryFixture('base1-43',1,3);
+ assert.deepEqual(O.randomComparisonPool([clean,one,dead]),[clean]);
+ assert.deepEqual(O.randomComparisonPool([one,dead]),[one]);
+ assert.deepEqual(O.randomComparisonPool([dead]),[dead]);
+ assert.deepEqual(O.randomComparisonPool([{cards:['base1-47']}]),[]);
+});
+test('Random discovery does not override focused, themed, constrained, CPU or simulated comparisons',()=>{
+ assert.equal(O.ordinaryRandomComparison('classic',{style:'random'},false),true);
+ for(const options of [{style:'competitive'},{theme:'spread'},{focusCardId:'base1-47'},{cards:['base1-47']},{rarityFocus:'ultra'},{basicOnly:true},{ruleset:{}},{_compositionRules:{}},{opponentDeckDifficulty:'Expert'}]){
+  assert.equal(O.ordinaryRandomComparison('classic',{style:'random',...options},false),false);
+ }
+ assert.equal(O.ordinaryRandomComparison('pocket',{style:'random'},false),false);
+ assert.equal(O.ordinaryRandomComparison('classic',{style:'random'},true),false);
+});
+test('real Random comparison requests distinct featured names and keeps all candidates legal',async()=>{
+ const D=require(A+'tcg-classic-decks'),sets=['base1','sm35','swsh8','me5'];
+ const rows=C.CARDS.filter(c=>c.battleEnabled&&c.deckEligible!==false&&sets.includes(c.setId)).map(c=>({gameplayId:c.id,quantity:4}));
+ const variants=[];const result=await O.buildClassic({rows,options:{style:'random',types:['Water'],sets,requireSelectedTypes:true},seed:13,maxCandidates:4,fixedCandidates:true,build:(r,o)=>{
+  assert.deepEqual(o._randomComparisonFeaturedIds,variants.map(x=>x.focusCardId));
+  const x=B.buildDeck(r,o);assert.ok(x.ok,x.errors?.join('; '));assert.ok(D.validateDraft(x.cards,rows,{requireFull:true}).ok);assert.ok(C.validateDeck(x.cards).ok);
+  assert.ok(x.cards.every(id=>B.allowedInSetPool(C.cardById(id),sets)));assert.equal(D.analyzeDeck(x.cards,x.energyTypes).missingEnergyTypes.length,0);
+  variants.push(x);return x;
+ }});
+ assert.equal(variants.length,4);assert.equal(new Set(variants.map(x=>C.cardById(x.focusCardId).name)).size,4);
+ assert.equal(result.optimisation.selectionPolicy,'random-discovery');assert.ok(result.optimisation.discoveryCandidates>=1);
+ assert.ok(variants.some(x=>x.focusCardId===result.focusCardId));assert.equal(result.assessment.strategic,undefined);
+});

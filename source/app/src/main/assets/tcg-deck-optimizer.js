@@ -179,11 +179,33 @@ async function playtest(format,player,opponent,seed=1,options={}){
  if(!completedOutcome(result))result.winRate=null;
  return result;
 }
+// Ordinary Random comparisons are discovery, not a weaker Competitive mode.
+// Keep the builder's legal candidates, prefer usable support and a spare
+// starting Basic when available, then sample without a power-score cutoff.
+// Never make a narrow collection fail merely because the preference is unmet.
+function randomComparisonPool(variants){
+ const complete=variants.filter(v=>v.cards?.length===30&&v.cards.every(id=>classicData.cardById(id)));
+ if(!complete.length)return [];
+ const clean=complete.filter(v=>v.assessment?.dead===0);
+ const pool=clean.length?clean:complete;
+ const spare=pool.filter(v=>v.cards.map(classicData.cardById).filter(c=>c.kind==='pokemon'&&c.stage==='Basic').length>=2);
+ return spare.length?spare:pool;
+}
+function randomComparisonChoice(pool,seed){
+ if(!pool.length)return null;
+ // Stable seed mixing, independent of the candidate's quality score.
+ let n=((Number(seed)||0)+0x9e3779b9)>>>0;
+ n=Math.imul(n^(n>>>16),0x21f0aaad);n=Math.imul(n^(n>>>15),0x735a2d97);n=(n^(n>>>15))>>>0;
+ return pool[Math.floor(n/4294967296*pool.length)];
+}
+function ordinaryRandomComparison(format,options,simulate){
+ return format==='classic'&&options.style==='random'&&!simulate&&(!options.theme||options.theme==='any')&&(!options.rarityFocus||options.rarityFocus==='any')&&!options.basicOnly&&!options.focusCardId&&!options.cards?.length&&!options.ruleset&&!options._compositionRules&&!options.opponentDeckDifficulty;
+}
 // The existing builder generates complete, legal decks; we only compare those.
-// To preserve variety, rotate among candidates near the best tested score.
 async function optimise({build,rows,options={},format='classic',maxCandidates=5,simulate=false,onProgress=()=>{},isCancelled=()=>false,seed=1,fixedCandidates=false}={}){
  if(typeof build!=='function')throw new TypeError('A legal deck builder is required');
  const variants=[],fingerprints=new Set(),count=clamp(Number(maxCandidates)||5,1,8);
+ const discovery=ordinaryRandomComparison(format,options,simulate);
  // Cooperative budget: check between deck builds and AI actions. A synchronous
  // builder call cannot be interrupted by a browser timer, so its loops must also
  // guarantee forward progress (see Classic builder fallback passes).
@@ -195,7 +217,7 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
   // Reserve the final slot (when comparing four or more decks) for the
   // original exploration policy, which can discover unmodelled strategies.
   const rankedCore=format==='classic'&&options.style==='competitive'&&(!options.theme||options.theme==='any')&&(count<4||i<count-1);
-  const variant=await build(rows,{...options,...(format==='classic'?{_competitiveCoreRank:rankedCore}:{}),randomSeed:(seed+Math.imul(i+(fixedCandidates?0:1),7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
+  const variant=await build(rows,{...options,...(format==='classic'?{_competitiveCoreRank:rankedCore}:{}),...(discovery?{_randomComparisonFeaturedIds:variants.map(v=>v.focusCardId).filter(Boolean)}:{}),randomSeed:(seed+Math.imul(i+(fixedCandidates?0:1),7919))>>>0,excludeArchetypes:[...(options.excludeArchetypes||[]),...variants.map(v=>v.archetypeKey).filter(Boolean)]});
   if(variant?.ok){const fingerprint=[...variant.cards].sort().join('|');if(!fingerprints.has(fingerprint)){fingerprints.add(fingerprint);variants.push({...variant,assessment:evaluate(variant,options.theme||'any',format,options.style,options.ruleset)});}}
   onProgress({stage:'candidates',completed:i+1,total:count,valid:variants.length});
   await sleep();
@@ -286,13 +308,16 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  const best=ranked[0].ranking,near=ranked.filter(v=>v.ranking>=best-24);
  // A competitive Classic comparison is a request for the strongest
  // evaluated plan, not a random choice from a 24-point band. Exact ties
- // keep seeded variety; Random and Pocket keep their historical selection.
+ // keep seeded variety; focused/themed Random and Pocket keep historical selection.
  const strict=format==='classic'&&options.style==='competitive'&&ranked.some(v=>v.assessment.matchup);
  const tied=ranked.filter(v=>v.ranking===best);
- const selected=options.style==='competitive'&&options.ruleset&&(options.ruleset.maxTrainers??30)<=15?ranked[0]:strict?tied[(seed>>>0)%tied.length]:near[(seed>>>0)%near.length];
+ const rankedByCards=new Map(ranked.map(v=>[v.cards,v]));
+ const discoveryPool=discovery?randomComparisonPool(variants.map(v=>rankedByCards.get(v.cards))):[];
+ const discovered=randomComparisonChoice(discoveryPool,seed);
+ const selected=discovered||(options.style==='competitive'&&options.ruleset&&(options.ruleset.maxTrainers??30)<=15?ranked[0]:strict?tied[(seed>>>0)%tied.length]:near[(seed>>>0)%near.length]);
  const budgetReached=Date.now()>=deadline;
- const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(simulate?(comparable?` · matched series ${selected.playtest.wins}W/${selected.playtest.draws}D/${selected.playtest.losses}L`:` · ${completedMatches}/${totalMatches} completed matches; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
- return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,seriesStopReason,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
+ const summary=`${variants.length} legal candidate${variants.length===1?'':'s'} compared · plan ${selected.assessment.score}`+(discovered?` · Random discovery (${discoveryPool.length} eligible)`: '')+(simulate?(comparable?` · matched series ${selected.playtest.wins}W/${selected.playtest.draws}D/${selected.playtest.losses}L`:` · ${completedMatches}/${totalMatches} completed matches; plan-only ranking`):'')+(budgetReached?' · time budget reached':'');
+ return {...selected,ok:true,rankedCandidates:ranked.length,optimisation:{candidates:variants.length,...(discovered?{selectionPolicy:'random-discovery',discoveryCandidates:discoveryPool.length}:{}),simulated:!!simulate,completedPlaytests:completed,comparablePlaytests:comparable,matchSeed:against?matchSeed:null,matchSchedule:against?schedule:[],completedMatches,attemptedMatches,totalMatches:against?totalMatches:0,seriesStopReason,summary,score:selected.ranking,assessment:selected.assessment,playtest:selected.playtest||null}};
 }
 // Shared entry point for normal editor, cup editor and Mystery previews.
 async function buildClassic({rows,options={},seed=options.randomSeed??1,compare=true,simulate=false,maxCandidates=4,fixedCandidates=false,isCancelled=()=>false,onProgress=()=>{},build=(r,o)=>classicBuilder.buildDeckAsync(r,o,{isCancelled})}={}){
@@ -300,5 +325,5 @@ async function buildClassic({rows,options={},seed=options.randomSeed??1,compare=
  if(!compare)return build(rows,{...options,randomSeed:seed});
  return optimise({format:'classic',rows,options,seed,maxCandidates,simulate,fixedCandidates,isCancelled,onProgress,build});
 }
-return {evaluate,playtest,optimise,buildClassic,restrictedRoster,competitiveMatchupProfile,competitiveCounterplayProfile,printedMatchupDamage};
+return {evaluate,playtest,optimise,buildClassic,restrictedRoster,competitiveMatchupProfile,competitiveCounterplayProfile,printedMatchupDamage,randomComparisonPool,randomComparisonChoice,ordinaryRandomComparison};
 });
