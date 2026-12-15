@@ -536,3 +536,13 @@ body.pack-opening .pack-overlay{display: grid !important;}
 #rarityMasterySummary .species-milestone-jg{flex-wrap:wrap}
 #rarityMasterySummary .species-milestone-jg button{width:auto;min-width:92px}
 #rarityMasteryList{margin-bottom:8px}
+
+/* Permanent collector cabinet. */
+.collector-body-ji,.collector-grid-ji{display:grid;gap:12px;min-width:0}
+.collector-grid-ji{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.collector-body-ji p{margin:0}
+.collector-body-ji details{font-size:.82rem;margin-top:6px}
+.collector-body-ji details ul{max-height:160px;overflow:auto;padding-left:20px;margin:6px 0}
+.collector-body-ji .collector-ticket-ji header button{width:auto;min-width:120px}
+.collector-ticket-ji.rare .collector-kind-ji{color:#96caff;font-weight:700}
+.collector-ticket-ji.epic .collector-kind-ji{color:#d3a8ff;font-weight:700}

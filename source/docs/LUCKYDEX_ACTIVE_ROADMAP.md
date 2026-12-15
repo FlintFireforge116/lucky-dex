@@ -1283,3 +1283,7 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 
 ### v0.69.1214jh — Rarity mastery
 - 25 non-overlapping printed-rarity groups across the same verified 152-set booster snapshot; 3,341 distinct chase prints. No finish-only classification, promo/custom/fixed cards, or speculative Pocket shiny groups. Independent 50% and 100% Dust milestones (floor(total/4), bounded 5–100; floor(total/2), bounded 10–150). Existing species ownership matcher, permanent claims, rollback and paginated owned/missing list. Android acceptance pending.
+
+### v0.69.1214ji — Permanent collector cabinet and ticket milestones
+- Derive permanent trophies from the existing four mastery ledgers and fixed verified snapshot keys. Only explicitly claimed milestones count; current ownership is available through direct links to the original mastery screens. A later trade cannot revoke an earned trophy. Six discovery milestones and eligible 5+ print species collections count separately. Unknown keys, invalid ledgers and duplicate claims fail closed.
+- Five independent one-time reward-only ticket goals: 10 complete expansions (Rare), claimed 750-species discovery (Rare), three complete rarity groups (Rare), 50 complete expansions (Epic), all ten original Classic Era Curator rewards (Epic). Failed-save rollback; existing tournament/Arcade tickets and economy unchanged. Android acceptance pending.

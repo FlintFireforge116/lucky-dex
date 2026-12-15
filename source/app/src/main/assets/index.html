@@ -77,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>jh</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>ji</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -94,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214jh</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214ji</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -1122,6 +1122,7 @@
             <span class="collection-set-picker-side"><em id="collectionSetPickerComplete" hidden>COMPLETE</em><i aria-hidden="true">›</i></span>
             <span class="collection-set-picker-track" id="collectionSetPickerTrack" hidden><span id="collectionSetPickerBar"></span></span>
           </button>
+          <button type="button" id="collectorCabinetOpen" class="secondary set-mastery-open-je">🏆 COLLECTOR CABINET · TROPHIES & TICKETS ›</button>
           <button type="button" id="setMasteryOpen" class="secondary set-mastery-open-je">SET MASTERY · EARN CARD DUST ›</button>
           <button type="button" id="eraMasteryOpen" class="secondary set-mastery-open-je">ERA MASTERY · EARN LUCKY COINS ›</button>
           <button type="button" id="speciesMasteryOpen" class="secondary set-mastery-open-je">SPECIES MASTERY · POKÉDEX ›</button>
@@ -1185,6 +1186,7 @@
     </div>
   </dialog>
 
+  <dialog id="collectorCabinetDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CLASSIC + POCKET COLLECTION GOALS</div><h2>Collector Cabinet</h2></div><button type="button" class="icon-btn" id="collectorCabinetClose" aria-label="Close Collector Cabinet">✕</button></div><p class="small muted">Permanent trophies record claimed mastery rewards, not current ownership. Open each mastery screen to see current progress and claim eligible rewards. Fixed verified booster catalogue only.</p><div id="collectorCabinetBody" class="collector-body-ji"></div></div></dialog>
   <dialog id="speciesMasteryDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CLASSIC + POCKET COLLECTION GOALS</div><h2>Species Mastery</h2></div><button type="button" class="icon-btn" id="speciesMasteryClose" aria-label="Close Species Mastery">✕</button></div><p class="small muted">Discover Pokémon and collect their recognised prints from the fixed verified booster snapshot (152 expansions). Regional forms and recognised multi-Pokémon cards count towards their species. Promos, fixed products and custom sets are excluded.</p><div id="speciesMasterySummary"></div><label>Find a species <input id="speciesMasterySearch" type="search" placeholder="Name or Pokédex number"></label><label>Filter <select id="speciesMasteryFilter"><option value="all">All species</option><option value="owned">Discovered</option><option value="missing">Undiscovered</option><option value="complete">Complete print collections</option><option value="claimable">Claimable Dust</option></select></label><div id="speciesMasteryDetail"></div><div id="speciesMasteryList"></div><div class="species-pages-jg"><button type="button" class="secondary" id="speciesMasteryPrev">PREV</button><small id="speciesMasteryPage"></small><button type="button" class="secondary" id="speciesMasteryNext">NEXT</button></div></div></dialog>
   <dialog id="rarityMasteryDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CLASSIC + POCKET COLLECTION GOALS</div><h2>Rarity Mastery</h2></div><button type="button" class="icon-btn" id="rarityMasteryClose" aria-label="Close Rarity Mastery">✕</button></div><p class="small muted">Collect distinctive printed rarities from the fixed verified booster snapshot. Promos, fixed products and custom sets are excluded. Foil alone does not change printed rarity. Only verified rarity groups appear.</p><label>Rarity collection <select id="rarityMasteryGroup"></select></label><div id="rarityMasterySummary"></div><label>Print filter <select id="rarityMasteryFilter"><option value="all">All eligible prints</option><option value="missing">Missing prints</option><option value="owned">Owned prints</option></select></label><div id="rarityMasteryList" class="species-print-list-jg"></div><div class="species-pages-jg"><button type="button" class="secondary" id="rarityMasteryPrev">PREV</button><small id="rarityMasteryPage"></small><button type="button" class="secondary" id="rarityMasteryNext">NEXT</button></div></div></dialog>
   <dialog id="eraMasteryDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CLASSIC COLLECTION GOALS</div><h2>Era Mastery</h2></div><button type="button" class="icon-btn" id="eraMasteryClose" aria-label="Close Era Mastery">✕</button></div><p class="small muted">Collect at least 25%, 75% and 100% of the verified booster prints in every expansion of a historical era to earn separate one-time coin rewards. Promos and fixed products do not count. These are Classic collection goals, separate from Set Mastery.</p><label>Era <select id="eraMasteryEra" aria-label="Historical era"></select></label><div id="eraMasteryContent" aria-live="polite"></div><button type="button" id="eraMasteryReload" class="secondary">REFRESH ERA DATA</button></div></dialog>
@@ -1514,6 +1516,8 @@
   <script src="collection-rarity-snapshot-v1214jh.js"></script>
   <script src="collection-rarity-mastery-v1214jh.js"></script>
   <script src="collection-rarity-mastery-ui-v1214jh.js"></script>
+  <script src="collection-cabinet-v1214ji.js"></script>
+  <script src="collection-cabinet-ui-v1214ji.js"></script>
   <script src="achievements-expansion-v0413.js"></script>
   <script src="achievements-tcgp-battle-v06920.js"></script>
   <script src="achievements-cosmetics-v06992.js"></script>
