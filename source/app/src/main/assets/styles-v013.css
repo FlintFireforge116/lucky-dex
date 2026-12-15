@@ -520,3 +520,12 @@ body.pack-opening .pack-overlay{display: grid !important;}
 .era-mastery-sets-jf summary{cursor:pointer;padding:8px 0;font-weight:700}
 .era-mastery-set-jf{display:grid;gap:5px;padding:8px 0;border-bottom:1px solid rgba(155,182,211,.16)}
 .era-mastery-set-jf header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* v0.69.1214jg species mastery */
+#speciesMasterySummary,#speciesMasteryList,#speciesMasteryDetail{display:grid;gap:8px;margin:8px 0}
+#speciesMasterySearch,#speciesMasteryFilter{width:100%;margin:4px 0 8px}
+.species-milestone-jg,.species-pages-jg{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.species-row-jg{display:grid!important;grid-template-columns:1fr auto;gap:5px;text-align:left!important;align-items:center;min-width:0}
+.species-row-jg .set-mastery-track-je{grid-column:1/-1;display:block;width:100%}
+.species-print-list-jg{display:grid;gap:8px;max-height:280px;overflow:auto;margin-top:8px}
+.species-print-list-jg>div{display:grid;gap:3px;padding:4px 0;border-bottom:1px solid rgba(155,182,211,.16)}

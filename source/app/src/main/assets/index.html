@@ -77,7 +77,7 @@
     </div>
     <div class="title-partner-row" id="titlePartners"></div>
     <button id="titleContinueBtn" class="title-start">PRESS TO START</button>
-    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>jf</span></div>
+    <div class="title-footer"><span id="titleRankText">TRAINER RANK 1</span><span><span id="titleBuildVersion">v0.69.1214</span>jg</span></div>
   </div>
 
   <div id="starterPanel" class="starter-screen" hidden>
@@ -94,7 +94,7 @@
   <div id="app" class="app-shell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214jf</div>
+        <div class="eyebrow" id="appBuildVersion">LUCKY DEX · v0.69.1214jg</div>
         <h1>Lucky Dex</h1>
       </div>
       <div class="top-resources">
@@ -1124,6 +1124,7 @@
           </button>
           <button type="button" id="setMasteryOpen" class="secondary set-mastery-open-je">SET MASTERY · EARN CARD DUST ›</button>
           <button type="button" id="eraMasteryOpen" class="secondary set-mastery-open-je">ERA MASTERY · EARN LUCKY COINS ›</button>
+          <button type="button" id="speciesMasteryOpen" class="secondary set-mastery-open-je">SPECIES MASTERY · POKÉDEX ›</button>
         </div>
         <div class="binder-quick-filters" id="binderQuickFilters" hidden>
           <button class="active" data-binder-filter="all">ALL CARDS</button>
@@ -1183,6 +1184,7 @@
     </div>
   </dialog>
 
+  <dialog id="speciesMasteryDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CLASSIC + POCKET COLLECTION GOALS</div><h2>Species Mastery</h2></div><button type="button" class="icon-btn" id="speciesMasteryClose" aria-label="Close Species Mastery">✕</button></div><p class="small muted">Discover Pokémon and collect their recognised prints from the fixed verified booster snapshot (152 expansions). Regional forms and recognised multi-Pokémon cards count towards their species. Promos, fixed products and custom sets are excluded.</p><div id="speciesMasterySummary"></div><label>Find a species <input id="speciesMasterySearch" type="search" placeholder="Name or Pokédex number"></label><label>Filter <select id="speciesMasteryFilter"><option value="all">All species</option><option value="owned">Discovered</option><option value="missing">Undiscovered</option><option value="complete">Complete print collections</option><option value="claimable">Claimable Dust</option></select></label><div id="speciesMasteryDetail"></div><div id="speciesMasteryList"></div><div class="species-pages-jg"><button type="button" class="secondary" id="speciesMasteryPrev">PREV</button><small id="speciesMasteryPage"></small><button type="button" class="secondary" id="speciesMasteryNext">NEXT</button></div></div></dialog>
   <dialog id="eraMasteryDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">CLASSIC COLLECTION GOALS</div><h2>Era Mastery</h2></div><button type="button" class="icon-btn" id="eraMasteryClose" aria-label="Close Era Mastery">✕</button></div><p class="small muted">Collect at least 25%, 75% and 100% of the verified booster prints in every expansion of a historical era to earn separate one-time coin rewards. Promos and fixed products do not count. These are Classic collection goals, separate from Set Mastery.</p><label>Era <select id="eraMasteryEra" aria-label="Historical era"></select></label><div id="eraMasteryContent" aria-live="polite"></div><button type="button" id="eraMasteryReload" class="secondary">REFRESH ERA DATA</button></div></dialog>
   <dialog id="setMasteryDialog" class="promo-vault-dialog"><div class="dialog-card promo-vault-dialog-card"><div class="section-head"><div><div class="eyebrow">COLLECTION GOALS</div><h2>Set Mastery</h2></div><button type="button" class="icon-btn" id="setMasteryClose" aria-label="Close Set Mastery">✕</button></div><p class="small muted">Earn one-time Card Dust bonuses at 75% and 100% of verified booster prints. Your existing set milestone rewards are separate. Duplicates, promos and fixed products do not count.</p><label>Expansion <select id="setMasterySet" aria-label="Expansion"></select></label><div id="setMasteryContent" aria-live="polite"></div><button type="button" id="setMasteryReload" class="secondary">REFRESH SET DATA</button></div></dialog>
 
@@ -1504,6 +1506,9 @@
   <script src="collection-mastery-ui-v1214je.js"></script>
   <script src="collection-era-mastery-v1214jf.js"></script>
   <script src="collection-era-mastery-ui-v1214jf.js"></script>
+  <script src="collection-species-snapshot-v1214jg.js"></script>
+  <script src="collection-species-mastery-v1214jg.js"></script>
+  <script src="collection-species-mastery-ui-v1214jg.js"></script>
   <script src="achievements-expansion-v0413.js"></script>
   <script src="achievements-tcgp-battle-v06920.js"></script>
   <script src="achievements-cosmetics-v06992.js"></script>
