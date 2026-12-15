@@ -8,6 +8,7 @@
  'use strict';
  const TIERS=Object.freeze(['Beginner','Intermediate','Advanced','Expert']);
  const FORMATS=Object.freeze([
+  Object.freeze({id:'starter',name:'Starter Cup',tiers:Object.freeze(['Beginner','Beginner','Intermediate']),starter:true}),
   Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),
   Object.freeze({id:'mystery',name:'Mystery Cup',tiers:TIERS,mystery:true}),
   Object.freeze({id:'second-chance',name:'Second Chance',tiers:TIERS,lossLimit:2}),
@@ -22,6 +23,7 @@
  // Energy Zone types remain independently controlled by the original ruleset.
  function effectiveRuleset(input){
   const rules=R.normalize(input.ruleset),format=formatFor(input);
+  if(format.starter)return R.normalize({schema:1,allowedSets:['base1']});
   if(!format.monotype)return rules;
   const type=input.opponentType;
   requireThat(O.TYPES.includes(type),'Invalid Monotype Cup Pokémon type.');
@@ -56,6 +58,7 @@
   const ruleset=R.normalize(input.ruleset);
   requireThat(ruleset.allowedSets?.length,'Tournament rules must lock an explicit expansion pool.');
   const format=formatFor(input);
+  if(format.starter)requireThat(JSON.stringify(ruleset)===JSON.stringify(R.normalize({schema:1,allowedSets:['base1']})),'Starter Cup is locked to Base Set.');
   if(format.monotype)requireThat(ruleset.pokemonTypes?.length===1&&ruleset.pokemonTypes[0]===input.opponentType,'Monotype Cup rules must lock the selected Pokémon type.');
   requireThat(format.mystery?input.opponentType==='Mystery':format.mixedTypes?input.opponentType==='Mixed':O.TYPES.includes(input.opponentType),'Invalid opponent type.');
   return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:format.id};
@@ -264,6 +267,8 @@
  // can pay; importing/migrating a completed run never retroactively pays.
  const ROUND_REWARDS=freeze({Beginner:{coins:25,dust:5},Intermediate:{coins:40,dust:10},Advanced:{coins:60,dust:15},Expert:{coins:80,dust:20}});
  const CHAMPION_REWARD=freeze({coins:100,dust:40}),FIRST_FORMAT_REWARD=freeze({coins:100,dust:50});
+ const STARTER_FIRST_REWARD=freeze({coins:410,dust:50});
+ const firstRewardFor=state=>formatFor(state).starter?STARTER_FIRST_REWARD:FIRST_FORMAT_REWARD;
  function rewardForResult(save,state,matchId,key=TEST_SAVE_KEY){
   if(saveKey(key)!==OWNED_SAVE_KEY)return null;
   const stored=save?.[key];if(stored?.tournament?.id!==state?.id)return null;
@@ -277,8 +282,8 @@
   for(const r of payouts){
    const i=wins.findIndex(e=>e.matchId===r?.matchId),champion=i===tiers.length-1;
    requireThat(i>=0&&!seen.has(r.matchId)&&r.tier===tiers[i]&&r.champion===champion&&typeof r.firstFormat==='boolean'&&(!r.firstFormat||champion),'Invalid tournament payout receipt.');
-   const round=ROUND_REWARDS[r.tier];
-   requireThat(r.coins===round.coins+(champion?CHAMPION_REWARD.coins:0)+(r.firstFormat?FIRST_FORMAT_REWARD.coins:0)&&r.dust===round.dust+(champion?CHAMPION_REWARD.dust:0)+(r.firstFormat?FIRST_FORMAT_REWARD.dust:0),'Invalid tournament payout amount.');
+   const round=ROUND_REWARDS[r.tier],first=firstRewardFor(old);
+   requireThat(r.coins===round.coins+(champion?CHAMPION_REWARD.coins:0)+(r.firstFormat?first.coins:0)&&r.dust===round.dust+(champion?CHAMPION_REWARD.dust:0)+(r.firstFormat?first.dust:0),'Invalid tournament payout amount.');
    seen.add(r.matchId);
   }
   return payouts;
@@ -293,7 +298,8 @@
   if(next.history.length!==old.history.length+1||old.status!=='in-match'||last?.kind!=='result'||last.winner!=='player'||last.matchId!==old.active)return null;
   const tier=formatFor(state).tiers[old.wins],round=ROUND_REWARDS[tier],champion=next.status==='champion';
   const firstFormat=champion&&!history.some(r=>r.id!==state.id&&formatFor(r).id===formatFor(state).id&&replay(r,r.events).status==='champion');
-  return {matchId:last.matchId,tier,coins:round.coins+(champion?CHAMPION_REWARD.coins:0)+(firstFormat?FIRST_FORMAT_REWARD.coins:0),dust:round.dust+(champion?CHAMPION_REWARD.dust:0)+(firstFormat?FIRST_FORMAT_REWARD.dust:0),champion,firstFormat};
+  const first=firstRewardFor(state);
+  return {matchId:last.matchId,tier,coins:round.coins+(champion?CHAMPION_REWARD.coins:0)+(firstFormat?first.coins:0),dust:round.dust+(champion?CHAMPION_REWARD.dust:0)+(firstFormat?first.dust:0),champion,firstFormat};
  }
  const balance=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
  // The terminal archive and current run share a single checkpoint, so a failed
