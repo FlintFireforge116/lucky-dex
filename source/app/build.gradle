@@ -2836,6 +2836,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214jb-pocket-solo-mastery.test.cjs',
         'tests/v08214jc-pocket-cups.test.cjs',
         'tests/v08214jd-battle-progression.test.cjs',
+        'tests/v08214je-set-mastery.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }
