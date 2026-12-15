@@ -2828,6 +2828,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214it-ticket-pull-targets.test.cjs',
         'tests/v08214iu-starter-cup.test.cjs',
         'tests/v08214iv-cup-reward-calibration.test.cjs',
+        'tests/v08214iw-era-cups.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }

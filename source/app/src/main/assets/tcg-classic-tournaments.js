@@ -15,7 +15,18 @@
   Object.freeze({id:'mixed-type',name:'Mixed-Type Cup',tiers:TIERS,mixedTypes:true}),
   Object.freeze({id:'monotype',name:'Monotype Cup',tiers:TIERS,monotype:true}),
   Object.freeze({id:'expert-gauntlet',name:'Expert Gauntlet',tiers:Object.freeze(['Expert','Expert','Expert'])}),
-  Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])})
+  Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])}),
+  // Fixed published set pools: future catalogue updates cannot invalidate saved runs.
+  Object.freeze({id:"era-vintage",name:"Vintage Cup",eraName:"Vintage",eraSets:Object.freeze(["base1","base2","base3","base4","base5","gym1","gym2","neo1","neo2","neo3","neo4","base6","ecard1","ecard2","ecard3","basep"]),tiers:TIERS}),
+  Object.freeze({id:"era-ex",name:"EX Cup",eraName:"EX",eraSets:Object.freeze(["ex1","ex2","ex3","ex4","ex5","ex6","ex7","ex8","ex9","ex10","ex11","ex12","ex13","ex14","ex15","ex16","tk1a","tk1b","tk2a","tk2b","np"]),tiers:TIERS}),
+  Object.freeze({id:"era-dp",name:"Diamond & Pearl / Platinum Cup",eraName:"Diamond & Pearl / Platinum",eraSets:Object.freeze(["dp1","dp2","dp3","dp4","dp5","dp6","dp7","pl1","pl2","pl3","pl4","dpp"]),tiers:TIERS}),
+  Object.freeze({id:"era-hgss",name:"HeartGold & SoulSilver / Call of Legends Cup",eraName:"HeartGold & SoulSilver / Call of Legends",eraSets:Object.freeze(["hgss1","hgss2","hgss3","hgss4","col1","hgssp"]),tiers:TIERS}),
+  Object.freeze({id:"era-bw",name:"Black & White Cup",eraName:"Black & White",eraSets:Object.freeze(["bw1","bw2","bw3","bw4","bw5","bw6","bw7","bw8","bw9","bw10","bw11","bwp","dv1"]),tiers:TIERS}),
+  Object.freeze({id:"era-xy",name:"XY Cup",eraName:"XY",eraSets:Object.freeze(["xy1","xy2","xy3","xy4","xy5","xy6","xy7","xy8","g1","xy9","xy10","xy11","xy12","xyp","dc1","xy0"]),tiers:TIERS}),
+  Object.freeze({id:"era-sm",name:"Sun & Moon Cup",eraName:"Sun & Moon",eraSets:Object.freeze(["sm1","sm2","sm3","sm35","sm4","sm5","sm6","sm7","sm75","sm8","sm9","det1","sm10","sm11","sm115","sma","sm12","smp"]),tiers:TIERS}),
+  Object.freeze({id:"era-swsh",name:"Sword & Shield Cup",eraName:"Sword & Shield",eraSets:Object.freeze(["swsh1","swsh2","swsh3","swsh35","swsh4","swsh45","swsh45sv","swsh5","swsh6","swsh7","cel25","cel25c","swsh8","swsh9","swsh9tg","swsh10tg","swsh11tg","swsh12tg","swsh10","pgo","swsh11","swsh12","swsh12pt5","swsh12pt5gg","swshp","tot2022"]),tiers:TIERS}),
+  Object.freeze({id:"era-sv",name:"Scarlet & Violet Cup",eraName:"Scarlet & Violet",eraSets:Object.freeze(["sve","svp","tot2023","tot2024","sv1","sv2","sv3","sv3pt5","sv4","sv4pt5","sv5","sv6","sv6pt5","sv7","sv8","sv8pt5","sv9","sv10","zsv10pt5","rsv10pt5"]),tiers:TIERS}),
+  Object.freeze({id:"era-mega",name:"Mega Evolution Cup",eraName:"Mega Evolution",eraSets:Object.freeze(["mep","me1","me2","me2pt5","me3","me4","me5","me6","me55","me55c"]),tiers:TIERS})
  ]);
  // A missing format is the legacy four-round cup. Never accept caller-supplied round counts or schedules.
  function formatFor(input){const id=input.formatId===undefined?'classic':input.formatId;const format=FORMATS.find(f=>f.id===id);requireThat(format,'Unknown tournament format.');return format.mystery?Object.freeze({...format,tiers:[TIERS,FORMATS.find(f=>f.id==='expert-gauntlet').tiers,FORMATS.find(f=>f.id==='endurance').tiers][(input.seed>>>0)%3]}):format;}
@@ -24,6 +35,7 @@
  function effectiveRuleset(input){
   const rules=R.normalize(input.ruleset),format=formatFor(input);
   if(format.starter)return R.normalize({schema:1,allowedSets:['base1']});
+  if(format.eraSets)return R.normalize({schema:1,allowedSets:format.eraSets});
   if(!format.monotype)return rules;
   const type=input.opponentType;
   requireThat(O.TYPES.includes(type),'Invalid Monotype Cup Pokémon type.');
@@ -59,6 +71,7 @@
   requireThat(ruleset.allowedSets?.length,'Tournament rules must lock an explicit expansion pool.');
   const format=formatFor(input);
   if(format.starter)requireThat(JSON.stringify(ruleset)===JSON.stringify(R.normalize({schema:1,allowedSets:['base1']})),'Starter Cup is locked to Base Set.');
+  if(format.eraSets)requireThat(JSON.stringify(ruleset)===JSON.stringify(R.normalize({schema:1,allowedSets:format.eraSets})),'Era Cup rules must match the locked expansion pool.');
   if(format.monotype)requireThat(ruleset.pokemonTypes?.length===1&&ruleset.pokemonTypes[0]===input.opponentType,'Monotype Cup rules must lock the selected Pokémon type.');
   requireThat(format.mystery?input.opponentType==='Mystery':format.mixedTypes?input.opponentType==='Mixed':O.TYPES.includes(input.opponentType),'Invalid opponent type.');
   return {schema:1,id:input.id,name:input.name.trim(),seed:input.seed,ruleset,opponentType:input.opponentType,formatId:format.id};
@@ -285,6 +298,7 @@
   if(version===1)return {champion:CHAMPION_REWARD,first:FIRST_FORMAT_REWARD};
   requireThat(version===REWARD_VERSION,'Unsupported tournament reward policy.');
   if(f.mystery){const base=FORMAT_REWARDS[f.tiers.length===3?'expert-gauntlet':f.tiers.length===6?'endurance':'classic'];return {champion:{coins:base.champion.coins+100,dust:base.champion.dust+10},first:{coins:300,dust:60}};}
+  if(f.eraSets)return FORMAT_REWARDS.monotype;
   return FORMAT_REWARDS[f.id];
  }
  function rewardSummary(state,version=REWARD_VERSION){const f=formatFor(state),p=rewardPolicy(state,version);const repeat={...p.champion};for(const tier of f.tiers){repeat.coins+=ROUND_REWARDS[tier].coins;repeat.dust+=ROUND_REWARDS[tier].dust;}return freeze({repeat,first:{coins:repeat.coins+p.first.coins,dust:repeat.dust+p.first.dust}});}
