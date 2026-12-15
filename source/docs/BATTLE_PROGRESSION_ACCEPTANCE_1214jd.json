@@ -1,0 +1,202 @@
+{
+  "scope": "Headless Pocket Starter Cup; actual battle engine, Intermediate player tactics, opponent uses assigned difficulty; not a human playtest. Outcomes recorded on JC before inventory-reservation-only JD change. The same six-run matrix is exercised in JD regression.",
+  "runs": [
+    {
+      "type": "grass",
+      "seed": 123,
+      "status": "champion",
+      "outcomes": [
+        {
+          "winner": "player",
+          "turns": 16,
+          "reason": "points",
+          "points": [
+            3,
+            2
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        },
+        {
+          "winner": "player",
+          "turns": 23,
+          "reason": "points",
+          "points": [
+            3,
+            1
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        },
+        {
+          "winner": "player",
+          "turns": 8,
+          "reason": "no-pokemon",
+          "points": [
+            3,
+            0
+          ],
+          "reward": {
+            "coins": 450,
+            "dust": 80
+          }
+        }
+      ],
+      "coins": 1200,
+      "dust": 80
+    },
+    {
+      "type": "grass",
+      "seed": 456,
+      "status": "eliminated",
+      "outcomes": [
+        {
+          "winner": "opponent",
+          "turns": 16,
+          "reason": "points",
+          "points": [
+            1,
+            3
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        }
+      ],
+      "coins": 750,
+      "dust": 0
+    },
+    {
+      "type": "fire",
+      "seed": 123,
+      "status": "eliminated",
+      "outcomes": [
+        {
+          "winner": "opponent",
+          "turns": 19,
+          "reason": "points",
+          "points": [
+            2,
+            3
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        }
+      ],
+      "coins": 750,
+      "dust": 0
+    },
+    {
+      "type": "fire",
+      "seed": 456,
+      "status": "champion",
+      "outcomes": [
+        {
+          "winner": "player",
+          "turns": 19,
+          "reason": "points",
+          "points": [
+            3,
+            2
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        },
+        {
+          "winner": "player",
+          "turns": 6,
+          "reason": "no-pokemon",
+          "points": [
+            1,
+            0
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        },
+        {
+          "winner": "player",
+          "turns": 7,
+          "reason": "no-pokemon",
+          "points": [
+            2,
+            0
+          ],
+          "reward": {
+            "coins": 450,
+            "dust": 80
+          }
+        }
+      ],
+      "coins": 1200,
+      "dust": 80
+    },
+    {
+      "type": "water",
+      "seed": 123,
+      "status": "eliminated",
+      "outcomes": [
+        {
+          "winner": "player",
+          "turns": 14,
+          "reason": "points",
+          "points": [
+            3,
+            0
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        },
+        {
+          "winner": "opponent",
+          "turns": 16,
+          "reason": "points",
+          "points": [
+            2,
+            3
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        }
+      ],
+      "coins": 750,
+      "dust": 0
+    },
+    {
+      "type": "water",
+      "seed": 456,
+      "status": "eliminated",
+      "outcomes": [
+        {
+          "winner": "opponent",
+          "turns": 14,
+          "reason": "points",
+          "points": [
+            1,
+            3
+          ],
+          "reward": {
+            "coins": 0,
+            "dust": 0
+          }
+        }
+      ],
+      "coins": 750,
+      "dust": 0
+    }
+  ]
+}

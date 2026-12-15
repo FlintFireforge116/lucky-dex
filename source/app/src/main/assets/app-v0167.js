@@ -750,7 +750,7 @@ function dustDeckReserveV1214il(card){
   const core=window.LuckyDexDustExchangeCore;
   if(!core||!['tcg','tcgp'].includes(source))return Infinity;
   const data=source==='tcg'?window.LuckyDexClassicTCGBattleData:window.LuckyDexTCGPBattleData;
-  const decks=(source==='tcg'?state.tcgClassicBattle:state.tcgpBattle)?.decks;
+  const decks=core.reservationDecks(state,source);
   return core.deckReserve(card,decks,rows=>data?.projectOwnedCards?.(rows));
 }
 function cardSpareCount(card){return window.LuckyDexDustExchangeCore?.spareCount(card,1,{reserveFor:dustDeckReserveV1214il,isProtected:dustCardProtected})??0;}
@@ -2103,7 +2103,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='jc';
+window.__LUCKYDEX_PATCH='jd';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

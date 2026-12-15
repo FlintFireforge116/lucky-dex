@@ -18,6 +18,22 @@
     const id=projected[0].gameplayId;
     return Math.max(1,...decks.map(d=>d.cards.filter(x=>x===id).length));
   }
+  // A Cup locks a roster independently of the editable deck library. Include
+  // it in duplicate protection until the run ends, even if the original deck
+  // is edited or deleted. Classic checkpoints archive terminal runs by ID.
+  function reservationDecks(state,source){
+    const saved=(source==='tcg'?state?.tcgClassicBattle:state?.tcgpBattle)?.decks;
+    if(saved!=null&&!Array.isArray(saved))return saved;
+    const result=[...(saved||[])];
+    if(source==='tcgp'){
+      const run=state?.tcgpBattle?.pocketCupV1;
+      if(run?.status==='ready')result.push(run.deck);
+    }else if(source==='tcg'){
+      const envelope=state?.tcgClassicTournamentOwned,run=envelope?.tournament;
+      if(run&&!((Array.isArray(envelope.history)?envelope.history:[]).some(record=>record?.id===run.id&&run.id)))result.push(run.player);
+    }
+    return result;
+  }
   function requiredKeep(card,keepCopies=1,hooks={}){
     const reserve=hooks.reserveFor?hooks.reserveFor(card):1;
     return Number.isSafeInteger(reserve)&&reserve>=1?Math.max(normalizeKeepCopies(keepCopies),reserve):Infinity;
@@ -63,5 +79,5 @@
     for(const row of rows)cardsById[row.id].count-=row.qty;
     return {ok:true,dust:rows.reduce((n,r)=>n+r.qty*r.value,0),copies:rows.reduce((n,r)=>n+r.qty,0),cardTypes:rows.length};
   }
-  return {normalizeKeepCopies,deckReserve,requiredKeep,spareCount,matches,buildBatch,applyBatch};
+  return {normalizeKeepCopies,deckReserve,reservationDecks,requiredKeep,spareCount,matches,buildBatch,applyBatch};
 });

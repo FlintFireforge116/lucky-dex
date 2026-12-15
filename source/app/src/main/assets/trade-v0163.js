@@ -657,7 +657,7 @@
     const warning=modal.querySelector('#tradeConfirmWarning');
     const deckRisk=sendCount>1&&!safeSpareForPull(sourceOf(row.request),{card:requested});
     warning.className=`trade-confirm-warning ${sendCount===1||deckRisk?'last-copy':''}`;
-    warning.innerHTML=deckRisk?`<b>SAVED DECK WARNING</b><span>This copy may be needed by a saved deck. Trading it could make that deck unusable.</span>`:sendCount===1?`<b>LAST COPY</b><span>This is your only ${safe(row.request.name)}. The trade cannot be undone.</span>`:`<b>READY TO TRADE</b><span>You will have ${Math.max(0,sendCount-1)} cop${sendCount-1===1?'y':'ies'} of ${safe(row.request.name)} remaining.</span>`;
+    warning.innerHTML=deckRisk?`<b>SAVED DECK WARNING</b><span>This copy may be needed by a saved deck or active Cup. Trading it could prevent further battles.</span>`:sendCount===1?`<b>LAST COPY</b><span>This is your only ${safe(row.request.name)}. The trade cannot be undone.</span>`:`<b>READY TO TRADE</b><span>You will have ${Math.max(0,sendCount-1)} cop${sendCount-1===1?'y':'ies'} of ${safe(row.request.name)} remaining.</span>`;
     modal.hidden=false;requestAnimationFrame(()=>modal.classList.add('show'));
     return new Promise(resolve=>{
       let finished=false;
@@ -782,7 +782,8 @@
   }
   function safeSpareForPull(source,entry){
     const count=countOf(entry?.card);if(!Number.isSafeInteger(count)||count<2||sourceOf(entry.card)!==source)return false;
-    const decks=(source==='tcg'?state.tcgClassicBattle:state.tcgpBattle)?.decks;
+    const core=window.LuckyDexDustExchangeCore;
+    const decks=core?core.reservationDecks(state,source):(source==='tcg'?state.tcgClassicBattle:state.tcgpBattle)?.decks;
     if(decks==null||Array.isArray(decks)&&!decks.length)return true;
     if(!Array.isArray(decks)||decks.some(d=>!Array.isArray(d?.cards)))return false;
     const p=projectedCard(source,entry.card);if(!p?.gameplayId)return false;
