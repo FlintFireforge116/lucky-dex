@@ -299,6 +299,38 @@
   const trophies=[...byId.values()];
   return freeze({earned:trophies.filter(t=>t.championships>0).length,total:trophies.length,clean:trophies.filter(t=>t.cleanSweeps>0).length,groups:groups.map(g=>{const entries=trophies.filter(t=>t.group===g.id);return {...g,earned:entries.filter(t=>t.championships>0).length,total:entries.length,trophies:entries};})});
  }
+ // One-time tournament ticket milestones are earned from owned trophy history.
+ // Keep stable IDs and fixed thresholds as future formats are added.
+ const TICKET_MILESTONES=freeze([
+  {id:'cup-era-five',name:'Era Explorer',description:'Win five different Era Cups',kind:'rare',target:5,group:'era'},
+  {id:'cup-challenge-four',name:'Challenge Master',description:'Win all four original Challenge Cups',kind:'rare',target:4,formats:['challenge-basics','challenge-single','challenge-underdog','challenge-purist']},
+  {id:'cup-expert-sweep',name:'Expert Sweep',description:'Complete an undefeated Expert Gauntlet',kind:'rare',target:1,sweep:'expert-gauntlet'},
+  {id:'cup-era-ten',name:'Era Champion',description:'Win all ten original Era Cups',kind:'epic',target:10,formats:['era-vintage','era-ex','era-dp','era-hgss','era-bw','era-xy','era-sm','era-swsh','era-sv','era-mega']},
+  {id:'cup-endurance-sweep',name:'Endurance Legend',description:'Complete an undefeated Endurance Cup',kind:'epic',target:1,sweep:'endurance'}
+ ]);
+ function ticketMilestones(save,key=OWNED_SAVE_KEY){
+  if(saveKey(key)!==OWNED_SAVE_KEY)return freeze([]);
+  const cabinet=trophySummary(save,key),byId=new Map(cabinet.groups.flatMap(g=>g.trophies).map(t=>[t.id,t]));
+  const claims=save?.profile?.tournamentTicketClaims??[];
+  requireThat(Array.isArray(claims)&&claims.every(id=>typeof id==='string'),'Invalid tournament ticket claims.');
+  return freeze(TICKET_MILESTONES.map(m=>{
+   const progress=m.sweep?Number((byId.get(m.sweep)?.cleanSweeps||0)>0):m.formats?m.formats.filter(id=>byId.get(id)?.championships>0).length:cabinet.groups.find(g=>g.id===m.group)?.earned||0;
+   return {...m,progress:Math.min(m.target,progress),claimed:claims.includes(m.id),eligible:progress>=m.target&&!claims.includes(m.id)};
+  }));
+ }
+ function claimTicketMilestone(save,id,persist,key=OWNED_SAVE_KEY){
+  if(saveKey(key)!==OWNED_SAVE_KEY||!save?.profile||typeof persist!=='function')return {ok:false,error:'Owned tournament records are required.'};
+  const prior=save.profile;
+  try{
+   const m=ticketMilestones(save,key).find(row=>row.id===id);
+   if(!m?.eligible)return {ok:false,error:'Ticket milestone is locked or already claimed.'};
+   const field=m.kind==='epic'?'epicTickets':'rareTickets',n=Number(prior[field]??0);
+   requireThat(Number.isSafeInteger(n)&&n>=0&&n<Number.MAX_SAFE_INTEGER,'Invalid ticket balance.');
+   save.profile={...prior,[field]:n+1,tournamentTicketClaims:[...(prior.tournamentTicketClaims??[]),id]};
+   if(persist()!==true)throw Error('Ticket reward could not be saved.');
+   return {ok:true,kind:m.kind};
+  }catch(error){save.profile=prior;return {ok:false,error:error.message};}
+ }
  // Rewards share the existing profile currency and the same save transaction as
  // the round event. Only a new winning result following a checkpointed begin
  // can pay; importing/migrating a completed run never retroactively pays.
@@ -405,5 +437,5 @@
    return {ok:true,state,interrupted:interrupted&&!resume,historyPending,...(resume?{resume}: {})};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,trophySummary,rewardForResult,rewardSummary,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,trophySummary,ticketMilestones,claimTicketMilestone,rewardForResult,rewardSummary,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
 });

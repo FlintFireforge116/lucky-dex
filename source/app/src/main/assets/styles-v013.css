@@ -492,3 +492,13 @@ body.pack-opening .pack-overlay{display: grid !important;}
 .tcgp-trophy:not(.earned) .tcgp-trophy-icon{filter:grayscale(1);opacity:.6}
 .tcgp-trophy small{font-size:.78em;color:#a8bed3}
 .tcgp-trophy-sweep{font-size:.74em;color:#9fdec0;font-weight:700}
+
+/* 1214iz: one-time tournament ticket milestone claims. */
+.tcgp-ticket-milestone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #40566c}
+.tcgp-ticket-milestone>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tcgp-ticket-milestone small{color:#b4c7da;overflow-wrap:anywhere}
+.tcgp-ticket-milestone span{font-size:.82em;color:#a4d0fb;font-weight:700}
+.tcgp-ticket-milestone.epic span{color:#ddc1fa}
+.tcgp-ticket-milestone progress{width:100%;height:8px;accent-color:#79b9f3}
+.tcgp-ticket-milestone.epic progress{accent-color:#ba92e5}
+.tcgp-ticket-milestone button{font-size:.78em;white-space:normal;max-width:115px}
