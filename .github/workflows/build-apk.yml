@@ -33,6 +33,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Verify patch version markers
+        run: node source/scripts/verify-patch-version.cjs
+
       - name: Select validation mode
         id: validation
         env:
