@@ -286,6 +286,19 @@
   });
   return freeze({total:runs.length,championships,eliminations,abandoned,roundsWon,roundLosses,draws,interruptions,currentStreak,bestStreak,conqueredFormats:conquered.size,runs});
  }
+ // Trophy progress is derived from the validated terminal archive, not a second mutable save.
+ function trophySummary(save,key=OWNED_SAVE_KEY){
+  const records=readHistory(save?.[saveKey(key)]);
+  const groups=[{id:'standard',name:'Main Cups'},{id:'era',name:'Era Cups'},{id:'challenge',name:'Challenge Cups'}];
+  const byId=new Map(FORMATS.map(f=>[f.id,{id:f.id,name:f.name,group:f.eraSets?'era':f.challengeRules?'challenge':'standard',championships:0,cleanSweeps:0}]));
+  for(const r of records){
+   const p=replay(r,r.events);if(p.status!=='champion')continue;
+   const t=byId.get(r.formatId);t.championships++;
+   if(p.losses===0&&!r.events.some(e=>e.kind==='interrupt'||(e.kind==='result'&&e.winner!=='player')))t.cleanSweeps++;
+  }
+  const trophies=[...byId.values()];
+  return freeze({earned:trophies.filter(t=>t.championships>0).length,total:trophies.length,clean:trophies.filter(t=>t.cleanSweeps>0).length,groups:groups.map(g=>{const entries=trophies.filter(t=>t.group===g.id);return {...g,earned:entries.filter(t=>t.championships>0).length,total:entries.length,trophies:entries};})});
+ }
  // Rewards share the existing profile currency and the same save transaction as
  // the round event. Only a new winning result following a checkpointed begin
  // can pay; importing/migrating a completed run never retroactively pays.
@@ -392,5 +405,5 @@
    return {ok:true,state,interrupted:interrupted&&!resume,historyPending,...(resume?{resume}: {})};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,rewardForResult,rewardSummary,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,trophySummary,rewardForResult,rewardSummary,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
 });
