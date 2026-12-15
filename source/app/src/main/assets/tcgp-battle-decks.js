@@ -654,5 +654,59 @@
     return {ok:true,errors:[],warnings:analyzeDeck(cards,energyTypes).warnings,deck:saved};
   }
 
-  return {BATTLE_DEFAULTS,LOANER_PLAYER_DECK,ENERGY_TYPES,THEMES,FOCUS_RARITIES,gameplayRarityRank,preferredPokemon,pocketNamedPartners,pocketConditionalSupport,deckEnergyTypes,analyzeDeck,ensureBattleState,copyLimitKey,validateDeck,validateLoanerDeck,buildQuickDeck,buildDeckAsync,buildTestSetup,saveDeck};
+  // One-time owned Pocket starter, independent of the Classic starter claim.
+  // Every card is a real catalogue print; no synthetic loaner cards are granted.
+  const STARTER_CLAIM_KEY='pocketStarterClaimV1';
+  const STARTER_TRAINERS=Object.freeze(['P-A-001','P-A-002','P-A-005','P-A-007']);
+  const STARTER_RECIPES=Object.freeze([
+    {id:'grass',name:'Pocket Forest Friends',energy:'Grass',description:'Bulbasaur, Exeggcute and Venonat evolution lines',pokemon:[1,2,21,22,16,17]},
+    {id:'fire',name:'Pocket Flame Friends',energy:'Fire',description:'Charmander, Vulpix and Ponyta evolution lines',pokemon:[33,34,37,38,42,43]},
+    {id:'water',name:'Pocket Wave Friends',energy:'Water',description:'Squirtle, Staryu and Tentacool evolution lines',pokemon:[53,54,74,75,62,63]}
+  ].map(r=>Object.freeze({...r,pokemon:Object.freeze(r.pokemon)})));
+  function starterRecipe(id){const r=STARTER_RECIPES.find(x=>x.id===id);return r?{...r,cards:[...r.pokemon.map(n=>'A1-'+String(n).padStart(3,'0')),...STARTER_TRAINERS].flatMap(id=>[id,id])}:null;}
+  function starterOffer(state,rows){
+    if(!state||typeof state!=='object'||state.profile?.[STARTER_CLAIM_KEY])return false;
+    const saved=state.tcgpBattle?.decks;
+    if(!Array.isArray(saved)||!saved.length)return true;
+    const owned=rows??data.projectOwnedCards(state.cards);
+    return !saved.some(d=>validateDeck(d?.cards,owned).ok&&analyzeDeck(d.cards,deckEnergyTypes(d)).energyValid);
+  }
+  function claimStarter(state,id,persist){
+    const fail=error=>({ok:false,error}),recipe=starterRecipe(id);
+    if(!recipe||!state||typeof persist!=='function')return fail('Pocket starter unavailable.');
+    const original=data.projectOwnedCards(state.cards);
+    if(!starterOffer(state,original))return fail('Starter already claimed or a battle-ready Pocket deck is available.');
+    const before={cards:state.cards,profile:state.profile,tcgpBattle:state.tcgpBattle};
+    const staged={...state,cards:{...(state.cards||{})},profile:{...(state.profile||{})},tcgpBattle:{...(state.tcgpBattle||{}),decks:[...(state.tcgpBattle?.decks||[])]}};
+    const byId=new Map(original.map(r=>[r.gameplayId,r])),counts=new Map();let added=0;
+    for(const cardId of recipe.cards)counts.set(cardId,(counts.get(cardId)||0)+1);
+    try{
+      for(const [cardId,needed] of counts){
+        const card=data.cardById(cardId),print=data.PRINTS.find(p=>p.id===cardId&&p.gameplayId===cardId),set=data.SETS.find(s=>s.id===print?.setId);
+        if(!card?.battleEnabled||card.loaner||!print||!set)throw Error('Starter card unavailable: '+cardId);
+        const row=byId.get(cardId),shortage=Math.max(0,needed-(row?.quantity||0));if(!shortage)continue;
+        // Count alternate art towards readiness, but grant only the recipe's standard print.
+        const variant=row?.variants?.find(v=>v.row&&(String(v.id).toUpperCase()===cardId||String(v.row.setId).toUpperCase()===set.id.toUpperCase()&&String(v.row.localId??v.row.number??'').padStart(3,'0')===print.number)&&Number.isSafeInteger(Number(v.row.count??1))&&Number(v.row.count??1)>=0);
+        const key=variant?Object.keys(staged.cards).find(k=>staged.cards[k]===variant.row):null;
+        if(key!=null){const old=staged.cards[key];staged.cards[key]={...old,count:Number(old.count??1)+shortage};}
+        else{
+          if(Object.hasOwn(staged.cards,cardId))throw Error('Conflicting starter card identity: '+cardId);
+          // Same exact-print fallback used by the Pocket battle renderer.
+          const image=print.image||`https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/pocket/${set.id}/${set.id}_${print.number}_EN.webp`;
+          staged.cards[cardId]={id:cardId,name:card.name,source:'tcgp',setId:set.id,setName:set.name,setTotal:set.printCount,setRelease:set.releaseDate,localId:print.number,number:print.number,rarity:print.rarity,image,count:shortage,firstPulled:Date.now(),_pocketNative:true,_starterReward:true};
+        }
+        added+=shortage;
+      }
+      const rows=data.projectOwnedCards(staged.cards),battle=ensureBattleState(staged);let n=1;
+      while(battle.decks.some(d=>d.id==='pocket-'+n))n++;
+      const result=saveDeck(staged,{id:'pocket-'+n,name:recipe.name,cards:recipe.cards,energyMode:'manual',energyTypes:[recipe.energy]},rows);
+      if(!result.ok||!analyzeDeck(result.deck.cards,result.deck.energyTypes).energyValid||result.warnings.length)throw Error('Pocket starter did not pass owned-deck validation.');
+      staged.profile[STARTER_CLAIM_KEY]={schema:1,choice:recipe.id,deckId:result.deck.id,claimedAt:Date.now()};
+      Object.assign(state,{cards:staged.cards,profile:staged.profile,tcgpBattle:staged.tcgpBattle});
+      if(persist()!==true)throw Error('Starter could not be saved. Please try again.');
+      return {ok:true,deck:result.deck,added};
+    }catch(error){for(const [key,value] of Object.entries(before)){if(value===undefined)delete state[key];else state[key]=value;}return fail(error.message||'Pocket starter unavailable.');}
+  }
+
+  return {STARTER_CLAIM_KEY,STARTER_TRAINERS,STARTER_RECIPES,starterOffer,starterRecipe,claimStarter,BATTLE_DEFAULTS,LOANER_PLAYER_DECK,ENERGY_TYPES,THEMES,FOCUS_RARITIES,gameplayRarityRank,preferredPokemon,pocketNamedPartners,pocketConditionalSupport,deckEnergyTypes,analyzeDeck,ensureBattleState,copyLimitKey,validateDeck,validateLoanerDeck,buildQuickDeck,buildDeckAsync,buildTestSetup,saveDeck};
 });
