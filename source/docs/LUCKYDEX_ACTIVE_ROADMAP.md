@@ -1271,3 +1271,8 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 - Add binder Set Mastery for ordinary physical and Pocket booster expansions. Validate complete catalogue data against the advertised count; count each eligible exact print once, including distinct variants. Exclude promos/fixed products/custom Snap sets in this first pass. Legacy automatic 25/50/100% coin milestones unchanged.
 - One-time Dust bonuses at 75% (floor(total/4), 1–100) and 100% (floor(total/2), 1–200); source-qualified persistent claim keys, rollback on save failure. No special tickets or other economy changes.
 - Missing/partial catalogue and ambiguous legacy identity fail closed. Android acceptance pending; era/species/rarity milestones next.
+
+### v0.69.1214jf — Historical era mastery
+- Ten fixed Classic booster-era groups, initially covering all 129 eligible bundled expansions. Explorer (25%), Curator (75%) and Master (100%) require each expansion to reach its own verified print threshold; aggregate completion alone cannot qualify. No promos, fixed products or custom Snap sets. Pocket remains eligible for individual Set Mastery.
+- One-time coins, 40/80/160 per expansion capped at 600/1200/2400 per milestone. Independent persistent claim ledger; failed-save rollback; existing set and battle rewards unchanged. Incomplete/ambiguous era metadata locks claims. Load one era at a time, sequentially, with cancellation on dialog close/selection change.
+- Species collection goals next; Android acceptance and human economy balancing pending.

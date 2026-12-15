@@ -512,3 +512,11 @@ body.pack-opening .pack-overlay{display: grid !important;}
 .set-mastery-track-je{height:8px;background:rgba(150,180,210,.16);border-radius:99px;overflow:hidden}
 .set-mastery-track-je i{display:block;height:100%;background:#71ba98;border-radius:99px}
 .set-mastery-row-je button{width:100%;min-height:44px}
+
+/* v0.69.1214jf era mastery */
+#eraMasteryEra{width:100%;margin:6px 0 12px}
+#eraMasteryContent{display:grid;gap:10px;margin-bottom:12px}
+.era-mastery-sets-jf{display:grid;gap:10px;margin-top:4px}
+.era-mastery-sets-jf summary{cursor:pointer;padding:8px 0;font-weight:700}
+.era-mastery-set-jf{display:grid;gap:5px;padding:8px 0;border-bottom:1px solid rgba(155,182,211,.16)}
+.era-mastery-set-jf header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
