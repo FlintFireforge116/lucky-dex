@@ -1280,3 +1280,6 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 ### v0.69.1214jg — Species mastery
 - Local fixed booster snapshot from 129 physical and 23 Pocket expansions, canonical National Pokédex species names, conservative recognised printed aliases and Pocket gameplay kind checks. Forms, owner prefixes and recognised paired cards group under species. Exact print identities and unambiguous legacy aliases only; no promo/custom/fixed cards. Not a comprehensive all-print catalogue.
 - Combined Pokédex discovery milestones at 25/100/250/500/750/1000 species (100/300/600/1000/1500/2000 coins). Complete species collections of at least five recognised prints give floor(total/2) Dust, capped at 30. One-time receipts, failed-save rollback. Search, filter, paginated list and exact print ownership detail. Existing economy unchanged. Android acceptance pending.
+
+### v0.69.1214jh — Rarity mastery
+- 25 non-overlapping printed-rarity groups across the same verified 152-set booster snapshot; 3,341 distinct chase prints. No finish-only classification, promo/custom/fixed cards, or speculative Pocket shiny groups. Independent 50% and 100% Dust milestones (floor(total/4), bounded 5–100; floor(total/2), bounded 10–150). Existing species ownership matcher, permanent claims, rollback and paginated owned/missing list. Android acceptance pending.

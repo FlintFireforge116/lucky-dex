@@ -529,3 +529,10 @@ body.pack-opening .pack-overlay{display: grid !important;}
 .species-row-jg .set-mastery-track-je{grid-column:1/-1;display:block;width:100%}
 .species-print-list-jg{display:grid;gap:8px;max-height:280px;overflow:auto;margin-top:8px}
 .species-print-list-jg>div{display:grid;gap:3px;padding:4px 0;border-bottom:1px solid rgba(155,182,211,.16)}
+
+/* v0.69.1214jh rarity mastery */
+#rarityMasteryGroup,#rarityMasteryFilter{width:100%;margin:4px 0 8px}
+#rarityMasterySummary{display:grid;gap:8px;margin:8px 0}
+#rarityMasterySummary .species-milestone-jg{flex-wrap:wrap}
+#rarityMasterySummary .species-milestone-jg button{width:auto;min-width:92px}
+#rarityMasteryList{margin-bottom:8px}
