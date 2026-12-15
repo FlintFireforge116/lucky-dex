@@ -2844,6 +2844,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214jj-collection-economy.test.cjs',
         'tests/v08214jk-verified-set-rewards.test.cjs',
         'tests/v08214jl-adventure-encounters.test.cjs',
+        'tests/v08214jm-adventure-world.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }
