@@ -268,22 +268,43 @@
  const ROUND_REWARDS=freeze({Beginner:{coins:25,dust:5},Intermediate:{coins:40,dust:10},Advanced:{coins:60,dust:15},Expert:{coins:80,dust:20}});
  const CHAMPION_REWARD=freeze({coins:100,dust:40}),FIRST_FORMAT_REWARD=freeze({coins:100,dust:50});
  const STARTER_FIRST_REWARD=freeze({coins:410,dust:50});
- const firstRewardFor=state=>formatFor(state).starter?STARTER_FIRST_REWARD:FIRST_FORMAT_REWARD;
+ // Version 1 receipts are retained verbatim for any previously checkpointed run.
+ const REWARD_VERSION=2;
+ const FORMAT_REWARDS=freeze({
+  classic:{champion:{coins:500,dust:80},first:{coins:250,dust:50}},
+  'second-chance':{champion:{coins:400,dust:70},first:{coins:250,dust:50}},
+  'mixed-type':{champion:{coins:650,dust:100},first:{coins:300,dust:60}},
+  monotype:{champion:{coins:650,dust:100},first:{coins:300,dust:60}},
+  'expert-gauntlet':{champion:{coins:900,dust:120},first:{coins:400,dust:75}},
+  endurance:{champion:{coins:1500,dust:180},first:{coins:500,dust:100}}
+ });
+ function rewardVersion(stored){const v=stored?.rewardVersion===undefined?1:stored.rewardVersion;requireThat(v===1||v===REWARD_VERSION,'Unsupported tournament reward policy.');return v;}
+ function rewardPolicy(state,version=REWARD_VERSION){
+  const f=formatFor(state);
+  if(f.starter)return {champion:CHAMPION_REWARD,first:STARTER_FIRST_REWARD};
+  if(version===1)return {champion:CHAMPION_REWARD,first:FIRST_FORMAT_REWARD};
+  requireThat(version===REWARD_VERSION,'Unsupported tournament reward policy.');
+  if(f.mystery){const base=FORMAT_REWARDS[f.tiers.length===3?'expert-gauntlet':f.tiers.length===6?'endurance':'classic'];return {champion:{coins:base.champion.coins+100,dust:base.champion.dust+10},first:{coins:300,dust:60}};}
+  return FORMAT_REWARDS[f.id];
+ }
+ function rewardSummary(state,version=REWARD_VERSION){const f=formatFor(state),p=rewardPolicy(state,version);const repeat={...p.champion};for(const tier of f.tiers){repeat.coins+=ROUND_REWARDS[tier].coins;repeat.dust+=ROUND_REWARDS[tier].dust;}return freeze({repeat,first:{coins:repeat.coins+p.first.coins,dust:repeat.dust+p.first.dust}});}
+ function rewardAmounts(state,tier,champion,firstFormat,version){const round=ROUND_REWARDS[tier],p=rewardPolicy(state,version);return {coins:round.coins+(champion?p.champion.coins:0)+(firstFormat?p.first.coins:0),dust:round.dust+(champion?p.champion.dust:0)+(firstFormat?p.first.dust:0)};}
+
  function rewardForResult(save,state,matchId,key=TEST_SAVE_KEY){
   if(saveKey(key)!==OWNED_SAVE_KEY)return null;
   const stored=save?.[key];if(stored?.tournament?.id!==state?.id)return null;
   return Array.isArray(stored.payouts)?stored.payouts.find(r=>r?.matchId===matchId)||null:null;
  }
  function readPayouts(stored){
-  const payouts=stored?.payouts===undefined?[]:stored.payouts;
+  const version=rewardVersion(stored),payouts=stored?.payouts===undefined?[]:stored.payouts;
   requireThat(Array.isArray(payouts),'Invalid tournament payout receipts.');
   if(!payouts.length)return payouts;
   const old=stored.tournament,p=replay(old,old.events),wins=p.history.filter(e=>e.kind==='result'&&e.winner==='player'),tiers=formatFor(old).tiers,seen=new Set();
   for(const r of payouts){
    const i=wins.findIndex(e=>e.matchId===r?.matchId),champion=i===tiers.length-1;
    requireThat(i>=0&&!seen.has(r.matchId)&&r.tier===tiers[i]&&r.champion===champion&&typeof r.firstFormat==='boolean'&&(!r.firstFormat||champion),'Invalid tournament payout receipt.');
-   const round=ROUND_REWARDS[r.tier],first=firstRewardFor(old);
-   requireThat(r.coins===round.coins+(champion?CHAMPION_REWARD.coins:0)+(r.firstFormat?first.coins:0)&&r.dust===round.dust+(champion?CHAMPION_REWARD.dust:0)+(r.firstFormat?first.dust:0),'Invalid tournament payout amount.');
+   const expected=rewardAmounts(old,r.tier,champion,r.firstFormat,version);
+   requireThat(r.coins===expected.coins&&r.dust===expected.dust,'Invalid tournament payout amount.');
    seen.add(r.matchId);
   }
   return payouts;
@@ -296,10 +317,9 @@
   requireThat(old.history.length<=next.history.length&&old.history.every((e,i)=>JSON.stringify(e)===JSON.stringify(next.history[i])),'Stale tournament checkpoint; refusing to rewind rewards.');
   const last=next.history.at(-1);
   if(next.history.length!==old.history.length+1||old.status!=='in-match'||last?.kind!=='result'||last.winner!=='player'||last.matchId!==old.active)return null;
-  const tier=formatFor(state).tiers[old.wins],round=ROUND_REWARDS[tier],champion=next.status==='champion';
+  const tier=formatFor(state).tiers[old.wins],champion=next.status==='champion';
   const firstFormat=champion&&!history.some(r=>r.id!==state.id&&formatFor(r).id===formatFor(state).id&&replay(r,r.events).status==='champion');
-  const first=firstRewardFor(state);
-  return {matchId:last.matchId,tier,coins:round.coins+(champion?CHAMPION_REWARD.coins:0)+(firstFormat?first.coins:0),dust:round.dust+(champion?CHAMPION_REWARD.dust:0)+(firstFormat?first.dust:0),champion,firstFormat};
+  return {matchId:last.matchId,tier,...rewardAmounts(state,tier,champion,firstFormat,rewardVersion(stored)),champion,firstFormat};
  }
  const balance=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
  // The terminal archive and current run share a single checkpoint, so a failed
@@ -325,7 +345,7 @@
   const raw=JSON.parse(JSON.stringify(state)),envelope={schema:1,tournament:raw,history:JSON.parse(JSON.stringify(history))};
   const active=view(state).activeMatchId;
   if(active){const prior=stored?.resume;const journal=resume===undefined?(prior?.matchId===active?prior:null):resume;if(journal){requireThat(journal.schema===1&&journal.matchId===active&&Array.isArray(journal.actions),'Invalid battle checkpoint.');envelope.resume=JSON.parse(JSON.stringify(journal));}}
-  if(key===OWNED_SAVE_KEY)envelope.payouts=JSON.parse(JSON.stringify(payout?[...payouts,payout]:payouts));
+  if(key===OWNED_SAVE_KEY){envelope.rewardVersion=stored?.tournament?.id===state.id?rewardVersion(stored):REWARD_VERSION;envelope.payouts=JSON.parse(JSON.stringify(payout?[...payouts,payout]:payouts));}
   // Compute both values before publishing either. The UI persists one JSON payload.
   const profile=payout?{...save.profile,coins:balance(save.profile?.coins)+payout.coins,dust:balance(save.profile?.dust)+payout.dust}:null;
   if(profile)save.profile=profile;
@@ -347,5 +367,5 @@
    return {ok:true,state,interrupted:interrupted&&!resume,historyPending,...(resume?{resume}: {})};
   }catch(e){return {ok:false,state:null,interrupted:false,error:e.message};}
  }
- return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,rewardForResult,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
+ return Object.freeze({TIERS,FORMATS,formatFor,effectiveRuleset,create,rollMystery,mysteryPlayer,restore,view,startRound,activeRound,recordResult,interrupt,abandon,TEST_SAVE_KEY,OWNED_SAVE_KEY,checkpoint,recover,historySummary,rewardForResult,rewardSummary,ROUND_REWARDS,CHAMPION_REWARD,FIRST_FORMAT_REWARD});
 });

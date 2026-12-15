@@ -52,10 +52,10 @@ test('owned payouts vary by tier, final round and first format clear; identical 
  const save={profile:{coins:100,dust:7,rank:2}};let s=newCup('reward-first');
  s=settle(save,s,'player');assert.equal(save.profile.coins,125);assert.equal(save.profile.dust,12);
  const before=structuredClone(save);T.checkpoint(save,s,key);assert.deepEqual(save,before);
- s=champion(save,s);assert.equal(save.profile.coins,505);assert.equal(save.profile.dust,147);assert.equal(save.profile.rank,2);assert.equal(save[key].payouts.length,4);
- const last=T.rewardForResult(save,s,s.events.at(-1).matchId,key);assert.deepEqual(last,{matchId:s.events.at(-1).matchId,tier:'Expert',coins:280,dust:110,champion:true,firstFormat:true});
- const restored=T.recover(structuredClone(save),rows,key);assert.ok(restored.ok,restored.error);T.checkpoint(save,restored.state,key);assert.equal(save.profile.coins,505);
- const second=champion(save,newCup('reward-repeat'));assert.equal(save.profile.coins,810);assert.equal(save.profile.dust,237);assert.equal(T.rewardForResult(save,second,second.events.at(-1).matchId,key).firstFormat,false);
+ s=champion(save,s);assert.equal(save.profile.coins,1055);assert.equal(save.profile.dust,187);assert.equal(save.profile.rank,2);assert.equal(save[key].payouts.length,4);
+ const last=T.rewardForResult(save,s,s.events.at(-1).matchId,key);assert.deepEqual(last,{matchId:s.events.at(-1).matchId,tier:'Expert',coins:830,dust:150,champion:true,firstFormat:true});
+ const restored=T.recover(structuredClone(save),rows,key);assert.ok(restored.ok,restored.error);T.checkpoint(save,restored.state,key);assert.equal(save.profile.coins,1055);
+ const second=champion(save,newCup('reward-repeat'));assert.equal(save.profile.coins,1760);assert.equal(save.profile.dust,317);assert.equal(T.rewardForResult(save,second,second.events.at(-1).matchId,key).firstFormat,false);
  assert.equal(T.historySummary(save,key).championships,2);
 });
 test('Test Lab, draws, interrupts, defeats, abandonment and stale checkpoints never award additional currency',()=>{
@@ -68,7 +68,7 @@ test('Test Lab, draws, interrupts, defeats, abandonment and stale checkpoints ne
 test('older completed cups do not pay retroactively and count toward first format completion',()=>{
  const save={profile:{coins:100,dust:7}};let s=newCup('legacy');while(T.view(s).status==='ready'){const a=T.startRound(s,rows);s=T.recordResult(a.state,{matchId:a.match.matchId,winner:'player'});}
  save[key]={schema:1,tournament:structuredClone(s)};const recovered=T.recover(save,rows,key);assert.ok(recovered.ok);T.checkpoint(save,recovered.state,key);assert.deepEqual(save.profile,{coins:100,dust:7});
- champion(save,newCup('post-migration'));assert.deepEqual(save.profile,{coins:405,dust:97});
+ champion(save,newCup('post-migration'));assert.deepEqual(save.profile,{coins:805,dust:137});
 });
 test('real owned engine victory checkpoints reward; failed save retry and reload do not double-pay',()=>{
  const x=browser(ownedSave());preview(x);x.click('classic-cup-start');assert.equal(play(x.ticket().battle,'player').winner,'player');
@@ -83,9 +83,9 @@ test('real Test Lab engine victory stays reward-free even with owned progress',(
 test('real final round awards first championship once; save failure retains atomic result and payout',()=>{
  const initial=ownedSave();let s=newCup('real-owned-final');for(let i=0;i<3;i++)s=settle(initial,s,'player');
  const x=browser(initial);x.click('classic-tournament-resume');assert.equal(x.ticket().match.difficulty,'Expert');assert.equal(play(x.ticket().battle,'player').winner,'player');
- x.fail(true);x.click('close-hand-reveal');assert.match(x.html(),/SAVE PENDING/);assert.equal(x.disk().profile.coins,225);assert.equal(T.historySummary(x.disk(),key).championships,0);assert.equal(x.real.profile.coins,505);
- x.fail(false);x.click('home');assert.equal(x.disk().profile.coins,505);assert.equal(x.disk().profile.dust,140);assert.equal(T.historySummary(x.disk(),key).championships,1);
- const y=browser(x.disk());assert.equal(y.disk().profile.coins,505);assert.equal(T.historySummary(y.disk(),key).championships,1);
+ x.fail(true);x.click('close-hand-reveal');assert.match(x.html(),/SAVE PENDING/);assert.equal(x.disk().profile.coins,225);assert.equal(T.historySummary(x.disk(),key).championships,0);assert.equal(x.real.profile.coins,1055);
+ x.fail(false);x.click('home');assert.equal(x.disk().profile.coins,1055);assert.equal(x.disk().profile.dust,180);assert.equal(T.historySummary(x.disk(),key).championships,1);
+ const y=browser(x.disk());assert.equal(y.disk().profile.coins,1055);assert.equal(T.historySummary(y.disk(),key).championships,1);
 });
 test('receipt corruption is reported without mutating saved data or balances',()=>{
  const save={profile:{coins:100,dust:7}};const s=settle(save,newCup('corrupt'),'player');save[key].payouts[0].coins=999;const copy=structuredClone(save);
@@ -93,7 +93,7 @@ test('receipt corruption is reported without mutating saved data or balances',()
 });
 test('first format bonus is independent of other format championships, not preset names',()=>{
  const save={profile:{coins:0,dust:0}};champion(save,newCup('classic-first'));const before=structuredClone(save.profile);const s=champion(save,newCup('expert-first','expert-gauntlet'));
- assert.equal(save.profile.coins-before.coins,440);assert.equal(save.profile.dust-before.dust,150);assert.equal(T.rewardForResult(save,s,s.events.at(-1).matchId,key).firstFormat,true);
+ assert.equal(save.profile.coins-before.coins,1540);assert.equal(save.profile.dust-before.dust,255);assert.equal(T.rewardForResult(save,s,s.events.at(-1).matchId,key).firstFormat,true);
 });
 
 test('result-screen Retry save refreshes the same reward receipt without paying twice or advancing the round',()=>{
@@ -103,3 +103,5 @@ test('result-screen Retry save refreshes the same reward receipt without paying 
  x.fail(false);x.click('classic-tournament-save');assert.doesNotMatch(x.html(),/SAVE PENDING/);assert.match(x.html(),/\+25/);assert.equal(x.disk().profile.coins,125);assert.equal(x.disk()[key].payouts.length,1);assert.equal(x.ui.getTournamentState(),state);assert.match(x.html(),/NEXT ROUND/);
  x.click('classic-tournament-next');assert.equal(x.ticket().match.round,2);assert.equal(x.disk().profile.coins,125);
 });
+
+test('owned entry displays updated reward totals and Test Lab does not advertise prizes',()=>{const x=browser(ownedSave());x.click('hub-section','events');assert.match(x.html(),/first championship total: 2345 coins \/ 365 Dust · repeat championship total: 1845 coins \/ 265 Dust/);assert.match(x.html(),/Mystery Cup first championship: 1105–2245 coins/);preview(x);assert.match(x.html(),/first championship total: 955 coins \/ 180 Dust/);const y=browser(ownedSave());y.click('open-sandbox');y.click('hub-section','events');assert.doesNotMatch(y.html(),/first championship total:|Mystery Cup first championship:/);});
