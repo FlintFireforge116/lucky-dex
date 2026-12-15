@@ -15,6 +15,28 @@
     return used;
   }
   function deckKey(cards,types){let hash=2166136261;for(const c of [...cards].sort().concat(types).join('|')){hash^=c.charCodeAt(0);hash=Math.imul(hash,16777619);}return 'deck-'+(hash>>>0).toString(36);}
+  const SOLO_MASTERY=Object.freeze([
+    {id:'Beginner',coins:300,dust:50,repeatCoins:25,repeatDust:5,ids:['genetic-apex-beginner-ivysaur','luckydex-beginner-fire-pressure','luckydex-beginner-water-sleep','luckydex-beginner-lightning-bench','solo-official-genetic-apex-beginner-charmeleon']},
+    {id:'Intermediate',coins:450,dust:75,repeatCoins:40,repeatDust:8,ids:['luckydex-intermediate-grass-swarm','luckydex-intermediate-fighting-evolution','luckydex-intermediate-darkness-poison','luckydex-intermediate-psychic-punish','solo-official-genetic-apex-intermediate-magneton-eelektross','solo-official-genetic-apex-intermediate-alakazam-mewtwo']},
+    {id:'Advanced',coins:600,dust:100,repeatCoins:60,repeatDust:12,ids:['luckydex-advanced-metal-acceleration','luckydex-advanced-dragon-dual','luckydex-advanced-charizard-ex','luckydex-advanced-sleep-control','solo-official-genetic-apex-advanced-pikachu-ex','solo-official-genetic-apex-advanced-charizard-ex']},
+    {id:'Expert',coins:900,dust:150,repeatCoins:90,repeatDust:18,ids:['luckydex-expert-blastoise-ex','luckydex-expert-venusaur-ex','luckydex-expert-dual-mega','luckydex-expert-greninja-mega','luckydex-expert-darkrai-weavile','solo-official-space-time-expert-pachirisu-pikachu','solo-official-space-time-expert-darkrai-weavile','solo-official-space-time-expert-palkia-vaporeon']}
+  ].map(m=>Object.freeze({...m,ids:Object.freeze(m.ids)})));
+  function mastery(state,level){
+    const m=SOLO_MASTERY.find(x=>x.id===level);if(!m)return null;
+    const progress=m.ids.filter(id=>state?.tcgpBattle?.firstClears?.[id]===true).length;
+    return {...m,progress,total:m.ids.length,complete:progress===m.ids.length,claimed:state?.tcgpBattle?.soloMasteryClaimsV1?.[level]===true};
+  }
+  function masteryClaim(state,level,persist){
+    const m=mastery(state,level);if(!m?.complete||m.claimed||typeof persist!=='function')return {ok:false,error:'Solo mastery reward unavailable.'};
+    const before={profile:state.profile,tcgpBattle:state.tcgpBattle};
+    state.profile={...before.profile,coins:num(before.profile?.coins)+m.coins,dust:num(before.profile?.dust)+m.dust};
+    state.tcgpBattle={...before.tcgpBattle,soloMasteryClaimsV1:{...before.tcgpBattle.soloMasteryClaimsV1,[level]:true}};
+    try{if(persist()!==true)throw Error('Save failed');return {ok:true,reward:{coins:m.coins,dust:m.dust}};}
+    catch(_){for(const [k,v] of Object.entries(before)){if(v===undefined)delete state[k];else state[k]=v;}return {ok:false,error:'Mastery reward could not be saved. Try again.'};}
+  }
+  function repeatReward(state,challenge){
+    const m=mastery(state,challenge?.difficulty);return challenge?.randomPool&&m?.complete?{coins:m.repeatCoins,dust:m.repeatDust}:zero();
+  }
   function recordResult(state,battle,challenge){
     if(!state||!battle||battle.phase!=='finished'||!challenge)throw new Error('Finished battle and Solo challenge are required.');
     const known=solo.challengeById(challenge.id);if(!known||battle.challengeId&&battle.challengeId!==known.id)throw new Error('Battle does not match its Solo challenge.');
@@ -55,7 +77,10 @@
       if(own.some(e=>enemyStatusCount(e)>0))inc(stats,'statusWins');
       if(battle.sides?.opponent&&num(battle.sides.opponent.points)===0)inc(stats,'flawlessWins');
     }
-    const reward=firstClear?{coins:Math.min(500,num(known.firstClear.coins)),dust:Math.min(250,num(known.firstClear.dust))}:zero();
+    // Only an identified, genuinely owned, completed Random Battle can pay replay rewards.
+    // Existing named first-clear and practice contracts are unchanged.
+    const ownedReplay=won&&known.randomPool&&battle.battleId&&num(battle.issuedAt)>0&&battle.challengeId===known.id&&battle.format==='pocket'&&battle.deckMetadata?.id&&Array.isArray(battle.playerDeck)&&battle.playerDeck.every(id=>data.cardById(id)?.battleEnabled&&!data.cardById(id)?.loaner)&&decks.validateDeck(battle.playerDeck,data.projectOwnedCards(state.cards)).ok;
+    const reward=firstClear?{coins:Math.min(500,num(known.firstClear.coins)),dust:Math.min(250,num(known.firstClear.dust))}:ownedReplay?repeatReward(state,known):zero();
     state.profile=state.profile&&typeof state.profile==='object'?state.profile:{};state.profile.coins=num(state.profile.coins)+reward.coins;state.profile.dust=num(state.profile.dust)+reward.dust;
     if(battle.battleId){
       ledger.push({id:battle.battleId,issuedAt:num(battle.issuedAt)});ledger.sort((a,b)=>a.issuedAt-b.issuedAt);
@@ -64,5 +89,5 @@
     battle._luckyDexRecorded=true;
     return {alreadyRecorded:false,firstClear,reward,challengeRecord:record};
   }
-  return {recordResult,LEDGER_LIMIT};
+  return {recordResult,LEDGER_LIMIT,SOLO_MASTERY,mastery,masteryClaim,repeatReward};
 });

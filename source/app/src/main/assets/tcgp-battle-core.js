@@ -1122,7 +1122,7 @@
     const bw9Plasma=slot&&(data.cardById(slot.cardId)?.teamPlasma||activeToolsOf(state,slot).some(r=>r.cardId==='bw9-104'));
     const bw9Glaceon=bw9Plasma&&pokemonOn(state.sides[side]).some(p=>p.cardId==='bw9-23'&&!effects.abilitiesSuppressed(state,side,p,data.cardById));
     const bw7Jellicent=state.format==='classic'?pokemonOn(state.sides[side==='player'?'opponent':'player']).filter(p=>p.cardId==='bw7-45'&&!effects.abilitiesSuppressed(state,side==='player'?'opponent':'player',p,data.cardById)).length:0;
-    if(slot)slot.bw7RetreatAdjustment=bw7Jellicent;
+    if(slot&&state.format==='classic')slot.bw7RetreatAdjustment=bw7Jellicent;
     // Dark Explorers Dark Cloak covers every allied Pokémon with any Darkness
     // Energy, including a compatible Rainbow-providing Special Energy.
     if(state.format==='classic'&&slot?.cardId==='bw11-RC3'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&Number(effectiveEnergy(state,side,slot).Grass||0)>0)return 0;
