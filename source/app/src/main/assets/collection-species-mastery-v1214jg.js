@@ -20,5 +20,5 @@
  function claim(state,index,claimId,persist){const p=progress(state,index),m=p?.goals.find(g=>g.claimId===claimId)||p?.rows.find(r=>r.claimId===claimId),ledger=state?.collectionSpeciesMasteryV1,field=m?.coins?'coins':'dust',amount=m?.coins||m?.dust,balance=state?.profile?.[field];if(!m?.complete||m.claimed||!amount||!Number.isSafeInteger(balance)||balance<0||!Number.isSafeInteger(balance+amount)||typeof persist!=='function'||ledger!=null&&(typeof ledger!=='object'||Array.isArray(ledger)))return {ok:false,reason:'unavailable'};
   const before=state.profile,had=Object.prototype.hasOwnProperty.call(state,'collectionSpeciesMasteryV1');state.profile={...before,[field]:balance+amount};state.collectionSpeciesMasteryV1={...ledger,[claimId]:true};try{if(persist()!==true)throw Error('save');return {ok:true,field,amount};}catch(_){state.profile=before;if(had)state.collectionSpeciesMasteryV1=ledger;else delete state.collectionSpeciesMasteryV1;return {ok:false,reason:'save'};}}
  function details(index,p,id){return (index.prints.get(id)||[]).map(r=>({...r,owned:p.seen.has(r.identity)}));}
- return {prepare,progress,claim,details};
+ return {prepare,owned,progress,claim,details};
 });

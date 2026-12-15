@@ -535,7 +535,7 @@
     return added.length;
   }
 
-  async function noteOpenedSet(meta){
+  function registerOpenedSet(meta){
     const source=meta?.source==='tcgp'?'tcgp':'tcg',setId=String(meta?.setId||''),setName=String(meta?.setName||meta?.setId||'');
     if(!setId&&!setName)return false;
     if(source==='tcg'&&window.LuckyDexCardAcquisition?.tradeCatalogSetEligible?.({id:setId,name:setName})===false)return false;
@@ -548,10 +548,17 @@
     state.trade.openedSets[key]={source,setId,setName:setName||setId};
     ensureTradeState();
     resetCatalogueCaches();
-    await augmentMarketForSet(state.trade.openedSets[key]);
+    return state.trade.openedSets[key];
+  }
+
+  async function refreshOpenedSet(meta){
+    if(!meta)return false;
+    await augmentMarketForSet(meta);
     try{if(typeof save==='function')save();else localStorage.setItem('luckyDexSave',JSON.stringify(state));}catch(_){ }
     return true;
   }
+
+  async function noteOpenedSet(meta){const row=registerOpenedSet(meta);return row?refreshOpenedSet(row):false;}
 
   // Compatibility wrapper while older callers still request a board. It no
   // longer generates data per button; it only filters the one market snapshot.
@@ -912,6 +919,7 @@
     // Use the in-app Link Trade confirmation for every exchange. Besides looking
     // like LuckyDex instead of Android/WebView chrome, it makes last-copy risk
     // explicit while showing both cards and owned quantities before committing.
+    const confirmedCount=countOf(requested);
     tradeAnimating=true;
     if(!await confirmTradeInApp(row,requested)){tradeAnimating=false;return;}
 
@@ -919,9 +927,13 @@
     // In v0.16.2 the mutation happened 820 ms into the animation, so an
     // interrupted WebView/animation could look accepted without actually
     // changing the binder. The animation is now presentation-only.
+    const liveEntry=ownedEntry(row.request),liveRow=findCurrentOffer(id);
+    if(liveRow!==row||row.accepted||!liveEntry?.card||countOf(liveEntry.card)!==confirmedCount){tradeAnimating=false;showToast('This trade changed. Please review it again.');renderOffers(currentMarket());return;}
+    let prior=null,committed=false;
     document.querySelectorAll('[data-accept-trade]').forEach(btn=>btn.disabled=true);
     try{
-      requested.count=Number(requested.count||0)-1;if(requested.count<=0)delete state.cards[requestedEntry.key];
+      prior=JSON.parse(JSON.stringify(state));
+      const liveRequested=liveEntry.card;liveRequested.count=Number(liveRequested.count||0)-1;if(liveRequested.count<=0)delete state.cards[liveEntry.key];
       addTradedCard(row.offer);row.accepted=true;
       const trade=ensureTradeState();trade.totalTrades=Number(trade.totalTrades||0)+1;
       state.stats.trades=Number(state.stats.trades||0)+1;
@@ -929,12 +941,13 @@
         const source=sourceOf(card),name=setNameOf(card),existing=Object.values(trade.openedSets).find(s=>s.source===source&&norm(s.setName||s.setId)===norm(name));
         if(!existing){const key=`${source}:${setIdOf(card)}`;trade.openedSets[key]={source,setId:setIdOf(card),setName:name};}
       }
-      try{if(typeof checkCardMilestones==='function')checkCardMilestones(row.offer.setId);}catch(_){ }
-      save();
+      try{if(typeof checkCardMilestones==='function')checkCardMilestones(row.offer.setId,sourceOf(row.offer));}catch(_){ }
+      if(save()!==true)throw Error('Trade could not be saved');committed=true;
       try{if(collectionMode==='cards')renderCollection();}catch(_){ }
       try{await playTradeAnimation(row);}catch(_){ }
       showToast(`${row.trainer} traded you ${row.offer.name}!`,2400);
     }catch(err){
+      if(!committed&&prior){for(const k of Object.keys(state))if(!Object.prototype.hasOwnProperty.call(prior,k))delete state[k];Object.assign(state,prior);try{if(typeof renderGlobalHud==='function')renderGlobalHud();}catch(_){ }}
       console.error('Lucky Dex trade failed',err);
       showToast('Trade could not be completed. Please try again.',2400);
     }finally{
@@ -1018,7 +1031,7 @@
     discovered:()=>discoveredSets(tradeSource),owned:()=>ownedCards(tradeSource),
     setMode:(mode)=>{tradeMode=mode==='global'?'global':'same';renderCurrentTrade();},
     setSource:(source)=>{tradeSource=['tcg','tcgp'].includes(source)?source:'all';renderCurrentTrade();},
-    accept:acceptTrade,noteOpenedSet,setPullFocus,
+    accept:acceptTrade,noteOpenedSet,registerOpenedSet,refreshOpenedSet,setPullFocus,
     _test:{pullTradeSuggestions,currentPullSuggestions,focusPullTrade,safeSpareForPull,ensureMarket,currentMarket,marketForModeSource,filterMarket,buildMarket,openedSetFingerprint,resetCatalogueCaches,augmentMarketForSet,marketRefreshDue,markMarketAttempt,tradeRarityClass,tradeDealClass,tradeCardRarityLabel,normalizeTradeCard,recoverTradeArtwork,tradeCardArt,releaseTradeArtwork,artworkLookupSize:()=>tradeArtLookup.size}
   };
   install();

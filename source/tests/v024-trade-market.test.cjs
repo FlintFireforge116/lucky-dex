@@ -176,7 +176,7 @@ function runtime({sets=[],cards={}}={}){
     assert.equal(ctx.LuckyDexTrade._test.marketRefreshDue(16000),true,'Trade becomes retryable after the bounded retry interval');
   }
 
-  assert.match(appSource,/preparedPack\.committed=true;checkCardMilestones\(set\.id\);[\s\S]*?LuckyDexTrade\?\.noteOpenedSet/,'awarded packs notify Trade about newly opened sets within the commit');
+  assert.match(appSource,/preparedPack\.committed=true;checkCardMilestones\(set\.id,source\);[\s\S]*?trade\.registerOpenedSet/,'awarded packs notify Trade about newly opened sets within the commit');
 
   console.log('PASS v0.24 single persistent Trade market semantics');
 })().catch(err=>{console.error(err);process.exit(1);});

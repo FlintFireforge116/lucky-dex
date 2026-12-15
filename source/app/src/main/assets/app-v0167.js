@@ -693,7 +693,9 @@ function existingPhysicalCardForLibraryPullV165(card,set){
 }
 function commitPreparedPack(){
   if(!preparedPack||preparedPack.committed||preparedPack.debug)return false;
-  const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(preparedPack.entitlement?.mode),prior=kind?special.snapshot(state):null;
+  const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(preparedPack.entitlement?.mode);
+  if(!canConsumePackEntitlement())return false;
+  let prior;try{prior=JSON.parse(JSON.stringify(state));}catch(_){return false;}
   if(!consumePackEntitlement())return false;
   try{
   const {cards,set,source}=preparedPack;
@@ -724,10 +726,9 @@ function commitPreparedPack(){
     addTrainerXp(existing?3:12);
     if(looksRare(c.rarity||'')){addTrainerXp(25);state.rareHits.unshift({type:'card',name:c.name,rarity:rareHitLabel(c),set:old.setName,tier:rarityTier(c),ts:Date.now()});}
   });
-  state.rareHits=state.rareHits.slice(0,50);preparedPack.committed=true;checkCardMilestones(set.id);
-  // Persist the debit, awarded cards, metrics and telemetry together. The
-  // Ordinary packs preserve their synchronous discovery hook. Special
-  // tickets defer the independent market update until persistence succeeds.
+  state.rareHits=state.rareHits.slice(0,50);preparedPack.committed=true;checkCardMilestones(set.id,source);
+  // Commit card acquisition, debit, milestones and discovery together. Network
+  // market augmentation is deferred until the durable save has succeeded.
   try{window.LuckyDexPackBrowser?.recordOpen?.(set,source,Date.now(),packCount);}catch(_){ }
   try{
     if(!preparedPack.telemetryV0413GodNoNew){
@@ -735,11 +736,12 @@ function commitPreparedPack(){
       if(emptyNewGod){preparedPack.telemetryV0413GodNoNew=true;window.LuckyDexAchievementTelemetryV0413?.record?.(state,'pack:god-no-new',{setId:set?.id||'',count:emptyNewGod.cards.length});}
     }
   }catch(error){console.warn('[LuckyDex] pack achievement recording failed',error);}
-  const noteTrade=()=>{try{Promise.resolve(window.LuckyDexTrade?.noteOpenedSet?.({source,setId:set?.id,setName:set?.name})).catch(()=>{});}catch(_){ }};
-  if(!kind)noteTrade();
-  const stored=save();if(kind&&stored!==true)throw Error('Special ticket pack could not be saved');
-  if(kind)noteTrade();
-  }catch(error){if(!kind)throw error;special.restore(state,prior);preparedPack.committed=false;delete preparedPack.telemetryV0413GodNoNew;try{renderGlobalHud();}catch(_){};return false;}
+  const trade=window.LuckyDexTrade,meta={source,setId:set?.id,setName:set?.name};let discovery=null;
+  const noteTrade=()=>{try{Promise.resolve(trade?.noteOpenedSet?.(meta)).catch(()=>{});}catch(_){ }};
+  if(trade?.registerOpenedSet){try{discovery=trade.registerOpenedSet(meta);}catch(_){ }}else if(!kind)noteTrade();
+  const stored=save();if(stored!==true)throw Error('Pack could not be saved');
+  if(discovery){try{Promise.resolve(trade.refreshOpenedSet(discovery)).catch(()=>{});}catch(_){ }}else if(kind&&!trade?.registerOpenedSet)noteTrade();
+  }catch(error){for(const k of Object.keys(state))if(!Object.prototype.hasOwnProperty.call(prior,k))delete state[k];Object.assign(state,prior);preparedPack.committed=false;delete preparedPack.telemetryV0413GodNoNew;try{renderGlobalHud();}catch(_){};return false;}
   updatePackButton();return true;
 }
 
@@ -854,7 +856,9 @@ window.renderDustExchange=renderDustExchange;window.LuckyDexDustExchange={conver
 function cardSetKey(c){return window.LuckyDexCardAcquisition?.displaySetKey?.(c)||(c.setId||c.setName||c.set||'Unknown set');}function cardSetName(c){return window.LuckyDexCardAcquisition?.displaySetName?.(c)||(c.setName||c.set||c.setId||'Unknown set');}function cardSetTotal(c){return window.LuckyDexCardAcquisition?.achievementEligible?.(c)?0:Number(c?.setTotal||0);}
 function ownedRangeCount(min,max){return new Set(Object.values(state.pokemon).filter(p=>Number(p.id)>=min&&Number(p.id)<=max).map(p=>Number(p.id))).size;}
 function ownedTypeCount(type){return new Set(Object.values(state.pokemon).filter(p=>(p.types||[]).includes(type)).map(p=>Number(p.id))).size;}
-function setCompletionProgress(pattern){const rows=Object.values(state.cards).filter(c=>pattern.test(String(cardSetName(c))));if(!rows.length)return [0,1];const total=Math.max(...rows.map(c=>Number(c.setTotal||0)),0);const owned=new Set(rows.map(c=>c.id)).size;return [owned,total||Math.max(1,owned+1)];}
+let verifiedSetRewardIndexV1214jk=null;
+function verifiedSetRewardsV1214jk(){try{return verifiedSetRewardIndexV1214jk||=window.LuckyDexVerifiedSetRewards?.prepare(window.LuckyDexSpeciesSnapshot,window.LuckyDexSpeciesMastery,window.LuckyDexClassicSetPicker);}catch(_){return null;}}
+function setCompletionProgress(pattern){const index=verifiedSetRewardsV1214jk();if(!index)return [0,1];const matches=[...index.sets.values()].filter(s=>pattern.test(s.label));if(matches.length!==1)return [0,1];const p=window.LuckyDexVerifiedSetRewards.progress(state,index,matches[0].raw,matches[0].source);return p?[p.owned,p.total]:[0,1];}
 function achievementProgress(a){try{const [value,target]=a.progress();return {value:Number(value||0),target:Math.max(1,Number(target||1)),complete:Number(value||0)>=Number(target||1),claimed:state.profile.achievementClaims.includes(a.id)};}catch(e){return {value:0,target:1,complete:false,claimed:false};}}
 function rewardText(r={}){const bits=[];if(r.coins)bits.push(`◉ ${fmt(r.coins)}`);if(r.tickets)bits.push(`🎟 ×${r.tickets}`);if(r.rareTickets)bits.push(`Rare Ticket ×${r.rareTickets}`);if(r.epicTickets)bits.push(`Epic Ticket ×${r.epicTickets}`);if(r.fragment)bits.push(`✨ Charm Fragment ×${r.fragment}`);if(r.card?.name)bits.push(`🃏 ${r.card.name}`);return bits.join(' · ');}
 function normalizeRewardTextV0246(value=''){return window.LuckyDexCardAcquisition?.norm?.(value)||String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
@@ -869,7 +873,7 @@ function claimSpecialTicketAchievementV1214io(id){const core=window.LuckyDexSpec
 async function claimAchievement(id){if(claimSpecialTicketAchievementV1214io(id))return;const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a)return;const p=achievementProgress(a);if(!p.complete||p.claimed)return;state.profile.achievementClaims.push(id);state.profile.coins+=Number(a.reward?.coins||0);state.profile.tickets+=Number(a.reward?.tickets||0);state.profile.shinyCharmFragments+=Number(a.reward?.fragment||0);if(a.reward?.card)queueAchievementCardRewardV0246(a.reward.card);addTrainerXp(100+Number(a.reward?.fragment||0)*100);save();vibrate([20,25,60]);showToast(`${a.name} complete · ${rewardText(a.reward)}`,2800);renderAchievements();renderProfile();if(a.reward?.card)await fulfilPendingAchievementRewardsV0246();}
 function renderAchievements(){const list=document.getElementById('achievementList');if(!list)return;const rows=ACHIEVEMENTS.map(a=>({a,p:achievementProgress(a)}));const earned=rows.filter(x=>x.p.complete).length;document.getElementById('achievementCountPill').textContent=`${earned}/${ACHIEVEMENTS.length} earned`;let shown=rows.filter(({a,p})=>challengeTab==='complete'?p.complete&&!a.hidden:challengeTab==='hidden'?a.hidden:( !a.hidden&&!p.claimed));if(challengeTab==='active')shown.sort((x,y)=>Number(y.p.complete)-Number(x.p.complete)||y.p.value/y.p.target-x.p.value/x.p.target);list.innerHTML=shown.length?shown.map(({a,p})=>{const secret=a.hidden&&!p.complete;const pct=clamp(p.value/p.target*100,0,100);return `<div class="achievement-row ${p.complete?'complete':''} ${p.claimed?'claimed':''} ${secret?'secret-card':''}"><div class="achievement-icon">${secret?'?':a.icon}</div><div><b>${secret?'Secret achievement':escapeHtml(a.name)}</b><span>${secret?'Keep exploring Lucky Dex to uncover this.':escapeHtml(a.desc)}</span>${!secret?`<div class="progress-track"><i style="width:${pct}%"></i></div><small>${Math.min(p.value,p.target)} / ${p.target}</small>`:''}</div><div>${!secret?`<span class="achievement-reward">${rewardText(a.reward)}</span>`:''}${p.complete&&!p.claimed?`<button class="primary" data-claim-achievement="${a.id}">CLAIM</button>`:p.claimed?'<span class="achievement-reward">✓ CLAIMED</span>':''}</div></div>`;}).join(''):'<div class="empty compact-empty">Nothing in this tab yet.</div>';list.querySelectorAll('[data-claim-achievement]').forEach(b=>b.onclick=()=>claimAchievement(b.dataset.claimAchievement));}
 function checkDexMilestones(id){const g=generationForId(id),owned=new Set(Object.values(state.pokemon).filter(p=>p.id>=g.min&&p.id<=g.max).map(p=>p.id)).size,total=g.max-g.min+1;for(const [pct,coins,ticket] of [[.25,250,0],[.5,600,0],[1,1500,1]]){if(owned/total>=pct){const k=`g${g.id}:${pct}`;if(!state.claimedMilestones.dex.includes(k)){state.claimedMilestones.dex.push(k);state.profile.coins+=coins;state.profile.tickets+=ticket;showToast(`Gen ${g.id} ${Math.round(pct*100)}% milestone · +${coins} coins${ticket?' + ticket':''}`,2600);}}}}
-function checkCardMilestones(setId){const cards=Object.values(state.cards).filter(c=>cardSetKey(c)===setId),total=Number(cards[0]?.setTotal||0);if(!total)return;const owned=new Set(cards.map(c=>c.id)).size;for(const [pct,coins,ticket] of [[.25,250,0],[.5,500,0],[1,1000,1]]){if(owned/total>=pct){const k=`${setId}:${pct}`;if(!state.claimedMilestones.cards.includes(k)){state.claimedMilestones.cards.push(k);state.profile.coins+=coins;state.profile.tickets+=ticket;showToast(`${cardSetName(cards[0])} ${Math.round(pct*100)}% · +${coins} coins${ticket?' + ticket':''}`,2600);}}}}
+function checkCardMilestones(setId,source){const index=verifiedSetRewardsV1214jk();if(!index)return;for(const a of window.LuckyDexVerifiedSetRewards.award(state,index,setId,source))showToast(`${a.label} ${Math.round(a.pct*100)}% · +${a.coins} coins${a.tickets?' + ticket':''}`,2600);}
 function rebuildCollectionControls(){const filter=document.getElementById('collectionFilter'),group=document.getElementById('collectionGroupFilter'),oldFilter=filter.value,oldGroup=group.value;if(collectionMode==='pokemon'){filter.innerHTML='<option value="all">All caught</option><option value="shiny">Shiny only</option><option value="team">Adventure team</option><option value="duplicates">Duplicates</option>';const ids=new Set(Object.values(state.pokemon).map(x=>x.id)),ownedGens=GENERATIONS.filter(g=>[...ids].some(id=>id>=g.min&&id<=g.max));group.innerHTML='<option value="all">All generations</option>'+ownedGens.map(g=>{const n=[...ids].filter(id=>id>=g.min&&id<=g.max).length;return `<option value="gen:${g.id}">Gen ${g.id} · ${escapeHtml(g.name)} · ${n}/${g.max-g.min+1}</option>`;}).join('');}else{filter.innerHTML='<option value="all">All cards</option><option value="rare">Rare hits</option><option value="duplicates">Duplicates</option>';const map=new Map();Object.values(state.cards).forEach(c=>{const k=cardSetKey(c),row=map.get(k)||{key:k,name:cardSetName(c),ids:new Set(),total:Number(c.setTotal||0)};row.ids.add(c.id);row.total=Math.max(row.total,cardSetTotal(c));map.set(k,row);});group.innerHTML='<option value="all">All owned sets</option>'+[...map.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="set:${escapeHtml(s.key)}">${escapeHtml(s.name)} · ${s.ids.size}${s.total?`/${s.total}`:''}</option>`).join('');}if([...filter.options].some(o=>o.value===oldFilter))filter.value=oldFilter;if([...group.options].some(o=>o.value===oldGroup))group.value=oldGroup;}
 function renderCollectionProgress(items,allItems){const el=document.getElementById('collectionProgress'),group=document.getElementById('collectionGroupFilter').value;let title=collectionMode==='pokemon'?'Pokédex':'Card binder',owned=0,total=0,sub='';if(collectionMode==='pokemon'){const unique=new Set(items.map(x=>x.id));owned=unique.size;if(group.startsWith('gen:')){const g=GENERATIONS.find(x=>x.id===Number(group.split(':')[1]));total=g.max-g.min+1;title=`Gen ${g.id} · ${g.name}`;sub=`${owned} of ${total} species caught`; }else{owned=new Set(allItems.map(x=>x.id)).size;total=MAX_DEX_ID;sub=`${owned} species caught across all generations`;}}else{owned=new Set(items.map(x=>x.id)).size;if(group.startsWith('set:')){const first=items[0];total=cardSetTotal(first);title=first?cardSetName(first):'Set';sub=total?`${owned} of ${total} cards collected`:`${owned} unique cards collected`;}else{owned=new Set(allItems.map(x=>x.id)).size;sub=`${owned} unique cards across ${new Set(allItems.map(cardSetKey)).size} sets`;}}const pct=total?clamp(owned/total*100,0,100):0;el.innerHTML=`<div><b>${escapeHtml(title)}</b><span>${escapeHtml(sub)}</span></div>${total?`<div class="progress-track"><i style="width:${pct}%"></i></div>`:''}`;}
 function renderCollection(){
@@ -2103,7 +2107,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='jj';
+window.__LUCKYDEX_PATCH='jk';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

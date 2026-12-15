@@ -2842,6 +2842,7 @@ tasks.register('auditBallDropRewardsForApk', Exec) {
         'tests/v08214jh-rarity-mastery.test.cjs',
         'tests/v08214ji-collector-cabinet.test.cjs',
         'tests/v08214jj-collection-economy.test.cjs',
+        'tests/v08214jk-verified-set-rewards.test.cjs',
         'tests/v08214gn-classic-live-difficulty.test.cjs',
     ])
 }

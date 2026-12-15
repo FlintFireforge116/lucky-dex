@@ -518,7 +518,7 @@ function grantPromoCard(card,set){
   const row={id:card.id,name:card.name,image:card.image||'',localId:card.localId||card.number||'',setId:card.set?.id||set?.id||'',setName:card.set?.name||set?.name||'Promo',setTotal:card.set?.cardCount?.total||set?.cardCount?.total||0,source:'tcg',rarity:card.rarity||'Promo',count:1,firstPulled:Date.now(),_promo:true};
   if(Array.isArray(card.subtypes))row.subtypes=[...card.subtypes];for(const key of ['subtype','supertype','category','type'])if(card?.[key]!=null)row[key]=card[key];
   for(const key of ['_libraryNative','_librarySetKey','_libraryCanonicalId','_artSource','_artIdentityVerified'])if(card[key]!=null)row[key]=card[key];
-  state.cards[row.id]=row;addTrainerXp(20+rarityTier(row.rarity)*10);if(looksRare(row.rarity))state.rareHits.unshift({type:'card',name:row.name,rarity:(window.LuckyDexCardRarity?.classify?.(row)?.rarityClass==='secret'?(window.LuckyDexCardRarity.classify(row).revealLabel||'SECRET RARE'):row.rarity),set:row.setName,tier:rarityTier(row),ts:Date.now()});state.rareHits=state.rareHits.slice(0,50);checkCardMilestones(row.setId);save();return true;
+  state.cards[row.id]=row;addTrainerXp(20+rarityTier(row.rarity)*10);if(looksRare(row.rarity))state.rareHits.unshift({type:'card',name:row.name,rarity:(window.LuckyDexCardRarity?.classify?.(row)?.rarityClass==='secret'?(window.LuckyDexCardRarity.classify(row).revealLabel||'SECRET RARE'):row.rarity),set:row.setName,tier:rarityTier(row),ts:Date.now()});state.rareHits=state.rareHits.slice(0,50);checkCardMilestones(row.setId,'tcg');save();return true;
 }
 function buyPromoCard(cardId){
   if(promoVaultBusy)return;const set=promoSetCache.tcg.find(row=>String(row.id)===String(promoVaultSetId)),card=promoVaultCards.find(row=>String(row.id)===String(cardId));if(!set||!card)return;
@@ -853,7 +853,7 @@ async function grantFixedProductRewardV03515(code){
   if(!built?.cards?.length||built.cards.length!==definition.cardCount)throw new Error(`${definition.name} could not be assembled`);
   const merged=fixed.grantToCollection?.(state.cards,built.cards,Date.now());
   if(!merged)throw new Error(`${definition.name} could not be added to the binder`);
-  try{checkCardMilestones(built.set?.id||stub.id);}catch(_){ }
+  try{checkCardMilestones(built.set?.id||stub.id,'tcg');}catch(_){ }
   save();
   try{rebuildCollectionControls();if(collectionMode==='cards')renderCollection();}catch(_){ }
   try{renderProfile();renderGlobalHud();}catch(_){ }
@@ -1087,7 +1087,7 @@ async function tearPack() {
   pack.tearing=true;const sealed=document.getElementById('sealedPack');if(sealed){sealed.disabled=true;sealed.classList.add('tearing');}
   vibrate([14,18,24]);
   if(!await packDelay(620,run.abort.signal)||!validPackRun(run)||preparedPack!==pack)return;
-  if(commitPreparedPack()===false){pack.tearing=false;if(sealed){sealed.disabled=false;sealed.classList.remove('tearing');}showToast(window.LuckyDexSpecialPackTickets?.kindFor(pack.entitlement?.mode)?'Special ticket pack could not be saved or is no longer available. No ticket was spent.':'This sealed pack is no longer available.');return;}
+  if(commitPreparedPack()===false){pack.tearing=false;if(sealed){sealed.disabled=false;sealed.classList.remove('tearing');}showToast(window.LuckyDexSpecialPackTickets?.kindFor(pack.entitlement?.mode)?'Special ticket pack could not be saved or is no longer available. No ticket was spent.':'Pack could not be saved or is no longer available. No payment was taken.');return;}
   if(Number(pack.packCount||1)>1){await startPocketTenPackReveal(run,pack);return;}
   if(pack.godPack&&!(await playGodPackIntroV0291(run,pack)))return;
   if(pack.source==='tcgp'&&pack.luckyPack&&!pack.godPack&&!(await playRarePackIntroV04030(run,pack)))return;
