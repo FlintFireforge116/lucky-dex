@@ -582,17 +582,20 @@
   }
 
   // Thumbnail URLs and lookup rows belong to one rendered market, not the session.
-  function releaseTradeArtwork(clearList=false){
-    for(const row of tradeArtLookup.values())if(row.offlineUrl)URL.revokeObjectURL(row.offlineUrl);
-    tradeArtLookup.clear();
-    if(clearList){const list=$('tradeOfferList');if(list)list.innerHTML='';}
+  function releaseTradeArtwork(clearList=false,scope='all'){
+    for(const [token,row] of tradeArtLookup){
+      const pull=token.startsWith('pull:');if(scope==='pull'&&!pull||scope==='board'&&pull)continue;
+      if(row.offlineUrl)URL.revokeObjectURL(row.offlineUrl);tradeArtLookup.delete(token);
+    }
+    if(clearList){const list=$('tradeOfferList');if(list)list.innerHTML='';const panel=$('tradePullSuggestions');if(panel){panel.innerHTML='';panel.hidden=true;}}
   }
   function liveTradeArtwork(row,img){return img.isConnected!==false&&(!row.token||tradeArtLookup.get(row.token)===row);}
-  function tradeCardArt(card,token){
+  function tradeCardArt(card,token,inline=false){
     const candidates=tradeArtworkCandidates(card);
     tradeArtLookup.set(token,{card,candidates,index:0,token});
     const src=candidates[0]||'';
-    return `<div class="trade-card-art ${src?'':'broken'}"><img ${src?`src="${safe(src)}"`:''} data-trade-art="${safe(token)}" alt="${safe(card.name)}" onerror="tradeImageFallback(this)"><div class="trade-art-fallback">Artwork unavailable<br>${safe(card.name)}</div></div>`;
+    const tag=inline?'span':'div';
+    return `<${tag} class="trade-card-art ${src?'':'broken'}"><img ${src?`src="${safe(src)}"`:''} data-trade-art="${safe(token)}" alt="${safe(card.name)}" onerror="tradeImageFallback(this)"><${tag} class="trade-art-fallback">Artwork unavailable<br>${safe(card.name)}</${tag}></${tag}>`;
   }
 
   async function recoverTradeArtwork(row,img){
@@ -817,13 +820,19 @@
     pullFocus=focus&&['tcg','tcgp'].includes(focus.source)&&Array.isArray(focus.keys)?{source:focus.source,keys:[...new Set(focus.keys.map(String))]}:null;
     if(pullFocus)tradeSection='market';
   }
+  function pullTradeCard(card,kind,rowId){
+    const owned=countOf(ownedEntry(card)?.card),label=kind==='offer'?'YOU RECEIVE':'YOU GIVE';
+    return `<span class="pull-trade-card ${kind}"><span class="pull-trade-label">${label}</span>${tradeCardArt(card,`pull:${rowId}:${kind}`,true)}<strong>${safe(human(card.name,'Unknown card'))}</strong><small>${safe(human(card.setName||card.setId,'Unknown set'))} · #${safe(card.localId||card.number||'?')}</small><small>${kind==='offer'?'NEW PRINT':`OWNED ×${owned}`}</small></span>`;
+  }
   function renderPullSuggestions(){
+    releaseTradeArtwork(false,'pull');
     const panel=$('tradePullSuggestions');if(!panel)return;
     panel.hidden=!pullFocus;if(!pullFocus){panel.innerHTML='';return;}
     const suggestions=currentPullSuggestions(),fresh=state.trade?.market?.slot===localSlotInfo().slot&&state.trade?.market?.version===MARKET_VERSION;
     const detail=suggestions.length?'New prints for spares, keeping copies required by saved decks. Each trade still needs your confirmation.':fresh?'No matching spare-for-new trades on the current board. Browse the full market below or check after its normal refresh.':'Waiting for the current hourly market. If it is unavailable, you can still browse the board below.';
-    panel.innerHTML=`<b>TRADES FOR YOUR PULLS</b><p>${detail}</p>${suggestions.map(({row,reason})=>`<button class="secondary full pull-trade-row" type="button" data-pull-trade="${safe(row.id)}"><b>${safe(row.offer.name)} ← ${safe(row.request.name)}</b><small>${safe(reason)} · ${row.sameSet?'Same set':'Across sets'}</small></button>`).join('')}<button class="secondary full" type="button" id="tradePullDismiss">DISMISS SUGGESTIONS</button>`;
+    panel.innerHTML=`<b>TRADES FOR YOUR PULLS</b><p>${detail}</p>${suggestions.map(({row,reason})=>`<button class="secondary full pull-trade-row" type="button" data-pull-trade="${safe(row.id)}"><span class="pull-trade-pair">${pullTradeCard(row.offer,'offer',row.id)}<span class="pull-trade-arrow" aria-hidden="true">⇄</span>${pullTradeCard(row.request,'request',row.id)}</span><small class="pull-trade-reason">${safe(reason)} · ${row.sameSet?'Same set':'Across sets'}</small><span class="pull-trade-open">VIEW TRADE ›</span></button>`).join('')}<button class="secondary full" type="button" id="tradePullDismiss">DISMISS SUGGESTIONS</button>`;
     panel.querySelectorAll('[data-pull-trade]').forEach(btn=>btn.onclick=()=>focusPullTrade(btn.dataset.pullTrade));
+    panel.querySelectorAll('img[data-trade-art]').forEach(img=>{if(img.dataset?.tradeArt&&!img.getAttribute?.('src'))void window.tradeImageFallback(img);});
     const dismiss=$('tradePullDismiss');if(dismiss)dismiss.onclick=()=>{pullFocus=null;renderPullSuggestions();};
   }
   function focusPullTrade(id){
@@ -855,7 +864,7 @@
 
   function renderOffers(listings=currentMarket()){
     const list=$('tradeOfferList');if(!list)return;
-    releaseTradeArtwork();
+    releaseTradeArtwork(false,'board');
     const query=String($('tradeSearch')?.value||'').trim();
     const base=filterMarket(listings,{mode:tradeMode,source:tradeSource,view:'all',search:''});
     const visible=filterMarket(listings,{mode:tradeMode,source:tradeSource,view:tradeView,search:query});

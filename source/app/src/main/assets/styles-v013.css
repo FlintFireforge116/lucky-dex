@@ -465,3 +465,15 @@ body.pack-opening .pack-overlay{display: grid !important;}
 .pack-pull-card-grid .pack-pull-card,.classic-pull-retry-grid .classic-pull-retry-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:6px;border:1px solid #405973;border-radius:10px;background:#1b3048;color:#e8f2ff;text-align:center;white-space:normal;overflow:hidden}
 .pack-pull-card-grid .pack-pull-card[aria-pressed="true"]{border-color:#e8cb76;box-shadow:0 0 0 2px #e8cb76;background:#283b50}
 .pack-pull-art{position:relative;display:block;width:100%;aspect-ratio:5/7;overflow:hidden;border-radius:5px;background:#0e1929}.pack-pull-art img,.classic-pull-retry-card img{width:100%;height:100%;object-fit:contain;display:block}.pack-pull-art img[hidden]{display:none}.pack-pull-new{position:absolute;top:3px;left:3px;font-size:9px;font-weight:800;background:#b82f76;color:#fff;padding:3px 5px;border-radius:9px}.pack-pull-card b,.classic-pull-retry-card b{font-size:11px;line-height:1.2;overflow-wrap:anywhere}.pack-pull-card small,.classic-pull-retry-card small{font-size:10px;color:#b7cce0;overflow-wrap:anywhere}
+
+/* 1214ix: show exact offered and requested card artwork in the suggestion list. */
+#tradePullSuggestions .pull-trade-row{display:grid;gap:8px;padding:10px;white-space:normal;text-align:center;min-width:0}
+#tradePullSuggestions .pull-trade-pair{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:8px;align-items:center}
+#tradePullSuggestions .pull-trade-card{display:grid;gap:4px;align-content:start;min-width:0;text-align:center}
+#tradePullSuggestions .pull-trade-card .trade-card-art{width:100%;height:auto!important;aspect-ratio:245/342;max-width:140px;justify-self:center}
+#tradePullSuggestions .pull-trade-card strong,#tradePullSuggestions .pull-trade-card small{overflow-wrap:anywhere;white-space:normal;line-height:1.25}
+#tradePullSuggestions .pull-trade-label{font-size:11px;letter-spacing:.05em;color:#b7cce0;font-weight:800}
+#tradePullSuggestions .pull-trade-card.offer .pull-trade-label,#tradePullSuggestions .pull-trade-card.offer small:last-child{color:#91d6b0}
+#tradePullSuggestions .pull-trade-arrow{font-size:20px;color:#e5c16b}
+#tradePullSuggestions .pull-trade-open{font-size:11px;font-weight:800;color:#e5c16b}
+#tradePullSuggestions .pull-trade-reason{text-align:center}
