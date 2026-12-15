@@ -706,7 +706,7 @@
 
   // Home-only navigation: keep battle and deck editor lifecycle independent.
   let homeSection='play';
-  function hubSections(){return [['play','Play'],['opponents','Opponents'],['events',battleFormat==='classic'?'Cups':'Solo'],['records','Records'],...(sandboxMode&&battleFormat==='classic'?[['lab','Lab tools']]:[])];}
+  function hubSections(){return [['play','Play'],['opponents','Opponents'],['events',battleFormat==='classic'?'Cups':'Solo & Cups'],['records','Records'],...(sandboxMode&&battleFormat==='classic'?[['lab','Lab tools']]:[])];}
   function hubNavigation(){const sections=hubSections();if(!sections.some(([id])=>id===homeSection))homeSection='play';return `<nav class="tcgp-hub-nav" aria-label="TCG sections">${sections.map(([id,label])=>`<button type="button" data-tcgp-action="hub-section" data-id="${id}" aria-pressed="${homeSection===id}"${id==='opponents'?' aria-label="CPU DECK FILTERS · Opponents"':''}>${label}</button>`).join('')}</nav>`;}
   function hubPane(id,render){return `<section class="tcgp-hub-pane" data-hub-pane="${id}"${homeSection===id?'':' hidden'}>${homeSection===id?render():''}</section>`;}
   function renderHub(panes){setContent(`<div class="tcgp-hub ${battleFormat==='classic'?'format-classic':'format-pocket'}" role="region" aria-label="${battleFormat==='classic'?'Classic TCG Battle':'TCG Pocket Battle'}">${formatSwitchHtml()}${sandboxBanner()}${hubNavigation()}${panes()}</div>`);updateBackLabel();}
@@ -755,6 +755,24 @@
     if(challenge.randomPool){const reward=progress.repeatReward(root.state,challenge);return reward.coins?`RANDOM WIN · ◉ ${reward.coins} + ✦ ${reward.dust}`:'REPEATABLE RANDOM BATTLE · Complete difficulty mastery for rewards';}
     return cleared?'✓ FIRST CLEAR COMPLETE':`FIRST CLEAR · ◉ ${challenge.firstClear.coins} + ✦ ${challenge.firstClear.dust}`;
   }
+  function pocketCupsHtml(deck){
+    if(sandboxMode)return '';
+    const state=root.state,run=progress.cupView(state),active=run?.status==='ready',format=progress.cupFormat(run?.formatId);
+    return `<section class="tcgp-battle-panel"><h3>Pocket Cups</h3><p>Three rounds · free entry · win every round to earn the championship. Progress saves between rounds; interrupted matches restart the same round.</p>${active?`<article class="tcgp-battle-challenge"><h3>${esc(format?.name||'Pocket Cup')} · ${run.round}/3 wins</h3><p>Locked deck: ${esc(run.deck.name)} · next: ${esc(format?.tiers[run.round])}</p><button class="tcgp-battle-action" data-tcgp-action="pocket-cup-next">CONTINUE CUP</button><button class="tcgp-battle-action secondary" data-tcgp-action="pocket-cup-abandon">ABANDON CUP</button></article>`:progress.POCKET_CUPS.map(f=>{const check=progress.cupDeckCheck(deck,f,state),r=progress.cupReward(state,f.id);return `<article class="tcgp-battle-challenge"><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><small>${esc(f.tiers.join(' → '))} · ${progress.cupWins(state,f.id)} championships</small><p>Championship · ${r.coins} coins · ${r.dust} Dust</p>${check.ok?'':`<p>${esc(check.error)}</p>`}<button class="tcgp-battle-action" data-tcgp-action="pocket-cup-enter" data-id="${esc(f.id)}" ${check.ok?'':'disabled'}>ENTER CUP</button></article>`;}).join('')}</section>`;
+  }
+  function pocketCupRecordsHtml(){return sandboxMode?'':`<section class="tcgp-battle-panel"><h3>Pocket Cup trophies</h3>${progress.POCKET_CUPS.map(f=>`<p>${progress.cupWins(root.state,f.id)?'🏆':'○'} ${esc(f.name)} · ${progress.cupWins(root.state,f.id)} championships</p>`).join('')}</section>`;}
+  function pocketCupResultHtml(info){
+    const run=info.run,format=progress.cupFormat(run?.formatId),r=run?.last?.reward||info.reward;
+    if(!info.ok)return `<section class="tcgp-result-cup"><h3>SAVE PENDING</h3><p>${esc(info.error)}</p><button class="tcgp-battle-action" data-tcgp-action="pocket-cup-save">RETRY SAVE</button></section>`;
+    return `<section class="tcgp-result-cup${run.status==='champion'?' is-champion':''}"><h3>${run.status==='champion'?'TOURNAMENT CHAMPION':run.status==='ready'?'ROUND CLEARED':'TOURNAMENT ELIMINATED'}</h3><p>${esc(format.name)} · ${run.round}/3 wins</p>${run.status==='champion'?`<p>Championship rewards · ${r.coins} coins · ${r.dust} Dust</p>`:run.status==='ready'?'<button class="tcgp-battle-action" data-tcgp-action="pocket-cup-next">NEXT ROUND</button>':''}</section>`;
+  }
+  function startPocketCupRound(){
+    if(sandboxMode||battleFormat!=='pocket'||!['home','result'].includes(screen))return;
+    if(screen==='result'&&resultInfo?.pocketCup&&!resultInfo.pocketCup.ok)return toast('Save the previous result first.');
+    const result=progress.beginCupRound(root.state,Date.now()>>>0,()=>root.save?.());if(!result.ok)return toast(result.error);
+    const deck=result.run.deck;currentDeckAppearance={...deck,_ownedRows:ownedRows()};
+    startBattle(deck.cards,false,deck.energyTypes,null,result.battle);
+  }
   function renderHome(skipGuard){
     if((screen==='builder'||screen==='classic-builder')&&skipGuard!==true)return requestLeave(()=>renderHome(true));
     if(!leaveTournamentBattle())return false;
@@ -771,7 +789,7 @@
         <div class="tcgp-battle-ready-deck"><small>YOUR DECK</small><b>${deck?esc(deck.name):'No battle-ready deck selected'}</b><button class="tcgp-battle-link" data-tcgp-action="build">${deck?'Edit deck':'Build deck'}</button></div><div class="tcgp-hub-deck-actions"><button class="tcgp-battle-action secondary" data-tcgp-action="pocket-library">My decks</button><button class="tcgp-battle-action secondary" data-tcgp-action="pocket-auto-config">Auto build</button></div>
         <div class="tcgp-battle-reward">${esc(pocketSoloRewardLabel(challenge,cleared))}</div>
         <div class="tcgp-battle-actions-row tcgp-battle-start-actions"><button class="tcgp-battle-action tcgp-hub-primary" data-tcgp-action="battle-owned" ${deck?'':'disabled'}>${deck?'BATTLE NOW':'BUILD A DECK TO BATTLE'}</button><button class="tcgp-battle-action secondary" data-tcgp-action="practice">PRACTICE</button></div>
-      </section><section class="tcgp-battle-panel tcgp-hub-event-card"><div><div class="eyebrow">SOLO</div><h3>${sandboxMode?'Test challenge':'Choose a challenge'}</h3><p>${esc(selectedDifficulty)} · ${esc(challenge.name)}</p></div>${hubLink('events','View challenges')}</section>`)+hubPane('opponents',()=>`<section class="tcgp-battle-panel"><h3>Opponent setup</h3><p>These filters apply to random opponents. Named Solo decks are unchanged.</p></section>${pocketOpponentPickerHtml()}${hubLink('play','Back to play')}`)+hubPane('events',()=>`${sandboxMode?`<section class="tcgp-battle-panel"><h3>CPU challenge difficulty</h3><div class="tcgp-battle-actions-row tcgp-battle-levels">${levels}</div><p>Test matches use generated random opponents and do not affect Solo unlocks.</p></section>`:`<details class="tcgp-battle-panel tcgp-battle-picker"><summary>Choose Solo challenge · ${esc(selectedDifficulty)}</summary><div class="tcgp-battle-actions-row tcgp-battle-levels">${levels}</div>${challenges}</details>`}${hubLink('play','Back to play')}`)+hubPane('records',()=>`${hubStats(stats,sandboxMode?'Available cards':'Ready cards',sandboxMode?owned.length:coverage.supportedGameplay)}<section class="tcgp-battle-panel"><h3>Solo progress</h3><p>Solo clears ${Number(stats.soloClears||0)} · Attacks ${Number(stats.attacks||0)} · Pokémon knocked out ${Number(stats.knockouts||0)}</p><p>Energy attached ${Number(stats.energyAttached||0)} · Trainers played ${Number(stats.trainersPlayed||0)}</p>${stats.favoriteDeck?`<p>Most-used deck: ${esc(stats.favoriteDeck.name||stats.favoriteDeck)}</p>`:''}</section>${pocketMasteryHtml()}`));
+      </section><section class="tcgp-battle-panel tcgp-hub-event-card"><div><div class="eyebrow">SOLO</div><h3>${sandboxMode?'Test challenge':'Choose a challenge'}</h3><p>${esc(selectedDifficulty)} · ${esc(challenge.name)}</p></div>${hubLink('events','View challenges')}</section>`)+hubPane('opponents',()=>`<section class="tcgp-battle-panel"><h3>Opponent setup</h3><p>These filters apply to random opponents. Named Solo decks are unchanged.</p></section>${pocketOpponentPickerHtml()}${hubLink('play','Back to play')}`)+hubPane('events',()=>`${sandboxMode?`<section class="tcgp-battle-panel"><h3>CPU challenge difficulty</h3><div class="tcgp-battle-actions-row tcgp-battle-levels">${levels}</div><p>Test matches use generated random opponents and do not affect Solo unlocks.</p></section>`:`<details class="tcgp-battle-panel tcgp-battle-picker"><summary>Choose Solo challenge · ${esc(selectedDifficulty)}</summary><div class="tcgp-battle-actions-row tcgp-battle-levels">${levels}</div>${challenges}</details>`}${pocketCupsHtml(deck)}${hubLink('play','Back to play')}`)+hubPane('records',()=>`${hubStats(stats,sandboxMode?'Available cards':'Ready cards',sandboxMode?owned.length:coverage.supportedGameplay)}<section class="tcgp-battle-panel"><h3>Solo progress</h3><p>Solo clears ${Number(stats.soloClears||0)} · Attacks ${Number(stats.attacks||0)} · Pokémon knocked out ${Number(stats.knockouts||0)}</p><p>Energy attached ${Number(stats.energyAttached||0)} · Trainers played ${Number(stats.trainersPlayed||0)}</p>${stats.favoriteDeck?`<p>Most-used deck: ${esc(stats.favoriteDeck.name||stats.favoriteDeck)}</p>`:''}</section>${pocketMasteryHtml()}${pocketCupRecordsHtml()}`));
   }
 
   function supportText(card){return card?.battleEnabled?'':(card?.support?.status||'UNSUPPORTED')+' · '+(card?.support?.reasons||[]).join(' ');}
@@ -1678,6 +1696,7 @@
       if(tournamentSavePending)persistTournamentProgress(tournamentState);
       resultInfo={classic:true,practice:true,tournament:true,firstClear:false,reward:{coins:0,dust:0}};renderResult();return;
     }
+    if(currentBattle.pocketCup){resultInfo={pocketCup:progress.settleCupRound(root.state,currentBattle,()=>root.save?.())};renderResult();return;}
     if(currentClassic){if(!currentPractice)classicDecks.recordResult(root.state,currentBattle);resultInfo={classic:true,practice:currentPractice,firstClear:false,reward:{coins:0,dust:0}};}
     else if(currentPractice)resultInfo={practice:true,firstClear:false,reward:{coins:0,dust:0}};
     else resultInfo=progress.recordResult(root.state,currentBattle,currentChallenge);
@@ -1708,7 +1727,8 @@
   function resultRewardHtml(battle,info={},context={}){
     const classic=battle?.format==='classic',won=battle?.winner==='player',receipt=context.receipt;
     let label='',note='',reward=null;
-    if(info.tournament){
+    if(info.pocketCup)label=info.pocketCup.ok?'POCKET CUP · Championship rewards only':'SAVE PENDING · No reward confirmed';
+    else if(info.tournament){
       if(context.sandbox)label='TOURNAMENT TEST · NO REWARDS';
       else if(receipt){label=context.pending?'Rewards · SAVE PENDING':'Round rewards';reward=receipt;note=[receipt.champion?'Championship bonus included':'',receipt.firstFormat?'First format clear bonus included':''].filter(Boolean).join(' · ');}
       else label='OWNED TOURNAMENT · NO REWARD THIS ROUND';
@@ -1721,13 +1741,13 @@
     return `<section class="tcgp-result-rewards${reward?' has-reward':''}" aria-label="Match rewards"><h3>${esc(label)}</h3>${reward?`<div class="tcgp-result-currencies"><div><span aria-hidden="true">◉</span><strong>+${esc(reward.coins)}</strong><small>Lucky Coins</small></div><div><span aria-hidden="true">✦</span><strong>+${esc(reward.dust)}</strong><small>Dust</small></div></div>`:''}${note?`<p>${esc(note)}</p>`:''}${context.pending&&info.tournament&&receipt?'<p>Not saved yet.</p>':''}</section>`;
   }
   function matchResultHtml(battle,info={},context={}){
-    const classic=battle?.format==='classic',summary=resultSummary(battle),stats=battleSummaryStats(battle),won=battle?.winner==='player',draw=battle?.winner==='draw',cup=info.tournament&&context.tournament,champion=cup&&tournaments.view(cup).status==='champion',tone=champion?'champion':draw?'draw':won?'win':'loss',target=classic?5:Math.max(1,Number(battle?.rules?.winPoints)||3),scoreLabel=classic?'Prize cards':'Points';
-    const actions=resultActionsModel(info.tournament?{tournament:true}:context.challenge,info.practice),diagnostics=classic?tacticalDiagnosticsHtml(battle,context.plannerSummary):'',tactics=classic?tacticalMatchLabel(battle):'';
+    const classic=battle?.format==='classic',summary=resultSummary(battle),stats=battleSummaryStats(battle),won=battle?.winner==='player',draw=battle?.winner==='draw',cup=info.tournament&&context.tournament,champion=(cup&&tournaments.view(cup).status==='champion')||info.pocketCup?.run?.status==='champion',tone=champion?'champion':draw?'draw':won?'win':'loss',target=classic?5:Math.max(1,Number(battle?.rules?.winPoints)||3),scoreLabel=classic?'Prize cards':'Points';
+    const actions=resultActionsModel(info.tournament||info.pocketCup?{tournament:true}:context.challenge,info.practice),diagnostics=classic?tacticalDiagnosticsHtml(battle,context.plannerSummary):'',tactics=classic?tacticalMatchLabel(battle):'';
     const opponent=classic&&context.opponent?classicOpponentLabel(context.opponent):context.challenge?.name;
     const stat=(label,value)=>`<div class="tcgp-battle-stat"><small>${esc(label)}</small><b>${esc(value)}</b></div>`;
     const score=(label,value)=>`<div class="tcgp-result-score-side"><small>${label}</small><strong>${esc(value)}</strong><div class="tcgp-result-score-pips" aria-hidden="true">${Array.from({length:Math.min(12,target)},(_,i)=>`<i class="${i<value?'filled':''}"></i>`).join('')}</div></div>`;
-    const meta=[classic?'Classic TCG':'TCG Pocket',info.tournament?(context.sandbox?'Test Lab cup':'Owned cup'):info.practice?'Practice':null].filter(Boolean).join(' · ');
-    return `<section class="tcgp-battle-result tcgp-battle-result-detailed tcgp-result-v2 is-${tone}${classic?' format-classic':''}"><header class="tcgp-result-banner"><div class="tcgp-result-eyebrow">${esc(meta)}</div><div class="tcgp-result-emblem" aria-hidden="true">${champion?'🏆':draw?'＝':won?'✓':'×'}</div><h2>${champion?'Champion!':esc(summary.title)}</h2>${champion?'<strong class="tcgp-result-final-win">Final round victory</strong>':''}<p>${esc(summary.message)}</p>${opponent?`<small class="tcgp-result-opponent">${esc(opponent)}</small>`:''}</header><section class="tcgp-result-score" aria-label="Final score"><div class="tcgp-result-section-head"><h3>${scoreLabel}</h3><span>Target ${target} · ${stats.turns} turns</span></div><div class="tcgp-result-score-grid">${score('You',stats.playerPoints)}<span class="tcgp-result-versus">–</span>${score('CPU',stats.opponentPoints)}</div></section>${resultRewardHtml(battle,info,context)}${cup?tournamentResultHtml(cup,!!context.pending):''}<div class="tcgp-battle-actions-row tcgp-result-actions${actions.canRematch?'':' single'}">${actions.canRematch?`<button type="button" class="tcgp-battle-action" data-tcgp-action="rematch">${classic&&!info.practice?'NEW RANDOM MATCH':'REMATCH'}</button>`:''}<button type="button" class="tcgp-battle-action secondary" data-tcgp-action="home">BATTLE HOME</button></div><section class="tcgp-result-match-stats"><h3>Match statistics</h3><div class="tcgp-battle-summary-grid">${stat('Damage dealt',stats.damageDealt)}${stat('Damage taken',stats.damageTaken)}${stat('Knockouts',stats.knockouts)}${stat('Biggest hit',stats.biggestHit||'—')}</div>${stats.biggestHit?`<div class="tcgp-battle-highlight"><small>Biggest attack</small><b>${esc(stats.biggestAttacker)} · ${esc(stats.biggestAttack)}</b></div>`:''}<details class="tcgp-result-details"><summary>More match statistics</summary><div class="tcgp-battle-summary-grid">${stat('Resolved attacks',stats.attacksUsed)}${stat('Trainers played',stats.trainersPlayed)}${stat('Attach actions',stats.energyAttached)}${stat('Coin flips',stats.coinTotal?`${stats.coinHeads}H · ${stats.coinTails}T`:'—')}</div><p>Damage totals use recorded attack and Bench damage; other effects may not be included.</p></details></section>${diagnostics||tactics?`<details class="tcgp-result-details tcgp-result-diagnostics"><summary>CPU diagnostics</summary>${tactics?`<p>${esc(tactics)}</p>`:''}${diagnostics}</details>`:''}</section>`;
+    const meta=[classic?'Classic TCG':'TCG Pocket',info.tournament?(context.sandbox?'Test Lab cup':'Owned cup'):info.pocketCup?'Owned cup':info.practice?'Practice':null].filter(Boolean).join(' · ');
+    return `<section class="tcgp-battle-result tcgp-battle-result-detailed tcgp-result-v2 is-${tone}${classic?' format-classic':''}"><header class="tcgp-result-banner"><div class="tcgp-result-eyebrow">${esc(meta)}</div><div class="tcgp-result-emblem" aria-hidden="true">${champion?'🏆':draw?'＝':won?'✓':'×'}</div><h2>${champion?'Champion!':esc(summary.title)}</h2>${champion?'<strong class="tcgp-result-final-win">Final round victory</strong>':''}<p>${esc(summary.message)}</p>${opponent?`<small class="tcgp-result-opponent">${esc(opponent)}</small>`:''}</header><section class="tcgp-result-score" aria-label="Final score"><div class="tcgp-result-section-head"><h3>${scoreLabel}</h3><span>Target ${target} · ${stats.turns} turns</span></div><div class="tcgp-result-score-grid">${score('You',stats.playerPoints)}<span class="tcgp-result-versus">–</span>${score('CPU',stats.opponentPoints)}</div></section>${resultRewardHtml(battle,info,context)}${cup?tournamentResultHtml(cup,!!context.pending):''}${info.pocketCup?pocketCupResultHtml(info.pocketCup):''}<div class="tcgp-battle-actions-row tcgp-result-actions${actions.canRematch?'':' single'}">${actions.canRematch?`<button type="button" class="tcgp-battle-action" data-tcgp-action="rematch">${classic&&!info.practice?'NEW RANDOM MATCH':'REMATCH'}</button>`:''}<button type="button" class="tcgp-battle-action secondary" data-tcgp-action="home">BATTLE HOME</button></div><section class="tcgp-result-match-stats"><h3>Match statistics</h3><div class="tcgp-battle-summary-grid">${stat('Damage dealt',stats.damageDealt)}${stat('Damage taken',stats.damageTaken)}${stat('Knockouts',stats.knockouts)}${stat('Biggest hit',stats.biggestHit||'—')}</div>${stats.biggestHit?`<div class="tcgp-battle-highlight"><small>Biggest attack</small><b>${esc(stats.biggestAttacker)} · ${esc(stats.biggestAttack)}</b></div>`:''}<details class="tcgp-result-details"><summary>More match statistics</summary><div class="tcgp-battle-summary-grid">${stat('Resolved attacks',stats.attacksUsed)}${stat('Trainers played',stats.trainersPlayed)}${stat('Attach actions',stats.energyAttached)}${stat('Coin flips',stats.coinTotal?`${stats.coinHeads}H · ${stats.coinTails}T`:'—')}</div><p>Damage totals use recorded attack and Bench damage; other effects may not be included.</p></details></section>${diagnostics||tactics?`<details class="tcgp-result-details tcgp-result-diagnostics"><summary>CPU diagnostics</summary>${tactics?`<p>${esc(tactics)}</p>`:''}${diagnostics}</details>`:''}</section>`;
   }
   function renderResult(){
     clearBattleEvent();finishBattlePresentation(false);
@@ -1737,14 +1757,15 @@
   }
 
   let currentTestSetup=null;
-  function startBattle(cards,practice,energyTypes,testSetup){
+  function startBattle(cards,practice,energyTypes,testSetup,cupBattle){
     stopPlannerWorker();
     clearBattleEvent();finishBattlePresentation(false);
     cancelGesture?.();clearTimeout(cpuTimer);cpuTimer=null;
     battleHandReveal=null;currentChallenge=solo.challengeById(sandboxMode?'random-'+selectedDifficulty.toLowerCase():selectedChallengeId)||solo.challengeById(CHALLENGE_ID);currentPractice=!!practice||sandboxMode;currentClassic=false;currentPlayerDeck=cards.slice();resultInfo=null;cpuPending=false;battleInspect=null;battleOverlay=null;battleEvent='';setBattleLive(true);
     currentPlayerEnergyTypes=Array.isArray(energyTypes)?energyTypes.slice():decks.analyzeDeck(cards).recommendedEnergyTypes;
     currentTestSetup=practice&&testSetup?testSetup:null;
-    try{currentBattle=solo.createBattle({challengeId:currentChallenge.id,playerDeck:cards,playerDeckId:currentDeckAppearance?.id,playerDeckName:currentDeckAppearance?.name,seed:Date.now()>>>0,generateOpponent:sandboxMode,cpuRarityFocus:practice?0:pocketOpponentConfig().rarityFocus,cpuBasicOnly:practice?false:pocketOpponentConfig().basicOnly,cpuTheme:practice?'any':pocketOpponentConfig().theme,playerEnergyType:currentPlayerEnergyTypes[0],playerEnergyTypes:currentPlayerEnergyTypes,manualPlayerSetup:true,testMode:!!practice||sandboxMode,...(practice&&testSetup?{opponentDeck:testSetup.opponentCards,opponentEnergyTypes:testSetup.opponentEnergyTypes}:{})});}catch(error){currentBattle=null;setBattleLive(false);renderHome(true);toast(error?.message||'Could not generate a Pocket opponent.');return;}
+    if(cupBattle)currentChallenge={id:cupBattle.battleId,name:progress.cupFormat(progress.cupView(root.state)?.formatId)?.name||'Pocket Cup',difficulty:cupBattle.difficulty,tournament:true};
+    try{currentBattle=cupBattle||solo.createBattle({challengeId:currentChallenge.id,playerDeck:cards,playerDeckId:currentDeckAppearance?.id,playerDeckName:currentDeckAppearance?.name,seed:Date.now()>>>0,generateOpponent:sandboxMode,cpuRarityFocus:practice?0:pocketOpponentConfig().rarityFocus,cpuBasicOnly:practice?false:pocketOpponentConfig().basicOnly,cpuTheme:practice?'any':pocketOpponentConfig().theme,playerEnergyType:currentPlayerEnergyTypes[0],playerEnergyTypes:currentPlayerEnergyTypes,manualPlayerSetup:true,testMode:!!practice||sandboxMode,...(practice&&testSetup?{opponentDeck:testSetup.opponentCards,opponentEnergyTypes:testSetup.opponentEnergyTypes}:{})});}catch(error){currentBattle=null;setBattleLive(false);renderHome(true);toast(error?.message||'Could not generate a Pocket opponent.');return;}
     renderBattle();maybeCpu();
   }
   // Validate the actual generated opponent before handing it to the battle core.
@@ -1968,6 +1989,9 @@
     }
   }
   function leaveTournamentBattle(){
+    if(currentBattle?.pocketCup&&currentBattle.phase==='finished'&&resultInfo?.pocketCup&&!resultInfo.pocketCup.ok){
+      resultInfo={pocketCup:progress.settleCupRound(root.state,currentBattle,()=>root.save?.())};if(!resultInfo.pocketCup.ok){toast(resultInfo.pocketCup.error);return false;}
+    }
     if(!tournamentTicket)return true;
     if(tournamentState===tournamentTicket.state&&currentBattle?.phase==='finished')recordTournamentTerminal();
     if(tournamentState===tournamentTicket.state){
@@ -2299,6 +2323,18 @@
       else if(decks.FOCUS_RARITIES.some(r=>r.rank===Number(btn.dataset.id)))cfg.opponentRarityFocus=Number(btn.dataset.id);
       saveNow();return renderHome();
     }
+    if(action==='pocket-cup-enter'){
+      if(sandboxMode||battleFormat!=='pocket'||screen!=='home'||homeSection!=='events')return;
+      const deck=activeDeck();if(!deck)return toast('Select a legal owned deck first.');
+      const result=progress.enterCup(root.state,btn.dataset.id,deck.id,Date.now()>>>0,()=>root.save?.());if(!result.ok)return toast(result.error);return renderHome(true);
+    }
+    if(action==='pocket-cup-next')return startPocketCupRound();
+    if(action==='pocket-cup-save'&&screen==='result'&&currentBattle?.pocketCup){finishBattle();return;}
+    if(action==='pocket-cup-abandon'){
+      if(sandboxMode||battleFormat!=='pocket'||screen!=='home'||homeSection!=='events')return;
+      if(typeof root.confirm==='function'&&!root.confirm('Abandon this Cup? No championship rewards will be earned.'))return;
+      const result=progress.abandonCup(root.state,()=>root.save?.());if(!result.ok)return toast(result.error);return renderHome(true);
+    }
     if(action==='pocket-mastery-claim'){
       if(sandboxMode||battleFormat!=='pocket'||screen!=='home'||homeSection!=='records')return;
       const result=progress.masteryClaim(root.state,btn.dataset.id,()=>root.save?.());
@@ -2339,7 +2375,7 @@
     if(action==='classic-tournament-save'&&battleFormat==='classic'&&tournamentState&&(screen==='home'||screen==='result'&&resultInfo?.tournament)){persistTournamentProgress(tournamentState);return screen==='result'?renderResult():renderHome(true);}
     if(action==='classic-tournament-resume'&&battleFormat==='classic'&&screen==='home'&&tournamentState){homeSection='events';try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
     if(action==='classic-tournament-next'&&screen==='result'&&tournamentTicket&&tournamentState){try{return startTournamentRound(tournamentState);}catch(error){return toast(error.message);}}
-    if(action==='rematch'){if(tournamentTicket)return;if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode,currentPlayerEnergyTypes);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
+    if(action==='rematch'){if(tournamentTicket||currentBattle?.pocketCup)return;if(currentClassic)return startClassicBattle(currentPlayerDeck,currentPractice&&!sandboxMode,currentPlayerEnergyTypes);if(currentChallenge?.randomPool)return renderHome();return startBattle(currentPlayerDeck,currentPractice,currentPlayerEnergyTypes,currentTestSetup);}
     if(action==='inspect-card'){
       battlePokemonActionSpec=null;battleInspect=buildInspectSpec(btn.dataset.side,btn.dataset.zone,btn.dataset.index,btn.dataset.toolIndex);battleOverlay='inspect';
       return renderBattle();

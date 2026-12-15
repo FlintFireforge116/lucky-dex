@@ -96,5 +96,11 @@
     const issuedAt=lastIssued=Math.max(Date.now(),lastIssued+1);
     return Object.assign(battle,{challengeId:challenge.id,difficulty:challenge.difficulty,battleId:'solo:'+issuedAt+':'+Math.random().toString(36).slice(2,10),issuedAt,testMode,playerDeck,opponentDeck:cpuDeck,opponentRecipeId:opponentRecipe?.id||challenge.recipeId||null,opponentDeckDifficulty:generatedOpponent?.deckDifficulty||null,opponentTacticalDifficulty:challenge.randomPool&&!override?'Expert':null,opponentRecipeName:generatedOpponent?.strategy||opponentRecipe?.name||challenge.name,deckMetadata:{id:opts.playerDeckId||null,name:opts.playerDeckName||null,energyTypes:battle.sides.player.energyTypes.slice()}});
   }
-  return {DIFFICULTIES,CHALLENGES,challengeById,difficultyProgress,isUnlocked,getChallengeProgress,allowedForDifficulty,deckMatchesDifficulty,buildGeneratedOpponent,createBattle};
+  function createCupBattle(run,opponent,seed){
+    const valid=decks.validateLoanerDeck(opponent.cards,opponent.energyTypes);
+    if(!valid.ok||!valid.energyValid||valid.unpowerable.length||valid.missingEnergyTypes.length||valid.warnings.some(w=>w.code==='orphan'))throw Error('Invalid Pocket Cup opponent.');
+    const battle=core.createBattle({playerDeck:run.deck.cards.slice(),opponentDeck:opponent.cards.slice(),seed,firstSide:defaultFirstSide(seed),playerEnergyTypes:run.deck.energyTypes.slice(),opponentEnergyTypes:opponent.energyTypes.slice(),manualPlayerSetup:true});
+    return Object.assign(battle,{battleId:run.id+':'+run.round+':'+run.attempt,issuedAt:Date.now(),testMode:false,playerDeck:run.deck.cards.slice(),opponentDeck:opponent.cards.slice(),difficulty:opponent.difficulty,opponentTacticalDifficulty:opponent.difficulty,deckMetadata:{id:run.deck.id,name:run.deck.name,energyTypes:run.deck.energyTypes.slice()},pocketCup:{runId:run.id,round:run.round,attempt:run.attempt}});
+  }
+  return {DIFFICULTIES,CHALLENGES,challengeById,difficultyProgress,isUnlocked,getChallengeProgress,allowedForDifficulty,deckMatchesDifficulty,buildGeneratedOpponent,createBattle,createCupBattle};
 });

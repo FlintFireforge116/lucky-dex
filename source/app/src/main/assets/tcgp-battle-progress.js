@@ -37,7 +37,81 @@
   function repeatReward(state,challenge){
     const m=mastery(state,challenge?.difficulty);return challenge?.randomPool&&m?.complete?{coins:m.repeatCoins,dust:m.repeatDust}:zero();
   }
+  // Pocket Cups are independent of Solo first clears and Classic tournament records.
+  const POCKET_CUPS=Object.freeze([
+    {id:'starter',name:'Pocket Starter Cup',description:'Genetic Apex + Promo A Trainers; single-point Pokémon only.',sets:['A1'],single:true,tiers:['Beginner','Beginner','Intermediate'],first:[450,80],repeat:[180,35]},
+    {id:'space-time',name:'Space-Time Cup',description:'Space-Time Smackdown + Promo A Trainers.',sets:['A2'],tiers:['Beginner','Intermediate','Advanced'],first:[750,130],repeat:[450,85]},
+    {id:'single-point',name:'Single-Point Cup',description:'Only Pokémon worth one point; all supported expansions.',single:true,tiers:['Intermediate','Advanced','Expert'],first:[900,160],repeat:[550,100]},
+    {id:'expert',name:'Pocket Expert Gauntlet',description:'Three Expert opponents; all supported expansions.',tiers:['Expert','Expert','Expert'],first:[1200,220],repeat:[800,150]}
+  ].map(f=>Object.freeze({...f,sets:f.sets?Object.freeze(f.sets):null,tiers:Object.freeze(f.tiers),first:Object.freeze(f.first),repeat:Object.freeze(f.repeat)})));
+  const cupCardIds=new Set(data.CARDS.map(c=>c.id));
+  const cupFormat=id=>POCKET_CUPS.find(f=>f.id===id)||null;
+  const cupError=error=>({ok:false,error});
+  const sameCards=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((id,i)=>id===b[i]);
+  function cupAllowed(card,format){
+    if(!format||!card?.battleEnabled||!cupCardIds.has(card.id)||card.loaner||!['pokemon','trainer'].includes(card.kind))return false;
+    if(format.sets&&!format.sets.includes(card.setId)&&!(card.kind==='trainer'&&card.setId==='P-A'))return false;
+    if(format.single&&card.kind==='pokemon'&&((card.points||1)!==1||/\bex$/i.test(card.name)||/^Mega\s/i.test(card.name)))return false;
+    return true;
+  }
+  function cupDeckCheck(deck,format,state){
+    if(!deck||!format||!Array.isArray(deck.cards)||!deck.cards.every(id=>cupAllowed(data.cardById(id),format)))return cupError('Deck contains cards outside this Cup’s restrictions.');
+    const owned=decks.validateDeck(deck.cards,data.projectOwnedCards(state.cards));
+    if(!owned.ok)return cupError(owned.errors[0]);
+    const energy=decks.deckEnergyTypes(deck),a=decks.analyzeDeck(deck.cards,energy);
+    if(!a.energyValid)return cupError('Choose a valid Energy Zone.');
+    return {ok:true,energy};
+  }
+  function cupView(state){return state?.tcgpBattle?.pocketCupV1||null;}
+  function cupWins(state,id){return num(state?.tcgpBattle?.pocketCupWinsV1?.[id]);}
+  function cupReward(state,id){const f=cupFormat(id);if(!f)return zero();const [coins,dust]=cupWins(state,id)?f.repeat:f.first;return {coins,dust};}
+  function cupCommit(state,patch,reward,persist){
+    const prior={profile:state.profile,tcgpBattle:state.tcgpBattle};
+    state.tcgpBattle={...prior.tcgpBattle,...patch};
+    if(reward)state.profile={...prior.profile,coins:num(prior.profile?.coins)+reward.coins,dust:num(prior.profile?.dust)+reward.dust};
+    try{if(typeof persist!=='function'||persist()!==true)throw Error('Save failed');return true;}
+    catch(_){for(const [k,v] of Object.entries(prior)){if(v===undefined)delete state[k];else state[k]=v;}return false;}
+  }
+  function enterCup(state,id,deckId,seed,persist){
+    const f=cupFormat(id);if(!f)return cupError('Unknown Pocket Cup.');
+    if(cupView(state)?.status==='ready')return cupError('Finish or abandon the existing Cup first.');
+    const deck=state.tcgpBattle?.decks?.find(d=>d.id===deckId),check=cupDeckCheck(deck,f,state);if(!check.ok)return check;
+    const pool=data.CARDS.filter(c=>cupAllowed(c,f)).map(c=>({gameplayId:c.id,quantity:2,battleEnabled:true}));
+    const opponents=[];
+    for(let i=0;i<f.tiers.length;i++){
+      const difficulty=f.tiers[i],built=solo.buildGeneratedOpponent(difficulty,{seed:(Number(seed)+Math.imul(i+1,2654435761))>>>0},pool);
+      if(!built?.ok)return cupError('No compatible opponent roster could be generated. Try entering again.');
+      // The shared generator uses virtual Poké Balls; use the real Promo A print in owned Cups.
+      const cards=built.cards.map(id=>id==='BASIC-POKE-BALL'?'P-A-005':id),valid=decks.validateLoanerDeck(cards,built.energyTypes);
+      if(!cards.every(id=>cupAllowed(data.cardById(id),f))||!valid.ok||!valid.energyValid||valid.unpowerable.length||valid.missingEnergyTypes.length||valid.warnings.some(w=>w.code==='orphan'))return cupError('No compatible opponent roster could be generated. Try entering again.');
+      opponents.push({cards,energyTypes:built.energyTypes.slice(),difficulty,seed:(Number(seed)+Math.imul(i+1,1597334677))>>>0});
+    }
+    const serial=num(state.tcgpBattle?.pocketCupSerialV1)+1;
+    const run={id:'pocket-cup-'+serial,formatId:id,status:'ready',round:0,attempt:0,deck:{id:deck.id,name:deck.name,cards:deck.cards.slice(),energyMode:'manual',energyTypes:check.energy.slice(),preferredPrints:{...deck.preferredPrints}},opponents,reward:cupReward(state,id)};
+    return cupCommit(state,{pocketCupV1:run,pocketCupSerialV1:serial},null,persist)?{ok:true,run}:cupError('Cup could not be saved. Try again.');
+  }
+  function beginCupRound(state,seed,persist){
+    const run=cupView(state),f=cupFormat(run?.formatId);if(run?.status!=='ready'||!f||!Number.isInteger(run.round)||run.round<0||run.round>=f.tiers.length)return cupError('No Pocket Cup round available.');
+    const check=cupDeckCheck(run.deck,f,state);if(!check.ok)return check;
+    const opponent=run.opponents?.[run.round];if(!opponent||opponent.difficulty!==f.tiers[run.round]||!opponent.cards.every(id=>cupAllowed(data.cardById(id),f))||!solo.deckMatchesDifficulty(opponent.cards,opponent.difficulty))return cupError('Saved opponent is incompatible with Cup rules.');
+    const attempt=num(run.attempt)+1,next={...run,attempt};let battle;
+    try{battle=solo.createCupBattle(next,opponent,opponent.seed??seed);}catch(e){return cupError(e.message||'Could not start Cup round.');}
+    return cupCommit(state,{pocketCupV1:next},null,persist)?{ok:true,battle,run:next}:cupError('Round could not be saved. Try again.');
+  }
+  function settleCupRound(state,battle,persist){
+    const run=cupView(state),f=cupFormat(run?.formatId),key=battle?.pocketCup;
+    if(!run||!f||!key||battle.format!=='pocket'||battle.testMode||battle.phase!=='finished'||!['player','opponent','draw'].includes(battle.winner))return cupError('Invalid Pocket Cup result.');
+    if(run.last?.battleId===battle.battleId)return {ok:true,alreadyRecorded:true,run,reward:zero()};
+    if(run.status!=='ready'||key.runId!==run.id||key.round!==run.round||key.attempt!==run.attempt||battle.battleId!==run.id+':'+run.round+':'+run.attempt||!sameCards(battle.playerDeck,run.deck.cards)||!sameCards(battle.opponentDeck,run.opponents[run.round]?.cards))return cupError('This result does not match the active round.');
+    const won=battle.winner==='player',round=run.round+(won?1:0),champion=won&&round===f.tiers.length;
+    const reward=champion?cupReward(state,f.id):zero();
+    const next={...run,round,status:champion?'champion':won?'ready':'eliminated',last:{battleId:battle.battleId,winner:battle.winner,reward}};
+    const wins={...state.tcgpBattle?.pocketCupWinsV1};if(champion)wins[f.id]=cupWins(state,f.id)+1;
+    return cupCommit(state,{pocketCupV1:next,pocketCupWinsV1:wins},champion?reward:null,persist)?{ok:true,run:next,reward}:cupError('Cup result could not be saved. Retry before leaving.');
+  }
+  function abandonCup(state,persist){const run=cupView(state);if(run?.status!=='ready')return cupError('No active Cup.');return cupCommit(state,{pocketCupV1:{...run,status:'abandoned'}},null,persist)?{ok:true}:cupError('Could not save abandonment.');}
   function recordResult(state,battle,challenge){
+    if(battle?.pocketCup)return {alreadyRecorded:false,testMode:true,firstClear:false,reward:zero()};
     if(!state||!battle||battle.phase!=='finished'||!challenge)throw new Error('Finished battle and Solo challenge are required.');
     const known=solo.challengeById(challenge.id);if(!known||battle.challengeId&&battle.challengeId!==known.id)throw new Error('Battle does not match its Solo challenge.');
     if(battle.testMode===true)return {alreadyRecorded:false,testMode:true,firstClear:false,reward:zero()};
@@ -89,5 +163,5 @@
     battle._luckyDexRecorded=true;
     return {alreadyRecorded:false,firstClear,reward,challengeRecord:record};
   }
-  return {recordResult,LEDGER_LIMIT,SOLO_MASTERY,mastery,masteryClaim,repeatReward};
+  return {recordResult,LEDGER_LIMIT,SOLO_MASTERY,mastery,masteryClaim,repeatReward,POCKET_CUPS,cupFormat,cupAllowed,cupDeckCheck,cupView,cupWins,cupReward,enterCup,beginCupRound,settleCupRound,abandonCup};
 });
