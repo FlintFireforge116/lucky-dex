@@ -664,7 +664,7 @@ function updatePackButton(){const btn=document.getElementById('openPackBtn');if(
 
 
 function canConsumePackEntitlement(e=preparedPack?.entitlement||{}){
-  const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(e.mode);if(kind)return special.count(state.profile,kind)>0&&special.matches(preparedPack,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition);
+  const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(e.mode);if(kind)return special.count(state.profile,kind)>0&&special.matches(preparedPack,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition,window.LuckyDexCardRarity?.classify);
   if(e.mode==='sealed')return sealedPackCountV0260(e.setId)>0;
   if(e.mode==='daily')return state.profile.lastDailyPack!==todayKey();
   if(e.mode==='ticket')return Number(state.profile.tickets||0)>0;
@@ -706,7 +706,7 @@ function commitPreparedPack(){
   const godPackCount=packGroups.filter(group=>group.godPack).length,luckyPackCount=packGroups.filter(group=>group.luckyPack).length;
   if(preparedPack.godPack){state.stats.godPacks=Number(state.stats.godPacks||0)+1;state.rareHits.unshift({type:'pack',name:'✦ GOD PACK',rarity:kind==='epic'?'Epic Ticket · guaranteed':'1/1,000 event',set:set.name||'',tier:6,ts:Date.now()});}
   else if(godPackCount){state.stats.godPacks=Number(state.stats.godPacks||0)+godPackCount;packGroups.forEach((group,index)=>{if(group.godPack)state.rareHits.unshift({type:'pack',name:`✦ GOD PACK · Pack ${index+1}`,rarity:'1/1,000 event',set:set.name||'',tier:6,ts:Date.now()});});}
-  if(preparedPack.luckyPack)state.rareHits.unshift({type:'pack',name:source==='tcgp'?'✦ Rare Pack':'✦ Lucky Pack',rarity:kind==='rare'?'Rare Ticket · guaranteed':'1/500 event',ts:Date.now()});
+  if(preparedPack.luckyPack)state.rareHits.unshift({type:'pack',name:kind==='rare'||source==='tcgp'?'✦ Rare Pack':'✦ Lucky Pack',rarity:kind==='rare'?'Rare Ticket · guaranteed':'1/500 event',ts:Date.now()});
   else if(luckyPackCount)packGroups.forEach((group,index)=>{if(group.luckyPack)state.rareHits.unshift({type:'pack',name:`✦ Lucky Pack · Pack ${index+1}`,rarity:'1/500 event',ts:Date.now()});});
   cards.forEach(c=>{
     let storageId=c.id,existing=state.cards[storageId];
@@ -1653,6 +1653,20 @@ async function applyPokemonGoHiddenDittoV04030(cards,set,source,signal,slots){
   }catch(error){console.warn('[LuckyDex] hidden Pokemon GO Ditto unavailable; keeping normal reverse card',error);}
   return cards;
 }
+async function buildTicketPackV1214it(set,source,kind,signal=null){
+  const special=window.LuckyDexSpecialPackTickets,policy=window.LuckyDexPackPolicy,acquisition=window.LuckyDexCardAcquisition,classify=window.LuckyDexCardRarity?.classify;
+  const plan=special.drawPlan(kind,set,source,policy,acquisition,classify,Math.random);
+  if(!plan.length)throw new Error('This set has no verified Rare-or-higher ticket pool');
+  const cards=[];
+  for(const brief of plan){
+    if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
+    let card=await getCardDetail(brief,signal);if(source==='tcg'&&!card?._libraryNative)card=await enrichPhysicalCardV151(card,set,signal);
+    card={...card,_foil:''};if(source==='tcgp')card.image=deriveCardBase(card,set)||card.image;else if(card.image)card.image=normalizeCardBase(card.image);
+    cards.push(card);
+  }
+  if(!special.quality({set,source,cards},kind,policy,acquisition,classify))throw new Error('Invalid ticket pack collation');
+  return cards;
+}
 async function buildBalancedPack(set,source,luckyPack=false,signal=null,godPack=false){
   const allBriefs=set.cards||[],briefs=source==='tcg'?allBriefs.filter(card=>window.LuckyDexCardAcquisition?.boosterEligible?.(card,set)!==false):allBriefs;if(!briefs.length)throw new Error('No booster-eligible cards');if(godPack)return buildGodPackV0291(set,source,signal,briefs);const cards=[];
   const slots=window.LuckyDexPackPolicy?.slotPlan?.(set,{source,luckyPack})||[];
@@ -1682,12 +1696,12 @@ function updatePackButton(){
   const copy=document.getElementById('packPriceCopy');if(copy)copy.textContent=e.mode==='daily'?'Your first pack today is free.':e.mode==='ticket'?'A Pack Ticket will be used.':`${fmt(e.cost)} Lucky Coins`;
   const dust=document.getElementById('dustTicketExchangeBtn');if(dust)dust.disabled=state.profile.dust<100;updatePackFormatV5();
   const special=window.LuckyDexSpecialPackTickets;for(const kind of ['rare','epic']){const button=document.getElementById(kind+'PackTicketBtn');if(!button||!special)continue;const balance=special.count(state.profile,kind),eligible=special.eligible(set,source,kind,window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition);button.textContent=`USE ${special.types[kind].label.toUpperCase()} · ${balance} OWNED`;button.disabled=!balance||!eligible||!!packRun?.building;button.onclick=()=>preparePack(kind);}
-  const hint=document.getElementById('specialPackTicketHint');if(hint&&special)hint.textContent=source==='tcg'&&set&&!special.eligible(set,source,'epic',window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition)?'Special tickets are not supported by this product. Choose an eligible booster.':'Rare Ticket: Rare / Lucky Pack · Epic Ticket: God Pack. Earn them from rare ticket achievements. Ordinary packs do not consume them.';
+  const hint=document.getElementById('specialPackTicketHint');if(hint&&special)hint.textContent=source==='tcg'&&set&&!special.eligible(set,source,'epic',window.LuckyDexPackPolicy,window.LuckyDexCardAcquisition)?'Special tickets are not supported by this product. Choose an eligible booster.':'Rare Ticket: every card Rare or higher · Epic Ticket: God Pack. Earn only; ordinary packs do not consume them.';
 }
 
 function packOpeningInstructionV03514(pack=preparedPack){
   const profile=pack?window.LuckyDexPackPolicy?.resolve?.(pack.set,pack.source):null,batchCount=Math.max(1,Number(pack?.packCount)||1);
-  const kind=window.LuckyDexSpecialPackTickets?.kindFor(pack?.entitlement?.mode);if(kind)return `Swipe to use 1 ${window.LuckyDexSpecialPackTickets.types[kind].label} · ${kind==='epic'?'Guaranteed God Pack':pack.source==='tcgp'?'Guaranteed Rare Pack':'Guaranteed Lucky Pack'}`;
+  const kind=window.LuckyDexSpecialPackTickets?.kindFor(pack?.entitlement?.mode);if(kind)return `Swipe to use 1 ${window.LuckyDexSpecialPackTickets.types[kind].label} · ${kind==='epic'?'Guaranteed God Pack':'Every card Rare or higher'}`;
   if(batchCount>1)return `Swipe across the stack to open all ${batchCount} packs · ${pack?.cards?.length||0} cards`;
   return profile?.productKind==='half-deck'?`Swipe across the deck seal to open · ${pack?.cards?.length||30} cards`:`Swipe across the pack to rip it open · ${pack?.cards?.length||0} cards`;
 }
@@ -2089,7 +2103,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='is';
+window.__LUCKYDEX_PATCH='it';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

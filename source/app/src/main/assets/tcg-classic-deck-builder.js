@@ -3596,9 +3596,9 @@ function buildDeckInternal(rows,options={},attempt={}){
    }
    return fail('Celebrations needs a compatible Energy pair to fill this small card pool. Try different types or more sets.');
  }
- const specialist=(main.types||[]).find(t=>t==='Darkness'||t==='Metal');
  const zoneLabel=finalEnergy.join(' / ');
- const label=specialist?`${specialist} · Basic Zone: ${zoneLabel}`:(requested.includes('Colorless')?`Colorless / ${zoneLabel}`:zoneLabel);
+ const rosterTypes=[...new Set(cards.map(classic.cardById).filter(c=>c?.kind==='pokemon').flatMap(c=>c.types||[]))];
+ const label=`Pokémon: ${rosterTypes.join(' / ')||'—'} · Basic Zone: ${zoneLabel}`;
  const finalContext=synergy.context(cards.map(classic.cardById).filter(Boolean),finalEnergy,theme,main);
  const invalidRestricted=cards.map(classic.cardById).filter(c=>c?.kind==='trainer'&&!existing.includes(c.id)&&(synergy.metadata(c).boardRequirement||synergy.metadata(c).ownerRequirement||synergy.metadata(c).trainerTargetRequirement||synergy.metadata(c).requiredZoneTypes.length||synergy.metadata(c).requiredRecipientTraits.length||synergy.trainerResourceRequirement(c))&&synergy.trainerScore(c,finalContext)===-Infinity);
  if(invalidRestricted.length)return fail(`No coherent final Energy/recipient plan for ${[...new Set(invalidRestricted.map(c=>c.name))].join(', ')}.`);

@@ -166,6 +166,11 @@
   memoryTool:{filter:{name:'Silvally-GX'},roles:['type-support']},
   bonnie:{filter:{name:'Zygarde-GX'},roles:['attack-support']},
   'skyridge:lureBall':{filter:{stage:['Stage 1','Stage 2']},roles:['recovery']},
+  // Korrina has a legal Item-only fallback in battle, but don't auto-spend
+  // a Supporter slot on it without a real Fighting Pokémon in the deck.
+  'xy3:korrina':{filter:{kind:'pokemon',subtype:'Fighting'},roles:['search']},
+  'dp4:101:premierBall':{filter:{kind:'pokemon',stage:'Level-Up'},roles:['search','recovery']},
+  'dp7:91:premierBall':{filter:{kind:'pokemon',stage:'Level-Up'},roles:['search','recovery']},
   'dp2:114:quick':{filter:{kind:'pokemon'},roles:['search']},
   'dp2:110:dusk':{filter:{kind:'pokemon'},roles:['search']},
   'bw2:greatBall':{filter:{kind:'pokemon'},roles:['search']},

@@ -90,7 +90,7 @@ function ownedPullChoices(){
 function startPullBuild(){setEditorView('deck');autoBuild('card',{cardId:pullSession.focus,style:'competitive',types:[],sets:[...B.SET_IDS],rarityFocus:'any',basicOnly:false,theme:'any',transientPull:true});}
 function pullRetrySheet(){
  const choices=ownedPullChoices();
- showSheet('Try another pull',`<p>Choose another Pokémon from the same pack. This replaces only the current unsaved draft; saved decks and collection stay unchanged.</p><div class="tcgp-editor-options">${choices.map(id=>{const c=D.cardById(id),set=D.SETS.find(s=>s.id===c.setId);return btn('pull-retry-card',`${esc(c.name)} · ${esc(set?.name||c.setId)} #${esc(c.number)}`,`data-id="${esc(id)}"`);}).join('')||'<p>No other eligible Pokémon from this pack are still owned.</p>'}</div>`);
+ showSheet('Try another pull',`<p>Choose another Pokémon from the same pack. This replaces only the current unsaved draft; saved decks and collection stay unchanged.</p><div class="classic-pull-retry-grid">${choices.map(id=>{const c=D.cardById(id),set=D.SETS.find(s=>s.id===c.setId);return btn('pull-retry-card',`<span class="pack-pull-art">${art(c)}</span><b>${esc(c.name)}</b><small>${esc(set?.name||c.setId)} #${esc(c.number)}</small>`,`class="classic-pull-retry-card" data-id="${esc(id)}" aria-label="Build around ${esc(c.name)} #${esc(c.number)}"`);}).join('')||'<p>No other eligible Pokémon from this pack are still owned.</p>'}</div>`);
 }
 function pullMissingSheet(){
  refreshRows();const card=D.cardById(pullSession.focus),have=W.counts(ownedRows.flatMap(r=>r.quantity>0?[r.gameplayId]:[]));

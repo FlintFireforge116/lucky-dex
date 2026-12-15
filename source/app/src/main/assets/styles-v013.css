@@ -459,3 +459,9 @@ body.pack-opening .pack-overlay{display: grid !important;}
 
 /* 1214ia: optional trade suggestions, no hidden override of native hidden. */
 #tradePullSuggestions[hidden]{display:none}#tradePullSuggestions .pull-trade-row{display:grid;gap:4px;text-align:left}#tradePullSuggestions .pull-trade-row small{font-size:11px;font-weight:400;color:#b7cce0}
+
+/* 1214it: exact-print, touch-friendly card selection; no native select popup. */
+.pack-pull-card-grid,.classic-pull-retry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;max-height:440px;overflow-y:auto;padding:3px;overscroll-behavior:contain}
+.pack-pull-card-grid .pack-pull-card,.classic-pull-retry-grid .classic-pull-retry-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:6px;border:1px solid #405973;border-radius:10px;background:#1b3048;color:#e8f2ff;text-align:center;white-space:normal;overflow:hidden}
+.pack-pull-card-grid .pack-pull-card[aria-pressed="true"]{border-color:#e8cb76;box-shadow:0 0 0 2px #e8cb76;background:#283b50}
+.pack-pull-art{position:relative;display:block;width:100%;aspect-ratio:5/7;overflow:hidden;border-radius:5px;background:#0e1929}.pack-pull-art img,.classic-pull-retry-card img{width:100%;height:100%;object-fit:contain;display:block}.pack-pull-art img[hidden]{display:none}.pack-pull-new{position:absolute;top:3px;left:3px;font-size:9px;font-weight:800;background:#b82f76;color:#fff;padding:3px 5px;border-radius:9px}.pack-pull-card b,.classic-pull-retry-card b{font-size:11px;line-height:1.2;overflow-wrap:anywhere}.pack-pull-card small,.classic-pull-retry-card small{font-size:10px;color:#b7cce0;overflow-wrap:anywhere}
