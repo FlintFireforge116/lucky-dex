@@ -54,6 +54,9 @@ jobs:
       - name: Verify Pokémon Island Tunnel protection and Energy choices
         run: node --test source/tests/v08214jt-snap99-tunnel.test.cjs
 
+      - name: Verify Pokémon Island Tunnel evolution and Energy movement
+        run: node --test source/tests/v08214ju-snap99-tunnel-energy.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

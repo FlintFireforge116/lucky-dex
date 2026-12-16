@@ -1122,7 +1122,11 @@
     const tempBoard={...board,active:ss.active===slot?copy:ss.active,bench:ss.bench.map(p=>p===slot?copy:p)};
     const tempState={...ctx.state,sides:{...ctx.state.sides,[ctx.side]:tempBoard}};
     const valid=grandTreeCandidates({...ctx,state:tempState,attacker:copy},copy).filter(r=>ctx.cardById(r.cardId)?.name==='Magneton');
-    const hand=valid.filter(r=>ss.hand.includes(r));return hand.length?hand:valid.filter(r=>ss.deck.includes(r));
+    // The printed fallback depends on having NO Magneton in hand, not
+    // merely having no currently legal hand candidate. Never bypass a locked
+    // or otherwise ineligible hand copy by searching for a deck copy.
+    const hand=valid.filter(r=>ss.hand.includes(r));
+    return ss.hand.some(r=>ctx.cardById(r.cardId)?.name==='Magneton')?hand:valid.filter(r=>ss.deck.includes(r));
   }
   function snap99Obstruction(state,side,p,cb){const ss=state.sides[side];return state.format==='classic'&&ss.bench.includes(p)&&[state.turnNumber,state.turnNumber-1].includes(ss.snap99TrainerTurns?.['SNAP99-pester'])&&pokemonOn(ss).some(q=>q.cardId==='SNAP99-011'&&!abilitiesSuppressed(state,side,q,cb));}
   function snap99Exoskeleton(state,side,p,cb){return state.format==='classic'&&p?.cardId==='SNAP99-091'&&!(state.activeSide!==side&&p.snap99ClampTurn===state.turnNumber-1)&&!abilitiesSuppressed(state,side,p,cb)?40:0;}
@@ -1153,6 +1157,7 @@
   function snap99PerchReady(ctx){return (['SNAP99-pester','SNAP99-food'].some(id=>own(ctx).snap99TrainerTurns?.[id]===ctx.state.turnNumber)||own(ctx).snap99FluffruitTurn===ctx.state.turnNumber)&&grandTreeCandidates(ctx,ctx.attacker).some(r=>ctx.cardById(r.cardId)?.name==='Victreebel');}
   function snap99MukCandidates(ctx){return grandTreeCandidates(ctx,ctx.attacker,false,true,'hand').filter(r=>ctx.cardById(r.cardId)?.name==='Muk');}
   function snap99MetalAvailable(ctx){const ss=own(ctx);return ss.deck.some(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Metal')||neoAvailableSupplyTypes(ctx,ss,{kind:'energy',basicEnergy:true,subtype:'Metal'}).includes('Metal');}
+  function snap99MetalRecipients(ctx){return own(ctx).bench.filter(p=>effectEnergyRecipientOpen(ctx,p)&&!protectedFromEffects(p,{...ctx,isAbility:true}));}
   function snap99WhirlpoolOptions(ctx){const ss=own(ctx);return ss.discard.filter(r=>{const c=ctx.cardById(r.cardId);return c?.kind==='pokemon'&&hasType(c,'Water')||c?.basicEnergy&&c.subtype==='Water';});}
   function grandTreeCandidates(ctx,slot,second=false,ignoreTiming=false,zone="deck"){
     const ss=own(ctx),base=ctx.cardById(slot?.cardId);
@@ -28418,12 +28423,12 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
           const legal=snap99BoardMoves(ctx,mode).find(x=>JSON.stringify(x)===JSON.stringify(pick));if(!legal)break;
           const ss=ctx.state.sides[pick.who],src=pokemonOn(ss).find(p=>p.uid===pick.src),dst=pokemonOn(ss).find(p=>p.uid===pick.dst);
           if(pick.swap){if(src===ss.active||dst===ss.active){if(!switchPokemon(ss,(src===ss.active?dst:src).benchSlot,ctx.state))break;}else{const n=src.benchSlot;src.benchSlot=dst.benchSlot;dst.benchSlot=n;}}
-          else if(pick.energy){src.energy[pick.energy]--;dst.energy[pick.energy]=Number(dst.energy[pick.energy]||0)+1;}
+          else if(pick.energy){if(!moveOriginalBasicUnit(ctx,src,dst,pick.energy))break;}
           else if(pick.special){if(!movePhysicalSpecial(ctx.state,ctx.cardById,src,dst,pick.special))break;}
           else if(pick.tool){const ref=removeToolAt(src,toolsOf(src).findIndex(r=>r.uid===pick.tool));if(ref){if(!dst.tool)dst.tool=ref;else(dst.extraTools||(dst.extraTools=[])).push(ref);}}
           left--;
         }
-        const options=snap99BoardMoves(ctx,mode);if(left>0&&options.length)ctx.requestChoice?.({kind:'option',side:'self',options:[...options.map(x=>x.label),...(mode==='zubat'?['Done']:[])],effect:{...effect,left,options},prompt:mode==='zubat'?'Carry Away — move whole Pokémon or attachments':mode==='water'?'Water Dip — move Water Energy on one side':'Petal Dance — move Grass Energy to your Bench'});break;
+        const options=snap99BoardMoves(ctx,mode);if(left>0&&options.length)ctx.requestChoice?.({kind:'option',side:'self',options:[...options.map(x=>x.label),...(mode==='zubat'?['Done']:[])],effect:{...effect,left,options},prompt:mode==='zubat'?'Carry Away — move whole Pokémon or attachments':mode==='water'?'Water Dip — move Water Energy on one side':mode==='circus'?'Circus Ride — move Energy between Pikachu and a Benched Electrode':'Petal Dance — move Grass Energy to your Bench'});break;
       }
       case 'snap99FloralDance':applyEffect({type:'heal',target:'selfAll',amount:30,filter:{subtype:'Grass'}},ctx);break;
       case 'snap99Perch':{
@@ -28612,8 +28617,18 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         ctx.requestChoice?.({kind:ss.hand.includes(candidates[0])?'handCard':'deckCard',side:'self',allowedUids:candidates.map(r=>r.uid),effect});break;
       }
       case 'snap99MetalPull':{
-        const ss=own(ctx),pool=ss.bench.filter(p=>!p.gymEnergyLock&&!primevalLocked(ctx,p));if(!pool.length||!snap99MetalAvailable(ctx))break;
-        if(ctx.resolvingChoice){const p=selected(ctx,ss);if(!pool.includes(p))break;const i=ss.deck.findIndex(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Metal');if(i>=0)ss.deck.splice(i,1);else if(!neoSupplyTake({...ctx,basicEnergyDeckSearch:true},ss,'Metal',1))break;p.energy.Metal=Number(p.energy.Metal||0)+1;ctx.shuffle?.(ctx.state,ss.deck);ctx.onEnergyAttached?.(p,'Metal',1,{fromDeck:true});break;}
+        const ss=own(ctx),pool=snap99MetalRecipients(ctx);if(!pool.length||!snap99MetalAvailable(ctx))break;
+        if(ctx.resolvingChoice){
+          const p=selected(ctx,ss);if(!pool.includes(p))break;
+          const i=ss.deck.findIndex(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Metal');
+          // Physical deck cards take priority. Preserve the Classic hybrid
+          // Energy Zone coin rule when no physical Basic Metal is present.
+          let count=0;if(i>=0){ss.deck.splice(i,1);count=1;}else count=neoSupplyTake({...ctx,basicEnergyDeckSearch:true},ss,'Metal',1);
+          if(count)p.energy.Metal=Number(p.energy.Metal||0)+count;
+          // A failed Zone coin is still a spent search attempt.
+          ctx.shuffle?.(ctx.state,ss.deck);
+          if(count)ctx.onEnergyAttached?.(p,'Metal',count,{fromDeck:true});break;
+        }
         ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:false,allowedUids:pool.map(p=>p.uid),effect});break;
       }
       case 'snap99Whirlpool':{
@@ -33182,7 +33197,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='snap99Territory')return ctx.attacker?.cardId==='SNAP99-126'&&!abilitiesSuppressed(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?[{effectSelection:'opponent',choiceLabel:'Attack opposing Active'},...own(ctx).bench.map(p=>({effectSelection:p.uid,choiceLabel:'Attack allied '+ctx.cardById(p.cardId)?.name}))]:[{}];
     if(effect?.type==='snap99Generator'||effect?.type==='snap99Hatch')return [{}];
     if(effect?.type==='snap99MagneticEvolution')return snap99MagnetonCandidates(ctx).length&&pokemonOn(own(ctx)).filter(p=>p!==ctx.attacker&&ctx.cardById(p.cardId)?.name==='Magnemite').length>=2?[{}]:[];
-    if(effect?.type==='snap99MetalPull')return snap99MetalAvailable(ctx)&&own(ctx).bench.some(p=>!p.gymEnergyLock&&!primevalLocked(ctx,p))?[{}]:[];
+    if(effect?.type==='snap99MetalPull')return snap99MetalAvailable(ctx)&&snap99MetalRecipients(ctx).length?[{}]:[];
     if(effect?.type==='snap99Whirlpool')return own(ctx).snap99StadiumUsed?.['SNAP99-whirlpool']!==ctx.state.turnNumber&&(snap99WhirlpoolOptions(ctx).length||Number(own(ctx).energyDiscard?.Water||0)>0)?[{}]:[];
     if(effect?.type==='snap99Lab')return own(ctx).snap99StadiumUsed?.['SNAP99-lab']!==ctx.state.turnNumber&&own(ctx).hand.length<Number(own(ctx).handLimit??Infinity)&&own(ctx).deck.some(r=>ctx.cardById(r.cardId)?.kind==='pokemon')?[{}]:[];
     if(['snap99JumpOut','snap99VictoryDance','snap99Submerge'].includes(effect?.type))return [{}];
