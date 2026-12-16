@@ -1188,7 +1188,8 @@ const DESIGN=[
             {
               "type": "discardEnergyCard",
               "target": "self",
-              "amount": 2
+              "amount": 2,
+              "chooseEachEnergy": true
             }
           ]
         }
@@ -3942,8 +3943,8 @@ const DESIGN=[
     "subtype": "Metal",
     "hp": 60,
     "retreat": 1,
-    "weakness": "Fire",
-    "weaknessValue": "×2",
+    "weakness": null,
+    "weaknessValue": null,
     "resistance": "Grass",
     "resistanceValue": "−30",
     "attacks": [
@@ -3961,7 +3962,7 @@ const DESIGN=[
     "abilities": [
       {
         "name": "Sonic Barrier",
-        "text": "Prevent all effects of attacks, Abilities and Trainer cards done to this Pokémon, except damage.",
+        "text": "Prevent all effects of attacks, Pokémon Powers, Abilities, and Trainer cards done to this Pokémon, except damage.",
         "type": "passive",
         "effect": {
           "type": "noop"

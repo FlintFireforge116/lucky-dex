@@ -1242,6 +1242,7 @@
   function snap99FrozenSources(ctx){const p=ctx.attacker;if(!p)return [];return [p,...(p.cardId==='SNAP99-delta-6'&&!abilitiesSuppressed(ctx.state,ctx.side,p,ctx.cardById)?own(ctx).bench.filter(q=>ctx.cardById(q.cardId)?.name==='Articuno'):[])];}
   function snap99FrozenPayments(ctx){return snap99FrozenSources(ctx).flatMap(p=>[...Object.entries(p.energy||{}).filter(([t,n])=>!t.startsWith('__')&&Number(n)>0).map(([type])=>({source:p.uid,type,label:ctx.cardById(p.cardId)?.name+' — '+type+' Energy'})),...(p.specialEnergy||[]).map(r=>({source:p.uid,uid:r.uid,label:ctx.cardById(p.cardId)?.name+' — '+ctx.cardById(r.cardId)?.name}))]);}
   function snap99SonicBarrier(state,side,slot,cb){return state?.format==='classic'&&slot?.cardId==='SNAP99-mystery-magnemite'&&!abilitiesSuppressed(state,side,slot,cb);}
+  function snap99EtherealForm(state,side,slot,cb){return state?.format==='classic'&&slot?.cardId==='SNAP99-shadow-haunter'&&!abilitiesSuppressed(state,side,slot,cb);}
   function snap99FallenLogs(state,side,slot,cb){return state?.format==='classic'&&state.sides[side]?.active===slot&&activeStadium(state,slot,cb)?.cardId==='SNAP99-fallen-logs';}
   function me5HideGuard(state,side,slot,cb){return state?.format==='classic'&&['me5-5','me5-6','me5-33','me5-34'].includes(slot?.cardId)&&!abilitiesSuppressed(state,side,slot,cb);}
   function protectedFromEffects(slot,ctx,damageOnly=false){
@@ -1251,7 +1252,11 @@
     if(!damageOnly&&!ctx.snap99DamageOnly&&(ctx.isAttack||ctx.isAbility)&&pokemonOn(other(ctx)).includes(slot)&&me5HideGuard(ctx.state,ctx.foeSide,slot,ctx.cardById))return true;
     if(!damageOnly&&!ctx.snap99DamageOnly&&slot&&(ctx.isAttack||ctx.isAbility||ctx.isTrainer||ctx.trainerRef||ctx.isStadium)){
       const opposing=pokemonOn(other(ctx)).includes(slot),owner=opposing?ctx.foeSide:ctx.side;
-      if(snap99SonicBarrier(ctx.state,owner,slot,ctx.cardById)&&slot!==ctx.attacker)return true;
+      // The printed barriers protect either player's Pokémon, including from
+      // their own Trainer cards. Trainer/Ability contexts may use the Active
+      // Pokémon as their anchor; that does not make the card its own effect.
+      if(snap99SonicBarrier(ctx.state,owner,slot,ctx.cardById))return true;
+      if((ctx.isAttack||ctx.isTrainer||ctx.trainerRef||ctx.isStadium)&&snap99EtherealForm(ctx.state,owner,slot,ctx.cardById))return true;
       if(ctx.isAttack&&opposing&&snap99FallenLogs(ctx.state,owner,slot,ctx.cardById))return true;
     }
     if(ctx.isStadium&&newMoonProtects(ctx.state,slot,ctx.cardById))return true;
@@ -35445,7 +35450,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     if(attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&me5HideGuard(state,side,slot,cardById))return true;
     if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&matchesFilter(cardById(slot.cardId),{stage:'Basic',nameContains:"Team Rocket's "})&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv10-51'&&!abilitiesSuppressed(state,side,p,cardById)))return true;
     if(state?.format==='classic'&&slot?.cardId==='sv10-48'&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&!abilitiesSuppressed(state,side,slot,cardById))return true;
-    if(attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&(snap99SonicBarrier(state,side,slot,cardById)||snap99FallenLogs(state,side,slot,cardById)))return true;
+    if(attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&(snap99SonicBarrier(state,side,slot,cardById)||snap99EtherealForm(state,side,slot,cardById)||snap99FallenLogs(state,side,slot,cardById)))return true;
     if(state?.format==='classic'&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&['sv6-20','sv6-171'].includes(slot?.cardId)&&state.sides[side]?.bench?.includes(slot)&&!abilitiesSuppressed(state,side,slot,cardById))return true;
     if(state?.format==='classic'&&slot&&attacker&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&activeSpecialEnergy(state,slot,cardById).some(r=>r.cardId==='sv5-161'))return true;
     if(state?.format==='classic'&&attacker&&state.sides[side]?.bench?.includes(slot)&&pokemonOn(state.sides[side==='player'?'opponent':'player']).includes(attacker)&&pokemonOn(state.sides[side]).some(p=>p.cardId==='sv5-24'&&!abilitiesSuppressed(state,side,p,cardById)))return true;
