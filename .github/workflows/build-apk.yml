@@ -69,6 +69,9 @@ jobs:
       - name: Verify Pokémon Island Volcano search and recovery
         run: node --test source/tests/v08214jy-snap99-volcano-search.test.cjs
 
+      - name: Verify Pokémon Island River movement and fishing
+        run: node --test source/tests/v08214jz-snap99-river-movement.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

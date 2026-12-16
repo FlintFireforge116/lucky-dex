@@ -1140,7 +1140,8 @@
     const moves=[],cb=ctx.cardById,name=p=>cb(p.cardId)?.name||p.cardId;
     for(const who of ['grass','circus'].includes(mode)?[ctx.side]:[ctx.side,ctx.foeSide]){
       const ss=ctx.state.sides[who],board=pokemonOn(ss),foe=who!==ctx.side;
-      const valid=p=>!foe||(!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,who,p,ctx.attacker,cb));
+      const typed=mode==='water'||mode==='grass';
+      const valid=p=>(!foe&&!typed)||(!protectedFromEffects(p,ctx)&&(!foe||!attackEffectsPrevented(ctx.state,who,p,ctx.attacker,cb)));
       for(const src of board)for(const dst of board){if(src===dst||!valid(src)||!valid(dst))continue;
         if(mode==='zubat'&&board.indexOf(src)<board.indexOf(dst)&&(![src,dst].includes(ss.active)||!snap99SwitchBlocked(ss,ctx.state)&&snap99CanEnterActive(ctx.state,ss,src===ss.active?dst:src)))moves.push({who,src:src.uid,dst:dst.uid,swap:true,label:who+': swap '+name(src)+' / '+name(dst)});
         if(mode==='grass'&&(src!==ctx.attacker||!ss.bench.includes(dst)))continue;
@@ -1148,7 +1149,10 @@
         if(dst.gymEnergyLock||primevalLocked(ctx,dst))continue;
         const type=mode==='water'?'Water':mode==='grass'?'Grass':null;
         const add=(x,label)=>moves.push({who,src:src.uid,dst:dst.uid,...x,label:who+': '+name(src)+' → '+name(dst)+' — '+label});
-        for(const [t,n] of Object.entries(src.energy||{}))if(n>0&&(!type||type===t))add({energy:t},t+' Energy');
+        if(type){
+          const units=liveTypedBasicUnits(ctx.state,src,cb,type);
+          for(const original of new Set(units.map(u=>u.originalType)))add({energy:original,liveType:type},original+' Energy'+(original!==type?' (currently '+type+')':''));
+        }else for(const [t,n] of Object.entries(src.energy||{}))if(n>0)add({energy:t},t+' Energy');
         for(const ref of src.specialEnergy||[])if(!type||attachedSpecialProvidesType(ref,type,src,cb,ctx.state))add({special:ref.uid},(cb(ref.cardId)?.name||ref.cardId)+(movedSpecialRecipientEligible(ctx.state,ref,dst,cb)?'':' (discarded on move)'));
         if(mode==='zubat'&&toolsOf(dst).length<toolCapacity(ctx.state,who,dst,cb))for(const ref of toolsOf(src))if(ctx.canMoveTool?.(ref,dst)!==false)add({tool:ref.uid},cb(ref.cardId)?.name||ref.cardId);
       }
@@ -28437,12 +28441,12 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99MoveBoard':{
         const mode=effect.moveMode;let left=effect.left;
-        if(left==null){if(mode==='zubat'){const n=pokemonOn(own(ctx)).filter(p=>ctx.cardById(p.cardId)?.name==='Zubat').length,results=Array.from({length:n},()=>coin(ctx));left=results.filter(Boolean).length;log({type:'coin',reason:'Carry Away',coins:n,heads:left,results});}else left=mode==='grass'?Number(ctx.attacker?.energy?.Grass||0)+(ctx.attacker?.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Grass',ctx.attacker,ctx.cardById,ctx.state)).length:1;}
+        if(left==null){if(mode==='zubat'){const n=pokemonOn(own(ctx)).filter(p=>ctx.cardById(p.cardId)?.name==='Zubat').length,results=Array.from({length:n},()=>coin(ctx));left=results.filter(Boolean).length;log({type:'coin',reason:'Carry Away',coins:n,heads:left,results});}else left=mode==='grass'?liveTypedBasicUnits(ctx.state,ctx.attacker,ctx.cardById,'Grass').length+(ctx.attacker?.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Grass',ctx.attacker,ctx.cardById,ctx.state)).length:1;}
         if(ctx.resolvingChoice){if(ctx.action.choiceSkip)break;const pick=effect.options?.[Number(ctx.action.choiceOption)];if(!pick)break;
           const legal=snap99BoardMoves(ctx,mode).find(x=>JSON.stringify(x)===JSON.stringify(pick));if(!legal)break;
           const ss=ctx.state.sides[pick.who],src=pokemonOn(ss).find(p=>p.uid===pick.src),dst=pokemonOn(ss).find(p=>p.uid===pick.dst);
           if(pick.swap){if(src===ss.active||dst===ss.active){if(!switchPokemon(ss,(src===ss.active?dst:src).benchSlot,ctx.state))break;}else{const n=src.benchSlot;src.benchSlot=dst.benchSlot;dst.benchSlot=n;}}
-          else if(pick.energy){if(!moveOriginalBasicUnit(ctx,src,dst,pick.energy))break;}
+          else if(pick.energy){const moved=pick.liveType?neoConsumeBasicUnit(ctx.state,src,liveTypedBasicUnits(ctx.state,src,ctx.cardById,pick.liveType).find(u=>u.originalType===pick.energy),dst):moveOriginalBasicUnit(ctx,src,dst,pick.energy);if(!moved)break;}
           else if(pick.special){if(!movePhysicalSpecial(ctx.state,ctx.cardById,src,dst,pick.special))break;}
           else if(pick.tool){const ref=removeToolAt(src,toolsOf(src).findIndex(r=>r.uid===pick.tool));if(ref){if(!dst.tool)dst.tool=ref;else(dst.extraTools||(dst.extraTools=[])).push(ref);}}
           left--;
@@ -28492,8 +28496,8 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       case 'snap99TailFishing':{
         const ss=own(ctx),p=ctx.attacker,fish=ss.deck.filter(r=>ctx.cardById(r.cardId)?.name==='Shellder'),evos=grandTreeCandidates(ctx,p,false,true).filter(r=>ctx.cardById(r.cardId)?.name==='Slowbro');
         if(!fish.length||!evos.length){ctx.shuffle?.(ctx.state,ss.deck);break;}
-        if(ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];if(effect.fishUid){const f=fish.find(r=>r.uid===effect.fishUid);if(f&&evos.includes(ref)&&snap99EvolveChosen(ctx,p,ref,'deck'))ss.discard.push(...ss.deck.splice(ss.deck.indexOf(f),1));ctx.shuffle?.(ctx.state,ss.deck);break;}
-          if(!fish.includes(ref))break;ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:evos.map(r=>r.uid),effect:{...effect,fishUid:ref.uid}});break;}
+        if(ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];if(effect.fishUid){const f=fish.find(r=>r.uid===effect.fishUid);if(f&&evos.includes(ref)){ss.discard.push(...ss.deck.splice(ss.deck.indexOf(f),1));if(!snap99EvolveChosen(ctx,p,ref,'deck'))throw Error('Tail Fishing evolution disappeared after validation');}ctx.shuffle?.(ctx.state,ss.deck);break;}
+          if(!fish.includes(ref)){ctx.shuffle?.(ctx.state,ss.deck);break;}ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:evos.map(r=>r.uid),effect:{...effect,fishUid:ref.uid}});break;}
         ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:fish.map(r=>r.uid),effect});break;
       }
       case 'snap99Splash':{
