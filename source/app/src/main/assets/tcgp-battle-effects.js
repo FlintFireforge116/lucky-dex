@@ -28410,10 +28410,10 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99DiveBomb':{
         const ss=own(ctx),options=snap99FrozenPayments(ctx);
-        if(ctx.resolvingChoice){if(ctx.action.choiceSkip)return;const pick=effect.options?.[Number(ctx.action.choiceOption)];if(!pick||!options.some(x=>x.source===pick.source&&x.uid===pick.uid&&x.type===pick.type))break;
+        if(ctx.resolvingChoice){if(ctx.action?.choiceSkip)return;const i=ctx.action?.choiceOption,pick=Number.isInteger(i)?effect.options?.[i]:null;if(!pick||!options.some(x=>x.source===pick.source&&x.uid===pick.uid&&x.type===pick.type))break;
           const p=snap99FrozenSources(ctx).find(x=>x.uid===pick.source);if(!p)break;
           if(pick.uid){const i=p.specialEnergy.findIndex(r=>r.uid===pick.uid),ref=p.specialEnergy.splice(i,1)[0];if(!snap99DiscardAttachedSpecial(ctx.state,ss,p,ref,ctx.cardById))ss.discard.push(ref);}
-          else{p.energy[pick.type]--;snap99DiscardAttachedBasic(ctx.state,ss,p,pick.type,1,ctx.cardById);}
+          else{if(!consumeOriginalBasicUnit(ctx,p,pick.type))break;snap99DiscardAttachedBasic(ctx.state,ss,p,pick.type,1,ctx.cardById);}
           applyEffect({type:'status',target:'opponentActive',status:'paralysis'},ctx);break;
         }
         if(options.length)ctx.requestChoice?.({kind:'option',side:'self',options:options.map(x=>x.label),optional:true,effect:{...effect,options},prompt:'Dive Bomb — discard an Energy to Paralyze'});break;
@@ -28421,13 +28421,15 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       case 'snap99JetBlast':{
         let left=effect.left;const foe=other(ctx);
         if(left==null){const count=snap99FrozenSources(ctx).reduce((n,p)=>n+totalEnergy(p.energy)+(p.specialEnergy||[]).length,0),results=Array.from({length:count},()=>coin(ctx));left=results.filter(Boolean).length;log({type:'coin',reason:'Jet Blast',coins:count,heads:left,results});}
-        if(ctx.resolvingChoice){const target=pokemonOn(foe).find(p=>p.uid===effect.uids?.[Number(ctx.action.choiceOption)]);if(!target)break;
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceOption,target=!ctx.action?.choiceSkip&&Number.isInteger(i)?pokemonOn(foe).find(p=>p.uid===effect.uids?.[i]):null;
+          if(target){
           // Each heads is one damage allocation. Use the shared damage resolver for Active and Bench separately.
           const active=target===foe.active;let amount=active?attackDamageWithState(ctx.state,ctx.side,ctx.attacker,ctx.foeSide,target,20,ctx.cardById):20;
           if(attackIsPrevented(ctx.state,ctx.foeSide,target,ctx.attacker,ctx.cardById))amount=0;
           if(active){amount=det1EvasionDamage(ctx.state,ctx.foeSide,target,amount,ctx.cardById,ctx.random);amount=snap99BubbleDamage(ctx.state,ctx.foeSide,target,ctx.attacker,amount,ctx.cardById);target.damage=Number(target.damage||0)+amount;snap99EvaluationEffect(ctx,target,'damage',amount);log({type:'jetBlastDamage',targetUid:target.uid,amount});}
           else applyEffect({type:'benchDamage',side:'opponent',amount}, {...ctx,action:{...ctx.action,choiceTarget:'bench',choiceBenchIndex:target.benchSlot}});
           left--;
+          }
         }
         const pool=pokemonOn(foe);if(left>0&&pool.length)ctx.requestChoice?.({kind:'option',side:'self',options:pool.map(p=>ctx.cardById(p.cardId)?.name+(p===foe.active?' (Active)':' (Bench '+(Number(p.benchSlot)+1)+')')),effect:{...effect,left,uids:pool.map(p=>p.uid)},prompt:'Jet Blast — choose a Pokémon ('+left+' hits remaining)'});break;
       }

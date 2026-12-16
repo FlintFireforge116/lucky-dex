@@ -1,0 +1,3 @@
+# 1214ki — Pokémon Island Cave Pikachu δ
+
+Requires 1214kh. Correct the previous test filename first (kg-snap99-cave-ditto → kh-snap99-cave-ditto); the workflow already expects kh. Dive Bomb validates an integer selection and uses the shared physical Basic Energy removal helper before applying Paralysis. Jet Blast reoffers an invalid or stale target without consuming a hit. Existing Frozen Friend attack cost sharing and physical-card coin count remain unchanged; tests cover those payment choices, coin count and Balloon Drop metadata. No artwork, numbering, release activation or save migrations. Full engine execution and damage-modifier cross-set audit remain pending.

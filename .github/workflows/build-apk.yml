@@ -96,6 +96,9 @@ jobs:
       - name: Verify Pokémon Island Cave Ditto transformation
         run: node --test source/tests/v08214kh-snap99-cave-ditto.test.cjs
 
+      - name: Verify Pokémon Island Cave Pikachu
+        run: node --test source/tests/v08214ki-snap99-cave-pikachu.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
