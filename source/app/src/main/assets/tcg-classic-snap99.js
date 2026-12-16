@@ -4873,6 +4873,59 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false
+  },
+  {
+    "id": "SNAP99-radiant-mew",
+    "artKey": "radiant-mew",
+    "name": "? Radiant Mew ?",
+    "species": "Mew",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "course": "Rainbow Cloud",
+    "category": "mystery",
+    "number": "109",
+    "printedNumber": "78",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Teleport",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      },
+      {
+        "name": "Psychic Scatter",
+        "cost": "PP",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 5 damage counters on your opponent’s Pokémon in any way you like.",
+        "effect": {
+          "type": "snap99LightningFast",
+          "remaining": 5
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "battleReady": true
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});

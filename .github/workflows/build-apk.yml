@@ -114,6 +114,9 @@ jobs:
       - name: Verify Pokémon Island Valley Dragonite final rules
         run: node --test source/tests/v08214kn-snap99-valley-dragonite.test.cjs source/tests/snap99-stage18.test.cjs
 
+      - name: Verify Pokémon Island Rainbow Cloud Radiant Mew
+        run: node --test source/tests/v08214ko-snap99-radiant-mew.test.cjs source/tests/snap99-stage13.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
