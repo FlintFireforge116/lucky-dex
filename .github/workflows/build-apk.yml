@@ -60,6 +60,9 @@ jobs:
       - name: Verify Pokémon Island Tunnel triggers and Stadium search
         run: node --test source/tests/v08214jv-snap99-tunnel-triggers.test.cjs
 
+      - name: Verify Pokémon Island Volcano evolution and territory
+        run: node --test source/tests/v08214jw-snap99-volcano-evolution.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

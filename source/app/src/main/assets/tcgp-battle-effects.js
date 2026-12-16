@@ -1133,6 +1133,7 @@
   function snap99Mystery(p,cb){const c=cb(p?.cardId);return c?.mysteryPokemon===true||c?.category==='mystery';}
   function snap99Underground(state,side,p,cb){return state?.format==='classic'&&p&&upgradeAbilities(p,cb,state).some(a=>a.name==='Subterranean Hole')&&!abilitiesSuppressed(state,side,p,cb);}
   function snap99UndergroundTargets(ctx){return [ctx.side,ctx.foeSide].flatMap(w=>pokemonOn(ctx.state.sides[w]).filter(p=>p!==ctx.attacker&&snap99Underground(ctx.state,w,p,ctx.cardById)).map(p=>({who:w,uid:p.uid})));}
+  function snap99TerritoryTargets(ctx){return own(ctx).bench.filter(p=>['Charmander','Magmar'].includes(ctx.cardById(p.cardId)?.name)&&!protectedFromEffects(p,ctx));}
   function snap99NamedStadium(ctx,id){return activeStadium(ctx.state,ctx.attacker,ctx.cardById)?.cardId===id||ctx.state.snap99SecondStadium?.cardId===id;}
   function snap99EvolveChosen(ctx,p,ref,zone){const ss=own(ctx),i=ss[zone].indexOf(ref);if(i<0)return false;ss[zone].splice(i,1);p.stack.push(ref.cardId);p.cardId=ref.cardId;clearTemporaryEffects(ctx.state,p,true);p.evolvedOnTurn=ctx.state.turnNumber;p.playedOnSideTurn=ss.turnCount;ctx.onEvolved?.(p,{fromHand:zone==='hand'});return true;}
   function snap99BoardMoves(ctx,mode){
@@ -28358,7 +28359,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99ScaryFace':break; // Damage and switch resolved before matchup.
       case 'snap99Territory':{
-        const ss=own(ctx),p=ss.bench.find(q=>q.uid===effect.targetUid);if(!p)break;
+        const ss=own(ctx),p=snap99TerritoryTargets(ctx).find(q=>q.uid===effect.targetUid);if(!p)break;
         const name=ctx.cardById(p.cardId)?.name;
         if(name==='Charmander'){
           const valid=grandTreeCandidates(ctx,p).filter(r=>ctx.cardById(r.cardId)?.name==='Charmeleon');
@@ -28367,7 +28368,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         }
         const targetCtx={...ctx,action:{...ctx.action,choiceTarget:'bench',choiceBenchIndex:p.benchSlot}};
         if(name==='Magmar')applyEffect({type:'knockOut',target:'selfBench'},targetCtx);
-        else applyEffect({type:'benchDamage',side:'self',amount:90},targetCtx);break;
+        break;
       }
       case 'snap99Discovery':{
         const ss=own(ctx),valid=snap99DiscoveryOptions(ctx);
@@ -28654,7 +28655,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       case 'snap99ExtremeHeat':{
         const ss=own(ctx),slot=ctx.attacker,candidates=grandTreeCandidates(ctx,slot);
         if(ctx.resolvingChoice){const i=ctx.action?.choiceDeckIndex,ref=ss.deck[i];if(!candidates.includes(ref))break;ss.deck.splice(i,1);slot.stack.push(ref.cardId);slot.cardId=ref.cardId;clearTemporaryEffects(ctx.state,slot,true);slot.evolvedOnTurn=ctx.state.turnNumber;slot.playedOnSideTurn=ss.turnCount;ctx.shuffle?.(ctx.state,ss.deck);ctx.onEvolved?.(slot);break;}
-        if(candidates.length)ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'pokemon',stage:'Stage 1',evolvesFrom:ctx.cardById(slot.cardId).name,battleEnabled:true},optional:false,effect});break;
+        if(candidates.length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates.map(r=>r.uid),optional:false,effect});break;
       }
       case 'snap99JoyfulEgg':{
         const p=ctx.attacker;if(!p)break;const count=()=>totalEnergy(p.energy)+(p.specialEnergy||[]).length,before=count();
@@ -28675,10 +28676,10 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99JumpIn':{
         const slot=ctx.attacker,ss=own(ctx);if(!slot)break;
-        if(['neoDestinyEvolutionLockUntil','pl2NoEvolveUntil','xy4NoEvolveUntil','swsh8NoEvolveUntil'].some(k=>Number(slot[k]||0)>=ctx.state.turnNumber))break;
-        const base=ctx.cardById(slot.cardId),valid=r=>{const c=ctx.cardById(r?.cardId);return c?.kind==='pokemon'&&c.battleEnabled&&c.evolvesFrom===base?.name&&ctx.canPutInPlay?.(ss,r)!==false;};
+        // An attack-driven evolution bypasses ordinary timing, not explicit evolution locks.
+        const candidates=grandTreeCandidates(ctx,slot,true,true),valid=r=>candidates.includes(r);
         if(ctx.resolvingChoice){const i=Number(ctx.action.choiceDeckIndex),ref=ss.deck[i];if(!valid(ref))break;ss.deck.splice(i,1);slot.stack.push(ref.cardId);slot.cardId=ref.cardId;slot.evolvedOnTurn=ctx.state.turnNumber;slot.playedOnSideTurn=ss.turnCount;clearTemporaryEffects(ctx.state,slot,true);neoDiscardedEnergyToDeck(ctx,ss,'Fire',ss.discard.length+Number(ss.energyDiscard?.Fire||0));ctx.shuffle?.(ctx.state,ss.deck);ctx.onEvolved?.(slot);break;}
-        if(ss.deck.some(valid))ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{kind:'pokemon',evolvesFrom:base.name},optional:false,effect});else ctx.shuffle?.(ctx.state,ss.deck);break;
+        if(candidates.length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates.map(r=>r.uid),optional:false,effect});else ctx.shuffle?.(ctx.state,ss.deck);break;
       }
       case 'snap99PesterBall':{
         applyEffect({type:'discardEnergyCard',target:'opponentActive',amount:1},ctx);
@@ -29668,7 +29669,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         damage=0;if(p&&foe.active&&!protectedFromEffects(p,ctx)&&!protectedFromEffects(foe.active,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,foe.active,ctx.attacker,ctx.cardById)&&switchPokemon(foe,p.benchSlot,ctx.state)){damageTarget=foe.active;ctx.defender=foe.active;damage=20;}return;
       }
       if(e.type==='snap99Territory'){
-        const target=own(ctx).bench.find(p=>p.uid===ctx.action?.effectSelection);
+        const target=snap99TerritoryTargets(ctx).find(p=>p.uid===ctx.action?.effectSelection);
         if(target&&ctx.attacker?.cardId==='SNAP99-126'&&!abilitiesSuppressed(ctx.state,ctx.side,ctx.attacker,ctx.cardById)){damage=0;pending.push({...e,targetUid:target.uid});}
         pending.push({type:'discardEnergyCard',target:'self',amount:'all'});return;
       }
@@ -33200,7 +33201,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='snap99ZipOut')return ctx.attacker===own(ctx).active&&own(ctx).bench.length&&!scoopUpBlocked(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?[{}]:[];
     if(effect?.type==='snap99ScaryFace')return [{effectSelection:'skip',choiceLabel:'Do not switch'},...other(ctx).bench.filter(p=>snap99CanEnterActive(ctx.state,other(ctx),p)).map(p=>({effectSelection:p.uid,choiceLabel:'Switch in '+ctx.cardById(p.cardId)?.name}))];
     if(effect?.type==='snap99ShadowSlash')return [{}];
-    if(effect?.type==='snap99Territory')return ctx.attacker?.cardId==='SNAP99-126'&&!abilitiesSuppressed(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?[{effectSelection:'opponent',choiceLabel:'Attack opposing Active'},...own(ctx).bench.map(p=>({effectSelection:p.uid,choiceLabel:'Attack allied '+ctx.cardById(p.cardId)?.name}))]:[{}];
+    if(effect?.type==='snap99Territory')return ctx.attacker?.cardId==='SNAP99-126'&&!abilitiesSuppressed(ctx.state,ctx.side,ctx.attacker,ctx.cardById)?[{effectSelection:'opponent',choiceLabel:'Attack opposing Active'},...snap99TerritoryTargets(ctx).map(p=>({effectSelection:p.uid,choiceLabel:'Target allied '+ctx.cardById(p.cardId)?.name}))]:[{}];
     if(effect?.type==='snap99Generator'||effect?.type==='snap99Hatch')return [{}];
     if(effect?.type==='snap99MagneticEvolution')return snap99MagnetonCandidates(ctx).length&&pokemonOn(own(ctx)).filter(p=>p!==ctx.attacker&&ctx.cardById(p.cardId)?.name==='Magnemite').length>=2?[{}]:[];
     if(effect?.type==='snap99MetalPull')return snap99MetalAvailable(ctx)&&snap99MetalRecipients(ctx).length?[{}]:[];

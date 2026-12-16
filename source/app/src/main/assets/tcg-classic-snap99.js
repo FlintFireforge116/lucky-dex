@@ -1680,7 +1680,7 @@ const DESIGN=[
         "effect": {
           "type": "noop"
         },
-        "text": "When this Pokémon uses Flamethrower, you may choose 1 of your Benched Pokémon instead of your opponent’s Active Pokémon as the target of that attack. If you choose a Charmander, instead of doing damage to it, search your deck for a Charmeleon and put it onto that Charmander to evolve it. Then, shuffle your deck. If you choose a Magmar, Knock Out that Magmar instead of doing damage to it."
+        "text": "When this Pokémon uses Flamethrower, you may choose 1 of your Benched Charmander or Magmar instead of your opponent’s Active Pokémon as the target of that attack. If you choose a Charmander, instead of doing damage to it, search your deck for a Charmeleon and put it onto that Charmander to evolve it. Then, shuffle your deck. If you choose a Magmar, Knock Out that Magmar instead of doing damage to it."
       }
     ],
     "points": 1,
