@@ -111,6 +111,9 @@ jobs:
       - name: Verify Pokémon Island Valley Upstream Leap
         run: node --test source/tests/v08214km-snap99-valley-upstream.test.cjs
 
+      - name: Verify Pokémon Island Valley Dragonite final rules
+        run: node --test source/tests/v08214kn-snap99-valley-dragonite.test.cjs source/tests/snap99-stage18.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

@@ -274,7 +274,7 @@
     ensureOpeningBasic(state,s);
   }
 
-  function snap99OpeningOptions(state,side){const s=state.sides[side],refs=s.hand.filter(r=>isOpeningActive(r,state,side));const other=refs.filter(r=>state.format!=='classic'||r.cardId!=='SNAP99-149');return other.length?other:refs;}
+  function snap99OpeningOptions(state,side){const s=state.sides[side],refs=s.hand.filter(r=>isOpeningActive(r,state,side));return refs;}
   function snap99PromotionOptions(state,board){const valid=board.bench.filter(p=>p&&effects.snap99CanEnterActive(state,board,p));return valid.length?valid:board.bench.filter(Boolean);}
   function autoSetup(state, side){
     const s = state.sides[side];
@@ -1240,6 +1240,8 @@
     // symbol array. Array.toString() inserts commas (e.g. [R,R,C] -> R,R,C),
     // which appear as phantom Energy icons and make legal moves unpayable.
     cost=Array.isArray(cost)?cost.join(''):String(cost);
+    // SNAP99 final Whirlpool Dweller: physical Stadium presence, not a switch restriction.
+    if(state.format==='classic'&&slot?.cardId==='SNAP99-149'&&!effects.abilitiesSuppressed(state,side,slot,data.cardById)&&![state.stadium,state.snap99SecondStadium].some(st=>st?.cardId==='SNAP99-whirlpool'))cost+='CC';
     if(state.format==='classic'&&slot?.sm11StickyUntil===state.turnNumber)cost+='C';
     const sm11FoeSide=side==='player'?'opponent':'player',sm11Foe=state.sides[sm11FoeSide].active;
     if(state.format==='classic'&&['sv7-130','sm11-106','sm11-224','sm11-244'].includes(sm11Foe?.cardId)&&data.cardById(slot?.cardId)?.stage==='Basic'&&!effects.abilitiesSuppressed(state,sm11FoeSide,sm11Foe,data.cardById))cost+='C';
@@ -2590,7 +2592,6 @@
         if(s.active?.dp3EncoreAttack&&Number(s.active.dp3EncoreUntil)>=state.turnNumber&&attack.name!==s.active.dp3EncoreAttack)continue;
         if(state.format==='classic'&&s.active.cardId==='pl1-16'&&Number(s.active.pl1LastAttackTurn||-1)===state.turnNumber-2&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById))continue;
         if(attack.effect?.type==='snap99ShieldLaunch'&&!effects.snap99BubbleIntact(s.active))continue;
-        if(attack.effect?.type==='snap99VictoriousEmerge'&&s.active.snap99BenchEntryTurn!==state.turnNumber)continue;
         if(attack.requiresAsleep&&!conditions.sleep)continue;
         if(conditions.sleep&&!windupArm&&!attack.allowAsleep&&!(state.format==='classic'&&((s.active.cardId==='ex6-15'&&attack.name==='Toss and Turn')||(s.active.cardId==='sm2-114'&&attack.name==='Hypno Roll'))))continue;
         if(state.format==='classic'&&['ex4-3','ex4-9','cel25c-9_A'].includes(s.active.cardId)&&!effects.abilitiesSuppressed(state,side,s.active,data.cardById)){
@@ -6067,7 +6068,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
         const amount=defender.cardId==='ex1-22'?20:10;attacker.damage=Number(attacker.damage||0)+amount;
         state.log.push({type:'ex1RoughSkin',side:foeSide,cardId:defender.cardId,amount});
       }
-      if(damage>0){if(defender.cardId==='sm6-46'&&Number(defender.damage)>=maxHp(state,foeSide,defender))defender.sm6DamageKOOnTurn=state.turnNumber;defender.lastDamageSource={side,uid:attacker.uid,cardId:attacker.cardId,attack:true,turn:state.turnNumber,damage,damageKo:Number(defender.damage)>=maxHp(state,foeSide,defender),...(attack.effect?.type==='snap99VictoriousEmerge'&&defender===foe.active?{snap99Emerge:true}:{})};defender.neoDestinyLastHitAmount=damage;}
+      if(damage>0){if(defender.cardId==='sm6-46'&&Number(defender.damage)>=maxHp(state,foeSide,defender))defender.sm6DamageKOOnTurn=state.turnNumber;defender.lastDamageSource={side,uid:attacker.uid,cardId:attacker.cardId,attack:true,turn:state.turnNumber,damage,damageKo:Number(defender.damage)>=maxHp(state,foeSide,defender),...(attack.effect?.type==='snap99VictoriousEmerge'&&defender===foe.active&&[state.stadium,state.snap99SecondStadium].some(st=>st?.cardId==='SNAP99-whirlpool')?{snap99Emerge:true}:{})};defender.neoDestinyLastHitAmount=damage;}
       if(damage>0&&defender.legendaryMirrorShellUntil>=state.turnNumber&&state.format==='classic'){attacker.damage=Number(attacker.damage||0)+damage;state.log.push({type:'legendaryMirrorShell',side:foeSide,amount:damage,cardId:defender.cardId});}
       if(damage>0&&state.format==='classic'&&defender===foe.active&&['ex12-78','ex13-91'].includes(defender.cardId))attacker.damage=Number(attacker.damage||0)+10;
       if(!hoodAttacker&&damage>0&&state.format==='classic'&&defender===foe.active&&defender.cardId==='ex12-70'&&
@@ -6268,7 +6269,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(incoming&&previous&&incoming.uid!==previous.uid&&(previous.uid||previous.bench.has(incoming.uid))&&!state.log.slice(snap99LogStart).some(l=>l.type==='snap99LavaEntry'&&l.targetUid===incoming.uid))effects.snap99LavaEntry(state,state.sides[owner]);
       if(incoming&&previous&&incoming.uid!==previous.uid&&previous.bench.has(incoming.uid)&&!state.log.slice(snap99LogStart).some(l=>l.type==='snap99WaterfallEntry'&&l.targetUid===incoming.uid))effects.snap99WaterfallEntry(state,state.sides[owner]);
       if(incoming&&previous&&incoming.uid!==previous.uid&&previous.bench.has(incoming.uid))
-        {incoming.movedToActiveTurn=turnOfAction;if(incoming.cardId==='SNAP99-149'&&snap99TurnOwner===owner)incoming.snap99BenchEntryTurn=turnOfAction;if(incoming.cardId==='sm8-144'&&state.activeSide===owner&&state.turnNumber===turnOfAction&&state.phase==='battle'&&incoming.sm8PathUsed!==turnOfAction&&!effects.abilitiesSuppressed(state,owner,incoming,data.cardById)&&state.sides[owner].bench.some(p=>Object.values(p.energy||{}).some(n=>n>0)||(p.specialEnergy||[]).length)){incoming.sm8PathUsed=turnOfAction;effects.applyEffect({type:'sm7Rule',rule:'sm8PathLife'},effectContext(state,owner,{},incoming));}}
+        {incoming.movedToActiveTurn=turnOfAction;if(incoming.cardId==='sm8-144'&&state.activeSide===owner&&state.turnNumber===turnOfAction&&state.phase==='battle'&&incoming.sm8PathUsed!==turnOfAction&&!effects.abilitiesSuppressed(state,owner,incoming,data.cardById)&&state.sides[owner].bench.some(p=>Object.values(p.energy||{}).some(n=>n>0)||(p.specialEnergy||[]).length)){incoming.sm8PathUsed=turnOfAction;effects.applyEffect({type:'sm7Rule',rule:'sm8PathLife'},effectContext(state,owner,{},incoming));}}
     }
     if(state.format==='classic'&&state.turnNumber===turnOfAction){
       const owner=state.activeSide,board=state.sides[owner],outgoing=board.bench.find(p=>p.uid===before[owner].uid),incoming=board.active;

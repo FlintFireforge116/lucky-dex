@@ -3438,7 +3438,7 @@ const DESIGN=[
         "cost": "CCC",
         "damage": 140,
         "damageText": "140",
-        "text": "You can use this attack only if this Pokémon moved from your Bench to the Active Spot during this turn. If your opponent’s Active Pokémon is Knocked Out by damage from this attack, take 1 more Prize card. Discard all Energy from this Pokémon.",
+        "text": "If Whirlpool is in play and your opponent’s Active Pokémon is Knocked Out by damage from this attack, take 1 more Prize card. Discard all Energy from this Pokémon.",
         "effect": {
           "type": "snap99VictoriousEmerge"
         }
@@ -3465,7 +3465,7 @@ const DESIGN=[
     "abilities": [
       {
         "name": "Whirlpool Dweller",
-        "text": "This Pokémon can’t enter the Active Spot unless Whirlpool is in play. If you have no other Pokémon that can be put into the Active Spot when you are required to put a Pokémon there, you may put this Pokémon into the Active Spot instead.",
+        "text": "If Whirlpool isn’t in play, this Pokémon’s attacks cost [C][C] more.",
         "type": "passive",
         "effect": {
           "type": "noop"

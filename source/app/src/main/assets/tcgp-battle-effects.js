@@ -1222,7 +1222,7 @@
       }
     }
     if(state?.format!=='classic'||activeStadium(state,outgoing)?.cardId!=='swsh3-170'||state.sides[state.activeSide]!==board||!outgoing)return;outgoing.damage=Number(outgoing.damage||0)+20;state.log.push({type:'stadiumDamage',side:state.activeSide,stadium:'swsh3-170',targetUid:outgoing.uid,amount:20});}
-  function snap99CanEnterActive(state,board,p){if(state?.format!=='classic'||p?.cardId!=='SNAP99-149'||!newMoonLookup)return true;const side=state.sides.player===board?'player':'opponent';return abilitiesSuppressed(state,side,p,newMoonLookup)||activeStadium(state,p,newMoonLookup)?.cardId==='SNAP99-whirlpool';}
+  function snap99CanEnterActive(state,board,p){return true;} // Final Dragonite no longer restricts Active placement.
   function snap99SwitchBlocked(board,state){if(state?.format!=='classic'||board.active?.cardId!=='SNAP99-115'||!newMoonLookup)return false;const side=state.sides.player===board?'player':'opponent';return !abilitiesSuppressed(state,side,board.active,newMoonLookup);}
   function switchPokemon(side,benchIndex,state){if(snap99SwitchBlocked(side,state)){state.log.push({type:'snap99SwitchPrevented',side:state.sides.player===side?'player':'opponent',reason:'Parental Ignorance'});return false;}const index=side.bench.findIndex(s=>s&&Number(s.benchSlot)===Number(benchIndex));if(index<0||!side.active||!snap99CanEnterActive(state,side,side.bench[index]))return false;const incoming=side.bench[index],outgoing=side.active;outgoing.benchSlot=Number(incoming.benchSlot);incoming.benchSlot=null;incoming.movedToActiveTurn=state?.turnNumber;outgoing.xy8DragonDance=false;side.bench[index]=outgoing;side.active=incoming;clearTemporaryEffects(state,outgoing);spikemuthSwitch(state,side,outgoing);snap99WaterfallEntry(state,side);return true;}
   function neoLegendaryBody(state,side,slot,cb){return state?.format==='classic'&&slot&&state.sides[side]?.active===slot&&['neo3-17','neo3-22','neo3-27'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cb);}
@@ -29697,7 +29697,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(k==='ruleOfEvil'){damage=0;pending.push(e);return;}
         pending.push(e);return;
       }
-      if(e.type==='snap99VictoriousEmerge'){if(ctx.attacker.snap99BenchEntryTurn!==ctx.state.turnNumber){damage=0;attackDoesNothing=true;pending.length=0;return;}pending.push({type:'discardEnergyCard',target:'self',amount:'all'});return;}
+      if(e.type==='snap99VictoriousEmerge'){pending.push({type:'discardEnergyCard',target:'self',amount:'all'});return;}
       if(e.type==='snap99FrozenMajesty'){if(ctx.attacker.cardId==='SNAP99-144'&&ctx.attacker.snap99FrozenMelody&&ctx.attacker.stack?.includes('SNAP99-egg-articuno')){damage+=60;pending.push({type:'status',target:'opponentActive',status:'paralysis'});}return;}
       if(e.type==='snap99Supersonic'){damage+=30*[...pokemonOn(own(ctx)),...pokemonOn(other(ctx))].filter(p=>p!==ctx.attacker&&p.cardId==='SNAP99-mystery-magnemite').length;pending.push({type:'status',target:'opponentActive',status:'confusion'});return;}
       if(e.type==='snap99Camouflage'){damage+=30*own(ctx).bench.filter(p=>snap99Mystery(p,ctx.cardById)).length;return;}
@@ -33230,7 +33230,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='snap99Transforming')return grandTreeCandidates(ctx,ctx.attacker,false,false,'hand').length?[{}]:[];
     if(['snap99DiveBomb','snap99JetBlast','snap99Supersonic','snap99AdaptiveCamouflage'].includes(effect?.type))return [{}];
     if(effect?.type==='snap99LightningFast'||effect?.type==='snap99Transform')return [{}];
-    if(effect?.type==='snap99VictoriousEmerge')return ctx.attacker?.snap99BenchEntryTurn===ctx.state.turnNumber?[{}]:[];
+    if(effect?.type==='snap99VictoriousEmerge')return [{}];
     if(['snap99FrozenMelody','snap99FrozenMajesty','snap99TailFishing','snap99Splash','snap99Clamp','snap99Camouflage'].includes(effect?.type))return [{}];
     if(effect?.type==='snap99WhirlpoolDive')return snap99NamedStadium(ctx,'SNAP99-whirlpool')&&grandTreeCandidates(ctx,ctx.attacker,false,false,'hand').some(r=>ctx.cardById(r.cardId)?.name==='Starmie')?[{}]:[];
     if(['snap99UndergroundAttack','snap99Revolving','snap99Upstream','snap99FuriousRage','snap99Unpreventable','snap99Collateral'].includes(effect?.type))return [{}];
