@@ -1260,7 +1260,7 @@ function buildUnionDeck(rows,options,focus){
  if(!energy.length)energy.push(focus.types.find(t=>decks.ENERGY_TYPES.includes(t))||'Fighting');
  const rand=rng(options.randomSeed),style=options.style==='random'?'random':'competitive',cards=ids.slice(),counts=new Map(),names=new Map();
  for(const c of parts){counts.set(c.id,1);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+1);}
- function room(c){return Math.max(0,Math.min(30-cards.length,(owned.get(c.id)||0)-(counts.get(c.id)||0),(c.prismStar?1:4)-(names.get(classicCardName(c.name))||0),c.aceSpec?(cards.some(id=>classic.cardById(id)?.aceSpec)?0:1):30,c.radiant?(cards.some(id=>classic.cardById(id)?.radiant)?0:1):30,c.pokemonStar?(cards.some(id=>classic.cardById(id)?.pokemonStar)?0:1):30));}
+ function room(c){return Math.max(0,Math.min(30-cards.length,(owned.get(c.id)||0)-(counts.get(c.id)||0),(c.prismStar||c.setId==='SNAP99'&&c.maxDeckCopies===1?1:4)-(names.get(classicCardName(c.name))||0),c.aceSpec?(cards.some(id=>classic.cardById(id)?.aceSpec)?0:1):30,c.radiant?(cards.some(id=>classic.cardById(id)?.radiant)?0:1):30,c.pokemonStar?(cards.some(id=>classic.cardById(id)?.pokemonStar)?0:1):30));}
  function add(c,n){n=Math.min(n,room(c));for(let i=0;i<n;i++)cards.push(c.id);counts.set(c.id,(counts.get(c.id)||0)+n);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+n);return n;}
  const backupPool=pool.filter(c=>earlyBackupAttack(c,energy)&&!c.radiant&&!c.pokemonStar&&!c.prismStar&&!c.tagTeam&&!specialRequiredForUnion(c)&&[...attackTypes(c)].every(t=>energy.includes(t))&&(!requested.length||c.types.some(t=>requested.includes(t))));
  function specialRequiredForUnion(c){return synergy.metadata(c).specialEnergyPayoffs.length>0;}
@@ -2095,7 +2095,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    const starSlots=card.pokemonStar?Math.max(0,1-cards.filter(id=>classic.cardById(id)?.pokemonStar).length):arceusUnlimited?30:4;
    const radiantSlots=card.radiant?Math.max(0,1-cards.filter(id=>classic.cardById(id)?.radiant).length):4;
    const aceSlots=card.aceSpec?Math.max(0,1-cards.filter(id=>classic.cardById(id)?.aceSpec).length):4;
-   const miracleSlots=(name==='Miracle Energy'||card.prismStar)?Math.max(0,1-copiesOfName):4;
+   const miracleSlots=(name==='Miracle Energy'||card.prismStar||card.setId==='SNAP99'&&card.maxDeckCopies===1)?Math.max(0,1-copiesOfName):4;
    const rawCap=stormfrontAutoCaps[card.id]??xy10SituationalCaps[card.id];
    let allowedCopies=arceusUnlimited?30:rawCap===undefined?4:Math.min(4,Math.max(rawCap,existing.filter(id=>id===card.id).length));
    if(energyFillerPhase&&card.specialEnergy){

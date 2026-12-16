@@ -353,6 +353,7 @@
     if(!card)return false;
     if(card.id==='cel25c-15_A2')return !state.cel25cOpenPrizes&&(s.prizes.some(r=>!r.faceUp)||foe.prizes.some(r=>!r.faceUp));
     if(action.swsh4Substitution)return s.deck.length>0;
+    if(card.id==='SNAP99-camera')return slots(s).some(p=>s.deck.some(r=>data.cardById(r.cardId)?.kind==='pokemon'&&data.cardById(r.cardId)?.name===data.cardById(p.cardId)?.name));
     if(card.id==='SNAP99-oaks-getaway'){
       const p=action.target==='active'?s.active:s.bench.find(q=>Number(q.benchSlot)===Number(action.benchIndex));
       if(!p)return false;
@@ -1942,6 +1943,13 @@
           }
           return available[0];
         }
+      }
+      if(pending.effect?.type==='snap99Camera'&&pending.kind==='pokemon'){
+        const ss=state.sides[side],choices=legal.filter(a=>a.type==='effectChoice'&&!a.choiceSkip);
+        return choices.find(a=>ss.deck.some(r=>data.cardById(r.cardId)?.name===data.cardById(a.choiceCardId)?.name))||choices[0];
+      }
+      if(pending.effect?.type==='snap99Album'&&pending.kind==='discardCard'){
+        const pick=legal.find(a=>a.type==='effectChoice'&&!a.choiceSkip);if(pick)return pick;
       }
       // Selecting an actual eligible deck card is better than throwing away
       // a search effect, provided the engine has offered a legal choice.

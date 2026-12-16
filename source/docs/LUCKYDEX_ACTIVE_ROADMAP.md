@@ -1340,3 +1340,7 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 - Reconcile final Pokémon rarity and defense fields: four mystery cards no Weakness, Dratini and Dragonite Fairy ×2 (existing documented export assumption), four Resistance minus signs normalized for the shared resolver, regular Snorlax Rare. All 78 final Pokémon agree with the live registry for ten metadata fields across three registry APIs. Stable IDs, names, attack ordering and economy unchanged. See SNAP99_FINAL_1214ku.md. Next: final Trainer mechanics and limits; catalogue names/numbers/art migration remains separate. Android/CI pending.
 - Host evidence: 30/30 focused tests; source-only version guard passed.
 - Full host SNAP99 regression: 1,634/1,634 passed, no skips. All predecessor file hashes verified against the supplied archive and prior patches.
+
+### v0.69.1214kv — SNAP99 final Trainer rules
+- Reconcile Camera/Album final effects, remove ACE SPEC flags from Fighting Magmar/Evaluation, enforce four independent one-copy limits in deck validation and builder. Diamond pool independence is an explicit assumption pending confirmation. Public discard-to-deck hooks and CPU choice handling; unchanged development IDs, artwork and economy. See SNAP99_FINAL_1214kv.md.
+- Host evidence: 86/86 final focused tests, including 25 new tests; two seeded SNAP99-only Fire builds legal; version guard passed. Broad run timed out after 879 passed, no observed failures; full CI/Android validation pending.

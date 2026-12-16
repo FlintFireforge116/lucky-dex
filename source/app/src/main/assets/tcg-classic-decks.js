@@ -22,7 +22,7 @@ function classicCardName(name){return String(name||'').replace(/[’]/g,"'").rep
 // Platinum—Arceus prints marked 'as many as you like' are exempt from the normal
 // four-copy limit in every deck path, including manual edits and draft saves.
 function unlimitedArceus(card){return card?.setId==='pl4'&&(/^(?:AR[1-9])$/.test(String(card.number))||['94','95','96'].includes(String(card.number)));}
-function maxNamedCopies(card){return String(card?.name||'').startsWith('Shining ')?1:unlimitedArceus(card)?30:4;}
+function maxNamedCopies(card){if(card?.setId==='SNAP99'&&card.maxDeckCopies===1)return 1;return String(card?.name||'').startsWith('Shining ')?1:unlimitedArceus(card)?30:4;}
 
 function countCards(cards){const map=new Map();for(const id of cards||[]){const card=classic.cardById(id);const key=card?.id||String(id||'');map.set(key,(map.get(key)||0)+1);}return map;}
 // These four historical Dual Armor prints change TYPE only while their trigger

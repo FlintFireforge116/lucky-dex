@@ -10,11 +10,11 @@ const evaluation='SNAP99-evaluation',tree='SNAP99-sign-4',cosmic='SNAP99-cosmic-
 test('120 prints registered; all completed slots enabled',()=>{
  assert.equal(snap.CARDS.length,120);assert.equal(snap.CARDS.filter(c=>c.category==='main').length,63);assert.deepEqual(snap.DESIGN.filter(c=>!c.battleReady).map(c=>c.id),[]);
  for(const id of [evaluation,tree,cosmic]){const c=data.cardById(id);assert.ok(c?.battleEnabled&&c.deckEligible);assert.ok(c.text);assert.ok(effects.supportsEffect(c.effect));}
- assert.equal(data.cardById(evaluation).maxDeckCopies,1);assert.equal(data.cardById(evaluation).aceSpec,true);assert.equal(data.cardById(cosmic).text,data.cardById(tree).text);
+ assert.equal(data.cardById(evaluation).maxDeckCopies,1);assert.ok(!data.cardById(evaluation).aceSpec);assert.equal(data.cardById(cosmic).text,data.cardById(tree).text);
 });
-test('Classic deck validation accepts one Evaluation but rejects two ACE SPEC cards and excess same-name Stadium copies',()=>{
- const d=deck.slice(0,27).concat([tree,cosmic,evaluation]);assert.equal(data.validateDeck(d).ok,true,JSON.stringify(data.validateDeck(d)));assert.match(data.validateDeck([...d.slice(0,-2),evaluation,evaluation]).errors.join(' '),/one ACE SPEC/);
- const other=data.CARDS.find(c=>c.aceSpec&&c.id!==evaluation&&c.battleEnabled&&c.deckEligible);assert.ok(other);assert.match(data.validateDeck([...d.slice(0,-2),other.id,evaluation]).errors.join(' '),/one ACE SPEC/);
+test('Classic deck validation accepts one Evaluation alongside ACE SPEC but rejects duplicate Evaluation and excess same-name Stadium copies',()=>{
+ const d=deck.slice(0,27).concat([tree,cosmic,evaluation]);assert.equal(data.validateDeck(d).ok,true,JSON.stringify(data.validateDeck(d)));assert.match(data.validateDeck([...d.slice(0,-2),evaluation,evaluation]).errors.join(' '),/limited to one copy/);
+ const other=data.CARDS.find(c=>c.aceSpec&&c.id!==evaluation&&c.battleEnabled&&c.deckEligible);assert.ok(other);assert.equal(data.validateDeck([...d.slice(0,-2),other.id,evaluation]).ok,true);assert.match(data.validateDeck([...d.slice(0,-2),other.id,other.id]).errors.join(' '),/one ACE SPEC/);
  assert.match(data.validateDeck([...d.slice(0,25),tree,tree,tree,cosmic,cosmic]).errors.join(' '),/Cubone Tree exceeds the four-copy limit/);
 });
 for(const side of ['player','opponent'])for(const id of [tree,cosmic]){

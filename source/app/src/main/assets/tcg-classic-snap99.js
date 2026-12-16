@@ -4390,16 +4390,15 @@ const DESIGN=[
     "artKey": "evaluation",
     "name": "Professor Oak's Evaluation",
     "kind": "trainer",
-    "rarity": "ACE SPEC Rare",
+    "rarity": "Rare",
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Supporter",
-    "printedRules": "You can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
-    "aceSpec": true,
+    "printedRules": "==You can’t have more than 1 Professor Oak’s Evaluation in your deck.==\n\nYou can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
     "maxDeckCopies": 1,
     "number": "87",
     "battleReady": true,
-    "text": "You can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
+    "text": "==You can’t have more than 1 Professor Oak’s Evaluation in your deck.==\n\nYou can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
     "effect": {
       "type": "noop"
     },
@@ -4505,19 +4504,12 @@ const DESIGN=[
     "trainerType": "Item",
     "number": "93",
     "battleReady": true,
-    "printedRules": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
-    "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "printedRules": "Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "text": "Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
     "effect": {
-      "type": "searchChosen",
-      "source": "deck",
-      "amount": 1,
-      "filter": {
-        "kind": "pokemon"
-      },
-      "optional": true,
-      "snap99Reveal": true
+      "type": "snap99Camera"
     },
-    "implementationNote": "Provisional Item classification; effect based on recovered design summary."
+    "maxDeckCopies": 1
   },
   {
     "id": "SNAP99-album",
@@ -4530,12 +4522,12 @@ const DESIGN=[
     "trainerType": "Item",
     "number": "94",
     "battleReady": true,
-    "printedRules": "Choose a Pokémon from your deck or discard pile and put it into your hand. If you searched your deck, shuffle it.",
-    "text": "Choose a Pokémon from your deck or discard pile and put it into your hand. If you searched your deck, shuffle it.",
+    "printedRules": "Shuffle up to 3 Pokémon with different names from your discard pile into your deck.",
+    "text": "Shuffle up to 3 Pokémon with different names from your discard pile into your deck.",
     "effect": {
       "type": "snap99Album"
     },
-    "implementationNote": "Provisional Item classification; effect based on recovered design summary."
+    "maxDeckCopies": 1
   },
   {
     "id": "SNAP99-goal",
@@ -4821,19 +4813,19 @@ const DESIGN=[
     "artKey": "fighting-magmar",
     "name": "Fighting Magmar",
     "kind": "trainer",
-    "rarity": "ACE SPEC Rare",
+    "rarity": "Rare",
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
     "number": "107",
     "battleReady": true,
-    "text": "Choose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against the chosen opposing Pokémon as if both were Active Pokémon. You must have enough Energy to use the attack. Your turn ends after the attack resolves.",
+    "text": "==You can’t have more than 1 Fighting Magmar in your deck.==\n\nChoose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against your opponent’s chosen Pokémon as if both Pokémon were in the Active Spot. __(Neither Pokémon changes its position.)__ You must have the necessary Energy to use that attack. Your turn ends after that attack is resolved.",
     "effect": {
       "type": "snap99FightingMagmar"
     },
-    "aceSpec": true,
     "maxDeckCopies": 1,
-    "implementationNote": "Uses a temporary attack-only positional projection; the ordinary attack resolver, choices and Energy payments run before returning to real positions and resolving Knock Outs. Explicit repeat-attack effects are excluded in this playtest."
+    "implementationNote": "Uses a temporary attack-only positional projection; the ordinary attack resolver, choices and Energy payments run before returning to real positions and resolving Knock Outs. Explicit repeat-attack effects are excluded in this playtest.",
+    "printedRules": "==You can’t have more than 1 Fighting Magmar in your deck.==\n\nChoose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against your opponent’s chosen Pokémon as if both Pokémon were in the Active Spot. __(Neither Pokémon changes its position.)__ You must have the necessary Energy to use that attack. Your turn ends after that attack is resolved."
   },
   {
     "id": "SNAP99-mystery-ditto",

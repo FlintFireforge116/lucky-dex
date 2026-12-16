@@ -3096,12 +3096,12 @@
         allowed.push('evolutionCardId');}
       // Only audited fixed modes, not arbitrary effect/choice payloads or UIDs.
       if(a.effectSelection!==undefined){
-        const modes={'xy8-145':['selfBench','opponentBench'],'xy9-110':['selfDown','opponentDown'],'xy10-94':['selfCP','selfSP'],'swsh12-163':['one','four'],'sm5-129':['one','four'],'sm5-168':['one','four'],'SNAP99-album':['deck','discard']};
+        const modes={'xy8-145':['selfBench','opponentBench'],'xy9-110':['selfDown','opponentDown'],'xy10-94':['selfCP','selfSP'],'swsh12-163':['one','four'],'sm5-129':['one','four'],'sm5-168':['one','four']};
         if(!modes[a.cardId]?.includes(a.effectSelection)||!Number.isSafeInteger(a.handIndex)||a.handIndex<0)return null;
         // These two handlers emit purely presentational choiceLabel strings;
         // the engine resolves the effect using the fixed mode, never the label.
         if(a.choiceLabel!==undefined){
-          const labels={'swsh12-163':{one:'Heal 10 damage from Active Pokémon',four:'Play four Quad Stone — heal all Pokémon'},'SNAP99-album':{deck:'Search your deck',discard:'Recover from your discard pile'}};
+          const labels={'swsh12-163':{one:'Heal 10 damage from Active Pokémon',four:'Play four Quad Stone — heal all Pokémon'}};
           if(labels[a.cardId]?.[a.effectSelection]!==a.choiceLabel)return null;
         }
         allowed.push('effectSelection');
