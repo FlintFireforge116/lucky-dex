@@ -1103,7 +1103,10 @@ const DESIGN=[
                   "Fluffruit"
                 ]
               },
-              "amount": 1
+              "amount": 1,
+              "optional": true,
+              "snap99Reveal": true,
+              "snap99PrintedSearch": true
             }
           ]
         }
@@ -1250,7 +1253,8 @@ const DESIGN=[
             "stage": "Basic"
           },
           "choose": true,
-          "optional": true
+          "optional": true,
+          "snap99PrintedSearch": true
         }
       },
       {
@@ -1450,7 +1454,9 @@ const DESIGN=[
             "trainerType": "Item",
             "healingItem": true
           },
-          "optional": true
+          "optional": true,
+          "snap99Reveal": true,
+          "snap99PrintedSearch": true
         }
       },
       {

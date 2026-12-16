@@ -27880,6 +27880,19 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       case 'evolveFromDeck':if(ctx.attacker&&typeof ctx.evolveFromDeck==='function')ctx.evolveFromDeck(ctx.attacker);break;
       case 'benchFromDiscard':{const ss=effect.side==='self'?own(ctx):other(ctx),source=ss.discard;const canPick=()=>ss.bench.length<Number(ss.benchLimit||3)&&source.some(r=>ctx.canPutInPlay?.(ss,r)!==false&&matchesFilter(ctx.cardById(r.cardId),effect.filter));const ask=e=>ctx.requestChoice?.({kind:'discardCard',side:'self',discardZone:effect.side==='opponent'?'opponent':'self',filter:effect.filter,optional:!!effect.optional,effect:e});if(ctx.resolvingChoice&&ctx.action?.choiceSkip)break;if(ctx.resolvingChoice&&Number.isInteger(ctx.action?.choiceDiscardIndex)){const index=ctx.action.choiceDiscardIndex,ref=source[index];if(!ref||ctx.canPutInPlay?.(ss,ref)===false||!matchesFilter(ctx.cardById(ref.cardId),effect.filter))break;const empty=Math.max(0,Number(ss.benchLimit||3)-ss.bench.length);if(!empty)break;source.splice(index,1);const benchSlot=ctx.benchCard(ss,ref);if(benchSlot==null){source.splice(index,0,ref);break;}if(effect.remainingHp!=null){const slot=(ss.bench||[]).find(x=>x&&Number(x.benchSlot)===Number(benchSlot));if(slot&&!protectedFromEffects(slot,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,slot,ctx.attacker,ctx.cardById)&&!counterPlacementBlocked(ctx,slot))slot.damage=Math.max(0,(ctx.maxHp?.(ctx.foeSide,slot)??Number(ctx.cardById(ref.cardId)?.hp||0))-Number(effect.remainingHp));}else if(effect.damageFraction!=null){const slot=(ss.bench||[]).find(x=>x&&Number(x.benchSlot)===Number(benchSlot)),max=Number(ctx.cardById(ref.cardId)?.hp||0),remaining=Math.floor((max*Number(effect.damageFraction))/10)*10;if(slot)slot.damage=Math.max(0,max-remaining);}if(Number(effect.amount||1)>1&&canPick())ask({...effect,amount:effect.amount-1});break;}if(canPick())ask(effect);break;}
       case 'benchFromDeck':{const ss=own(ctx);
+        // SNAP99 Call for Family is a single hidden-deck search. Always finish the search with a shuffle, including no hit or a declined search.
+        if(effect.snap99PrintedSearch){
+          const room=()=>ss.bench.length<Number(ss.benchLimit||3);
+          const eligible=ref=>!!ref&&room()&&ctx.canPutInPlay?.(ss,ref)!==false&&matchesFilter(ctx.cardById(ref.cardId),effect.filter,ref);
+          if(ctx.resolvingChoice){
+            const i=ctx.action?.choiceDeckIndex,ref=ss.deck[i];
+            if(!ctx.action?.choiceSkip&&Number.isInteger(i)&&eligible(ref)&&typeof ctx.benchCard==='function'){ss.deck.splice(i,1);if(ctx.benchCard(ss,ref)==null)ss.deck.splice(i,0,ref);}
+            ctx.shuffle?.(ctx.state,ss.deck);break;
+          }
+          const allowed=ss.deck.filter(eligible).map(r=>r.uid);
+          if(allowed.length&&ctx.requestChoice)ctx.requestChoice({kind:'deckCard',side:'self',filter:effect.filter,allowedUids:allowed,optional:true,effect});
+          else ctx.shuffle?.(ctx.state,ss.deck);break;
+        }
         if(effect.choose){
           const left=Math.min(Number(effect.remaining||effect.amount||1),Math.max(0,Number(ss.benchLimit||3)-ss.bench.length));
           if(ctx.resolvingChoice&&Number.isInteger(ctx.action?.choiceDeckIndex)){
@@ -28222,6 +28235,11 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         }
 
         if(ctx.resolvingChoice&&ctx.action?.choiceSkip&&effect.optional){if((effect.source||'deck')==='deck')ctx.shuffle?.(ctx.state,ss.deck);break;}
+        // Recheck the actual selected card for printed SNAP99 deck searches.
+        if(effect.snap99PrintedSearch&&ctx.resolvingChoice&&(effect.source||'deck')==='deck'){
+          const i=ctx.action?.choiceDeckIndex,ref=source[i];
+          if(!Number.isInteger(i)||!ref||!matchesFilter(ctx.cardById(ref.cardId),effect.filter,ref)||(ss.handLimit!=null&&ss.hand.length>=ss.handLimit)){ctx.shuffle?.(ctx.state,ss.deck);break;}
+        }
         // Classic keeps most discarded Basic Energy from attachments in
         // energyDiscard[type], while physical Special Energy and some Basic
         // prints are in discard[]. Both are legally in the discard pile.
