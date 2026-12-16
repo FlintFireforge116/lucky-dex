@@ -1344,3 +1344,6 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 ### v0.69.1214kv — SNAP99 final Trainer rules
 - Reconcile Camera/Album final effects, remove ACE SPEC flags from Fighting Magmar/Evaluation, enforce four independent one-copy limits in deck validation and builder. Diamond pool independence is an explicit assumption pending confirmation. Public discard-to-deck hooks and CPU choice handling; unchanged development IDs, artwork and economy. See SNAP99_FINAL_1214kv.md.
 - Host evidence: 86/86 final focused tests, including 25 new tests; two seeded SNAP99-only Fire builds legal; version guard passed. Broad run timed out after 879 passed, no observed failures; full CI/Android validation pending.
+
+### v0.69.1214kw — SNAP99 final catalogue
+- Final 120 collector numbers and names, stable gameplay IDs, separate number lookup and delta copy-limit parity. Nine new catalogue tests; final focused 89/89. See SNAP99_FINAL_1214kw.md for regression status and outstanding artwork/booster integration.

@@ -58,7 +58,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "1"
+    "number": "1",
+    "printedNumber": "1"
   },
   {
     "id": "SNAP99-016",
@@ -123,7 +124,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "2"
+    "number": "2",
+    "printedNumber": "2"
   },
   {
     "id": "SNAP99-025",
@@ -180,7 +182,181 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "3"
+    "number": "3",
+    "printedNumber": "3"
+  },
+  {
+    "id": "SNAP99-delta-1",
+    "artKey": "delta-1",
+    "name": "Surfing Pikachu δ",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "delta",
+    "course": "Beach",
+    "species": "Pikachu",
+    "deltaSpecies": true,
+    "number": "4",
+    "battleReady": true,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Surf's Up",
+        "cost": "WW",
+        "damage": 60,
+        "damageText": "60",
+        "text": "This attack also does 10 damage to each Benched Pokémon (both yours and your opponent’s).",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "benchDamage",
+              "side": "self",
+              "all": true,
+              "amount": 10
+            },
+            {
+              "type": "benchDamage",
+              "side": "opponent",
+              "all": true,
+              "amount": 10
+            }
+          ]
+        }
+      },
+      {
+        "name": "Righteous Thunder",
+        "cost": "LLL",
+        "damage": 100,
+        "damageText": "100+",
+        "text": "Your opponent’s Active Pokémon is now Paralyzed. If you played a Poké Flute card from your hand during this turn, this attack does 30 more damage.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            },
+            {
+              "type": "bonusDamage",
+              "amount": 30,
+              "condition": {
+                "type": "snap99TrainerPlayed",
+                "cardId": "SNAP99-flute"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rad Moves",
+        "text": "Damage from this Pokémon’s attacks isn’t affected by Weakness or Resistance.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "4"
+  },
+  {
+    "id": "SNAP99-delta-2",
+    "artKey": "delta-2",
+    "name": "Stump Pikachu δ",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "delta",
+    "course": "Beach",
+    "species": "Pikachu",
+    "deltaSpecies": true,
+    "number": "5",
+    "battleReady": true,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Pikachu Dash",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon. If the new Active Pokémon has Stump Buddy, you may move any number of Energy and Tools from this Pokémon to the new Active Pokémon.",
+        "effect": {
+          "type": "snap99Submerge",
+          "stump": true
+        }
+      },
+      {
+        "name": "Nature’s Spark",
+        "cost": "GLL",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "Flip a coin. If heads, your opponent’s Active Pokémon is now Paralyzed. If you played Poké Flute from your hand during this turn, this attack does 30 more damage.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "paralysis"
+              },
+              "tails": {
+                "type": "noop"
+              }
+            },
+            {
+              "type": "bonusDamage",
+              "amount": 30,
+              "condition": {
+                "type": "snap99TrainerPlayed",
+                "cardId": "SNAP99-flute"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stump Buddy",
+        "text": "If you have another Pokémon with Stump Buddy in play, damage from this Pokémon’s attacks is doubled (before Weakness and Resistance). The effect doesn’t stack.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "5"
   },
   {
     "id": "SNAP99-052",
@@ -231,7 +407,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "4"
+    "number": "6",
+    "printedNumber": "6"
   },
   {
     "id": "SNAP99-084",
@@ -286,7 +463,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "5"
+    "number": "7",
+    "printedNumber": "7"
   },
   {
     "id": "SNAP99-113",
@@ -358,7 +536,65 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "6"
+    "number": "8",
+    "printedNumber": "8"
+  },
+  {
+    "id": "SNAP99-ball-chansey",
+    "artKey": "ball-chansey",
+    "name": "? Ball Chansey ?",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "category": "additionalForm",
+    "course": "Beach",
+    "number": "9",
+    "designStatus": "specified",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 130,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Defence Curl",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent’s next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "scope": "self",
+          "target": "self",
+          "amount": 30,
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Ball Bounce",
+        "cost": "CCCC",
+        "damage": 0,
+        "damageText": "50×",
+        "text": "Flip 4 coins. This attack does 50 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 50
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "9"
   },
   {
     "id": "SNAP99-115",
@@ -428,7 +664,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "7"
+    "number": "10",
+    "printedNumber": "10"
   },
   {
     "id": "SNAP99-123",
@@ -485,7 +722,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "8"
+    "number": "11",
+    "printedNumber": "11"
   },
   {
     "id": "SNAP99-131",
@@ -541,7 +779,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "9"
+    "number": "12",
+    "printedNumber": "12"
   },
   {
     "id": "SNAP99-133",
@@ -598,7 +837,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "10"
+    "number": "13",
+    "printedNumber": "13"
   },
   {
     "id": "SNAP99-143",
@@ -676,7 +916,83 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "11"
+    "number": "14",
+    "printedNumber": "14"
+  },
+  {
+    "id": "SNAP99-sleeping-snorlax",
+    "artKey": "sleeping-snorlax",
+    "name": "? Sleeping Snorlax ?",
+    "species": "Snorlax",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "course": "Beach",
+    "category": "mystery",
+    "number": "15",
+    "printedNumber": "15",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 140,
+    "retreat": 4,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Yawn",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Both Active Pokémon are now Asleep.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "selfActive",
+              "status": "sleep"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Headbutt",
+        "cost": "CCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Do Not Disturb",
+        "text": "As long as this Pokémon is in the Active Spot, neither player can play Stadium cards from their hand.",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "actionLock",
+          "cardType": "Stadium",
+          "duration": "whileActive"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "battleReady": true
   },
   {
     "id": "SNAP99-014",
@@ -728,7 +1044,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "12"
+    "number": "16",
+    "printedNumber": "16"
   },
   {
     "id": "SNAP99-050",
@@ -785,7 +1102,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "13"
+    "number": "17",
+    "printedNumber": "17"
   },
   {
     "id": "SNAP99-051",
@@ -844,7 +1162,8 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Diglett",
-    "number": "14"
+    "number": "18",
+    "printedNumber": "18"
   },
   {
     "id": "SNAP99-081",
@@ -891,7 +1210,58 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "15"
+    "number": "19",
+    "printedNumber": "19"
+  },
+  {
+    "id": "SNAP99-mystery-magnemite",
+    "artKey": "mystery-magnemite",
+    "name": "? Supersonic Magnemite ?",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "mystery",
+    "species": "Magnemite",
+    "course": "Tunnel",
+    "stage": "Basic",
+    "number": "20",
+    "battleReady": true,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Supersonic",
+        "cost": "MC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Your opponent’s Active Pokémon is now Confused. This attack does 30 more damage for each other Pokémon named ? Supersonic Magnemite ? in play.",
+        "effect": {
+          "type": "snap99Supersonic"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sonic Barrier",
+        "text": "Prevent all effects of attacks, Pokémon Powers, Abilities, and Trainer cards done to this Pokémon, except damage.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "20"
   },
   {
     "id": "SNAP99-082",
@@ -945,7 +1315,8 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Magnemite",
-    "number": "16"
+    "number": "21",
+    "printedNumber": "21"
   },
   {
     "id": "SNAP99-093",
@@ -1004,7 +1375,61 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "17"
+    "number": "22",
+    "printedNumber": "22"
+  },
+  {
+    "id": "SNAP99-shadow-haunter",
+    "artKey": "shadow-haunter",
+    "number": "23",
+    "name": "? Shadow Haunter ?",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "category": "mystery",
+    "species": "Haunter",
+    "course": "Tunnel",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Phase Punch",
+        "cost": "DD",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 60 damage to 1 of your opponent’s Pokémon. __(Don’t apply Weakness and Resistance for Benched Pokémon.)__",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 60
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ethereal Form",
+        "text": "Prevent all effects of Trainer cards and attacks done to this Pokémon, except damage.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "maxDeckCopies": 4,
+    "designStatus": "specified",
+    "printedNumber": "23",
+    "battleReady": true
   },
   {
     "id": "SNAP99-101",
@@ -1053,7 +1478,61 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "18"
+    "number": "24",
+    "printedNumber": "24"
+  },
+  {
+    "id": "SNAP99-delta-3",
+    "artKey": "delta-3",
+    "name": "Pikachu on a Ball δ",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "delta",
+    "course": "Tunnel",
+    "species": "Pikachu",
+    "deltaSpecies": true,
+    "number": "25",
+    "battleReady": true,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Electric Explosion",
+        "cost": "LLL",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "You may discard 1 of your Benched Electrode and all cards attached to it. If you do, this attack does 120 more damage.",
+        "effect": {
+          "type": "snap99ElectricExplosion"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Circus Ride",
+        "text": "As often as you like during your turn, move Energy between this Pokémon and one of your Benched Electrode.",
+        "type": "activated",
+        "effect": {
+          "type": "snap99MoveBoard",
+          "moveMode": "circus"
+        },
+        "oncePerTurn": false
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "25"
   },
   {
     "id": "SNAP99-125",
@@ -1133,7 +1612,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "19"
+    "number": "26",
+    "printedNumber": "26"
   },
   {
     "id": "SNAP99-145",
@@ -1213,8 +1693,9 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Zapdos's Egg",
-    "number": "20",
-    "legendCall": true
+    "number": "27",
+    "legendCall": true,
+    "printedNumber": "27"
   },
   {
     "id": "SNAP99-004",
@@ -1287,7 +1768,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "21"
+    "number": "28",
+    "printedNumber": "28"
   },
   {
     "id": "SNAP99-005",
@@ -1342,7 +1824,8 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Charmander",
-    "number": "22"
+    "number": "29",
+    "printedNumber": "29"
   },
   {
     "id": "SNAP99-006",
@@ -1415,7 +1898,8 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Charmeleon",
-    "number": "23"
+    "number": "30",
+    "printedNumber": "30"
   },
   {
     "id": "SNAP99-037",
@@ -1476,7 +1960,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "24"
+    "number": "31",
+    "printedNumber": "31"
   },
   {
     "id": "SNAP99-058",
@@ -1536,7 +2021,8 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "notes": "Normal evolution timing applies provisionally; no explicit first-turn exception.",
-    "number": "25"
+    "number": "32",
+    "printedNumber": "32"
   },
   {
     "id": "SNAP99-059",
@@ -1595,7 +2081,8 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Growlithe",
-    "number": "26"
+    "number": "33",
+    "printedNumber": "33"
   },
   {
     "id": "SNAP99-078",
@@ -1644,7 +2131,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "27"
+    "number": "34",
+    "printedNumber": "34"
   },
   {
     "id": "SNAP99-126",
@@ -1693,7 +2181,8 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true,
-    "number": "28"
+    "number": "35",
+    "printedNumber": "35"
   },
   {
     "id": "SNAP99-146",
@@ -1760,8 +2249,9 @@ const DESIGN=[
     "ruleBox": false,
     "battleReady": true,
     "evolvesFrom": "Moltres's Egg",
-    "number": "29",
-    "legendCall": true
+    "number": "36",
+    "legendCall": true,
+    "printedNumber": "36"
   },
   {
     "id": "SNAP99-001",
@@ -1773,7 +2263,7 @@ const DESIGN=[
     "dex": 1,
     "course": "River",
     "category": "main",
-    "number": "30",
+    "number": "37",
     "battleReady": true,
     "types": [
       "Grass"
@@ -1811,7 +2301,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "37"
   },
   {
     "id": "SNAP99-011",
@@ -1823,7 +2314,7 @@ const DESIGN=[
     "dex": 11,
     "course": "River",
     "category": "main",
-    "number": "31",
+    "number": "38",
     "battleReady": true,
     "types": [
       "Grass"
@@ -1862,7 +2353,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "38"
   },
   {
     "id": "SNAP99-045",
@@ -1874,7 +2366,7 @@ const DESIGN=[
     "dex": 45,
     "course": "River",
     "category": "main",
-    "number": "32",
+    "number": "39",
     "battleReady": true,
     "types": [
       "Darkness"
@@ -1917,7 +2409,60 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "39"
+  },
+  {
+    "id": "SNAP99-mystery-vileplume",
+    "artKey": "mystery-vileplume",
+    "name": "? Poison Cloud Vileplume ?",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "mystery",
+    "species": "Vileplume",
+    "course": "River",
+    "stage": "Basic",
+    "number": "40",
+    "battleReady": true,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 130,
+    "retreat": 2,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Intense Fumes",
+        "cost": "DDD",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If your opponent’s Active Pokémon is Poisoned, this attack does 80 more damage.",
+        "effect": {
+          "type": "statusDamage",
+          "status": "poison",
+          "amount": 80
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Smog",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent’s Active Pokémon is Poisoned.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "40"
   },
   {
     "id": "SNAP99-054",
@@ -1929,7 +2474,7 @@ const DESIGN=[
     "dex": 54,
     "course": "River",
     "category": "main",
-    "number": "33",
+    "number": "41",
     "battleReady": true,
     "types": [
       "Water"
@@ -1973,7 +2518,8 @@ const DESIGN=[
         }
       }
     ],
-    "implementationNote": "Original River design recovered: Sink W draw 1; Water Launch WWC 50 +20 after Sink. Provisional retreat 1 and Lightning weakness."
+    "implementationNote": "Original River design recovered: Sink W draw 1; Water Launch WWC 50 +20 after Sink. Provisional retreat 1 and Lightning weakness.",
+    "printedNumber": "41"
   },
   {
     "id": "SNAP99-060",
@@ -1985,7 +2531,7 @@ const DESIGN=[
     "dex": 60,
     "course": "River",
     "category": "main",
-    "number": "34",
+    "number": "42",
     "battleReady": true,
     "types": [
       "Water"
@@ -2018,7 +2564,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "42"
   },
   {
     "id": "SNAP99-079",
@@ -2030,7 +2577,7 @@ const DESIGN=[
     "dex": 79,
     "course": "River",
     "category": "main",
-    "number": "35",
+    "number": "43",
     "battleReady": true,
     "types": [
       "Water"
@@ -2067,7 +2614,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "43"
   },
   {
     "id": "SNAP99-080",
@@ -2079,7 +2627,7 @@ const DESIGN=[
     "dex": 80,
     "course": "River",
     "category": "main",
-    "number": "36",
+    "number": "44",
     "battleReady": true,
     "types": [
       "Water"
@@ -2117,7 +2665,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Slowpoke"
+    "evolvesFrom": "Slowpoke",
+    "printedNumber": "44"
   },
   {
     "id": "SNAP99-090",
@@ -2129,7 +2678,7 @@ const DESIGN=[
     "dex": 90,
     "course": "River",
     "category": "main",
-    "number": "37",
+    "number": "45",
     "battleReady": true,
     "types": [
       "Water"
@@ -2168,7 +2717,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "45"
   },
   {
     "id": "SNAP99-091",
@@ -2180,7 +2730,7 @@ const DESIGN=[
     "dex": 91,
     "course": "River",
     "category": "main",
-    "number": "38",
+    "number": "46",
     "battleReady": true,
     "types": [
       "Water"
@@ -2228,7 +2778,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Shellder"
+    "evolvesFrom": "Shellder",
+    "printedNumber": "46"
   },
   {
     "id": "SNAP99-137",
@@ -2240,7 +2791,7 @@ const DESIGN=[
     "dex": 137,
     "course": "River",
     "category": "main",
-    "number": "39",
+    "number": "47",
     "battleReady": true,
     "types": [
       "Colorless"
@@ -2277,7 +2828,120 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "47"
+  },
+  {
+    "id": "SNAP99-mystery-porygon",
+    "artKey": "mystery-porygon",
+    "name": "? Camouflaged Porygon ?",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "mystery",
+    "species": "Porygon",
+    "course": "River",
+    "stage": "Basic",
+    "number": "48",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Unknown Barrage",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": null,
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adaptive Camouflage",
+        "text": "Once during your turn, choose a Pokémon type. Until you use this Ability again, this Pokémon is that type instead of Colorless.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "snap99AdaptiveCamouflage"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "48"
+  },
+  {
+    "id": "SNAP99-delta-4",
+    "artKey": "delta-4",
+    "name": "Speed Pikachu δ",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "delta",
+    "course": "River",
+    "species": "Pikachu",
+    "deltaSpecies": true,
+    "number": "49",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 90,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "You may switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "snap99ShadowSlash"
+        }
+      },
+      {
+        "name": "Lightning Fast",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 10 damage counters on your opponent's Pokémon in any way you like.",
+        "effect": {
+          "type": "snap99LightningFast"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Surge Dash",
+        "text": "If this Pokémon has any Lightning Energy attached, it can attack during your first turn, even if you go first. If it is your Active Pokémon and has any Lightning Energy attached, whenever your opponent's Active Pokémon tries to attack, your opponent flips a coin. If tails, that attack doesn't happen.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "49"
   },
   {
     "id": "SNAP99-039",
@@ -2289,7 +2953,7 @@ const DESIGN=[
     "dex": 39,
     "course": "Cave",
     "category": "main",
-    "number": "40",
+    "number": "50",
     "battleReady": true,
     "types": [
       "Colorless"
@@ -2332,7 +2996,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "50"
   },
   {
     "id": "SNAP99-041",
@@ -2344,7 +3009,7 @@ const DESIGN=[
     "dex": 41,
     "course": "Cave",
     "category": "main",
-    "number": "41",
+    "number": "51",
     "implementationNote": "User clarification 2026-12-02: movement only; NEVER devolve a Pokémon or detach its evolution cards. Preserve the complete evolution stack when moving a Pokémon. Exact Carry Away/Fast Flap effects still require the original design.",
     "battleReady": true,
     "types": [
@@ -2384,7 +3049,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "51"
   },
   {
     "id": "SNAP99-070",
@@ -2396,7 +3062,7 @@ const DESIGN=[
     "dex": 70,
     "course": "Cave",
     "category": "main",
-    "number": "42",
+    "number": "52",
     "battleReady": true,
     "types": [
       "Grass"
@@ -2434,7 +3100,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "52"
   },
   {
     "id": "SNAP99-071",
@@ -2446,7 +3113,7 @@ const DESIGN=[
     "dex": 71,
     "course": "Cave",
     "category": "main",
-    "number": "43",
+    "number": "53",
     "battleReady": true,
     "types": [
       "Grass"
@@ -2488,7 +3155,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Weepinbell"
+    "evolvesFrom": "Weepinbell",
+    "printedNumber": "53"
   },
   {
     "id": "SNAP99-088",
@@ -2500,7 +3168,7 @@ const DESIGN=[
     "dex": 88,
     "course": "Cave",
     "category": "main",
-    "number": "44",
+    "number": "54",
     "battleReady": true,
     "types": [
       "Darkness"
@@ -2562,7 +3230,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "54"
   },
   {
     "id": "SNAP99-089",
@@ -2574,7 +3243,7 @@ const DESIGN=[
     "dex": 89,
     "course": "Cave",
     "category": "main",
-    "number": "45",
+    "number": "55",
     "battleReady": true,
     "types": [
       "Darkness"
@@ -2617,7 +3286,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Grimer"
+    "evolvesFrom": "Grimer",
+    "printedNumber": "55"
   },
   {
     "id": "SNAP99-109",
@@ -2629,7 +3299,7 @@ const DESIGN=[
     "dex": 109,
     "course": "Cave",
     "category": "main",
-    "number": "46",
+    "number": "56",
     "battleReady": true,
     "types": [
       "Darkness"
@@ -2657,7 +3327,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "56"
   },
   {
     "id": "SNAP99-124",
@@ -2669,7 +3340,7 @@ const DESIGN=[
     "dex": 124,
     "course": "Cave",
     "category": "main",
-    "number": "47",
+    "number": "57",
     "battleReady": true,
     "types": [
       "Psychic"
@@ -2709,7 +3380,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "57"
   },
   {
     "id": "SNAP99-132",
@@ -2721,7 +3393,7 @@ const DESIGN=[
     "dex": 132,
     "course": "Cave",
     "category": "main",
-    "number": "48",
+    "number": "58",
     "battleReady": true,
     "types": [
       "Colorless"
@@ -2749,7 +3421,48 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "implementationNote": "Copied printed characteristics use a separate card reference. Bespoke ID-specific attack and Ability interactions need further cross-set audit."
+    "implementationNote": "Copied printed characteristics use a separate card reference. Bespoke ID-specific attack and Ability interactions need further cross-set audit.",
+    "printedNumber": "58"
+  },
+  {
+    "id": "SNAP99-mystery-ditto",
+    "artKey": "mystery-ditto",
+    "category": "mystery",
+    "species": "Ditto",
+    "course": "Valley",
+    "number": "59",
+    "name": "? Transforming Ditto ?",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [],
+    "abilities": [
+      {
+        "name": "Transforming",
+        "text": "Once during your turn, you may evolve this Pokémon into any Stage 1 or Stage 2 Pokémon from your hand. You cannot use this Ability on your first turn or the turn this Pokémon was put into play.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "snap99Transforming"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "59"
   },
   {
     "id": "SNAP99-144",
@@ -2761,7 +3474,7 @@ const DESIGN=[
     "dex": 144,
     "course": "Cave",
     "category": "main",
-    "number": "49",
+    "number": "60",
     "battleReady": true,
     "types": [
       "Water"
@@ -2800,7 +3513,122 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "evolvesFrom": "Articuno's Egg",
-    "legendCall": true
+    "legendCall": true,
+    "printedNumber": "60"
+  },
+  {
+    "id": "SNAP99-delta-5",
+    "artKey": "delta-5",
+    "name": "Balloon Pikachu δ",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "delta",
+    "course": "Cave",
+    "species": "Pikachu",
+    "deltaSpecies": true,
+    "number": "61",
+    "battleReady": true,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 90,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Balloon Drop",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 50 damage to 1 of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 50
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Delightful Floating",
+        "text": "Prevent all damage done to this Pokémon by attacks from your opponent’s Fighting Pokémon.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "61"
+  },
+  {
+    "id": "SNAP99-delta-6",
+    "artKey": "delta-6",
+    "name": "Flying Pikachu δ",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "delta",
+    "course": "Cave",
+    "species": "Pikachu",
+    "deltaSpecies": true,
+    "number": "62",
+    "battleReady": true,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 90,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Dive Bomb",
+        "cost": "C",
+        "damage": 20,
+        "damageText": null,
+        "text": "You may discard an Energy from this Pokémon or, through Frozen Friend, your Benched Articuno. If you do, your opponent’s Active Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "snap99DiveBomb"
+        }
+      },
+      {
+        "name": "Jet Blast",
+        "cost": "W",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip a coin for each Energy attached to this Pokémon, including Energy available through Frozen Friend. For each heads, choose 1 of your opponent’s Pokémon and do 20 damage to it.",
+        "effect": {
+          "type": "snap99JetBlast"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Frozen Friend",
+        "text": "This Pokémon may use Energy attached to your Benched Articuno as if that Energy were attached to this Pokémon when using its attacks.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "printedNumber": "62"
   },
   {
     "id": "SNAP99-007",
@@ -2812,7 +3640,7 @@ const DESIGN=[
     "dex": 7,
     "course": "Valley",
     "category": "main",
-    "number": "50",
+    "number": "63",
     "battleReady": true,
     "types": [
       "Water"
@@ -2858,7 +3686,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "63"
   },
   {
     "id": "SNAP99-027",
@@ -2870,7 +3699,7 @@ const DESIGN=[
     "dex": 27,
     "course": "Valley",
     "category": "main",
-    "number": "51",
+    "number": "64",
     "battleReady": true,
     "types": [
       "Fighting"
@@ -2909,7 +3738,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "64"
   },
   {
     "id": "SNAP99-028",
@@ -2921,7 +3751,7 @@ const DESIGN=[
     "dex": 28,
     "course": "Valley",
     "category": "main",
-    "number": "52",
+    "number": "65",
     "battleReady": true,
     "types": [
       "Fighting"
@@ -2960,7 +3790,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Sandshrew"
+    "evolvesFrom": "Sandshrew",
+    "printedNumber": "65"
   },
   {
     "id": "SNAP99-056",
@@ -2972,7 +3803,7 @@ const DESIGN=[
     "dex": 56,
     "course": "Valley",
     "category": "main",
-    "number": "53",
+    "number": "66",
     "battleReady": true,
     "types": [
       "Fighting"
@@ -3013,7 +3844,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "66"
   },
   {
     "id": "SNAP99-074",
@@ -3025,7 +3857,7 @@ const DESIGN=[
     "dex": 74,
     "course": "Valley",
     "category": "main",
-    "number": "54",
+    "number": "67",
     "battleReady": true,
     "types": [
       "Fighting"
@@ -3064,7 +3896,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "67"
   },
   {
     "id": "SNAP99-075",
@@ -3076,7 +3909,7 @@ const DESIGN=[
     "dex": 75,
     "course": "Valley",
     "category": "main",
-    "number": "55",
+    "number": "68",
     "battleReady": true,
     "types": [
       "Fighting"
@@ -3114,7 +3947,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Geodude"
+    "evolvesFrom": "Geodude",
+    "printedNumber": "68"
   },
   {
     "id": "SNAP99-118",
@@ -3126,7 +3960,7 @@ const DESIGN=[
     "dex": 118,
     "course": "Valley",
     "category": "main",
-    "number": "56",
+    "number": "69",
     "battleReady": true,
     "types": [
       "Water"
@@ -3164,7 +3998,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "69"
   },
   {
     "id": "SNAP99-120",
@@ -3176,7 +4011,7 @@ const DESIGN=[
     "dex": 120,
     "course": "Valley",
     "category": "main",
-    "number": "57",
+    "number": "70",
     "battleReady": true,
     "types": [
       "Water"
@@ -3214,7 +4049,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "70"
   },
   {
     "id": "SNAP99-121",
@@ -3226,7 +4062,7 @@ const DESIGN=[
     "dex": 121,
     "course": "Valley",
     "category": "main",
-    "number": "58",
+    "number": "71",
     "battleReady": true,
     "types": [
       "Water"
@@ -3272,7 +4108,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Staryu"
+    "evolvesFrom": "Staryu",
+    "printedNumber": "71"
   },
   {
     "id": "SNAP99-129",
@@ -3284,7 +4121,7 @@ const DESIGN=[
     "dex": 129,
     "course": "Valley",
     "category": "main",
-    "number": "59",
+    "number": "72",
     "battleReady": true,
     "types": [
       "Water"
@@ -3312,7 +4149,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "72"
   },
   {
     "id": "SNAP99-130",
@@ -3324,7 +4162,7 @@ const DESIGN=[
     "dex": 130,
     "course": "Valley",
     "category": "main",
-    "number": "60",
+    "number": "73",
     "battleReady": true,
     "types": [
       "Water"
@@ -3367,7 +4205,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "evolvesFrom": "Magikarp"
+    "evolvesFrom": "Magikarp",
+    "printedNumber": "73"
   },
   {
     "id": "SNAP99-147",
@@ -3379,7 +4218,7 @@ const DESIGN=[
     "dex": 147,
     "course": "Valley",
     "category": "main",
-    "number": "61",
+    "number": "74",
     "battleReady": true,
     "types": [
       "Dragon"
@@ -3407,7 +4246,8 @@ const DESIGN=[
     "abilities": [],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "74"
   },
   {
     "id": "SNAP99-149",
@@ -3419,7 +4259,7 @@ const DESIGN=[
     "dex": 149,
     "course": "Valley",
     "category": "main",
-    "number": "62",
+    "number": "75",
     "battleReady": true,
     "types": [
       "Dragon"
@@ -3474,7 +4314,8 @@ const DESIGN=[
     ],
     "points": 1,
     "prizeCards": 1,
-    "ruleBox": false
+    "ruleBox": false,
+    "printedNumber": "75"
   },
   {
     "id": "SNAP99-151",
@@ -3486,7 +4327,7 @@ const DESIGN=[
     "dex": 151,
     "course": "Rainbow Cloud",
     "category": "main",
-    "number": "63",
+    "number": "76",
     "types": [
       "Psychic"
     ],
@@ -3533,1391 +4374,8 @@ const DESIGN=[
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
-    "battleReady": true
-  },
-  {
-    "id": "SNAP99-delta-1",
-    "artKey": "delta-1",
-    "name": "Surfing Pikachu",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "delta",
-    "course": "Beach",
-    "species": "Pikachu",
-    "deltaSpecies": true,
-    "number": "64",
     "battleReady": true,
-    "types": [
-      "Water"
-    ],
-    "subtype": "Water",
-    "hp": 90,
-    "retreat": 1,
-    "weakness": "Lightning",
-    "weaknessValue": "×2",
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Surf's Up",
-        "cost": "WW",
-        "damage": 60,
-        "damageText": "60",
-        "text": "This attack also does 10 damage to each Benched Pokémon (both yours and your opponent’s).",
-        "effect": {
-          "type": "sequence",
-          "effects": [
-            {
-              "type": "benchDamage",
-              "side": "self",
-              "all": true,
-              "amount": 10
-            },
-            {
-              "type": "benchDamage",
-              "side": "opponent",
-              "all": true,
-              "amount": 10
-            }
-          ]
-        }
-      },
-      {
-        "name": "Righteous Thunder",
-        "cost": "LLL",
-        "damage": 100,
-        "damageText": "100+",
-        "text": "Your opponent’s Active Pokémon is now Paralyzed. If you played a Poké Flute card from your hand during this turn, this attack does 30 more damage.",
-        "effect": {
-          "type": "sequence",
-          "effects": [
-            {
-              "type": "status",
-              "target": "opponentActive",
-              "status": "paralysis"
-            },
-            {
-              "type": "bonusDamage",
-              "amount": 30,
-              "condition": {
-                "type": "snap99TrainerPlayed",
-                "cardId": "SNAP99-flute"
-              }
-            }
-          ]
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Rad Moves",
-        "text": "Damage from this Pokémon’s attacks isn’t affected by Weakness or Resistance.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-delta-2",
-    "artKey": "delta-2",
-    "name": "Stump Pikachu",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "delta",
-    "course": "Beach",
-    "species": "Pikachu",
-    "deltaSpecies": true,
-    "number": "65",
-    "battleReady": true,
-    "types": [
-      "Grass"
-    ],
-    "subtype": "Grass",
-    "hp": 90,
-    "retreat": 1,
-    "weakness": "Fire",
-    "weaknessValue": "×2",
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Pikachu Dash",
-        "cost": "GC",
-        "damage": 0,
-        "damageText": null,
-        "text": "Switch this Pokémon with 1 of your Benched Pokémon. If the new Active Pokémon has Stump Buddy, you may move any number of Energy and Tools from this Pokémon to the new Active Pokémon.",
-        "effect": {
-          "type": "snap99Submerge",
-          "stump": true
-        }
-      },
-      {
-        "name": "Nature’s Spark",
-        "cost": "GLL",
-        "damage": 60,
-        "damageText": "60+",
-        "text": "Flip a coin. If heads, your opponent’s Active Pokémon is now Paralyzed. If you played Poké Flute from your hand during this turn, this attack does 30 more damage.",
-        "effect": {
-          "type": "sequence",
-          "effects": [
-            {
-              "type": "coinFlip",
-              "heads": {
-                "type": "status",
-                "target": "opponentActive",
-                "status": "paralysis"
-              },
-              "tails": {
-                "type": "noop"
-              }
-            },
-            {
-              "type": "bonusDamage",
-              "amount": 30,
-              "condition": {
-                "type": "snap99TrainerPlayed",
-                "cardId": "SNAP99-flute"
-              }
-            }
-          ]
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Stump Buddy",
-        "text": "If you have another Pokémon with Stump Buddy in play, damage from this Pokémon’s attacks is doubled (before Weakness and Resistance). The effect doesn’t stack.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-delta-3",
-    "artKey": "delta-3",
-    "name": "Pikachu on a Ball",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "delta",
-    "course": "Tunnel",
-    "species": "Pikachu",
-    "deltaSpecies": true,
-    "number": "66",
-    "battleReady": true,
-    "types": [
-      "Metal"
-    ],
-    "subtype": "Metal",
-    "hp": 90,
-    "retreat": 1,
-    "weakness": "Fire",
-    "weaknessValue": "×2",
-    "resistance": "Grass",
-    "resistanceValue": "-30",
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Electric Explosion",
-        "cost": "LLL",
-        "damage": 60,
-        "damageText": "60+",
-        "text": "You may discard 1 of your Benched Electrode and all cards attached to it. If you do, this attack does 120 more damage.",
-        "effect": {
-          "type": "snap99ElectricExplosion"
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Circus Ride",
-        "text": "As often as you like during your turn, move Energy between this Pokémon and one of your Benched Electrode.",
-        "type": "activated",
-        "effect": {
-          "type": "snap99MoveBoard",
-          "moveMode": "circus"
-        },
-        "oncePerTurn": false
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-delta-4",
-    "artKey": "delta-4",
-    "name": "Speed Pikachu",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "delta",
-    "course": "River",
-    "species": "Pikachu",
-    "deltaSpecies": true,
-    "number": "67",
-    "battleReady": true,
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "hp": 90,
-    "retreat": 0,
-    "weakness": "Fighting",
-    "weaknessValue": "×2",
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Quick Attack",
-        "cost": "CC",
-        "damage": 30,
-        "damageText": "30",
-        "text": "You may switch this Pokémon with 1 of your Benched Pokémon.",
-        "effect": {
-          "type": "snap99ShadowSlash"
-        }
-      },
-      {
-        "name": "Lightning Fast",
-        "cost": "CCC",
-        "damage": 0,
-        "damageText": null,
-        "text": "Put 10 damage counters on your opponent's Pokémon in any way you like.",
-        "effect": {
-          "type": "snap99LightningFast"
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Surge Dash",
-        "text": "If this Pokémon has any Lightning Energy attached, it can attack during your first turn, even if you go first. If it is your Active Pokémon and has any Lightning Energy attached, whenever your opponent's Active Pokémon tries to attack, your opponent flips a coin. If tails, that attack doesn't happen.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-delta-5",
-    "artKey": "delta-5",
-    "name": "Balloon Pikachu",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "delta",
-    "course": "Cave",
-    "species": "Pikachu",
-    "deltaSpecies": true,
-    "number": "68",
-    "battleReady": true,
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "hp": 90,
-    "retreat": 0,
-    "weakness": "Lightning",
-    "weaknessValue": "×2",
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Balloon Drop",
-        "cost": "CC",
-        "damage": 0,
-        "damageText": null,
-        "text": "This attack does 50 damage to 1 of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)",
-        "effect": {
-          "type": "selectedDamage",
-          "target": "opponentPokemon",
-          "amount": 50
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Delightful Floating",
-        "text": "Prevent all damage done to this Pokémon by attacks from your opponent’s Fighting Pokémon.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-delta-6",
-    "artKey": "delta-6",
-    "name": "Flying Pikachu",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "delta",
-    "course": "Cave",
-    "species": "Pikachu",
-    "deltaSpecies": true,
-    "number": "69",
-    "battleReady": true,
-    "types": [
-      "Water"
-    ],
-    "subtype": "Water",
-    "hp": 90,
-    "retreat": 0,
-    "weakness": "Lightning",
-    "weaknessValue": "×2",
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Dive Bomb",
-        "cost": "C",
-        "damage": 20,
-        "damageText": null,
-        "text": "You may discard an Energy from this Pokémon or, through Frozen Friend, your Benched Articuno. If you do, your opponent’s Active Pokémon is now Paralyzed.",
-        "effect": {
-          "type": "snap99DiveBomb"
-        }
-      },
-      {
-        "name": "Jet Blast",
-        "cost": "W",
-        "damage": 0,
-        "damageText": "20×",
-        "text": "Flip a coin for each Energy attached to this Pokémon, including Energy available through Frozen Friend. For each heads, choose 1 of your opponent’s Pokémon and do 20 damage to it.",
-        "effect": {
-          "type": "snap99JetBlast"
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Frozen Friend",
-        "text": "This Pokémon may use Energy attached to your Benched Articuno as if that Energy were attached to this Pokémon when using its attacks.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-mystery-magnemite",
-    "artKey": "mystery-magnemite",
-    "name": "??? — Supersonic",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "mystery",
-    "species": "Magnemite",
-    "course": "Tunnel",
-    "stage": "Basic",
-    "number": "70",
-    "battleReady": true,
-    "types": [
-      "Metal"
-    ],
-    "subtype": "Metal",
-    "hp": 60,
-    "retreat": 1,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": "Grass",
-    "resistanceValue": "-30",
-    "attacks": [
-      {
-        "name": "Supersonic",
-        "cost": "MC",
-        "damage": 30,
-        "damageText": "30+",
-        "text": "Your opponent’s Active Pokémon is now Confused. This attack does 30 more damage for each other Pokémon named ??? — Supersonic in play.",
-        "effect": {
-          "type": "snap99Supersonic"
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Sonic Barrier",
-        "text": "Prevent all effects of attacks, Pokémon Powers, Abilities, and Trainer cards done to this Pokémon, except damage.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-mystery-vileplume",
-    "artKey": "mystery-vileplume",
-    "name": "??? — Poison Cloud",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "mystery",
-    "species": "Vileplume",
-    "course": "River",
-    "stage": "Basic",
-    "number": "71",
-    "battleReady": true,
-    "types": [
-      "Darkness"
-    ],
-    "subtype": "Darkness",
-    "hp": 130,
-    "retreat": 2,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": null,
-    "resistanceValue": null,
-    "attacks": [
-      {
-        "name": "Intense Fumes",
-        "cost": "DDD",
-        "damage": 20,
-        "damageText": "20+",
-        "text": "If your opponent’s Active Pokémon is Poisoned, this attack does 80 more damage.",
-        "effect": {
-          "type": "statusDamage",
-          "status": "poison",
-          "amount": 80
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Thick Smog",
-        "text": "As long as this Pokémon is in the Active Spot, your opponent’s Active Pokémon is Poisoned.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-mystery-porygon",
-    "artKey": "mystery-porygon",
-    "name": "??? — Camouflage",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "mystery",
-    "species": "Porygon",
-    "course": "River",
-    "stage": "Basic",
-    "number": "72",
-    "battleReady": true,
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "hp": 80,
-    "retreat": 1,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": null,
-    "resistanceValue": null,
-    "attacks": [
-      {
-        "name": "Unknown Barrage",
-        "cost": "CC",
-        "damage": 40,
-        "damageText": null,
-        "text": "",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Adaptive Camouflage",
-        "text": "Once during your turn, choose a Pokémon type. Until you use this Ability again, this Pokémon is that type instead of Colorless.",
-        "type": "activated",
-        "oncePerTurn": true,
-        "effect": {
-          "type": "snap99AdaptiveCamouflage"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-egg-zapdos",
-    "artKey": "egg-zapdos",
-    "name": "Zapdos's Egg",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "egg",
-    "course": "Tunnel",
-    "number": "73",
-    "battleReady": true,
-    "trainerType": "Item",
-    "hp": 40,
-    "stage": "Basic",
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "retreat": 0,
-    "attacks": [],
-    "abilities": [],
-    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Thunderstorm: When this Egg evolves into Zapdos, do 40 damage to each of your opponent’s Pokémon.",
-    "effect": {
-      "type": "playFossil",
-      "hp": 40,
-      "subtype": "Colorless",
-      "canRetreat": false,
-      "noPrize": true,
-      "countsAsKnockout": false,
-      "statusImmune": true,
-      "discardable": true
-    }
-  },
-  {
-    "id": "SNAP99-egg-moltres",
-    "artKey": "egg-moltres",
-    "name": "Moltres's Egg",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "egg",
-    "course": "Volcano",
-    "number": "74",
-    "battleReady": true,
-    "trainerType": "Item",
-    "hp": 40,
-    "stage": "Basic",
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "retreat": 0,
-    "attacks": [],
-    "abilities": [],
-    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Searing Heat: When this Egg evolves into Moltres, discard all Energy except Fire Energy and all other attached cards from each of your opponent’s Pokémon.",
-    "effect": {
-      "type": "playFossil",
-      "hp": 40,
-      "subtype": "Colorless",
-      "canRetreat": false,
-      "noPrize": true,
-      "countsAsKnockout": false,
-      "statusImmune": true,
-      "discardable": true
-    }
-  },
-  {
-    "id": "SNAP99-egg-articuno",
-    "artKey": "egg-articuno",
-    "name": "Articuno's Egg",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "egg",
-    "course": "Cave",
-    "number": "75",
-    "battleReady": true,
-    "trainerType": "Item",
-    "hp": 40,
-    "stage": "Basic",
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "retreat": 0,
-    "attacks": [],
-    "abilities": [],
-    "effect": {
-      "type": "playFossil",
-      "hp": 40,
-      "subtype": "Colorless",
-      "canRetreat": false,
-      "noPrize": true,
-      "countsAsKnockout": false,
-      "statusImmune": true,
-      "discardable": true
-    },
-    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Freeze Burn: When this Egg evolves into Articuno, your opponent’s Active Pokémon becomes Paralyzed and Burned. At the end of that Pokémon’s owner’s turn during Pokémon Checkup, flip 2 coins. If both are heads, it recovers from Paralysis."
-  },
-  {
-    "id": "SNAP99-sign-1",
-    "artKey": "sign-1",
-    "name": "Kingler Rock",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "sign",
-    "course": "Beach",
-    "trainerType": "Stadium",
-    "number": "76",
-    "battleReady": true,
-    "text": "Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-sign-2",
-    "artKey": "sign-2",
-    "name": "Pinsir Shadow",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "sign",
-    "course": "Tunnel",
-    "trainerType": "Stadium",
-    "number": "77",
-    "battleReady": true,
-    "text": "Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).",
-    "effect": {
-      "type": "stadiumAction",
-      "effect": {
-        "type": "snap99Pinsir"
-      }
-    }
-  },
-  {
-    "id": "SNAP99-sign-3",
-    "artKey": "sign-3",
-    "name": "Koffing Smoke",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "sign",
-    "course": "Volcano",
-    "trainerType": "Stadium",
-    "number": "78",
-    "battleReady": true,
-    "text": "Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-sign-4",
-    "artKey": "sign-4",
-    "name": "Cubone Tree",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "sign",
-    "course": "River",
-    "trainerType": "Stadium",
-    "number": "79",
-    "battleReady": true,
-    "text": "The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.",
-    "effect": {
-      "type": "noop"
-    },
-    "implementationNote": "Playable development release; rare nested legacy sequences may recover in handler order."
-  },
-  {
-    "id": "SNAP99-sign-5",
-    "artKey": "sign-5",
-    "name": "Mewtwo Constellation",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "sign",
-    "course": "Cave",
-    "trainerType": "Stadium",
-    "number": "80",
-    "battleReady": true,
-    "text": "For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-sign-6",
-    "artKey": "sign-6",
-    "name": "Mt. Dugtrio",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "sign",
-    "course": "Valley",
-    "trainerType": "Stadium",
-    "number": "81",
-    "battleReady": true,
-    "text": "Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-lab",
-    "artKey": "lab",
-    "name": "Professor Oak's Laboratory",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "environment",
-    "trainerType": "Stadium",
-    "printedRules": "Once during each player’s turn, that player may search their deck for a Pokémon, reveal it, and put it into their hand. If that player played a Professor Oak Trainer card from their hand during this turn, they may search for up to 2 Pokémon instead. Then, that player shuffles their deck.",
-    "number": "82",
-    "battleReady": true,
-    "effect": {
-      "type": "stadiumAction",
-      "effect": {
-        "type": "snap99Lab"
-      }
-    }
-  },
-  {
-    "id": "SNAP99-whirlpool",
-    "artKey": "whirlpool",
-    "name": "Whirlpool",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "environment",
-    "trainerType": "Stadium",
-    "printedRules": "Once during each player’s turn, that player may shuffle a Water Pokémon or a Basic Water Energy card from their discard pile into their deck.",
-    "number": "83",
-    "battleReady": true,
-    "effect": {
-      "type": "stadiumAction",
-      "effect": {
-        "type": "snap99Whirlpool"
-      }
-    }
-  },
-  {
-    "id": "SNAP99-lava",
-    "artKey": "lava",
-    "name": "Lava Pool",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "environment",
-    "trainerType": "Stadium",
-    "printedRules": "Whenever either player’s Pokémon moves into the Active Spot, if that Pokémon is not a Fire Pokémon, it is now Burned.",
-    "number": "84",
-    "battleReady": true,
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-waterfall",
-    "artKey": "waterfall",
-    "name": "Waterfall",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "environment",
-    "trainerType": "Stadium",
-    "printedRules": "Whenever either player’s Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.",
-    "number": "85",
-    "battleReady": true,
-    "text": "Whenever either player’s Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.",
-    "effect": {
-      "type": "triggeredEffect",
-      "event": "snap99WaterfallEntry",
-      "effect": {
-        "type": "searchChosen",
-        "source": "deck",
-        "amount": 1,
-        "filter": {
-          "kind": "energy",
-          "basicEnergy": true,
-          "subtype": "Water"
-        },
-        "optional": true
-      }
-    }
-  },
-  {
-    "id": "SNAP99-discovery",
-    "artKey": "discovery",
-    "name": "Professor Oak's Discovery",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Supporter",
-    "printedRules": "If a Pokémon Sign Stadium is in play, you may search your deck for a different Pokémon Sign Stadium and put it into play alongside that Stadium. Then, shuffle your deck. Both Stadiums remain in play and their effects apply simultaneously. Whenever either player plays a new Stadium normally, discard both of those Stadiums.",
-    "number": "86",
-    "battleReady": true,
-    "text": "If a Pokémon Sign Stadium is in play, you may search your deck for a different Pokémon Sign Stadium and put it into play alongside that Stadium. Then, shuffle your deck. Both Stadiums remain in play and their effects apply simultaneously. Whenever either player plays a new Stadium normally, discard both of those Stadiums.",
-    "effect": {
-      "type": "snap99Discovery"
-    }
-  },
-  {
-    "id": "SNAP99-evaluation",
-    "artKey": "evaluation",
-    "name": "Professor Oak's Evaluation",
-    "kind": "trainer",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Supporter",
-    "printedRules": "==You can’t have more than 1 Professor Oak’s Evaluation in your deck.==\n\nYou can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
-    "maxDeckCopies": 1,
-    "number": "87",
-    "battleReady": true,
-    "text": "==You can’t have more than 1 Professor Oak’s Evaluation in your deck.==\n\nYou can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
-    "effect": {
-      "type": "noop"
-    },
-    "implementationNote": "Playable development release; isolated attack simulation, provisional choice policy and rarity mapping. Incomplete simulations roll back atomically."
-  },
-  {
-    "id": "SNAP99-food",
-    "artKey": "food",
-    "name": "Pokémon Food",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "88",
-    "battleReady": true,
-    "printedRules": "Heal 20 damage from 1 of your Pokémon.",
-    "effect": {
-      "type": "heal",
-      "target": "selfPokemon",
-      "amount": 20
-    }
-  },
-  {
-    "id": "SNAP99-pester",
-    "artKey": "pester",
-    "name": "Pester Ball",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "89",
-    "battleReady": true,
-    "printedRules": "Discard an Energy from your opponent's Active Pokémon. Then, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.",
-    "effect": {
-      "type": "snap99PesterBall"
-    },
-    "implementationNote": "Resolve as much as possible: the switch is not conditional on discarding Energy (provisional interpretation)."
-  },
-  {
-    "id": "SNAP99-flute",
-    "artKey": "flute",
-    "name": "Poké Flute",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "printedRules": "Your Active Pokémon recovers from all Special Conditions. You may play this card even if your Active Pokémon has no Special Conditions.",
-    "number": "90",
-    "battleReady": true,
-    "effect": {
-      "type": "removeStatus",
-      "target": "selfActive"
-    }
-  },
-  {
-    "id": "SNAP99-dash",
-    "artKey": "dash",
-    "name": "Dash Engine",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "91",
-    "printedRules": "You can use this card only on the first turn of the game if you are going first. Your Active Pokémon can attack this turn.",
-    "implementationNote": "First player, first game turn only; grants Active attack permission without overriding other costs and restrictions.",
-    "battleReady": true,
-    "text": "You can use this card only on the first turn of the game if you are going first. Your Active Pokémon can attack this turn.",
-    "effect": {
-      "type": "snap99Dash"
-    }
-  },
-  {
-    "id": "SNAP99-zero-one",
-    "artKey": "zero-one",
-    "name": "ZERO-ONE",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "92",
-    "battleReady": true,
-    "printedRules": "Look at the top 5 cards of your deck and put them back in any order.",
-    "text": "Look at the top 5 cards of your deck and put them back in any order.",
-    "effect": {
-      "type": "reorderTop",
-      "count": 5
-    },
-    "implementationNote": "Provisional Item classification; effect based on recovered design summary."
-  },
-  {
-    "id": "SNAP99-camera",
-    "artKey": "camera",
-    "name": "Snap Camera",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "93",
-    "battleReady": true,
-    "printedRules": "Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
-    "text": "Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
-    "effect": {
-      "type": "snap99Camera"
-    },
-    "maxDeckCopies": 1
-  },
-  {
-    "id": "SNAP99-album",
-    "artKey": "album",
-    "name": "Pokémon Album",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "94",
-    "battleReady": true,
-    "printedRules": "Shuffle up to 3 Pokémon with different names from your discard pile into your deck.",
-    "text": "Shuffle up to 3 Pokémon with different names from your discard pile into your deck.",
-    "effect": {
-      "type": "snap99Album"
-    },
-    "maxDeckCopies": 1
-  },
-  {
-    "id": "SNAP99-goal",
-    "artKey": "goal",
-    "name": "Goal Gate",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "95",
-    "battleReady": true,
-    "printedRules": "Put a Trainer card from your discard pile into your hand.",
-    "text": "Put a Trainer card from your discard pile into your hand.",
-    "effect": {
-      "type": "searchChosen",
-      "source": "discard",
-      "amount": 1,
-      "filter": {
-        "kind": "trainer"
-      },
-      "excludePlayedTrainer": true
-    },
-    "implementationNote": "Provisional Item classification; effect based on recovered design summary."
-  },
-  {
-    "id": "SNAP99-cosmic-1",
-    "artKey": "cosmic-1",
-    "name": "Kingler Rock",
-    "kind": "trainer",
-    "rarity": "Secret Rare",
-    "designStatus": "specified",
-    "category": "cosmic",
-    "course": "Beach",
-    "trainerType": "Stadium",
-    "reprintOf": "SNAP99-sign-1",
-    "secret": true,
-    "variant": "Cosmic",
-    "number": "96",
-    "battleReady": true,
-    "text": "Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-cosmic-2",
-    "artKey": "cosmic-2",
-    "name": "Pinsir Shadow",
-    "kind": "trainer",
-    "rarity": "Secret Rare",
-    "designStatus": "specified",
-    "category": "cosmic",
-    "course": "Tunnel",
-    "trainerType": "Stadium",
-    "reprintOf": "SNAP99-sign-2",
-    "secret": true,
-    "variant": "Cosmic",
-    "number": "97",
-    "battleReady": true,
-    "text": "Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).",
-    "effect": {
-      "type": "stadiumAction",
-      "effect": {
-        "type": "snap99Pinsir"
-      }
-    }
-  },
-  {
-    "id": "SNAP99-cosmic-3",
-    "artKey": "cosmic-3",
-    "name": "Koffing Smoke",
-    "kind": "trainer",
-    "rarity": "Secret Rare",
-    "designStatus": "specified",
-    "category": "cosmic",
-    "course": "Volcano",
-    "trainerType": "Stadium",
-    "reprintOf": "SNAP99-sign-3",
-    "secret": true,
-    "variant": "Cosmic",
-    "number": "98",
-    "battleReady": true,
-    "text": "Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-cosmic-4",
-    "artKey": "cosmic-4",
-    "name": "Cubone Tree",
-    "kind": "trainer",
-    "rarity": "Secret Rare",
-    "designStatus": "specified",
-    "category": "cosmic",
-    "course": "River",
-    "trainerType": "Stadium",
-    "reprintOf": "SNAP99-sign-4",
-    "secret": true,
-    "variant": "Cosmic",
-    "number": "99",
-    "battleReady": true,
-    "text": "The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.",
-    "effect": {
-      "type": "noop"
-    },
-    "implementationNote": "Playable development release; rare nested legacy sequences may recover in handler order."
-  },
-  {
-    "id": "SNAP99-cosmic-5",
-    "artKey": "cosmic-5",
-    "name": "Mewtwo Constellation",
-    "kind": "trainer",
-    "rarity": "Secret Rare",
-    "designStatus": "specified",
-    "category": "cosmic",
-    "course": "Cave",
-    "trainerType": "Stadium",
-    "reprintOf": "SNAP99-sign-5",
-    "secret": true,
-    "variant": "Cosmic",
-    "number": "100",
-    "battleReady": true,
-    "text": "For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-cosmic-6",
-    "artKey": "cosmic-6",
-    "name": "Mt. Dugtrio",
-    "kind": "trainer",
-    "rarity": "Secret Rare",
-    "designStatus": "specified",
-    "category": "cosmic",
-    "course": "Valley",
-    "trainerType": "Stadium",
-    "reprintOf": "SNAP99-sign-6",
-    "secret": true,
-    "variant": "Cosmic",
-    "number": "101",
-    "battleReady": true,
-    "text": "Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-ball-chansey",
-    "artKey": "ball-chansey",
-    "name": "Ball Chansey",
-    "kind": "pokemon",
-    "rarity": "Uncommon",
-    "category": "additionalForm",
-    "course": "Beach",
-    "number": "102",
-    "numberProvisional": true,
-    "designStatus": "specified",
-    "battleReady": true,
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "hp": 130,
-    "retreat": 2,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Defence Curl",
-        "cost": "CC",
-        "damage": 0,
-        "damageText": null,
-        "text": "During your opponent’s next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
-        "effect": {
-          "type": "modifier",
-          "stat": "damageReduction",
-          "scope": "self",
-          "target": "self",
-          "amount": 30,
-          "duration": "opponentTurn"
-        }
-      },
-      {
-        "name": "Ball Bounce",
-        "cost": "CCCC",
-        "damage": 0,
-        "damageText": "50×",
-        "text": "Flip 4 coins. This attack does 50 damage for each heads.",
-        "effect": {
-          "type": "coinDamage",
-          "coins": 4,
-          "amount": 50
-        }
-      }
-    ],
-    "abilities": [],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-koffing-torment",
-    "artKey": "koffing-torment",
-    "name": "Koffing's Torment",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "category": "equipment",
-    "course": "Cave",
-    "number": "103",
-    "numberProvisional": true,
-    "trainerType": "Item",
-    "designStatus": "specified",
-    "battleReady": true,
-    "text": "You can use this card only if you discard another card from your hand. Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.",
-    "implementationNote": "Implemented with chosen hand discard and both owners choosing their replacements.",
-    "effect": {
-      "type": "snap99Torment"
-    }
-  },
-  {
-    "id": "SNAP99-todd",
-    "artKey": "todd",
-    "name": "Todd Snap",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Supporter",
-    "number": "104",
-    "battleReady": true,
-    "text": "Draw a card for each of your opponent’s Benched Pokémon.",
-    "effect": {
-      "type": "fieldCountDraw",
-      "side": "opponent",
-      "benchOnly": true,
-      "filter": {}
-    }
-  },
-  {
-    "id": "SNAP99-fallen-logs",
-    "artKey": "fallen-logs",
-    "name": "Fallen Logs",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Stadium",
-    "number": "105",
-    "battleReady": true,
-    "text": "Prevent all effects of attacks used by either player done to their opponent’s Active Pokémon, except damage.",
-    "effect": {
-      "type": "noop"
-    }
-  },
-  {
-    "id": "SNAP99-reflecting-pool",
-    "artKey": "reflecting-pool",
-    "name": "Reflecting Pool",
-    "kind": "trainer",
-    "rarity": "Uncommon",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Stadium",
-    "number": "106",
-    "battleReady": true,
-    "text": "Once during each player’s turn, that player may draw cards until they have the same number of cards in their hand as their opponent.",
-    "effect": {
-      "type": "stadiumAction",
-      "effect": {
-        "type": "drawToHandSize",
-        "matchSide": "opponent"
-      }
-    }
-  },
-  {
-    "id": "SNAP99-fighting-magmar",
-    "artKey": "fighting-magmar",
-    "name": "Fighting Magmar",
-    "kind": "trainer",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "category": "trainer",
-    "trainerType": "Item",
-    "number": "107",
-    "battleReady": true,
-    "text": "==You can’t have more than 1 Fighting Magmar in your deck.==\n\nChoose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against your opponent’s chosen Pokémon as if both Pokémon were in the Active Spot. __(Neither Pokémon changes its position.)__ You must have the necessary Energy to use that attack. Your turn ends after that attack is resolved.",
-    "effect": {
-      "type": "snap99FightingMagmar"
-    },
-    "maxDeckCopies": 1,
-    "implementationNote": "Uses a temporary attack-only positional projection; the ordinary attack resolver, choices and Energy payments run before returning to real positions and resolving Knock Outs. Explicit repeat-attack effects are excluded in this playtest.",
-    "printedRules": "==You can’t have more than 1 Fighting Magmar in your deck.==\n\nChoose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against your opponent’s chosen Pokémon as if both Pokémon were in the Active Spot. __(Neither Pokémon changes its position.)__ You must have the necessary Energy to use that attack. Your turn ends after that attack is resolved."
-  },
-  {
-    "id": "SNAP99-mystery-ditto",
-    "artKey": "mystery-ditto",
-    "category": "mystery",
-    "species": "Ditto",
-    "course": "Valley",
-    "number": "108",
-    "name": "??? — Transform",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "battleReady": true,
-    "types": [
-      "Colorless"
-    ],
-    "subtype": "Colorless",
-    "hp": 60,
-    "retreat": 1,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": null,
-    "resistanceValue": null,
-    "stage": "Basic",
-    "attacks": [],
-    "abilities": [
-      {
-        "name": "Transforming",
-        "text": "Once during your turn, you may evolve this Pokémon into any Stage 1 or Stage 2 Pokémon from your hand. You cannot use this Ability on your first turn or the turn this Pokémon was put into play.",
-        "type": "activated",
-        "oncePerTurn": true,
-        "effect": {
-          "type": "snap99Transforming"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false
-  },
-  {
-    "id": "SNAP99-radiant-mew",
-    "artKey": "radiant-mew",
-    "name": "? Radiant Mew ?",
-    "species": "Mew",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "designStatus": "specified",
-    "course": "Rainbow Cloud",
-    "category": "mystery",
-    "number": "109",
-    "printedNumber": "78",
-    "types": [
-      "Psychic"
-    ],
-    "subtype": "Psychic",
-    "hp": 110,
-    "retreat": 1,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": "Fighting",
-    "resistanceValue": "-30",
-    "stage": "Basic",
-    "attacks": [
-      {
-        "name": "Teleport",
-        "cost": "",
-        "damage": 0,
-        "damageText": null,
-        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
-        "effect": {
-          "type": "switch",
-          "side": "self"
-        }
-      },
-      {
-        "name": "Psychic Scatter",
-        "cost": "PP",
-        "damage": 0,
-        "damageText": null,
-        "text": "Put 5 damage counters on your opponent’s Pokémon in any way you like.",
-        "effect": {
-          "type": "snap99LightningFast",
-          "remaining": 5
-        }
-      }
-    ],
-    "abilities": [],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false,
-    "battleReady": true
+    "printedNumber": "76"
   },
   {
     "id": "SNAP99-shielded-mew",
@@ -4929,7 +4387,7 @@ const DESIGN=[
     "designStatus": "specified",
     "course": "Rainbow Cloud",
     "category": "mystery",
-    "number": "110",
+    "number": "77",
     "printedNumber": "77",
     "types": [
       "Psychic"
@@ -4987,132 +4445,355 @@ const DESIGN=[
     "battleReady": true
   },
   {
-    "id": "SNAP99-sleeping-snorlax",
-    "artKey": "sleeping-snorlax",
-    "name": "? Sleeping Snorlax ?",
-    "species": "Snorlax",
+    "id": "SNAP99-radiant-mew",
+    "artKey": "radiant-mew",
+    "name": "? Radiant Mew ?",
+    "species": "Mew",
     "kind": "pokemon",
-    "rarity": "Uncommon",
+    "rarity": "Rare",
     "designStatus": "specified",
-    "course": "Beach",
+    "course": "Rainbow Cloud",
     "category": "mystery",
-    "number": "111",
-    "printedNumber": "15",
+    "number": "78",
+    "printedNumber": "78",
     "types": [
-      "Colorless"
+      "Psychic"
     ],
-    "subtype": "Colorless",
-    "hp": 140,
-    "retreat": 4,
+    "subtype": "Psychic",
+    "hp": 110,
+    "retreat": 1,
     "weakness": null,
     "weaknessValue": null,
-    "resistance": null,
-    "resistanceValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
     "stage": "Basic",
     "attacks": [
       {
-        "name": "Yawn",
-        "cost": "C",
+        "name": "Teleport",
+        "cost": "",
         "damage": 0,
         "damageText": null,
-        "text": "Both Active Pokémon are now Asleep.",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
         "effect": {
-          "type": "sequence",
-          "effects": [
-            {
-              "type": "status",
-              "target": "selfActive",
-              "status": "sleep"
-            },
-            {
-              "type": "status",
-              "target": "opponentActive",
-              "status": "sleep"
-            }
-          ]
+          "type": "switch",
+          "side": "self"
         }
       },
       {
-        "name": "Headbutt",
-        "cost": "CCC",
-        "damage": 70,
-        "damageText": "70",
-        "text": "",
+        "name": "Psychic Scatter",
+        "cost": "PP",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 5 damage counters on your opponent’s Pokémon in any way you like.",
         "effect": {
-          "type": "noop"
+          "type": "snap99LightningFast",
+          "remaining": 5
         }
       }
     ],
-    "abilities": [
-      {
-        "name": "Do Not Disturb",
-        "text": "As long as this Pokémon is in the Active Spot, neither player can play Stadium cards from their hand.",
-        "type": "passive",
-        "activeOnly": true,
-        "effect": {
-          "type": "actionLock",
-          "cardType": "Stadium",
-          "duration": "whileActive"
-        }
-      }
-    ],
+    "abilities": [],
     "points": 1,
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true
   },
   {
-    "id": "SNAP99-shadow-haunter",
-    "artKey": "shadow-haunter",
-    "number": "112",
-    "name": "? Shadow Haunter ?",
-    "kind": "pokemon",
-    "rarity": "Rare",
-    "category": "mystery",
-    "species": "Haunter",
-    "course": "Tunnel",
-    "types": [
-      "Darkness"
-    ],
-    "subtype": "Darkness",
-    "stage": "Basic",
-    "hp": 90,
-    "retreat": 1,
-    "weakness": null,
-    "weaknessValue": null,
-    "resistance": null,
-    "resistanceValue": null,
-    "attacks": [
-      {
-        "name": "Phase Punch",
-        "cost": "DD",
-        "damage": 0,
-        "damageText": null,
-        "text": "This attack does 60 damage to 1 of your opponent’s Pokémon. __(Don’t apply Weakness and Resistance for Benched Pokémon.)__",
-        "effect": {
-          "type": "selectedDamage",
-          "target": "opponentPokemon",
-          "amount": 60
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Ethereal Form",
-        "text": "Prevent all effects of Trainer cards and attacks done to this Pokémon, except damage.",
-        "type": "passive",
-        "effect": {
-          "type": "noop"
-        }
-      }
-    ],
-    "points": 1,
-    "prizeCards": 1,
-    "ruleBox": false,
-    "maxDeckCopies": 4,
+    "id": "SNAP99-egg-zapdos",
+    "artKey": "egg-zapdos",
+    "name": "Zapdos's Egg",
+    "kind": "trainer",
+    "rarity": "Uncommon",
     "designStatus": "specified",
-    "printedNumber": "23",
-    "battleReady": true
+    "category": "egg",
+    "course": "Tunnel",
+    "number": "79",
+    "battleReady": true,
+    "trainerType": "Item",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "attacks": [],
+    "abilities": [],
+    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Thunderstorm: When this Egg evolves into Zapdos, do 40 damage to each of your opponent’s Pokémon.",
+    "effect": {
+      "type": "playFossil",
+      "hp": 40,
+      "subtype": "Colorless",
+      "canRetreat": false,
+      "noPrize": true,
+      "countsAsKnockout": false,
+      "statusImmune": true,
+      "discardable": true
+    },
+    "printedNumber": "79"
+  },
+  {
+    "id": "SNAP99-egg-moltres",
+    "artKey": "egg-moltres",
+    "name": "Moltres's Egg",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "egg",
+    "course": "Volcano",
+    "number": "80",
+    "battleReady": true,
+    "trainerType": "Item",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "attacks": [],
+    "abilities": [],
+    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Searing Heat: When this Egg evolves into Moltres, discard all Energy except Fire Energy and all other attached cards from each of your opponent’s Pokémon.",
+    "effect": {
+      "type": "playFossil",
+      "hp": 40,
+      "subtype": "Colorless",
+      "canRetreat": false,
+      "noPrize": true,
+      "countsAsKnockout": false,
+      "statusImmune": true,
+      "discardable": true
+    },
+    "printedNumber": "80"
+  },
+  {
+    "id": "SNAP99-egg-articuno",
+    "artKey": "egg-articuno",
+    "name": "Articuno's Egg",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "egg",
+    "course": "Cave",
+    "number": "81",
+    "battleReady": true,
+    "trainerType": "Item",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "attacks": [],
+    "abilities": [],
+    "effect": {
+      "type": "playFossil",
+      "hp": 40,
+      "subtype": "Colorless",
+      "canRetreat": false,
+      "noPrize": true,
+      "countsAsKnockout": false,
+      "statusImmune": true,
+      "discardable": true
+    },
+    "text": "Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Freeze Burn: When this Egg evolves into Articuno, your opponent’s Active Pokémon becomes Paralyzed and Burned. At the end of that Pokémon’s owner’s turn during Pokémon Checkup, flip 2 coins. If both are heads, it recovers from Paralysis.",
+    "printedNumber": "81"
+  },
+  {
+    "id": "SNAP99-food",
+    "artKey": "food",
+    "name": "Pokémon Food",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "82",
+    "battleReady": true,
+    "printedRules": "Heal 20 damage from 1 of your Pokémon.",
+    "effect": {
+      "type": "heal",
+      "target": "selfPokemon",
+      "amount": 20
+    },
+    "printedNumber": "82"
+  },
+  {
+    "id": "SNAP99-pester",
+    "artKey": "pester",
+    "name": "Pester Ball",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "83",
+    "battleReady": true,
+    "printedRules": "Discard an Energy from your opponent's Active Pokémon. Then, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.",
+    "effect": {
+      "type": "snap99PesterBall"
+    },
+    "implementationNote": "Resolve as much as possible: the switch is not conditional on discarding Energy (provisional interpretation).",
+    "printedNumber": "83"
+  },
+  {
+    "id": "SNAP99-flute",
+    "artKey": "flute",
+    "name": "Poké Flute",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "printedRules": "Your Active Pokémon recovers from all Special Conditions. You may play this card even if your Active Pokémon has no Special Conditions.",
+    "number": "84",
+    "battleReady": true,
+    "effect": {
+      "type": "removeStatus",
+      "target": "selfActive"
+    },
+    "printedNumber": "84"
+  },
+  {
+    "id": "SNAP99-dash",
+    "artKey": "dash",
+    "name": "Dash Engine",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "85",
+    "printedRules": "You can use this card only on the first turn of the game if you are going first. Your Active Pokémon can attack this turn.",
+    "implementationNote": "First player, first game turn only; grants Active attack permission without overriding other costs and restrictions.",
+    "battleReady": true,
+    "text": "You can use this card only on the first turn of the game if you are going first. Your Active Pokémon can attack this turn.",
+    "effect": {
+      "type": "snap99Dash"
+    },
+    "printedNumber": "85"
+  },
+  {
+    "id": "SNAP99-zero-one",
+    "artKey": "zero-one",
+    "name": "ZERO-ONE",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "86",
+    "battleReady": true,
+    "printedRules": "Look at the top 5 cards of your deck and put them back in any order.",
+    "text": "Look at the top 5 cards of your deck and put them back in any order.",
+    "effect": {
+      "type": "reorderTop",
+      "count": 5
+    },
+    "implementationNote": "Provisional Item classification; effect based on recovered design summary.",
+    "printedNumber": "86"
+  },
+  {
+    "id": "SNAP99-camera",
+    "artKey": "camera",
+    "name": "Snap Camera",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "87",
+    "battleReady": true,
+    "printedRules": "Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "text": "Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "snap99Camera"
+    },
+    "maxDeckCopies": 1,
+    "printedNumber": "87"
+  },
+  {
+    "id": "SNAP99-album",
+    "artKey": "album",
+    "name": "Pokémon Album",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "88",
+    "battleReady": true,
+    "printedRules": "Shuffle up to 3 Pokémon with different names from your discard pile into your deck.",
+    "text": "Shuffle up to 3 Pokémon with different names from your discard pile into your deck.",
+    "effect": {
+      "type": "snap99Album"
+    },
+    "maxDeckCopies": 1,
+    "printedNumber": "88"
+  },
+  {
+    "id": "SNAP99-goal",
+    "artKey": "goal",
+    "name": "Goal Gate",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "89",
+    "battleReady": true,
+    "printedRules": "Put a Trainer card from your discard pile into your hand.",
+    "text": "Put a Trainer card from your discard pile into your hand.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "discard",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer"
+      },
+      "excludePlayedTrainer": true
+    },
+    "implementationNote": "Provisional Item classification; effect based on recovered design summary.",
+    "printedNumber": "89"
+  },
+  {
+    "id": "SNAP99-koffing-torment",
+    "artKey": "koffing-torment",
+    "name": "Koffing's Torment",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "category": "equipment",
+    "course": "Cave",
+    "number": "90",
+    "trainerType": "Item",
+    "designStatus": "specified",
+    "battleReady": true,
+    "text": "You can use this card only if you discard another card from your hand. Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.",
+    "implementationNote": "Implemented with chosen hand discard and both owners choosing their replacements.",
+    "effect": {
+      "type": "snap99Torment"
+    },
+    "printedNumber": "90"
+  },
+  {
+    "id": "SNAP99-fighting-magmar",
+    "artKey": "fighting-magmar",
+    "name": "Fighting Magmar",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "91",
+    "battleReady": true,
+    "text": "==You can’t have more than 1 Fighting Magmar in your deck.==\n\nChoose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against your opponent’s chosen Pokémon as if both Pokémon were in the Active Spot. __(Neither Pokémon changes its position.)__ You must have the necessary Energy to use that attack. Your turn ends after that attack is resolved.",
+    "effect": {
+      "type": "snap99FightingMagmar"
+    },
+    "maxDeckCopies": 1,
+    "implementationNote": "Uses a temporary attack-only positional projection; the ordinary attack resolver, choices and Energy payments run before returning to real positions and resolving Knock Outs. Explicit repeat-attack effects are excluded in this playtest.",
+    "printedRules": "==You can’t have more than 1 Fighting Magmar in your deck.==\n\nChoose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against your opponent’s chosen Pokémon as if both Pokémon were in the Active Spot. __(Neither Pokémon changes its position.)__ You must have the necessary Energy to use that attack. Your turn ends after that attack is resolved.",
+    "printedNumber": "91"
   },
   {
     "id": "SNAP99-magnemite-monitor",
@@ -5123,7 +4804,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "113",
+    "number": "92",
     "printedNumber": "92",
     "battleReady": true,
     "text": "Search your deck for a Trainer card or a Basic Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -5157,7 +4838,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "114",
+    "number": "93",
     "printedNumber": "93",
     "battleReady": true,
     "text": "Search your deck for a Basic Pokémon or an Evolution Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -5191,7 +4872,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "115",
+    "number": "94",
     "printedNumber": "94",
     "battleReady": true,
     "text": "Search your deck for a Zapdos’s Egg, Moltres’s Egg, or Articuno’s Egg card, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -5222,7 +4903,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "116",
+    "number": "95",
     "printedNumber": "95",
     "battleReady": true,
     "text": "Put a Basic Pokémon from your discard pile into your hand.",
@@ -5245,7 +4926,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "117",
+    "number": "96",
     "printedNumber": "96",
     "battleReady": true,
     "text": "Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -5272,7 +4953,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "118",
+    "number": "97",
     "printedNumber": "97",
     "battleReady": true,
     "text": "Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -5299,7 +4980,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "119",
+    "number": "98",
     "printedNumber": "98",
     "battleReady": true,
     "text": "Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -5326,7 +5007,7 @@ const DESIGN=[
     "designStatus": "specified",
     "category": "trainer",
     "trainerType": "Item",
-    "number": "120",
+    "number": "99",
     "printedNumber": "99",
     "battleReady": true,
     "text": "You can use this card only if you have at least 1 Benched Pokémon.\n\nShuffle 1 of your Pokémon and all cards attached to it into your deck.",
@@ -5336,10 +5017,437 @@ const DESIGN=[
       "includeAttached": true,
       "snap99OaksGetaway": true
     }
+  },
+  {
+    "id": "SNAP99-sign-1",
+    "artKey": "sign-1",
+    "name": "Kingler Rock",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "sign",
+    "course": "Beach",
+    "trainerType": "Stadium",
+    "number": "100",
+    "battleReady": true,
+    "text": "Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "100"
+  },
+  {
+    "id": "SNAP99-sign-2",
+    "artKey": "sign-2",
+    "name": "Pinsir Shadow",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "sign",
+    "course": "Tunnel",
+    "trainerType": "Stadium",
+    "number": "101",
+    "battleReady": true,
+    "text": "Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "snap99Pinsir"
+      }
+    },
+    "printedNumber": "101"
+  },
+  {
+    "id": "SNAP99-sign-3",
+    "artKey": "sign-3",
+    "name": "Koffing Smoke",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "sign",
+    "course": "Volcano",
+    "trainerType": "Stadium",
+    "number": "102",
+    "battleReady": true,
+    "text": "Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "102"
+  },
+  {
+    "id": "SNAP99-sign-4",
+    "artKey": "sign-4",
+    "name": "Cubone Tree",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "sign",
+    "course": "River",
+    "trainerType": "Stadium",
+    "number": "103",
+    "battleReady": true,
+    "text": "The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.",
+    "effect": {
+      "type": "noop"
+    },
+    "implementationNote": "Playable development release; rare nested legacy sequences may recover in handler order.",
+    "printedNumber": "103"
+  },
+  {
+    "id": "SNAP99-sign-5",
+    "artKey": "sign-5",
+    "name": "Mewtwo Constellation",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "sign",
+    "course": "Cave",
+    "trainerType": "Stadium",
+    "number": "104",
+    "battleReady": true,
+    "text": "For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "104"
+  },
+  {
+    "id": "SNAP99-sign-6",
+    "artKey": "sign-6",
+    "name": "Mt. Dugtrio",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "sign",
+    "course": "Valley",
+    "trainerType": "Stadium",
+    "number": "105",
+    "battleReady": true,
+    "text": "Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "105"
+  },
+  {
+    "id": "SNAP99-lab",
+    "artKey": "lab",
+    "name": "Professor Oak's Laboratory",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "environment",
+    "trainerType": "Stadium",
+    "printedRules": "Once during each player’s turn, that player may search their deck for a Pokémon, reveal it, and put it into their hand. If that player played a Professor Oak Trainer card from their hand during this turn, they may search for up to 2 Pokémon instead. Then, that player shuffles their deck.",
+    "number": "106",
+    "battleReady": true,
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "snap99Lab"
+      }
+    },
+    "printedNumber": "106"
+  },
+  {
+    "id": "SNAP99-whirlpool",
+    "artKey": "whirlpool",
+    "name": "Whirlpool",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "environment",
+    "trainerType": "Stadium",
+    "printedRules": "Once during each player’s turn, that player may shuffle a Water Pokémon or a Basic Water Energy card from their discard pile into their deck.",
+    "number": "107",
+    "battleReady": true,
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "snap99Whirlpool"
+      }
+    },
+    "printedNumber": "107"
+  },
+  {
+    "id": "SNAP99-lava",
+    "artKey": "lava",
+    "name": "Lava Pool",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "environment",
+    "trainerType": "Stadium",
+    "printedRules": "Whenever either player’s Pokémon moves into the Active Spot, if that Pokémon is not a Fire Pokémon, it is now Burned.",
+    "number": "108",
+    "battleReady": true,
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "108"
+  },
+  {
+    "id": "SNAP99-waterfall",
+    "artKey": "waterfall",
+    "name": "Waterfall",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "environment",
+    "trainerType": "Stadium",
+    "printedRules": "Whenever either player’s Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.",
+    "number": "109",
+    "battleReady": true,
+    "text": "Whenever either player’s Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.",
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "snap99WaterfallEntry",
+      "effect": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "energy",
+          "basicEnergy": true,
+          "subtype": "Water"
+        },
+        "optional": true
+      }
+    },
+    "printedNumber": "109"
+  },
+  {
+    "id": "SNAP99-fallen-logs",
+    "artKey": "fallen-logs",
+    "name": "Fallen Logs",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Stadium",
+    "number": "110",
+    "battleReady": true,
+    "text": "Prevent all effects of attacks used by either player done to their opponent’s Active Pokémon, except damage.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "110"
+  },
+  {
+    "id": "SNAP99-reflecting-pool",
+    "artKey": "reflecting-pool",
+    "name": "Reflecting Pool",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Stadium",
+    "number": "111",
+    "battleReady": true,
+    "text": "Once during each player’s turn, that player may draw cards until they have the same number of cards in their hand as their opponent.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "drawToHandSize",
+        "matchSide": "opponent"
+      }
+    },
+    "printedNumber": "111"
+  },
+  {
+    "id": "SNAP99-discovery",
+    "artKey": "discovery",
+    "name": "Professor Oak's Discovery",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Supporter",
+    "printedRules": "If a Pokémon Sign Stadium is in play, you may search your deck for a different Pokémon Sign Stadium and put it into play alongside that Stadium. Then, shuffle your deck. Both Stadiums remain in play and their effects apply simultaneously. Whenever either player plays a new Stadium normally, discard both of those Stadiums.",
+    "number": "112",
+    "battleReady": true,
+    "text": "If a Pokémon Sign Stadium is in play, you may search your deck for a different Pokémon Sign Stadium and put it into play alongside that Stadium. Then, shuffle your deck. Both Stadiums remain in play and their effects apply simultaneously. Whenever either player plays a new Stadium normally, discard both of those Stadiums.",
+    "effect": {
+      "type": "snap99Discovery"
+    },
+    "printedNumber": "112"
+  },
+  {
+    "id": "SNAP99-evaluation",
+    "artKey": "evaluation",
+    "name": "Professor Oak's Evaluation",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Supporter",
+    "printedRules": "==You can’t have more than 1 Professor Oak’s Evaluation in your deck.==\n\nYou can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
+    "maxDeckCopies": 1,
+    "number": "113",
+    "battleReady": true,
+    "text": "==You can’t have more than 1 Professor Oak’s Evaluation in your deck.==\n\nYou can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.",
+    "effect": {
+      "type": "noop"
+    },
+    "implementationNote": "Playable development release; isolated attack simulation, provisional choice policy and rarity mapping. Incomplete simulations roll back atomically.",
+    "printedNumber": "113"
+  },
+  {
+    "id": "SNAP99-todd",
+    "artKey": "todd",
+    "name": "Todd Snap",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Supporter",
+    "number": "114",
+    "battleReady": true,
+    "text": "Draw a card for each of your opponent’s Benched Pokémon.",
+    "effect": {
+      "type": "fieldCountDraw",
+      "side": "opponent",
+      "benchOnly": true,
+      "filter": {}
+    },
+    "printedNumber": "114"
+  },
+  {
+    "id": "SNAP99-cosmic-1",
+    "artKey": "cosmic-1",
+    "name": "Kingler Rock",
+    "kind": "trainer",
+    "rarity": "Secret Rare",
+    "designStatus": "specified",
+    "category": "cosmic",
+    "course": "Beach",
+    "trainerType": "Stadium",
+    "reprintOf": "SNAP99-sign-1",
+    "secret": true,
+    "variant": "Cosmic",
+    "number": "115",
+    "battleReady": true,
+    "text": "Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "115"
+  },
+  {
+    "id": "SNAP99-cosmic-2",
+    "artKey": "cosmic-2",
+    "name": "Pinsir Shadow",
+    "kind": "trainer",
+    "rarity": "Secret Rare",
+    "designStatus": "specified",
+    "category": "cosmic",
+    "course": "Tunnel",
+    "trainerType": "Stadium",
+    "reprintOf": "SNAP99-sign-2",
+    "secret": true,
+    "variant": "Cosmic",
+    "number": "116",
+    "battleReady": true,
+    "text": "Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "snap99Pinsir"
+      }
+    },
+    "printedNumber": "116"
+  },
+  {
+    "id": "SNAP99-cosmic-3",
+    "artKey": "cosmic-3",
+    "name": "Koffing Smoke",
+    "kind": "trainer",
+    "rarity": "Secret Rare",
+    "designStatus": "specified",
+    "category": "cosmic",
+    "course": "Volcano",
+    "trainerType": "Stadium",
+    "reprintOf": "SNAP99-sign-3",
+    "secret": true,
+    "variant": "Cosmic",
+    "number": "117",
+    "battleReady": true,
+    "text": "Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "117"
+  },
+  {
+    "id": "SNAP99-cosmic-4",
+    "artKey": "cosmic-4",
+    "name": "Cubone Tree",
+    "kind": "trainer",
+    "rarity": "Secret Rare",
+    "designStatus": "specified",
+    "category": "cosmic",
+    "course": "River",
+    "trainerType": "Stadium",
+    "reprintOf": "SNAP99-sign-4",
+    "secret": true,
+    "variant": "Cosmic",
+    "number": "118",
+    "battleReady": true,
+    "text": "The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.",
+    "effect": {
+      "type": "noop"
+    },
+    "implementationNote": "Playable development release; rare nested legacy sequences may recover in handler order.",
+    "printedNumber": "118"
+  },
+  {
+    "id": "SNAP99-cosmic-5",
+    "artKey": "cosmic-5",
+    "name": "Mewtwo Constellation",
+    "kind": "trainer",
+    "rarity": "Secret Rare",
+    "designStatus": "specified",
+    "category": "cosmic",
+    "course": "Cave",
+    "trainerType": "Stadium",
+    "reprintOf": "SNAP99-sign-5",
+    "secret": true,
+    "variant": "Cosmic",
+    "number": "119",
+    "battleReady": true,
+    "text": "For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "119"
+  },
+  {
+    "id": "SNAP99-cosmic-6",
+    "artKey": "cosmic-6",
+    "name": "Mt. Dugtrio",
+    "kind": "trainer",
+    "rarity": "Secret Rare",
+    "designStatus": "specified",
+    "category": "cosmic",
+    "course": "Valley",
+    "trainerType": "Stadium",
+    "reprintOf": "SNAP99-sign-6",
+    "secret": true,
+    "variant": "Cosmic",
+    "number": "120",
+    "battleReady": true,
+    "text": "Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).",
+    "effect": {
+      "type": "noop"
+    },
+    "printedNumber": "120"
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});
 const CARDS=DESIGN.filter(x=>x.battleReady).map(x=>Object.freeze({...x,setId:SET.id,source:'tcg',battleFormat:'classic',image:'',imageLarge:'',maxDeckCopies:x.maxDeckCopies??4,battleEnabled:true,deckEligible:true,support:{status:'FULL',reasons:[]}}));
 const cardById=id=>CARDS.find(x=>x.id===id)||null;
-return {SET,CARDS,DESIGN,cardById};
+// Collector numbers are not internal IDs. In particular, SNAP99-004 is Charmander, not print 004.
+const cardByNumber=number=>{const n=String(number??'');return /^\d{1,3}$/.test(n)?CARDS.find(x=>Number(x.number)===Number(n))||null:null;};
+return {SET,CARDS,DESIGN,cardById,cardByNumber};
 });
