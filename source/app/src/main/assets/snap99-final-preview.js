@@ -7,10 +7,10 @@ let dialog=null;
 function open(){
  if(dialog?.open)return;
  dialog=el('dialog','snap99-final-preview');dialog.setAttribute('aria-label','Pokémon Island artwork preview');
- const header=el('div','snap99-final-head');const title=el('div');title.append(el('h2','','Pokémon Island'),el('p','','120 final prints · preview only'));const close=el('button','secondary','CLOSE');close.type='button';header.append(title,close);
+ const header=el('div','snap99-final-head');const title=el('div');title.append(el('h2','','Pokémon Island'),el('p','','120 final prints · artwork gallery'));const close=el('button','secondary','CLOSE');close.type='button';header.append(title,close);
  const filters=el('div','snap99-final-filters');const area=el('select');area.setAttribute('aria-label','Filter by area');for(const name of ['All areas',...new Set(api.CARDS.map(c=>c.area))]){const opt=el('option','',name);opt.value=name;area.append(opt);}const search=el('input');search.type='search';search.placeholder='Search name or number';search.setAttribute('aria-label','Search cards');filters.append(area,search);
  const list=el('div','snap99-final-list');const detail=el('div','snap99-final-detail');detail.hidden=true;
- const pack=el('div','snap99-final-pack');const pi=el('img');pi.src=api.SET.boosterImage;pi.alt='Pokémon Island booster';pack.append(pi,el('div','','Final booster artwork · collection and battle integration pending.'));
+ const pack=el('div','snap99-final-pack');const pi=el('img');pi.src=api.SET.boosterImage;pi.alt='Pokémon Island booster';pack.append(pi,el('div','','Final booster artwork · battle artwork available; collection and booster release pending.'));
  const status=el('p','snap99-final-status');status.setAttribute('aria-live','polite');
  function back(){detail.hidden=true;detail.replaceChildren();filters.hidden=false;list.hidden=false;pack.hidden=false;status.hidden=false;}
  function show(c){filters.hidden=true;list.hidden=true;pack.hidden=true;status.hidden=true;detail.hidden=false;detail.replaceChildren();const b=el('button','secondary','‹ BACK TO CARDS');b.type='button';b.onclick=back;const im=el('img');im.src=c.image;im.alt=c.name;detail.append(b,el('p','',String(c.number).padStart(3,'0')+' · '+c.name+' · '+c.rarity),im);}

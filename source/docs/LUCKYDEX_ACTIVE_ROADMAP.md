@@ -1347,3 +1347,6 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 
 ### v0.69.1214kw — SNAP99 final catalogue
 - Final 120 collector numbers and names, stable gameplay IDs, separate number lookup and delta copy-limit parity. Nine new catalogue tests; final focused 89/89. See SNAP99_FINAL_1214kw.md for regression status and outstanding artwork/booster integration.
+
+### v0.69.1214kx — SNAP99 final battle artwork
+- All 120 bundled final prints wired by collector number, stable IDs, offline battle and deck editor artwork, booster art metadata, new CI guard. Collection/booster acquisition still gated. See SNAP99_FINAL_1214kx.md.

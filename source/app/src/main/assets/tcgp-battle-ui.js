@@ -140,6 +140,9 @@
   }
   function resolveCardArtUrl(cardId,sideName){
     const gameplay=data.cardById(cardId);
+    // SNAP99 has one authoritative bundled image per stable gameplay ID.
+    // Do not let stale provisional owned-row art replace the final physical print.
+    if(gameplay?.setId==='SNAP99'&&gameplay.image)return gameplay.image;
     if(gameplay?.source==='tcg'){const owned=exactBattleArtRow(gameplay.id||cardId);let image=String(owned?.image||owned?.imageUrl||gameplay.image||'');if(!image&&/^SNAP(?:FLORIO|FOUNJA)-\d{3}$/i.test(gameplay.id)){const key=String(gameplay.id).split('-')[0],num=String(gameplay.id).split('-')[1],library=root?.LuckyDexCardArt;if(library?.isInstalled?.(key))image=library.localPath(key,'cards/'+num+'.webp');}return image;}
     if(sideName==='player'&&currentDeckAppearance&&deps.workspace.selectedPrint){const selected=deps.workspace.selectedPrint(currentDeckAppearance,gameplay?.id||cardId,currentDeckAppearance._ownedRows||(battleArtPass?(battleArtPass.owned||(battleArtPass.owned=ownedRows())):ownedRows()));if(selected&&selected!==cardId)return cardArtUrl(selected);}
     let id=String(cardId||'').toUpperCase();if(id==='BASIC-POKE-BALL')id='P-A-005';const match=/^([A-Z0-9]+(?:-[A-Z])?)-(\d+)$/.exec(id);

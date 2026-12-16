@@ -1,4 +1,4 @@
-/* Original Pokémon Snap (1999), development catalogue. No final artwork or booster release. */
+/* Original Pokémon Snap (1999), final battle artwork; collection and booster release remain gated. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.LuckyDexClassicTCGSnap99=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';
 const DESIGN=[
   {
@@ -5444,8 +5444,9 @@ const DESIGN=[
     "printedNumber": "120"
   }
 ];
-const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});
-const CARDS=DESIGN.filter(x=>x.battleReady).map(x=>Object.freeze({...x,setId:SET.id,source:'tcg',battleFormat:'classic',image:'',imageLarge:'',maxDeckCopies:x.maxDeckCopies??4,battleEnabled:true,deckEligible:true,support:{status:'FULL',reasons:[]}}));
+const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true,boosterImage:'snap99-final-art/booster.webp'});
+// Artwork follows the final collector number, never the legacy gameplay ID or species number.
+const CARDS=DESIGN.filter(x=>x.battleReady).map(x=>{const image='snap99-final-art/'+String(x.printedNumber).padStart(3,'0')+'.webp';return Object.freeze({...x,setId:SET.id,source:'tcg',battleFormat:'classic',image,imageLarge:image,maxDeckCopies:x.maxDeckCopies??4,battleEnabled:true,deckEligible:true,support:{status:'FULL',reasons:[]}});});
 const cardById=id=>CARDS.find(x=>x.id===id)||null;
 // Collector numbers are not internal IDs. In particular, SNAP99-004 is Charmander, not print 004.
 const cardByNumber=number=>{const n=String(number??'');return /^\d{1,3}$/.test(n)?CARDS.find(x=>Number(x.number)===Number(n))||null:null;};
