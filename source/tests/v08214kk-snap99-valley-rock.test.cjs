@@ -1,0 +1,17 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const A='../app/src/main/assets/',L=require(A+'tcg-classic-snap99'),C=require(A+'tcg-classic-battle-data'),core=require(A+'tcgp-battle-core'),fx=require(A+'tcgp-battle-effects');
+const slot=(id,uid,i)=>({...core.makePokemonSlot(id,1,uid),benchSlot:i});
+const ref=(cardId,uid)=>({cardId,uid});
+function scene(side,actor){const s=core.createBattle({format:'classic',playerDeck:C.CLASSIC30_LOANER_DECK,opponentDeck:C.CLASSIC30_LOANER_DECK,seed:214,firstSide:side});s.phase='battle';s.activeSide=side;s.turnNumber=8;s.log=[];s.stadium=null;const foe=side==='player'?'opponent':'player';for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?actor:'sv1-36',who+'a',null);b.active.energy={};b.active.specialEnergy=[];b.bench=[slot('SNAP99-070',who+'b',0)];b.hand=[];b.deck=Array.from({length:10},(_,i)=>ref('base1-58',who+'draw'+i));b.discard=[];b.energyDiscard={};b.energySupply=[];}return {s,side,foe,us:s.sides[side],them:s.sides[foe]};}
+const named=(id,name)=>L.cardById(id).attacks.find(x=>x.name===name);
+function capture(h){const offers=[];return {offers,run(e,action={},resolvingChoice=false,extra={}){fx.applyEffect(e,{...core.effectContext(h.s,h.side,action,h.us.active),isAttack:true,resolvingChoice,requestChoice:o=>offers.push(o),...extra});}};}
+
+const rage=named('SNAP99-056','Rage'),punch=named('SNAP99-056','Punch Away'),boulder=named('SNAP99-074','Boulder Crush'),concert=named('SNAP99-075','Rock Concert');
+function resolve(h,attack){return fx.resolveAttack(attack,{...core.effectContext(h.s,h.side,{},h.us.active),isAttack:true,defender:h.them.active});}
+for(const side of ['player','opponent']){
+ test(side+' Rage adds the damage already on Mankey',()=>{const h=scene(side,'SNAP99-056');for(const damage of [0,10,30,60]){h.us.active.damage=damage;a.equal(resolve(h,rage).damage,10+damage);}});
+ test(side+' Punch Away sets damage prevention bypass and queues the opponent switch',()=>{const h=scene(side,'SNAP99-056'),r=resolve(h,punch);a.equal(r.damage,30);a.equal(r.damageRules.ignorePrevention,true);a.ok(r.pendingEffects.some(e=>e.type==='snap99ShellSmash'));});
+ test(side+' Boulder Crush targets all and only Benched Pokémon on both sides',()=>{const h=scene(side,'SNAP99-074');h.us.bench=[slot('SNAP99-027','ally-sand',0),slot('SNAP99-007','ally-squirtle',1)];h.them.bench=[slot('SNAP99-028','foe-sand',0),slot('SNAP99-007','foe-squirtle',1)];const r=resolve(h,boulder),e=r.pendingEffects.find(x=>x.type==='snap99Collateral');a.equal(r.damage,40);a.equal(r.damageRules.ignorePrevention,true);a.equal(e.unpreventable,true);a.deepEqual(e.targets.map(t=>t.uid).sort(),['ally-sand','ally-squirtle','foe-sand','foe-squirtle']);capture(h).run(e);for(const b of [h.us,h.them]){a.equal(b.active.damage,0);for(const p of b.bench)a.equal(p.damage,10);}});
+ test(side+' Rock Concert needs a current-turn Poké Flute and only counts allied Benched Graveler',()=>{const h=scene(side,'SNAP99-075');h.us.bench=[slot('SNAP99-075','ally-g1',0),slot('SNAP99-075','ally-g2',1),slot('SNAP99-074','ally-geodude',2)];h.them.bench=[slot('SNAP99-075','foe-g1',0)];a.equal(resolve(h,concert).damage,40);h.us.snap99TrainerTurns={'SNAP99-flute':h.s.turnNumber-2};a.equal(resolve(h,concert).damage,40);h.us.snap99TrainerTurns['SNAP99-flute']=h.s.turnNumber;a.equal(resolve(h,concert).damage,120);h.us.bench=[];a.equal(resolve(h,concert).damage,40);});
+}

@@ -102,6 +102,9 @@ jobs:
       - name: Verify Pokémon Island Valley underground mechanics
         run: node --test source/tests/v08214kj-snap99-valley-underground.test.cjs
 
+      - name: Verify Pokémon Island Valley rock attacks
+        run: node --test source/tests/v08214kk-snap99-valley-rock.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
