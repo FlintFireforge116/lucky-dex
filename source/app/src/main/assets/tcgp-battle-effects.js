@@ -28455,9 +28455,9 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99FloralDance':applyEffect({type:'heal',target:'selfAll',amount:30,filter:{subtype:'Grass'}},ctx);break;
       case 'snap99Perch':{
-        if(!snap99PerchReady(ctx))break;const ss=own(ctx),p=ctx.attacker,candidates=grandTreeCandidates(ctx,p).filter(r=>ctx.cardById(r.cardId)?.name==='Victreebel');
-        if(ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];if(!candidates.includes(ref))break;applyEffect({type:'snap99ExtremeHeat'},ctx);break;}
-        ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates.map(r=>r.uid),effect});break;
+        const ss=own(ctx),p=ctx.attacker,candidates=snap99PerchReady(ctx)?grandTreeCandidates(ctx,p).filter(r=>ctx.cardById(r.cardId)?.name==='Victreebel'):[];
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceDeckIndex,ref=ss.deck[i];if(!ctx.action?.choiceSkip&&Number.isInteger(i)&&candidates.includes(ref)){snap99EvolveChosen({...ctx,onEvolved:null},p,ref,'deck');ctx.shuffle?.(ctx.state,ss.deck);ctx.onEvolved?.(p,{fromHand:false});}else ctx.shuffle?.(ctx.state,ss.deck);break;}
+        if(candidates.length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates.map(r=>r.uid),optional:true,effect});break;
       }
       case 'snap99PesterReaction':{
         const ss=own(ctx),p=ctx.attacker,candidates=snap99MukCandidates(ctx);if(!candidates.length)break;
@@ -28473,7 +28473,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         const options=opts();if(!options.length){if(effect.count)applyEffect({type:'status',target:'opponentActive',status:'poison',amount:10*(1+effect.count)},ctx);break;}
         ctx.requestChoice?.({kind:'option',side:'self',options:[...options.map(x=>x.label),...(effect.count?['Done']:[])],effect:{...effect,options},prompt:'Noxious Release — discard Darkness Energy'});break;
       }
-      case 'snap99Rescue':applyEffect({type:'benchFromDeck',amount:1,choose:true,filter:{kind:'pokemon',name:'Jigglypuff',stage:'Basic',battleEnabled:true}},ctx);break;
+      case 'snap99Rescue':applyEffect({type:'benchFromDeck',amount:1,choose:true,snap99PrintedSearch:true,filter:{kind:'pokemon',name:'Jigglypuff',stage:'Basic',battleEnabled:true}},ctx);break;
       case 'snap99Torment':{
         const ss=own(ctx),foe=other(ctx);
         if(effect.step==='foe'){if(ctx.resolvingChoice)switchPokemon(foe,ctx.action.choiceBenchIndex,ctx.state);break;}

@@ -78,6 +78,9 @@ jobs:
       - name: Verify Pokémon Island River Mystery and Speed Pikachu
         run: node --test source/tests/v08214kb-snap99-river-mystery.test.cjs
 
+      - name: Verify Pokémon Island Cave search and movement
+        run: node --test source/tests/v08214kc-snap99-cave-search.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
