@@ -28460,17 +28460,22 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         if(candidates.length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:candidates.map(r=>r.uid),optional:true,effect});break;
       }
       case 'snap99PesterReaction':{
-        const ss=own(ctx),p=ctx.attacker,candidates=snap99MukCandidates(ctx);if(!candidates.length)break;
-        if(ctx.resolvingChoice){const i=Number(ctx.action.choiceHandIndex),ref=ss.hand[i];if(!candidates.includes(ref))break;ss.hand.splice(i,1);p.stack.push(ref.cardId);p.cardId=ref.cardId;clearTemporaryEffects(ctx.state,p,true);p.evolvedOnTurn=ctx.state.turnNumber;p.playedOnSideTurn=ss.turnCount;ctx.onEvolved?.(p,{fromHand:true});break;}
-        ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids:candidates.map(r=>r.uid),effect});break;
+        const ss=own(ctx),p=ctx.attacker,candidates=ss.snap99TrainerTurns?.['SNAP99-pester']===ctx.state.turnNumber?snap99MukCandidates(ctx):[];if(!candidates.length)break;
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceHandIndex,ref=ss.hand[i];if(ctx.action?.choiceSkip||!Number.isInteger(i)||!candidates.includes(ref))break;ss.hand.splice(i,1);p.stack.push(ref.cardId);p.cardId=ref.cardId;clearTemporaryEffects(ctx.state,p,true);p.evolvedOnTurn=ctx.state.turnNumber;p.playedOnSideTurn=ss.turnCount;ctx.onEvolved?.(p,{fromHand:true});break;}
+        ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids:candidates.map(r=>r.uid),optional:true,effect});break;
       }
       case 'snap99SpitUp':if(!snap99ReflectingPool(ctx.state,ctx.cardById))applyEffect({type:'status',target:'opponentActive',status:'poison'},ctx);break;
       case 'snap99Noxious':{
-        const ss=own(ctx),p=ctx.attacker,opts=()=>[...(Number(p.energy?.Darkness||0)>0?[{type:'Darkness',label:'Discard Darkness Energy'}]:[]),...(p.specialEnergy||[]).filter(r=>attachedSpecialProvidesType(r,'Darkness',p,ctx.cardById,ctx.state)).map(r=>({uid:r.uid,label:'Discard '+ctx.cardById(r.cardId)?.name}))];
-        if(!effect.paid){if(!ss.hand.length||!opts().length)break;if(!ctx.resolvingChoice){ctx.requestChoice?.({kind:'handCard',side:'self',effect});break;}const ref=ss.hand[Number(ctx.action.choiceHandIndex)];if(!ref)break;ss.discard.push(...ss.hand.splice(Number(ctx.action.choiceHandIndex),1));effect={...effect,paid:true,count:0};}
-        else if(ctx.resolvingChoice){const pick=effect.options?.[Number(ctx.action.choiceOption)];if(!pick){if(effect.count>0)applyEffect({type:'status',target:'opponentActive',status:'poison',amount:10*(1+effect.count)},ctx);break;}if(!opts().some(x=>x.type===pick.type&&x.uid===pick.uid))break;
-          applyEffect({type:'discardEnergyCard',target:'self',amount:1,energyType:'Darkness',strictEnergyType:true,...(pick.uid?{specialOnly:true}:{})},{...ctx,action:{effectSpecialEnergyUid:pick.uid,effectEnergyType:pick.type}});effect={...effect,count:effect.count+1};}
-        const options=opts();if(!options.length){if(effect.count)applyEffect({type:'status',target:'opponentActive',status:'poison',amount:10*(1+effect.count)},ctx);break;}
+        const ss=own(ctx),p=ctx.attacker,opts=()=>neoKeepBlocks(ctx,p)?[]:discardChoiceRefs(ctx.state,p,ctx.cardById,'Darkness');
+        const finish=()=>{if(effect.count>0)applyEffect({type:'status',target:'opponentActive',status:'poison',amount:10*(1+effect.count)},ctx);};
+        if(!effect.paid){if(!ss.hand.length||!opts().length)break;if(!ctx.resolvingChoice){ctx.requestChoice?.({kind:'handCard',side:'self',effect});break;}const i=ctx.action?.choiceHandIndex,ref=ss.hand[i];if(ctx.action?.choiceSkip||!Number.isInteger(i)||!ref)break;effect={...effect,paid:true,count:0,handUid:ref.uid};}
+        else if(ctx.resolvingChoice){const pick=effect.options?.[Number(ctx.action.choiceOption)];if(ctx.action?.choiceSkip||!pick||!opts().some(x=>pick.uid?x.uid===pick.uid:!x.uid&&x.type===pick.type)){finish();break;}
+          const handIndex=effect.count? -1:ss.hand.findIndex(r=>r.uid===effect.handUid);if(!effect.count&&handIndex<0)break;
+          const physical=()=>totalEnergy(p.energy)+(p.specialEnergy||[]).length,before=physical();
+          applyEffect({type:'discardEnergyCard',target:'self',amount:1,energyType:'Darkness',strictEnergyType:true,...(pick.uid?{specialOnly:true}:{})},{...ctx,action:{effectSpecialEnergyUid:pick.uid,effectEnergyType:pick.type}});
+          if(physical()>=before){finish();break;}
+          if(!effect.count){const i=ss.hand.findIndex(r=>r.uid===effect.handUid);if(i>=0)ss.discard.push(...ss.hand.splice(i,1));}effect={...effect,count:effect.count+1};}
+        const options=opts();if(!options.length){finish();break;}
         ctx.requestChoice?.({kind:'option',side:'self',options:[...options.map(x=>x.label),...(effect.count?['Done']:[])],effect:{...effect,options},prompt:'Noxious Release — discard Darkness Energy'});break;
       }
       case 'snap99Rescue':applyEffect({type:'benchFromDeck',amount:1,choose:true,snap99PrintedSearch:true,filter:{kind:'pokemon',name:'Jigglypuff',stage:'Basic',battleEnabled:true}},ctx);break;
