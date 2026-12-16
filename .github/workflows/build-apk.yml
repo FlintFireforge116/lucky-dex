@@ -45,6 +45,9 @@ jobs:
       - name: Verify revised Pokémon Island Beach battle mechanics
         run: node --test source/tests/v08214jq-snap99-beach-mechanics.test.cjs
 
+      - name: Verify Pokémon Island Beach follow-up
+        run: node --test source/tests/v08214jr-snap99-beach-followup.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
