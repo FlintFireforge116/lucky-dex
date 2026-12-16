@@ -1,0 +1,3 @@
+# 1214ka — Pokémon Island River defence and recovery
+
+Requires 1214jz. Cloyster's Splash now uses the shared discard-operation guards for physical and ledger Basic Water Energy; retains shuffle and next-turn lock. Slowbro's Shell Protection rejects explicitly identified non-Active attack sources; shared bench and multi-target damage paths now pass the attacker. Legacy callers without a source retain the existing turn-based behaviour pending broader engine audit. Regression coverage for Slow Shuffle, Obstruction, Hide Away and Shell Clamp; these existing handlers are unchanged. No artwork, numbering, catalogue activation or save migration. Full suites must pass on installation; failed changes roll back.

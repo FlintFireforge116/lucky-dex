@@ -21490,7 +21490,7 @@
           (s.cardId==='xy1-114'&&!abilitiesSuppressed(ctx.state,side,s,ctx.cardById)?20:0):0;
         const incoming=baseAmount*(effect.perOpponentPrizeTaken?Number(other(ctx).prizesTaken||0):1)+bonus+(charm?10:0)-doubleRainbowPenalty;
         const matched=ctx.isAttack&&!effect.ignoreWeaknessResistance?wideLensBenchMatchup(ctx.state,ctx.side,ctx.attacker,side,s,incoming,ctx.cardById):incoming;
-        let amount=guard?0:Math.max(0,matched-(ctx.isAttack?modifierAmount(ctx.state,side,s,'damageReduction',ctx.cardById):0)-bwEvioliteReduction-xyBenchReduction);const lentalReduction=ctx.isAttack&&!guard?lentalDefenseReduction(ctx.state,side,s,ctx.cardById(ctx.attacker?.cardId),ctx.cardById):0;
+        let amount=guard?0:Math.max(0,matched-(ctx.isAttack?modifierAmount(ctx.state,side,s,'damageReduction',ctx.cardById,ctx.attacker):0)-bwEvioliteReduction-xyBenchReduction);const lentalReduction=ctx.isAttack&&!guard?lentalDefenseReduction(ctx.state,side,s,ctx.cardById(ctx.attacker?.cardId),ctx.cardById):0;
         return {side,charm,amount,lentalReduction};
   }
   // Ordering hint only: no mutations, coins, hidden draws or effect execution.
@@ -21511,7 +21511,7 @@
     const side=ctx.foeSide;
     return effect.ignoreTargetEffects?outgoingAttackDamage(ctx.state,ctx.side,ctx.attacker,side,printed+swsh3ActiveDamageBonus(ctx.state,ctx.side,ctx.attacker,side,target,ctx.cardById),ctx.cardById):
       Math.max(0,(ctx.isAttack?(effect.ignoreWeaknessResistance?outgoingAttackDamage(ctx.state,ctx.side,ctx.attacker,side,printed,ctx.cardById):wideLensBenchMatchup(ctx.state,ctx.side,ctx.attacker,side,target,printed,ctx.cardById)):printed)-
-        (ctx.isAttack?modifierAmount(ctx.state,side,target,'damageReduction',ctx.cardById):0));
+        (ctx.isAttack?modifierAmount(ctx.state,side,target,'damageReduction',ctx.cardById,ctx.attacker):0));
   }
   // Read-only hint. Explicit matchup branches can roll coins inside the
   // shared damage resolver, so those remain outside this audited slice.
@@ -28502,7 +28502,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99Splash':{
         const ss=own(ctx),results=Array.from({length:3},()=>coin(ctx)),heads=results.filter(Boolean).length;log({type:'coin',reason:'Splash',coins:3,heads,results});
-        for(let k=0;k<heads;k++){const i=ss.discard.findIndex(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Water');if(i>=0)ss.deck.push(...ss.discard.splice(i,1));else if(Number(ss.energyDiscard?.Water||0)>0){ss.energyDiscard.Water--;neoRecoveredToDeck(ctx,ss,'Water',1);}else break;}
+        for(let k=0;k<heads;k++){const i=ss.discard.findIndex(r=>{const c=ctx.cardById(r.cardId);return c?.basicEnergy&&(c.energyType||c.subtype)==='Water';});if(i>=0){const ref=effectTakeDiscardCard(ctx,ss,i);if(!ref)break;ss.deck.push(ref);}else if(effectTakeDiscardEnergy(ctx,ss,'Water',1)){neoRecoveredToDeck(ctx,ss,'Water',1);}else break;}
         ctx.shuffle?.(ctx.state,ss.deck);applyEffect({type:'lock',target:'self',action:'attack',attackName:'Splash',duration:'nextOwnTurn'},ctx);break;
       }
       case 'snap99Clamp':ctx.attacker.snap99ClampTurn=ctx.state.turnNumber;break;
@@ -35066,7 +35066,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
   function modifierAmount(state,side,slot,stat,cardById,attacker=null){
     if(!slot)return 0;const values=[],subjectCard=cardById(slot.cardId);
     if(stat==='damageReduction')values.push(snap99Exoskeleton(state,side,slot,cardById));
-    if(state?.format==='classic'&&stat==='damageReduction'&&slot.cardId==='SNAP99-080'&&state.activeSide!==side&&slot.evolvedOnTurn===state.turnNumber-1&&!abilitiesSuppressed(state,side,slot,cardById))values.push(60);
+    if(state?.format==='classic'&&stat==='damageReduction'&&slot.cardId==='SNAP99-080'&&state.activeSide!==side&&slot.evolvedOnTurn===state.turnNumber-1&&(!attacker||attacker===state.sides[side==='player'?'opponent':'player'].active)&&!abilitiesSuppressed(state,side,slot,cardById))values.push(60);
     if(state?.format==='classic'&&stat==='retreatCost'&&state.sides[side]?.active===slot)for(const w of ['player','opponent'])values.push(activeToolsOf(state,state.sides[w].active,cardById).filter(r=>r.cardId==='sv7-137').length);
     if(state?.format==='classic'&&stat==='attackCost'&&['sv7-42','sv7-45','sv7-149','svp-134'].includes(slot.cardId)&&!abilitiesSuppressed(state,side,slot,cardById))values.push(-state.sides[side].discard.filter(r=>cardById(r.cardId)?.name==='Kofu').length);
     if(state?.format==='classic'&&stat==='maxHp'&&slot.cardId==='sv5-21'&&!abilitiesSuppressed(state,side,slot,cardById))values.push(50*Number(state.sides[side==='player'?'opponent':'player'].prizesTaken||0));
