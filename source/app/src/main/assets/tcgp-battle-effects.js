@@ -1130,7 +1130,7 @@
   }
   function snap99Obstruction(state,side,p,cb){const ss=state.sides[side];return state.format==='classic'&&ss.bench.includes(p)&&[state.turnNumber,state.turnNumber-1].includes(ss.snap99TrainerTurns?.['SNAP99-pester'])&&pokemonOn(ss).some(q=>q.cardId==='SNAP99-011'&&!abilitiesSuppressed(state,side,q,cb));}
   function snap99Exoskeleton(state,side,p,cb){return state.format==='classic'&&p?.cardId==='SNAP99-091'&&!(state.activeSide!==side&&p.snap99ClampTurn===state.turnNumber-1)&&!abilitiesSuppressed(state,side,p,cb)?40:0;}
-  function snap99Mystery(p,cb){const c=cb(p?.cardId);return c?.mysteryPokemon===true||c?.category==='mystery';}
+  function snap99Mystery(p,cb){const c=cb(p?.cardId);if(!c)return false;const name=String(c.name||'').trim();if(name.length>2&&name.startsWith('?')&&name.endsWith('?'))return true;/* Compatibility with unactivated SNAP99 design names such as '??? — Camouflage'. */return /^SNAP99-mystery-/.test(c.id||p?.cardId||'')&&/^\?\?\?\s*[—–-]/.test(name)&&(c.mysteryPokemon===true||c.category==='mystery');}
   function snap99Underground(state,side,p,cb){return state?.format==='classic'&&p&&upgradeAbilities(p,cb,state).some(a=>a.name==='Subterranean Hole')&&!abilitiesSuppressed(state,side,p,cb);}
   function snap99UndergroundTargets(ctx){return [ctx.side,ctx.foeSide].flatMap(w=>pokemonOn(ctx.state.sides[w]).filter(p=>p!==ctx.attacker&&snap99Underground(ctx.state,w,p,ctx.cardById)).map(p=>({who:w,uid:p.uid})));}
   function snap99TerritoryTargets(ctx){return own(ctx).bench.filter(p=>['Charmander','Magmar'].includes(ctx.cardById(p.cardId)?.name)&&!protectedFromEffects(p,ctx));}
