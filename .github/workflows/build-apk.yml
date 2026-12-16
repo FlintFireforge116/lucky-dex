@@ -87,6 +87,9 @@ jobs:
       - name: Verify Pokémon Island Cave poison and evolution choices
         run: node --test source/tests/v08214ke-snap99-cave-poison.test.cjs
 
+      - name: Verify Pokémon Island Cave attachments and damage guard
+        run: node --test source/tests/v08214kf-snap99-cave-attachments.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

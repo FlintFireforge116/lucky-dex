@@ -28608,14 +28608,14 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         }break;
       }
       case 'snap99JumpOut':{
-        const foe=other(ctx),valid=p=>p&&!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById),opts=p=>[...Object.entries(p.energy||{}).filter(([,n])=>Number(n)>0).map(([type])=>({type,label:type+' Energy'})),...(p.specialEnergy||[]).map(r=>({uid:r.uid,label:ctx.cardById(r.cardId)?.name})),...toolsOf(p).map(r=>({toolUid:r.uid,label:ctx.cardById(r.cardId)?.name}))];
-        if(ctx.resolvingChoice&&effect.targetUid){const p=pokemonOn(foe).find(x=>x.uid===effect.targetUid),pick=effect.options?.[Number(ctx.action.choiceOption)];if(!valid(p)||!pick)break;
+        const foe=other(ctx),valid=p=>p&&!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById),opts=p=>[...Object.entries(p.energy||{}).filter(([type,n])=>Number(n)>0&&(!effect.lost||neoBasicIds[type]&&ctx.cardById(neoBasicIds[type])?.basicEnergy)).map(([type])=>({type,label:type+' Energy'})),...(p.specialEnergy||[]).map(r=>({uid:r.uid,label:ctx.cardById(r.cardId)?.name})),...toolsOf(p).map(r=>({toolUid:r.uid,label:ctx.cardById(r.cardId)?.name}))];
+        if(ctx.resolvingChoice&&effect.targetUid){const p=pokemonOn(foe).find(x=>x.uid===effect.targetUid),i=ctx.action?.choiceOption,pick=effect.options?.[i];if(ctx.action?.choiceSkip||!Number.isInteger(i)||!valid(p)||!pick||!opts(p).some(x=>pick.uid?x.uid===pick.uid:pick.toolUid?x.toolUid===pick.toolUid:!!pick.type&&x.type===pick.type))break;
           const toDeck=effect.shuffle===true&&!effect.lost;
           const moveRef=ref=>{if(!ref)return;if(toDeck){foe.deck.push(ref);ctx.publicDeckInsert?.(foe,'bottom',[ref]);ctx.shuffle(ctx.state,foe.deck);}else (effect.lost?(foe.lostZone||(foe.lostZone=[])):foe.hand).push(ref);};
           if(pick.type&&neoBasicIds[pick.type]&&consumeOriginalBasicUnit(ctx,p,pick.type)){if(effect.lost){const zone=foe.lostZone||(foe.lostZone=[]);zone.push({uid:'snap99-lost-'+ctx.state.turnNumber+'-'+zone.length,cardId:neoBasicIds[pick.type],zoneGenerated:true});}else if(toDeck){if(neoRecoveredToDeck(ctx,foe,pick.type,1))ctx.shuffle(ctx.state,foe.deck);}else neoRecoveredEnergyToHand(ctx,foe,pick.type,1);}
           else if(pick.uid){const i=(p.specialEnergy||[]).findIndex(r=>r.uid===pick.uid);if(i>=0)moveRef(p.specialEnergy.splice(i,1)[0]);}
           else if(pick.toolUid){moveRef(removeToolAt(p,toolsOf(p).findIndex(r=>r.uid===pick.toolUid)));}break;}
-        if(ctx.resolvingChoice){const p=selected(ctx,foe);if(!valid(p))break;const options=opts(p);if(options.length)ctx.requestChoice?.({kind:'option',side:'self',options:options.map(x=>x.label),effect:{...effect,targetUid:p.uid,options},prompt:(effect.lost?'Corrosive Grab':'Jump Out')+' — choose an attachment'});break;}
+        if(ctx.resolvingChoice){if(ctx.action?.choiceSkip)break;const p=selected(ctx,foe);if(!valid(p))break;const options=opts(p);if(options.length)ctx.requestChoice?.({kind:'option',side:'self',options:options.map(x=>x.label),effect:{...effect,targetUid:p.uid,options},prompt:(effect.lost?'Corrosive Grab':'Jump Out')+' — choose an attachment'});break;}
         const pool=pokemonOn(foe).filter(p=>valid(p)&&opts(p).length);if(pool.length)ctx.requestChoice?.({kind:'pokemon',side:'self',selectionSide:ctx.foeSide,includeActive:pool.includes(foe.active),allowedUids:pool.map(p=>p.uid),effect});break;
       }
       case 'snap99VictoryDance':{
