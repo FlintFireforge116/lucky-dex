@@ -126,6 +126,9 @@ jobs:
       - name: Verify Pokémon Island Shadow Haunter and Tunnel interactions
         run: node --test source/tests/v08214jt-snap99-tunnel.test.cjs source/tests/v08214kr-snap99-shadow-haunter.test.cjs
 
+      - name: Verify Pokémon Island search and recovery Items
+        run: node --test source/tests/v08214ks-snap99-search-items.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

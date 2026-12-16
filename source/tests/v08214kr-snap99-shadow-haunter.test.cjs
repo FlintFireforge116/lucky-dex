@@ -10,7 +10,7 @@ const settle=s=>{for(let i=0;i<40&&['effectChoice','prizeChoice','promote'].incl
 const id='SNAP99-shadow-haunter',ai=require('../app/src/main/assets/tcgp-battle-ai');
 const ref=(cardId,uid)=>({cardId,uid});
 const legal=(s,side,cardId)=>core.legalActions(s,side).filter(a=>a.type==='trainer'&&a.cardId===cardId);
-test('All 78 printed Pokemon are mapped and development numbering remains unique',()=>{const p=require('../app/src/main/assets/snap99-final-pokemon');assert.equal(p.audit(snap.DESIGN).filter(x=>x.status==='mapped').length,78);assert.equal(new Set(snap.DESIGN.map(x=>x.number)).size,112);assert.ok(data.isBattleEnabled(id));});
+test('All 78 printed Pokemon are mapped and development numbering remains unique',()=>{const p=require('../app/src/main/assets/snap99-final-pokemon');assert.equal(p.audit(snap.DESIGN).filter(x=>x.status==='mapped').length,78);assert.equal(new Set(snap.DESIGN.map(x=>x.number)).size,119);assert.ok(data.isBattleEnabled(id));});
 for(const side of ['player','opponent']){
  test(side+' Phase Punch KO of chosen Bench settles one Prize without hitting Active',()=>{const {s,us,them}=scene(side,id,'sv1-36');us.active.energy={Darkness:2};const b=them.bench[0],p=them.active,n=us.prizes.length;b.damage=20;act(s,side,a=>a.type==='attack'&&a.target==='opponentBench');settle(s);assert.equal(p.damage,0);assert.equal(b.damage,80);assert.ok(!them.bench.includes(b));assert.equal(us.prizes.length,n-1);});
  test(side+' Rapidash damage survives Ethereal Form but attack Tool discard does not',()=>{const {s,us,them}=scene(side,'SNAP99-078',id);const p=them.active;p.tool=ref('sv1-169','tool');attack(s,side,1);assert.equal(p.damage,80);assert.equal(p.tool?.uid,'tool');});

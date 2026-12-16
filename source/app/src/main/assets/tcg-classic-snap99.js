@@ -5121,6 +5121,209 @@ const DESIGN=[
     "designStatus": "specified",
     "printedNumber": "23",
     "battleReady": true
+  },
+  {
+    "id": "SNAP99-magnemite-monitor",
+    "artKey": "magnemite-monitor",
+    "name": "Magnemite Monitor",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "113",
+    "printedNumber": "92",
+    "battleReady": true,
+    "text": "Search your deck for a Trainer card or a Basic Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 1,
+      "filter": {
+        "anyOf": [
+          {
+            "kind": "trainer"
+          },
+          {
+            "kind": "pokemon",
+            "stage": "Basic"
+          }
+        ]
+      },
+      "optional": true,
+      "snap99Reveal": true,
+      "snap99PrintedSearch": true,
+      "forcePhysical": true
+    }
+  },
+  {
+    "id": "SNAP99-pikachu-monitor",
+    "artKey": "pikachu-monitor",
+    "name": "Pikachu Monitor",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "114",
+    "printedNumber": "93",
+    "battleReady": true,
+    "text": "Search your deck for a Basic Pokémon or an Evolution Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 1,
+      "filter": {
+        "kind": "pokemon",
+        "stage": [
+          "Basic",
+          "Stage 1",
+          "Stage 2",
+          "BREAK",
+          "VMAX",
+          "VSTAR"
+        ]
+      },
+      "optional": true,
+      "snap99Reveal": true,
+      "snap99PrintedSearch": true,
+      "forcePhysical": true
+    }
+  },
+  {
+    "id": "SNAP99-ancient-engraving",
+    "artKey": "ancient-engraving",
+    "name": "Ancient Engraving",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "115",
+    "printedNumber": "94",
+    "battleReady": true,
+    "text": "Search your deck for a Zapdos’s Egg, Moltres’s Egg, or Articuno’s Egg card, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer",
+        "name": [
+          "Zapdos's Egg",
+          "Moltres's Egg",
+          "Articuno's Egg"
+        ]
+      },
+      "optional": true,
+      "snap99Reveal": true,
+      "snap99PrintedSearch": true,
+      "forcePhysical": true
+    }
+  },
+  {
+    "id": "SNAP99-shellder-sign",
+    "artKey": "shellder-sign",
+    "name": "Shellder Sign",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "116",
+    "printedNumber": "95",
+    "battleReady": true,
+    "text": "Put a Basic Pokémon from your discard pile into your hand.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "discard",
+      "amount": 1,
+      "filter": {
+        "kind": "pokemon",
+        "stage": "Basic"
+      }
+    }
+  },
+  {
+    "id": "SNAP99-hidden-passage-1",
+    "artKey": "hidden-passage-1",
+    "name": "Hidden Passage",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "117",
+    "printedNumber": "96",
+    "battleReady": true,
+    "text": "Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer",
+        "trainerType": "Stadium"
+      },
+      "optional": true,
+      "snap99Reveal": true,
+      "snap99PrintedSearch": true,
+      "forcePhysical": true
+    }
+  },
+  {
+    "id": "SNAP99-hidden-passage-2",
+    "artKey": "hidden-passage-2",
+    "name": "Hidden Passage",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "118",
+    "printedNumber": "97",
+    "battleReady": true,
+    "text": "Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer",
+        "trainerType": "Stadium"
+      },
+      "optional": true,
+      "snap99Reveal": true,
+      "snap99PrintedSearch": true,
+      "forcePhysical": true
+    }
+  },
+  {
+    "id": "SNAP99-hidden-passage-3",
+    "artKey": "hidden-passage-3",
+    "name": "Hidden Passage",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "119",
+    "printedNumber": "98",
+    "battleReady": true,
+    "text": "Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer",
+        "trainerType": "Stadium"
+      },
+      "optional": true,
+      "snap99Reveal": true,
+      "snap99PrintedSearch": true,
+      "forcePhysical": true
+    }
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});
