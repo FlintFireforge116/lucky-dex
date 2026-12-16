@@ -1,0 +1,7 @@
+# LuckyDex 1214kq — Sleeping Snorlax
+
+Baseline: 1214kp. Register final print 015 `SNAP99-sleeping-snorlax` as a Basic Colorless Uncommon with 140 HP, retreat four, no weakness or resistance, and one Prize. Temporary development number 111; printedNumber 15. Yawn costs C and uses the ordinary status sequence for the two Active Pokémon, followed by normal Checkup; Headbutt costs CCC and does 70. Do Not Disturb reuses the generic passive actionLock for Stadium while Active, with neither side excluded. The hand-Trainer legality gate is shared by human, CPU, and simulator. No bespoke engine effect or new RNG path. Does not prevent existing Stadium effects or deck placement by Discovery/Electric Generator. Standard Ability suppression applies, but Sleep itself does not disable the Power. Existing prototype Snorlax/Deep Sleep is unchanged.
+
+Development catalogue now 111 entries, 77 of 78 final Pokémon profiles mapped (Shadow Haunter remains). No changes to pack economy, art migration, final collector numbers, or save data. Historical Beach tests now exercise the actual registered card instead of injecting the preview fixture; old exact registry counts updated. Android and remote CI remain unverified. Host: 19 new focused tests; 60 combined focused and Stadium/Beach tests; 11 Primal Clash legacy tests; source version guard. Broad first run 1505/1506, with the only failure being the obsolete unregistered Snorlax assertion, replaced by a live registration test.
+
+Final broad rerun after the live fixture correction: 1,506/1,506 passed (57.5 seconds).

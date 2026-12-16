@@ -4993,6 +4993,81 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true
+  },
+  {
+    "id": "SNAP99-sleeping-snorlax",
+    "artKey": "sleeping-snorlax",
+    "name": "? Sleeping Snorlax ?",
+    "species": "Snorlax",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "course": "Beach",
+    "category": "mystery",
+    "number": "111",
+    "printedNumber": "15",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 140,
+    "retreat": 4,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Yawn",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Both Active Pokémon are now Asleep.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "selfActive",
+              "status": "sleep"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Headbutt",
+        "cost": "CCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Do Not Disturb",
+        "text": "As long as this Pokémon is in the Active Spot, neither player can play Stadium cards from their hand.",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "actionLock",
+          "cardType": "Stadium",
+          "duration": "whileActive"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "battleReady": true
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});
