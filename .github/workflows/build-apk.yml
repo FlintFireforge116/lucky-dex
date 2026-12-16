@@ -93,6 +93,9 @@ jobs:
       - name: Verify Pokémon Island Cave Frozen Melody and Articuno provenance
         run: node --test source/tests/v08214kg-snap99-cave-frozen-melody.test.cjs
 
+      - name: Verify Pokémon Island Cave Ditto transformation
+        run: node --test source/tests/v08214kh-snap99-cave-ditto.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

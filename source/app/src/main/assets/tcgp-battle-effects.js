@@ -28405,8 +28405,8 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99Transforming':{
         const p=ctx.attacker,ss=own(ctx),options=grandTreeCandidates(ctx,p,false,false,'hand');
-        if(ctx.resolvingChoice){const ref=ss.hand[Number(ctx.action.choiceHandIndex)];if(options.includes(ref))snap99EvolveChosen(ctx,p,ref,'hand');break;}
-        if(options.length)ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids:options.map(r=>r.uid),effect,prompt:'Transforming — choose a Stage 1 or Stage 2 Pokémon'});break;
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceHandIndex,ref=Number.isInteger(i)?ss.hand[i]:null;if(!ctx.action?.choiceSkip&&ref&&options.includes(ref)&&(!effect.allowedUids||effect.allowedUids.includes(ref.uid)))snap99EvolveChosen(ctx,p,ref,'hand');break;}
+        if(options.length){const allowedUids=options.map(r=>r.uid);ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids,optional:true,effect:{...effect,allowedUids},prompt:'Transforming — choose a Stage 1 or Stage 2 Pokémon'});}break;
       }
       case 'snap99DiveBomb':{
         const ss=own(ctx),options=snap99FrozenPayments(ctx);
@@ -28433,8 +28433,8 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99Transform':{
         if(ctx.attacker?.cardId!=='SNAP99-132'||own(ctx).active!==ctx.attacker)break;
-        const targets=[ctx.side,ctx.foeSide].flatMap(side=>pokemonOn(ctx.state.sides[side]).filter(p=>p!==ctx.attacker&&ctx.cardById(p.cardId)?.kind==='pokemon'&&ctx.cardById(p.cardId)?.battleEnabled).map(p=>({side,uid:p.uid})));
-        if(ctx.resolvingChoice){const pick=effect.targets?.[Number(ctx.action.choiceOption)];if(!pick||!targets.some(p=>p.side===pick.side&&p.uid===pick.uid))break;
+        const targets=[ctx.side,ctx.foeSide].flatMap(side=>pokemonOn(ctx.state.sides[side]).filter(p=>p!==ctx.attacker&&ctx.cardById(p.cardId)?.kind==='pokemon'&&ctx.cardById(p.cardId)?.battleEnabled).map(p=>({side,uid:p.uid,cardId:p.cardId})));
+        if(ctx.resolvingChoice){const pick=effect.targets?.[Number(ctx.action.choiceOption)];if(!pick||!targets.some(p=>p.side===pick.side&&p.uid===pick.uid&&p.cardId===pick.cardId))break;
           const chosen=pokemonOn(ctx.state.sides[pick.side]).find(p=>p.uid===pick.uid);
           ctx.attacker.snap99TransformCard=chosen.cardId;log({type:'snap99Transform',sourceUid:ctx.attacker.uid,cardId:chosen.cardId});break;}
         if(targets.length)ctx.requestChoice?.({kind:'option',side:'self',options:targets.map(t=>{const ss=ctx.state.sides[t.side],p=pokemonOn(ss).find(p=>p.uid===t.uid);return (t.side===ctx.side?'Your ':'Opponent’s ')+ctx.cardById(p.cardId).name+(ss.active===p?' (Active)':' (Bench '+(Number(p.benchSlot)+1)+')');}),effect:{...effect,targets},prompt:'Patchy Transformation — choose a Pokémon'});break;
