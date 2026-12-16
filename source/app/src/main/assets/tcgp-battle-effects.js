@@ -28489,12 +28489,27 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99ElectricExplosion':{const p=own(ctx).bench.find(p=>p.uid===effect.uid&&ctx.cardById(p.cardId)?.name==='Electrode');if(p)applyEffect({type:'discardSelf',snap99NoDepartureChoice:true},{...ctx,attacker:p,resolvingChoice:false});break;}
       case 'snap99FrozenMelody':{
-        const ss=own(ctx);if(ss.snap99TrainerTurns?.['SNAP99-flute']!==ctx.state.turnNumber)break;
-        const options=p=>['hand','deck'].flatMap(zone=>grandTreeCandidates(ctx,p,false,true,zone).filter(r=>ctx.cardById(r.cardId)?.name==='Articuno').map(r=>({zone,uid:r.uid})));
-        const eggs=ss.bench.filter(p=>p.cardId==='SNAP99-egg-articuno'&&options(p).length);
-        if(ctx.resolvingChoice&&ctx.action.choiceSkip)break;
-        if(ctx.resolvingChoice&&effect.eggUid){const p=eggs.find(p=>p.uid===effect.eggUid),pick=effect.options?.[Number(ctx.action.choiceOption)];if(!p||!pick||!options(p).some(x=>x.uid===pick.uid&&x.zone===pick.zone))break;const ref=ss[pick.zone].find(r=>r.uid===pick.uid);if(snap99EvolveChosen(ctx,p,ref,pick.zone))p.snap99FrozenMelody=true;if(pick.zone==='deck')ctx.shuffle?.(ctx.state,ss.deck);break;}
-        if(ctx.resolvingChoice){const p=eggs.find(p=>Number(p.benchSlot)===Number(ctx.action.choiceBenchIndex));if(!p)break;const opts=options(p);ctx.requestChoice?.({kind:'option',side:'self',options:opts.map(x=>ctx.cardById(ss[x.zone].find(r=>r.uid===x.uid)?.cardId)?.name+' — '+x.zone),optional:true,effect:{...effect,eggUid:p.uid,options:opts}});break;}
+        const ss=own(ctx),action=ctx.action||{},ready=ss.snap99TrainerTurns?.['SNAP99-flute']===ctx.state.turnNumber;
+        const candidates=(p,zone)=>ready&&p?.cardId==='SNAP99-egg-articuno'&&ss.bench.includes(p)?grandTreeCandidates(ctx,p,false,true,zone).filter(r=>ctx.cardById(r.cardId)?.name==='Articuno'):[];
+        const zones=p=>['hand','deck'].filter(zone=>candidates(p,zone).length);
+        const eggs=ss.bench.filter(p=>zones(p).length);
+        if(ctx.resolvingChoice&&effect.zone){
+          const zone=effect.zone;if(!['hand','deck'].includes(zone))break;
+          const p=ss.bench.find(p=>p.uid===effect.eggUid),i=zone==='deck'?action.choiceDeckIndex:action.choiceHandIndex,ref=Number.isInteger(i)?ss[zone][i]:null;
+          const evolved=!action.choiceSkip&&ref&&candidates(p,zone).includes(ref)&&snap99EvolveChosen({...ctx,onEvolved:null},p,ref,zone);
+          if(evolved)p.snap99FrozenMelody=true;
+          if(zone==='deck')ctx.shuffle?.(ctx.state,ss.deck);
+          if(evolved)ctx.onEvolved?.(p,{fromHand:zone==='hand'});
+          break;
+        }
+        if(!ready||ctx.resolvingChoice&&action.choiceSkip)break;
+        if(ctx.resolvingChoice&&effect.eggUid){
+          const p=eggs.find(p=>p.uid===effect.eggUid),i=action.choiceOption,zone=Number.isInteger(i)?effect.zones?.[i]:null;
+          if(!p||!['hand','deck'].includes(zone)||!zones(p).includes(zone))break;
+          const refs=candidates(p,zone);
+          ctx.requestChoice?.({kind:zone==='deck'?'deckCard':'handCard',side:'self',allowedUids:refs.map(r=>r.uid),optional:true,effect:{type:'snap99FrozenMelody',eggUid:p.uid,zone}});break;
+        }
+        if(ctx.resolvingChoice){const i=action.choiceBenchIndex,p=Number.isInteger(i)?eggs.find(p=>Number(p.benchSlot)===i):null;if(!p)break;const available=zones(p);ctx.requestChoice?.({kind:'option',side:'self',options:available.map(z=>z==='hand'?'Evolve from hand':'Search deck'),optional:true,effect:{type:'snap99FrozenMelody',eggUid:p.uid,zones:available}});break;}
         if(eggs.length)ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:false,allowedUids:eggs.map(p=>p.uid),optional:true,effect});break;
       }
       case 'snap99VictoriousEmerge':case 'snap99FrozenMajesty':break; // resolved as attack modifiers

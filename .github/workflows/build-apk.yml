@@ -90,6 +90,9 @@ jobs:
       - name: Verify Pokémon Island Cave attachments and damage guard
         run: node --test source/tests/v08214kf-snap99-cave-attachments.test.cjs
 
+      - name: Verify Pokémon Island Cave Frozen Melody and Articuno provenance
+        run: node --test source/tests/v08214kg-snap99-cave-frozen-melody.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
