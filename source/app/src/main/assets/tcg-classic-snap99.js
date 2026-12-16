@@ -4926,6 +4926,73 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true
+  },
+  {
+    "id": "SNAP99-shielded-mew",
+    "artKey": "shielded-mew",
+    "name": "? Shielded Mew ?",
+    "species": "Mew",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "designStatus": "specified",
+    "course": "Rainbow Cloud",
+    "category": "mystery",
+    "number": "110",
+    "printedNumber": "77",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "stage": "Basic",
+    "attacks": [
+      {
+        "name": "Teleport",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      },
+      {
+        "name": "Psychic Barrier",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, during your opponent’s next turn, prevent all damage done to this Pokémon by attacks.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": false
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Psychic Disruption",
+        "text": "Whenever this Pokémon is attacked by your opponent’s Pokémon, discard an Energy from the attacking Pokémon after that attack is resolved, even if this Pokémon is Knocked Out.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "battleReady": true
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});

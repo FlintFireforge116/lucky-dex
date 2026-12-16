@@ -733,6 +733,7 @@
       const source=attacker||state.sides[side].active,opponent=state.sides[foeSide],targetContext={...effectContext(state,side,{},source),copyDepth:1,isAttack:true},result=effects.resolveAttack(copiedAttack,targetContext);
       const target=result.damageTarget===undefined?opponent.active:result.damageTarget;
       if(!target)return 0;
+      if(target.cardId==='SNAP99-shielded-mew'&&snap99DisruptionTarget(copiedAttack,result))effects.snap99QueueDisruption(state,foeSide,target,source,data.cardById);
       let damage=Number(result.damage||0);
       if(damage>0&&target===opponent.active){
         if(!result.damageRules?.ignoreWeakness)damage=effects.attackDamageWithState(state,side,source,foeSide,target,damage,data.cardById,false,true,!!result.damageRules?.ignoreResistance,null,false,result.damageRules?.matchupType);
@@ -2874,12 +2875,20 @@
     }
   }
 
+  // Capture a targeted attack independently of the damage it ultimately deals.
+  // The existing post-attack reaction queue runs after attack choices, before KOs.
+  function snap99DisruptionTarget(attack,result){
+    if(result.damageTarget!==undefined||Number(result.damage)>0||Number(attack?.damage)>0||/\d/.test(String(attack?.damageText||'')))return true;
+    const aimed=e=>!!e&&(String(e.target||'').startsWith('opponentActive')||e.target==='opponent'||e.type==='status'&&(!e.target||e.target==='opponentActive')||e.side==='opponent'&&e.type==='switch'||(Array.isArray(e.effects)&&e.effects.some(aimed))||aimed(e.heads)||aimed(e.tails)||aimed(e.effect));
+    return aimed(attack?.effect)||(result.pendingEffects||[]).some(aimed);
+  }
   function finishRepeatAttack(state){
     const pending=state.pendingRepeatAttack;if(!pending)return false;
     const side=pending.side,foeSide=side==='player'?'opponent':'player',ss=state.sides[side],foe=state.sides[foeSide];
     const attacker=[ss.active,...ss.bench].find(x=>x&&x.uid===pending.sourceUid),defender=foe.active;
     state.pendingRepeatAttack=null;
     if(!attacker||!defender){if(state.phase==='battle')endTurn(state);return false;}
+    effects.snap99QueueDisruption(state,foeSide,defender,attacker,data.cardById);
     const attackName=pending.attackName||'Repeated attack';let damage=Math.max(0,Number(pending.amount||0));
     damage+=effects.modifierAmount(state,side,attacker,'attackDamage',data.cardById)+effects.modifierAmount(state,side,attacker,'attackDamageAllTargets',data.cardById)+effects.attackSpecificBonus(attacker,attackName,state.turnNumber);
     for(const boost of attacker.nextAttackBonuses||[])if(Number(boost.turn)===state.turnNumber&&(boost.attackName===attackName||boost.attackName==='*'))damage+=Number(boost.amount||0);
@@ -3501,9 +3510,13 @@
         if(!state.sides[q.attackerSide].hand.length)continue;
         beginEffectChoice(state,q.owner,source,{kind:'handCard',side:'opponent',special:'swsh7SpiritMask',prompt:'Spirit Mask: discard a card from your hand',koResume:resume,koCause:cause});return true;
       }
+      const disruption=q.kind==='snap99PsychicDisruption';if(disruption&&!source)continue;
       const helmet=q.kind==='ruggedHelmet' ,basicIds={Fighting:'neo1-106',Fire:'neo1-107',Grass:'neo1-108',Lightning:'neo1-109',Psychic:'neo1-110',Water:'neo1-111',Darkness:'lental-basic-darkness',Metal:'lental-basic-metal',Fairy:'xy1-140'};
       const opts=[...Object.entries(p.energy||{}).filter(([type,n])=>Number(n)>0&&(!helmet||basicIds[type])).map(([type])=>({type,cardId:basicIds[type],label:type+' Energy'})),...(p.specialEnergy||[]).map(r=>({uid:r.uid,label:data.cardById(r.cardId)?.name||'Special Energy'}))];if(!opts.length)continue;
-      beginEffectChoice(state,q.owner,source,{kind:'option',side:'self',special:helmet?'swsh6RuggedHelmet':'swsh1SnapTrap',prompt:helmet?'Rugged Helmet: return an Energy from the attacker to hand':'Snap Trap: discard an Energy from the attacker',options:opts.map(x=>(helmet?'Return ':'Discard ')+x.label),opts,attackerUid:q.attackerUid,attackerSide:q.attackerSide,koResume:resume,koCause:cause});return true;
+      const picks=disruption?[...new Set(effects.neoBasicUnits(state,p,data.cardById).map(u=>u.type))].map(type=>({type,label:type+' Energy'})).concat((p.specialEnergy||[]).map(r=>({uid:r.uid,cardId:r.cardId,label:data.cardById(r.cardId)?.name||'Special Energy'}))):opts;
+      if(!picks.length)continue;
+      if(disruption&&effects.protectedFromEffects(p,{...effectContext(state,q.owner,{},source),isAbility:true}))continue;
+      beginEffectChoice(state,q.owner,source,{kind:'option',side:'self',special:helmet?'swsh6RuggedHelmet':'swsh1SnapTrap',prompt:disruption?'Psychic Disruption — discard an Energy from the attacker':helmet?'Rugged Helmet: return an Energy from the attacker to hand':'Snap Trap: discard an Energy from the attacker',options:picks.map(x=>(helmet?'Return ':'Discard ')+x.label),...(disruption?{optionCardIds:picks.map(x=>x.cardId||null),snap99PsychicDisruption:true}:{}),opts:picks,attackerUid:q.attackerUid,attackerSide:q.attackerSide,koResume:resume,koCause:cause});return true;
     }
     let any=false;
     while(true){
@@ -4697,6 +4710,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       if(pending.special==='swsh1SnapTrap'){
         const p=findSlotByUid(state,pending.attackerSide,pending.attackerUid),source=findSlotByUid(state,side,pending.sourceUid),pick=pending.opts?.[matched.choiceOption];state.pendingChoice=null;state.choiceSide=null;state.phase='battle';
         if(p&&pick){const target=p===state.sides[pending.attackerSide].active?'opponentActive':'opponentBench';effects.applyEffect({type:'discardEnergyCard',target,amount:1},{...effectContext(state,side,{choiceTarget:p===state.sides[pending.attackerSide].active?'active':'bench',choiceBenchIndex:p.benchSlot,effectEnergyType:pick.type,effectSpecialEnergyUid:pick.uid},source),isAbility:true});}
+        if(pending.snap99PsychicDisruption&&p&&pick)state.log.push({type:'snap99PsychicDisruption',side,sourceUid:pending.sourceUid,attackerUid:p.uid,energy:pick.uid||pick.type});
         const paused=resolveKnockOut(state,pending.koResume,pending.koCause);if(!paused&&state.phase==='battle'){if(pending.koResume==='endTurn')endTurn(state);else if(pending.koResume==='advanceTurn')advanceTurn(state);else if(pending.koResume==='repeatAttack')finishRepeatAttack(state);}return state;
       }
       if(pending.special==='ex14SkillCopyHand'){
@@ -5725,6 +5739,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
       const leapFrog=state.format==='classic'&&attacker.cardId==='SNAPFOUNJA-032'&&matched.target==='opponentBench';
       const defender=result.damageTarget===undefined?(leapFrog?foe.bench.find(x=>Number(x.benchSlot)===Number(matched.benchIndex)):foe.active):result.damageTarget;
       if(!defender)throw new Error('No legal target remains for this attack.');
+      if(defender.cardId==='SNAP99-shielded-mew'&&snap99DisruptionTarget(context.attack||attack,result))effects.snap99QueueDisruption(state,foeSide,defender,attacker,data.cardById);
       const isActive=defender===foe.active;
       const hoodAttacker=state.format==='classic'&&(effects.guardianOfLove(state,side,attacker,data.cardById)||activeToolsOf(state,attacker).some(r=>r.cardId==='sm10-186'));
       if(state.format==='classic'&&isActive&&attacker.sm10GrandioseUntil===state.turnNumber&&result.damage>0)result.damage+=120;

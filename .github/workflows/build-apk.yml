@@ -117,6 +117,9 @@ jobs:
       - name: Verify Pokémon Island Rainbow Cloud Radiant Mew
         run: node --test source/tests/v08214ko-snap99-radiant-mew.test.cjs source/tests/snap99-stage13.test.cjs
 
+      - name: Verify Pokémon Island Rainbow Cloud Shielded Mew
+        run: node --test source/tests/v08214kp-snap99-shielded-mew.test.cjs source/tests/v08214ko-snap99-radiant-mew.test.cjs source/tests/snap99-stage13.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
