@@ -146,6 +146,7 @@ function reconcileLentalRarityV069127(card){
   card.rarity=rarity;return true;
 }
 let state = loadState();
+window.LuckyDexSnap99Collection?.reconcile(state.cards);
 for(const card of Object.values(state.cards||{}))reconcileLentalRarityV069127(card);
 window.LuckyDexCosmeticsV0413?.ensureState(state);
 window.LuckyDexAchievementTelemetryV0413?.ensure?.(state);
@@ -2107,7 +2108,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='kx';
+window.__LUCKYDEX_PATCH='ky';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

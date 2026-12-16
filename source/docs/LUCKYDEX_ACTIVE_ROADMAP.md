@@ -1350,3 +1350,6 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 
 ### v0.69.1214kx — SNAP99 final battle artwork
 - All 120 bundled final prints wired by collector number, stable IDs, offline battle and deck editor artwork, booster art metadata, new CI guard. Collection/booster acquisition still gated. See SNAP99_FINAL_1214kx.md.
+
+### v0.69.1214ky — SNAP99 collection album
+- Offline TCG binder album tracks all 120 prints, main/cosmic completion, ownership and duplicate filters; exact-ID metadata repair preserves quantities. Acquisition remains gated. See SNAP99_FINAL_1214ky.md.

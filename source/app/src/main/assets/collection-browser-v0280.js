@@ -94,6 +94,7 @@
       for(const card of cards){if(!card.setRelease){const direct=releaseText(card);if(direct){card.setRelease=direct;continue;}const key=JSON.stringify([setIdentity(card),setName(card).toLowerCase()]);if(!releaseBySet.has(key))releaseBySet.set(key,releaseForCard(card,source));const rel=releaseBySet.get(key);if(rel)card.setRelease=rel;}}
     }
     function ownedSets(source){
+      window.LuckyDexSnap99Collection?.reconcile(state.cards);
       const cards=Object.values(state.cards||{}).filter(card=>sourceOf(card)===source),map=new Map(),catalog=setCache?.[source]||[],rank=new Map(catalog.map((set,i)=>[String(set.id),i]));
       for(const c of cards){const key=setIdentity(c),row=map.get(key)||{key,name:setName(c),count:0,total:Number(c.setTotal||0),release:releaseForCard(c,source),rank:rank.has(key)?rank.get(key):99999};row.count++;row.total=Math.max(row.total,Number(c.setTotal||0));map.set(key,row);}
       return [...map.values()].sort((a,b)=>a.rank-b.rank||String(b.release).localeCompare(String(a.release))||a.name.localeCompare(b.name));
@@ -105,6 +106,7 @@
     function syncControls(knownSets=null){
       const cb=ensureState(),row=current(),isCards=collectionMode==='cards';
       const tabs=document.getElementById('cardBinderSourceTabs'),sort=document.getElementById('collectionSort'),dir=document.getElementById('collectionSortDir'),search=document.getElementById('collectionSearch'),group=document.getElementById('collectionGroupFilter'),picker=document.getElementById('collectionSetPickerWrap'),progress=document.getElementById('collectionProgress');
+      const island=document.getElementById('snap99BinderAlbumBtn');if(island)island.hidden=!isCards||cb.source!=='tcg';
       if(tabs)tabs.hidden=!isCards;if(sort)sort.hidden=!isCards;if(dir)dir.hidden=!isCards;
       tabs?.querySelectorAll('[data-binder-source]').forEach(btn=>btn.classList.toggle('active',btn.dataset.binderSource===cb.source));
       if(isCards){
