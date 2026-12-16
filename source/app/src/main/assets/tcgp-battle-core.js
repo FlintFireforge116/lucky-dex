@@ -735,7 +735,7 @@
       if(!target)return 0;
       let damage=Number(result.damage||0);
       if(damage>0&&target===opponent.active){
-        if(!result.damageRules?.ignoreWeakness)damage=effects.attackDamageWithState(state,side,source,foeSide,target,damage,data.cardById,false,true,!!result.damageRules?.ignoreResistance);
+        if(!result.damageRules?.ignoreWeakness)damage=effects.attackDamageWithState(state,side,source,foeSide,target,damage,data.cardById,false,true,!!result.damageRules?.ignoreResistance,null,false,result.damageRules?.matchupType);
         else damage=effects.outgoingAttackDamage(state,side,source,foeSide,damage+effects.swsh3ActiveDamageBonus(state,side,source,foeSide,target,data.cardById),data.cardById);
       }else if(damage>0)damage=effects.outgoingAttackDamage(state,side,source,foeSide,damage,data.cardById);
       if(!result.damageRules?.ignoreEffects&&!result.damageRules?.ignorePrevention)damage=effects.sv7ImperviousDamage(state,foeSide,target,source,Math.max(0,damage-(target.cardId==='sv7-44'?effects.modifierAmount(state,foeSide,target,'damageReduction',data.cardById,source):0)),data.cardById);
@@ -5823,7 +5823,7 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
               (Object.values(defender.energy||{}).some(n=>Number(n)>0)||(defender.specialEnergy||[]).length>0)||activeStadium(state,defender)?.cardId==='bw8-124'&&effects.activeSpecialEnergy(state,defender,data.cardById).some(r=>['bw8-127','bw9-106','bw10-91'].includes(r.cardId))||Number(defender.bw9NoWeaknessUntil||0)>=Number(state.turnNumber));
           const oldWeakness=defender.weaknessOverride;
           if(noPlasmaWeakness)defender.weaknessOverride='__bw8_no_weakness__';
-          try{damage=effects.attackDamageWithState(state,side,attacker,foeSide,defender,damage,data.cardById,kartenvoy,true,!!result.damageRules?.ignoreResistance,matchupTrace,!!result.damageRules?.ignorePrevention);}finally{if(noPlasmaWeakness)defender.weaknessOverride=oldWeakness;}
+          try{damage=effects.attackDamageWithState(state,side,attacker,foeSide,defender,damage,data.cardById,kartenvoy,true,!!result.damageRules?.ignoreResistance,matchupTrace,!!result.damageRules?.ignorePrevention,result.damageRules?.matchupType);}finally{if(noPlasmaWeakness)defender.weaknessOverride=oldWeakness;}
           if(!kartenvoy&&state.format==='classic'&&damage>0&&Number(defender.sm3ScreechUntil||0)>=Number(state.turnNumber)&&
              defender.sm3ScreechSource===side)damage+=60; // AFTER Weakness and Resistance
           if(!kartenvoy&&state.format==='classic'&&Number(defender.xy11LockOn?.turn)===Number(state.turnNumber)&&

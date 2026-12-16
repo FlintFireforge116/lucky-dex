@@ -81,6 +81,9 @@ jobs:
       - name: Verify Pokémon Island Cave search and movement
         run: node --test source/tests/v08214kc-snap99-cave-search.test.cjs
 
+      - name: Verify Pokémon Island Cave matchup and evolution lock
+        run: node --test source/tests/v08214kd-snap99-cave-matchup.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

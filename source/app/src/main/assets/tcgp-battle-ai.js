@@ -398,7 +398,8 @@
     let raw=active?Number(core.attackDamagePreview(state,side,attackIndex,attackCardId,false)?.damage||0):Number(attack.damage||0);
     const zoneSpec=state.format==='classic'&&effects.zoneSampleSpec(attack);
     if(zoneSpec)raw=effects.zoneSampleBounds(state,side,zoneSpec).expected;
-    return effects.attackDamageWithState(state,side,slot,foeSide,target,Math.max(0,raw),data.cardById);
+    const matchupType=state.format==='classic'&&attack.effect?.type==='snap99SpitUp'&&[state.stadium,state.snap99SecondStadium].some(r=>r&&data.cardById(r.cardId)?.name==='Reflecting Pool')?'Water':null;
+    return effects.attackDamageWithState(state,side,slot,foeSide,target,Math.max(0,raw),data.cardById,false,true,false,null,false,matchupType);
   }
   function sv5TricolorEstimate(state,side,target,n){
     const foe=foeOf(side),source=state.sides[side].active;if(!target||!source||n<=0||effects.attackIsPrevented(state,foe,target,source,data.cardById))return 0;
