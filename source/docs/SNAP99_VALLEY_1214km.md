@@ -1,0 +1,2 @@
+# LuckyDex 1214km — Valley Upstream Leap
+Uses the final SNAP99 Magikarp and Gyarados wording. Upstream Leap records actual healing, revalidates the offered evolution UID, preserves existing Energy supply fallback, and sets provenance before evolution callbacks. Shuffle occurs before callbacks. Tests exercise both sides. No changes to artwork, card numbering, or activation. Full engine tests must run in the checkout.

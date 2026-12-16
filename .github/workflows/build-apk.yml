@@ -108,6 +108,9 @@ jobs:
       - name: Verify Pokémon Island Valley Whirlpool and recovery
         run: node --test source/tests/v08214kl-snap99-valley-whirlpool.test.cjs
 
+      - name: Verify Pokémon Island Valley Upstream Leap
+        run: node --test source/tests/v08214km-snap99-valley-upstream.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

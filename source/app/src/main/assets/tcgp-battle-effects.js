@@ -28537,11 +28537,11 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         const allowedUids=cs.map(r=>r.uid);ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids,optional:true,effect:{...effect,allowedUids}});break;
       }
       case 'snap99Upstream':{
-        const p=ctx.attacker,ss=own(ctx);if(!snap99NamedStadium(ctx,'SNAP99-waterfall'))break;
-        const healed=effect.healed??(healingIsBlocked(ctx.state,p,ctx.cardById)?0:Number(p.damage||0));if(effect.healed==null)applyEffect({type:'healSelf',amount:healed},ctx);
+        const p=ctx.attacker,ss=own(ctx);if(!p||!snap99NamedStadium(ctx,'SNAP99-waterfall'))break;
+        let healed=Number(effect.healed||0);if(!ctx.resolvingChoice){const before=Math.max(0,Number(p.damage||0));applyEffect({type:'healSelf',amount:before},ctx);healed=Math.max(0,before-Number(p.damage||0));}
         const cs=grandTreeCandidates(ctx,p,false,true).filter(r=>ctx.cardById(r.cardId)?.name==='Gyarados'||ctx.cardById(r.cardId)?.name?.startsWith('Gyarados '));
-        if(ctx.resolvingChoice){const ref=ss.deck[Number(ctx.action.choiceDeckIndex)];if(cs.includes(ref)&&snap99EvolveChosen(ctx,p,ref,'deck')){p.snap99UpstreamTurn=ctx.state.turnNumber;let n=0;for(let k=0;k<Math.floor(healed/10);k++){const i=ss.deck.findIndex(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Water');if(i>=0)ss.deck.splice(i,1);else if(!neoSupplyTake({...ctx,basicEnergyDeckSearch:true},ss,'Water',1))break;n++;}if(n){p.energy.Water=Number(p.energy.Water||0)+n;ctx.onEnergyAttached?.(p,'Water',n);}}ctx.shuffle?.(ctx.state,ss.deck);break;}
-        if(cs.length)ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids:cs.map(r=>r.uid),effect:{...effect,healed}});else ctx.shuffle?.(ctx.state,ss.deck);break;
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceDeckIndex,ref=Number.isInteger(i)?ss.deck[i]:null;if(!ctx.action?.choiceSkip&&ref&&cs.includes(ref)&&(!effect.allowedUids||effect.allowedUids.includes(ref.uid))&&snap99EvolveChosen({...ctx,onEvolved:null},p,ref,'deck')){p.snap99UpstreamTurn=ctx.state.turnNumber;let n=0;for(let k=0;k<Math.floor(healed/10);k++){const i=ss.deck.findIndex(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Water');if(i>=0)ss.deck.splice(i,1);else if(!neoSupplyTake({...ctx,basicEnergyDeckSearch:true},ss,'Water',1))break;n++;}if(n)p.energy.Water=Number(p.energy.Water||0)+n;ctx.shuffle?.(ctx.state,ss.deck);ctx.onEvolved?.(p,{fromHand:false});if(n)ctx.onEnergyAttached?.(p,'Water',n);break;}ctx.shuffle?.(ctx.state,ss.deck);break;}
+        if(cs.length){const allowedUids=cs.map(r=>r.uid);ctx.requestChoice?.({kind:'deckCard',side:'self',allowedUids,effect:{...effect,healed,allowedUids}});}else ctx.shuffle?.(ctx.state,ss.deck);break;
       }
       case 'snap99Collateral':{
         for(const {who,uid} of effect.targets||[]){const p=pokemonOn(ctx.state.sides[who]).find(q=>q.uid===uid);if(!p)continue;const active=p===ctx.state.sides[who].active;
