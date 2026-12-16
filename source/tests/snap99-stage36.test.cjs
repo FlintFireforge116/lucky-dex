@@ -8,7 +8,7 @@ function act(s,side,pred){const a=core.legalActions(s,side).find(pred);assert.ok
 const choose=(s,pred)=>act(s,s.choiceSide,a=>a.type==='effectChoice'&&pred(a));
 const evaluation='SNAP99-evaluation',tree='SNAP99-sign-4',cosmic='SNAP99-cosmic-4';
 test('111 prints registered; all completed slots enabled',()=>{
- assert.equal(snap.CARDS.length,111);assert.equal(snap.CARDS.filter(c=>c.category==='main').length,63);assert.deepEqual(snap.DESIGN.filter(c=>!c.battleReady).map(c=>c.id),[]);
+ assert.equal(snap.CARDS.length,112);assert.equal(snap.CARDS.filter(c=>c.category==='main').length,63);assert.deepEqual(snap.DESIGN.filter(c=>!c.battleReady).map(c=>c.id),[]);
  for(const id of [evaluation,tree,cosmic]){const c=data.cardById(id);assert.ok(c?.battleEnabled&&c.deckEligible);assert.ok(c.text);assert.ok(effects.supportsEffect(c.effect));}
  assert.equal(data.cardById(evaluation).maxDeckCopies,1);assert.equal(data.cardById(evaluation).aceSpec,true);assert.equal(data.cardById(cosmic).text,data.cardById(tree).text);
 });

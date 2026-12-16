@@ -123,6 +123,9 @@ jobs:
       - name: Verify Pokémon Island Sleeping Snorlax and Stadium interactions
         run: node --test source/tests/v08214kq-snap99-sleeping-snorlax.test.cjs source/tests/snap99-stage12.test.cjs
 
+      - name: Verify Pokémon Island Shadow Haunter and Tunnel interactions
+        run: node --test source/tests/v08214jt-snap99-tunnel.test.cjs source/tests/v08214kr-snap99-shadow-haunter.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

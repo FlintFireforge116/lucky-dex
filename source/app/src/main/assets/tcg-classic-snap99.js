@@ -5068,6 +5068,59 @@ const DESIGN=[
     "prizeCards": 1,
     "ruleBox": false,
     "battleReady": true
+  },
+  {
+    "id": "SNAP99-shadow-haunter",
+    "artKey": "shadow-haunter",
+    "number": "112",
+    "name": "? Shadow Haunter ?",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "category": "mystery",
+    "species": "Haunter",
+    "course": "Tunnel",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Phase Punch",
+        "cost": "DD",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 60 damage to 1 of your opponent’s Pokémon. __(Don’t apply Weakness and Resistance for Benched Pokémon.)__",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 60
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ethereal Form",
+        "text": "Prevent all effects of Trainer cards and attacks done to this Pokémon, except damage.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "ruleBox": false,
+    "maxDeckCopies": 4,
+    "designStatus": "specified",
+    "printedNumber": "23",
+    "battleReady": true
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});

@@ -1260,6 +1260,14 @@
   function snap99FrozenPayments(ctx){return snap99FrozenSources(ctx).flatMap(p=>[...Object.entries(p.energy||{}).filter(([t,n])=>!t.startsWith('__')&&Number(n)>0).map(([type])=>({source:p.uid,type,label:ctx.cardById(p.cardId)?.name+' — '+type+' Energy'})),...(p.specialEnergy||[]).map(r=>({source:p.uid,uid:r.uid,label:ctx.cardById(p.cardId)?.name+' — '+ctx.cardById(r.cardId)?.name}))]);}
   function snap99SonicBarrier(state,side,slot,cb){return state?.format==='classic'&&slot?.cardId==='SNAP99-mystery-magnemite'&&!abilitiesSuppressed(state,side,slot,cb);}
   function snap99EtherealForm(state,side,slot,cb){return state?.format==='classic'&&slot?.cardId==='SNAP99-shadow-haunter'&&!abilitiesSuppressed(state,side,slot,cb);}
+  // Switching by a Trainer or attack affects both the incoming and outgoing
+  // Pokémon. Normal retreat, promotion and Ability-driven switching are not
+  // Trainer/attack effects, and remain unaffected.
+  function snap99EtherealSwitchBlocked(ctx,board,slot){
+    if(!(ctx.isAttack||ctx.isTrainer||ctx.trainerRef||ctx.action?.trainerRef||ctx.isStadium))return false;
+    const side=board===own(ctx)?ctx.side:ctx.foeSide;
+    return snap99EtherealForm(ctx.state,side,slot,ctx.cardById);
+  }
   function snap99FallenLogs(state,side,slot,cb){return state?.format==='classic'&&state.sides[side]?.active===slot&&activeStadium(state,slot,cb)?.cardId==='SNAP99-fallen-logs';}
   function me5HideGuard(state,side,slot,cb){return state?.format==='classic'&&['me5-5','me5-6','me5-33','me5-34'].includes(slot?.cardId)&&!abilitiesSuppressed(state,side,slot,cb);}
   function protectedFromEffects(slot,ctx,damageOnly=false){
@@ -28126,7 +28134,7 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'forceOpponentSwitch':{
         const ss=other(ctx);if(!ss.active||!ss.bench.length||snap99SwitchBlocked(ss,ctx.state)||protectedFromEffects(ss.active,ctx))break;
-        const candidates=ss.bench.filter(p=>p&&snap99CanEnterActive(ctx.state,ss,p)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById)&&!(effect.chooseBy==='attacker'&&protectedFromEffects(p,ctx)));if(!candidates.length)break;
+        const candidates=ss.bench.filter(p=>p&&snap99CanEnterActive(ctx.state,ss,p)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById)&&!(effect.chooseBy==='attacker'&&protectedFromEffects(p,ctx))&&!snap99EtherealSwitchBlocked(ctx,ss,p));if(!candidates.length)break;
         if(ctx.resolvingChoice&&ctx.action?.choiceTarget==='bench'){const incoming=ss.bench.find(p=>p&&Number(p.benchSlot)===Number(ctx.action.choiceBenchIndex));if(!incoming||!candidates.includes(incoming))break;if(switchPokemon(ss,ctx.action.choiceBenchIndex,ctx.state))log({type:'switch',chosenBy:effect.chooseBy==='attacker'?ctx.side:ctx.foeSide});break;}
         if(typeof ctx.requestChoice==='function')ctx.requestChoice({kind:'switchBench',side:effect.chooseBy==='attacker'?'self':'opponent',selectionSide:ctx.foeSide,allowedUids:candidates.map(p=>p.uid),optional:!!effect.optional,effect});break;
       }
@@ -29217,7 +29225,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
       case 'searchRandomBasic':case 'search':{const ss=own(ctx),source=ss[effect.source||'deck'];for(let i=0;i<effect.amount&&ss.hand.length<10;i++){const candidates=source.map((r,index)=>({r,index})).filter(({r})=>matchesFilter(ctx.cardById(r.cardId),effect.type==='searchRandomBasic'?{kind:'pokemon',stage:'Basic'}:effect.filter));if(!candidates.length)break;const hit=candidates[Math.floor(ctx.random(ctx.state)*candidates.length)];const [found]=source.splice(hit.index,1);ss.hand.push(found);log({type:'search',cardId:found.cardId});}if((effect.source||'deck')==='deck'&&ctx.shuffle)ctx.shuffle(ctx.state,ss.deck);break;}
       case 'switch':{
         const a=ctx.action||{},side=effect.side==='opponent'?other(ctx):own(ctx);
-        if(neoLegendaryTrainer(ctx,side.active)||effect.side==='opponent'&&ninjaBodyProtects(ctx,side.active))break;
+        if(neoLegendaryTrainer(ctx,side.active)||effect.side==='opponent'&&ninjaBodyProtects(ctx,side.active)||snap99EtherealSwitchBlocked(ctx,side,side.active))break;
         if(snap99SwitchBlocked(side,ctx.state)||effect.requireActiveType&&(!side.active||!effectiveTypes(ctx.state,effect.side==='opponent'?ctx.foeSide:ctx.side,side.active,ctx.cardById).includes(effect.requireActiveType)))break;
         const index=effect.source?ctx.attacker?.benchSlot:(a.choiceBenchIndex??a.effectBenchIndex??a.benchIndex);
         // A switch nested inside a printed optional action (e.g. Spoink Bounce)
@@ -29227,11 +29235,12 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
           // a yes/no choice. That wrapper deliberately resets resolvingChoice,
           // so a Bench selection must depend on whether an actual target was
           // provided, not on the resolution flag. Never silently do nothing.
-          if(side.bench.some(p=>p&&snap99CanEnterActive(ctx.state,side,p)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&typeof ctx.requestChoice==='function')
-            ctx.requestChoice({kind:'switchBench',side:'self',selectionSide:effect.side==='opponent'?ctx.foeSide:ctx.side,filter:effect.filter,effect});
+          const eligible=side.bench.filter(p=>p&&snap99CanEnterActive(ctx.state,side,p)&&!snap99EtherealSwitchBlocked(ctx,side,p)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById));
+          if(eligible.length&&typeof ctx.requestChoice==='function')
+            ctx.requestChoice({kind:'switchBench',side:'self',selectionSide:effect.side==='opponent'?ctx.foeSide:ctx.side,filter:effect.filter,...(side.bench.some(p=>snap99EtherealSwitchBlocked(ctx,side,p))?{allowedUids:eligible.map(p=>p.uid)}:{}),effect});
           break;
         }
-        if(side.bench.some(p=>p&&Number(p.benchSlot)===Number(index)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&switchPokemon(side,index,ctx.state)){log({type:'switch'});if(effect.afterSuccess)applyEffect(effect.afterSuccess,{...ctx,defender:other(ctx).active,...(effect.freshAfterSuccess?{resolvingChoice:false,action:{}}:{})});}break;
+        if(side.bench.some(p=>p&&Number(p.benchSlot)===Number(index)&&!snap99EtherealSwitchBlocked(ctx,side,p)&&matchesFilter(ctx.cardById(p.cardId),effect.filter,p,ctx.state,ctx.cardById))&&switchPokemon(side,index,ctx.state)){log({type:'switch'});if(effect.afterSuccess)applyEffect(effect.afterSuccess,{...ctx,defender:other(ctx).active,...(effect.freshAfterSuccess?{resolvingChoice:false,action:{}}:{})});}break;
       }
       case 'status':{const recipients=targets(effect.target||'opponentActive',ctx).filter(s=>(s===own(ctx).active||s===other(ctx).active)&&!protectedFromEffects(s,ctx)&&!statusIsPrevented(ctx.state,s,ctx.cardById,effect.status)),affectedBySide={player:0,opponent:0};for(const s of recipients){if(['sleep','confusion','paralysis'].includes(effect.status)){delete s.neo3SubmergeTurn;const board=s===own(ctx).active?own(ctx):other(ctx);if(board.neoEnergyConversions)for(const r of board.neoEnergyConversions)if(r.sourceUid===s.uid)r.targetUid=null;}s.conditions=s.conditions||{};if(['sleep','paralysis','confusion'].includes(effect.status))for(const k of ['sleep','paralysis','confusion'])delete s.conditions[k];s.conditions[effect.status]=effect.status==='poison'?{amount:effect.amount==null?10:effect.amount}:effect.status==='paralysis'?{appliedTurn:ctx.state.turnNumber}:effect.status==='confusion'&&effect.amount?{selfDamage:effect.amount}:effect.status==='sleep'&&effect.recoveryCoins?{recoveryCoins:Number(effect.recoveryCoins),...(effect.knockoutOnDoubleTails?{knockoutOnDoubleTails:true}:{})}:true;
         if(s===other(ctx).active){if(ctx.isAbility){s.sm10AbilityConditions=s.sm10AbilityConditions||{};s.sm10AbilityConditions[effect.status]=JSON.stringify(s.conditions[effect.status]);}else if(s.sm10AbilityConditions)delete s.sm10AbilityConditions[effect.status];}
@@ -34568,7 +34577,7 @@ if(r==='lastResort')return ss.hand.length===0?[{}]:[];if(r==='surgeSwap')return 
     const selector=effect.type==='switch'?(effect.side==='opponent'?'opponentBench':'selfBench'):effect.type==='benchDamage'&&!effect.all?(effect.side==='self'?'selfBench':'opponentBench'):effect.target;
     const choices=targetChoices(selector,ctx);if(!choices.length&&ctx.isAttack&&effect.type!=='selectedDamage')return [{}];
     const valid=choices.filter(action=>{const list=targets(selector,{...ctx,action}).filter(s=>(!effect.excludeSelf||s!==ctx.attacker)&&(!effect.requirePlayedBeforeTurn||Number(s.playedOnSideTurn)<Number(own(ctx).turnCount))&&matchesFilter(ctx.cardById(s.cardId),effect.filter,s));if((effect.type==='heal'||effect.type==='healSelf')&&!ctx.isAttack)return list.some(s=>Number(s.damage)>0);if(effect.type==='discardEnergy'&&!ctx.isAttack){const needed=effect.amount==='all'?1:Number(effect.amount||0);return list.some(s=>effect.energyType?Number(s.energy[effect.energyType]||0)>=needed:totalEnergy(s.energy)>=needed);}if(effect.type==='attachEnergy'&&!ctx.isAttack){const owner=own(ctx),needed=Number(effect.amount||1);if(effect.source==='hand'){const actualHand=owner.hand.filter(ref=>{const c=ctx.cardById(ref.cardId);return c?.basicEnergy&&c.subtype===effect.energyType;}).length;return list.some(slot=>!primevalLocked(ctx,slot))&&actualHand>=needed;}if(Array.isArray(owner.energySupply))return list.length>0&&owner.energySupply.filter(t=>t===effect.energyType).length>=needed;}
-      if(effect.type==='attachEnergyFromDiscard'&&!ctx.isAttack)return list.length>0&&neoDiscardAvailable(ctx,own(ctx),effect.energyType)>=(effect.upTo?1:Number(effect.amount||1));if(effect.type==='switch'){const ss=effect.side==='opponent'?other(ctx):own(ctx);return ss.active!=null&&(!effect.requireActiveType||effectiveTypes(ctx.state,effect.side==='opponent'?ctx.foeSide:ctx.side,ss.active,ctx.cardById).includes(effect.requireActiveType))&&list.some(p=>snap99CanEnterActive(ctx.state,ss,p));}return !selector||list.length>0;});
+      if(effect.type==='attachEnergyFromDiscard'&&!ctx.isAttack)return list.length>0&&neoDiscardAvailable(ctx,own(ctx),effect.energyType)>=(effect.upTo?1:Number(effect.amount||1));if(effect.type==='switch'){const ss=effect.side==='opponent'?other(ctx):own(ctx);return ss.active!=null&&!snap99EtherealSwitchBlocked(ctx,ss,ss.active)&&(!effect.requireActiveType||effectiveTypes(ctx.state,effect.side==='opponent'?ctx.foeSide:ctx.side,ss.active,ctx.cardById).includes(effect.requireActiveType))&&list.some(p=>snap99CanEnterActive(ctx.state,ss,p)&&!snap99EtherealSwitchBlocked(ctx,ss,p));}return !selector||list.length>0;});
     return valid.length||!ctx.isAttack||effect.type==='selectedDamage'?valid:[{}];
   }
   function toolCapacity(state,side,slot,cardById){if(!slot)return 1;if(Number(slot.syntheticToolCapacity)>0)return Number(slot.syntheticToolCapacity);const card=cardById(slot.cardId);let cap=state?.format==='classic'&&card?.ancientTrait?.name==='θ Double'?2:1;// Multi Adapter is a team aura; suppression applies to its source, not recipients.

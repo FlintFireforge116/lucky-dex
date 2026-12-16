@@ -1,4 +1,4 @@
-/* Reviewed final Tunnel definition. Not registered in the live catalogue yet. */
+/* Reviewed final Tunnel print reference. Shadow Haunter is live in tcg-classic-snap99.js as of 1214kr. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./snap99-final-pokemon'));else root.LuckyDexSnap99FinalTunnelRules=factory(root.LuckyDexSnap99FinalPokemon);})(typeof globalThis!=='undefined'?globalThis:this,function(P){'use strict';
  const id='SNAP99-shadow-haunter',p=P.cardById(id);
  if(!p||p.legacyId!==null||p.number!=='23'||p.name!=='? Shadow Haunter ?'||p.hp!==90||p.retreat!==1||p.weakness!==null||p.resistance!==null||p.stage!=='Basic'||p.types.join()!=='Darkness'||p.attacks.length!==1||p.attacks[0].name!=='Phase Punch'||p.attacks[0].cost!=='DD'||p.attacks[0].printedDamage!==null||p.abilities.length!==1||p.abilities[0].name!=='Ethereal Form')throw Error('Shadow Haunter print mismatch');
