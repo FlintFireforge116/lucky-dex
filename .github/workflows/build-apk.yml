@@ -129,6 +129,9 @@ jobs:
       - name: Verify Pokémon Island search and recovery Items
         run: node --test source/tests/v08214ks-snap99-search-items.test.cjs
 
+      - name: Verify Pokémon Island Oak’s Getaway
+        run: node --test source/tests/v08214kt-snap99-oaks-getaway.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

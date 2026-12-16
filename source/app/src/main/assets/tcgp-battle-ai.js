@@ -353,6 +353,14 @@
     if(!card)return false;
     if(card.id==='cel25c-15_A2')return !state.cel25cOpenPrizes&&(s.prizes.some(r=>!r.faceUp)||foe.prizes.some(r=>!r.faceUp));
     if(action.swsh4Substitution)return s.deck.length>0;
+    if(card.id==='SNAP99-oaks-getaway'){
+      const p=action.target==='active'?s.active:s.bench.find(q=>Number(q.benchSlot)===Number(action.benchIndex));
+      if(!p)return false;
+      // Classic has no automatic deck-out loss. Do not sacrifice a healthy
+      // board merely because the draw deck is empty.
+      const hp=core.maxHp(state,side,p),damage=Number(p.damage||0);
+      return damage>=Math.max(30,hp-40)&&(p===s.active||attachedCount(p)<=1);
+    }
     if(card.effect?.type==='redistributeEnergy'&&card.effect.toActive)return !!s.active&&s.bench.some(p=>attachedCount(p)>0);
     if(card.effect?.rule==='swsh12QuadStone'){
       const total=slots(s).filter(p=>!effects.healingIsBlocked(state,p,data.cardById)).reduce((n,p)=>n+Number(p.damage||0),0);

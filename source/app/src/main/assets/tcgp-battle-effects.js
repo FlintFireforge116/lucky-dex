@@ -28219,7 +28219,25 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         if(ss.active===slot)ss.active=null;else ss.bench.splice(ss.bench.indexOf(slot),1);
         log({type:'returnToHand',cardId:slot.cardId});
       }break;}
-      case 'shuffleIntoDeck':{const targets=effect.snap99DepartureUids?effect.snap99DepartureUids.map(uid=>[...pokemonOn(own(ctx)),...pokemonOn(other(ctx))].find(p=>p.uid===uid)).filter(Boolean):affected();
+      case 'shuffleIntoDeck':{
+        if(effect.snap99OaksGetaway){
+          const ss=own(ctx),pool=snap99GetawayTargets(ctx),a=ctx.action||{};
+          // A redirected Trainer (e.g. Chaos Gym) has no original target.
+          if(!a.target&&!a.choiceTarget&&!a.effectTarget&&!ctx.resolvingChoice){if(pool.length)ctx.requestChoice?.({kind:'pokemon',side:'self',includeActive:true,allowedUids:pool.map(p=>p.uid),effect});break;}
+          const slot=selected(ctx,ss);if(!pool.includes(slot))break;
+          const refs=(slot.stack||[slot.cardId]).map((cardId,i)=>({uid:`${slot.uid}-getaway-${i}`,cardId}));
+          for(const [type,n] of Object.entries(slot.energy||{}))neoRecoveredToDeck(ctx,ss,type,Number(n||0));
+          ss.deck.push(...refs);const shuffled=new Set([ss]);
+          // Physical cards keep their identity and go back to their owner,
+          // including an opposing Tool attached to this Pokémon.
+          for(const ref of [...toolsOf(slot),...temporaryTrainersOf(slot),...(slot.specialEnergy||[])]){
+            const owner=ctx.state.sides[ref.ownerSide]||ss;owner.deck.push(ref);shuffled.add(owner);
+          }
+          if(ss.active===slot)ss.active=null;else ss.bench.splice(ss.bench.indexOf(slot),1);
+          for(const board of shuffled)ctx.shuffle?.(ctx.state,board.deck);
+          log({type:'shuffleIntoDeck',cardId:slot.cardId,source:'SNAP99-oaks-getaway'});break;
+        }
+        const targets=effect.snap99DepartureUids?effect.snap99DepartureUids.map(uid=>[...pokemonOn(own(ctx)),...pokemonOn(other(ctx))].find(p=>p.uid===uid)).filter(Boolean):affected();
         const ownTargets=targets.filter(p=>pokemonOn(own(ctx)).includes(p));
         if(effect.includeAttached===false&&ctx.state.activeSide===ctx.side&&ownTargets.length&&!snap99DepartureChoice(ctx,own(ctx),ownTargets,{...effect,snap99DepartureUids:targets.map(p=>p.uid)}))break;
         for(const slot of targets){const ss=energyOwner(ctx,slot);if(!ss)continue;const refs=slot.stack.map((cardId,i)=>({uid:`${slot.uid}-shuffle-${i}`,cardId}));
@@ -33192,6 +33210,13 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(selector==='opponentPokemon')return [...(foe.active&&!ninjaBodyProtects(ctx,foe.active)?[{target:'opponentActive'}]:[]),...bench(foe,'opponent').filter(a=>!ninjaBodyProtects(ctx,foe.bench.find(p=>Number(p.benchSlot)===a.benchIndex))).map(a=>({...a,target:'opponentBench'}))];
     return [{}];
   }
+  // Oak's Getaway can remove either own Pokémon, but cannot remove the
+  // only Pokémon or bypass protection against the player's own Trainers.
+  function snap99GetawayTargets(ctx){
+    const ss=own(ctx);if(ctx.state.format!=='classic'||!ss.active||!ss.bench.some(Boolean))return [];
+    const trainerCtx={...ctx,trainerRef:ctx.trainerRef||ctx.action?.trainerRef,isTrainer:true};
+    return pokemonOn(ss).filter(p=>!protectedFromEffects(p,trainerCtx)&&!returnBlocked(trainerCtx,p));
+  }
   function choicesForEffect(effect,ctx){
     effect=fossilDittoDiscardEffect(effect,ctx);
     if(ctx.state?.format==='classic'&&ctx.isAttack&&effect?.type==='gymRule'&&effect.rule==='kindle')return ctx.ignoreUseCosts?[{}]:classicBilateralPool(ctx,ctx.attacker,null).map(p=>({effectSelection:p.key,choiceLabel:'Discard '+p.label+(p.uid?' ['+(ctx.attacker.specialEnergy.findIndex(r=>r.uid===p.uid)+1)+']':'')}));
@@ -33233,6 +33258,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
     if(effect?.type==='neoRule'&&effect.rule==='dpp:leapAway')return own(ctx).active===ctx.attacker&&own(ctx).bench.length?[{}]:[];
     if(effect?.type==='dc1Grunt')return own(ctx).hand.some(r=>r.uid!==ctx.trainerRef?.uid&&r.uid!==ctx.action?.trainerRef?.uid)?[{}]:[];
     if(effect?.type==='dc1MagmaSwitch')return dc1MagmaMoves(ctx).length?[{}]:[];
+    if(effect?.snap99OaksGetaway){const ss=own(ctx);return snap99GetawayTargets(ctx).map(p=>p===ss.active?{target:'active'}:{target:'bench',benchIndex:Number(p.benchSlot)});}
 
     if(me4PureCounterMove(effect)&&me4CounterMoveBlocked(ctx))return ctx.isAttack?[{}]:[];
     const sandRefs=[...new Set([...sandScreenRefs(effect,ctx),...sv65RecoveryRefs(effect,ctx)])];if(sandRefs.length)return withSandScreen(ctx,sandRefs,guarded=>choicesForEffect(effect,guarded),true);

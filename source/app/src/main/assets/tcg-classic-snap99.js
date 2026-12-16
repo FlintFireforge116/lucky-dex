@@ -5324,6 +5324,26 @@ const DESIGN=[
       "snap99PrintedSearch": true,
       "forcePhysical": true
     }
+  },
+  {
+    "id": "SNAP99-oaks-getaway",
+    "artKey": "oaks-getaway",
+    "name": "Oak’s Getaway",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "designStatus": "specified",
+    "category": "trainer",
+    "trainerType": "Item",
+    "number": "120",
+    "printedNumber": "99",
+    "battleReady": true,
+    "text": "You can use this card only if you have at least 1 Benched Pokémon.\n\nShuffle 1 of your Pokémon and all cards attached to it into your deck.",
+    "effect": {
+      "type": "shuffleIntoDeck",
+      "target": "selfPokemon",
+      "includeAttached": true,
+      "snap99OaksGetaway": true
+    }
   }
 ];
 const SET=Object.freeze({id:'SNAP99',name:'Pokémon Snap — Pokémon Island',series:'Pokémon Snap',cardCount:DESIGN.length,printedTotal:DESIGN.filter(x=>!x.secret).length,fanMade:true,developmentOnly:true});
