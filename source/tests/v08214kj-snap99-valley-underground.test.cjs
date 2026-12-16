@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const A='../app/src/main/assets/',L=require(A+'tcg-classic-snap99'),C=require(A+'tcg-classic-battle-data'),core=require(A+'tcgp-battle-core'),fx=require(A+'tcgp-battle-effects');
+const slot=(id,uid,i)=>({...core.makePokemonSlot(id,1,uid),benchSlot:i});
+const ref=(cardId,uid)=>({cardId,uid});
+function scene(side,actor){const s=core.createBattle({format:'classic',playerDeck:C.CLASSIC30_LOANER_DECK,opponentDeck:C.CLASSIC30_LOANER_DECK,seed:214,firstSide:side});s.phase='battle';s.activeSide=side;s.turnNumber=8;s.log=[];s.stadium=null;const foe=side==='player'?'opponent':'player';for(const who of [side,foe]){const b=s.sides[who];b.turnCount=4;b.active=slot(who===side?actor:'sv1-36',who+'a',null);b.active.energy={};b.active.specialEnergy=[];b.bench=[slot('SNAP99-070',who+'b',0)];b.hand=[];b.deck=Array.from({length:10},(_,i)=>ref('base1-58',who+'draw'+i));b.discard=[];b.energyDiscard={};b.energySupply=[];}return {s,side,foe,us:s.sides[side],them:s.sides[foe]};}
+const named=(id,name)=>L.cardById(id).attacks.find(x=>x.name===name);
+function capture(h){const offers=[];return {offers,run(e,action={},resolvingChoice=false,extra={}){fx.applyEffect(e,{...core.effectContext(h.s,h.side,action,h.us.active),isAttack:true,resolvingChoice,requestChoice:o=>offers.push(o),...extra});}};}
+
+const withdraw=named('SNAP99-007','Withdraw'), smash=named('SNAP99-007','Shell Smash'), magnitude=named('SNAP99-027','Magnitude'), quake=named('SNAP99-028','Earthquake');
+function resolve(h,attack){return fx.resolveAttack(attack,{...core.effectContext(h.s,h.side,{},h.us.active),isAttack:true,defender:h.them.active});}
+function underground(side,actor){const h=scene(side,actor);h.us.bench=[slot('SNAP99-027','allysand',0),slot('SNAP99-007','allyother',1)];h.them.bench=[slot('SNAP99-028','enemysand',0),slot('SNAP99-007','enemyother',1)];return h;}
+for(const side of ['player','opponent']){
+ test(side+' Withdraw protects on heads, but not tails',()=>{for(const heads of [true,false]){const h=scene(side,'SNAP99-007'),t=capture(h);t.run(withdraw.effect,{},false,{random:()=>heads?0:0.99});if(heads){a.equal(h.us.active.attackGuard?.type,'preventDamage');a.equal(h.us.active.attackGuard?.expiresTurn,h.s.turnNumber+1);a.ok(!h.us.active.attackGuard?.preventEffects);}else a.ok(!h.us.active.attackGuard);}});
+ test(side+' Shell Smash does 40 damage without a preceding Withdraw',()=>{const h=scene(side,'SNAP99-007');const r=resolve(h,smash);a.equal(r.damage,40);a.ok(!r.pendingEffects.some(e=>e.type==='snap99ShellSmash'));});
+ test(side+' Magnitude counts other Pokémon on both sides, excluding the attacker',()=>{const h=underground(side,'SNAP99-027'),r=resolve(h,magnitude);a.equal(r.damage,70);const e=r.pendingEffects.find(e=>e.type==='snap99Collateral');a.ok(e?.underground);a.deepEqual(e.targets.map(x=>x.uid).sort(),['allysand','enemysand']);});
+ test(side+' Magnitude collateral bypasses Subterranean Hole, without damaging unrelated Pokémon',()=>{const h=underground(side,'SNAP99-027'),r=resolve(h,magnitude),t=capture(h);t.run(r.pendingEffects.find(e=>e.type==='snap99Collateral'));a.equal(h.us.bench[0].damage,10);a.equal(h.them.bench[0].damage,10);a.equal(h.us.bench[1].damage,0);a.equal(h.them.bench[1].damage,0);a.equal(h.us.active.damage,0);a.equal(h.us.bench[0].snap99IgnoreUnderground,undefined);a.equal(h.them.bench[0].snap99IgnoreUnderground,undefined);});
+ test(side+' Earthquake counts the same other Pokémon but does not add collateral',()=>{const h=underground(side,'SNAP99-028'),r=resolve(h,quake);a.equal(r.damage,120);a.ok(!r.pendingEffects.some(e=>e.type==='snap99Collateral'));});
+ test(side+' Subterranean Hole protects Benched but not Active Pokémon',()=>{const h=underground(side,'SNAP99-027');a.equal(fx.attackIsPrevented(h.s,h.foe,h.them.bench[0],h.us.active,core.effectContext(h.s,h.side,{},h.us.active).cardById)?.reason,'Subterranean Hole');h.them.active=slot('SNAP99-028','active-sand',null);a.notEqual(fx.attackIsPrevented(h.s,h.foe,h.them.active,h.us.active,core.effectContext(h.s,h.side,{},h.us.active).cardById)?.reason,'Subterranean Hole');});
+}

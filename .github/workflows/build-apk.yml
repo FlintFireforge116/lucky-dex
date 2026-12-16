@@ -99,6 +99,9 @@ jobs:
       - name: Verify Pokémon Island Cave Pikachu
         run: node --test source/tests/v08214ki-snap99-cave-pikachu.test.cjs
 
+      - name: Verify Pokémon Island Valley underground mechanics
+        run: node --test source/tests/v08214kj-snap99-valley-underground.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
