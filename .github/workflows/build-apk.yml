@@ -36,6 +36,9 @@ jobs:
       - name: Verify patch version markers
         run: node source/scripts/verify-patch-version.cjs
 
+      - name: Verify final Pokémon Island print registry and artwork
+        run: node --test source/tests/v08214jo-snap99-final-prints.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

@@ -1,0 +1,1114 @@
+LUCKYDEX — POKÉMON ISLAND (SNAP99)
+CUMULATIVE MECHANICS UPDATE / ART INTEGRATION HANDOFF
+Last updated: 16 December 2026 | Revision 12
+Stable filename: LuckyDex-SNAP99-Mechanics-Updates.txt
+
+PURPOSE
+Keep this single UTF-8 text file with the final artwork and PokéCardMaker JSON ZIP. Replace it with the updated version as changes are made; retain previous entries unless explicitly superseded. This is for the original Nintendo 64 Pokémon Snap expansion (Pokémon Island), not the separate New Pokémon Snap set. The user designed the mechanics and captured the artwork; their brother is helping with wording only for this set.
+
+SOURCE AND PRECEDENCE
+- F14 (appended) and Revision 12 manifest provide the latest printed wording; F13 remains the authority for approved gameplay mechanics. Wording changes do not override confirmed rules.
+- F13 records the latest user approvals and supersedes all conflicting draft statuses, shared ACE SPEC restrictions and earlier proposals. F12 and the current manifest.csv contain the 120-print rebuild and numbering. Earlier sections use historical numbers. Pending proposals adopted as drafts are not final game rules.
+- Baseline: LuckyDex-Pokemon-Snap-Art-Checklist.xlsx, LuckyDex 1214fz snapshot dated 12 December 2026 (108 printed cards). Appendix reproduces its gameplay text and art keys as a reference, not as a list of new changes.
+- Compared the generated 108-JSON archive with the latest available finished-card archive, 98--koffing-smoke-stadiu.zip (21 JSONs), and the supplied Cosmic card previews. These exports may be drafts; differences below are evidence of the latest available card design, not proof that the live engine has changed.
+- Latest explicit user decisions take priority. F11 supersedes the conflicting F10 Mew mobility proposals; F10 supersedes conflicting older notes (especially F2, F7, F8 and F9, and baseline Weakness fields for mystery Pokémon). The new Sleeping Snorlax JSON has been updated in this turn. For other differences, verify against the final artwork/JSON and the user's intent before modifying live code. Do not automatically revert newer live engine fixes to the old spreadsheet snapshot.
+- No live repository audit or engine tests performed for this handoff. Unseen or later local edits cannot be included until supplied.
+
+A. NEW CARD / EXPLICIT USER UPDATE
+109 — ? Sleeping Snorlax ? (new print, not regular Snorlax 011)
+Course: Beach. Basic / Colorless / 140 HP / Retreat 4 / No Weakness / No Resistance / Uncommon / normal 1-Prize Basic (proposed default).
+Pokémon Power — Do Not Disturb: As long as this Pokémon is in the Active Spot, neither player can play Stadium cards from their hand.
+Yawn [1 Colorless; no damage]: Both Active Pokémon are now Asleep.
+Headbutt [3 Colorless; 70 damage]: No additional effect.
+Yawn supersedes the previous opponent-only wording. It affects both Active Pokémon, including the attacker. Use standard Asleep/Checkup rules; do not inherit regular Snorlax's Deep Sleep power.
+Do Not Disturb prevents both players from playing Stadiums from hand while this Pokémon is Active; it does not discard or disable existing Stadiums. It stops applying when this Pokémon leaves the Active Spot. Interaction with Professor Oak's Discovery (puts a Stadium into play from deck rather than playing it from hand) needs explicit testing; do not silently extend the restriction to all means of putting Stadiums into play.
+140 HP, costs, damage, retreat, rarity, name, number and lack of Weakness/Resistance are retained from the earlier proposed card JSON, not separately rebalanced or explicitly confirmed by the user. Number 109 is a printed number, not an existing engine ID. Assign a unique SNAP99 ID/art key when integrating. 109 prints total if added alongside all 108 baseline prints.
+
+B. GAMEPLAY / CARD DATA DIFFERENCES IN FINISHED EXPORTS
+
+005 — Doduo
+Trample: the exported damageAmount is now blank, because the description specifies 20 damage to each opposing Pokémon. This is a display correction, NOT zero damage. Apply 20 to Active and each Bench Pokémon once; no Weakness/Resistance on Bench.
+  Latest exported Trample: This attack does 20 damage to each of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon).
+
+006 — Chansey
+Playful Partnership: latest wording protects against attacks from the opponent’s Pokémon, not just the opponent’s Active Pokémon; explicitly does not stack. Confirm expanded attacker scope is intended. With Eevee on your Bench, reduce attack damage by 20 after Weakness/Resistance; add 10 per heads to Rollout (50 per heads total).
+  Latest exported Playful Partnership: If Eevee is on your Bench, this Pokémon takes 20 less damage from attacks from your opponent’s Pokémon (after applying Weakness and Resistance), and its Rollout does 10 more damage for each heads. The effect of Playful Partnership does not stack.
+
+011 — Snorlax
+Deep Sleep: latest export shortens the recovery restriction. Preserve the baseline Pokémon Checkup interpretation unless user confirms a broader rule. Regular Snorlax rarity changes from Uncommon in checklist to Rare (star) in finished JSON. Energetic Dance effect unchanged.
+  Latest exported Deep Sleep: At the start of your turn, if this Pokémon is in the Active Spot, it is Asleep. Do not flip a coin to recover from this Special Condition.
+  Latest exported Energetic Dance: Flip a coin. If heads, put an Item card from your discard pile into your hand. If you played Poké Flute from your hand during this turn, this attack does 40 more damage.
+
+065 — Stump Pikachu δ
+Nature’s Spark: now flip one coin; only on heads is the opponent’s Active Pokémon Paralyzed. Retain 60+ damage and +30 if Poké Flute played that turn, independently of the Paralysis coin. Stump Buddy and Pikachu Dash otherwise unchanged in latest archive. This differs from the original guaranteed Paralysis. Do not apply this change to Surfing Pikachu 064.
+  Latest exported Nature’s Spark: Flip a coin. If heads, your opponent’s Active Pokémon is now Paralyzed. If you played a Poké Flute card this turn, this attack does 30 more damage.
+
+102 — Ball Chansey
+Ball Chansey: printed name now ? Ball Chansey ?; finished JSON removes Fighting ×2 Weakness, leaving no Weakness and no Resistance. HP 130, retreat 2, Uncommon and attacks unchanged. Check whether the engine should use a distinct novelty name or a display alias; do not merge it with regular Chansey 006.
+  Latest exported Defence Curl: During your opponent’s next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).
+  Latest exported Ball Bounce: Flip 4 coins. This attack does 50 damage for each heads.
+
+C. WORDING-ONLY CHANGES / REVIEW ITEMS (not automatic gameplay changes)
+001 Butterfree — italicised parenthetical; Kaleidoscope counts other Pokémon on both sides. Standardise “Kaleidoscope Ability” to “Kaleidoscope Pokémon Power” if desired.
+002 Pidgey — italicised parenthetical; Whirlwind counts other qualifying Pidgey on both sides.
+003 Pikachu — shorter Poké Flute wording and italicised damage timing; effect unchanged.
+007 Kangaskhan — shorter Poké Flute/Food/Pester Ball wording and +50/-50 notation. Prefer conventional more/less damage wording. Do not change effects.
+008 Scyther — latest Lawn Scythe replaces “Grass Energy card” with “Grass Energy”; clarify Energy card vs unit of Energy before implementing any different behavior.
+009 Lapras — Submerge shortens “Energy cards” to “Energy” and italicises existing Tool limit reminder. No intended change to transfer semantics. Serene Beauty wording still says Ability; review consistency with vintage Pokémon Power label.
+064 Surfing Pikachu — text formatting and +30 notation; guaranteed Paralysis remains. Review explicit Bench damage reminder wording, without altering Rad Moves.
+065 Stump Pikachu — review Tool limit reminder for Pikachu Dash, as on Lapras. Stump Buddy doubles damage before Weakness/Resistance; confirm order relative to Poké Flute bonus (expected 180 on 60+30 if bonus is doubled, not a new confirmed change).
+006 Chansey — “for each heads” wording can be polished without changing coin count or damage.
+General — standardise Pokémon Power, Pokémon Tool, Special Conditions, Poké Flute timing, and reminder text. Printed wording can change without automatically changing mechanics. Variable damage symbols (e.g. + and ×) may be encoded separately or rendered by the template; use effect text and source gameplay, not numeric damage field alone.
+
+D. COSMIC STADIUMS / ART INTEGRATION
+Six Cosmic prints are alternate versions of their regular Stadiums. Keep matching rules and shared same-name deck limits unless the user explicitly changes them. Do not create different effects for the two versions. Cosmic text is embedded in an image layer; native JSON description is blank intentionally. Do not infer that these cards have no effects. Use the final rendered artwork and source text below. Koffing Smoke was initially exported as 106 (Reflecting Pool); correct print is 098, even if file name is 98 rather than 098. No static rainbow overlay preferred; any animated holo is separate from gameplay.
+
+096 — Kingler Rock (Cosmic) | SNAP99-cosmic-1.webp
+Stadium / Secret Rare
+Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.
+
+097 — Pinsir Shadow (Cosmic) | SNAP99-cosmic-2.webp
+Stadium / Secret Rare
+Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).
+
+098 — Koffing Smoke (Cosmic) | SNAP99-cosmic-3.webp
+Stadium / Secret Rare
+Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.
+
+099 — Cubone Tree (Cosmic) | SNAP99-cosmic-4.webp
+Stadium / Secret Rare
+The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.
+
+100 — Mewtwo Constellation (Cosmic) | SNAP99-cosmic-5.webp
+Stadium / Secret Rare
+For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.
+
+101 — Mt. Dugtrio (Cosmic) | SNAP99-cosmic-6.webp
+Stadium / Secret Rare
+Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).
+
+Koffing Smoke: user explicitly supplied the wording above; clarify that “opponent” refers to the attacking Pokémon’s opponent when implementing/testing. Do not replace it with Reflecting Pool's hand-equalisation effect.
+Cubone Tree: verify timing for retreat costs, attack costs/effects, and Knock Out discards, plus simultaneous discard selection; do not decide scope beyond the printed effect without checking intent.
+Mewtwo Constellation: additional Fighting typing is only for Weakness/Resistance; no change to underlying Pokémon type or Energy requirements.
+
+E. OPEN DESIGN / ENGINE QUESTIONS
+ACE SPEC Supporters: earlier discussion considered a custom one-per-deck restriction, Prism Star, or retaining ACE SPEC as a fan-set exception. No final designation was confirmed. Baseline checklist actually lists 087 Professor Oak’s Evaluation (Supporter) and 107 Fighting Magmar (Item) as ACE SPEC; reconcile with the user's current intended special-card types and restrictions, do not automatically change either category. Preserve baseline shared one-ACE-SPEC-per-deck limit until directed otherwise. Professor Oak's Discovery 086 is an ordinary Supporter in the baseline. Do not introduce Lost Zone mechanics by assumption.
+
+F. FINAL ZIP INTEGRATION CHECKLIST FOR GPT
+1. Read this cumulative file, the final ZIP's JSONs/images, and live repository definitions for SNAP99. Do not modify the separate New Pokémon Snap expansion.
+2. Match each print by stable identity (name, variant, existing internal ID/art key) and provisional print number. All printed numbers are provisional; the user explicitly wants to defer renumbering until artwork is complete. Place new Pokémon in their respective course groups (Sleeping Snorlax in Beach, new Tunnel Pokémon in Tunnel). Build an old-to-new number and art mapping, update JSONs, filenames and rendered card images (re-export or verified number-only correction), and avoid changing existing internal IDs merely to reflect the new print order. Regular and Cosmic names duplicate intentionally. Verify all art associations; never assume Pokédex number = print number = internal ID.
+3. Use this log to audit actual mechanics differences; check final JSON/printed card text against existing engine and spreadsheet. Flag unresolved conflicts. Retain author-supplied wording, no silent balancing or invented effects. Preserve original artwork masters; optimise app assets separately as appropriate.
+4. Update catalogue, deck builder/legality, CPU and Classic battle rules where necessary. Validate Sleeping Snorlax (provisional 109) if added, including both Active Pokémon sleeping, Stadium lock on/off, ordinary Headbutt, novelty identity, and all relevant updated cards. Verify Stump Pikachu tails does not Paralyze; Doduo spread not double-counted; Ball Chansey weakness removed if confirmed; Chansey reduction does not stack. Test regular/Cosmic equivalence and existing special engine rules.
+5. Provide a report of applied changes, unresolved semantics, tests and exact art mapping. Do not claim tests passed without running them.
+
+F2. TUNNEL — NEW DESIGN DIRECTIONS / PROVISIONAL ADDITIONS (15 December 2026)
+User supplied the following designs after the Tunnel art review. These five candidate cards are in development, not finalised gameplay definitions. Do not implement unconfirmed names, costs, damage, rarity, or rules as though approved. No JSONs have been created for these five in this pass. Planned count: 109 established prints including Sleeping Snorlax; potentially 114 if all five new candidates become separate cards. All print numbers are provisional pending the final course-ordered numbering pass.
+
+Magnemite monitor — Trainer (working title: Magnemite Monitor; Item proposed).
+User intent: search for a Trainer or Basic Pokémon and put it into hand.
+Proposed print wording: Search your deck for a Trainer card or a Basic Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+Proposed interpretation: one card total, either category; normal deck search rules. If printed as Item, can also search for other Items, Supporters, Stadiums and Tools where eligible. Consider chaining/search consistency in balance review; no extra restriction confirmed.
+
+Pikachu and Diglett monitor — Trainer (working title: Evolution Monitor; Item proposed).
+User intent: search for a Basic or Evolution card and put it into hand.
+Proposed print wording: Search your deck for a Basic Pokémon or an Evolution Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+One card total proposed, not one of each. This originally overlapped with baseline Snap Camera (093), but the user has now approved a distinct same-name search effect for Snap Camera (see F5). Evolution Monitor itself remains provisional.
+
+Floating purple Haunter orb — ? Shadow Haunter ? (working name; Orb Haunter also acceptable to user).
+User intent: Ethereal Form prevents this Pokémon being affected by any Trainers or effects of attacks, regardless of source or position. Phase Punch deals damage to any one opposing Pokémon (50–80 under consideration).
+Proposed draft: Basic Darkness, 80 HP, Retreat 1, no Weakness or Resistance, Rare, 1 Prize. These stats and rarity are suggestions, not user-confirmed.
+Pokémon Power — Ethereal Form (proposed wording): Prevent all effects of Trainer cards done to this Pokémon. Prevent all effects of attacks done to this Pokémon, except damage.
+Phase Punch [2 Darkness; suggested 60 damage]: This attack does 60 damage to 1 of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)
+Interpretation to confirm: protects while Active or Benched; applies regardless of which side/source uses the Trainer or attack; attack damage remains legal (including Bench damage), but attack effects such as damage-counter placement, Special Conditions, switching and Energy removal are prevented when done to this Pokémon. Trainer damage is prevented under the proposed wording. Direct beneficial Trainer effects are also prevented; interaction with Stadium/global effects, attached Tools, forced choices affecting players, and effects done to other cards needs explicit review. Pokémon Powers/Abilities are not explicitly included in the user's request; do not assume immunity to them. Normal manual Energy attachment, retreat and Pokémon Checkup are not automatically prevented. Check existing regular Haunter Hidden Orb (017) and ??? — Supersonic Sonic Barrier (070); do not overwrite or merge these distinct cards. Phase Punch must hit one selected opposing Pokémon, not all of them; no duplicate Active hit. Final name, damage, costs, stats, rarity and immunity scope pending.
+
+Electrode blocking the Volcano entrance — Trainer (working title: Hidden Passage; Item proposed).
+User intent: either search the deck for a Stadium or draw/search Energy from the deck; multiple courses have hidden entrances. Final direction not confirmed.
+Recommended Stadium-search wording: Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.
+Alternative Energy-search wording (suggestion only): Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.
+Could use different hidden entrance photographs as alternate prints of one named Item, sharing its same-name deck limit; no decision confirmed.
+
+Mysterious wall engraving — Trainer (working title: Ancient Engraving; Item proposed).
+User intent: search for an Egg. Proposed print wording: Search your deck for a Zapdos’s Egg, Moltres’s Egg, or Articuno’s Egg card, reveal it, and put it into your hand. Then, shuffle your deck.
+Current eggs (073–075) are Items in deck that become special Pokémon when played. Search must recognise those cards in the deck, not filter on Basic Pokémon or Pokédex species. Do not hatch/evolve the Egg or put it directly into play. Final card name and whether future Egg cards qualify remain open.
+
+Artwork / rejected additions:
+- Zapdos powering the generator is the art for existing Zapdos, not a separate Power Generator card.
+- No new card for Pikachu playing with Diglett (too unspecific).
+- Latest two photos show Magnemite interference (existing ??? — Supersonic art candidate) and three Magnemite separated (possible evolution-themed art; not a confirmed new print and not the fully joined Magneton pose).
+- No new gameplay has been inferred from those two photographs.
+
+F3. NOVELTY POKÉMON NAMING — CONFIRMED USER UPDATE (15 December 2026)
+070 — rename ??? — Supersonic to ? Supersonic Magnemite ? (exact printed name, including spaces and question marks).
+Use the consistent naming pattern “? [descriptive Pokémon name] ?” for unidentified/novelty Pokémon. This is consistent with ? Ball Chansey ?, ? Sleeping Snorlax ? and the provisional ? Shadow Haunter ? name. Other existing mystery-card names remain pending explicit decisions.
+Update the Supersonic attack’s same-name reference to: Your opponent’s Active Pokémon is now Confused. This attack does 30 more damage for each other Pokémon named ? Supersonic Magnemite ? in play.
+Naming only: preserve all stats, costs, damage, effects, rarity, and existing identity/art key SNAP99-mystery-magnemite.webp. Update name-based engine lookups, deck-building checks, catalogue references and aliases as needed; count the same existing card on either side, not ordinary Magnemite. Keep old name as a migration alias where needed. Do not create an additional print or renumber yet. The original baseline below intentionally retains the historical name and wording.
+Revised individual PokéCardMaker JSON generated from the original 108-card archive, without replacing artwork or rebuilding the full ZIP.
+
+F4. RIVER ART REVIEW / PROVISIONAL NEW TRAINERS (15 December 2026)
+River.zip contains 23 JPGs, including four byte-identical duplicate copies (19 unique photographs). All 14 original River-assigned prints have artwork available: 030–039, 067, 071, 072, 079 and previously completed Cosmic 099. This is artwork coverage, not confirmation that finished card JSONs have been exported.
+071 — ??? — Poison Cloud: OfELGHXF7W.jpg (Vileplume obscured by fumes). Proposed uniform name ? Poison Cloud Vileplume ?; not yet explicitly approved.
+072 — ??? — Camouflage: wDg5zfKHyU.jpg preferred (close camouflaged Porygon with visible eyes); StrrxXvPuM.jpg is an alternative showing a small wall-camouflaged subject. Proposed uniform name ? Camouflaged Porygon ?; not yet explicitly approved.
+079 — Cubone Tree: uT5QCG8TGp.jpg. Existing Cosmic 099 remains distinct artwork of the same gameplay card.
+General Stadium Fallen Logs (105) is not assigned to River in the baseline; OdzFMB1b9g.jpg depicts a stump with a partially hidden Bulbasaur, not clearly fallen logs. No change to its artwork assignment confirmed.
+
+Shellder sign — proposed new Trainer / Item, working title Shellder Sign.
+User idea: retrieve a Basic Pokémon from the discard pile. Proposed wording: Put a Basic Pokémon from your discard pile into your hand.
+One card, any Basic Pokémon, not limited to Water or Shellder. Final name, rarity and wording pending. The former overlap with baseline Pokémon Album (094) is resolved by the user-approved Album redesign in F5. Shellder Sign itself remains provisional.
+
+River gate — possible second artwork for the provisional Tunnel Hidden Passage Item, not necessarily a new mechanical card.
+User is considering Stadium search or another effect. Recommended: use the same printed name and Stadium-search text for both Tunnel and River versions: Search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck.
+Suggested artwork: pTOcvbBRxV.jpg (close, dramatic gate with ZERO-ONE visible), rather than wkFVuNOP0S.jpg (distant gate with Pikachu foreground). Both can be retained as candidates.
+If approved as separate same-rarity collectible prints, give them distinct print IDs/numbers/artwork but shared gameplay definition and same-name deck limit. Do not create a second independent deck limit or additional effect. If user instead opts for different effects, settle distinct names and rules first.
+Neither new River Trainer is finalised; no new JSONs generated. Tentative total if all earlier Tunnel candidates plus Shellder Sign and a separate Hidden Passage art print are included: 116 collectible prints; 115 if the gate is not an additional print. Numbering remains provisional; defer bulk JSON regeneration until all courses/artwork and rules are final.
+
+F5. CONFIRMED TRAINER REDESIGNS — USER APPROVED (15 December 2026)
+093 — Snap Camera | Existing art key: SNAP99-camera.webp | Item / Uncommon (◆)
+Final approved text: Choose 1 of your Pokémon in play. Search your deck for a Pokémon with the same name as that Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+Supersedes the baseline unrestricted Pokémon search. Choose one of your own Pokémon in play (Active or Benched), then search for one Pokémon with the same name, not merely the same species or Pokédex number. Do not search for an evolution unless it actually shares the selected Pokémon's name. Treat different named novelty and Delta Species variants according to their actual game names; resolve any name aliases during integration. Use normal deck-search rules. Supports same-name Pokémon strategies and the original game's Same Pokémon photography bonus.
+Integration tests: own Active and Bench targets, no opposing target, valid same-name Pokémon, differently named Pokémon excluded, one card revealed and moved to hand, shuffle, no match handled according to normal deck-search rules.
+
+094 — Pokémon Album | Existing art key: SNAP99-album.webp | Item / Uncommon (◆)
+Final approved text: Choose up to 3 Pokémon with different names from your discard pile and shuffle them into your deck.
+Supersedes the baseline effect that retrieved a Pokémon from either deck or discard into hand. Select up to three Pokémon cards from your own discard pile, all with distinct names. Shuffle the selected cards into the deck, not the hand. No deck search. Do not restrict the selection to Basic Pokémon or require an evolution line. Resolve name aliases consistently with Snap Camera and normal game naming rules.
+Integration tests: one, two and three distinct names; duplicate names cannot both be chosen; Basic and Evolution Pokémon eligible; non-Pokémon excluded; selected cards removed from discard and shuffled into deck; no cards added to hand; normal play legality for empty discard/zero selection.
+
+Both replacements, including Item subtype and Uncommon rarity, explicitly approved by the user. No new cards, print numbers, artwork, or JSONs created. Existing IDs/art keys stay unchanged; numbers remain provisional. All other Trainer proposals (including monitors, Shellder Sign and Hidden Passage) retain their previous provisional status. Update catalogue text, engine, deck-builder relevance/scoring and CPU search/recovery choices in the final integration pass; no implementation or engine testing performed here.
+
+F6. DRAGONITE — WHIRLPOOL DWELLER REWORK (15 December 2026)
+062 — Dragonite | Valley | Existing art key: SNAP99-149.webp
+User wants to remove the awkward situational restrictions while retaining a strong Whirlpool dependency. User explicitly liked the proposed attack-cost penalty and suggested raising it from 1 to 2 Colorless Energy. Latest preferred Pokémon Power wording: If Whirlpool is not in play, this Pokémon’s attacks cost 2 Colorless Energy more.
+Treat +2 as the latest requested design direction for the power. This replaces the baseline Active Spot entry restriction; Dragonite can enter the Active Spot and receive Energy normally, regardless of Whirlpool. Both attacks have printed costs of 3 Colorless; effective cost is 3 with Whirlpool or 5 without, before any other applicable modifiers. The printed costs themselves do not change. Reevaluate when the Stadium changes, and do not remove attached Energy if Whirlpool leaves play.
+Other attack changes proposed in the same discussion, but not separately confirmed by the user: remove the Bench-to-Active-this-turn requirement from Victorious Emerge; retain 140 damage and discard all Energy after using the attack; award 1 additional Prize only if Whirlpool is in play and the opposing Active Pokémon is Knocked Out by damage from this attack. Soar Above remains unchanged (80 damage, flip for prevention of attack damage during the opponent’s next turn). Confirm the Victorious Emerge timing and Prize condition before finalising them; do not silently treat them as approved. Preserve other baseline stats, rarity and identity.
+Integration checks: normal Active entry, switching, promotion and Energy attachment without Whirlpool; both attacks require 5 Colorless without Whirlpool, 3 with it (absent other modifiers); Stadium replacement updates effective costs; CPU and deck builder account for conditional costs. If the proposed attack changes are approved, also test attack legality without a switch, bonus Prize only on qualifying Whirlpool KO, and Energy discard with or without Whirlpool. No JSON regenerated, no card numbers changed, no live engine implementation or tests performed.
+
+F7. FINAL PHOTOGRAPHY AUDIT / OAK'S GETAWAY (16 December 2026)
+Latest explicit user addition: Oaks Getaway — return one of your Pokémon in play and all cards attached to your deck, then shuffle. User-selected art: Oak's retreat without Oak, Misc/Snap64Recomp_XESkRPD3PV.jpg.
+Suggested printed name (punctuation only): Oak’s Getaway.
+Suggested print wording preserving the user's effect: Shuffle 1 of your Pokémon in play and all cards attached to it into your deck.
+Historical draft (superseded by F10 Item direction): Trainer subtype and rarity not specified by user at this stage. Recommend Supporter / Uncommon provisionally because this can remove a damaged Pokémon and recycle all its attached resources; do not implement this recommendation without approval. No healing, draw, search or discard effect added.
+Rules review: include the entire evolution stack when returning an evolved Pokémon (recommended normal handling); if the Active Pokémon is returned, promote an eligible Benched Pokémon. Review play legality if the only Pokémon in play would be returned, interaction with Ethereal Form and special Egg cards, and deck-builder/CPU valuation. This is not a Knock Out and should not award a Prize. These are proposed resolution details to confirm, not extra printed restrictions.
+
+Artwork decision confirmed by user: Fallen Logs (105) = River/Snap64Recomp_OdzFMB1b9g.jpg, superseding the uncertainty in F4. Do not substitute a different photograph.
+Master Pokemon Snap.zip contains 124 images: Beach 19, Tunnel 19, Volcano 13, River 18, Cave 16, Valley 17, Rainbow 9, Misc 13. Misc.zip contains the same 13 images as the master Misc folder, verified byte-for-byte. These are source photographs, not 124 finished cards or JSONs. Reviewed all eight folders visually. Original course and miscellaneous artwork candidates accounted for, with one identity caveat: Tunnel/Snap64Recomp_Xfg6Yqt36F.jpg shows three Magnemite not visibly joined; this may be used as Magneton evolution-themed artwork if the user accepts it, or replaced with a fully joined Magneton photo. This is an artwork check, not a missing mechanic. The file name and image alone do not establish Professor Oak's recognition result.
+Misc artwork assignments (retain previous chosen images):
+- Pokémon Food: opera_2mnTHECobH.jpg; Dash Engine: opera_hYM1x6kVX8.jpg; Poké Flute: opera_LGhd5v8mWK.jpg; Pester Ball: opera_VyfyPkLUyx.jpg (crop equipment icons).
+- Professor Oak's Discovery: opera_OM7TS4wlS7.jpg; Laboratory: Snap64Recomp_OghPAH2XNY.png; Evaluation: Snap64Recomp_dpy6uWzhkS.png.
+- ZERO-ONE: Snap64Recomp_bx9w0AkqRj.jpg; Todd Snap: Snap64Recomp_sJKJxHSCZo.jpg; Snap Camera: Snap64Recomp_YnwbHsh6rb.jpg; Pokémon Album: Snap64Recomp_TNm00cCnvP.png; Reflecting Pool: Snap64Recomp_jwXQMLO5tV.jpg.
+- Oak’s Getaway: Snap64Recomp_XESkRPD3PV.jpg.
+
+F8. RAINBOW CLOUD — HISTORICAL REJECTED MYSTERY MEW DRAFTS (15–16 December 2026; superseded by F10)
+User discovered two additional mystery Mew artwork candidates but explicitly had not yet reviewed the suggested mechanics. Do not treat the following assistant proposals as approved. Preserve original Mew 063 separately (Rainbow/Snap64Recomp_NHO6Yz2DlU.png, Mt. Dugtrio background).
+- ? Shielded Mew ? — Rainbow/Snap64Recomp_mie441VsbI.jpg (blue barrier). Proposed Basic Psychic, 80 HP, Rare. Pokémon Power: Psychic Barrier — Prevent all damage done to this Pokémon by attacks if it has no Energy attached. Psychic Pulse [2 Colorless; 40 damage]: You may discard all Energy from this Pokémon. Potential indefinite wall needs balance review. Other stats pending.
+- ? Radiant Mew ? — Rainbow/Snap64Recomp_xTlteokscS.jpg (golden barrier/sparkles). Proposed Basic Psychic, 80 HP, Rare. Pokémon Power: Elusive Presence — Whenever this Pokémon would take damage from an opponent’s attack, flip a coin. If heads, reduce that damage by 40. Vanishing Light [1 Colorless; no damage]: Shuffle this Pokémon and all cards attached to it into your deck. Draw 3 cards. Review last-Pokémon legality and damage timing. Other stats pending. Names and effects remain provisional; both art images show barrier forms rather than a clearly visible Mew model.
+
+F9. REMAINING DESIGN SIGN-OFF BEFORE MASTER JSON REBUILD
+All 108 baseline prints have mechanics in section G. New artwork candidates also have a recorded mechanic or proposal. This does not mean every new design is finalised. Review F2 Tunnel (monitor names/types, Shadow Haunter stats/coverage and Phase Punch damage, Hidden Passage Stadium vs Energy search, Ancient Engraving), F4 River (Shellder Sign and gate variants), F6 Dragonite (Victorious Emerge timing/bonus Prize), F7 Oak's Getaway (subtype/rarity) and F8 Mew. Valley gate art Valley/Snap64Recomp_FSCjuuWYrc.jpg is a possible third Hidden Passage print with the same name/effect/deck limit, not yet approved. Review ACE SPEC designation and any outstanding novelty names separately.
+Tentative print count: 118 if all proposed distinct cards including both Mew and Oak’s Getaway are retained with one Hidden Passage print; 119 with a second gate print (River); 120 with a third (Valley). Baseline 108 + Sleeping Snorlax 1 + Tunnel 5 + Shellder Sign 1 + Mew 2 + Oak’s Getaway 1 = 118 before additional gate prints. Final number depends on approved designs and alternate art decisions. No master JSON changes, numbering or live engine changes/tests performed. Proceed to final mechanical decisions, course-ordered numbering and JSON rebuild only once user approves. Keep original art sources and final Cosmic exports; user is content with Sandslash's face not being visible, so do not require retaking that photo.
+
+F10. FINAL ART CONFIRMATION AND LATEST DESIGN DECISIONS (16 December 2026)
+This section takes priority over conflicting earlier drafts. User has now supplied the following directions. Proposed numerical choices and interpretations below are identified separately; they are not engine changes or a completed balance review.
+
+Oak’s Getaway — Item (user prefers Item over Supporter); Uncommon (suggested).
+Preferred print text: You can use this card only if you have at least 1 Benched Pokémon. Shuffle 1 of your Pokémon in play and all cards attached to it into your deck.
+User supports the Item subtype because the selected Pokémon and resources return to the deck, not the hand, requiring retrieval and rebuilding; repeated use also reduces board presence. User suggests requiring a Benched Pokémon. Adopt this as the latest preferred restriction. Target either own Active or own Benched Pokémon; not an opposing Pokémon. If returning an evolved Pokémon, shuffle its whole evolution stack too (recommended standard handling). If the Active Pokémon is returned, promote an eligible Benched Pokémon. No Prize awarded. Does not shuffle Oak’s Getaway itself into the deck; normal Item discard rules apply. Test restrictions, promotion, evolution stack, attachments, interaction with immunity (Ethereal Form/Sonic Barrier), and repeated retrieval via Goal Gate. Do not add a Supporter limit or a custom once-per-turn restriction unless directed.
+
+Magneton (016): user confirms the three Magnemite arranged in a triangle in Tunnel/Snap64Recomp_Xfg6Yqt36F.jpg ARE Magneton in Pokémon Snap. Accept that photograph as final artwork; no retake required. This supersedes earlier identity doubts. All photography is now accounted for based on the previous audit and this explicit confirmation.
+
+All mystery Pokémon (? ... ?) — confirmed global rule: NO WEAKNESS. This overrides baseline printed Weakness for 070 Supersonic Magnemite, 071 Poison Cloud Vileplume, 072 Camouflaged Porygon and 108 Transformed Ditto, as well as any conflicting draft for Ball Chansey, Sleeping Snorlax, Shadow Haunter and the two mystery Mew cards. Preserve existing Resistance, HP, Retreat and other effects unless separately changed; ordinary species prints and Delta Species are not subject to this rule. Uniform mystery names: ? Ball Chansey ?, ? Sleeping Snorlax ?, ? Supersonic Magnemite ?, ? Poison Cloud Vileplume ?, ? Camouflaged Porygon ?, ? Transformed Ditto ?, ? Shadow Haunter ? (latest working names; only Supersonic's exact rename separately approved previously), and both Mew variants below. No new prints merely for renaming.
+
+BLUE MEW — defensive; working name ? Shielded Mew ?; Rainbow/Snap64Recomp_mie441VsbI.jpg.
+User rejects passive immunity while no Energy is attached. The previous Psychic Barrier/Psychic Pulse draft in F8 is superseded; do NOT implement that version.
+User direction: coin-flip damage prevention as an attack, a Teleport attack that switches with a Benched Pokémon, and a power that discards an Energy from an attacking Pokémon.
+Recommended stats matching ordinary SNAP99 Mew 063: Basic / Psychic / 110 HP / free Retreat / no Weakness (confirmed mystery rule) / Fighting Resistance -30 / Rare / 1 Prize. Resistance, rarity and exact numbers proposed from baseline; no other effect inherited.
+Proposed Pokémon Power — Psychic Disruption: Whenever your opponent’s Pokémon attacks this Pokémon, discard an Energy from the attacking Pokémon after that attack resolves. (Proposed interpretation: triggers when attacked, even if damage is prevented; resolve once per attack, even if this Mew is Knocked Out, before removing defeated Pokémon where feasible. Does not cancel an already-paid attack. No trigger merely because an unrelated Pokémon elsewhere attacks. Confirm scope/timing and who chooses the Energy; recommended choice by Mew's controller.)
+Proposed attack — Psychic Barrier [1 Psychic; no damage]: Flip a coin. If heads, during your opponent’s next turn, prevent all damage done to this Pokémon by attacks. Prevent damage only, not attack effects; normal switching/expiration rules apply.
+Proposed attack — Teleport [0 Energy; no damage]: Switch this Pokémon with 1 of your Benched Pokémon. Uses the attack for the turn; does not use the retreat action or move attachments to the incoming Pokémon. Normal attack legality and valid Bench target required.
+
+YELLOW MEW — offensive; working name ? Radiant Mew ?; Rainbow/Snap64Recomp_xTlteokscS.jpg.
+The previous Elusive Presence/Vanishing Light draft in F8 is superseded; do NOT implement that version. User wants the same Teleport and an attack that distributes approximately 5 damage counters among opposing Pokémon.
+Proposed stats: Basic / Psychic / 110 HP / free Retreat / no Weakness / Fighting Resistance -30 / Rare / 1 Prize, as with Blue Mew. No Pokémon Power proposed; ordinary Mew's Psychic Bubble is not inherited.
+Proposed attack — Psychic Scatter [2 Psychic; no printed damage]: Put 5 damage counters on your opponent’s Pokémon in any way you like. Total five counters (50 HP), not five per target; may concentrate or split freely among opposing Active and/or Benched Pokémon. This is damage-counter placement, not attack damage; no Weakness/Resistance and normal effect immunity applies. Five counters and cost proposed pending balance. No targeting own Pokémon.
+Proposed attack — Teleport [0 Energy; no damage]: Switch this Pokémon with 1 of your Benched Pokémon. Same rules as Blue Mew.
+Ordinary Mew 063 is unchanged. Distinct identities/artwork for all three. No passive invulnerability or shuffle/draw attack on either mystery Mew. Both mystery cards are single-Prize Pokémon. Exact names, attack costs and power timing are suggested details, not independently approved.
+
+SHADOW HAUNTER — latest direction: apply the no-Weakness mystery rule and match regular Haunter where practical.
+Recommended stats from regular SNAP99 Haunter 017: Basic / Darkness / 90 HP / Retreat 1 / no Weakness / no Resistance / Rare (proposed) / 1 Prize. This replaces the earlier suggested 80 HP draft if accepted. Pokémon Power Ethereal Form and Phase Punch remain the user's design; suggested print text as in F2, with Phase Punch [2 Darkness; 60 damage to 1 opposing Pokémon, including Bench]. Preserve attack damage as legal against Shadow Haunter; prevent Trainer and attack effects on it anywhere, from either side. No automatic immunity to Pokémon Powers/Abilities (unlike Supersonic Magnemite's explicit Sonic Barrier). Final damage, Energy cost and edge cases remain suggested, not independently confirmed.
+
+REMAINING HANDOFF: Photography complete. All cards now have a design direction, but exact new card stats/costs, Mew power timing, Shadow Haunter edge cases and final damage, Trainer names/rarities, Hidden Passage art variants and search direction, ACE SPEC/custom restriction designation, and Dragonite's Victorious Emerge details still need final consistency review. Keep latest explicit +2 Colorless Whirlpool penalty. No JSON generation, renumbering or live engine changes/tests in this revision. Potential 118 distinct prints including one Hidden Passage, or 120 with all three gate arts; no new cards added by F10. Preserve original 108 baseline entries below for comparison only.
+
+F11. MYSTERY MEW — RETREAT / TELEPORT REDUNDANCY (16 December 2026)
+User rejects the combination of free Retreat and a zero-Energy Teleport attack that only switches the user with a Benched Pokémon, for BOTH mystery Mew cards. This supersedes that combination in F10. Do not treat both as final together.
+Recommended revised design (pending user sign-off): both ? Shielded Mew ? and ? Radiant Mew ? have Retreat 1 Colorless and retain the zero-Energy Teleport attack: Switch this Pokémon with 1 of your Benched Pokémon. Teleport uses the attack for the turn, but requires no attached Energy, discards none, and can be used when the ordinary retreat action has already been used, subject to attack legality and a valid Bench target. It does not bypass attack-preventing Special Conditions or effects. Ordinary retreat still costs 1 Energy and allows the incoming Active Pokémon to attack if otherwise legal. This deliberately differs from ordinary Mew's free Retreat.
+Alternative raised by user, not selected: retain free Retreat on the two mystery Mew cards and replace the switch-only Teleport attack with a distinct effect, e.g. draw 1 or 2 cards. Do not combine this alternative with the recommended change without user approval.
+All other F10 mechanics, proposed stats and outstanding decisions remain unchanged, including no Weakness, Blue Mew's defensive attack and disruption power, and Yellow Mew's five-counter offensive attack. Ordinary Mew 063 is unchanged. No new cards, renumbering, JSON regeneration, or live engine changes/tests in this revision.
+
+F12. MASTER JSON REBUILD — 120-PRINT WORKING EDITION (16 December 2026)
+User has requested the full JSON update following F11. This revision is the working print-design pass, not engine implementation or final balance sign-off. The card number references in A–F11 and G are OLD numbers. Use manifest.csv for new printed numbers, original LuckyDex art keys, and latest printed rules; do not overwrite internal IDs using new numbers. The original 108 entries remain reference only.
+- 78 Pokémon and 42 Trainer prints; 120 total with three Hidden Passage artworks (shared name, Stadium-search effect and deck limit). Three gate prints, proposed new Trainer names and Uncommon rarity are working choices, not individually approved.
+- Course order for Pokémon; adjacent novelty/Delta prints; Cave Ditto corrected; all Trainers grouped by kind, six Cosmic cards last. Preserve the vintage blank total-in-set field. All 21 finished JSONs plus updated Sleeping Snorlax artwork retained; other designs keep replaceable artwork layers. ArtworkSource column is a candidate filename for manual cropping, not an automatic art replacement.
+- Both mystery Mew: adopt F11 recommended retreat 1 + zero-Energy Teleport, 110 HP, Psychic, Fighting -30, no Weakness. Shielded: Psychic Disruption, 1 Psychic Barrier; Radiant: 2 Psychic Psychic Scatter (5 counters). Exact power resolution/target chooser and costs remain reviewable. No passive invulnerability. Shadow Haunter: 90 HP, Darkness, Rare, retreat 1, 2 Darkness Phase Punch 60 to one target; immunity to Trainer and attack effects, not normal damage. Stats and damage are working proposals.
+- Confirmed nine mystery Pokémon no Weakness and uniform ? names (working names where not separately approved). Oak's Getaway Item with at least one Benched Pokémon restriction, Uncommon working rarity. Camera/Album confirmed redesigns. Dragonite +2 Colorless without Whirlpool; adopt proposed Victorious Emerge in this working print (no switch requirement, +Prize only with Whirlpool, discard all Energy); review before engine sign-off.
+- Professor Oak's Evaluation and Fighting Magmar still carry original shared ACE SPEC wording as a placeholder; official ACE SPEC Supporter incompatibility unresolved. Do not infer a one-copy restriction from ordinary diamond rarity. Snap Camera and Album are ordinary Uncommon Items.
+- No live game changes, no browser import/export test, no full wording/balance pass. Re-export numbered card images in the editor; old finished PNG/WebP files remain untouched. Validate long titles, free Teleport display, custom typography and all final mechanics before integration.
+
+F13. CONFIRMED DESIGN CHOICES AND INDEPENDENT ONE-COPY LIMITS (16 December 2026)
+User approved the four working choices listed after the 120-print rebuild, followed by the vintage Miracle Energy-style independent one-copy restrictions. This section supersedes any conflicting provisional statuses or shared ACE SPEC language in earlier sections and baseline G. Keep all 120 print numbers, names and art keys unchanged.
+- 023 — ? Shadow Haunter ?: 90 HP; Phase Punch costs 2 Darkness Energy and does 60 damage to one opposing Pokémon. Confirmed. Other F12 fields and Ethereal Form wording unchanged; edge-case implementation remains to be tested.
+- 075 — Dragonite: Victorious Emerge has no requirement to move into the Active Spot that turn; take the additional Prize only if Whirlpool is in play and the opponent’s Active Pokémon is Knocked Out by attack damage. Confirmed. Preserve the +2 Colorless Energy cost without Whirlpool and existing printed attack damage/cost/mandatory all-Energy discard.
+- 096–098 — Hidden Passage: Tunnel, River and Valley artwork are separate collectible prints, identical gameplay and printed name, with one shared normal same-name deck limit. Confirmed. Do not count each art separately for legality.
+- Proposed new Trainers: Uncommon rarity confirmed (Magnemite Monitor, Evolution Monitor, Ancient Engraving, Shellder Sign, all three Hidden Passage prints, Oak’s Getaway). No other effects changed by this approval.
+- 091 — Fighting Magmar and 113 — Professor Oak's Evaluation are ordinary Rare Trainers with INDEPENDENT per-name maximums of one copy. Remove the original ACE SPEC rule and any ACE SPEC classification/tag from these two cards. Print the respective reminder before the existing effect:
+  You can't have more than 1 Fighting Magmar in your deck.
+  You can't have more than 1 Professor Oak's Evaluation in your deck.
+  Both may be in the same deck (one of each), including alongside a legal ACE SPEC. No shared special-card limit and no Prism Star/Lost Zone rule. Use a canonical card-name limit across variants, not a per-print limit. Do not infer a limit from the Rare symbol. The existing full gameplay effects, original art keys, and card numbers remain unchanged.
+  Subtype clarification: the original checklist, manifest and current JSON classify Fighting Magmar as an Item, and Professor Oak's Evaluation as a Supporter. The earlier conversational proposal called both Supporters; this revision preserves the existing Item/Supporter classification to avoid an unrelated gameplay/numbering change. Confirm explicitly if Fighting Magmar should instead become a Supporter. No subtype change is made here.
+  LuckyDex integration: enforce maximum one copy per canonical name in manual deck building, imported/saved decks, CPU generation, optimisers and format legality; update catalogue metadata and remove the two old ACE SPEC flags. Preserve the ordinary Supporter play restriction for Evaluation and existing Item behavior for Fighting Magmar. Test 0/1 copies legal, 2 copies of either illegal, 1+1 legal, 1+1 plus a legal ACE SPEC legal; verify normal discard/recovery and no Lost Zone redirect. No engine changes made in this revision.
+- The two revised JSONs use the existing ==smaller reminder text== markup, not a new custom field; editor rendering/italic styling has not been verified. Other 118 card JSONs are byte-identical to revision 10. No artwork or number changes. The source archive's original 108-card appendix remains historical, not a current rules source.
+
+G. BASELINE REFERENCE — ALL 108 ORIGINAL PRINTS
+The following is the original spreadsheet snapshot, not the latest final card wording. Apply sections A–F13 above when interpreting any differences; in particular F5 supersedes the baseline Snap Camera and Pokémon Album effects; the new Tunnel directions in F2 are drafts, not approved mechanics. Engine notes included by the checklist are retained verbatim. The new card 109 is defined in section A.
+
+001 — Butterfree
+Course: Beach | Existing art key: SNAP99-012.webp
+Basic / Colorless / 90 HP / Retreat 1 / Weakness Lightning ×2 / Resistance Fighting -30 / 1 Prize / Uncommon
+Ability: Kaleidoscope. This Pokémon gets +30 HP for each other Pokémon in play (both yours and your opponent’s) that has the Kaleidoscope Ability.
+Flutter Around [2 Colorless]: During your opponent’s next turn, if the Defending Pokémon tries to attack, your opponent flips 2 coins. If either is tails, that attack does nothing.
+Wing Beat [3 Colorless; 90 damage].
+
+002 — Pidgey
+Course: Beach | Existing art key: SNAP99-016.webp
+Basic / Colorless / 50 HP / Retreat 1 / Weakness Lightning ×2 / Resistance Fighting -30 / 1 Prize / Common
+Whirlwind [1 Colorless; 10+ damage]: This attack does 10 more damage for each other Pidgey in play with Whirlwind (both yours and your opponent’s). Your opponent’s Active Pokémon is now Confused.
+
+003 — Pikachu
+Course: Beach | Existing art key: SNAP99-025.webp
+Basic / Lightning / 70 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Ability: Thundering Song. If you played a Poké Flute card from your hand during this turn, attacks used by this Pokémon do 50 more damage to your opponent’s Active Pokémon (before applying Weakness and Resistance).
+Thunder Jolt [2 Lightning; 30 damage].
+
+004 — Meowth
+Course: Beach | Existing art key: SNAP99-052.webp
+Basic / Colorless / 60 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Jump Out [1 Colorless]: Choose 1 Energy card or Pokémon Tool attached to 1 of your opponent’s Pokémon and put it into your opponent’s hand.
+Victory Dance [2 Colorless]: If any of your opponent’s Pokémon were Knocked Out during your last turn, look at all of your face-down Prize cards. You may switch 1 card from your hand with 1 of those Prize cards. Then, put your Prize cards back face down.
+
+005 — Doduo
+Course: Beach | Existing art key: SNAP99-084.webp
+Basic / Colorless / 80 HP / Retreat 1 / Weakness Lightning ×2 / Resistance Fighting -30 / 1 Prize / Common
+Squawk [2 Colorless]: Choose a random card from your opponent’s hand and put it on the bottom of their deck.
+Trample [3 Colorless; 20 damage]: This attack does 20 damage to each of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)
+
+006 — Chansey
+Course: Beach | Existing art key: SNAP99-113.webp
+Basic / Colorless / 120 HP / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Playful Partnership. If you have any Eevee on your Bench, this Pokémon takes 20 less damage from attacks from your opponent’s Active Pokémon (after applying Weakness and Resistance), and its Rollout attack does 10 more damage for each heads.
+Joyful Egg [3 Colorless]: Discard all Energy from this Pokémon. For each Energy card you discarded in this way, heal 10 damage from each of your Pokémon.
+Rollout [4 Colorless; 40× damage]: Flip 5 coins. This attack does 40 damage for each heads.
+
+007 — Kangaskhan
+Course: Beach | Existing art key: SNAP99-115.webp
+Basic / Colorless / 120 HP / Retreat 3 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Parental Ignorance. While this Pokémon is in the Active Spot, it can’t be switched with a Benched Pokémon by effects of attacks, Abilities, or Trainer cards (either yours or your opponent’s).
+Furious Tantrum [3 Colorless; 110+ damage]: If you played a Pokémon Food or Pester Ball card from your hand during this turn, this attack does 50 more damage. If you played a Poké Flute card from your hand during this turn, this attack does 50 less damage.
+
+008 — Scyther
+Course: Beach | Existing art key: SNAP99-123.webp
+Basic / Grass / 100 HP / Retreat 1 / Weakness Fire ×2 / No Resistance / 1 Prize / Uncommon
+Lawn Scythe [1 Grass + 1 Colorless; 30 damage]: Discard an Energy from your opponent’s Active Pokémon. If you discarded a Grass Energy card in this way, you may discard 1 more Grass Energy card from that Pokémon.
+Double Slash [3 Colorless; 50× damage]: Flip 2 coins. This attack does 50 damage for each heads.
+
+009 — Lapras
+Course: Beach | Existing art key: SNAP99-131.webp
+Basic / Water / 100 HP / Retreat 2 / Weakness Lightning ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Serene Beauty. If you have at least 3 Pokémon with the Serene Beauty Ability in play, each Basic Water Energy attached to your Pokémon provides 2 Water Energy. The effect of Serene Beauty doesn’t stack.
+Submerge [2 Water]: Switch this Pokémon with 1 of your Benched Pokémon. If you do, you may move any number of Energy cards and Pokémon Tools from this Pokémon to the new Active Pokémon. (You can’t move a Pokémon Tool if doing so would exceed that Pokémon’s Pokémon Tool limit.)
+Water Jet [3 Water; 70 damage].
+
+010 — Eevee
+Course: Beach | Existing art key: SNAP99-133.webp
+Basic / Colorless / 60 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Chansey Chase [1 Colorless]: Search your deck for a Basic Chansey and put it onto your Bench. Then, shuffle your deck.
+Joyful Jump [2 Colorless; 30 damage]: If you put any Chansey onto your Bench during this turn or your last turn, you may attach an Energy card from your discard pile to 1 of those Chansey that is still on your Bench.
+
+011 — Snorlax
+Course: Beach | Existing art key: SNAP99-143.webp
+Basic / Colorless / 170 HP / Retreat 4 / Weakness Fighting ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Deep Sleep. At the beginning of your turn, if this Pokémon is in the Active Spot, it is now Asleep. Do not flip a coin for this Pokémon’s Asleep Special Condition during Pokémon Checkup.
+Energetic Dance [4 Colorless; 120+ damage]: Flip a coin. If heads, put an Item card from your discard pile into your hand. If you played a Poké Flute card from your hand during this turn, this attack does 40 more damage.
+
+012 — Kakuna
+Course: Tunnel | Existing art key: SNAP99-014.webp
+Basic / Grass / 80 HP / Retreat 2 / Weakness Fire ×2 / No Resistance / 1 Prize / Common
+Ability: Zip Up. Once during your turn, you may use 1 of the following effects: • If this card is in your hand, put your Active Pokémon and all cards attached to it into your hand. Then, put this card into the Active Spot. • If this Pokémon is in the Active Spot and you have a Benched Pokémon, put this Pokémon and all cards attached to it into your hand. Then, switch in 1 of your Benched Pokémon to the Active Spot. You can’t use more than 1 Zip Up Ability during your turn.
+Thread Drop [2 Grass; 20 damage]: This attack's damage isn't affected by Weakness or Resistance.
+
+013 — Diglett
+Course: Tunnel | Existing art key: SNAP99-050.webp
+Basic / Fighting / 50 HP / Retreat 1 / Weakness Grass ×2 / No Resistance / 1 Prize / Common
+Burrow [1 Fighting]: During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon.
+Corkscrew Dig [2 Fighting]: This attack does 40 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
+
+014 — Dugtrio
+Course: Tunnel | Existing art key: SNAP99-051.webp
+Stage 1 / Fighting / 130 HP / Evolves from Diglett / Retreat 2 / Weakness Grass ×2 / No Resistance / 1 Prize / Uncommon
+Magnitude [3 Fighting; 50+ damage]: This attack does 50 more damage for each Dugtrio on your Bench and 20 more damage for each Diglett on your Bench.
+
+015 — Magnemite
+Course: Tunnel | Existing art key: SNAP99-081.webp
+Basic / Lightning / 60 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Ability: Magnetic Evolution. Once during your turn, if you have at least 2 other Magnemite in play, you may discard 2 of your other Magnemite and all cards attached to them. If you do, evolve this Pokémon by putting a Magneton from your hand onto it. If you have no Magneton in your hand, search your deck for a Magneton, put it onto this Pokémon to evolve it, then shuffle your deck. You may use this Ability even during your first turn or the turn you put this Pokémon into play.
+Electric Zap [1 Lightning; 10 damage].
+
+016 — Magneton
+Course: Tunnel | Existing art key: SNAP99-082.webp
+Stage 1 / Lightning / 100 HP / Evolves from Magnemite / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Metal Pull. Once during your turn, you may search your deck for a Basic Metal Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck. You can’t use more than 1 Metal Pull Ability during your turn.
+Floating Spin [1 Lightning + 1 Metal + 1 Colorless; 90 damage]: You may move any amount of Energy from your Pokémon to your other Pokémon in any way you like.
+
+017 — Haunter
+Course: Tunnel | Existing art key: SNAP99-093.webp
+Basic / Darkness / 90 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Hidden Orb. Prevent all damage and the placement of damage counters on this Pokémon by effects of your opponent’s cards, except by attacks from your opponent’s Active Pokémon.
+Scary Face [1 Darkness]: You may switch in 1 of your opponent’s Benched Pokémon to the Active Spot. If you do, this attack does 20 damage to the new Active Pokémon.
+Shadow Slash [3 Darkness; 70 damage]: You may switch this Pokémon with 1 of your Benched Pokémon.
+
+018 — Electrode
+Course: Tunnel | Existing art key: SNAP99-101.webp
+Basic / Lightning / 90 HP / Retreat free / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Unstable Charge. Whenever either player plays a Pokémon Food or Pester Ball card from their hand while this Pokémon is in the Active Spot, after that card’s effect, this Pokémon does 120 damage to itself and 120 damage to your opponent’s Active Pokémon. (Don’t apply Weakness and Resistance for this damage.)
+Rolling Charge [1 Lightning + 2 Colorless; 80 damage].
+
+019 — Electabuzz
+Course: Tunnel | Existing art key: SNAP99-125.webp
+Basic / Lightning / 90 HP / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Ability: Light Up. If Pinsir Shadow is in play, attacks used by this Pokémon do 40 more damage to your opponent’s Active Pokémon (before applying Weakness and Resistance).
+Grumpy Mutter [1 Colorless; 0+ damage]: Search your deck for a Pokémon Food or Fluffruit card, reveal it, and put it into your hand. Then, shuffle your deck. If this Pokémon used Grumpy Mutter during your last turn, this attack does 20 more damage.
+Thunder Slam [2 Lightning + 1 Colorless; 70 damage].
+
+020 — Zapdos
+Course: Tunnel | Existing art key: SNAP99-145.webp
+Stage 1 / Lightning / 150 HP / Evolves from Zapdos's Egg / Retreat 2 / Weakness Lightning ×2 / Resistance Fighting -30 / 1 Prize / Rare
+Ability: Legend Call. You may play this Pokémon from your hand onto your Bench without evolving it. You may also put this Pokémon into play as if it were a Basic Pokémon during setup.
+Electric Generator [1 Lightning]: You may search your deck for a Pinsir Shadow card and put it into play. (Discard the Stadium or Stadiums already in play.) If you do, attach up to 2 Basic Lightning Energy cards from your discard pile to this Pokémon. Then, shuffle your deck.
+Thunderous Explosion [4 Lightning; 140 damage]: This attack also does 30 damage to each Benched Pokémon (both yours and your opponent’s). (Don’t apply Weakness and Resistance for Benched Pokémon.) Discard 2 Energy from this Pokémon.
+
+021 — Charmander
+Course: Volcano | Existing art key: SNAP99-004.webp
+Basic / Fire / 50 HP / Retreat 1 / Weakness Water ×2 / No Resistance / 1 Prize / Common
+Ability: Synchronised Dance. If you played a Poké Flute card from your hand during this turn, ignore the damage and effect of this Pokémon’s Group Torment attack. Instead, your opponent’s Active Pokémon is now Confused. For each of your Pokémon in play that has the Synchronised Dance Ability, discard an Energy from 1 of your opponent’s Pokémon.
+Call for Family [1 Colorless]: Search your deck for a Charmander and put it onto your Bench. Then, shuffle your deck.
+Group Torment [1 Fire + 1 Colorless; 10+ damage]: This attack does 10 more damage for each Charmander on your Bench.
+
+022 — Charmeleon
+Course: Volcano | Existing art key: SNAP99-005.webp
+Stage 1 / Fire / 80 HP / Evolves from Charmander / Retreat 2 / Weakness Water ×2 / No Resistance / 1 Prize / Uncommon
+Jump In [1 Fire]: If Lava Pool isn’t in play, this attack does nothing. Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. If you evolved this Pokémon in this way, put all Basic Fire Energy cards from your discard pile into your deck. Then, shuffle your deck.
+Slash [2 Colorless; 40 damage].
+
+023 — Charizard
+Course: Volcano | Existing art key: SNAP99-006.webp
+Stage 2 / Fire / 190 HP / Evolves from Charmeleon / Retreat 3 / Weakness Water ×2 / No Resistance / 1 Prize / Rare
+Flamethrower [3 Fire; 90 damage].
+Lava Burst [4 Fire + 1 Colorless; 120 damage]: If Lava Pool is in play, this attack also does 40 damage to each Benched Pokémon (both yours and your opponent’s). (Don’t apply Weakness and Resistance for Benched Pokémon.)
+
+024 — Vulpix
+Course: Volcano | Existing art key: SNAP99-037.webp
+Basic / Fire / 60 HP / Retreat 1 / Weakness Water ×2 / No Resistance / 1 Prize / Common
+Playful Dance [1 Colorless]: Search your deck for an Item card that has an effect that heals damage from a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+Run Away [1 Colorless; 10 damage]: Switch this Pokémon with 1 of your Benched Pokémon.
+
+025 — Growlithe
+Course: Volcano | Existing art key: SNAP99-058.webp
+Basic / Fire / 60 HP / Retreat 1 / Weakness Water ×2 / No Resistance / 1 Prize / Common
+Ability: Extreme Heat. Once during your turn, if Lava Pool is in play, you may search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck.
+Burning Embers [2 Fire; 10 damage]: Flip a coin. If heads, your opponent’s Active Pokémon is now Burned.
+
+026 — Arcanine
+Course: Volcano | Existing art key: SNAP99-059.webp
+Stage 1 / Fire / 140 HP / Evolves from Growlithe / Retreat 3 / Weakness Water ×2 / No Resistance / 1 Prize / Uncommon
+Howl [1 Colorless]: Put a Supporter card from your discard pile into your hand.
+Scorched Embers [3 Fire; 60 damage]: Your opponent’s Active Pokémon is now Burned.
+
+027 — Rapidash
+Course: Volcano | Existing art key: SNAP99-078.webp
+Basic / Fire / 110 HP / Retreat 1 / Weakness Water ×2 / No Resistance / 1 Prize / Uncommon
+Rear [2 Colorless; 60 damage].
+Stampede [1 Fire + 2 Colorless; 80 damage]: Discard a Pokémon Tool from your opponent’s Active Pokémon.
+
+028 — Magmar
+Course: Volcano | Existing art key: SNAP99-126.webp
+Basic / Fire / 100 HP / Retreat 2 / Weakness Water ×2 / No Resistance / 1 Prize / Common
+Ability: Fight for Territory. When this Pokémon uses Flamethrower, you may choose 1 of your Benched Pokémon instead of your opponent’s Active Pokémon as the target of that attack. If you choose a Charmander, instead of doing damage to it, search your deck for a Charmeleon and put it onto that Charmander to evolve it. Then, shuffle your deck. If you choose a Magmar, Knock Out that Magmar instead of doing damage to it.
+Flamethrower [3 Fire; 90 damage]: Discard all Energy from this Pokémon.
+
+029 — Moltres
+Course: Volcano | Existing art key: SNAP99-146.webp
+Stage 1 / Fire / 150 HP / Evolves from Moltres's Egg / Retreat 2 / Weakness Lightning ×2 / Resistance Fighting -30 / 1 Prize / Rare
+Ability: Legend Call. You may play this Pokémon from your hand onto your Bench without evolving it. You may also put this Pokémon into play as if it were a Basic Pokémon during setup.
+Fiery Explosion [4 Fire; 180 damage]: Discard all Energy from this Pokémon.
+Fiery Aftermath [2 Fire; 60+ damage]: If this Pokémon used Fiery Explosion during your last turn, this attack does 100 more damage.
+
+030 — Bulbasaur
+Course: River | Existing art key: SNAP99-001.webp
+Basic / Grass / 70 HP / Retreat 1 / Weakness Fire ×2 / No Resistance / 1 Prize / Common
+Hide Away [1 Colorless]: Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks. If Fallen Logs is in play, don't flip a coin and apply this effect instead.
+Vine Whip [2 Grass; 30 damage].
+
+031 — Metapod
+Course: River | Existing art key: SNAP99-011.webp
+Basic / Grass / 90 HP / Retreat 3 / Weakness Fire ×2 / No Resistance / 1 Prize / Common
+Ability: Obstruction. If you played a Pester Ball from your hand during your turn, prevent all damage done to your Benched Pokémon during that turn and during your opponent’s next turn.
+Thread Bash [1 Grass + 1 Colorless]: This attack does 40 damage to 1 of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)
+
+032 — Vileplume
+Course: River | Existing art key: SNAP99-045.webp
+Basic / Darkness / 110 HP / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Floral Dance. Once during your turn, if you played a Poké Flute card from your hand during this turn, you may heal 30 damage from each of your Grass Pokémon.
+Petal Dance [3 Grass; 90 damage]: Move all Grass Energy from this Pokémon to your Benched Pokémon in any way you like.
+
+033 — Psyduck
+Course: River | Existing art key: SNAP99-054.webp
+Basic / Water / 60 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Sink [1 Water]: Draw a card.
+Water Launch [2 Water + 1 Colorless; 50+ damage]: If this Pokémon used Sink during your last turn, this attack does 20 more damage.
+
+034 — Poliwag
+Course: River | Existing art key: SNAP99-060.webp
+Basic / Water / 50 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Water Cannonball [2 Water; 20× damage]: Flip a coin for each Poliwag in play (both yours and your opponent’s). This attack does 20 damage for each heads.
+
+035 — Slowpoke
+Course: River | Existing art key: SNAP99-079.webp
+Basic / Water / 60 HP / Retreat 2 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Ability: Slow Shuffle. As long as this Pokémon is in the Active Spot, each player can’t play more than 1 card from their hand during their turn.
+Tail Fishing [1 Water]: Search your deck for a Shellder and a Slowbro that evolves from this Pokémon. If you find both cards, discard that Shellder and evolve this Pokémon with that Slowbro. Then shuffle your deck.
+
+036 — Slowbro
+Course: River | Existing art key: SNAP99-080.webp
+Stage 1 / Water / 130 HP / Evolves from Slowpoke / Retreat 3 / Weakness Lightning ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Shell Protection. During your opponent’s turn immediately after the turn you evolved this Pokémon, this Pokémon takes 60 less damage from attacks from your opponent’s Active Pokémon (after applying Weakness and Resistance).
+Tail Slam [1 Water + 2 Colorless; 80 damage].
+
+037 — Shellder
+Course: River | Existing art key: SNAP99-090.webp
+Basic / Water / 40 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Water Dip [No Energy]: Choose either player. Move a Water Energy from 1 of that player's Pokémon to another of their Pokémon.
+Water Spit [1 Water; 10 damage].
+
+038 — Cloyster
+Course: River | Existing art key: SNAP99-091.webp
+Stage 1 / Water / 110 HP / Evolves from Shellder / Retreat 3 / Weakness Lightning ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Exoskeleton. This Pokémon takes 40 less damage from all sources (after applying Weakness and Resistance).
+Splash [2 Water]: Flip 3 coins. For each heads, put a Basic Water Energy from your discard pile into your deck. Then shuffle your deck. During your next turn, this Pokémon can’t use Splash.
+Shell Clamp [2 Water + 1 Colorless; 100 damage]: During your opponent’s next turn, this Pokémon has no Exoskeleton Ability.
+
+039 — Porygon
+Course: River | Existing art key: SNAP99-137.webp
+Basic / Colorless / 80 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Ability: Pattern Recognition. Attacks used by your Mystery Pokémon do 20 more damage to your opponent’s Active Pokémon (before applying Weakness and Resistance). The effect of Pattern Recognition doesn’t stack.
+Camouflage Explosion [2 Colorless; 30+ damage]: This attack does 30 more damage for each Mystery Pokémon on your Bench.
+
+040 — Jigglypuff
+Course: Cave | Existing art key: SNAP99-039.webp
+Basic / Colorless / 80 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Ability: Jigglypuff Rescue. Once during your turn, if you played Koffing’s Torment from your hand this turn, you may search your deck for a Jigglypuff and put it onto your Bench. You can’t use more than 1 Jigglypuff Rescue Ability each turn.
+Jigglypuff on Stage [3 Colorless; 40+ damage]: If at least 1 other Pokémon on your Bench has Jigglypuff on Stage, your opponent’s Active Pokémon is now Asleep. If at least 2 have that attack, this attack does 40 more damage.
+
+041 — Zubat
+Course: Cave | Existing art key: SNAP99-041.webp
+Basic / Darkness / 50 HP / Retreat 1 / Weakness Lightning ×2 / Resistance Fighting -30 / 1 Prize / Common
+Fast Flap [1 Colorless; 20 damage].
+Carry Away [2 Colorless]: Flip a coin for each Zubat you have in play. For each heads, you may choose either player and switch the positions of 2 of that player's Pokémon, or move an Energy or Pokémon Tool card between 2 of that player's Pokémon that can legally have that card attached. Never move an Evolution card separately.
+
+042 — Weepinbell
+Course: Cave | Existing art key: SNAP99-070.webp
+Basic / Grass / 80 HP / Retreat 2 / Weakness Fire ×2 / No Resistance / 1 Prize / Common
+Ability: Precarious Perch. Once during your turn, if you played Pester Ball, Pokémon Food, or Fluffruit from your hand this turn, you may search your deck for a compatible Victreebel and evolve this Pokémon. Normal evolution timing applies.
+Spit Up [2 Grass + 1 Colorless; 60 damage]: If Reflecting Pool is in play, apply Weakness and Resistance as if this Pokémon were Water. Otherwise, your opponent’s Active Pokémon is now Poisoned.
+
+043 — Victreebel
+Course: Cave | Existing art key: SNAP99-071.webp
+Stage 1 / Grass / 120 HP / Evolves from Weepinbell / Retreat 2 / Weakness Fire ×2 / No Resistance / 1 Prize / Uncommon
+Deafening Screech [2 Colorless]: During your opponent's next turn, they can't evolve any of their Pokémon.
+Vine Lash [3 Grass; 120 damage].
+
+044 — Grimer
+Course: Cave | Existing art key: SNAP99-088.webp
+Basic / Darkness / 70 HP / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Ability: Pester Reaction. Once during your turn, if you played a Pester Ball card from your hand during this turn, you may evolve this Pokémon with a Muk card from your hand. You may use this Ability during your first turn or the turn this Pokémon was put into play.
+Shrink Down [1 Darkness]: Flip a coin. If heads, prevent all attack damage to this Pokémon during your opponent’s next turn.
+Poison Latch [2 Darkness; 20 damage]: Your opponent’s Active Pokémon is now Poisoned.
+
+045 — Muk
+Course: Cave | Existing art key: SNAP99-089.webp
+Stage 1 / Darkness / 120 HP / Evolves from Grimer / Retreat 3 / Weakness Fighting ×2 / No Resistance / 1 Prize / Uncommon
+Corrosive Grab [3 Darkness; 20 damage]: Choose an Energy or Pokémon Tool card attached to 1 of your opponent’s Pokémon and put it in the Lost Zone.
+Toxic Cloud [3 Darkness]: Your opponent’s Active Pokémon is now Poisoned. During Pokémon Checkup, put 5 damage counters on that Pokémon instead of 1.
+
+046 — Koffing
+Course: Cave | Existing art key: SNAP99-109.webp
+Basic / Darkness / 70 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Common
+Noxious Release [2 Colorless]: Discard a card from your hand and 1 or more Darkness Energy cards from this Pokémon. If you can’t discard cards in this way, this attack does nothing. Your opponent’s Active Pokémon is now Poisoned. During Pokémon Checkup, put 1 additional damage counter on that Pokémon for each Darkness Energy card you discarded in this way.
+
+047 — Jynx
+Course: Cave | Existing art key: SNAP99-124.webp
+Basic / Psychic / 80 HP / Retreat 1 / Weakness Darkness ×2 / Resistance Fighting −30 / 1 Prize / Uncommon
+Frozen Melody [1 Psychic]: If you played a Poké Flute card from your hand during this turn, you may choose 1 of your Benched Articuno’s Eggs and evolve it with an Articuno card from your hand or deck that evolves from that Pokémon. If you searched your deck in this way, shuffle your deck.
+Frost Breath [2 Water; 40 damage]: Your opponent’s Active Pokémon is now Paralyzed.
+
+048 — Ditto
+Course: Cave | Existing art key: SNAP99-132.webp
+Basic / Colorless / 60 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Patchy Transformation [1 Colorless]: Choose 1 other Pokémon in play (either yours or your opponent's). Until this Pokémon leaves the Active Spot, it has the chosen Pokémon's printed maximum HP, attacks, Abilities, and Retreat Cost instead of its own. This Pokémon's name, type, Weakness, Resistance, Evolution Stage, and Prize value don't change.
+
+049 — Articuno
+Course: Cave | Existing art key: SNAP99-144.webp
+Stage 1 / Water / 150 HP / Evolves from Articuno's Egg / Retreat 2 / Weakness Lightning ×2 / Resistance Fighting −30 / 1 Prize / Rare
+Ability: Legend Call. You may play this Pokémon from your hand onto your Bench without evolving it. You may also put this Pokémon into play as if it were a Basic Pokémon during setup.
+Frozen Majesty [3 Water; 90+ damage]: If this Pokémon evolved from Articuno’s Egg using Frozen Melody, this attack does 60 more damage, and your opponent’s Active Pokémon is now Paralyzed.
+
+050 — Squirtle
+Course: Valley | Existing art key: SNAP99-007.webp
+Basic / Water / 60 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Withdraw [1 Water]: Flip a coin. If heads, prevent all attack damage to this Pokémon during your opponent’s next turn.
+Shell Smash [2 Water; 40 damage]: If this Pokémon used Withdraw during your last turn, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.
+
+051 — Sandshrew
+Course: Valley | Existing art key: SNAP99-027.webp
+Basic / Fighting / 60 HP / Retreat 1 / Weakness Grass ×2 / No Resistance / 1 Prize / Common
+Ability: Subterranean Hole. As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon.
+Magnitude [2 Fighting; 30+ damage]: This attack does 20 more damage for each other Pokémon in play (both yours and your opponent’s) that has Subterranean Hole. This attack also does 10 damage to each of those Pokémon. This additional damage isn’t prevented by Subterranean Hole.
+
+052 — Sandslash
+Course: Valley | Existing art key: SNAP99-028.webp
+Stage 1 / Fighting / 120 HP / Evolves from Sandshrew / Retreat 2 / Weakness Grass ×2 / No Resistance / 1 Prize / Uncommon
+Ability: Subterranean Hole. As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon.
+Earthquake [3 Fighting; 60+ damage]: This attack does 30 more damage for each other Pokémon in play (both yours and your opponent’s) that has Subterranean Hole.
+
+053 — Mankey
+Course: Valley | Existing art key: SNAP99-056.webp
+Basic / Fighting / 70 HP / Retreat 1 / Weakness Psychic ×2 / No Resistance / 1 Prize / Common
+Rage [1 Fighting; 10+ damage]: This attack does 10 more damage for each damage counter on this Pokémon.
+Punch Away [3 Fighting; 30 damage]: Damage from this attack can’t be prevented. Switch out your opponent’s Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)
+
+054 — Geodude
+Course: Valley | Existing art key: SNAP99-074.webp
+Basic / Fighting / 80 HP / Retreat 2 / Weakness Grass ×2 / No Resistance / 1 Prize / Common
+Rock Throw [1 Fighting; 20 damage].
+Boulder Crush [2 Fighting; 40 damage]: This attack also does 10 damage to each Benched Pokémon (both yours and your opponent’s). Damage from this attack can’t be prevented.
+
+055 — Graveler
+Course: Valley | Existing art key: SNAP99-075.webp
+Stage 1 / Fighting / 130 HP / Evolves from Geodude / Retreat 3 / Weakness Grass ×2 / No Resistance / 1 Prize / Uncommon
+Rock Concert [3 Fighting; 40+ damage]: If you played a Poké Flute card from your hand during this turn, this attack does 40 more damage for each Graveler on your Bench.
+
+056 — Goldeen
+Course: Valley | Existing art key: SNAP99-118.webp
+Basic / Water / 40 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Graceful Leap [1 Water]: Discard a card from your hand. If you do, draw 2 cards.
+Water Splash [2 Water; 30 damage].
+
+057 — Staryu
+Course: Valley | Existing art key: SNAP99-120.webp
+Basic / Water / 60 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Ability: Whirlpool Dive. Once during your turn, if Whirlpool is in play, you may evolve this Pokémon with a Starmie from your hand. If you do, attach a Basic Water Energy from your discard pile to that Pokémon. Normal evolution timing applies.
+Revolving Confusion [1 Colorless]: Flip a coin for each Staryu you have in play. If any are heads, your opponent’s Active Pokémon is now Confused and prevent all attack damage to this Pokémon during your opponent’s next turn.
+
+058 — Starmie
+Course: Valley | Existing art key: SNAP99-121.webp
+Stage 1 / Water / 120 HP / Evolves from Staryu / Retreat free / Weakness Lightning ×2 / No Resistance / 1 Prize / Rare
+Rainbow Gem [2 Psychic + 1 Water; 50 damage]: This attack’s damage isn’t affected by Weakness or Resistance.
+Rapid Spin [3 Water; 50+ damage]: This attack does 30 more damage for each Starmie on your Bench.
+
+059 — Magikarp
+Course: Valley | Existing art key: SNAP99-129.webp
+Basic / Water / 30 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Common
+Upstream Leap [1 Water]: If Waterfall is in play, heal all damage from this Pokémon. Search your deck for a Gyarados that evolves from this Pokémon and evolve it. If you do, attach one Basic Water Energy from your deck for each 10 damage healed. Otherwise, if Waterfall isn’t in play, do 10 damage to your opponent’s Active Pokémon and 10 damage to this Pokémon.
+
+060 — Gyarados
+Course: Valley | Existing art key: SNAP99-130.webp
+Stage 1 / Water / 200 HP / Evolves from Magikarp / Retreat 4 / Weakness Lightning ×2 / No Resistance / 1 Prize / Rare
+Dragon Spit [2 Water; 60 damage]: Discard a Water Energy from this Pokémon.
+Furious Rage [4 Water; 120+ damage]: If this Pokémon evolved from Magikarp with Upstream Leap during your last turn, this attack does 80 more damage.
+
+061 — Dratini
+Course: Valley | Existing art key: SNAP99-147.webp
+Basic / Dragon / 60 HP / Retreat 1 / No Weakness / No Resistance / 1 Prize / Common
+Aquatic Flip [1 Water; 20 damage]: You may switch this Pokémon with 1 of your Benched Pokémon.
+
+062 — Dragonite
+Course: Valley | Existing art key: SNAP99-149.webp
+Basic / Dragon / 200 HP / Retreat 3 / No Weakness / No Resistance / 1 Prize / Rare
+Ability: Whirlpool Dweller. This Pokémon can’t enter the Active Spot unless Whirlpool is in play. If you have no other Pokémon that can be put into the Active Spot when you are required to put a Pokémon there, you may put this Pokémon into the Active Spot instead.
+Victorious Emerge [3 Colorless; 140 damage]: You can use this attack only if this Pokémon moved from your Bench to the Active Spot during this turn. If your opponent’s Active Pokémon is Knocked Out by damage from this attack, take 1 more Prize card. Discard all Energy from this Pokémon.
+Soar Above [3 Colorless; 80 damage]: Flip a coin. If heads, during your opponent’s next turn, prevent all damage done to this Pokémon by attacks.
+
+063 — Mew
+Course: Rainbow Cloud | Existing art key: SNAP99-151.webp
+Basic / Psychic / 110 HP / Retreat free / Weakness Darkness ×2 / Resistance Fighting -30 / 1 Prize / Rare
+Ability: Psychic Bubble. When this Pokémon enters play, it has a psychic bubble. Prevent the damage from the first opposing attack that would damage this Pokémon, then break the bubble and do 40 damage to the attacking Pokémon.
+Lost Bubble [2 Psychic]: Flip a coin. If heads, restore this Pokémon’s Psychic Bubble.
+Shield Launch [3 Psychic; 120 damage]: You can use this attack only if this Pokémon has its Psychic Bubble. Break the bubble.
+
+064 — Surfing Pikachu δ
+Course: Beach | Existing art key: SNAP99-delta-1.webp
+Basic / Water / 90 HP / Retreat 1 / Weakness Lightning ×2 / No Resistance / 1 Prize / Rare
+Ability: Rad Moves. Damage from this Pokémon’s attacks isn’t affected by Weakness or Resistance.
+Surf's Up [2 Water; 60 damage]: This attack also does 10 damage to each Benched Pokémon (both yours and your opponent’s).
+Righteous Thunder [3 Lightning; 100+ damage]: Your opponent’s Active Pokémon is now Paralyzed. If you played a Poké Flute card from your hand during this turn, this attack does 30 more damage.
+
+065 — Stump Pikachu δ
+Course: Beach | Existing art key: SNAP99-delta-2.webp
+Basic / Grass / 90 HP / Retreat 1 / Weakness Fire ×2 / No Resistance / 1 Prize / Rare
+Ability: Stump Buddy. If you have another Pokémon with Stump Buddy in play, damage from this Pokémon’s attacks is doubled (before Weakness and Resistance). The effect doesn’t stack.
+Pikachu Dash [1 Grass + 1 Colorless]: Switch this Pokémon with 1 of your Benched Pokémon. If the new Active Pokémon has Stump Buddy, you may move any number of Energy and Tools from this Pokémon to the new Active Pokémon.
+Nature’s Spark [1 Grass + 2 Lightning; 60+ damage]: Your opponent’s Active Pokémon is now Paralyzed. If you played a Poké Flute card this turn, this attack does 30 more damage.
+
+066 — Pikachu on a Ball δ
+Course: Tunnel | Existing art key: SNAP99-delta-3.webp
+Basic / Metal / 90 HP / Retreat 1 / Weakness Fire ×2 / Resistance Grass −30 / 1 Prize / Rare
+Ability: Circus Ride. As often as you like during your turn, move Energy between this Pokémon and one of your Benched Electrode.
+Electric Explosion [3 Lightning; 60+ damage]: You may discard 1 of your Benched Electrode and all cards attached to it. If you do, this attack does 120 more damage.
+
+067 — Speed Pikachu δ
+Course: River | Existing art key: SNAP99-delta-4.webp
+Basic / Colorless / 90 HP / Retreat free / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Surge Dash. If this Pokémon has any Lightning Energy attached, it can attack during your first turn, even if you go first. If it is your Active Pokémon and has any Lightning Energy attached, whenever your opponent's Active Pokémon tries to attack, your opponent flips a coin. If tails, that attack doesn't happen.
+Quick Attack [2 Colorless; 30 damage]: You may switch this Pokémon with 1 of your Benched Pokémon.
+Lightning Fast [3 Colorless]: Put 10 damage counters on your opponent's Pokémon in any way you like.
+
+068 — Balloon Pikachu δ
+Course: Cave | Existing art key: SNAP99-delta-5.webp
+Basic / Colorless / 90 HP / Retreat free / Weakness Lightning ×2 / No Resistance / 1 Prize / Rare
+Ability: Delightful Floating. Prevent all damage done to this Pokémon by attacks from your opponent’s Fighting Pokémon.
+Balloon Drop [2 Colorless]: This attack does 50 damage to 1 of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)
+
+069 — Flying Pikachu δ
+Course: Cave | Existing art key: SNAP99-delta-6.webp
+Basic / Water / 90 HP / Retreat free / Weakness Lightning ×2 / No Resistance / 1 Prize / Rare
+Ability: Frozen Friend. This Pokémon may use Energy attached to your Benched Articuno as if that Energy were attached to this Pokémon when using its attacks.
+Dive Bomb [1 Colorless; 20 damage]: You may discard an Energy from this Pokémon or, through Frozen Friend, your Benched Articuno. If you do, your opponent’s Active Pokémon is now Paralyzed.
+Jet Blast [1 Water; 20× damage]: Flip a coin for each Energy attached to this Pokémon, including Energy available through Frozen Friend. For each heads, choose 1 of your opponent’s Pokémon and do 20 damage to it.
+
+070 — ??? — Supersonic
+Course: Tunnel | Existing art key: SNAP99-mystery-magnemite.webp
+Basic / Metal / 60 HP / Retreat 1 / Weakness Fire ×2 / Resistance Grass −30 / 1 Prize / Rare
+Ability: Sonic Barrier. Prevent all effects of attacks, Abilities and Trainer cards done to this Pokémon, except damage.
+Supersonic [1 Metal + 1 Colorless; 30+ damage]: Your opponent’s Active Pokémon is now Confused. This attack does 30 more damage for each other Pokémon named ??? — Supersonic in play.
+
+071 — ??? — Poison Cloud
+Course: River | Existing art key: SNAP99-mystery-vileplume.webp
+Basic / Darkness / 130 HP / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Thick Smog. As long as this Pokémon is in the Active Spot, your opponent’s Active Pokémon is Poisoned.
+Intense Fumes [3 Darkness; 20+ damage]: If your opponent’s Active Pokémon is Poisoned, this attack does 80 more damage.
+
+072 — ??? — Camouflage
+Course: River | Existing art key: SNAP99-mystery-porygon.webp
+Basic / Colorless / 80 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Adaptive Camouflage. Once during your turn, choose a Pokémon type. Until you use this Ability again, this Pokémon is that type instead of Colorless.
+Unknown Barrage [2 Colorless; 40 damage].
+
+073 — Zapdos's Egg
+Course: Tunnel | Existing art key: SNAP99-egg-zapdos.webp
+Item / Uncommon
+Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Thunderstorm: When this Egg evolves into Zapdos, do 40 damage to each of your opponent’s Pokémon.
+In LuckyDex, this Egg is immune to Special Conditions and may be discarded from play. Knocking it out does not count as a Knock Out for other effects.
+
+074 — Moltres's Egg
+Course: Volcano | Existing art key: SNAP99-egg-moltres.webp
+Item / Uncommon
+Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Searing Heat: When this Egg evolves into Moltres, discard all Energy except Fire Energy and all other attached cards from each of your opponent’s Pokémon.
+In LuckyDex, this Egg is immune to Special Conditions and may be discarded from play. Knocking it out does not count as a Knock Out for other effects.
+
+075 — Articuno's Egg
+Course: Cave | Existing art key: SNAP99-egg-articuno.webp
+Item / Uncommon
+Play this card as a 40 HP Colorless Pokémon. It cannot retreat or be used during setup. No Prize is taken when it is Knocked Out. Freeze Burn: When this Egg evolves into Articuno, your opponent’s Active Pokémon becomes Paralyzed and Burned. At the end of that Pokémon’s owner’s turn during Pokémon Checkup, flip 2 coins. If both are heads, it recovers from Paralysis.
+In LuckyDex, this Egg is immune to Special Conditions and may be discarded from play. Knocking it out does not count as a Knock Out for other effects.
+
+076 — Kingler Rock
+Course: Beach | Existing art key: SNAP99-sign-1.webp
+Stadium / Uncommon
+Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.
+
+077 — Pinsir Shadow
+Course: Tunnel | Existing art key: SNAP99-sign-2.webp
+Stadium / Uncommon
+Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).
+
+078 — Koffing Smoke
+Course: Volcano | Existing art key: SNAP99-sign-3.webp
+Stadium / Uncommon
+Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.
+
+079 — Cubone Tree
+Course: River | Existing art key: SNAP99-sign-4.webp
+Stadium / Uncommon
+The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.
+
+080 — Mewtwo Constellation
+Course: Cave | Existing art key: SNAP99-sign-5.webp
+Stadium / Uncommon
+For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.
+
+081 — Mt. Dugtrio
+Course: Valley | Existing art key: SNAP99-sign-6.webp
+Stadium / Uncommon
+Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).
+
+082 — Professor Oak's Laboratory
+Course: General | Existing art key: SNAP99-lab.webp
+Stadium / Uncommon
+Once during each player’s turn, that player may search their deck for a Pokémon, reveal it, and put it into their hand. If that player played a Professor Oak Trainer card from their hand during this turn, they may search for up to 2 Pokémon instead. Then, that player shuffles their deck.
+
+083 — Whirlpool
+Course: General | Existing art key: SNAP99-whirlpool.webp
+Stadium / Uncommon
+Once during each player’s turn, that player may shuffle a Water Pokémon or a Basic Water Energy card from their discard pile into their deck.
+
+084 — Lava Pool
+Course: General | Existing art key: SNAP99-lava.webp
+Stadium / Uncommon
+Whenever either player’s Pokémon moves into the Active Spot, if that Pokémon is not a Fire Pokémon, it is now Burned.
+
+085 — Waterfall
+Course: General | Existing art key: SNAP99-waterfall.webp
+Stadium / Uncommon
+Whenever either player’s Water Pokémon moves from their Bench into the Active Spot, that player may search their deck for a Basic Water Energy card, reveal it, and put it into their hand. Then, that player shuffles their deck.
+
+086 — Professor Oak's Discovery
+Course: General | Existing art key: SNAP99-discovery.webp
+Supporter / Uncommon
+If a Pokémon Sign Stadium is in play, you may search your deck for a different Pokémon Sign Stadium and put it into play alongside that Stadium. Then, shuffle your deck. Both Stadiums remain in play and their effects apply simultaneously. Whenever either player plays a new Stadium normally, discard both of those Stadiums.
+
+087 — Professor Oak's Evaluation
+Course: General | Existing art key: SNAP99-evaluation.webp
+Supporter / ACE SPEC Rare / One ACE SPEC card total per deck
+You can use this card only if both players have at least 1 Benched Pokémon. Evaluate both Active Pokémon. Shuffle the Pokémon with the lower total Evaluation score and all cards attached to it into its owner’s deck. If both Pokémon have the same Evaluation score, neither Pokémon is removed.
+In LuckyDex, Size is remaining HP; Pose is 20 per printed Energy symbol across all attacks; Same Pokémon is 30 per matching allied Bench Pokémon. Technique scores isolated attack demonstrations (damage, counters, eligible conditions, Checkup and direct KOs). Special is the rarity bonus: Common 0, Uncommon 20, Rare 40, Double Rare 60, Ultra/Illustration 80, Special Illustration/Historic Chase 100, Secret 120, Promo 40.
+
+088 — Pokémon Food
+Course: General | Existing art key: SNAP99-food.webp
+Item / Uncommon
+Heal 20 damage from 1 of your Pokémon.
+
+089 — Pester Ball
+Course: General | Existing art key: SNAP99-pester.webp
+Item / Uncommon
+Discard an Energy from your opponent's Active Pokémon. Then, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.
+In LuckyDex, resolve the switch even if no Energy can be discarded.
+
+090 — Poké Flute
+Course: General | Existing art key: SNAP99-flute.webp
+Item / Uncommon
+Your Active Pokémon recovers from all Special Conditions. You may play this card even if your Active Pokémon has no Special Conditions.
+
+091 — Dash Engine
+Course: General | Existing art key: SNAP99-dash.webp
+Item / Uncommon
+You can use this card only on the first turn of the game if you are going first. Your Active Pokémon can attack this turn.
+Energy costs and other attack restrictions still apply.
+
+092 — ZERO-ONE
+Course: General | Existing art key: SNAP99-zero-one.webp
+Item / Uncommon
+Look at the top 5 cards of your deck and put them back in any order.
+
+093 — Snap Camera
+Course: General | Existing art key: SNAP99-camera.webp
+Item / Uncommon
+Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+
+094 — Pokémon Album
+Course: General | Existing art key: SNAP99-album.webp
+Item / Uncommon
+Choose a Pokémon from your deck or discard pile and put it into your hand. If you searched your deck, shuffle it.
+
+095 — Goal Gate
+Course: General | Existing art key: SNAP99-goal.webp
+Item / Uncommon
+Put a Trainer card from your discard pile into your hand.
+
+096 — Kingler Rock (Cosmic)
+Course: Beach | Existing art key: SNAP99-cosmic-1.webp
+Stadium / Secret Rare
+Attacks used by Water Pokémon (both yours and your opponent’s) cost 1 Colorless Energy less.
+
+097 — Pinsir Shadow (Cosmic)
+Course: Tunnel | Existing art key: SNAP99-cosmic-2.webp
+Stadium / Secret Rare
+Once during each player’s turn, that player may attach a Basic Lightning Energy card from their discard pile to their Active Pokémon. If they do, that Pokémon’s attacks do 10 more damage to the opponent’s Active Pokémon during that turn (before applying Weakness and Resistance).
+
+098 — Koffing Smoke (Cosmic)
+Course: Volcano | Existing art key: SNAP99-cosmic-3.webp
+Stadium / Secret Rare
+Whenever either player’s Pokémon attacks with Fire Energy attached, flip a coin. If heads, the opponent’s Active Pokémon is Burned and Poisoned.
+
+099 — Cubone Tree (Cosmic)
+Course: River | Existing art key: SNAP99-cosmic-4.webp
+Stadium / Secret Rare
+The first time during each player’s turn that a Grass Energy card would be discarded from that player’s Pokémon, that player puts that Energy card into their hand instead of the discard pile. If multiple Grass Energy cards would be discarded at the same time, that player chooses one of them.
+
+100 — Mewtwo Constellation (Cosmic)
+Course: Cave | Existing art key: SNAP99-cosmic-5.webp
+Stadium / Secret Rare
+For Weakness and Resistance, attacks by Psychic Pokémon also count as Fighting-type attacks.
+
+101 — Mt. Dugtrio (Cosmic)
+Course: Valley | Existing art key: SNAP99-cosmic-6.webp
+Stadium / Secret Rare
+Fighting Pokémon (both yours and your opponent’s) take 20 less damage from attacks used by the opponent’s Active Pokémon (after applying Weakness and Resistance).
+
+102 — Ball Chansey
+Course: Beach | Existing art key: SNAP99-ball-chansey.webp
+Basic / Colorless / 130 HP / Retreat 2 / Weakness Fighting ×2 / No Resistance / 1 Prize / Uncommon
+Defence Curl [2 Colorless]: During your opponent’s next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).
+Ball Bounce [4 Colorless; 50× damage]: Flip 4 coins. This attack does 50 damage for each heads.
+
+103 — Koffing's Torment
+Course: Cave | Existing art key: SNAP99-koffing-torment.webp
+Item / Uncommon
+You can use this card only if you discard another card from your hand. Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, your opponent switches their Active Pokémon with 1 of their Benched Pokémon.
+
+104 — Todd Snap
+Course: General | Existing art key: SNAP99-todd.webp
+Supporter / Uncommon
+Draw a card for each of your opponent’s Benched Pokémon.
+
+105 — Fallen Logs
+Course: General | Existing art key: SNAP99-fallen-logs.webp
+Stadium / Uncommon
+Prevent all effects of attacks used by either player done to their opponent’s Active Pokémon, except damage.
+
+106 — Reflecting Pool
+Course: General | Existing art key: SNAP99-reflecting-pool.webp
+Stadium / Uncommon
+Once during each player’s turn, that player may draw cards until they have the same number of cards in their hand as their opponent.
+
+107 — Fighting Magmar
+Course: General | Existing art key: SNAP99-fighting-magmar.webp
+Item / ACE SPEC Rare / One ACE SPEC card total per deck
+Choose 1 of your Benched Pokémon and 1 of your opponent’s Benched Pokémon. Your chosen Pokémon uses 1 of its attacks against the chosen opposing Pokémon as if both were Active Pokémon. You must have enough Energy to use the attack. Your turn ends after the attack resolves.
+In LuckyDex, the chosen Pokémon do not actually switch positions. Attack costs and effects resolve before the normal board is restored. Repeat-attack effects are excluded.
+
+108 — ??? — Transform
+Course: Valley | Existing art key: SNAP99-mystery-ditto.webp
+Basic / Colorless / 60 HP / Retreat 1 / Weakness Fighting ×2 / No Resistance / 1 Prize / Rare
+Ability: Transforming. Once during your turn, you may evolve this Pokémon into any Stage 1 or Stage 2 Pokémon from your hand. You cannot use this Ability on your first turn or the turn this Pokémon was put into play.
+No printed attacks.
+
+
+F14. REVISION 12 — OFFICIAL-STYLE PRINTED WORDING
+POKÉMON ISLAND — REVISION 12: PRINTED WORDING AUDIT
+16 December 2026 | Source: Revision 11 JSON ZIP and its manifest, plus the user's official wording examples.
+
+Intent: modern official-style English rules on the existing vintage template. Retain Pokémon Power as the set's printed designation; references to outside Abilities remain compatible. No changes to names, numbers, stats, costs, damage fields, rarities, card types, art, layout layers or deck restrictions. All six Cosmic Stadium overlays are retained verbatim, with their six regular counterparts also unchanged. They already have matching rules and the white overlay cannot be edited as native text. The native descriptions of Cosmic cards remain blank intentionally.
+
+Conventions: Active Spot, Benched Pokémon, Pokémon Checkup, Knocked Out, Prize cards; more/less damage rather than signed damage modifiers in prose; standard before/after Weakness and Resistance, italicized Bench-damage reminders; numeric quantities; distinction between Energy and Energy cards preserved where meaningful. Coin wording “for each heads” is standard TCG usage, so retained. Named powers use Pokémon Power. Keep British attack names as user-created names, and preserve official Colorless spelling in rules.
+
+Explicit editorial assumptions (not balance changes):
+- Jigglypuff Rescue (050), Precarious Perch (052) and Upstream Leap (072) now explicitly shuffle after a deck search. This is normal search procedure and was missing from the printed drafts; confirm engine already does this. The search targets and rewards are unchanged.
+- Surf’s Up (004), Jet Blast (062) and Boulder Crush (067) now explicitly state the usual no Weakness/Resistance for Bench damage. Pikachu Dash (005) now explicitly states the existing Tool attachment limit, matching Submerge. Confirm these are standard rules, not new exceptions.
+- Pokémon Powers and Abilities are named together where the previous cross-set effects referenced Abilities generally (010, 020, 058). Intended to preserve the broad effect for classic and modern cards, not expand immunity to a new kind of effect. Shadow Haunter (023) still excludes Abilities/Pokémon Powers from its immunity; normal attack damage is still allowed.
+- The ordinary Stadium pairs 100–105 and Cosmic 115–120 have the same wording as before. No need to recreate finished overlay text.
+
+Items to resolve before engine implementation (NOT silently resolved by copyediting):
+- Butterfree Flutter Around (001): Defending Pokémon is intentionally retained because it refers to the same target, not any future Active Pokémon.
+- Stump Buddy (005): confirm order of the doubling and Poké Flute bonus. Playful Partnership (008): confirm broad opponent attack scope and bonus per heads. Scyther (011): Grass Energy unit vs card and discard selection. Snorlax (014): timing and interaction with other sleep recovery effects.
+- Zip Up (016): unusual use from hand, whole evolution stack and hand-play timing. Magnetic Evolution (019): forced two Magnemite discard, hand/deck availability and failure timing; current wording retains the conditional deck shuffle.
+- Electrode (024): trigger before/after other card effects, self-KO and opposing KO timing. Electabuzz (026), Weepinbell (052): Fluffruit is retained as a deliberate cross-expansion reference. Confirm if intended.
+- Legendary Eggs (079–081): special non-Pokémon card becoming a Pokémon, setup, Prize exemption, discard and evolution timing; preserve the historical engine notes. Thunderstorm damage and Freeze Burn recovery are bespoke and need tests.
+- Fight for Territory (035): choice of allied targets other than Charmander/Magmar and evolution/KO interactions. Thick Smog (040): continuous Poison and status clearing. Slow Shuffle (043): exactly which hand actions count. Exoskeleton (046): “all sources” and damage counters distinction (do not convert to ordinary attack reduction).
+- Porygon (047): Mystery Pokémon means the nine ?-named prints as established, not a new official Pokémon classification. Adaptive Camouflage (048): choice duration and optional activation; the printed “choose” wording is retained.
+- Zubat (051): multiple heads, switching two Bench positions vs Active/Bench and legal Tools. Ditto (058/059): copied maximum HP and attack/Power interactions; retain custom evolution. Jet Blast (062): how Energy units and borrowed Articuno Energy count; damage assignment, not counter placement. Subterranean Hole (064/065): its immunity exception applies only as written in Magnitude; confirm Bench Weakness/Resistance handling for that custom attack.
+- Mew (076): psychic bubble state is custom; define reset on evolution/Bench/return and damage prevention timing. Shielded Mew (077): Energy chooser, attack targeting and trigger even if damage prevented, KO timing; retain approved 1 retreat and free Teleport for both variants (077–078).
+- Dragonite (075): preserve the approved +2 Colorless penalty without Whirlpool and extra Prize only on Whirlpool KO; discard all Energy independently. No balancing changes.
+- Oak’s Getaway (099): user-approved Item with Benched Pokémon requirement, whole evolution stack shuffled into deck; not KO. Fighting Magmar (091): keep existing Item subtype and one-copy limit; temporary attack targeting is not a board switch. Professor Oak’s Evaluation (113): preserve custom Evaluation scoring and independent one-copy limit. Both can coexist with ACE SPEC. Hidden Passage (096–098): shared same-name limit.
+- Stadium effects: Koffing Smoke (102/117) opponent refers to the attacker’s opponent; Cubone Tree (103/118) eligibility for discard types and selection; Mewtwo Constellation (104/119) interaction with multiple Weakness/Resistance types. Oak’s Discovery (112) and Do Not Disturb (015) interaction, two simultaneous Stadiums. Preserve mechanics and test before implementing.
+- Some attacks are intentionally zero-damage or damage specified entirely in effect text. No damage field changes were made. Verify free attack rendering, long text, Trainer and vintage typography in PokéCardMaker. Do not infer damage/cost edits from wording alone.
+
+Sources for style (not replacement mechanics): supplied Rampardos ex, Brave Bangle, Team Rocket’s Crobat ex and Happy Switch/Return examples; Limitless pages https://limitlesstcg.com/cards/PBL/100, https://limitlesstcg.com/cards/PBL/104, https://limitlesstcg.com/cards/DRI/122; Pokémon TCG official errata https://play.pokemon.com/en-gb/resources/documents/tcg-errata/ .
+
+RESULT: 120 cards reviewed; 61 card JSONs have edited rules text (85 fields); 59 card JSONs are byte-for-byte unchanged. All non-description data was compared against Revision 11. No live engine or browser rendering tests performed.
+
+The full per-card wording is in the Revision 12 manifest. For exact before/after text, use wording-changes.csv.
+
+
+F15. REVISION 13 — PRINT TYPOGRAPHY AND FORMATTING
+16 December 2026 | Based on Revision 12 and the user's already-rendered PokéCardMaker cards.
+All 120 JSONs inspected. 18 cards / 19 fields updated, including three Cosmic overlays.
+- Use PokéCardMaker's double underscore markers for italic parenthetical rules, including both-player scope, damage timing, and reminder sentences. Preserve parentheses and punctuation. Existing smaller Stadium and one-copy reminder text uses the existing == formatting; no unverified nested markup added.
+- Zubat Carry Away: separate the two choices into bullets without changing which effects may be chosen.
+- Kingler Rock, Pinsir Shadow and Mt. Dugtrio Cosmic overlays: render matching italic parentheticals in Gillius ADF Bold Italic, retaining white text, dark outline, reminder header and original image layer placements. Other three Cosmic overlays unchanged.
+- No mechanics, names, numbers, stats, damage, energy costs, art photographs or templates changed. Previous mechanics decisions and outstanding engine checks still apply.
+- Native italics syntax taken from the user's finished Doduo/Chansey/Butterfree JSON exports; live PokéCardMaker rendering not tested. Cosmic text layers visually previewed locally at their original 2080 x 2904 dimensions.
+- See formatting-changes.csv for exact changed fields. PrintedRules in manifest remains plain text intentionally for engine reference, not presentation markup.
+
+
+REVISION 14 — INLINE ENERGY AND TYPE SYMBOLS
+Source: user-provided PokéCardMaker symbol test and Rev13 master.
+Reviewed all 120 cards. Changed 35 cards / 36 fields, including all six Cosmic text overlays.
+Native descriptions use [G][R][W][L][P][F][D][M][Y][N][C] in explicit Energy and Pokémon-type references. Generic Energy, attack/card names, Weakness and Resistance wording, and all actual stats/energy costs remain unchanged. Camouflaged Porygon's standalone Colorless type reference uses [C]. Mewtwo Constellation retains the '-type attacks' wording.
+Cosmic artwork and templates unchanged; text layer rendered with inline circular symbols; original Stadium header retained. Six icons cropped from user's full-resolution finished card exports, Psychic icon from the user's smaller symbol-test screenshot (lower source resolution). Native description remains blank on Cosmic cards.
+No mechanics changes; manifest PrintedRules remains plain language for engine reference. Live PokéCardMaker import not tested.
+
+
+REVISION 15 — MEWTWO CONSTELLATION: APPROVED GLOBAL DOUBLE TYPE
+Both #104 regular and #119 Cosmic Stadium are updated. This intentionally replaces the former damage-only mechanic, not merely its typography. Latest revision takes precedence over earlier descriptions.
+Printed effect: All Psychic Pokémon in play (both yours and your opponent’s) are both Psychic and Fighting type.
+Native card syntax: All [P] Pokémon in play __(both yours and your opponent’s)__ are both [P] and [F] type.
+- Apply to Pokémon on either Active Spot or Bench while the Stadium is in play; retain other valid types. No permanent mutation of printed types, or changes to cards in deck, hand, discard or other out-of-play zones.
+- Use effective types for attack Weakness and Resistance and in-play type-specific targeting, support, Energy recipient requirements and distinct-type counting when relevant. Count a Pokémon only once when counting cards. Printed defensive Weakness/Resistance and attack Energy costs remain unchanged.
+- Resolve Weakness before Resistance when both apply. Test combined cases and avoid applying the same modifier twice simply because the Pokémon has two types. Check official rulings for any unusual multiple-Weakness/Resistance cases.
+- Stadium-granted typing is not an Ability and is not directly disabled by Ability suppression. Remove its contribution immediately when Stadium ceases to apply; test with other temporary types, simultaneous Stadiums, and existing type-changing Abilities.
+- Both prints use identical mechanics and share the normal same-name deck limit. Test both CPU and human, both sides, CPU simulation, deck construction and type-based filters.
+Repository spot-check: GitHub default-branch search found Double Type registered as additionalType with Psychic/Fighting in source/scripts/xy7_verified.py; source/docs/XY7_ANCIENT_ORIGINS_STAGE3_v0.69.365.md documents Golurk Double Type and allied Stage 1 type-granting Eeveelutions. This is evidence of existing reusable support, not proof every runtime path supports Stadium-granted typing. Engine changes and runtime tests not performed in this revision.
+Only two card JSONs changed; all other 118 remain byte-identical to Rev14. Cosmic text image regenerated using existing white font and inline Energy symbols, keeping the header, artwork, template, numbering and other layers unchanged. Psychic icon is from the prior small reference. PokéCardMaker live import not tested.
+
+REVISION 16 — OFFICIAL ENERGY QUANTITY AND ATTACK-COST NOTATION
+16 December 2026. Source: Rev15 master JSON collection, reviewed all 120 card descriptions for explicit cost/provision patterns.
+012 Lapras / Serene Beauty: provides [W][W] Energy (instead of 2 [W] Energy), following Charizard Burn Brightly (PGO 10).
+075 Dragonite / Whirlpool Dweller: If Whirlpool isn’t in play, this Pokémon’s attacks cost [C][C] more. Following Grapploct (SSH 113) and Wo-Chien (PAR 18). This remains a two-unit additional Colorless cost, not an additional attachment restriction.
+100 and 115 Kingler Rock: attacks cost [C] less (not 1 [C] Energy less), following Thunder Mountain Prism Star (LOT 191) and Drapion V (LOR 118). Cosmic overlay retains the original typography and icon pixels; only the redundant numeral and word Energy were removed from the cost line.
+Keep numeric counts when they count physical Energy cards, damage counters, or other cards. The two identical Kingler Rock prints remain identical mechanically. All stats, actual costs, art layers, names, numbering, and other rules remain unchanged. Manifest keeps plain-language quantities for engine integration.
+Mewtwo Constellation remains the Rev15 global in-play Double Type mechanic. Type granting can give Psychic Pokémon additional Fighting Weakness coverage, and also exposes those attacks to Fighting Resistance; no new balance change.
+Official references: https://limitlesstcg.com/cards/PGO/10 ; https://limitlesstcg.com/cards/SSH/113 ; https://limitlesstcg.com/cards/PAR/18 ; https://limitlesstcg.com/cards/LOT/191 ; https://limitlesstcg.com/cards/LOR/118 .
+Four card JSONs changed, 116 byte-identical. Local structural comparison and safe updater validation performed. Live PokéCardMaker rendering and battle engine not tested.
+
+REVISION 17 — WORKING DRAFT: MECHANICAL CLARITY
+Source: Revision 16 master; inspected all 120 card JSONs and their manifest, including the plain-text source for the six Cosmic overlays. User requested no intermediate download packages. Seven changed JSONs (eight fields) staged locally; no ZIP exported. Revision 16 remains the base; apply these staged files in a future consolidated package. Changes only to descriptions, with non-description data compared against base. No intentional mechanical changes, no edits to Cosmic overlays, artwork, costs, damage fields or card numbering. No browser or engine tests.
+- 008 Playful Partnership: Explicitly tie the bonus to Rollout’s own coin flips; retain damage reduction scope.
+- 027 Electric Generator: Shuffle whenever the optional deck search actually occurs, even when no card is found; do not shuffle if declined.
+- 037 Hide Away: State the Stadium bypass before the coin flip, retaining the same protection.
+- 047 Pattern Recognition: Replace undefined Mystery Pokémon shorthand with the established name convention.
+- 047 Camouflage Explosion: Same explicit eligibility rule as Pattern Recognition.
+- 051 Carry Away: Remove irrelevant Evolution-card reminder; only Energy and Tools may be moved. Preserve choice per heads.
+- 064 Magnitude: Add the standard Bench damage reminder without changing the bespoke protection exception.
+- 112 description: Define the six eligible named Stadiums on the card; both prints of each name qualify. Third-Stadium and same-name replacement questions remain open.
+
+OPEN QUESTIONS — do not silently resolve:
+- 019 Magnetic Evolution: if there is no Magneton in hand/deck, does the power discard two Magnemite anyway? Recommend no irreversible discard unless evolution can proceed, pending confirmation; note deck search failure rules and active/bench positions.
+- 035 Fight for Territory: wording allows choosing ANY own Benched Pokémon, not only Charmander or Magmar. Recommend limiting to those two names if that is the intended interaction. Do not change target scope without confirmation.
+- 043 Slow Shuffle: define if the single card per turn counts manual Energy attachments, Basic Bench placement, evolutions, Stadiums, Items, Supporters and cards played through other effects; not a one-Trainer limit unless user says so.
+- 077 Psychic Disruption: does the discard apply if the attack Knocks Out Mew? Earlier working interpretation yes, even if damage prevented; define who chooses the Energy and timing before KO cleanup. Do not expand to unrelated attacks.
+- 079–081 Eggs: manifest engine notes include immunity to Special Conditions, optional discard from play, and no KO counting for other effects; current printed text only says no Prize on KO, no retreat/setup. Decide whether to print the extra rules, and inspect actual engine rather than assuming they are implemented. Confirm activation of optional discard and legality when sole Pokémon. Keep rules consistent across all three.
+- 112 Oak’s Discovery: wording does not specify what happens if two Sign Stadiums already exist and another Discovery is played. Recommend no third Stadium, and 'different' means different canonical name, not different art. Also reconcile Do Not Disturb and attacks/Supporters putting Stadiums into play rather than playing from hand.
+- 102/117 Koffing Smoke: resolve coin/status on attack after damage versus before KO, target is attacking Pokémon’s opponent; not the Stadium owner. 103/118 Cubone Tree: determine eligible discard sources (retreat, attack costs, KO) and any Special Energy that provides Grass; ensure the once-per-turn replacement is not double triggered.
+- 056 Noxious Release: define whether hand card and Energy discard are one mandatory combined cost; if either cannot be paid, avoid partial payment unless intended.
+- 062 Jet Blast: printed 20× and text assigns damage per heads; do not add automatic Active damage in addition. Need actual engine tests on spread and borrowed Energy. 046 Exoskeleton: damage reduction does not automatically prevent damage-counter placement; confirm all-source damage handling.
+- 047 explicit ?-name rule reflects established nine Mystery Pokémon, not a formal official classification. Check rendering/text length; 112 Sign name reminder also length-sensitive. Existing manifest/source includes older superseded numbering and effects: latest revisions take precedence.
+
+
+REVISION 18 — CROSS-CARD RULES AND ATTACK PRESENTATION (WORKING DRAFT)
+Base: Rev16 ZIP + cumulative Rev17 overrides. Reviewed all 120 cards, 120 attacks and 45 Pokémon Powers. Five new changed card files, twelve cumulative overrides relative to Rev16. No intermediate ZIP exported per user request. Use this directory's JSON overrides on top of Rev16; includes Rev17 overrides. Manifest reflects the latest changes.
+
+Changes:
+001 Kaleidoscope: conventional HP-increase phrasing. Same +30 HP per other qualifying Pokémon.
+062 Jet Blast: remove standalone 20× display (not damage); each heads still assigns 20 damage to one chosen opposing Pokémon, including damage allocation to same/different targets as permitted by original effect. No automatic extra Active damage. Preserve cost, coin count and borrowed Energy. Official analogues: Tauros CRI 69 Target Together, Beedrill V ASR 1 Swarming Sting, Jumpluff SW 11 Cottonweed Punch (all put variable target damage in text without separate damage number). https://limitlesstcg.com/cards/CRI/69 ; https://limitlesstcg.com/cards/ASR/1 ; https://limitlesstcg.com/cards/SW/11 . Engine must not derive damage from display field alone. Verify damage modifiers and per-target aggregation in battle; no runtime tests performed.
+083 Pester Ball: explicitly state the original engine-note switch even if no Energy was discarded. No choice of a new Active if there is no Bench. This is not an optional discard/switch combo or a new requirement.
+085 Dash Engine: print the original engine-note necessary Energy requirement; only bypass first-turn attack restriction, not all other rules.
+091 Fighting Magmar: print that chosen Pokémon do not change positions, matching original engine notes. Keep Item subtype, independent maxCopies=1, and end-turn behavior. Repeat-attack exclusion remains engine note pending decision about how best to print it.
+
+Static checks: 120 unique sequential numbers, nine ? Pokémon without printed Weakness, both mystery Mew retreat=1 and Teleport has empty Energy cost, Shellder Water Dip also empty cost, three Hidden Passage identical native descriptions, six regular/Cosmic matched manifest effects, separate one-copy restrictions retained. All changes limited to description fields except Jet Blast display damage fields. All art/template data unchanged. Cosmic images not regenerated. PokéCardMaker rendering not tested; no live engine validation.
+
+Cross-card implementation checklist (not new rulings):
+- 112 Oak's Discovery + 100–105/115–120: generic Stadium reminder is overridden by special two-Stadium effect; verify maximum simultaneous count, replacement, same-name regular/Cosmic prints, both-side activations, normal play vs effects putting a Stadium into play (including Zapdos). Existing third-Stadium question remains open.
+- 104/119 Mewtwo Constellation + 105/120 Mt. Dugtrio: a Psychic Pokémon with granted Fighting typing should qualify for Fighting damage reduction while both Stadiums are active. Remove only relevant contributions on removal. Include Balloon Pikachu's Fighting immunity and Weepinbell's Water-only damage calculation while retaining printed defensive fields. Verify no feedback loop or duplicate modifier.
+- 099 Oak's Getaway + 113 Evaluation + 016 Zip Up: whole evolution stack, attachments, no KO or prize, valid replacement Active; no use leaving a side without Pokémon. 113 score tie leaves both in play. Compare canonical name and printed Energy symbols for scoring, not Stadium-modified costs.
+- 087 Camera and 088 Album: canonical names not card IDs, preserve exact-name versus distinct-name constraints; alternate artwork doesn't create a distinct name. The original plan's diamond means Uncommon, not by itself a one-copy restriction. Latest confirmed one-copy restrictions are 091 and 113 only within SNAP99; normal format rules still apply. Verify any separate user-intended Camera/Album max-copy rule before changing.
+- 024 Electrode + 083 Pester Ball: original Unstable Charge resolves after Trainer effect. Clarify whether an Electrode moved from Active by Pester Ball is still the triggering source and whether the damaged opposing Pokémon is the post-switch Active. Do not change printed effect without decision.
+- 106 Oak's Laboratory: define eligible Professor Oak Trainer names, including whether Oak's Getaway or cross-set Oak cards count. Existing wording does not define a list; no change.
+- 079–081 legendary Eggs: original engine notes contain additional rules not printed; preserve as pending from Rev17. Verify Searing Heat targets and whether Fire-providing Special Energy survives; verify Thunderstorm Bench damage rules and Freeze Burn Checkup timing. No change.
+- 026 Grumpy Mutter: 0+ display is unusual but intentional draft has conditional 20 bonus plus Light Up; changing the damage box or 'more damage' could affect interaction with damage boosts. Retain pending confirmation.
+- 010 Furious Tantrum: can both +50 and −50 apply in one turn; wording already permits this. Keep printed plus marker for now; no independent rebalance.
+- 047/048 Mystery interactions: dynamic type applies in play, not in deck or discard. 047 uses name delimiters as defined Rev17. Check Porygon's own name, and exact canonical matching for the other eight variants.
+- 038 Obstruction + 064/065 Subterranean Hole + 067 Boulder Crush: prevention exceptions and damage versus damage-counter placement require tests, not blanket immunities.
+- 077 Psychic Disruption + attack prevention and KO: preserve open timing and Energy chooser from Rev17. Shielded Mew must not become an indefinite immunity wall.
+
+Previous unresolved design decisions remain pending. No inferred approval from 'keep going' for material rules changes.
+
+
+REVISION 19 — EVOLUTION, ENTRY AND TIMING (WORKING DRAFT)
+Base: Rev16 ZIP + cumulative Rev18 overrides. All 120 cards scanned for evolution and entry/timing text. Eight card JSONs changed (nine edit operations, eight description fields). All previous changes retained. No intermediate ZIP. Descriptions only; stats, artwork, energy, damage, stages and numbering identical to Rev18. No live tests.
+
+Official wording comparisons: Eevee TWM 135 Ascension (attack evolution), Skiploom EVS 3 Solar Evolution (triggered evolution), Meganium LOT 8 Quick-Ripening Herb (explicit early evolution), Ditto Prism Star LOT 154 Almighty Evolution (any Stage 1, timing restriction), Claw Fossil LM 78 (no Prize/KO counting, Special Conditions and optional discard precedent) and Antique Helix Fossil MEW 153 (modern Fossil language). URLs: https://limitlesstcg.com/cards/TWM/135 ; https://limitlesstcg.com/cards/EVS/3 ; https://limitlesstcg.com/cards/LOT/8 ; https://limitlesstcg.com/cards/LOT/154 ; https://limitlesstcg.com/cards/LM/78 ; https://limitlesstcg.com/cards/MEW/153 . These are wording analogues, not authority to replace custom mechanics.
+
+019 Magnetic Evolution: clarify hand-first vs deck fallback (not two evolutions). Existing two-other-Magnemite sacrifice and first-turn permission remain. Do not silently change cost-before-search order or failed-search handling. Test active/bench sacrifice, hand priority and deck shuffle only after deck search; prevent dangling Active slots. If no Magneton available, decision about paying the sacrifice remains open.
+016 Zip Up: promotion into empty Active Spot, not a switch with the departed Pokémon. Engine must preserve whole stack, attached cards and no KO/prize; normal Basic play vs special use from hand; global one-use-per-turn even across copies, switching directions, return/replay. No extra timing restriction invented.
+054 Pester Reaction: early evolution explicitly permitted as already written. Test Pester Ball played from hand vs effect, no Muk in hand, and triggered evolution on both players' first turns independently.
+059 Transforming: preserve Stage 1 OR Stage 2 direct evolution, unlike official Ditto Prism Star's narrower scope. No first-turn or same-turn entry evolution. Verify resulting evolution stack and legal normal evolution afterwards; do not fabricate intermediate stages. 058 Patchy Transformation is copying, not evolving: preserve own type/name/printed Weakness and Resistance/Stage/Prize value, reset when leaving Active; test dynamic HP and KO cleanup. No text change to 058.
+057 Frozen Melody: clarify eligible Egg card and matching Articuno, optional hand/deck choice and shuffle only after deck search. It remains an attack and needs energy; test no Egg, no legal Articuno, and source-specific Frozen Majesty bonus. 027/036/060 Legend Call preserved: setup or hand-to-Bench entry without Egg; no hatching effects on direct play. Engine must distinguish card stage from setup exception and evolution history.
+029 Jump In / 072 Upstream Leap / 043 Tail Fishing: preserve attack-driven evolution (do not add normal evolution timing limitation); test same-turn entry, legal targets, no evolution found, shuffle and conditional rewards. Upstream Leap heals before evolution, attaches by damage actually healed only if evolution occurs; Furious Rage requires the immediately preceding own turn's Upstream Leap. Tail Fishing requires BOTH Shellder and Slowbro; no partial discard. 032 Extreme Heat currently has no printed normal-timing reminder; 052 Precarious Perch and 070 Whirlpool Dive explicitly have one. Clarify Extreme Heat's intended early evolution before changing. 044 Shell Protection timing remains tied to the immediately following opponent turn.
+079–081 Eggs: existing manifest notes say Special Condition immunity, optional discard, no KO counting. Print these instead of leaving hidden rules; retain 40 HP, Colorless, no setup, no retreat, no Prizes and all distinct hatching effects. Proposed wording interprets voluntary discard as own-turn action, following Fossil precedent. Verify whether it is allowed as sole Pokémon and whether loss follows or action is unavailable; do not assume automatic exemption from no-Pokémon loss. Test that attachments leave with Egg; no voluntary-discard hatch or KO; normal evolution clears Egg restrictions; check special Trainer-to-Pokémon type and zone handling. Not claiming live engine support. Thunderstorm uses evolution damage, not attack damage; no Weakness/Resistance. Searing Heat Special Energy eligibility and Freeze Burn two-heads recovery remain pending.
+
+All material unresolved questions from Rev17/18 retained, including slow shuffle, Magmar targets, stadium limit and special timing. No newly approved mechanics inferred. Final export should use latest overrides rather than earlier ZIP alone. Layout needs testing, especially longer Egg text.
+
+
+REVISION 20 — DECK RESTRICTIONS AND EFFECT RESOLUTION (WORKING DRAFT)
+Source: Rev16 master ZIP + Rev19 cumulative overrides and manifest. Parsed all 120 JSONs. Four descriptions changed; no art, numeric stat, Energy cost, rarity, name, subtype, overlay or card-number changes. 22 cumulative card overrides versus Rev16. No intermediate ZIP; future consolidated build must use Rev20 overrides.
+085 Dash Engine: first-turn, first-player condition reordered using official Wait and See Hammer as wording analogue. 088 Pokémon Album: simplified shuffle wording using Super Rod precedent. 099 Oak’s Getaway: Cassius wording, preserving user-approved at-least-one-Benched-Pokémon condition and whole-stack shuffle. 112 Oak’s Discovery: clarify that shuffle follows an attempted optional search, including failed searches; if declined, do not shuffle. No decision about a third Stadium or other effects replacing existing Stadiums. This optional-search interpretation is a clarification made in this pass, not separate user approval.
+Official references (web pages, not new custom rules): https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/xy1/115/ ; https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/sm8/192/ ; https://play.pokemon.com/en-gb/resources/documents/tcg-errata/ ; https://asia.pokemon-card.com/sg/rules/search/?pageNo=10 ; https://professorprogram.pokemon.com/news/11473085 .
+Deck audit: 120 prints, 112 distinct names from the manifest. Exactly seven duplicate-name groups: Hidden Passage (3) and six regular/Cosmic Sign Stadium pairs (2 each). All variants use a single normal per-name limit determined by the active LuckyDex format, NOT a per-print limit. Only 091 and 113 have confirmed independent maxCopies=1 restrictions, neither ACE SPEC nor a once-per-game restriction. Do not infer separate limits from ordinary ◆ rarity. Retain canonical name and punctuation normalisation; do not strip meaningful Delta or mystery-name designations. Nine reference copy-limit fixtures evaluated against a simple name-count model using actual manifest IDs; not a test of the real engine, builder, or format legality. Ordinary caps 2/4 are illustrative for 30/60-card formats, not hardcoded game policy. 3 Hidden Passage in a 2-copy format illegal even if each print differs. A normal/cosmic pair shares the same count and should not replace another copy of itself under ordinary Stadium rules. 091 and 113 may coexist and remain recoverable normally; Goal Gate can retrieve either, so the copy limit does not prevent repeated use in a match. Confirm that this recursion is intentional rather than silently imposing a once-per-game rule.
+Effect-resolution review / implementation fixtures (pending runtime and any design decisions):
+- 088 Album: choose eligible cards with distinct canonical names, not artwork IDs. No search of deck; shuffle only if returning cards. 'Up to' does not make an otherwise ineffective Item legal; review actual LuckyDex format and current rules. For ordinary filtered deck searches, distinguish failed hidden-zone search from no legal public-zone target. Attempted search still shuffles where printed; no shuffle if optional search not undertaken. Feb 2026 rule update distinguishes shuffling cards into deck (zero returned -> no shuffle) from deck search. Do not silently change engine-wide historical rules.
+- 083 Pester Ball: discard and switch remain independent as explicitly documented; switch even with no Energy to discard, but no forced replacement if no Bench. 090 Koffing’s Torment: cost is another card in hand, own switch is required for opponent switch; no partial payment when own Bench unavailable. Clarify legal play when opponent has no Bench; current printed effect can still perform own switch. 084 Poké Flute expressly permits play without a Special Condition; do not reject as a generic no-op because it powers other card effects. 085 Dash Engine first-player first-turn restriction does not remove other attack restrictions. Check effect on Speed Pikachu and first-turn Supporter restrictions separately.
+- 091 Fighting Magmar: choose valid Bench attacker and defender, resolve costs and effects, no physical promotion/switch, no Lava Pool/Waterfall switch trigger from virtual targeting, end turn after attack. Need define precisely what original engine note 'repeat-attack effects are excluded' covers (attacks that repeat vs effects triggered by previous attack vs attacks with a repeat restriction); don't add broad printed prohibition. Preserve original Item classification and one-copy rule. Goal Gate recycling is legal as written; test next-turn reuse and prevent mid-resolution recursive attack loops.
+- 099 Oak’s Getaway: no sole Pokémon removal, evolution stack and attachments to owner deck, promotion after Active removed, no KO/prize. 113 Evaluation: both sides must have Bench; tie removes neither. Scoring is still only defined in original engine notes; biggest outstanding presentation issue. A card-reader cannot calculate Evaluation just from printed text. Recommend a clearly accessible rules reference or compact score key (not inventing a new formula). Verify isolated attack demonstration does not mutate actual board and define how to score choices, coin flips, prevented damage, and copied attacks. Preserve rarity weights exactly until confirmed.
+- 112 Oak’s Discovery: two distinct named Signs, not two print IDs; normal Stadium replacement removes both. Need explicit rule for another Discovery when both are present and for effect-based Stadium play such as Zapdos; 015 Do Not Disturb says from hand only, so no assumption that it blocks effects putting Stadiums into play from deck. Preserve two-card effect while rulings pending. Ensure same-name ordinary Stadium cannot replace an existing same-name Stadium, and shared limits apply to both prints. Once-during-turn Stadium uses should not multiply with print identity or ownership; verify tracker behavior if same-named Stadium leaves/re-enters under a special effect.
+- Prior open questions (Magnetic Evolution failed search, Slow Shuffle scope, Psychic Disruption KO timing/chooser, Cubone Tree discard sources, Egg sole-Pokémon discard, Koffing partial cost, Magmar friendly targeting and others) are unchanged; no inferred user consent from 'keep going'.
+Validation: 120 unique sequential card numbers; full comparison of resolved Rev19 vs Rev20 confirms only the four descriptions changed; all three Hidden Passage descriptions identical, six regular/Cosmic manifest effects identical, Cosmic image-backed descriptions blank and layers unchanged; exactly two one-copy restrictions. Native Trainer names stripped of display-only subtype tags match manifest. No live PokéCardMaker rendering or LuckyDex execution. See deck-legality-changes.csv and deck-legality-fixtures.csv. No package exported at user request.
+
+
+REVISION 21 — FINAL STATIC CONSISTENCY REVIEW (WORKING DRAFT)
+SNAP99 — REVISION 21 — FINAL STATIC CONSISTENCY REVIEW
+Working source: Revision 16 complete archive plus Revision 20 cumulative overrides; four cards edited in this pass, five move descriptions. No intermediate ZIP generated. There are 24 distinct current overrides against Revision 16 (two of the four edited cards already had overrides). All changes are wording only.
+
+Changes:
+047 Porygon: quote the literal mystery marker in Pattern Recognition and Camouflage Explosion. Names must begin AND end with '?', as before.
+048 ? Camouflaged Porygon ?: clarify that Adaptive Camouflage replaces the Colorless type with the chosen type, retaining its prior duration and choice of types. Do not silently exclude a type from the selection or alter the Stadium interaction. Official analogue: Kecleon PLF 94, Color Change (https://limitlesstcg.com/cards/en/PLF/94); Porygon MEW 137 Conversion 4 is another type-choice precedent, but its restriction on type choices and different mechanic are not imported.
+051 Zubat and 055 Muk: explicitly distinguish an Energy card from a Pokémon Tool, following the terminology already used by 006 Meowth. No change to source, destination, eligible attachments, timing or number of cards.
+
+Static checks executed over the resolved collection:
+- 120 consecutive unique numbers, 112 canonical names, 78 Pokémon and 42 Trainers; six Delta and nine mystery Pokémon; six Cosmic Stadiums.
+- All 120 attacks and 45 Pokémon Powers parsed; every power uses the existing Pokémon Power presentation flag. All move IDs unique within their own card and their order fields consecutive. Valid Energy-type IDs and positive quantities where a cost is present. Free Teleport preserved on both mystery Mew; both have one retreat. All nine mystery Pokémon have no Weakness.
+- All 16 evolution name references resolve to a card in this set, including the three Eggs. The intentionally Basic Pokémon and the legendary birds' entry exceptions remain unchanged.
+- All HP, retreat costs, rarities and stage fields agree with the manifest. All attack headings, including cost and printed damage modifiers, agree with the manifest. Rule text matches after stripping formatting and expanding symbols, except the three known equivalent prose-vs-symbol notation cases (Lapras, Dragonite and regular Kingler Rock); the manifest intentionally spells out the repeated or reduced Energy quantities. No substantive divergence found in these checks.
+- Shared Legend Call (three birds) and Subterranean Hole (Sandshrew/Sandslash) descriptions exactly match across their cards.
+- Seven duplicate-name groups match the expected print variants, and the six regular/Cosmic manifest effect pairs match. Cosmic embedded layers left untouched (not a new render or visual read-back of the overlay). Two independent one-copy restrictions remain. Display-only subtype tags and Delta symbol notation are accounted for in the canonical-name audit.
+- Formatting delimiters balanced in all native descriptions. Structural JSON comparison against resolved Revision 20 shows no non-description change, including artwork, IDs, stats, costs, damage values/modifiers, stage, or names.
+
+Presentation still to finish:
+- 56 Pokémon have both blank dexStats and blank flavorText. Preserve rather than invent these; they can be filled in the artwork stage. All 16 evolution names exist; corresponding thumbnails and final artwork are a separate visual check. See metadata-review.csv.
+- 13 native description fields have 350+ characters, including all three Eggs, Oak's Discovery, Kakuna, Magnemite and Magikarp. Character count is only a triage heuristic; actual typography and cropping must be tested in PokéCardMaker. See layout-review.csv.
+- Professor Oak's Evaluation needs an accessible scoring reference before release. No score formula changes in this pass.
+- Fluffruit references on Electabuzz and Weepinbell are intentional cross-expansion candidates documented previously; the card is not in SNAP99. Confirm they are wanted rather than remove them automatically.
+
+Outstanding design rulings carried forward (no implied user approval): see Rev17–20 reviews for full detail. Highest priority: Magnetic Evolution and failed searches, Magmar eligible targets, Slow Shuffle scope, Shielded Mew timing and discard chooser, two-Stadium maximum and replacements, Egg voluntary discard and hatching timing, Cubone Tree qualifying discard sources, Koffing simultaneous discard requirements, Fighting Magmar repeat-attack handling, and Oak's Evaluation scoring implementation. Additional checks: Extreme Heat early evolution, Searing Heat Energy filtering, Freeze Burn recovery timing, Electrode's trigger and Knock Out sequencing. No live engine, CPU, deck builder or PokéCardMaker test executed here. The static wording/consistency pass is complete; next step is resolving the open design rulings and consolidating the final package rather than repeatedly rephrasing settled cards.
+
+
+REVISION 22 — PROPOSED FINAL DESIGN RULINGS (NOT YET CONFIRMED)
+The user agreed to move onto resolving remaining questions. These are proposed explicit defaults, not a claim of approval of each material rule. Rev21 remains intact. Nine JSON descriptions staged; no intermediate ZIP. Latest changes do not affect stats, artwork, costs, names, numbering, or any Cosmic overlays.
+
+019 Magnetic Evolution: hand-first, otherwise optional deck search; confirm Magneton before discarding two other Magnemite and attachments. Failed/declined search leaves both Magnemite intact; shuffle on attempted deck search. No visible information about hidden deck contents used for legality. Promote normally if a sacrificed Magnemite occupied Active; no Prize or KO for discard. Only two OTHER Magnemite. Explicit change to ordering, not merely typography.
+035 Fight for Territory: restrict optional friendly targets to Benched Charmander/Magmar; normal opposing Active remains legal. A targeted Charmander with no Charmeleon found receives no damage, and normal Flamethrower discard still applies. Magmar direct KO resolves as written with normal KO/prize rules. Removing friendly-fire targeting of unrelated Pokémon is proposed and reversible.
+043 Slow Shuffle: manual playing from hand includes Basic to Bench, normal evolution, Energy attachment and all Trainer plays. Cards placed by resolving another effect do not spend a separate manual play. Manual activation of a card from hand (e.g. Zip Up) counts as a play; a discard cost is not play. Track plays throughout the turn, not only while Slowpoke is Active, and enforce while the power applies; when it stops applying, normal rules resume. If it begins applying after multiple manual plays, prohibit further plays, do not retroactively undo actions. Does not replace normal once-per-turn Energy/Supporter restrictions.
+056 Noxious Release: both discard requirements must be payable before either is paid; choose one or more eligible attached Darkness Energy cards and one hand card together. If unable to pay either, the attack has no effect; ordinary turn ending applies. Count physical cards, not units provided.
+077 Psychic Disruption: once per resolved opposing attack actually targeting Mew, even when damage is prevented or Mew is Knocked Out. Mew controller chooses one physical attached Energy card, after normal attack resolution before KO cleanup; if attacker already left play or has no Energy, no discard. No trigger for unrelated attack or an attack that fails to occur. If attack specifically targets multiple Mew, each eligible Power can trigger; no duplicates for a single Mew in one attack. Proposed chooser and KO clarification.
+079–081 Eggs: voluntary discard only during own pre-attack turn with at least one other Pokémon remaining. Discard all attachments with Egg; no hatch/KO/prize. A KO of the last Egg still loses by normal no-Pokémon rule. Direct bird entry is not a hatch. Fossil cards provide an analogue for pre-attack discard (https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/ex-series/ex2/90), but final-Pokémon guard is a proposed custom rule, not claimed official ruling.
+112 Oak's Discovery: only usable for its search effect when exactly one Stadium is in play and it is a Sign; maximum two. Two different canonical names required. Normal legal replacement discards both; no same-name Stadium replacement. Zapdos Electric Generator explicitly discards both when putting Pinsir Shadow into play. Sleeping Snorlax blocks playing Stadium cards FROM HAND only, not Discovery or Electric Generator. Confirm no third Stadium, effects active on both sides and no double use from print variants.
+103/118 Cubone Tree: proposed reading of existing broad wording: first qualifying attached Grass Energy card discard from turn-player's own Pokémon during that player's turn, including retreat, attack/effect payment and KO cleanup during that turn. Does not include discards from hand/deck or during Checkup. Choose one if simultaneous; once per turn total regardless of print. Count a physical Energy card currently supplying Grass (including eligible Special Energy), not just printed Basic Grass; evaluate while attached before it leaves. Replacement to hand counts toward paid cost, test legality and loops. No change to either printed version.
+102/117 Koffing Smoke: once per successfully performed qualifying attack by a Pokémon with Fire Energy attached at attack declaration; proposed status application to the opponent's Active at end of attack, before KO cleanup, not newly promoted replacement. If target is removed by effect and no longer in play, do not apply to an unrelated Pokémon. Both types of Stadium print remain unchanged. Exact trigger order with switching attacks and other effects remains a runtime fixture.
+091 Fighting Magmar: preserve one-copy Item, virtual positions and normal attack costs/end turn. Proposed repeat-attack exclusion means no second attack action from this effect, including effects that would grant another attack; don't suppress ordinary multi-hit/multi-target attacks, coin loops, damage bonuses or restrictions tied to the previous turn. Recycling on later turns remains allowed. No printed change pending verification of original intent.
+032 Extreme Heat: preserve ordinary evolution timing unless explicitly overridden (as on Magnetic Evolution or Grimer); this is proposed engine interpretation, not confirmed. 080 Searing Heat: preserve Energy currently providing Fire; discard all other attachments. 081 Freeze Burn: roll two heads for paralysis recovery after owner's turn, usual Burn check separately; verify duration and cure effects. These are proposed readings, not changes to card text.
+113 Oak’s Evaluation — original discussion recovered, not a newly invented scoring system. Both players need at least one Bench; tie removes neither. Size = remaining HP; Pose = 20 per printed Energy symbol across attacks; Same Pokémon = 30 per matching allied Bench Pokémon. Technique = independently demonstrate each attack on same literal board snapshot with current Energy, Bench, Ability/Power, Stadium, Tools, conditions, weakness/resistance; unmet conditions do not trigger. 1 point per actual opposing damage dealt; 10 per opposing damage counter placed; include actual one-Checkup Poison/Burn damage; newly inflicted Confusion +30, Paralysis +30, Sleep +20; successful direct KO +50, not an extra bonus for damage KO; friendly damage scores zero. Earlier design proposed favourable fixed coin flips, but unlimited flip-until-tails needs a finite deterministic policy; do not invent a cap without agreement. No real board, Energy or RNG mutation. Preserve rarity table exactly (Common 0, Uncommon 20, Rare 40, Double Rare 60, Ultra/Illustration 80, Special Illustration/Historic Chase 100, Secret 120, Promo 40). One-copy Supporter, not ACE SPEC per latest decision. Provide accessible in-app score reference and score breakdown; still need final choice/coin policy and actual test. Do not claim runtime support.
+Fluffruit cross-expansion references unchanged; intentional synergy remains to confirm. Structural validation only. All 120 cards resolved from Rev16 plus overrides; nine staged edits, no non-description changes, six paired Sign effects remain equal in manifest. No live imports, engine simulations, CPU tests or new ZIP. Layout check still needed for lengthened text.
+
+
+REVISION 23 — EVALUATION RECONCILIATION AND CARD-MAKING HANDOFF
+This section supersedes earlier contradictory Evaluation coin, affordability and UI notes and the obsolete ACE SPEC designation. Revision 22 proposals accepted as working design defaults following the user's continuation; not individual runtime certifications. No printed card changes in this revision.
+
+The existing LuckyDex repository (commit 8f08e40f279cacd462907de3bfab4aa57eec65c2) documents the original Evaluation implementation in source/docs/SNAP99_STAGE1.md, STAGE21–24.md, STAGE36.md and source/tests/snap99-stage22.test.cjs, snap99-stage24.test.cjs and snap99-stage26.test.cjs. Original user discussion rejected favourable fixed flips and a five-head cap. Existing engine design demonstrates each printed attack independently, once, from the same original board, with each side as the attacking owner. No fabricated attached Energy: bypass printed affordability only, while actual attached Energy, additional costs, conditions, turn restrictions, damage modifiers and protections remain. The existing implementation supports real seeded outcomes and flip-until-tails. The stage26 test documents at least eight heads followed by tails without mutation. Do not add a scoring cap; pathological nontermination should abort atomically, not award fabricated results. This is repository evidence, not a fresh test run. Existing first-legal choices remain provisional; optional purely allied Energy redistribution stops at legal Skip/Done per Stage36. Reuse existing committed result screen rather than reimplementing it. Ordinary preview must not reveal actual future outcomes, advance RNG, or permit rerolls; record the committed result for presentation. Confirm transaction RNG and actual coverage during integration.
+
+Score reference: Size = current remaining HP. Pose = 20 per printed Energy symbol across attacks, unmodified. Same Pokemon = 30 per matching allied Benched Pokemon. Technique = actual resolved opposing damage (including overkill), 10 per damage counter placed, attributable one Checkup Poison/Burn tick, Confusion 30, Paralysis 30, Sleep 20, direct KO 50 (not additional for ordinary lethal damage). Deduplicate status awards; no points for friendly damage or unrelated existing statuses. Special = Common 0, Uncommon 20, Rare 40, Double Rare 60, Ultra/Illustration 80, Special Illustration/Historic Chase 100, Secret 120, Promo 40. Unknown rarity needs explicit handling. Both sides must have an Active and a Bench. Tie leaves both; lower scorer's whole stack and attachments shuffled into owner's deck without KO/prize, followed by normal promotion. Evaluation is now an ordinary Rare Supporter with independent max one by name, not ACE SPEC. Fighting Magmar remains an ordinary Rare Item with its own separate one-copy limit. No Lost Zone rule. Existing Stage36 registration uses old ACE SPEC; migration still required.
+
+Other integration checks: retain stable engine IDs independent of new collector numbers; map by manifest JSON/previous number/art key, manually resolve any ambiguous legacy IDs. Use all 120 card records, not the old 103-print roster. Apply Mewtwo Constellation to in-play effective typing, including both sides and both Stadium prints; Ability suppression does not disable Stadium effect. Verify Cubone Tree discard eligibility, two-Sign replacement and all Rev22 proposals against actual resolver. Fluffruit cross-expansion reference retained. The original cumulative notebook contains historical decisions; latest dated notes and current manifest take precedence. This archive is ready for card-making/import review, not an APK or a claim of all cards being battle-ready. No live PokéCardMaker import, visual layout pass for all cards, or engine test was run. Placeholder art and missing flavour/dex metadata intentionally preserved; user completes artwork exports.
