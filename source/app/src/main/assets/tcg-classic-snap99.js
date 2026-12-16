@@ -208,10 +208,11 @@ const DESIGN=[
         "name": "Jump Out",
         "cost": "C",
         "damage": 0,
-        "text": "Choose 1 Energy card or Pokémon Tool attached to 1 of your opponent’s Pokémon and put it into your opponent’s hand.",
+        "text": "Choose 1 Energy card or Pokémon Tool attached to 1 of your opponent’s Pokémon and shuffle it into your opponent’s deck.",
         "damageText": null,
         "effect": {
-          "type": "snap99JumpOut"
+          "type": "snap99JumpOut",
+          "shuffle": true
         }
       },
       {
@@ -256,9 +257,9 @@ const DESIGN=[
     "attacks": [
       {
         "name": "Squawk",
-        "cost": "CC",
+        "cost": "C",
         "damage": 0,
-        "text": "Choose a random card from your opponent’s hand and put it on the bottom of their deck.",
+        "text": "Put a random card from your opponent’s hand on the bottom of their deck.",
         "damageText": null,
         "effect": {
           "type": "shuffleRandomHandCard",
@@ -268,7 +269,7 @@ const DESIGN=[
       },
       {
         "name": "Trample",
-        "cost": "CCC",
+        "cost": "CC",
         "damage": 20,
         "text": "This attack does 20 damage to each of your opponent’s Pokémon. (Don’t apply Weakness and Resistance for Benched Pokémon.)",
         "damageText": null,
@@ -3657,14 +3658,20 @@ const DESIGN=[
         "cost": "GLL",
         "damage": 60,
         "damageText": "60+",
-        "text": "Your opponent’s Active Pokémon is now Paralyzed. If you played a Poké Flute card this turn, this attack does 30 more damage.",
+        "text": "Flip a coin. If heads, your opponent’s Active Pokémon is now Paralyzed. If you played Poké Flute from your hand during this turn, this attack does 30 more damage.",
         "effect": {
           "type": "sequence",
           "effects": [
             {
-              "type": "status",
-              "target": "opponentActive",
-              "status": "paralysis"
+              "type": "coinFlip",
+              "heads": {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "paralysis"
+              },
+              "tails": {
+                "type": "noop"
+              }
             },
             {
               "type": "bonusDamage",
