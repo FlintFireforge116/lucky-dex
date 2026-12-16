@@ -28545,16 +28545,22 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99Generator':{
         const ss=own(ctx),ids=['SNAP99-sign-2','SNAP99-cosmic-2'];
-        if(ctx.resolvingChoice&&ctx.action?.choiceSkip)break;
+        // Once a Stadium has been found, finish the search even if recovery
+        // is declined, becomes unavailable, or is prevented by an effect.
         if(ctx.resolvingChoice&&effect.stage==='energy'){
-          const n=Math.min(2,Math.max(0,Number(ctx.action.choiceOption)||0)),p=ctx.attacker;if(!p||p.gymEnergyLock||primevalLocked(ctx,p))break;
-          const count=neoTakeDiscard(ctx,ss,'Lightning',n);if(count){p.energy.Lightning=Number(p.energy.Lightning||0)+count;ctx.onEnergyAttached?.(p,'Lightning',count);}break;
+          const p=ctx.attacker,n=ctx.action?.choiceSkip?0:Math.min(2,Math.max(0,Math.floor(Number(ctx.action?.choiceOption)||0)));
+          const count=p&&pokemonOn(ss).includes(p)&&effectEnergyRecipientOpen(ctx,p)&&!protectedFromEffects(p,ctx)?neoTakeDiscard(ctx,ss,'Lightning',n):0;
+          if(count)p.energy.Lightning=Number(p.energy.Lightning||0)+count;
+          ctx.shuffle?.(ctx.state,ss.deck);
+          if(count)ctx.onEnergyAttached?.(p,'Lightning',count);break;
         }
+        if(ctx.resolvingChoice&&ctx.action?.choiceSkip)break;
         if(ctx.resolvingChoice){const i=Number(ctx.action.choiceDeckIndex),ref=ss.deck[i];if(!ref||!ids.includes(ref.cardId))break;
           snap99DiscardSecond(ctx.state,ctx.side);applyEffect({type:'discardStadium'},ctx);if(ctx.state.stadium)break;
-          ss.deck.splice(i,1);ctx.state.stadium={...ref,ownerSide:ctx.side};ctx.shuffle?.(ctx.state,ss.deck);log({type:'stadium',cardId:ref.cardId,reason:'Electric Generator'});
-          const available=Math.min(2,Number(ss.energyDiscard?.Lightning||0)+ss.discard.filter(r=>ctx.cardById(r.cardId)?.basicEnergy&&ctx.cardById(r.cardId)?.subtype==='Lightning').length);
-          if(available&&!ctx.attacker.gymEnergyLock&&!primevalLocked(ctx,ctx.attacker))ctx.requestChoice?.({kind:'option',side:'self',options:Array.from({length:available+1},(_,i)=>'Attach '+i+' Lightning Energy'),effect:{...effect,stage:'energy'}});break;
+          ss.deck.splice(i,1);ctx.state.stadium={...ref,ownerSide:ctx.side};log({type:'stadium',cardId:ref.cardId,reason:'Electric Generator'});
+          const available=Math.min(2,neoDiscardAvailable(ctx,ss,'Lightning'));
+          if(available&&ctx.attacker&&effectEnergyRecipientOpen(ctx,ctx.attacker)&&!protectedFromEffects(ctx.attacker,ctx)&&ctx.requestChoice){ctx.requestChoice({kind:'option',side:'self',options:Array.from({length:available+1},(_,i)=>'Attach '+i+' Lightning Energy'),effect:{...effect,stage:'energy'}});}
+          else ctx.shuffle?.(ctx.state,ss.deck);break;
         }
         if(ss.deck.some(r=>ids.includes(r.cardId)))ctx.requestChoice?.({kind:'deckCard',side:'self',filter:{id:ids},optional:true,effect});else ctx.shuffle?.(ctx.state,ss.deck);break;
       }
