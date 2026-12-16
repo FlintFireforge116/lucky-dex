@@ -28533,8 +28533,8 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99WhirlpoolDive':{
         const p=ctx.attacker,ss=own(ctx),cs=grandTreeCandidates(ctx,p,false,false,'hand').filter(r=>ctx.cardById(r.cardId)?.name==='Starmie');if(!snap99NamedStadium(ctx,'SNAP99-whirlpool')||!cs.length)break;
-        if(ctx.resolvingChoice){const ref=ss.hand[Number(ctx.action.choiceHandIndex)];if(!cs.includes(ref)||!snap99EvolveChosen(ctx,p,ref,'hand'))break;applyEffect({type:'attachEnergyFromDiscard',target:'self',energyType:'Water',amount:1},ctx);break;}
-        ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids:cs.map(r=>r.uid),effect});break;
+        if(ctx.resolvingChoice){const i=ctx.action?.choiceHandIndex,ref=Number.isInteger(i)?ss.hand[i]:null;if(ctx.action?.choiceSkip||!ref||!cs.includes(ref)||effect.allowedUids&&!effect.allowedUids.includes(ref.uid)||!snap99EvolveChosen(ctx,p,ref,'hand'))break;applyEffect({type:'attachEnergyFromDiscard',target:'self',energyType:'Water',amount:1},ctx);break;}
+        const allowedUids=cs.map(r=>r.uid);ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids,optional:true,effect:{...effect,allowedUids}});break;
       }
       case 'snap99Upstream':{
         const p=ctx.attacker,ss=own(ctx);if(!snap99NamedStadium(ctx,'SNAP99-waterfall'))break;
@@ -28564,8 +28564,8 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
       }
       case 'snap99GracefulLeap':{
         const ss=own(ctx);
-        if(ctx.resolvingChoice){const index=Number(ctx.action.choiceHandIndex),ref=ss.hand[index];if(!ref)break;applyEffect({type:'discardChosenHand',side:'self',amount:1},ctx);applyEffect({type:'draw',amount:2},ctx);break;}
-        if(ss.hand.length)ctx.requestChoice?.({kind:'handCard',side:'self',effect});break;
+        if(ctx.resolvingChoice){const index=ctx.action?.choiceHandIndex,ref=Number.isInteger(index)?ss.hand[index]:null;if(ctx.action?.choiceSkip||!ref||effect.allowedUids&&!effect.allowedUids.includes(ref.uid))break;applyEffect({type:'discardChosenHand',side:'self',amount:1},ctx);if(!ss.hand.some(r=>r.uid===ref.uid))applyEffect({type:'draw',amount:2},ctx);break;}
+        if(ss.hand.length){const allowedUids=ss.hand.map(r=>r.uid);ctx.requestChoice?.({kind:'handCard',side:'self',allowedUids,effect:{...effect,allowedUids}});}break;
       }
       case 'snap99Dash':break; // Successful play recorded by the shared Trainer history.
       case 'snap99LightningFast':{

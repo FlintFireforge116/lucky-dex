@@ -105,6 +105,9 @@ jobs:
       - name: Verify Pokémon Island Valley rock attacks
         run: node --test source/tests/v08214kk-snap99-valley-rock.test.cjs
 
+      - name: Verify Pokémon Island Valley Whirlpool and recovery
+        run: node --test source/tests/v08214kl-snap99-valley-whirlpool.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
