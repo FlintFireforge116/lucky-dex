@@ -1,0 +1,3 @@
+# 1214jx — Volcano attacks and Energy
+
+Requires 1214jw. Synchronised Dance now offers projected Basic Energy types and physical Special Energy, excludes protected targets, and only counts completed physical discards. Koffing Smoke uses live typed Basic Energy, including conversion effects, rather than the raw stored Fire count. Adds 18 tests for both sides, including printed Lava Burst and Moltres attack behaviour. No changes to card art, IDs, or save schema. Moltres final printed attack order remains deferred to catalogue migration. Full tests run in the installer; local full repository was unavailable when packaging.

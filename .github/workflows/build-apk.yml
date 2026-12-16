@@ -63,6 +63,9 @@ jobs:
       - name: Verify Pokémon Island Volcano evolution and territory
         run: node --test source/tests/v08214jw-snap99-volcano-evolution.test.cjs
 
+      - name: Verify Pokémon Island Volcano attacks and Energy
+        run: node --test source/tests/v08214jx-snap99-volcano-attacks.test.cjs
+
       - name: Select validation mode
         id: validation
         env:

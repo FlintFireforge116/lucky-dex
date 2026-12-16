@@ -28689,15 +28689,19 @@ if(ctx.isAttack&&activeStadium(ctx.state,other(ctx).active,ctx.cardById)?.cardId
         const foe=other(ctx),remaining=Number(effect.remaining||0);
         if(remaining<=0)break;
         // Select a physical opposing Energy, allowing the same Pokémon to be selected repeatedly.
-        const options=()=>pokemonOn(foe).filter(p=>!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById)).flatMap(p=>{
+        const options=()=>pokemonOn(foe).filter(p=>!protectedFromEffects(p,ctx)&&!attackEffectsPrevented(ctx.state,ctx.foeSide,p,ctx.attacker,ctx.cardById)&&!neoKeepBlocks(ctx,p)&&!brazenTail(ctx)&&!(p.temporaryTrainers||[]).some(r=>ctx.cardById(r.cardId)?.id==='gym2-101')&&!(ctx.cardById(p.cardId)?.stage==='Basic'&&pokemonOn(foe).some(q=>q.cardId==='xy10-49'&&!abilitiesSuppressed(ctx.state,ctx.foeSide,q,ctx.cardById)))).flatMap(p=>{
           const label=ctx.cardById(p.cardId)?.name+' ('+(p===foe.active?'Active':'Bench '+(Number(p.benchSlot)+1))+')';
-          return [...Object.entries(p.energy||{}).filter(([,n])=>Number(n)>0).map(([energyType])=>({uid:p.uid,energyType,label:label+' — '+energyType})),...(p.specialEnergy||[]).map(r=>({uid:p.uid,specialUid:r.uid,label:label+' — '+(ctx.cardById(r.cardId)?.name||'Special Energy')}))];
+          const types=[...new Set(neoBasicUnits(ctx.state,p,ctx.cardById).map(u=>u.type))];
+          return [...types.map(energyType=>({uid:p.uid,energyType,label:label+' — '+energyType})),...(p.specialEnergy||[]).map(r=>({uid:p.uid,specialUid:r.uid,label:label+' — '+(ctx.cardById(r.cardId)?.name||'Special Energy')}))];
         });
         let left=remaining;
         if(ctx.resolvingChoice){const o=effect.options?.[Number(ctx.action?.choiceOption)],p=pokemonOn(foe).find(x=>x.uid===o?.uid);if(p&&options().some(x=>x.uid===o.uid&&x.energyType===o.energyType&&x.specialUid===o.specialUid)){
           const action={target:p===foe.active?'opponentActive':'opponentBench',benchIndex:p.benchSlot,...(o.specialUid?{effectSpecialEnergyUid:o.specialUid}:{effectEnergyType:o.energyType})};
+          const count=()=>totalEnergy(p.energy)+(p.specialEnergy||[]).length,before=count();
           applyEffect({type:'discardEnergyCard',target:'opponentPokemon',amount:1},{...ctx,action,resolvingChoice:false});
-        }left--;}
+          if(count()>=before)break; // no progress: never count a blocked discard or loop forever
+          left--;
+        }}
         const available=options();if(left>0&&available.length)ctx.requestChoice?.({kind:'option',side:'self',options:available.map(o=>o.label),effect:{type:'snap99DanceDiscard',remaining:left,options:available},prompt:'Synchronised Dance — discard opposing Energy ('+left+' remaining)'});
         break;
       }
@@ -33116,7 +33120,7 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
        ctx.cardById(ctx.attacker?.cardId)?.types?.includes('Lightning')&&
        pokemonOn(own(ctx)).some(p=>p.cardId==='xy9-49'&&!abilitiesSuppressed(ctx.state,ctx.side,p,ctx.cardById)))
       damageRules.ignoreEffects=true;
-    if(!attackDoesNothing&&snap99HasSign(ctx.state,3,ctx.attacker,ctx.cardById)&&(Number(ctx.attacker?.energy?.Fire||0)>0||(ctx.attacker?.specialEnergy||[]).some(r=>attachedSpecialProvidesType(r,'Fire',ctx.attacker,ctx.cardById,ctx.state))))pending.push({type:'snap99Smoke'});
+    if(!attackDoesNothing&&snap99HasSign(ctx.state,3,ctx.attacker,ctx.cardById)&&(liveTypedBasicUnits(ctx.state,ctx.attacker,ctx.cardById,'Fire').length>0||(ctx.attacker?.specialEnergy||[]).some(r=>attachedSpecialProvidesType(r,'Fire',ctx.attacker,ctx.cardById,ctx.state))))pending.push({type:'snap99Smoke'});
     return {damage:Math.max(0,damage),pendingEffects:pending.map(e=>e.sm9CounterPlacement||!printedCounterPlacement(attack.text)?e:{...e,sm9CounterPlacement:true}),damageTarget,damageRules,...(copyResolution?{copyResolution}:{})};
   }
   function targetChoices(selector,ctx){
