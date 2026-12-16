@@ -39,6 +39,9 @@ jobs:
       - name: Verify final Pokémon Island print registry and artwork
         run: node --test source/tests/v08214jo-snap99-final-prints.test.cjs
 
+      - name: Verify final Pokémon Island Pokémon metadata
+        run: node --test source/tests/v08214jp-snap99-final-pokemon.test.cjs
+
       - name: Select validation mode
         id: validation
         env:
