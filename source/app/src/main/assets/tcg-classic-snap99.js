@@ -336,7 +336,7 @@ const DESIGN=[
     "abilities": [
       {
         "name": "Playful Partnership",
-        "text": "If you have any Eevee on your Bench, this Pokémon takes 20 less damage from attacks from your opponent’s Active Pokémon (after applying Weakness and Resistance), and its Rollout attack does 10 more damage for each heads.",
+        "text": "If you have Eevee on your Bench, this Pokémon takes 20 less damage from attacks used by your opponent’s Pokémon (after applying Weakness and Resistance), and this Pokémon’s Rollout attack does 10 more damage for each heads flipped for that attack. The effect of Playful Partnership doesn’t stack.",
         "type": "passive",
         "effect": {
           "type": "modifier",
