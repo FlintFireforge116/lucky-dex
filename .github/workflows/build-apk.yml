@@ -133,7 +133,7 @@ jobs:
         run: node --test source/tests/v08214kt-snap99-oaks-getaway.test.cjs
 
       - name: Verify Pokémon Island final artwork and catalogue
-        run: node --test source/tests/v08214le-snap99-discovery-builder.test.cjs source/tests/v08214ld-snap99-mew-rotation.test.cjs source/tests/snap99-stage13.test.cjs source/tests/v08214lb-snap99-phone-feedback.test.cjs source/tests/v08214la-snap99-release.test.cjs source/tests/v08214kz-snap99-booster.test.cjs source/tests/v08214ky-snap99-collection.test.cjs source/tests/v08214kx-snap99-final-art.test.cjs source/tests/v08214kw-snap99-final-catalogue.test.cjs source/tests/v08214jo-snap99-final-prints.test.cjs
+        run: node --test source/tests/v08214lf-snap99-snorlax-builder.test.cjs source/tests/v08214le-snap99-discovery-builder.test.cjs source/tests/v08214ld-snap99-mew-rotation.test.cjs source/tests/snap99-stage13.test.cjs source/tests/v08214lb-snap99-phone-feedback.test.cjs source/tests/v08214la-snap99-release.test.cjs source/tests/v08214kz-snap99-booster.test.cjs source/tests/v08214ky-snap99-collection.test.cjs source/tests/v08214kx-snap99-final-art.test.cjs source/tests/v08214kw-snap99-final-catalogue.test.cjs source/tests/v08214jo-snap99-final-prints.test.cjs
 
       - name: Select validation mode
         id: validation

@@ -1262,7 +1262,7 @@ function buildUnionDeck(rows,options,focus){
  for(const c of parts){counts.set(c.id,1);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+1);}
  function room(c){return Math.max(0,Math.min(30-cards.length,(owned.get(c.id)||0)-(counts.get(c.id)||0),(c.prismStar||c.setId==='SNAP99'&&c.maxDeckCopies===1?1:4)-(names.get(classicCardName(c.name))||0),c.aceSpec?(cards.some(id=>classic.cardById(id)?.aceSpec)?0:1):30,c.radiant?(cards.some(id=>classic.cardById(id)?.radiant)?0:1):30,c.pokemonStar?(cards.some(id=>classic.cardById(id)?.pokemonStar)?0:1):30));}
  function add(c,n){n=Math.min(n,room(c));for(let i=0;i<n;i++)cards.push(c.id);counts.set(c.id,(counts.get(c.id)||0)+n);names.set(classicCardName(c.name),(names.get(classicCardName(c.name))||0)+n);return n;}
- const backupPool=pool.filter(c=>earlyBackupAttack(c,energy)&&!c.radiant&&!c.pokemonStar&&!c.prismStar&&!c.tagTeam&&!specialRequiredForUnion(c)&&[...attackTypes(c)].every(t=>energy.includes(t))&&(!requested.length||c.types.some(t=>requested.includes(t))));
+ const backupPool=pool.filter(c=>c.id!==DEEP_SLEEP_SNORLAX&&earlyBackupAttack(c,energy)&&!c.radiant&&!c.pokemonStar&&!c.prismStar&&!c.tagTeam&&!specialRequiredForUnion(c)&&[...attackTypes(c)].every(t=>energy.includes(t))&&(!requested.length||c.types.some(t=>requested.includes(t))));
  function specialRequiredForUnion(c){return synergy.metadata(c).specialEnergyPayoffs.length>0;}
  const rank=(list,score)=>list.map(c=>({c,s:score(c)+(style==='random'?rand()*25:0)})).sort((a,b)=>b.s-a.s||a.c.id.localeCompare(b.c.id)).map(x=>x.c);
  const backups=rank(backupPool,c=>Number(c.hp||0)*.18+Math.max(...c.attacks.map(a=>Number(a.damage||0)/Math.max(1,String(a.cost||'').length)))+Number(c.types.some(t=>focus.types.includes(t)))*25-Number(classic.prizeValue(c)>1)*18);
@@ -1312,6 +1312,23 @@ function buildUnionDeck(rows,options,focus){
  const result={ok:true,cards,energyTypes:energy,errors:[],warnings,plan,style,archetypeKey:archetypeKey(parts[0]),focusCardId:focus.id,strategy:`${style==='random'?'Random':'Competitive'} · ${focus.name} assembly · ${4+basics} Pokémon / ${26-basics} Trainers & Special Energy`};
  result.selectionReport=selectionReport(result,options);return result;
 }
+// SNAP99 Deep Sleep applies at the start of every own turn. A generic
+// healing, switch, or between-turn Berry is not a reliable wake-up route.
+const DEEP_SLEEP_SNORLAX='SNAP99-143';
+function sleepRecoveryRank(card){
+ if(card?.kind!=='trainer'||!['Item','Supporter'].includes(card.trainerType)||!card.battleEnabled||card.deckEligible===false)return 0;
+ const direct=e=>{
+   if(!e||e.condition||e.filter||e.optional)return false;
+   if(e.type==='sequence')return (e.effects||[]).some(direct);
+   if(['removeStatus','removeStatuses'].includes(e.type)&&['self','selfActive','selfAll'].includes(e.target||'self'))return e.type==='removeStatus'||e.statuses?.includes('sleep');
+   return ['sm115CenterLady','sm8MixedHerbs','ex9:trainer:76','ex14:77:trainer'].includes(e.rule);
+ };
+ if(!direct(card.effect))return 0;
+ return card.id==='SNAP99-flute'?100:card.trainerType==='Item'?70:50;
+}
+const hasSleepRecovery=ids=>ids.some(id=>sleepRecoveryRank(classic.cardById(id))>0);
+const missingSleepRecovery=ids=>ids.includes(DEEP_SLEEP_SNORLAX)&&!hasSleepRecovery(ids);
+const sleepFailure=()=>fail('SNAP99 Snorlax needs an owned, legal sleep recovery card (Poké Flute, Full Heal or another immediate cure) in the generated deck.');
 function buildDeck(rows,options={}){
  if(options.ruleset!==undefined){
    const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
@@ -1370,6 +1387,9 @@ function buildDeck(rows,options={}){
      const gated=mons.filter(latePrizeGate);
      if(gated.length&&!mons.some(c=>earlyBackupAttack(c,result.energyTypes||[])))result=fail(`Missing compatible early attacker for ${[...new Set(gated.map(c=>c.name))].join(', ')}; its attack is gated by opposing Prizes.`);
    }
+   if(result?.ok&&missingSleepRecovery(result.cards))result=sleepFailure();
+   if(result?.ok&&options.cards?.includes(DEEP_SLEEP_SNORLAX)&&options.cards.some(id=>result.cards.filter(x=>x===id).length<options.cards.filter(x=>x===id).length))result=fail('Cannot retain the existing draft and reserve sleep recovery for SNAP99 Snorlax. Free a slot or select a compatible recovery card.');
+   if(result?.ok&&options.focusCardId===DEEP_SLEEP_SNORLAX&&!result.cards.includes(DEEP_SLEEP_SNORLAX))result=sleepFailure();
    if(result?.ok&&options._rulesetEnergyTypes&&(!result.energyTypes?.length||result.energyTypes.some(t=>!options._rulesetEnergyTypes.includes(t))))result=fail('Generated Energy Zone conflicts with the requested ruleset.');
    if(result?.ok&&explicit.length){
      const mons=result.cards.map(classic.cardById).filter(c=>c?.kind==='pokemon');
@@ -1464,6 +1484,8 @@ function buildDeckInternal(rows,options={},attempt={}){
  // V-create requires five actual Benched Pokemon. LuckyDex Classic's default
  // three-slot Bench cannot satisfy it; only a saved deck with a five-slot
  // Bench stadium can deliberately use this print. Never auto-pick a dead core.
+ const sleepRecoveryPool=pool.filter(c=>sleepRecoveryRank(c)>0).sort((a,b)=>sleepRecoveryRank(b)-sleepRecoveryRank(a)||a.id.localeCompare(b.id));
+ if((options.focusCardId===DEEP_SLEEP_SNORLAX||existing.includes(DEEP_SLEEP_SNORLAX))&&!sleepRecoveryPool.length)return sleepFailure();
  const hasFiveBenchRoute=scope.includes('SNAPFLORIO')&&existing.includes('SNAPFLORIO-108');
  // Evolution end-points are era-aware: a later-era species such as
  // Annihilape must not retroactively invalidate 2009 Primeape decks. An
@@ -1528,6 +1550,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Competitive considers complete evolution families; Random draws a printed
  // Pokémon from the *entire* owned, battle-ready roster (not the top 14).
  const isEligible=c=>{
+  if(c.id===DEEP_SLEEP_SNORLAX&&!sleepRecoveryPool.length)return false;
   if(c.id==='bw3-15'&&!hasFiveBenchRoute)return false;
   const line=familyLine(c,evolutionPool),required=familyEssentialTypes(line),special=specialCosts(line);
   if((strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)&&!directTheme(c))return false;
@@ -2173,6 +2196,27 @@ function buildDeckInternal(rows,options={},attempt={}){
    return true;
  }
  function add(card,n=1,fromEvolutionLine=false){
+   if(card?.id!==DEEP_SLEEP_SNORLAX||hasSleepRecovery(cards))return addRaw(card,n,fromEvolutionLine);
+   if(cards.length>28||!sleepRecoveryPool.length)return 0;
+   const before=cards.length;
+   const undo=()=>{while(cards.length>before){const id=cards.pop(),c=classic.cardById(id),name=classicCardName(c.name);counts.set(id,counts.get(id)-1);nameCounts.set(name,nameCounts.get(name)-1);}draftCacheSize=-1;supportCoreKey='';};
+   // Leave space for the cure and respect joint ruleset composition. Never
+   // retain a dead Snorlax or a stranded recovery card after a failed add.
+   for(const cure of sleepRecoveryPool){
+     if(!room(cure)||!fitsComposition([card,cure]))continue;
+     const added=addRaw(card,Math.min(n,29-cards.length),fromEvolutionLine);
+     if(!added){undo();return 0;}
+     if(addRaw(cure,1,true)){
+       // Prefer a second copy for repeated turns if legal and space permits;
+       // retained drafts keep their requested slots rather than being padded.
+       if(!existing.length&&cards.length<29)addRaw(cure,1,true);
+       return added;
+     }
+     undo();
+   }
+   return 0;
+ }
+ function addRaw(card,n=1,fromEvolutionLine=false){
    if(card?.specialEnergy&&!existing.includes(card.id)&&!synergy.specialEnergyRecipientMet(card,selectedPokemon()))return 0;
    if(strictCopy&&copyDonorIds.has(card?.id)&&synergy.copyRoutes(copyAnchor).some(r=>r.source==='discard')&&(counts.get(card.id)||0)>=1)return 0;
    if(card?.kind==='pokemon'&&!dependencyTransaction&&!mainLine.some(p=>p.id===card.id)&&!existing.includes(card.id)&& (missingNamed(card).length||(specialRequired(card)&&!hasSpecialFor(card))))return 0;
@@ -2209,7 +2253,9 @@ function buildDeckInternal(rows,options={},attempt={}){
    }
  }
  // Preserve legal existing cards first for Fill / repair, but never exceed ownership/copy limits.
- for(const id of existing){const c=classic.cardById(id);if(c&&allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&!babyEvolutionTargets(c).length&&!isEvolutionFossil(c)&&!isFossilSupport(c))add(c,1);}
+ const retainedOrder=existing.includes(DEEP_SLEEP_SNORLAX)?[...existing.filter(id=>sleepRecoveryRank(classic.cardById(id))),...existing.filter(id=>!sleepRecoveryRank(classic.cardById(id)))]:existing;
+ for(const id of retainedOrder){const c=classic.cardById(id);if(c&&allowedInSetPool(c,scope)&&c.battleEnabled&&c.deckEligible!==false&&!babyEvolutionTargets(c).length&&!isEvolutionFossil(c)&&!isFossilSupport(c))add(c,1);}
+ if(existing.includes(DEEP_SLEEP_SNORLAX)&&cards.filter(id=>id===DEEP_SLEEP_SNORLAX).length<existing.filter(id=>id===DEEP_SLEEP_SNORLAX).length)return sleepFailure();
  // Existing draft cards are preserved where coherent. For a manually
  // saved Baby-first list, insert the playable partner before the Baby; never
  // silently preserve an orphaned Baby in a generated/fill result.
@@ -2229,6 +2275,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    if(isFossilSupport(c)&&anyFossilEvolutionInDeck(cards))add(c,1);
  }
  const mainCopies=(explicit.length>=4?2:mainLine.length>=2?3:4)-(compactTrainerCore?1:0);if(!addLine(mainLine,mainCopies)&&(strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy))return fail(`Cannot assemble the full ${main.name} core under the selected constraints.`);
+ if(mainLine.some(c=>c.id===DEEP_SLEEP_SNORLAX)&&!cards.includes(DEEP_SLEEP_SNORLAX))return sleepFailure();
  // Explicit editor selections are required coverage, not an OR filter.
  // Reserve a complete playable line for each missing printed type before filler.
  if(explicit.length>1){
@@ -3561,6 +3608,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    const unrelated=mons.filter(c=>!defensiveTheme(c)&&!parents.has(classicCardName(c.name)+'@'+c.stage));
    if(unrelated.length)return fail(`Cannot complete coherent defensive deck: ${[...new Set(unrelated.map(c=>c.name))].join(', ')}.`);
  }
+ if(missingSleepRecovery(cards))return sleepFailure();
  const legal=decks.validateDraft(cards,rows,{requireFull:true});if(!legal.ok)return {ok:false,cards,energyTypes:selectedTypes,errors:legal.errors,warnings:[],strategy:''};
  // If the normal core consumed too much room, rebuild it once with fewer
  // repeat Pokémon/partner copies. Re-run ALL dependency and eligibility
@@ -3698,5 +3746,5 @@ function buildDeckInternal(rows,options={},attempt={}){
  return {ok:true,cards,energyTypes:finalEnergy,errors:[],warnings:notes,plan,style,archetypeKey:archetypeKey(featured||main),focusCardId:fossilFocus?.id||focus?.id||featured?.id||main.id,strategy:`${style==='random'?'Random featured':'Competitive'} · ${theme!=='any'?CLASSIC_THEMES.find(t=>t.id===theme).label+' · ':''}${rarityFocus!=='any'?RARITY_FOCUS.find(r=>r.id===rarityFocus).label+' · ':''}${basicOnly?'Basic-only · ':''}${label} · ${featured?featured.name+' featured · ':''}${archetypeName(main,evolutionPool)} core · ${pokemonCount()} Pokémon / ${30-pokemonCount()} Trainers & Special Energy`};
 }
 function buildDeckAsync(rows,options,control={}){return new Promise(resolve=>{setTimeout(()=>{if(control.isCancelled?.())return resolve(null);resolve(buildDeck(rows,options));},0);});}
-return {buildDeck,validPullPartial,competitiveZoneTurns,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
+return {buildDeck,sleepRecoveryRank,validPullPartial,competitiveZoneTurns,competitiveOpeningProfile,competitiveBackupQuality,competitiveRecoveryUtility,competitiveResilienceProfile,competitiveTrainerUtility,competitiveTrainerCoverage,competitiveTrainerCoverageScore,competitiveTrainerPlan,evolutionAccessProfile,competitiveEnergyAssistance,competitiveAttackRoutes,competitiveCoreShortlist,pureZoneSupplyAmount,surplusSupplyPenalty,handEngineSupplySlots,archetypeKey,selectionReport,featuredStrategyProfile,featuredEvolutionSearchBonus,distinctRandomBand,randomFeaturedChoice,featuredVariantKey,competitivePlanProfile,competitivePartnerProfile,openingBoardProfile,openingParentScore,trainerSetupRoutes,trainerSetupProfile,deckSetupProfile,rescueBW10Deck,rescueBW11Deck,rescueXY1Deck,rescueXY2Deck,buildDeckAsync,THEMES:CLASSIC_THEMES,familyLine,familyRoot,attackTypes,conditionalAttackTypes,allowedInSetPool,ARCHETYPE_TYPES,SET_IDS,RARITY_FOCUS,rarityTier,matchesRarity};
 });
