@@ -674,7 +674,7 @@ function canConsumePackEntitlement(e=preparedPack?.entitlement||{}){
 }
 function consumePackEntitlement(){const e=preparedPack?.entitlement||{};if(!canConsumePackEntitlement(e))return false;const special=window.LuckyDexSpecialPackTickets,kind=special?.kindFor(e.mode);if(kind)return special.spend(state.profile,kind);if(e.mode==='sealed')return consumeSealedPackV0260(e.setId,false);if(e.mode==='daily')state.profile.lastDailyPack=todayKey();else if(e.mode==='ticket')state.profile.tickets=Math.max(0,state.profile.tickets-1);else if(e.mode==='coins')state.profile.coins=Math.max(0,state.profile.coins-e.cost);return true;}
 function existingPhysicalCardForLibraryPullV165(card,set){
-  if(card?._fixedProduct)return null;
+  if(card?._fixedProduct||card?._librarySetKey==='SNAP99')return null;
   if(!card?._libraryNative||card?._librarySetKey==='MFB')return null;
   const wantedSet=normalizeSetNameV5(card?.set?.name||set?.name||''),wantedName=normalizeSetNameV5(card?.name||'');
   const wantedNumbers=new Set(physicalCollectorNumbersV163(card));
@@ -718,6 +718,7 @@ function commitPreparedPack(){
     c._ownedStorageIdV1214hz=storageId; // transient pull identity, never persisted on the owned row
     const old=existing||{id:storageId,name:c.name,image:c.image,localId:c.localId,setId:c.set?.id||set.id,setName:c.set?.name||set.name,setTotal:c.set?.cardCount?.total||set.cardCount?.total||0,source,rarity:c.rarity||'Unknown',count:0,firstPulled:Date.now()};
     old.count++;old.image=c.image||old.image;old.localId=c.localId||old.localId;old.rarity=c.rarity||old.rarity;
+    if(c._librarySetKey==='SNAP99'){old.name=c.name;old.number=c.number;old.imageLarge=c.image;}
     old.setId=c.set?.id||old.setId||set.id;old.setName=c.set?.name||old.setName||set.name;old.setTotal=c.set?.cardCount?.total||old.setTotal||set.cardCount?.total||0;old.source=source||old.source;
     if(c._tcgpFallbacks?.length)old._tcgpFallbacks=[...c._tcgpFallbacks];if(c._limitlessSetCode)old._limitlessSetCode=c._limitlessSetCode;if(c._pocketImageFile)old._pocketImageFile=c._pocketImageFile;if(c._pocketNative)old._pocketNative=true;
     if(c._libraryNative)old._libraryNative=true;if(c._librarySetKey)old._librarySetKey=c._librarySetKey;if(c._libraryCanonicalId)old._libraryCanonicalId=c._libraryCanonicalId;if(c._artSource)old._artSource=c._artSource;if(c._artIdentityVerified)old._artIdentityVerified=true;
@@ -1382,6 +1383,7 @@ window.cardImageFallback=cardImageFallback;
 
 async function getCardDetail(brief,signal=null){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
+  if(brief?._librarySetKey==='SNAP99')return {...brief};
   if(cardDetailCache.has(brief.id))return cardDetailCache.get(brief.id);
   if(brief?._libraryNative||brief?._pocketNative){const card={...brief};cardDetailCache.set(brief.id,card);return card;}
   let card;
@@ -1398,6 +1400,7 @@ async function resolveCardArtwork(card,set=null,source=card?.source||'tcg',signa
   const perf=window.LuckyDexPerformance,measurement=perf?.begin('artwork:resolve');try{
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   if(!card)return '';
+  const snap=window.LuckyDexSnap99Collection?.cardById(card.id);if(source!=='tcgp'&&snap){card.image=snap.image;return snap.image;}
   // Prefer the exact-number Delta Reign image in APK assets over any stale remote URL.
   if(source!=='tcgp'&&window.LuckyDexDeltaReignArtV069154?.cardRow?.(card,set)){
     const local=await window.LuckyDexCardArt?.resolveLocal?.(card,set);
@@ -1602,6 +1605,13 @@ function canUseDescriptorCardV0343(card,descriptor,chosen,foil){
 async function pickCardForDescriptorV0343(briefs,descriptor,chosen=[],signal=null,set=null,source='tcg'){
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   if(!Array.isArray(briefs)||!briefs.length)throw new Error(`No eligible cards for ${descriptor?.id||'slot'}`);
+  if(source==='tcg'&&set?._snap99Set){
+    const policy=window.LuckyDexPackPolicy, classify=window.LuckyDexCardRarity.classify;
+    const targets=policy.targetClassesFor(set,descriptor,source,Math.random);
+    const pool=briefs.filter(c=>policy.cardMatchesDescriptor(c,descriptor,set,source,classify)&&targets.includes(classify(c,set).rarityClass)&&canUseDescriptorCardV0343(c,descriptor,chosen,''));
+    if(!pool.length)throw Error('Missing SNAP99 rarity pool: '+descriptor.id);
+    return {...pool[Math.floor(Math.random()*pool.length)],_foil:''};
+  }
   const target=window.LuckyDexPackPolicy?.targetClassesFor?.(set,descriptor,source,Math.random)||descriptor?.allowedClasses||[];
   const targetPlan=source==='tcg'&&window.LuckyDexPackPolicy?.refinePhysicalTargetPlan?window.LuckyDexPackPolicy.refinePhysicalTargetPlan(set,descriptor,briefs,target,window.LuckyDexCardRarity?.classify,Math.random):{targets:target,secretMode:'any'};
   const allowed=new Set(descriptor?.rarePackAllowedClasses||descriptor?.allowedClasses||[]),targets=new Set(targetPlan?.targets||target||[]);
@@ -1691,6 +1701,7 @@ function updatePackFormatV5(){
   if(t)t.textContent=physical?(fixedHalfDeck?'30-card Half Deck':`${physicalSize}-card booster`):pocketSize===4?'4-card Deluxe Pocket pack':'5-card Pocket pack';
   if(c)c.textContent=physical?(fixedHalfDeck?`Fixed preconstructed deck · ${fmt(profile?.price||600)} Lucky Coins`:`${physicalSize} collectible cards · ${fmt(profile?.price||600)} Lucky Coins`):pocketSize===4?'Deluxe format · position-specific rarity':'Pocket-style position-specific rarity';
   if(b)b.textContent=physical?String(physicalSize):String(pocketSize);
+  if(physical&&set?._snap99Set&&c)c.textContent='Pokémon Island · Custom expansion · 10 cards · 3 Common, 5 Uncommon, 2 Rare or better';
   if(physical&&set?._lentalSet&&c)c.textContent='New Pokémon Snap · 10 cards · 4 Common, 3 Uncommon, 3 Rare or better';
 }
 function updatePackButton(){
@@ -2108,7 +2119,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='ky';
+window.__LUCKYDEX_PATCH='kz';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

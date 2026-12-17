@@ -145,9 +145,10 @@
     _libraryAssetName:key==='SNAPFLORIO'?'luckydex-set-SNAPFLORIO-v2.zip':`luckydex-set-${key}-v1.zip`,
     _libraryAssetSha256:key==='SNAPFLORIO'?'7ce3a624a909f2847e3ed5fa16e1853e7283570e13cc4f9dfd9ba85f4a28b1f2':''})));
   async function catalog(options={}){
-    const index=await getIndex(options);
+    const snap=options.includeSnap99===true?window.LuckyDexSnap99Collection?.shopSet():null;
+    const index=await getIndex(options).catch(error=>{if(snap)return null;throw error;});
     const official=validIndex(index)?index.sets.map((row,indexOrder)=>({row,indexOrder})).filter(item=>setKey(item.row)&&setCards(item.row).length).map(item=>appSet(item.row,item.indexOrder)):[];
-    return [...LENTAL_SETS,...official];
+    return [...(snap?[snap]:[]),...LENTAL_SETS,...official.filter(s=>String(s._libraryKey).toUpperCase()!=='SNAP99')];
   }
   function findIndexSet(index,key){return index?.sets?.find(row=>setKey(row)===String(key||''))||null;}
   function normalizeSetIdentity(value=''){return normalizeName(value);}
@@ -172,6 +173,7 @@
   function isLocalUrl(url){return /^https:\/\/luckydex\.local\/card-art\//i.test(String(url||''));}
   function nativeAvailable(){return !!(window.Android&&typeof Android.getCardArtSetManifest==='function');}
   function isInstalled(key){
+    if(String(key).toUpperCase()==='SNAP99')return !!window.LuckyDexSnap99Collection;
     if(!key||!nativeAvailable()||typeof Android.hasCardArtSet!=='function')return false;
     try{return !!Android.hasCardArtSet(String(key));}catch(_){return false;}
   }
@@ -219,6 +221,7 @@
     card.image=localPath(key,file);card._libraryExactRemote=false;card._artSource='luckydex-library-pack-v1';return card;
   }
   async function hydrateSet(set){
+    if(String(set?._libraryKey||set?.id).toUpperCase()==='SNAP99') {const product=window.LuckyDexSnap99Collection?.hydrate();if(!product)throw Error('SNAP99 catalogue unavailable');return product;}
     if(!set?._libraryKey)return set;
     // Snap artwork is deliberately not bundled or reachable through remote
     // individual card URLs: the existing Android installer fetches the ZIP.
@@ -282,6 +285,7 @@
   async function resolveLocal(card,set=null){
     const perf=window.LuckyDexPerformance,measurement=perf?.begin("artwork:library");try{
     if(!card)return '';
+    const snap=window.LuckyDexSnap99Collection?.cardById(card.id);if(snap&&card.source!=='tcgp')return snap.image;
     const hit=await exactRecordFor(card,set);
     const key=String(card?._librarySetKey||set?._libraryKey||hit?._setKey||'');
     if(!key)return '';

@@ -9,5 +9,10 @@ function filter(rows,{area='All areas',query='',ownership='all'}={}){const q=Str
 // Only repair rows keyed by an exact stable ID. Never infer ownership from a name,
 // collector number, artwork, battle deck, or mismatched key; preserve all quantities/history.
 function reconcile(cards){let changed=0;for(const c of CARDS){const row=cards?.[c.id];if(!row||row.id!==c.id||row.source==='tcgp')continue;let dirty=false;for(const k of ['name','number','localId','rarity','image','imageLarge','setId','setName','setTotal','source']){if(row[k]!==c[k]){row[k]=c[k];dirty=true;}}if(row.set&&typeof row.set==='object'&&(row.set.id!==SET.id||row.set.name!==SET.name||row.set.cardCount?.total!==120)){row.set={...row.set,id:SET.id,name:SET.name,cardCount:{total:120,official:114}};dirty=true;}if(dirty)changed++;}return changed;}
-return Object.freeze({SET,CARDS,cardById:id=>byId.get(id)||null,snapshot,filter,reconcile});
+// Shop product uses stable collection IDs; no remote manifest or native install required.
+const PRODUCT=Object.freeze({...SET,collectionPreview:false,_snap99Set:true,_libraryKey:'SNAP99',_libraryCode:'SNAP99',_libraryNative:true,_librarySeries:'Pokémon Snap',_boosterArt:SET.boosterImage,cards:Object.freeze([])});
+function shopSet(){return {...PRODUCT,cards:[]};}
+function shopCards(){return CARDS.map(c=>({...c,set:{id:SET.id,name:SET.name,cardCount:{...SET.cardCount}},_libraryNative:true,_librarySetKey:'SNAP99',_libraryCanonicalId:c.id,_artIdentityVerified:true,_artSource:'luckydex-snap99-bundled'}));}
+function hydrate(){return {...shopSet(),cards:shopCards(),_libraryInstalled:true};}
+return Object.freeze({SET,CARDS,shopSet,hydrate,cardById:id=>byId.get(id)||null,snapshot,filter,reconcile});
 });

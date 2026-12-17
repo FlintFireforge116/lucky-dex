@@ -567,10 +567,11 @@ async function loadSets(source) {
   // library is not reachable yet, retain the old TCGdex catalogue as a safe
   // transition fallback rather than leaving the pack shop empty.
   if(source==='tcg'&&window.LuckyDexCardArt){
-    const localStored=stored.filter(s=>s?._libraryKey);
+    const snap=window.LuckyDexSnap99Collection?.shopSet();
+    const localStored=[...(snap?[snap]:[]),...stored.filter(s=>s?._libraryKey&&String(s._libraryKey).toUpperCase()!=='SNAP99')];
     if(localStored.length)renderSetOptionsV13(source,localStored);
     try{
-      const exactSets=await LuckyDexCardArt.catalog();
+      const exactSets=await LuckyDexCardArt.catalog({includeSnap99:true});
       if(exactSets.length){saveCatalogCacheV13(source,exactSets);renderSetOptionsV13(source,exactSets);return exactSets;}
     }catch(error){console.warn('[LuckyDex] exact card-art catalogue unavailable',error);}
     if(localStored.length){updatePackButton();return localStored;}
@@ -738,6 +739,8 @@ function preloadPackCard(card,run=packRun) {
   if(!run||!card)return Promise.resolve(null);
   if(run.art.has(card.id))return run.art.get(card.id);
   const promise=(async()=>{
+    const snap=window.LuckyDexSnap99Collection?.cardById(card.id);
+    if(snap&&card.source!=='tcgp'){card.image=snap.image;card._packArtwork=snap.image;return {url:snap.image,owned:false,source:'snap99-apk'};}
     // v0.69.155: Delta Reign's individual card scans are bundled inside the APK,
     // not an installed card-art ZIP or a network-only image. Resolve the exact
     // card number + name *before* the generic cache/network pipeline: the old
@@ -1013,7 +1016,7 @@ async function openStoredPack(entry,hooks={}) {
   try{
     let set=setCache?.tcg?.find?.(s=>String(s?._libraryKey||s?.id||'')===setId)||cachedSetV13(setId,'tcg');
     if((!set||!set.cards?.length)&&window.LuckyDexCardArt?.catalog){
-      const catalogue=await LuckyDexCardArt.catalog();
+      const catalogue=await LuckyDexCardArt.catalog({includeSnap99:true});
       const stub=(catalogue||[]).find(s=>String(s?._libraryKey||s?.id||'').replace(/^library:/i,'')===setId);
       if(stub)set=await LuckyDexCardArt.prepareSet(stub,run.abort.signal);
     }

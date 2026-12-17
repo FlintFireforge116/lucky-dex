@@ -192,6 +192,12 @@
   }
   function resolve(set={},source='tcg'){
     if(source==='tcgp')return pocketProfile(set);
+    if(set?._snap99Set===true&&String(set.id)==='SNAP99')return Object.freeze({id:'snap99_booster_10',source:'tcg',cardCount:10,price:600,rateFamily:'snap99',productKind:'booster',purchasable:true,parent:null,slots:Object.freeze([
+      ...Array.from({length:3},(_,i)=>slot(`snap99-common-${i+1}`,'core',LOW)),
+      ...Array.from({length:5},(_,i)=>slot(`snap99-uncommon-${i+1}`,'core',MID)),
+      slot('snap99-rare','core',['rare'],{rareOrHigher:true}),
+      slot('snap99-cosmic','core',['rare','secret'],{rareOrHigher:true})
+    ])});
     if(set?._lentalSet===true)return lentalPreviewProfile();
     const parent=subsetParent(set);if(parent)return Object.freeze({id:'subset',source:'tcg',cardCount:0,price:0,rateFamily:'subset',productKind:'subset',purchasable:false,parent,slots:Object.freeze([])});
     const fixed=fixedSpecialProduct(set);if(fixed)return Object.freeze({...fixed,source:'tcg',purchasable:false,parent:null,slots:Object.freeze([])});
@@ -243,6 +249,7 @@
   function slotPlan(set,options={}){
     const source=options.source||'tcg',p=resolve(set,source);let slots=p.slots.slice();
     const random=typeof options.random==='function'?options.random:Math.random;
+    if(p.id==='snap99_booster_10')return options.luckyPack?slots.map(s=>s.id==='snap99-cosmic'?Object.freeze({...s,allowedClasses:Object.freeze(['secret'])}):s):slots;
     if(source==='tcgp'){
       const bonus=pocketBonusProfile(set);
       if(bonus&&random()<bonus.chance){const descriptor=pocketBonusSlot(bonus);if(descriptor)slots.push(descriptor);}
@@ -421,6 +428,7 @@
   }
 
   function targetClassesFor(set,descriptor,source='tcg',random=Math.random){
+    if(source==='tcg'&&set?._snap99Set&&descriptor?.id==='snap99-cosmic')return [descriptor.allowedClasses.length===1||random()<.05?'secret':'rare'];
     if(source==='tcg'&&set?._lentalSet&&/^lental-hit-[123]$/.test(descriptor?.id||'')){
       const chances={'lental-hit-1':.06,'lental-hit-2':.16,'lental-hit-3':.35};
       return [random()<chances[descriptor.id]?'ultra':'rare'];
