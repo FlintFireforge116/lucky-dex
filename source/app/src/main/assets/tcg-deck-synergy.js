@@ -412,6 +412,7 @@
  function boardRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect||{};
+  if(e.type==='snap99Discovery')return {distinctSnap99Signs:2};
   if(card.trainerType==='Stadium'){
    // Area Zero's executable bench rule is keyed by print in battle-core.
    if(['sv7-131','sv7-174','sv8pt5-94'].includes(card.id)&&e.type==='noop')return {filter:{tera:true}};
@@ -444,6 +445,7 @@
   const fx=root?.LuckyDexTCGPBattleEffects||(typeof module==='object'&&module.exports?require('./tcgp-battle-effects.js'):null);
   if(!fx)return false;
   const mons=ctx.pokemon,trainers=ctx.selectedTrainers||[];
+  if(req.distinctSnap99Signs)return new Set(trainers.filter(t=>t.trainerType==='Stadium').map(t=>fx.snap99SignNumber({cardId:t.id})).filter(Boolean)).size>=req.distinctSnap99Signs;
   const hasAbility=p=>!!(p.abilities?.length||p.ability);
   if(req.tool){
    if(card.id==='ex10-92'&&!mons.some(p=>['Stage 1','Stage 2'].includes(p.stage)&&!p.pokemonEx))return false;

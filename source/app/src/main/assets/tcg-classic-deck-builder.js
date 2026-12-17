@@ -1691,6 +1691,18 @@ function buildDeckInternal(rows,options={},attempt={}){
  if(strictCopy)copyAnchor=main;
  if(theme==='healing'&&focus&&!existing.length&&synergy.defensiveAnchor(main,selectedTypes))defenseAnchor=main;
  const cards=[],counts=new Map(),nameCounts=new Map();
+ const signNumber=id=>fx.snap99SignNumber({cardId:id});
+ const discovery=pool.find(c=>c.id==='SNAP99-discovery');
+ const distinctSigns=()=>new Set(cards.map(signNumber).filter(Boolean)).size;
+ // Retain the usual two-Stadium cap; a second distinct sign is useful with
+ // Discovery. The regular and Cosmic print of a sign are the same sign.
+ function stadiumFits(card,stadiums=cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium')){
+   if(card?.trainerType!=='Stadium')return true;
+   if(stadiums.length>=2)return false;
+   if(!stadiums.length||stadiums.includes(card.id))return true;
+   return !!signNumber(card.id)&&!!signNumber(stadiums[0])&&signNumber(card.id)!==signNumber(stadiums[0])&&
+     (existing.includes(card.id)&&existing.includes(stadiums[0])||!!discovery&&cards.length<=28);
+ }
  const composition=options._compositionRules;
  const compositionRules=composition&&(typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets);
  const fitsComposition=members=>!composition||compositionRules.compositionRoom(cards,members.map(c=>c.id),composition);
@@ -2091,6 +2103,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      }
      if(!compositionCap)return 0;
    }
+   if(card?.id==='SNAP99-discovery'&&distinctSigns()<2&& (counts.get(card.id)||0)>=existing.filter(id=>id===card.id).length)return 0;
    if(card?.specialEnergy&&!existing.includes(card.id)&&supportContext().selectedTrainers.some(t=>synergy.boardRequirement(t)?.blocks==='specialEnergy'))return 0;
    if(strictCopy&&copyDonorIds.has(card?.id)&&synergy.copyRoutes(copyAnchor).some(r=>r.source==='discard')&&(counts.get(card.id)||0)>=1)return 0;
    const arceusUnlimited=card.setId==='pl4'&&(/^AR[1-9]$/.test(String(card.number))||['94','95','96'].includes(String(card.number)));
@@ -2178,7 +2191,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      if(Number(owned.get(card.id)||0)<2||cards.length>28||room(card)<2)return 0;
      n=Math.max(n,2);
    }
-   if(!fromEvolutionLine&&isEvolutionFossil(card)&&!fossilEvolutionInDeck(card,cards))return 0;if(!fromEvolutionLine&&!hasBabyPartner(card))return 0;if(card?.kind==='trainer'&&!fromEvolutionLine&&!trainerIsUseful(card))return 0;if(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=1&&!cards.includes(card.id))return 0;let added=0;while(added<n&&cards.length<30&&room(card)>0&&(!['dp6-129','dp6-136','dp6-137'].includes(card?.id)||fromEvolutionLine||cards.filter(id=>id===card.id).length<Math.max(2,existing.filter(id=>id===card.id).length))&&!(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=2)){cards.push(card.id);counts.set(card.id,(counts.get(card.id)||0)+1);const name=classicCardName(card.name);nameCounts.set(name,(nameCounts.get(name)||0)+1);added++;}return added;}
+   if(!fromEvolutionLine&&isEvolutionFossil(card)&&!fossilEvolutionInDeck(card,cards))return 0;if(!fromEvolutionLine&&!hasBabyPartner(card))return 0;if(card?.kind==='trainer'&&!fromEvolutionLine&&!trainerIsUseful(card))return 0;if(!stadiumFits(card))return 0;let added=0;while(added<n&&cards.length<30&&room(card)>0&&(!['dp6-129','dp6-136','dp6-137'].includes(card?.id)||fromEvolutionLine||cards.filter(id=>id===card.id).length<Math.max(2,existing.filter(id=>id===card.id).length))&&!(card?.trainerType==='Stadium'&&cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium').length>=2)){cards.push(card.id);counts.set(card.id,(counts.get(card.id)||0)+1);const name=classicCardName(card.name);nameCounts.set(name,(nameCounts.get(name)||0)+1);added++;}return added;}
  function addLine(line,copies){
    if(!themeLineAllowed(line)||!line.length||line.some(c=>Number(owned.get(c.id)||0)<1))return false;
    const support=line.some(c=>!mainLine.some(p=>p.id===c.id)&&!existing.includes(c.id)&&c.kind==='pokemon'&&(missingNamed(c).length||(specialRequired(c)&&!hasSpecialFor(c))));
@@ -3260,7 +3273,7 @@ function buildDeckInternal(rows,options={},attempt={}){
    while(cards.length<30){
      const stadiums=cards.filter(id=>classic.cardById(id)?.trainerType==='Stadium');
      const ranked=trainerPool.filter(c=>!blocked.has(c.id)&&room(c)>0&&
-       !(c.trainerType==='Stadium'&&(stadiums.length>=2||(stadiums.length>=1&&!stadiums.includes(c.id))))&&
+       stadiumFits(c,stadiums)&&
        (!c.specialEnergy||usefulFillerSpecialEnergy(c))&&
        (c.kind!=='trainer'||trainerIsUseful(c))).map(card=>({card,score:marginalTrainerScore(card)}))
        .filter(x=>Number.isFinite(x.score)).sort((a,b)=>b.score-a.score||a.card.id.localeCompare(b.card.id));
