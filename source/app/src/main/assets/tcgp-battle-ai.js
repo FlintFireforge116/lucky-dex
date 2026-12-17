@@ -361,6 +361,7 @@
     if(!card)return false;
     if(card.id==='cel25c-15_A2')return !state.cel25cOpenPrizes&&(s.prizes.some(r=>!r.faceUp)||foe.prizes.some(r=>!r.faceUp));
     if(action.swsh4Substitution)return s.deck.length>0;
+    if(card.id==='SNAP99-todd')return s.deck.length>0&&foe.bench.some(Boolean)&&s.hand.length<=Number(s.handLimit||8);
     if(card.id==='SNAP99-camera')return slots(s).some(p=>s.deck.some(r=>data.cardById(r.cardId)?.kind==='pokemon'&&data.cardById(r.cardId)?.name===data.cardById(p.cardId)?.name));
     if(card.id==='SNAP99-oaks-getaway'){
       const p=action.target==='active'?s.active:s.bench.find(q=>Number(q.benchSlot)===Number(action.benchIndex));

@@ -701,6 +701,7 @@
   // named payoffs. The card's own annotations supply exact benefit semantics.
   const requiredRecipientTraits=new Set(), requiredZoneTypes=new Set(), requiredPartnerNames=new Set(), requiredTrainerNames=new Set();
   // Automatic decks reserve Whirlpool for this Dragonite to avoid a five-Energy attack plan. Manual play is still legal without it.
+  if(card.id==='SNAP99-delta-6'&&card.abilities?.some(a=>a.name==='Frozen Friend'))requiredPartnerNames.add('Articuno');
   if(card.id==='SNAP99-149'&&card.abilities?.some(a=>a.name==='Whirlpool Dweller'))requiredTrainerNames.add('Whirlpool');
   if(card.effect?.rule==='sv4Sada'||card.effect?.filter?.ancient===true)requiredRecipientTraits.add('ancient');
   if(card.effect?.filter?.future===true)requiredRecipientTraits.add('future');

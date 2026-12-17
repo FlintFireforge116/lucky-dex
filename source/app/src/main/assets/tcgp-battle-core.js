@@ -1891,6 +1891,7 @@
     }
   }
   function snap99HandPlay(a){return ['bench','legendBench','evolve','trainer','attachSpecial','snap99ZipHand','sm7FallingStar','sm11ElectricSwamp'].includes(a.type);}
+  function snap99HandPlayBlocked(state,side){const s=state?.sides?.[side];return !!s&&state.phase==='battle'&&snap99SlowShuffle(state)&&s.snap99HandPlayTurn===state.turnNumber&&Number(s.snap99HandPlayCount||0)>=1;}
   function snap99SlowShuffle(state){return state.format==='classic'&&['player','opponent'].some(w=>{const p=state.sides[w].active;return p?.cardId==='SNAP99-079'&&!effects.abilitiesSuppressed(state,w,p,data.cardById);});}
   // Fighting Magmar temporarily projects the chosen Bench positions into
   // the attack resolver's Active positions. No movement events, clearing of
@@ -2645,7 +2646,7 @@
     actions.push({type:'endTurn'});
     if(state.format==='classic'&&state.xy5BarrageSecond?.side===side&&Number(state.xy5BarrageSecond.turn)===Number(state.turnNumber))
       return actions.filter(a=>a.type==='endTurn'||a.type==='attack'&&(!state.xy5BarrageSecond.festival||sv6FestivalLead(state,side,s.active)&&a.attackIndex===state.xy5BarrageSecond.attackIndex&&a.attackCardId===state.xy5BarrageSecond.attackCardId&&s.active?.uid===state.xy5BarrageSecond.sourceUid));
-    if(snap99SlowShuffle(state)){const exhausted=s.snap99HandPlayTurn===state.turnNumber&&Number(s.snap99HandPlayCount||0)>=1;for(let i=actions.length-1;i>=0;i--)if(actions[i].type==='legendBench'||exhausted&&snap99HandPlay(actions[i]))actions.splice(i,1);}
+    if(snap99SlowShuffle(state)){const exhausted=snap99HandPlayBlocked(state,side);for(let i=actions.length-1;i>=0;i--)if(actions[i].type==='legendBench'||exhausted&&snap99HandPlay(actions[i]))actions.splice(i,1);}
     if(state.format==='classic'&&Number(s.founjaNoHandUntil||0)>=Number(state.turnNumber))return actions.filter(a=>!['bench','evolve','trainer','attachSpecial','sm7FallingStar','sm11ElectricSwamp'].includes(a.type));
     return actions;
   }
@@ -6542,5 +6543,5 @@ const target=slotForTarget(s,action.target,action.benchIndex);if(card.id==='pl2-
 
   function publicSnapshot(state){ return JSON.parse(JSON.stringify(state)); }
 
-  return {classicItemPlayLocked,watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,prepareSimulationAction,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
+  return {classicItemPlayLocked,snap99HandPlayBlocked,watchKnowledge,snap99EvaluationBase,snap99EvaluationDemonstrate,snap99EvaluationReport,snap99EvaluationCommit,createBattle,makePokemonSlot,eternalZoneActive,eternalZoneCanPlace,legalActions,prepareSimulationAction,attackOptions,abilitiesFor,benchAttackOptions,attackAvailability,attackCost,openingAttackAllowed,attackDamagePreview,effectiveEnergy,energyValues,specialEnergyProvides,liveSpecialEnergySupply,retreatPaymentPreview,energyCostLabel,applyAction,publicSnapshot,drawCard,endTurn,benchSlotAt,benchArrayIndex,normalizeBenchSlots,random,shuffle,checkup,effectContext,maxHp,retreatCost};
 });

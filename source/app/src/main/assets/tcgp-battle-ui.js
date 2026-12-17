@@ -1064,6 +1064,7 @@
   function classicTrainerRestriction(state,side='player'){
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==side)return '';
     const s=state.sides?.[side]||{},turn=Number(state.turnNumber);
+    if(core.snap99HandPlayBlocked(state,side))return 'SLOW SHUFFLE · Slowpoke allows only 1 card from hand each turn. You have already played yours. Energy Zone attachments and attacks are still available.';
     if(Number(s.ex8TrainerLockUntil||0)>=turn)return 'TRAINERS BLOCKED · Disconnect or High Voltage: Items, Tools and Stadiums cannot be played this turn. Supporters are allowed.';
     if(Number(s.ex7TrainerLockedUntil||0)>=turn)return 'TRAINERS BLOCKED · Opponent attack: Items, Tools and Stadiums cannot be played this turn. Supporters are allowed.';
     if(Number(s.ex8SupporterLockUntil||0)>=turn)return 'SUPPORTERS BLOCKED · Opponent attack: Supporters cannot be played this turn. Other Trainers are allowed.';
@@ -1547,7 +1548,7 @@
     if(battleOverlay!=='hand-actions')return '';
     const ref=currentBattle?.sides?.player?.hand?.[battleHandIndex],card=data.cardById(ref?.cardId);if(!card)return '';
     const options=handActionIndices(battleHandIndex),art=cardArtUrl(card.id,'player'),facing=reversibleStadiumChoicesHtml(battleActionCache,options,stadiumFacingSelection);
-    const restriction=card.kind==='trainer'&&card.trainerType!=='Supporter'?classicTrainerRestriction(currentBattle):'';
+    const restriction=core.snap99HandPlayBlocked(currentBattle,'player')?classicTrainerRestriction(currentBattle):card.kind==='trainer'&&card.trainerType!=='Supporter'?classicTrainerRestriction(currentBattle):card.trainerType==='Supporter'&&currentBattle?.sides?.player?.supporterUsed?'You have already played a Supporter this turn.':'';
     return `<div class="tcgp-live-overlay"><button type="button" class="tcgp-live-overlay-scrim" data-tcgp-action="close-overlay"></button><section class="tcgp-live-sheet tcgp-live-action-sheet tcgp-live-hand-action-sheet"><div class="tcgp-live-sheet-head"><div><small>YOUR HAND</small><h3>${esc(card.name)}</h3></div><button type="button" class="tcgp-live-sheet-close" data-tcgp-action="close-overlay">×</button></div><div class="tcgp-live-sheet-card">${zoomArtworkButtonHtml(art,card.name)}<div><b>${esc(typeLabel(card))}</b><p class="tcgp-live-play-hint">Tap a legal action below to play this card. You can also drag it onto the board.</p></div></div><div class="tcgp-live-actions">${facing||options.map(i=>`<button type="button" class="tcgp-battle-action" data-tcgp-action="battle-action" data-action-index="${i}">${esc(actionLabel(battleActionCache[i],currentBattle,'player'))}</button>`).join('')||`<p class="tcgp-live-play-hint">${esc(restriction||typedDiscardItemHint(currentBattle,card,false)||'No legal play for this card right now.')}</p>`}<button type="button" class="tcgp-battle-action secondary" data-tcgp-action="inspect-hand-card" data-index="${battleHandIndex}">READ CARD / ATTACK DETAILS</button></div></section>${cardZoomOverlayHtml(art,card.name)}</div>`;
   }
   function livePokemonActionsOverlayHtml(){
@@ -2483,6 +2484,7 @@
     if(currentBattle?.format==='classic'&&currentBattle?.stadium?.cardId==='gym1-124'&&card?.kind==='pokemon'&&card?.stage==='Basic'&&currentBattle?.sides?.player?.bench?.filter(Boolean).length>=2){
       return 'Narrow Gym limits your Bench to two Pokémon. Replace the Stadium or free a Bench space.';
     }
+    if(core.snap99HandPlayBlocked(currentBattle,'player')&&!centerHandActionIndices(battleActionCache,handIndex).length)return classicTrainerRestriction(currentBattle);
     return typedDiscardItemHint(currentBattle,card,centerHandActionIndices(battleActionCache,handIndex).length>0)|| (currentBattle?.phase==='setup'?'Drag a Basic Pokémon onto Active or Bench.':'Drop that card onto a legal Pokémon slot.');
   }
   // Keep the visual preview centred on the *actual* touch/pointer location.

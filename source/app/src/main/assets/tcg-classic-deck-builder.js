@@ -1432,6 +1432,10 @@ function buildDeckInternal(rows,options={},attempt={}){
  // Build-local indexes preserve original pool order and are discarded after
  // each attempt. Never reuse eligibility across ownership or filter changes.
  const trainerNames=new Set(),basicsByName=new Map(),basicsByCanonicalName=new Map();
+ const namedPartnerEligible=(mon,name)=>mon.kind==='pokemon'&&mon.name===name&&(mon.stage==='Basic'||(!basicOnly&&mon.legendCall===true));
+ const namedPartnersByName=new Map();
+ const namedPartnerPool=name=>namedPartnersByName.get(name)||[];
+ for(const mon of pokemonPool)if(namedPartnerEligible(mon,mon.name)){if(!namedPartnersByName.has(mon.name))namedPartnersByName.set(mon.name,[]);namedPartnersByName.get(mon.name).push(mon);}
  for(const c of pool){
    if(c.kind==='trainer')trainerNames.add(c.name);
    if(c.kind==='pokemon'&&c.stage==='Basic')for(const [index,key] of [[basicsByName,c.name],[basicsByCanonicalName,classicCardName(c.name)]]){
@@ -1528,7 +1532,7 @@ function buildDeckInternal(rows,options={},attempt={}){
   const line=familyLine(c,evolutionPool),required=familyEssentialTypes(line),special=specialCosts(line);
   if((strictStatus||strictSpread||strictDenial||strictExhaustion||strictCopy)&&!directTheme(c))return false;
   if(!focus&&line.some(p=>synergy.metadata(p).specialEnergyPayoffs.includes('any-special-energy')&&!pool.some(e=>Number.isFinite(synergy.generalSpecialEnergyScore(e,p)))))return false;
-  if(!focus&&line.some(p=>{const m=synergy.metadata(p);return m.requiredPartnerNames.some(name=>!(basicsByName.get(name)||[]).some(mon=>!strictStatus||directTheme(mon)))||m.requiredTrainerNames.some(name=>!trainerNames.has(name));}))return false;
+  if(!focus&&line.some(p=>{const m=synergy.metadata(p);return m.requiredPartnerNames.some(name=>!namedPartnerPool(name).some(mon=>!strictStatus||directTheme(mon)))||m.requiredTrainerNames.some(name=>!trainerNames.has(name));}))return false;
   if(isStage2OnlySupport(c)&&!hasEligibleBeneficiary(c))return false;
   if(babyEvolutionTargets(c).length&&!playableBabyTargets(c,requestedEnergy.length?requestedEnergy:required).length)return false;
   const dual=decks.dualArmorProfile(c),all=[...new Set([...requestedEnergy,...required])];
@@ -2144,7 +2148,7 @@ function buildDeckInternal(rows,options={},attempt={}){
      const m=synergy.metadata(c);
      for(const name of m.requiredPartnerNames){
        if(hasNamed(name))continue;
-       const candidates=pokemonPool.filter(p=>p.name===name&&p.stage==='Basic'&&(!strictStatus||directTheme(p))&&attackTypes(p).every(t=>selectedTypes.includes(t))&&room(p)>0&&missingNamed(p).length===0).sort((a,b)=>standaloneScore(b)-standaloneScore(a));
+       const candidates=namedPartnerPool(name).filter(p=>(!strictStatus||directTheme(p))&&attackTypes(p).every(t=>selectedTypes.includes(t))&&room(p)>0&&missingNamed(p).length===0).sort((a,b)=>Number(b.id==='SNAP99-144'&&c.id==='SNAP99-delta-6')-Number(a.id==='SNAP99-144'&&c.id==='SNAP99-delta-6')||standaloneScore(b)-standaloneScore(a));
        if(!candidates.length||!add(candidates[0],Math.min(2,room(candidates[0])),true))return false;
      }
      for(const name of m.requiredTrainerNames){
@@ -2242,7 +2246,7 @@ function buildDeckInternal(rows,options={},attempt={}){
  }
  // Exact rule-derived named dependencies are reserved before generic support.
  for(const name of new Set(mainLine.flatMap(c=>synergy.metadata(c).requiredPartnerNames||[]))){
-   const candidates=pokemonPool.filter(c=>c.name===name&&c.stage==='Basic'&&attackTypes(c).every(t=>selectedTypes.includes(t))).sort((a,b)=>standaloneScore(b)-standaloneScore(a));
+   const candidates=namedPartnerPool(name).filter(c=>attackTypes(c).every(t=>selectedTypes.includes(t))&&room(c)>0).sort((a,b)=>Number(b.id==='SNAP99-144'&&mainLine.some(p=>p.id==='SNAP99-delta-6'))-Number(a.id==='SNAP99-144'&&mainLine.some(p=>p.id==='SNAP99-delta-6'))||standaloneScore(b)-standaloneScore(a));
    if(!cards.some(id=>classic.cardById(id)?.name===name)&&(!candidates.length||!add(candidates[0],Math.min(2,room(candidates[0])),true)))return fail(`Cannot build around ${main.name}: missing compatible ${name}.`);
  }
  for(const name of new Set(mainLine.flatMap(c=>synergy.metadata(c).requiredTrainerNames||[]))){

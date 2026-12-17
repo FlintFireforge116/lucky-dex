@@ -1,0 +1,6 @@
+# LuckyDex v0.69.1214lb — SNAP99 phone feedback
+
+- Slowpoke's Slow Shuffle correctly blocked Todd Snap after Pester Ball. The engine rule is unchanged; a shared predicate now drives the battle notice, hand menu and drag rejection feedback. Both sides tested.
+- Flying Pikachu delta's Frozen Friend becomes a required *automatic-builder* partner dependency (Articuno). Legend Call Stage 1 partners are eligible outside literal Basic-only mode; the SNAP99 print is preferred if compatible and owned. Manual deck legality is unchanged. The named dependency cannot invent an owned card or bypass set/Energy filters.
+- The tactical planner recognizes all 18 SNAP99 Stadium prints, two distinct sign Stadiums, settled Waterfall queue and Evaluation turn history, public Snap turn/status metadata and the Freeze Burn recovery coin count. Pending Waterfall effects and unknown metadata still fail closed; no hidden Evaluation report is copied. Todd CPU avoids zero-target/empty-deck plays.
+- 9 focused tests and 93 related tests passed. Two sampled Water/Metal direct-policy games had all 91 ordinary CPU observations accepted, vs 5 of 74 in two pre-change games. These are different trajectories, not a matched performance benchmark, and observation acceptance is not proof of tactical search selection or stronger CPU wins. Android and CI verification remain outstanding.
