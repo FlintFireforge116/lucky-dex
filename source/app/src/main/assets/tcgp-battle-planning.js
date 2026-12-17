@@ -169,7 +169,7 @@
   const persistentSlotTimers=['healingBlockedUntil','sm1NoHealUntil','swsh7SparkTrapUntil','swsh7PrimevalUntil','swsh2NoHandEnergyUntil','ex5NoHandEnergyUntil','xy4NoHandEnergyUntil','gymEnergyLock'];
   const persistentSlotKeys=[...persistentSlotTimers,'retaliate','retreatRetaliation','nextAttackBonuses','stackedAttackBonuses','energyAttachStatusTrap'];
   const linkedAttackKeys=['swsh1Octolock','neoMeanLook','neoWebLock','neoJawClamp','neoScaryFace','neoAttackLock','neoAmnesia','neoScreech'];
-  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'snap99BenchedOnSideTurn','snap99PinsirBonusTurn','snap99UpstreamTurn','snap99HatchedTurn','snap99ClampTurn','snap99FrozenMelody','snap99AdaptiveType','dp2TorridDamage','lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
+  const slotHistoryKeys=[...linkedAttackKeys,...slotHistoryCounters,'snap99BenchedOnSideTurn','snap99PinsirBonusTurn','snap99UpstreamTurn','snap99HatchedTurn','snap99ClampTurn','snap99FrozenMelody','snap99BubbleBroken','snap99BubbleBlockedAttack','snap99AdaptiveType','dp2TorridDamage','lastHandEnergyType','dp7DiscardedBasicAttack','lastDamageSource','lastAttackResult','locks','sm11AttackEffectKeys','xy8DragonDance','cpuDenialTurns','sm10AbilityConditions'];
   const koHistoryTurns=['dp3AllyKoPreviousTurn','lastKnockoutTurn','lastOpponentAttackKoTurn','dppLastDamageKoTurn','pl1GrassKoTurn'];
   const koHistoryCards=['lastOpponentAttackKoCardIds','dppLastDamageKoIds'];
   const sideHistoryKeys=[...koHistoryTurns,...koHistoryCards,'lastAttackName','lastAttackTurn','lastAttackOwnTurn','lastAttackCardId','lastAttackUid','attackCounts','neoObservedAttack','snap99OakPlayedTurn','snap99TrainerTurns','snap99StadiumUsed','snap99CuboneTurn','snap99FluffruitTurn','sm10SupporterTurns','sm5CynthiaTurn','sm12TagSupporterTurn','sv5AncientSupporterTurn','sv5FutureSupporterTurn','holonSupporterPlayedTurn','swsh6StrikeSupporterTurns','stadiumActionUsedTurn','stadiumActionUsedUid','sm12FullForceTurn','smpWaterHealedTurn','swsh10GrantTurn','swsh10GrantCount'];
@@ -285,6 +285,12 @@
     for(const k of ['snap99UpstreamTurn','snap99HatchedTurn','snap99ClampTurn'])if(raw[k]!==undefined){const t=num(raw[k]);if(t>turn)fail('future Snap Pokémon history');out[k]=t;}
     if(raw.dp2TorridDamage!==undefined){if(![0,30].includes(raw.dp2TorridDamage))fail('unsupported Torrid Damage');out.dp2TorridDamage=raw.dp2TorridDamage;}
     if(raw.snap99FrozenMelody!==undefined)out.snap99FrozenMelody=bool(raw.snap99FrozenMelody);
+    // The broken bubble belongs to the physical in-play Mew, not its position.
+    if(raw.snap99BubbleBroken!==undefined){if(raw.cardId!=='SNAP99-151')fail('unexpected Psychic Bubble state');out.snap99BubbleBroken=bool(raw.snap99BubbleBroken);}
+    // The blocked-attack key is only consumed during the same resolving attack.
+    // observe() accepts ordinary battle decisions only, and every new attack
+    // increments snap99AttackSerial. Do not leak its embedded live attacker UID.
+    if(raw.snap99BubbleBlockedAttack!==undefined){if(raw.cardId!=='SNAP99-151'||raw.snap99BubbleBroken!==true||typeof raw.snap99BubbleBlockedAttack!=='string'||!/^\d+:\d+:.+$/.test(raw.snap99BubbleBlockedAttack))fail('invalid Psychic Bubble attack history');}
     if(raw.snap99AdaptiveType!==undefined)out.snap99AdaptiveType=energy(raw.snap99AdaptiveType);
     if(raw.sm10AbilityConditions!==undefined)out.sm10AbilityConditions=publicAbilityConditions(raw.sm10AbilityConditions,raw.conditions,out.conditions);
     if(raw.xy8DragonDance!==undefined)out.xy8DragonDance=bool(raw.xy8DragonDance);

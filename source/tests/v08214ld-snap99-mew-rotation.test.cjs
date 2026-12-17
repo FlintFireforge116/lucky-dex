@@ -1,0 +1,17 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const A='../app/src/main/assets/',core=require(A+'tcgp-battle-core'),C=require(A+'tcg-classic-battle-data'),E=require(A+'tcgp-battle-effects'),P=require(A+'tcgp-battle-planning');
+const M='SNAP99-151',G='SNAP99-mystery-magnemite';
+function scene(side='player'){
+ const foe=side==='player'?'opponent':'player',deck=C.CLASSIC30_LOANER_DECK,s=core.createBattle({format:'classic',playerDeck:deck,opponentDeck:deck,seed:214,firstSide:foe,manualPlayerSetup:false});
+ s.phase='battle';s.setupSide=null;s.activeSide=side;s.turnNumber=5;s.stadium=null;
+ for(const who of [side,foe]){const b=s.sides[who],id=who===side?G:M;b.turnCount=3;b.retreated=false;b.hand=[];b.active=core.makePokemonSlot(id,1,who+'a');b.active.energy=who===side?{Metal:2}:{Psychic:2};b.bench=[0,1].map(i=>({...core.makePokemonSlot(id,1,who+'b'+i),benchSlot:i,energy:who===side?{Metal:2}:{}}));}
+ return {s,side,foe,us:s.sides[side],them:s.sides[foe]};
+}
+function act(s,side,type,index){const action=core.legalActions(s,side).find(x=>x.type===type&&(index===undefined||x.benchIndex===index));a.ok(action,`${side} ${type} ${index}`);core.applyAction(s,side,action);}
+function scenario(o){const q={};for(const who of ['player','opponent']){const b=o.sides[who],f='base1-60';q[who]={deck:Array(b.deckCount).fill(f),prizes:Array(b.prizes.filter(x=>x===null).length).fill(f),...(who===o.viewer?{energyTail:Array(b.energySupplyCount-b.energyPreview.length).fill(b.energyTypes[0])}:{hand:Array(b.handCount).fill(f),energyTypes:['Psychic'],energyType:'Psychic',energySupply:Array(240).fill('Psychic')})};}return q;}
+for(const side of ['player','opponent']){
+ test(side+' actual retreat rotation does not regenerate a broken Mew bubble',()=>{const {s,foe,us,them}=scene(side),original=them.active;act(s,side,'attack');a.equal(original.damage,0);a.equal(original.snap99BubbleBroken,true);act(s,foe,'retreat',0);a.equal(original.snap99BubbleBroken,true);a.ok(E.snap99BubbleIntact(them.active));act(s,foe,'endTurn');act(s,side,'retreat',0);act(s,side,'attack');a.equal(them.active.snap99BubbleBroken,true);act(s,foe,'retreat',0);a.equal(them.active,original);a.equal(E.snap99BubbleIntact(original),false);act(s,foe,'endTurn');act(s,side,'attack');a.equal(original.damage,90);a.equal(s.log.filter(x=>x.type==='snap99Bubble').length,2);});
+ test(side+' actual broken bubble accepted in public observation and sampled world',()=>{const {s,foe,them}=scene(side);act(s,side,'attack');const key=them.active.snap99BubbleBlockedAttack;a.ok(key);const o=P.observe(s,foe),p=o.sides[foe].active;a.equal(p.snap99BubbleBroken,true);a.ok(!('snap99BubbleBlockedAttack' in p));a.ok(!JSON.stringify(o).includes(key));const sim=P.simulate(o,scenario(o),7).scenarioSnapshot();a.equal(E.snap99BubbleIntact(sim.sides[foe].active),false);a.ok(E.snap99BubbleIntact(sim.sides[foe].bench[0]));a.equal(sim.snap99AttackSerial,s.snap99AttackSerial);});
+}
+test('invalid or unrelated bubble state fails closed',()=>{const {s,us,them}=scene();us.active.snap99BubbleBroken=true;a.throws(()=>P.observe(s,'player'),/unexpected Psychic Bubble/);delete us.active.snap99BubbleBroken;them.active.snap99BubbleBroken='yes';a.throws(()=>P.observe(s,'player'),/invalid flag/);them.active.snap99BubbleBroken=true;them.active.snap99BubbleBlockedAttack='private';a.throws(()=>P.observe(s,'player'),/invalid Psychic Bubble attack history/);});

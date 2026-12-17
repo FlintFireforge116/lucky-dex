@@ -1359,3 +1359,6 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 
 ## v0.69.1214la — SNAP99 release polish
 See `SNAP99_FINAL_1214la.md`. Collection-to-owned-deck projection, trade, Dust, direct reward eligibility, special pack balance, Egg dependency and Whirlpool strategy addressed. Native acceptance and wider balance review remain outstanding.
+
+### v0.69.1214ld — SNAP99 Psychic Bubble observation
+- Reproduced three-Mew rotation with actual retreat actions on both sides; broken shield persists and return attack deals 90. Confirmed public planner omission fixed without changing printed rules. 27 focused and 83 related checks passed; Android report still requires retest. See SNAP99_MEW_1214ld.md.
