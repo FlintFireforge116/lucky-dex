@@ -512,15 +512,19 @@ async function prepareExcavationSetV0259(stub){
   if(isOnlineV13())return packFetch(API.tcgSet(stub.id),null,5000);
   return null;
 }
+function arcadeDirectCardEligibleV1214la(card){
+  const snap=window.LuckyDexSnap99Collection?.cardById(card?.id);
+  return !snap||Number(snap.number)<=114;
+}
 async function resolveBuriedCardV0259(){
   let sets=[];
-  if(window.LuckyDexCardArt?.catalog){try{sets=await LuckyDexCardArt.catalog();}catch(_){sets=[];}}
+  if(window.LuckyDexCardArt?.catalog){try{sets=await LuckyDexCardArt.catalog({includeSnap99:true});}catch(_){sets=[];}}
   if(!sets.length)sets=await physicalExcavationFallbackSetsV0259();
   sets=(sets||[]).filter(set=>set?.id&&Number(set?.cardCount?.total||set?.cards?.length||0)>0);if(!sets.length)return null;
   const start=Math.floor(Math.random()*sets.length),attempts=Math.min(16,sets.length);
   for(let n=0;n<attempts;n++){
     try{
-      const set=await prepareExcavationSetV0259(sets[(start+n)%sets.length]),rows=(set?.cards||[]).filter(card=>card?.id);
+      const set=await prepareExcavationSetV0259(sets[(start+n)%sets.length]),rows=(set?.cards||[]).filter(card=>card?.id&&arcadeDirectCardEligibleV1214la(card));
       if(!rows.length)continue;
       const target=window.LuckyDexFossilMuseumCore.rollBuriedCardTier(Math.random());
       const exact=rows.filter(c=>rarityTier(c)===target),near=rows.filter(c=>Math.abs(rarityTier(c)-target)<=1),pool=exact.length?exact:near.length?near:rows;
@@ -531,7 +535,7 @@ async function resolveBuriedCardV0259(){
 }
 async function resolveBuriedBoosterV0259(){
   let sets=[];
-  if(window.LuckyDexCardArt?.catalog){try{sets=await LuckyDexCardArt.catalog();}catch(_){sets=[];}}
+  if(window.LuckyDexCardArt?.catalog){try{sets=await LuckyDexCardArt.catalog({includeSnap99:true});}catch(_){sets=[];}}
   if(!sets.length)sets=await physicalExcavationFallbackSetsV0259();
   sets=(sets||[]).filter(set=>set?.id&&Number(set?.cardCount?.total||set?.cards?.length||0)>0&&window.LuckyDexCardAcquisition?.boosterProductEligible?.(set,'tcg')===true&&!window.LuckyDexPack?.isPromoSet?.(set));if(!sets.length)return null;
   const start=Math.floor(Math.random()*sets.length),attempts=sets.length;
@@ -579,7 +583,7 @@ window.LuckyDexFossilMuseumBridge={
 async function resolveTileRewardV0406(kind){
   if(kind==='card'){
     let found=await resolveBuriedCardV0259();
-    if(!found){const owned=Object.values(state.cards||{});const card=owned[Math.floor(Math.random()*Math.max(1,owned.length))];if(card)found={card:{...card},set:{id:card.setId||'',name:card.setName||'Owned cards',cardCount:{total:Number(card.setTotal||0)}}};}
+    if(!found){const owned=Object.values(state.cards||{}).filter(arcadeDirectCardEligibleV1214la);const card=owned[Math.floor(Math.random()*Math.max(1,owned.length))];if(card)found={card:{...card},set:{id:card.setId||'',name:card.setName||'Owned cards',cardCount:{total:Number(card.setTotal||0)}}};}
     if(!found?.card)return null;const card=found.card,set=found.set||{};
     const base=card.image||card.images?.large||card.images?.small||deriveCardBase(card,set),image=cardImage(base,'high');
     return {type:'card',card,set,label:card.name||'Rare Card',image};
@@ -603,19 +607,19 @@ async function resolveCardForLetterV0407(letter){
   const prefix=String(letter||'').trim().toUpperCase();if(!/^[A-Z]$/.test(prefix))return null;
   const helper=window.LuckyDexArcadeSpecialEvents;const sourceOrder=Math.random()<.5?['tcg','tcgp']:['tcgp','tcg'];
   for(const source of sourceOrder){
-    let sets=[];try{sets=source==='tcgp'?(await window.LuckyDexPocket?.catalog?.()||[]):(await window.LuckyDexCardArt?.catalog?.()||[]);}catch(_){sets=[];}
+    let sets=[];try{sets=source==='tcgp'?(await window.LuckyDexPocket?.catalog?.()||[]):(await window.LuckyDexCardArt?.catalog?.({includeSnap99:true})||[]);}catch(_){sets=[];}
     if(!sets.length&&source==='tcg')sets=await physicalExcavationFallbackSetsV0259();
     if(!sets.length)continue;const start=Math.floor(Math.random()*sets.length),attempts=Math.min(28,sets.length);
     for(let n=0;n<attempts;n++){
       try{
         const stub=sets[(start+n)%sets.length],set=source==='tcgp'?(await window.LuckyDexPocket?.setDetail?.(stub.id)||stub):(await prepareExcavationSetV0259(stub)||stub);
-        const matches=(helper?.cardsForLetter?.(set?.cards||[],prefix)||[]).filter(card=>card?.id);if(!matches.length)continue;
+        const matches=(helper?.cardsForLetter?.(set?.cards||[],prefix)||[]).filter(card=>card?.id&&arcadeDirectCardEligibleV1214la(card));if(!matches.length)continue;
         const card=matches[Math.floor(Math.random()*matches.length)],image=prepareRareCardImageV0407(card,set,source);
         return {type:'card',card:{...card,image},set,source,label:`${card.name} · ${source==='tcgp'?'TCG Pocket':'Pokémon TCG'}`,image};
       }catch(_){ }
     }
   }
-  const owned=Object.values(state.cards||{}).filter(card=>String(card?.name||'').trim().toUpperCase().startsWith(prefix));if(!owned.length)return null;
+  const owned=Object.values(state.cards||{}).filter(card=>arcadeDirectCardEligibleV1214la(card)&&String(card?.name||'').trim().toUpperCase().startsWith(prefix));if(!owned.length)return null;
   const card={...owned[Math.floor(Math.random()*owned.length)]},source=card.source||'tcg',set={id:card.setId||'',name:card.setName||'Owned cards',cardCount:{total:Number(card.setTotal||0)}};
   return {type:'card',card,set,source,label:`${card.name} · ${source==='tcgp'?'TCG Pocket':'Pokémon TCG'}`,image:card.image||''};
 }
@@ -1633,6 +1637,7 @@ async function pickCardForDescriptorV0343(briefs,descriptor,chosen=[],signal=nul
   throw new Error(`No card matches ${descriptor?.id||'slot'} collation`);
 }
 async function buildGodPackV0291(set,source,signal=null,sourceBriefs=null){
+  if(source==='tcg'&&set?._snap99Set===true&&set.id==='SNAP99')return buildTicketPackV1214it(set,source,'epic',signal);
   const all=sourceBriefs||set.cards||[],briefs=source==='tcg'?all.filter(card=>window.LuckyDexCardAcquisition?.boosterEligible?.(card,set)!==false):all;
   if(!briefs.length)throw new Error('No booster-eligible cards');
   const count=source==='tcgp'?(window.LuckyDexPocket?.packSize(set)||5):(window.LuckyDexPackPolicy?.packSizeFor?.(set,'tcg')||physicalPackSizeV250(set));
@@ -1953,6 +1958,10 @@ function saveCatalogCacheV13(source,sets){const all=readCatalogCacheV13();all[so
 
 
 async function buildOfflinePackV13(set,source,luckyPack=false,godPack=false){
+  if(source==='tcg'&&set?._snap99Set===true&&set.id==='SNAP99'){
+    const full=window.LuckyDexSnap99Collection?.hydrate();if(!full)throw Error('SNAP99 catalogue unavailable');
+    return buildBalancedPack(full,source,luckyPack,null,godPack);
+  }
   const cachedPool=cachedCardsForSetV13(set.id),pool=source==='tcg'?cachedPool.filter(card=>window.LuckyDexCardAcquisition?.boosterEligible?.(card,set)!==false):cachedPool;
   const need=source==='tcgp'?(window.LuckyDexPocket?.packSize(set)||5):(window.LuckyDexPackPolicy?.packSizeFor?.(set,'tcg')||physicalPackSizeV250(set));
   if(pool.length<need)throw new Error('offline-cache-empty');
@@ -2119,7 +2128,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='kz';
+window.__LUCKYDEX_PATCH='la';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

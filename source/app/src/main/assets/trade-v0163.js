@@ -56,6 +56,7 @@
   function ownedEntry(card){
     if(!card)return null;
     if(state.cards?.[card.id])return {key:card.id,card:state.cards[card.id]};
+    if(String(card.id||'').startsWith('SNAP99-'))return null;
     const wantedName=norm(card.name),wantedNum=norm(card.localId||card.number),wantedSet=norm(card.setName||card.set?.name||''),wantedSource=sourceOf(card);
     const matches=Object.entries(state.cards||{}).filter(([,row])=>{
       if(countOf(row)<1||sourceOf(row)!==wantedSource)return false;
@@ -156,7 +157,7 @@
 
   async function tradeLibraryCatalog(){
     if(!window.LuckyDexCardArt?.catalog)return [];
-    if(!tradeLibraryCatalogPromise)tradeLibraryCatalogPromise=LuckyDexCardArt.catalog().catch(()=>[]);
+    if(!tradeLibraryCatalogPromise)tradeLibraryCatalogPromise=LuckyDexCardArt.catalog({includeSnap99:true}).catch(()=>[]);
     return tradeLibraryCatalogPromise;
   }
 

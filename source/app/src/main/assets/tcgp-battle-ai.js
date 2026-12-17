@@ -11,7 +11,7 @@
   const slots=s=>[s.active,...s.bench].filter(Boolean);
   function slotFor(s,target,index){return target==='bench'?core.benchSlotAt(s,index):s.active;}
   function deficit(slot,attack,state,side){
-    const cost=String(attack?.cost||''),energy={...(state&&side?core.effectiveEnergy(state,side,slot):slot.energy||{})};let missing=0;
+    const cost=String(state?.format==='classic'&&side&&slot?.cardId==='SNAP99-149'?core.attackCost(state,side,attack,slot):attack?.cost||''),energy={...(state&&side?core.effectiveEnergy(state,side,slot):slot.energy||{})};let missing=0;
     for(const c of cost)if(c!=='C'){const type=effects.ENERGY_CODE[c];if(energy[type]>0)energy[type]--;else missing++;}
     return missing+Math.max(0,[...cost].filter(c=>c==='C').length-effects.totalEnergy(energy));
   }
@@ -154,7 +154,8 @@
     }
     // Both formats pay printed attack costs through the same engine.
     // Pocket also needs to charge expensive attacks after a cheap move is ready.
-    const progress=Math.max(classicAttachmentProgress(attacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(projection.state,side,slot,after));
+    const liveAttacks=state.format==='classic'&&slot.cardId==='SNAP99-149'?attacks.map(a=>({...a,cost:core.attackCost(state,side,a,slot)})):attacks;
+    const progress=Math.max(classicAttachmentProgress(liveAttacks,beforeEnergy,afterEnergy),visibleEvolutionProgress(projection.state,side,slot,after));
     // Repeated opponent disruption suggests charging a viable backup. Keep an
     // immediately useful attack and don't redirect into an unusable Bench.
     let denialPenalty=0;
@@ -281,6 +282,12 @@
     const mine=state.sides[side],foe=state.sides[foeOf(side)];
     const myActive=mine.active,theirActive=foe.active;
     const myDamage=Number(myActive?.damage||0),theirDamage=Number(theirActive?.damage||0);
+    if(card.id==='SNAP99-whirlpool'){
+      // Public board only: Whirlpool saves two Energy per unsuppressed Dragonite
+      // attack, and enables the extra Prize even when its Power is suppressed.
+      const benefit=(board,who)=>slots(board).reduce((n,p)=>p.cardId==='SNAP99-149'?n+(p===board.active?34:16)+(effects.abilitiesSuppressed(state,who,p,data.cardById)?0:(p===board.active?28:12)):n,0);
+      return (ownerSide===side?9:-5)+benefit(mine,side)-benefit(foe,foeOf(side));
+    }
     if(card.id==='neo3-61'){
       // Healing Field is symmetrical: both sides can heal. Protect it while
       // our damaged Active benefits; do not play it to heal only the opponent.
@@ -305,6 +312,7 @@
   function stadiumWorthPlaying(state,side,card){
     if(!card)return false;
     const current=state.stadium,previous=current?data.cardById(current.cardId):null;
+    if(card.id==='SNAP99-whirlpool'&&[current,state.snap99SecondStadium].some(s=>s?.cardId===card.id))return false;
     const nextScore=stadiumUtility(state,side,card,side);
     if(!current)return nextScore>=8;
     const previousScore=stadiumUtility(state,side,previous,current.ownerSide);
@@ -2188,5 +2196,5 @@
     if(state.phase==='battle'&&state.activeSide===side){const end=core.legalActions(state,side).find(a=>a.type==='endTurn');if(end)core.applyAction(state,side,end);}
     return state;
   }
-  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{attachmentProjection,holonReturnRank,pendingPrizeCredit,pendingPrizeWinner,cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
+  return {DIFFICULTIES,tacticalDifficulty,sameAction,chooseAction,choosePlaytestAction,runTurn,cpuSafetyBlocked,resetCpuSafety,_test:{stadiumUtility,stadiumWorthPlaying,attachmentProjection,holonReturnRank,pendingPrizeCredit,pendingPrizeWinner,cpuPositionKey,snap99EvaluationEstimate,snap99EvaluationWorth,evaluate,pocketSequenceBefore,pocketAccelerationSpec,pocketEnergyRecipientScore,pocketPreferAcceleration,pocketAccelerationChoice,deficit,sideValue,matchupDamage,benchSetupAttackBonus,attachScore,classicAttachmentProgress,visibleEvolutionProgress,classicSequenceBefore,preserveClassicKnockout,projectedKnockout,resetsOwnHand,publicPosition,classicPokemonSearch,pocketPokemonSearch,classicRetreatKnockout,classicDefensiveSwitch,classicDefensiveSwitchChoice,visibleReplyRisk,defensivePosition}};
 });

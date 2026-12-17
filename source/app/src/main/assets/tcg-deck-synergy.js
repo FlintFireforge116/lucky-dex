@@ -532,6 +532,7 @@
  function trainerTargetRequirement(card){
   if(card?.battleFormat!=='classic'||card.kind!=='trainer')return null;
   const e=card.effect;if(!e)return null;
+  if(card.id==='SNAP99-ancient-engraving'&&e.type==='searchChosen')return {selectionFilter:e.filter,roles:['search'],source:e.type};
   if(legacyMachineTargets[card.id]&&card.technicalMachine)return {legacyMachine:true,roles:['attack-support'],source:'legacy-machine'};
   if(card.id==='gym2-124'&&e.type==='gymRule'&&e.rule==='challenge:fervor')return {fervor:true,roles:['energy'],source:e.rule};
   const partnership=partnerships[card.id];
@@ -699,6 +700,8 @@
   // Any expansion can define Special Energy via its printed type triggers and
   // named payoffs. The card's own annotations supply exact benefit semantics.
   const requiredRecipientTraits=new Set(), requiredZoneTypes=new Set(), requiredPartnerNames=new Set(), requiredTrainerNames=new Set();
+  // Automatic decks reserve Whirlpool for this Dragonite to avoid a five-Energy attack plan. Manual play is still legal without it.
+  if(card.id==='SNAP99-149'&&card.abilities?.some(a=>a.name==='Whirlpool Dweller'))requiredTrainerNames.add('Whirlpool');
   if(card.effect?.rule==='sv4Sada'||card.effect?.filter?.ancient===true)requiredRecipientTraits.add('ancient');
   if(card.effect?.filter?.future===true)requiredRecipientTraits.add('future');
   if(card.effect?.rule==='founja:waterLily')requiredZoneTypes.add('Water');
@@ -1100,7 +1103,8 @@
   // types and evolution stages absent from the target deck. This is separate
   // from their generic usefulness and does not force a matching type in the
   // Energy Zone when the card explicitly affects a Pokémon type.
-  if(!p.trainerTargetRequirement?.legacyMachine&&p.energyTypes.length&&!p.energyTypes.some(t=>ctx.types.has(t)))return -Infinity;
+  const dragoniteWhirlpool=card.id==='SNAP99-whirlpool'&&ctx.pokemon.some(c=>c.id==='SNAP99-149');
+  if(!dragoniteWhirlpool&&!p.trainerTargetRequirement?.legacyMachine&&p.energyTypes.length&&!p.energyTypes.some(t=>ctx.types.has(t)))return -Infinity;
   if(p.stages.length&&!p.stages.some(s=>ctx.stages.has(s)))return -Infinity;
   // Conditional payoff without any source is usually dead. A Sleep-themed deck
   // can take a Sleep enabler even before its other attackers have been chosen.

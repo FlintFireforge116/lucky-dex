@@ -33,11 +33,12 @@
   }
   return rows;
  }
+ function snapProduct(set,source){return source==='tcg'&&set?._snap99Set===true&&set.id==='SNAP99';}
  function epicFloor(rows){const max=Math.max(0,...rows.map(r=>r.tier));return max>=5?4:max>=4?3:max>=3?2:2;}
  function drawPlan(kind,set,source,policy,acquisition,classify,random=Math.random){
   const size=policy?.packSizeFor?.(set,source),rows=classifiedPool(set,source,classify,acquisition);
   if(!types[kind]||!Number.isSafeInteger(size)||size<1||!rows.length)return [];
-  const max=Math.max(...rows.map(r=>r.tier)),pool=kind==='epic'?rows.filter(r=>r.tier>=epicFloor(rows)):rows;
+  const max=Math.max(...rows.map(r=>r.tier)),pool=kind==='epic'&&!snapProduct(set,source)?rows.filter(r=>r.tier>=epicFloor(rows)):rows;
   const base=pool.filter(r=>r.tier===2),hits=pool.filter(r=>r.tier>2),ceiling=pool.filter(r=>r.tier===max),used=new Set(),out=[];
   function take(preferred){
    // First use a distinct print in the desired pool. If that pool is
@@ -48,7 +49,12 @@
    const i=Math.floor(Math.max(0,Math.min(.999999999,Number(random())||0))*options.length),r=options[i];
    used.add(r.card.id);out.push(r.card);
   }
-  if(kind==='rare'){
+  if(snapProduct(set,source)){
+   const hitsNeeded=kind==='epic'?2:1;
+   if(size!==10||base.length<size-hitsNeeded||ceiling.length<hitsNeeded||max<=2)return [];
+   for(let i=0;i<hitsNeeded;i++)take(ceiling);
+   for(let i=hitsNeeded;i<size;i++)take(base);
+ }else if(kind==='rare'){
    // Most slots draw standard Rares when available; one slot guarantees a
    // higher rarity if the set has one. Keep vintage all-Rare sets eligible.
    for(let i=0;i<size-1;i++)take(base.length?base:pool);
@@ -67,10 +73,11 @@
  function quality(pack,kind,policy,acquisition,classify){
   const rows=classifiedPool(pack?.set,pack?.source,classify,acquisition),size=policy?.packSizeFor?.(pack?.set,pack?.source);
   if(!types[kind]||!Number.isSafeInteger(size)||size<1||!rows.length||!Array.isArray(pack?.cards)||pack.cards.length!==size)return false;
-  const byId=new Map(rows.map(r=>[String(r.card.id),r])),floor=kind==='epic'?epicFloor(rows):2,max=Math.max(...rows.map(r=>r.tier));
+  const byId=new Map(rows.map(r=>[String(r.card.id),r])),floor=kind==='epic'&&!snapProduct(pack.set,pack.source)?epicFloor(rows):2,max=Math.max(...rows.map(r=>r.tier));
   const tiers=[];
   for(const card of pack.cards){const row=byId.get(String(card?.id||'')),meta=classify({...card,source:pack.source},pack.set);
    if(!row||!rareClasses.has(meta?.rarityClass)||meta.tier!==row.tier||meta.tier<floor)return false;tiers.push(meta.tier);}
+  if(snapProduct(pack.set,pack.source)){const hits=kind==='epic'?2:1;return size===10&&max>2&&new Set(pack.cards.map(c=>String(c.id))).size===size&&tiers.filter(t=>t===max).length===hits&&tiers.filter(t=>t===2).length===size-hits;}
   // An exhausted small catalogue may repeat rare prints, but never use
   // commons to fill the pack. Larger pools must use distinct identities.
   const eligibleCount=rows.filter(r=>r.tier>=floor).length;

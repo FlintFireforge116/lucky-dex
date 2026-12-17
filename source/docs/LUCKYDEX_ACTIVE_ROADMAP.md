@@ -1356,3 +1356,6 @@ Evidence: JC completed 362/362 APK audit tests. JD's four new regression tests c
 
 ### v0.69.1214kz — SNAP99 Booster Shop
 - Enable 120 final prints via an offline shop-scoped product: 600 coins, 10 cards (3 Common, 5 Uncommon, 2 Rare-or-better), 5% ordinary Cosmic replacement, Lucky guarantee. Reuse shared ticket rules; Rare gives 9 Rare and 1 Cosmic, Epic all Cosmic (six distinct before repeats). These are proposed rates, pending economy review. Preserve stable card IDs, full artwork and non-shop acquisition gates. 48/48 focused and related tests passed; version guard passed. Full Android/CI and broad regression pending. See SNAP99_FINAL_1214kz.md.
+
+## v0.69.1214la — SNAP99 release polish
+See `SNAP99_FINAL_1214la.md`. Collection-to-owned-deck projection, trade, Dust, direct reward eligibility, special pack balance, Egg dependency and Whirlpool strategy addressed. Native acceptance and wider balance review remain outstanding.

@@ -36,7 +36,7 @@
       const format=c?.source||(/^[ABC]\d+[a-z]?$/i.test(cardSet(c))?'tcgp':'tcg');
       if(format!==source||c?._fixedProduct||c?._achievementReward||c?._promo||c?._promoOnly)continue;
       if(id===card.id||c.id===card.id||card._libraryCanonicalId&&c._libraryCanonicalId===card._libraryCanonicalId)hits.push({id,c});
-      else if(!c._libraryCanonicalId&&sameLegacy(c,card,set))legacy.push({id,c});
+      else if(set.id!=='SNAP99'&&!c._libraryCanonicalId&&sameLegacy(c,card,set))legacy.push({id,c});
     }
     // Never guess which legacy copy belongs to a variant with shared name and number.
     const variants=setCards.filter(other=>other.id!==card.id&&cardNum(other)===cardNum(card)&&norm(other.name)===norm(card.name));
