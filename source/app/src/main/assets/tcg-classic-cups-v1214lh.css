@@ -1,0 +1,22 @@
+/* Classic Cup entry: all three collections are visible before scrolling. */
+.tcgp-hub .tcgp-cup-category-tabs {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px;
+}
+.tcgp-hub .tcgp-cup-category-tabs button {
+  display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:64px;
+  padding:8px 4px;border:1px solid #40546b;border-radius:12px;background:#19283b;color:#dce8f4;
+  text-align:center;line-height:1.25;white-space:normal;
+}
+.tcgp-hub .tcgp-cup-category-tabs button strong {font-size:12px;font-weight:800;overflow-wrap:anywhere}
+.tcgp-hub .tcgp-cup-category-tabs button small {font-size:11px;color:#b5c9dc}
+.tcgp-hub .tcgp-cup-category-tabs button[aria-pressed="true"] {
+  background:#204461;border-color:#80c4ee;color:#fff;box-shadow:inset 0 0 0 1px #80c4ee;
+}
+.tcgp-hub .tcgp-cup-category-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 5px}
+.tcgp-hub .tcgp-cup-category-heading span {font-size:12px;color:#aec4d8}
+.tcgp-hub progress.tcgp-cup-category-progress {display:block;width:100%;height:7px;accent-color:#e7bc61;margin:0 0 10px}
+.tcgp-hub .tcgp-cup-formats .tcgp-cup-format-title {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tcgp-hub .tcgp-cup-formats .tcgp-cup-format-title strong {min-width:0;overflow-wrap:anywhere;font-size:14px}
+.tcgp-hub .tcgp-cup-formats .tcgp-cup-format-status {flex:none;color:#95a9bb;font-size:11px}
+.tcgp-hub .tcgp-cup-formats .tcgp-cup-format-status.is-earned,.tcgp-hub .tcgp-cup-formats .tcgp-cup-format-reward {color:#e9c878}
+.tcgp-hub .tcgp-cup-pool-note {font-size:12px;color:#aec4d8;margin:6px 0 10px}

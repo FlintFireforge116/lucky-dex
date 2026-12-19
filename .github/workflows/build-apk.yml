@@ -36,6 +36,9 @@ jobs:
       - name: Verify patch version markers
         run: node source/scripts/verify-patch-version.cjs
 
+      - name: Verify Classic Cup scope, categories and rewards
+        run: node --test source/tests/v08214lh-cup-presentation-rewards.test.cjs
+
       - name: Verify pack card actions and CPU turn recovery
         run: node --test source/tests/v08214lg-pack-card-cpu-recovery.test.cjs source/tests/v08214hz-post-pack-deck.test.cjs
 

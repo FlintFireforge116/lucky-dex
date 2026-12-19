@@ -334,12 +334,14 @@
  // Rewards share the existing profile currency and the same save transaction as
  // the round event. Only a new winning result following a checkpointed begin
  // can pay; importing/migrating a completed run never retroactively pays.
- const ROUND_REWARDS=freeze({Beginner:{coins:25,dust:5},Intermediate:{coins:40,dust:10},Advanced:{coins:60,dust:15},Expert:{coins:80,dust:20}});
+ const LEGACY_ROUND_REWARDS=freeze({Beginner:{coins:25,dust:5},Intermediate:{coins:40,dust:10},Advanced:{coins:60,dust:15},Expert:{coins:80,dust:20}});
+ const ROUND_REWARDS=freeze({Beginner:{coins:80,dust:10},Intermediate:{coins:140,dust:15},Advanced:{coins:220,dust:25},Expert:{coins:300,dust:40}});
+ const STARTER_ROUNDS=freeze({Beginner:{coins:50,dust:10},Intermediate:{coins:80,dust:15}});
  const CHAMPION_REWARD=freeze({coins:100,dust:40}),FIRST_FORMAT_REWARD=freeze({coins:100,dust:50});
  const STARTER_FIRST_REWARD=freeze({coins:410,dust:50});
- // Version 1 receipts are retained verbatim for any previously checkpointed run.
- const REWARD_VERSION=2;
- const FORMAT_REWARDS=freeze({
+ // Previously checkpointed runs retain their original policy and receipts.
+ const REWARD_VERSION=3;
+ const FORMAT_REWARDS_V2=freeze({
   classic:{champion:{coins:500,dust:80},first:{coins:250,dust:50}},
   'second-chance':{champion:{coins:400,dust:70},first:{coins:250,dust:50}},
   'mixed-type':{champion:{coins:650,dust:100},first:{coins:300,dust:60}},
@@ -347,18 +349,30 @@
   'expert-gauntlet':{champion:{coins:900,dust:120},first:{coins:400,dust:75}},
   endurance:{champion:{coins:1500,dust:180},first:{coins:500,dust:100}}
  });
- function rewardVersion(stored){const v=stored?.rewardVersion===undefined?1:stored.rewardVersion;requireThat(v===1||v===REWARD_VERSION,'Unsupported tournament reward policy.');return v;}
+ const FORMAT_REWARDS=freeze({
+  classic:{champion:{coins:700,dust:100},first:{coins:350,dust:60}},
+  'second-chance':{champion:{coins:600,dust:90},first:{coins:350,dust:60}},
+  'mixed-type':{champion:{coins:900,dust:120},first:{coins:450,dust:75}},
+  monotype:{champion:{coins:900,dust:120},first:{coins:450,dust:75}},
+  'expert-gauntlet':{champion:{coins:1200,dust:160},first:{coins:500,dust:90}},
+  endurance:{champion:{coins:1900,dust:220},first:{coins:650,dust:120}}
+ });
+ const STARTER_REWARD_V3=freeze({champion:{coins:250,dust:45},first:{coins:470,dust:50}});
+ function validRewardVersion(v){requireThat([1,2,REWARD_VERSION].includes(v),'Unsupported tournament reward policy.');return v;}
+ function rewardVersion(stored){return validRewardVersion(stored?.rewardVersion===undefined?1:stored.rewardVersion);}
+ function roundReward(state,tier,version){return (version<3?LEGACY_ROUND_REWARDS:formatFor(state).starter?STARTER_ROUNDS:ROUND_REWARDS)[tier];}
  function rewardPolicy(state,version=REWARD_VERSION){
   const f=formatFor(state);
-  if(f.starter)return {champion:CHAMPION_REWARD,first:STARTER_FIRST_REWARD};
+  validRewardVersion(version);
+  if(f.starter)return version===3?STARTER_REWARD_V3:{champion:CHAMPION_REWARD,first:STARTER_FIRST_REWARD};
   if(version===1)return {champion:CHAMPION_REWARD,first:FIRST_FORMAT_REWARD};
-  requireThat(version===REWARD_VERSION,'Unsupported tournament reward policy.');
-  if(f.mystery){const base=FORMAT_REWARDS[f.tiers.length===3?'expert-gauntlet':f.tiers.length===6?'endurance':'classic'];return {champion:{coins:base.champion.coins+100,dust:base.champion.dust+10},first:{coins:300,dust:60}};}
-  if(f.eraSets||f.challengeRules)return FORMAT_REWARDS.monotype;
-  return FORMAT_REWARDS[f.id];
+  const table=version===2?FORMAT_REWARDS_V2:FORMAT_REWARDS;
+  if(f.mystery){const base=table[f.tiers.length===3?'expert-gauntlet':f.tiers.length===6?'endurance':'classic'];return {champion:{coins:base.champion.coins+100,dust:base.champion.dust+10},first:version===2?{coins:300,dust:60}:{coins:450,dust:75}};}
+  if(f.eraSets||f.challengeRules)return table.monotype;
+  return table[f.id];
  }
- function rewardSummary(state,version=REWARD_VERSION){const f=formatFor(state),p=rewardPolicy(state,version);const repeat={...p.champion};for(const tier of f.tiers){repeat.coins+=ROUND_REWARDS[tier].coins;repeat.dust+=ROUND_REWARDS[tier].dust;}return freeze({repeat,first:{coins:repeat.coins+p.first.coins,dust:repeat.dust+p.first.dust}});}
- function rewardAmounts(state,tier,champion,firstFormat,version){const round=ROUND_REWARDS[tier],p=rewardPolicy(state,version);return {coins:round.coins+(champion?p.champion.coins:0)+(firstFormat?p.first.coins:0),dust:round.dust+(champion?p.champion.dust:0)+(firstFormat?p.first.dust:0)};}
+ function rewardSummary(state,version=REWARD_VERSION){const f=formatFor(state),p=rewardPolicy(state,version);const repeat={...p.champion};for(const tier of f.tiers){const round=roundReward(state,tier,version);repeat.coins+=round.coins;repeat.dust+=round.dust;}return freeze({repeat,first:{coins:repeat.coins+p.first.coins,dust:repeat.dust+p.first.dust}});}
+ function rewardAmounts(state,tier,champion,firstFormat,version){const round=roundReward(state,tier,version),p=rewardPolicy(state,version);return {coins:round.coins+(champion?p.champion.coins:0)+(firstFormat?p.first.coins:0),dust:round.dust+(champion?p.champion.dust:0)+(firstFormat?p.first.dust:0)};}
 
  function rewardForResult(save,state,matchId,key=TEST_SAVE_KEY){
   if(saveKey(key)!==OWNED_SAVE_KEY)return null;
